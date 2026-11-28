@@ -37,6 +37,7 @@ enum class HomeGesture(
         R.string.settings_gesture_swipe_up,
         { MaterialSymbols.ArrowUpward },
         listOf(ALL_APPS, CLOSE_QUICK_SEARCH),
+        defaultAction = ALL_APPS,
     ),
     SWIPE_DOWN(
         "home_swipe_down",
