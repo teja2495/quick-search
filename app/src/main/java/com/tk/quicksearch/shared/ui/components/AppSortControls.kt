@@ -1,6 +1,16 @@
 package com.tk.quicksearch.shared.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontWeight
+import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -61,16 +71,49 @@ fun <T> AppSortControls(
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
         Box(modifier = Modifier.weight(1f).onSizeChanged { buttonWidthPx = it.width }) {
+            // Two lines, a small "Sort by" over the chosen order, so the order name has the full
+            // width instead of being truncated after the prefix.
             AppTonalButton(
                 onClick = { isMenuExpanded = true },
-                icon = MaterialSymbols.ExpandMore,
-                modifier = Modifier.fillMaxWidth().heightIn(min = DesignTokens.TonalSettingsButtonHeight),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = DesignTokens.TonalSettingsButtonHeight),
+                contentPadding =
+                    PaddingValues(
+                        start = DesignTokens.SpacingLarge,
+                        end = DesignTokens.SpacingMedium,
+                        top = DesignTokens.SpacingXSmall,
+                        bottom = DesignTokens.SpacingXSmall,
+                    ),
             ) {
-                Text(
-                    text = pillLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                Column(
+                    modifier = Modifier.weight(1f).clearAndSetSemantics { contentDescription = pillLabel },
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_app_sort_by_label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LocalContentColor.current.copy(alpha = AppColors.ContentStrongAlpha),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = optionLabel(selectedOption),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                val arrowRotation by animateFloatAsState(
+                    targetValue = if (isMenuExpanded) 180f else 0f,
+                    animationSpec = AppMotion.fastSpatial(),
+                    label = "sortMenuArrow",
+                )
+                Icon(
+                    imageVector = MaterialSymbols.ExpandMore,
+                    contentDescription = null,
+                    modifier = Modifier.size(DesignTokens.IconSize).rotate(arrowRotation),
                 )
             }
             AppDropdownMenu(

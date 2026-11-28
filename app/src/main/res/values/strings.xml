@@ -404,6 +404,7 @@
     <string name="settings_app_sort_apk_size">APK Size</string>
     <string name="settings_app_sort_ascending">Sort ascending</string>
     <string name="settings_app_sort_by_format">Sort by: %1$s</string>
+    <string name="settings_app_sort_by_label">Sort by</string>
     <string name="settings_app_sort_descending">Sort descending</string>
     <string name="settings_app_sort_least_used">Least Used</string>
     <string name="settings_app_sort_name">Name</string>

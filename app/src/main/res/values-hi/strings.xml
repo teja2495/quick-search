@@ -390,6 +390,7 @@
     <string name="settings_app_sort_apk_size">APK आकार</string>
     <string name="settings_app_sort_ascending">आरोही क्रम में छांटें</string>
     <string name="settings_app_sort_by_format">इसके अनुसार छांटें: %1$s</string>
+    <string name="settings_app_sort_by_label">इसके अनुसार छांटें</string>
     <string name="settings_app_sort_descending">अवरोही क्रम में छांटें</string>
     <string name="settings_app_sort_least_used">सबसे कम उपयोग</string>
     <string name="settings_app_sort_name">नाम</string>

@@ -1,6 +1,34 @@
 package com.tk.quicksearch.search.apps
 
 import com.tk.quicksearch.R
+import androidx.compose.animation.EnterExitState
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkHorizontally
+import com.tk.quicksearch.shared.ui.components.AppFloatingActionButton
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.animation.core.VisibilityThreshold
+import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -57,6 +85,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import com.tk.quicksearch.search.apps.notificationDots.AppNotificationBadge
 import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
 import com.tk.quicksearch.search.apps.privateSpace.privateSpaceItems
@@ -138,6 +168,27 @@ internal fun AllAppsDrawer(
             selectedKeys = if (key in selectedKeys) selectedKeys - key else selectedKeys + key
         }
     }
+    // Search mode swaps the sort row for a search field; the list filters in the current order.
+    var isSearching by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+    val searchFocusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val exitSearch = {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+        isSearching = false
+        searchQuery = TextFieldValue("")
+    }
+    val normalizedQuery =
+        remember(searchQuery.text) { SearchTextNormalizer.normalizeForSearch(searchQuery.text.trim()) }
+    // Normalized names are built once off the main thread; typing then only runs substring checks.
+    val normalizedNames by
+        produceState(emptyMap<String, String>(), apps) {
+            value = withContext(Dispatchers.Default) {
+                apps.associate { it.launchCountKey() to SearchTextNormalizer.normalizeForSearch(it.appName) }
+            }
+        }
     // Package lookups for size, dates and API level load only once such an order is picked.
     var sortMetadata by remember(apps) { mutableStateOf<Map<String, AppSortMetadata>?>(null) }
     // The order a list was sorted with travels with it, so scrolling to the top waits for the new list.
@@ -147,7 +198,20 @@ internal fun AllAppsDrawer(
         val initialApps = if (sortOption == AppSortOption.NAME && isSortAscending) apps else emptyList()
         mutableStateOf(initialApps to order)
     }
-    val displayedApps = sortedApps.first
+    val sortedDisplayedApps = sortedApps.first
+    val displayedApps =
+        remember(sortedDisplayedApps, normalizedQuery, normalizedNames) {
+            if (normalizedQuery.isEmpty()) {
+                sortedDisplayedApps
+            } else {
+                sortedDisplayedApps.filter { app ->
+                    val key = app.launchCountKey()
+                    val name = normalizedNames[key] ?: SearchTextNormalizer.normalizeForSearch(app.appName)
+                    name.contains(normalizedQuery) ||
+                        getAppNickname(key)?.let { SearchTextNormalizer.normalizeForSearch(it).contains(normalizedQuery) } == true
+                }
+            }
+        }
     val gridState = rememberLazyGridState()
     // Material fade through: the old order fades out, the list swaps and returns to the top while
     // hidden, then the new order fades and settles in.
@@ -203,7 +267,19 @@ internal fun AllAppsDrawer(
                 parallelism = AllAppsDialogIconPrefetchParallelism,
         )
     }
-    if (displayedApps.isEmpty() && apps.isNotEmpty()) return
+    // Each new query starts the results from the top, as does leaving search.
+    var lastScrolledQuery by remember { mutableStateOf(normalizedQuery) }
+    LaunchedEffect(normalizedQuery) {
+        if (normalizedQuery != lastScrolledQuery) {
+            lastScrolledQuery = normalizedQuery
+            gridState.requestScrollToItem(0)
+        }
+    }
+    BackHandler(enabled = isSearching) { exitSearch() }
+    // Lock the list height on entering search so the sheet doesn't shrink as results narrow.
+    var gridHeightPx by remember { mutableStateOf(0) }
+    val density = LocalDensity.current
+    if (sortedDisplayedApps.isEmpty() && apps.isNotEmpty()) return
     AppPickerDrawer(
             title = title,
             onDismiss = onDismiss,
@@ -211,39 +287,83 @@ internal fun AllAppsDrawer(
             // sheet and relayout the grid on every frame of that animation.
             avoidKeyboard = false,
             header = {
-                AppSortControls(
-                    options = sortOptions,
-                    selectedOption = sortOption,
-                    optionLabel = { stringResource(it.labelResId) },
-                    onOptionSelected = {
-                        hapticConfirm(view)()
-                        preferences.uiPreferences.setAllAppsSortOption(it)
-                        selectedSort = selectedSort?.copy(first = it)
+                // Material fade through between the sort row and the search row. Both are the same
+                // height, so the sheet doesn't resize while they swap.
+                AnimatedContent(
+                    targetState = isSearching,
+                    modifier = Modifier.fillMaxWidth(),
+                    transitionSpec = {
+                        val enterSpec =
+                            tween<Float>(
+                                AppMotion.DurationStandard,
+                                delayMillis = AppMotion.DurationQuick,
+                                easing = AppMotion.EmphasizedDecelerateEasing,
+                            )
+                        (fadeIn(enterSpec) + scaleIn(enterSpec, initialScale = HeaderSwapStartScale))
+                            .togetherWith(fadeOut(tween(AppMotion.DurationQuick, easing = AppMotion.EmphasizedAccelerateEasing)))
+                            .using(SizeTransform(clip = false))
                     },
-                    isAscending = isSortAscending,
-                    onAscendingChange = {
-                        hapticConfirm(view)()
-                        preferences.uiPreferences.setAllAppsSortAscending(it)
-                        selectedSort = selectedSort?.copy(second = it)
-                    },
-                ) {
-                    val selectionAction =
-                        stringResource(if (isSelecting) R.string.dialog_cancel else R.string.all_apps_select_to_uninstall)
-                    AppIconButton(
-                        onClick = {
-                            hapticConfirm(view)()
-                            isSelecting = !isSelecting
-                            selectedKeys = emptySet()
-                        },
-                        tooltip = selectionAction,
-                        enabled = !batchUninstall.isBusy && (isSelecting || uninstallableApps.isNotEmpty()),
-                        style = if (isSelecting) AppIconButtonStyle.Filled else AppIconButtonStyle.Tonal,
-                        modifier = Modifier.size(SortRowIconButtonSize),
-                    ) {
-                        Icon(
-                            imageVector = if (isSelecting) MaterialSymbols.Close else MaterialSymbols.DeleteOutline,
-                            contentDescription = selectionAction,
+                    label = "allAppsHeaderMode",
+                ) { searching ->
+                    if (searching) {
+                        val headerTransition = transition
+                        AllAppsSearchRow(
+                            query = searchQuery,
+                            onQueryChange = { searchQuery = it },
+                            focusRequester = searchFocusRequester,
+                            isSettled = {
+                                headerTransition.currentState == EnterExitState.Visible && !headerTransition.isRunning
+                            },
+                            onClose = {
+                                hapticConfirm(view)()
+                                exitSearch()
+                            },
                         )
+                    } else {
+                        AppSortControls(
+                            options = sortOptions,
+                            selectedOption = sortOption,
+                            optionLabel = { stringResource(it.labelResId) },
+                            onOptionSelected = {
+                                hapticConfirm(view)()
+                                preferences.uiPreferences.setAllAppsSortOption(it)
+                                selectedSort = selectedSort?.copy(first = it)
+                            },
+                            isAscending = isSortAscending,
+                            onAscendingChange = {
+                                hapticConfirm(view)()
+                                preferences.uiPreferences.setAllAppsSortAscending(it)
+                                selectedSort = selectedSort?.copy(second = it)
+                            },
+                        ) {
+                            val searchLabel = stringResource(R.string.common_search)
+                            AppIconButton(
+                                onClick = {
+                                    hapticConfirm(view)()
+                                    isSearching = true
+                                },
+                                tooltip = searchLabel,
+                                style = AppIconButtonStyle.Tonal,
+                                modifier = Modifier.size(SortRowIconButtonSize),
+                            ) {
+                                Icon(imageVector = MaterialSymbols.Search, contentDescription = searchLabel)
+                            }
+                            // Cancelling a selection lives beside the floating uninstall button.
+                            val selectionAction = stringResource(R.string.all_apps_select_to_uninstall)
+                            AppIconButton(
+                                onClick = {
+                                    hapticConfirm(view)()
+                                    isSelecting = !isSelecting
+                                    selectedKeys = emptySet()
+                                },
+                                tooltip = selectionAction,
+                                enabled = !batchUninstall.isBusy && (isSelecting || uninstallableApps.isNotEmpty()),
+                                style = if (isSelecting) AppIconButtonStyle.Filled else AppIconButtonStyle.Tonal,
+                                modifier = Modifier.size(SortRowIconButtonSize),
+                            ) {
+                                Icon(imageVector = MaterialSymbols.DeleteOutline, contentDescription = selectionAction)
+                            }
+                        }
                     }
                 }
             },
@@ -251,7 +371,21 @@ internal fun AllAppsDrawer(
         var scrollbarDragFraction by remember { mutableStateOf<Float?>(null) }
         Box(
             modifier =
-                Modifier.fillMaxWidth().graphicsLayer {
+                Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (isSearching) {
+                            Modifier
+                                .heightIn(min = with(density) { gridHeightPx.toDp() })
+                                // The drawer ignores the keyboard, so keep results clear of it.
+                                .windowInsetsPadding(
+                                    WindowInsets.ime.exclude(WindowInsets.systemBars).only(WindowInsetsSides.Bottom),
+                                )
+                        } else {
+                            Modifier.onSizeChanged { gridHeightPx = it.height }
+                        },
+                    )
+                    .graphicsLayer {
                     val reveal = gridReveal.value
                     alpha = reveal
                     val scale = SortRevealStartScale + (1f - SortRevealStartScale) * reveal
@@ -265,7 +399,7 @@ internal fun AllAppsDrawer(
                     columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = 4)),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(
-                        bottom = if (currentSelection.isEmpty()) 0.dp else
+                        bottom = if (!isSelecting) 0.dp else
                             DesignTokens.FloatingActionHeight + DesignTokens.SpacingLarge * 2,
                     ),
                     horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
@@ -275,55 +409,69 @@ internal fun AllAppsDrawer(
                         items = displayedApps,
                         key = { app -> app.launchCountKey() },
                 ) { app ->
-                    AllAppsDialogGridItem(
-                            app = app,
-                            appIconSizeStep = appIconSizeStep,
-                            iconPackPackage = iconPackPackage,
-                            appIconShape = appIconShape,
-                            notificationBadges = notificationBadges,
-                            onClick = { if (isSelecting) toggleSelection(app) else onAppClick(app) },
-                            selectedForUninstall = if (isSelecting) app.launchCountKey() in currentSelection else null,
-                            uninstallSelectionEnabled = app.launchCountKey() in uninstallableApps && !batchUninstall.isBusy,
-                            shortcuts = shortcutsByPackage[app.packageName].orEmpty(),
-                            appActions =
-                                    AppActions(
-                                            onClick = { onAppClick(app) },
-                                            onShortcutClick = onAppShortcutClick,
-                                            onAppInfoClick = { onAppInfoClick(app) },
-                                            onUninstallClick = { onUninstallClick(app) },
-                                            onHideApp = { onHideApp(app) },
-                                            onDisableAppShortcut = onDisableAppShortcut,
-                                            onPinApp = { onPinApp(app) },
-                                            onUnpinApp = { onUnpinApp(app) },
-                                            onNicknameClick = { onNicknameClick(app) },
-                                            onTriggerClick = { onTriggerClick(app) },
-                                            onAddToHome = { addToHomeHandler.addAppToHome(app) },
-                                            onOpenInSplitScreen = { onOpenInSplitScreen(app) },
-                                    ),
-                            appState =
-                                    AppState(
-                                            hasNickname =
-                                                    !getAppNickname(app.launchCountKey())
-                                                            .isNullOrBlank(),
-                                            hasTrigger =
-                                                    getAppTrigger(app.launchCountKey())
-                                                            ?.word
-                                                            ?.isNotBlank() == true,
-                                            isPinned =
-                                                    pinnedPackageNames.contains(
-                                                            app.launchCountKey(),
-                                                    ),
-                                            showUninstall =
-                                                    !app.isSystemApp &&
-                                                            app.packageName != context.packageName,
-                                            showAppLabel = true,
-                                            isOverlayPresentation = false,
-                                    ),
-                    )
+                    // Results slide into place as the query narrows them; sorting keeps its fade.
+                    Box(
+                        modifier =
+                            if (isSearching) {
+                                Modifier.animateItem(
+                                    fadeInSpec = tween(AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing),
+                                    placementSpec = AppMotion.placement(IntOffset.VisibilityThreshold),
+                                    fadeOutSpec = tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing),
+                                )
+                            } else {
+                                Modifier
+                            },
+                    ) {
+                        AllAppsDialogGridItem(
+                                app = app,
+                                appIconSizeStep = appIconSizeStep,
+                                iconPackPackage = iconPackPackage,
+                                appIconShape = appIconShape,
+                                notificationBadges = notificationBadges,
+                                onClick = { if (isSelecting) toggleSelection(app) else onAppClick(app) },
+                                selectedForUninstall = if (isSelecting) app.launchCountKey() in currentSelection else null,
+                                uninstallSelectionEnabled = app.launchCountKey() in uninstallableApps && !batchUninstall.isBusy,
+                                shortcuts = shortcutsByPackage[app.packageName].orEmpty(),
+                                appActions =
+                                        AppActions(
+                                                onClick = { onAppClick(app) },
+                                                onShortcutClick = onAppShortcutClick,
+                                                onAppInfoClick = { onAppInfoClick(app) },
+                                                onUninstallClick = { onUninstallClick(app) },
+                                                onHideApp = { onHideApp(app) },
+                                                onDisableAppShortcut = onDisableAppShortcut,
+                                                onPinApp = { onPinApp(app) },
+                                                onUnpinApp = { onUnpinApp(app) },
+                                                onNicknameClick = { onNicknameClick(app) },
+                                                onTriggerClick = { onTriggerClick(app) },
+                                                onAddToHome = { addToHomeHandler.addAppToHome(app) },
+                                                onOpenInSplitScreen = { onOpenInSplitScreen(app) },
+                                        ),
+                                appState =
+                                        AppState(
+                                                hasNickname =
+                                                        !getAppNickname(app.launchCountKey())
+                                                                .isNullOrBlank(),
+                                                hasTrigger =
+                                                        getAppTrigger(app.launchCountKey())
+                                                                ?.word
+                                                                ?.isNotBlank() == true,
+                                                isPinned =
+                                                        pinnedPackageNames.contains(
+                                                                app.launchCountKey(),
+                                                        ),
+                                                showUninstall =
+                                                        !app.isSystemApp &&
+                                                                app.packageName != context.packageName,
+                                                showAppLabel = true,
+                                                isOverlayPresentation = false,
+                                        ),
+                        )
+                    }
                 }
                 // Private Space apps get no options menu: pinning, nicknames, and the
                 // like would persist them outside the locked profile.
-                privateSpaceItems(
+                if (normalizedQuery.isEmpty()) privateSpaceItems(
                         state = privateSpaceState,
                         onLockedChange = privateSpace::setLocked,
                 ) { app ->
@@ -347,7 +495,7 @@ internal fun AllAppsDrawer(
                 }
             }
             // Letters only make sense for the alphabetical order.
-            if (sortOption == AppSortOption.NAME) {
+            if (sortOption == AppSortOption.NAME && normalizedQuery.isEmpty()) {
                 AllAppsScrollLetterPopup(
                         apps = displayedApps,
                         gridState = gridState,
@@ -361,23 +509,60 @@ internal fun AllAppsDrawer(
                     thumbEndOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingSmall,
                     onDragFractionChange = { scrollbarDragFraction = it },
             )
-            if (currentSelection.isNotEmpty()) {
-                AppExtendedFloatingActionButton(
-                    onClick = {
-                        val selectedApps = (displayedApps + privateSpaceState.apps)
-                            .filter { it.launchCountKey() in currentSelection }
-                            .distinctBy(AppInfo::launchCountKey)
-                        batchUninstall.start(context, selectedApps) {
-                            selectedKeys = emptySet()
+            // Selection actions: uninstall (once something is picked) with a cancel button to its right.
+            AnimatedVisibility(
+                visible = isSelecting,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(DesignTokens.SpacingLarge),
+                enter =
+                    fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
+                        scaleIn(AppMotion.fastSpatial(), initialScale = SelectionActionsStartScale),
+                exit =
+                    fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
+                        scaleOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing), targetScale = SelectionActionsStartScale),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                ) {
+                    AnimatedVisibility(
+                        visible = currentSelection.isNotEmpty(),
+                        enter =
+                            fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
+                                expandHorizontally(AppMotion.defaultSpatial(), expandFrom = Alignment.End),
+                        exit =
+                            fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
+                                shrinkHorizontally(tween(AppMotion.DurationStandard, easing = AppMotion.EmphasizedAccelerateEasing), shrinkTowards = Alignment.End),
+                    ) {
+                        // Keep the last count on screen while the button shrinks away.
+                        var lastCount by remember { mutableStateOf(currentSelection.size) }
+                        if (currentSelection.isNotEmpty()) lastCount = currentSelection.size
+                        AppExtendedFloatingActionButton(
+                            onClick = {
+                                val selectedApps = (sortedDisplayedApps + privateSpaceState.apps)
+                                    .filter { it.launchCountKey() in currentSelection }
+                                    .distinctBy(AppInfo::launchCountKey)
+                                batchUninstall.start(context, selectedApps) {
+                                    selectedKeys = emptySet()
+                                    isSelecting = false
+                                }
+                            },
+                            text = stringResource(R.string.settings_app_uninstall_selected_format, lastCount),
+                            icon = MaterialSymbols.DeleteOutline,
+                            tone = AppFabTone.Error,
+                            enabled = !batchUninstall.isBusy,
+                        )
+                    }
+                    AppFloatingActionButton(
+                        onClick = {
+                            hapticConfirm(view)()
                             isSelecting = false
-                        }
-                    },
-                    text = stringResource(R.string.settings_app_uninstall_selected_format, currentSelection.size),
-                    icon = MaterialSymbols.DeleteOutline,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(DesignTokens.SpacingLarge),
-                    tone = AppFabTone.Error,
-                    enabled = !batchUninstall.isBusy,
-                )
+                            selectedKeys = emptySet()
+                        },
+                        icon = MaterialSymbols.Close,
+                        contentDescription = stringResource(R.string.dialog_cancel),
+                        tone = AppFabTone.Tonal,
+                    )
+                }
             }
         }
     }
@@ -385,6 +570,12 @@ internal fun AllAppsDrawer(
 
 /** Grid scale at the start of the sort fade-through; it grows to full size as it fades in. */
 private const val SortRevealStartScale = 0.96f
+
+/** Scale the selection actions grow from and shrink to as selection starts and ends. */
+private const val SelectionActionsStartScale = 0.8f
+
+/** Scale the incoming header row grows from as the sort and search rows swap. */
+private const val HeaderSwapStartScale = 0.92f
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

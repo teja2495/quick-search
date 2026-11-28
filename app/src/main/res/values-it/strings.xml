@@ -389,6 +389,7 @@
     <string name="settings_app_sort_apk_size">Dimensione APK</string>
     <string name="settings_app_sort_ascending">Ordinamento crescente</string>
     <string name="settings_app_sort_by_format">Ordina per: %1$s</string>
+    <string name="settings_app_sort_by_label">Ordina per</string>
     <string name="settings_app_sort_descending">Ordinamento decrescente</string>
     <string name="settings_app_sort_least_used">Meno usate</string>
     <string name="settings_app_sort_name">Nome</string>

@@ -390,6 +390,7 @@
 <string name="settings_app_sort_apk_size">Taille de l\'APK</string>
 <string name="settings_app_sort_ascending">Tri croissant</string>
 <string name="settings_app_sort_by_format">Trier par : %1$s</string>
+<string name="settings_app_sort_by_label">Trier par</string>
 <string name="settings_app_sort_descending">Tri décroissant</string>
 <string name="settings_app_sort_least_used">Moins utilisées</string>
 <string name="settings_app_sort_name">Nom</string>

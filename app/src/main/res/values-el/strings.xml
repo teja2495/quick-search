@@ -390,6 +390,7 @@
     <string name="settings_app_sort_apk_size">Μέγεθος APK</string>
     <string name="settings_app_sort_ascending">Αύξουσα ταξινόμηση</string>
     <string name="settings_app_sort_by_format">Ταξινόμηση κατά: %1$s</string>
+    <string name="settings_app_sort_by_label">Ταξινόμηση κατά</string>
     <string name="settings_app_sort_descending">Φθίνουσα ταξινόμηση</string>
     <string name="settings_app_sort_least_used">Λιγότερο χρησιμοποιούμενα</string>
     <string name="settings_app_sort_name">Όνομα</string>

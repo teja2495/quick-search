@@ -400,6 +400,7 @@
     <string name="settings_app_sort_apk_size">APK-grootte</string>
     <string name="settings_app_sort_ascending">Oplopend sorteren</string>
     <string name="settings_app_sort_by_format">Sorteren op: %1$s</string>
+    <string name="settings_app_sort_by_label">Sorteren op</string>
     <string name="settings_app_sort_descending">Aflopend sorteren</string>
     <string name="settings_app_sort_least_used">Minst gebruikt</string>
     <string name="settings_app_sort_name">Naam</string>

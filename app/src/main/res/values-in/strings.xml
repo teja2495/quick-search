@@ -390,6 +390,7 @@
     <string name="settings_app_sort_apk_size">Ukuran APK</string>
     <string name="settings_app_sort_ascending">Urutkan naik</string>
     <string name="settings_app_sort_by_format">Urutkan berdasarkan: %1$s</string>
+    <string name="settings_app_sort_by_label">Urutkan berdasarkan</string>
     <string name="settings_app_sort_descending">Urutkan turun</string>
     <string name="settings_app_sort_least_used">Paling Jarang Digunakan</string>
     <string name="settings_app_sort_name">Nama</string>

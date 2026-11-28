@@ -390,6 +390,7 @@
     <string name="settings_app_sort_apk_size">APKサイズ</string>
     <string name="settings_app_sort_ascending">昇順で並べ替え</string>
     <string name="settings_app_sort_by_format">並べ替え基準: %1$s</string>
+    <string name="settings_app_sort_by_label">並べ替え基準</string>
     <string name="settings_app_sort_descending">降順で並べ替え</string>
     <string name="settings_app_sort_least_used">使用頻度の低い順</string>
     <string name="settings_app_sort_name">名前</string>

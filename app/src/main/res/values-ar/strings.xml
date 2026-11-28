@@ -395,6 +395,7 @@
     <string name="settings_app_sort_apk_size">حجم APK</string>
     <string name="settings_app_sort_ascending">فرز تصاعدي</string>
     <string name="settings_app_sort_by_format">فرز حسب: %1$s</string>
+    <string name="settings_app_sort_by_label">فرز حسب</string>
     <string name="settings_app_sort_descending">فرز تنازلي</string>
     <string name="settings_app_sort_least_used">الأقل استخداماً</string>
     <string name="settings_app_sort_name">الاسم</string>

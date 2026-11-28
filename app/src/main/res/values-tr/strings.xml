@@ -389,6 +389,7 @@
 <string name="settings_app_sort_apk_size">APK boyutu</string>
 <string name="settings_app_sort_ascending">Artan düzende sırala</string>
 <string name="settings_app_sort_by_format">Sıralama ölçütü: %1$s</string>
+<string name="settings_app_sort_by_label">Sıralama ölçütü</string>
 <string name="settings_app_sort_descending">Azalan düzende sırala</string>
 <string name="settings_app_sort_least_used">En az kullanılan</string>
 <string name="settings_app_sort_name">Ad</string>

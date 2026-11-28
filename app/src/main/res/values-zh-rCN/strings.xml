@@ -389,6 +389,7 @@
     <string name="settings_app_sort_apk_size">APK 大小</string>
     <string name="settings_app_sort_ascending">升序排列</string>
     <string name="settings_app_sort_by_format">排序方式: %1$s</string>
+    <string name="settings_app_sort_by_label">排序方式</string>
     <string name="settings_app_sort_descending">降序排列</string>
     <string name="settings_app_sort_least_used">最少使用</string>
     <string name="settings_app_sort_name">名称</string>
