@@ -1219,6 +1219,9 @@
     <string name="widget_world_clock_search_hint">Pesquisar país ou fuso horário</string>
     <string name="widget_world_clock_no_results">Nenhum local encontrado</string>
     <string name="widget_world_clock_edit_name">Editar nome do relógio</string>
+    <string name="widget_world_clock_tap_action">Ação ao tocar</string>
+    <string name="widget_world_clock_tap_action_clock">App de relógio</string>
+    <string name="widget_world_clock_tap_action_tip">Tocar no widget abre seu app de relógio até você escolher outra coisa.</string>
     <string name="widget_icon_center">Centro</string>
     <string name="widget_icon_left">Esquerda</string>
     <string name="widget_icon_off">Desativado</string>

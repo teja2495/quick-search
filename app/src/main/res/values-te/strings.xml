@@ -1219,6 +1219,9 @@
     <string name="widget_world_clock_search_hint">దేశం లేదా టైమ్ జోన్ వెతకండి</string>
     <string name="widget_world_clock_no_results">ప్రదేశాలు ఏవీ కనుగొనబడలేదు</string>
     <string name="widget_world_clock_edit_name">గడియారం పేరు మార్చండి</string>
+    <string name="widget_world_clock_tap_action">ట్యాప్ చర్య</string>
+    <string name="widget_world_clock_tap_action_clock">గడియారం యాప్</string>
+    <string name="widget_world_clock_tap_action_tip">మీరు వేరేది ఎంచుకునే వరకు, విడ్జెట్‌ను ట్యాప్ చేస్తే మీ గడియారం యాప్ తెరుచుకుంటుంది.</string>
     <string name="widget_icon_center">మధ్యలో</string>
     <string name="widget_icon_left">ఎడమవైపు</string>
     <string name="widget_icon_off">ఆఫ్</string>

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetColors
 import com.tk.quicksearch.widgets.noteWidget.withNoteWidgetDefaults
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
@@ -24,6 +25,7 @@ data class WorldClockLocation(
 private object WorldClockKeys {
     val LOCATIONS = stringPreferencesKey("world_clock_widget_locations")
     val TEXT_SIZE = floatPreferencesKey("world_clock_widget_text_size")
+    val TAP_ACTION = stringPreferencesKey("world_clock_widget_tap_action")
 }
 
 internal object WorldClockWidgetDefaults {
@@ -48,6 +50,8 @@ data class WorldClockWidgetConfig(
     /** One to [WorldClockWidgetDefaults.MAX_LOCATIONS] clocks, shown left to right. */
     val locations: List<WorldClockLocation> = emptyList(),
     val textSizeSp: Float = WorldClockWidgetDefaults.TEXT_SIZE_SP,
+    /** What a tap on the widget opens; null opens the clock app. */
+    val tapAction: CustomWidgetButtonAction? = null,
 ) : Parcelable {
     val canAddLocation: Boolean get() = locations.size < WorldClockWidgetDefaults.MAX_LOCATIONS
 
@@ -97,6 +101,7 @@ fun Preferences.toWorldClockWidgetConfig(context: Context): WorldClockWidgetConf
         style = if (storedLocations == null) WorldClockWidgetConfig().style else toWidgetPreferences(context),
         locations = decodeLocations(storedLocations),
         textSizeSp = this[WorldClockKeys.TEXT_SIZE] ?: WorldClockWidgetDefaults.TEXT_SIZE_SP,
+        tapAction = CustomWidgetButtonAction.fromJson(this[WorldClockKeys.TAP_ACTION]),
     ).coerceToValidRanges()
 }
 
@@ -108,6 +113,8 @@ fun MutablePreferences.applyWorldClockWidgetConfig(
     applyWidgetPreferences(validated.style, context)
     this[WorldClockKeys.LOCATIONS] = encodeLocations(validated.locations)
     this[WorldClockKeys.TEXT_SIZE] = validated.textSizeSp
+    val tapAction = validated.tapAction
+    if (tapAction == null) remove(WorldClockKeys.TAP_ACTION) else this[WorldClockKeys.TAP_ACTION] = tapAction.toJson()
 }
 
 /** World Clock widget colors; the transparency setting applies to [background]. */

@@ -1219,6 +1219,9 @@
     <string name="widget_world_clock_search_hint">देश या समय क्षेत्र खोजें</string>
     <string name="widget_world_clock_no_results">कोई स्थान नहीं मिला</string>
     <string name="widget_world_clock_edit_name">घड़ी का नाम संपादित करें</string>
+    <string name="widget_world_clock_tap_action">टैप करने पर</string>
+    <string name="widget_world_clock_tap_action_clock">घड़ी ऐप</string>
+    <string name="widget_world_clock_tap_action_tip">जब तक आप कुछ और नहीं चुनते, विजेट पर टैप करने से आपका घड़ी ऐप खुलता है।</string>
     <string name="widget_icon_center">मध्य</string>
     <string name="widget_icon_left">बाएं</string>
     <string name="widget_icon_off">बंद</string>

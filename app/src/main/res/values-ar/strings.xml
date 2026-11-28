@@ -1280,6 +1280,9 @@
     <string name="widget_world_clock_search_hint">ابحث عن دولة أو منطقة زمنية</string>
     <string name="widget_world_clock_no_results">لم يتم العثور على مواقع</string>
     <string name="widget_world_clock_edit_name">تعديل اسم الساعة</string>
+    <string name="widget_world_clock_tap_action">إجراء النقر</string>
+    <string name="widget_world_clock_tap_action_clock">تطبيق الساعة</string>
+    <string name="widget_world_clock_tap_action_tip">يؤدي النقر على الأداة إلى فتح تطبيق الساعة إلى أن تختار شيئًا آخر.</string>
     <string name="widget_icon_center">توسيط</string>
     <string name="widget_icon_left">يسار</string>
     <string name="widget_icon_off">إيقاف</string>

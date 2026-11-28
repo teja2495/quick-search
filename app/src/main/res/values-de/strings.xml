@@ -1219,6 +1219,9 @@
     <string name="widget_world_clock_search_hint">Land oder Zeitzone suchen</string>
     <string name="widget_world_clock_no_results">Keine Orte gefunden</string>
     <string name="widget_world_clock_edit_name">Uhrnamen bearbeiten</string>
+    <string name="widget_world_clock_tap_action">Aktion beim Tippen</string>
+    <string name="widget_world_clock_tap_action_clock">Uhren-App</string>
+    <string name="widget_world_clock_tap_action_tip">Beim Tippen auf das Widget öffnet sich deine Uhren-App, bis du etwas anderes auswählst.</string>
     <string name="widget_icon_center">Mitte</string>
     <string name="widget_icon_left">Links</string>
     <string name="widget_icon_off">Aus</string>

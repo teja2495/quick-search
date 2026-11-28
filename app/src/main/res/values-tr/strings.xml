@@ -1218,6 +1218,9 @@
 <string name="widget_world_clock_search_hint">Ülke veya saat dilimi ara</string>
 <string name="widget_world_clock_no_results">Konum bulunamadı</string>
 <string name="widget_world_clock_edit_name">Saat Adını Düzenle</string>
+<string name="widget_world_clock_tap_action">Dokunma eylemi</string>
+<string name="widget_world_clock_tap_action_clock">Saat uygulaması</string>
+<string name="widget_world_clock_tap_action_tip">Başka bir şey seçene kadar widget\'a dokunmak saat uygulamanızı açar.</string>
 <string name="widget_icon_center">Ortala</string>
 <string name="widget_icon_left">Sola hizala</string>
 <string name="widget_icon_off">Kapalı</string>

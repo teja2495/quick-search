@@ -72,7 +72,7 @@ import com.tk.quicksearch.widgets.utils.enforceVariantConstraints
 import com.tk.quicksearch.widgets.utils.toWidgetPreferences
 import kotlin.math.roundToInt
 
-private fun Context.customButtonWidgetClickAction(action: CustomWidgetButtonAction): Action =
+internal fun Context.customButtonWidgetClickAction(action: CustomWidgetButtonAction): Action =
     if (action is CustomWidgetButtonAction.Command) {
         actionRunCallback<WidgetCommandActionCallback>(
             actionParametersOf(

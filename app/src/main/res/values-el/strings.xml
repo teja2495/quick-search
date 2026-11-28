@@ -1219,6 +1219,9 @@
     <string name="widget_world_clock_search_hint">Αναζήτηση χώρας ή ζώνης ώρας</string>
     <string name="widget_world_clock_no_results">Δεν βρέθηκαν τοποθεσίες</string>
     <string name="widget_world_clock_edit_name">Επεξεργασία ονόματος ρολογιού</string>
+    <string name="widget_world_clock_tap_action">Ενέργεια πατήματος</string>
+    <string name="widget_world_clock_tap_action_clock">Εφαρμογή ρολογιού</string>
+    <string name="widget_world_clock_tap_action_tip">Το πάτημα του widget ανοίγει την εφαρμογή ρολογιού μέχρι να επιλέξετε κάτι άλλο.</string>
     <string name="widget_icon_center">Κέντρο</string>
     <string name="widget_icon_left">Αριστερά</string>
     <string name="widget_icon_off">Απενεργοποιημένο</string>

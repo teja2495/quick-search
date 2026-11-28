@@ -1218,6 +1218,9 @@
     <string name="widget_world_clock_search_hint">Cerca paese o fuso orario</string>
     <string name="widget_world_clock_no_results">Nessuna località trovata</string>
     <string name="widget_world_clock_edit_name">Modifica nome orologio</string>
+    <string name="widget_world_clock_tap_action">Azione al tocco</string>
+    <string name="widget_world_clock_tap_action_clock">App Orologio</string>
+    <string name="widget_world_clock_tap_action_tip">Toccando il widget si apre l\'app Orologio finché non scegli qualcos\'altro.</string>
     <string name="widget_icon_center">Al centro</string>
     <string name="widget_icon_left">A sinistra</string>
     <string name="widget_icon_off">Disattivato</string>

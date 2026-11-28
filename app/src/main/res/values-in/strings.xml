@@ -1221,6 +1221,9 @@
     <string name="widget_world_clock_search_hint">Cari negara atau zona waktu</string>
     <string name="widget_world_clock_no_results">Lokasi tidak ditemukan</string>
     <string name="widget_world_clock_edit_name">Edit Nama Jam</string>
+    <string name="widget_world_clock_tap_action">Tindakan ketuk</string>
+    <string name="widget_world_clock_tap_action_clock">Aplikasi jam</string>
+    <string name="widget_world_clock_tap_action_tip">Mengetuk widget akan membuka aplikasi jam hingga Anda memilih yang lain.</string>
     <string name="widget_icon_center">Tengah</string>
     <string name="widget_icon_left">Kiri</string>
     <string name="widget_icon_off">Mati</string>

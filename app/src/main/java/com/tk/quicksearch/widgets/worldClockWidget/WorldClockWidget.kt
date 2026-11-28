@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
+import android.provider.AlarmClock
 import android.util.TypedValue
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.Action
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
@@ -47,6 +49,7 @@ import androidx.glance.unit.ColorProvider
 import androidx.glance.color.ColorProvider as DayNightColorProvider
 import com.tk.quicksearch.R
 import com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity
+import com.tk.quicksearch.widgets.searchWidget.customButtonWidgetClickAction
 import com.tk.quicksearch.widgets.utils.WidgetBitmapUtils
 import com.tk.quicksearch.widgets.utils.WidgetLayoutUtils
 import kotlin.math.roundToInt
@@ -125,7 +128,7 @@ class WorldClockWidget : GlanceAppWidget() {
                     .then(backgroundModifier)
                     .padding(horizontal = WorldClockLayout.HORIZONTAL_PADDING, vertical = WorldClockLayout.VERTICAL_PADDING)
                     .clickable(
-                        onClick = actionStartActivity(configureIntent(context, appWidgetId)),
+                        onClick = tapAction(context, appWidgetId, config),
                         rippleOverride = android.R.color.transparent,
                     ),
             verticalAlignment = Alignment.CenterVertically,
@@ -261,6 +264,27 @@ class WorldClockWidget : GlanceAppWidget() {
                 setTextColor(viewId, (if (isDark) nightColor else dayColor).toArgb())
             }
         }
+
+    /**
+     * The chosen tap action, else the clock app. A widget with no clocks yet, or a device with no
+     * clock app, opens the settings instead.
+     */
+    private fun tapAction(
+        context: Context,
+        appWidgetId: Int,
+        config: WorldClockWidgetConfig,
+    ): Action {
+        if (config.locations.isEmpty()) return actionStartActivity(configureIntent(context, appWidgetId))
+        config.tapAction?.let { return context.customButtonWidgetClickAction(it) }
+        val clockIntent =
+            Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // Glance adds a data URI to every intent it launches, which an implicit intent's filter no
+        // longer matches, so it must name the clock app's activity.
+        val clockComponent =
+            clockIntent.resolveActivity(context.packageManager)
+                ?: return actionStartActivity(configureIntent(context, appWidgetId))
+        return actionStartActivity(clockIntent.setComponent(clockComponent))
+    }
 
     /** Opens this widget's settings, where its locations and look can be changed. */
     private fun configureIntent(

@@ -1204,6 +1204,9 @@
     <string name="widget_world_clock_search_hint">搜索国家/地区或时区</string>
     <string name="widget_world_clock_no_results">未找到地点</string>
     <string name="widget_world_clock_edit_name">编辑时钟名称</string>
+    <string name="widget_world_clock_tap_action">点按操作</string>
+    <string name="widget_world_clock_tap_action_clock">时钟应用</string>
+    <string name="widget_world_clock_tap_action_tip">在你选择其他内容之前，点按小部件会打开时钟应用。</string>
     <string name="widget_icon_center">居中</string>
     <string name="widget_icon_left">居左</string>
     <string name="widget_icon_off">关闭</string>

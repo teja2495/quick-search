@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetConfigScaffold
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetBackgroundSection
@@ -36,6 +37,7 @@ import kotlin.math.roundToInt
 fun WorldClockWidgetConfigScreen(
     config: WorldClockWidgetConfig,
     widgetSize: DpSize?,
+    searchViewModel: SearchViewModel,
     onConfigChange: (WorldClockWidgetConfig) -> Unit,
     onSave: () -> Unit,
     onCancel: () -> Unit,
@@ -81,6 +83,11 @@ fun WorldClockWidgetConfigScreen(
                     canAdd = config.canAddLocation,
                     onAddClick = { showSearch = true },
                     onLocationsChange = { onConfigChange(config.copy(locations = it)) },
+                )
+                WorldClockTapActionSection(
+                    tapAction = config.tapAction,
+                    searchViewModel = searchViewModel,
+                    onTapActionChange = { onConfigChange(config.copy(tapAction = it)) },
                 )
                 SegmentedGroup {
                     NoteWidgetBackgroundSection(

@@ -15,6 +15,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.glance.GlanceId
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.tk.quicksearch.search.core.SearchViewModel
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
@@ -49,6 +51,8 @@ fun WorldClockWidgetConfigContent(
     WorldClockWidgetConfigScreen(
         config = loaded,
         widgetSize = widgetSize,
+        // The configure activity's own view model, which the action picker searches through.
+        searchViewModel = viewModel<SearchViewModel>(),
         onConfigChange = { config = it },
         onSave = {
             scope.launch {

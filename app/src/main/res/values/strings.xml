@@ -1266,6 +1266,9 @@
     <string name="widget_world_clock_search_hint">Search country or time zone</string>
     <string name="widget_world_clock_no_results">No locations found</string>
     <string name="widget_world_clock_edit_name">Edit Clock Name</string>
+    <string name="widget_world_clock_tap_action">Tap Action</string>
+    <string name="widget_world_clock_tap_action_clock">Clock app</string>
+    <string name="widget_world_clock_tap_action_tip">Tapping the widget opens your clock app until you choose something else.</string>
     <string name="widget_icon_center">Center</string>
     <string name="widget_icon_left">Left</string>
     <string name="widget_icon_off">Off</string>

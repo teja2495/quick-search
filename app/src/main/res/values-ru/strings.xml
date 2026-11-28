@@ -1249,6 +1249,9 @@
 <string name="widget_world_clock_search_hint">Поиск страны или часового пояса</string>
 <string name="widget_world_clock_no_results">Места не найдены</string>
 <string name="widget_world_clock_edit_name">Изменить название часов</string>
+<string name="widget_world_clock_tap_action">Действие при нажатии</string>
+<string name="widget_world_clock_tap_action_clock">Приложение «Часы»</string>
+<string name="widget_world_clock_tap_action_tip">Нажатие на виджет открывает приложение «Часы», пока вы не выберете другое действие.</string>
 <string name="widget_icon_center">По центру</string>
 <string name="widget_icon_left">Слева</string>
 <string name="widget_icon_off">Выкл.</string>

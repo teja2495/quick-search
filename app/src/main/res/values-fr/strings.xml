@@ -1219,6 +1219,9 @@
 <string name="widget_world_clock_search_hint">Rechercher un pays ou un fuseau horaire</string>
 <string name="widget_world_clock_no_results">Aucun lieu trouvé</string>
 <string name="widget_world_clock_edit_name">Modifier le nom de l\'horloge</string>
+<string name="widget_world_clock_tap_action">Action au toucher</string>
+<string name="widget_world_clock_tap_action_clock">Application Horloge</string>
+<string name="widget_world_clock_tap_action_tip">Toucher le widget ouvre votre application Horloge, sauf si vous choisissez autre chose.</string>
 <string name="widget_icon_center">Centré</string>
 <string name="widget_icon_left">Gauche</string>
 <string name="widget_icon_off">Désactivé</string>
