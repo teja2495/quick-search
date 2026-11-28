@@ -1178,7 +1178,6 @@
     <string name="weather_location_hint">مثال: نيويورك، نيويورك</string>
     <string name="weather_error_location_required">أدخل موقعًا أو عيّن موقعًا افتراضيًا في الإعدادات</string>
     <string name="get_weather">عرض الطقس</string>
-    <string name="weather_in_location">الطقس في %1$s</string>
     <string name="weather_temperature_unit_label">وحدة درجة الحرارة</string>
     <string name="weather_temperature_unit_celsius">مئوية (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">فهرنهايت (°F)</string>
@@ -1547,7 +1546,6 @@
     <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
     <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">يُستخدم فقط عندما لا يستطيع النموذج المحدد البحث على الويب.</string>
-    <string name="settings_weather_no_web_search_warning">يحتاج الطقس إلى نتائج من الويب. اختر نموذجًا يدعم البحث على الويب، أو أضف مفتاح Tavily API في إعداد مفتاح API.</string>
     <string name="tavily_search_failed_toast">فشل البحث على الويب عبر Tavily. تتم الإجابة بدون نتائج الويب.</string>
     <string name="search_hint_reminders">البحث في التذكيرات…</string>
     <string name="search_hint_bookmarks">البحث في الإشارات المرجعية…</string>

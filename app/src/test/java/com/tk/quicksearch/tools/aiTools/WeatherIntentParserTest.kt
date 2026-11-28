@@ -24,6 +24,13 @@ class WeatherIntentParserTest {
     }
 
     @Test
+    fun everyQueryShapeNamesTheSamePlace() {
+        listOf("weather in Herndon", "weather for Herndon", "weather Herndon", "Herndon weather").forEach {
+            assertEquals(it, "Herndon", WeatherIntentParser.parseConfirmed(it)?.requestedLocation)
+        }
+    }
+
+    @Test
     fun unrelatedQueryIsNotConfirmed() {
         assertNull(WeatherIntentParser.parseConfirmed("tomorrow forecast"))
     }

@@ -1149,7 +1149,6 @@
 <string name="weather_location_hint">Пример: Москва</string>
 <string name="weather_error_location_required">Введите место или настройте место по умолчанию</string>
 <string name="get_weather">Узнать погоду</string>
-<string name="weather_in_location">Погода в %1$s</string>
 <string name="weather_temperature_unit_label">Единица температуры</string>
 <string name="weather_temperature_unit_celsius">Цельсий (°C)</string>
 <string name="weather_temperature_unit_fahrenheit">Фаренгейт (°F)</string>
@@ -1509,7 +1508,6 @@
     <string name="settings_tavily_mode_when_unsupported">Как запасной</string>
     <string name="settings_tavily_mode_always_desc">Используется для веб-поиска со всеми моделями.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Используется, только если выбранная модель не умеет искать в интернете.</string>
-    <string name="settings_weather_no_web_search_warning">Погоде нужны результаты из интернета. Выберите модель с поддержкой веб-поиска или добавьте API-ключ Tavily в разделе «Настройка API-ключа».</string>
     <string name="tavily_search_failed_toast">Веб-поиск Tavily не удался. Ответ без результатов из интернета.</string>
     <string name="search_hint_reminders">Поиск напоминаний…</string>
     <string name="search_hint_bookmarks">Поиск закладок…</string>

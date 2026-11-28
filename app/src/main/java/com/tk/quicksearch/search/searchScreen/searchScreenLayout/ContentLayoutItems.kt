@@ -205,10 +205,10 @@ internal fun NonSectionLayoutItem(
                 if (showWeather) {
                     WeatherResult(
                         weatherState = state.weatherState,
-                        llmProviderId = state.weatherState.llmProviderId
-                            ?: state.aiSearchLlmProviderId,
                         showWallpaperBackground = effectiveShowWallpaperBackground,
-                        onGeminiModelInfoClick = onGeminiModelInfoClick,
+                        onSearchOnGoogle = { query ->
+                            onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
+                        },
                     )
                 }
             }

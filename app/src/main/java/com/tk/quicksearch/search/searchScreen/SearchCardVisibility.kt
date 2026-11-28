@@ -22,6 +22,8 @@ internal data class SearchCardVisibility(
     val showDictionarySearchCard: Boolean,
     val showWorldClockSearchCard: Boolean,
     val showWeatherSearchCard: Boolean,
+    /** The place the "Get weather" button names: the one in the query, else the home location. */
+    val weatherLocation: String?,
     val showCustomToolSearchCard: Boolean,
     val showAiFollowUpAction: Boolean,
     val isQuickSearchHelpQuery: Boolean,
@@ -104,7 +106,6 @@ internal fun searchCardVisibility(
                     confirmedWeatherQuery?.requestedLocation?.isNotBlank() == true
     val showWeatherSearchCard =
             (state.weatherEnabled || isWeatherAliasMode) &&
-                    state.hasApiKey &&
                     weatherLocationAvailable &&
                     !showCalculatorResult &&
                     !showCurrencyConverter &&
@@ -112,7 +113,8 @@ internal fun searchCardVisibility(
                     !showDictionary &&
                     !showWeather &&
                     if (isWeatherAliasMode) {
-                        true
+                        // A blank alias loads the home location by itself, so no button for it.
+                        trimmedQuery.isNotBlank()
                     } else {
                         confirmedWeatherQuery != null
                     }
@@ -149,6 +151,9 @@ internal fun searchCardVisibility(
         showDictionarySearchCard = showDictionarySearchCard,
         showWorldClockSearchCard = showWorldClockSearchCard,
         showWeatherSearchCard = showWeatherSearchCard,
+        weatherLocation =
+            confirmedWeatherQuery?.requestedLocation?.trim()?.takeIf { it.isNotEmpty() }
+                ?: state.weatherLocation.trim().takeIf { it.isNotEmpty() },
         showCustomToolSearchCard = showCustomToolSearchCard,
         showAiFollowUpAction = showAiFollowUpAction,
         isQuickSearchHelpQuery = isQuickSearchHelpQuery,

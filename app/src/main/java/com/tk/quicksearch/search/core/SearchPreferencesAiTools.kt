@@ -81,7 +81,8 @@ internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
     ) {
         scope.launch(Dispatchers.IO) {
             val normalizedModelId = modelId.trim()
-            if (normalizedModelId.isBlank()) return@launch
+            // Weather uses Open-Meteo, so it saves without a model (and without an API key).
+            if (normalizedModelId.isBlank() && toolId != AiBackedToolConfigId.WEATHER) return@launch
             when (toolId) {
                 AiBackedToolConfigId.CURRENCY_CONVERTER -> {
                     userPreferences.setCurrencyConverterProviderId(providerId)
@@ -113,15 +114,6 @@ internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
                     userPreferences.setDictionaryAdvancedPayload(advancedPayload, advancedPayloadEnabled)
                 }
                 AiBackedToolConfigId.WEATHER -> {
-                    userPreferences.setWeatherProviderId(providerId)
-                    userPreferences.setWeatherModel(normalizedModelId)
-                    if (userPreferences.getWeatherThinkingOverride() != null ||
-                        thinkingEnabled != userPreferences.isLlmThinkingEnabled(providerId)
-                    ) {
-                        userPreferences.setWeatherThinkingEnabled(thinkingEnabled)
-                    }
-                    userPreferences.setWeatherAdvancedPayload(advancedPayload, advancedPayloadEnabled)
-                    userPreferences.setWeatherSystemPrompt(systemPrompt)
                     userPreferences.setWeatherLocation(location)
                     userPreferences.setWeatherTemperatureUnit(temperatureUnit)
                     userPreferences.setWeatherWindSpeedUnit(windSpeedUnit)

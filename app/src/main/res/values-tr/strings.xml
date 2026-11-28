@@ -1120,7 +1120,6 @@
 <string name="weather_location_hint">Örnek: İstanbul</string>
 <string name="weather_error_location_required">Bir konum girin veya Ayarlar’da varsayılan konum belirleyin</string>
 <string name="get_weather">Hava durumunu getir</string>
-<string name="weather_in_location">%1$s için hava durumu</string>
 <string name="weather_temperature_unit_label">Sıcaklık birimi</string>
 <string name="weather_temperature_unit_celsius">Santigrat (°C)</string>
 <string name="weather_temperature_unit_fahrenheit">Fahrenhayt (°F)</string>
@@ -1463,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">Yedek olarak</string>
     <string name="settings_tavily_mode_always_desc">Her modelde web araması için kullanılır.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Yalnızca seçili model web’de arama yapamadığında kullanılır.</string>
-    <string name="settings_weather_no_web_search_warning">Hava Durumu web sonuçlarına ihtiyaç duyar. Web aramasını destekleyen bir model seçin veya API Anahtarı Kurulumu bölümünden Tavily API anahtarı ekleyin.</string>
     <string name="tavily_search_failed_toast">Tavily web araması başarısız oldu. Web sonuçları olmadan yanıtlanıyor.</string>
     <string name="search_hint_reminders">Hatırlatıcılarda ara…</string>
     <string name="search_hint_bookmarks">Yer işaretlerinde ara…</string>

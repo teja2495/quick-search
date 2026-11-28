@@ -1122,7 +1122,6 @@
     <string name="weather_location_hint">Contoh: Jakarta, Indonesia</string>
     <string name="weather_error_location_required">Masukkan lokasi atau atur lokasi default di Pengaturan</string>
     <string name="get_weather">Dapatkan info cuaca</string>
-    <string name="weather_in_location">Cuaca di %1$s</string>
     <string name="weather_temperature_unit_label">Satuan Suhu</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1458,7 +1457,6 @@
     <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
     <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Hanya digunakan jika model yang dipilih tidak dapat menelusuri web.</string>
-    <string name="settings_weather_no_web_search_warning">Cuaca memerlukan hasil web. Pilih model yang mendukung penelusuran web, atau tambahkan kunci API Tavily di Penyiapan Kunci API.</string>
     <string name="tavily_search_failed_toast">Penelusuran web Tavily gagal. Menjawab tanpa hasil web.</string>
     <string name="search_hint_reminders">Cari pengingat…</string>
     <string name="search_hint_bookmarks">Cari bookmark…</string>

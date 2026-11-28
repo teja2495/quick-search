@@ -102,8 +102,6 @@ internal object ToolSettingsRegistry {
                 aliasFeatureId = AliasHandler.WEATHER_ALIAS_FEATURE_ID,
                 titleResId = R.string.weather_toggle_title,
                 defaultDescriptionResId = R.string.weather_toggle_desc,
-                requiresLlmApiKey = true,
-                requiresLlmApiKeyDescriptionResId = R.string.currency_converter_requires_gemini_key,
                 iconProvider = { MaterialSymbols.Cloud },
                 toggleKey = AppSettingsToggleKey.WEATHER,
                 keywords = listOf("forecast", "temperature", "location"),

@@ -1121,7 +1121,6 @@
     <string name="weather_location_hint">ఉదాహరణ: హైదరాబాద్</string>
     <string name="weather_error_location_required">స్థానాన్ని నమోదు చేయండి లేదా సెట్టింగ్‌లలో డిఫాల్ట్ స్థానాన్ని సెట్ చేయండి</string>
     <string name="get_weather">వాతావరణం చూడండి</string>
-    <string name="weather_in_location">%1$sలో వాతావరణం</string>
     <string name="weather_temperature_unit_label">ఉష్ణోగ్రత యూనిట్</string>
     <string name="weather_temperature_unit_celsius">సెల్సియస్ (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">ఫారెన్‌హీట్ (°F)</string>
@@ -1464,7 +1463,6 @@
     <string name="settings_tavily_mode_when_unsupported">బ్యాకప్‌గా</string>
     <string name="settings_tavily_mode_always_desc">ప్రతి మోడల్‌తో వెబ్ సెర్చ్ కోసం ఉపయోగించబడుతుంది.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">ఎంచుకున్న మోడల్ వెబ్ సెర్చ్ చేయలేనప్పుడు మాత్రమే ఉపయోగించబడుతుంది.</string>
-    <string name="settings_weather_no_web_search_warning">వాతావరణానికి వెబ్ ఫలితాలు అవసరం. వెబ్ సెర్చ్‌కు మద్దతు ఇచ్చే మోడల్‌ను ఎంచుకోండి, లేదా API కీ సెటప్‌లో Tavily API కీని జోడించండి.</string>
     <string name="tavily_search_failed_toast">Tavily వెబ్ సెర్చ్ విఫలమైంది. వెబ్ ఫలితాలు లేకుండా సమాధానం ఇస్తోంది.</string>
     <string name="search_hint_reminders">రిమైండర్‌లను వెతకండి…</string>
     <string name="search_hint_bookmarks">బుక్‌మార్క్‌లను వెతకండి…</string>

@@ -1107,7 +1107,6 @@
     <string name="weather_location_hint">示例：北京</string>
     <string name="weather_error_location_required">请输入地点或在设置中配置默认地点</string>
     <string name="get_weather">获取天气</string>
-    <string name="weather_in_location">%1$s天气</string>
     <string name="weather_temperature_unit_label">温度单位</string>
     <string name="weather_temperature_unit_celsius">摄氏度 (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">华氏度 (°F)</string>
@@ -1449,7 +1448,6 @@
     <string name="settings_tavily_mode_when_unsupported">作为备用</string>
     <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
     <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
-    <string name="settings_weather_no_web_search_warning">天气需要网页结果。请选择支持网页搜索的模型，或在“API 密钥设置”中添加 Tavily API 密钥。</string>
     <string name="tavily_search_failed_toast">Tavily 网页搜索失败，将在没有网页结果的情况下回答。</string>
     <string name="search_hint_reminders">搜索提醒…</string>
     <string name="search_hint_bookmarks">搜索书签…</string>

@@ -1120,7 +1120,6 @@
     <string name="weather_location_hint">Esempio: Roma</string>
     <string name="weather_error_location_required">Inserisci una località o configurane una predefinita nelle Impostazioni</string>
     <string name="get_weather">Ottieni meteo</string>
-    <string name="weather_in_location">Meteo a %1$s</string>
     <string name="weather_temperature_unit_label">Unità di temperatura</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1463,7 +1462,6 @@
     <string name="settings_tavily_mode_when_unsupported">Come riserva</string>
     <string name="settings_tavily_mode_always_desc">Usato per la ricerca web con tutti i modelli.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usato solo quando il modello selezionato non può cercare sul web.</string>
-    <string name="settings_weather_no_web_search_warning">Meteo richiede risultati web. Scegli un modello che supporta la ricerca web o aggiungi una chiave API Tavily in Configurazione chiave API.</string>
     <string name="tavily_search_failed_toast">Ricerca web Tavily non riuscita. Risposta senza risultati web.</string>
     <string name="search_hint_reminders">Cerca promemoria…</string>
     <string name="search_hint_bookmarks">Cerca segnalibri…</string>

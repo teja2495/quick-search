@@ -82,7 +82,6 @@ class AliasHandler(
                 FeatureAliasDefinition(
                     featureId = WEATHER_ALIAS_FEATURE_ID,
                     standaloneMode = StandaloneFeatureAliasMode.WEATHER,
-                    requiresLlmApiKey = true,
                 ),
             )
 

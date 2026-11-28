@@ -1121,7 +1121,6 @@
     <string name="weather_location_hint">Beispiel: Berlin</string>
     <string name="weather_error_location_required">Gib einen Ort ein oder konfiguriere einen Standardort in den Einstellungen</string>
     <string name="get_weather">Wetter abrufen</string>
-    <string name="weather_in_location">Wetter in %1$s</string>
     <string name="weather_temperature_unit_label">Temperatureinheit</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1464,7 +1463,6 @@
     <string name="settings_tavily_mode_when_unsupported">Als Fallback</string>
     <string name="settings_tavily_mode_always_desc">Wird bei jedem Modell für die Websuche verwendet.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Wird nur verwendet, wenn das gewählte Modell keine Websuche unterstützt.</string>
-    <string name="settings_weather_no_web_search_warning">Wetter benötigt Webergebnisse. Wähle ein Modell, das Websuche unterstützt, oder füge unter „API-Schlüssel einrichten“ einen Tavily-API-Schlüssel hinzu.</string>
     <string name="tavily_search_failed_toast">Tavily-Websuche fehlgeschlagen. Antwort ohne Webergebnisse.</string>
     <string name="search_hint_reminders">Erinnerungen durchsuchen…</string>
     <string name="search_hint_bookmarks">Lesezeichen durchsuchen…</string>

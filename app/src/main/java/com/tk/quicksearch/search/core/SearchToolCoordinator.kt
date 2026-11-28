@@ -19,6 +19,7 @@ import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.inlineSearch.detectInlineSearchTool
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -47,6 +48,8 @@ internal class SearchToolCoordinator(
     private val clearInformationCardsExcept: (SearchViewModel.ActiveInformationCard) -> Unit,
     private val updateResultsState: ((SearchResultsState) -> SearchResultsState) -> Unit,
     private val showToast: (Int) -> Unit,
+    /** Puts text in the search bar, as if typed; results only draw for a non-blank query. */
+    private val setQuery: (String) -> Unit,
 ) {
     private var currencyConversionJob: Job? = null
     private var currencyConversionQueryVersion: Long = 0L
@@ -483,11 +486,13 @@ internal class SearchToolCoordinator(
         if (currentResultsProvider().weatherState.status == WeatherStatus.Idle) return
         val aliasState = toolAliasStateProvider()
         val canUseWeather =
-            (userPreferences.isWeatherEnabled() || aliasState.lockedWeatherAlias) &&
-                hasApiKeyProvider()
+            userPreferences.isWeatherEnabled() || aliasState.lockedWeatherAlias
         val isCandidate =
             aliasState.lockedWeatherAlias || WeatherIntentParser.isCandidate(trimmedQuery)
-        if (!canUseWeather || showingTool || !isCandidate) {
+        // A card for an earlier query is stale once the text changes ("weather" -> "weather in
+        // Herndon"), so it gives way to the "Get weather for …" button.
+        val isStale = currentResultsProvider().weatherState.activeQuery != trimmedQuery
+        if (!canUseWeather || showingTool || !isCandidate || isStale) {
             updateResultsState { state ->
                 if (state.weatherState.status == WeatherStatus.Idle) state
                 else state.copy(weatherState = WeatherState())
@@ -495,14 +500,29 @@ internal class SearchToolCoordinator(
         }
     }
 
+    /**
+     * Entering the weather alias with nothing after it shows the home location's weather right
+     * away. The location goes into the search bar, as the "Weather in …" button did, because
+     * results only draw for a non-blank query. Deferred so it doesn't re-enter the query change
+     * that locked the alias.
+     */
+    fun runHomeWeatherForBlankAlias() {
+        if (!isBlankWeatherAlias() || userPreferences.getWeatherLocation().isBlank()) return
+        scope.launch(Dispatchers.Main) {
+            if (!isBlankWeatherAlias()) return@launch
+            val home = userPreferences.getWeatherLocation().takeIf { it.isNotBlank() } ?: return@launch
+            setQuery(home)
+            executeWeatherLookup()
+        }
+    }
+
+    private fun isBlankWeatherAlias(): Boolean =
+        toolAliasStateProvider().lockedWeatherAlias && currentQueryProvider().isBlank()
+
     fun executeWeatherLookup() {
         val trimmedQuery = currentQueryProvider().trim()
         val aliasState = toolAliasStateProvider()
-        if ((!userPreferences.isWeatherEnabled() && !aliasState.lockedWeatherAlias) ||
-            !hasApiKeyProvider()
-        ) {
-            return
-        }
+        if (!userPreferences.isWeatherEnabled() && !aliasState.lockedWeatherAlias) return
         val confirmed =
             if (aliasState.lockedWeatherAlias) {
                 ConfirmedWeatherQuery(
@@ -519,30 +539,23 @@ internal class SearchToolCoordinator(
         clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.WEATHER)
         val version = ++weatherQueryVersion
         weatherJob?.cancel()
+        // Set before launching so the "Get weather" button never shows between the tap and the card.
+        updateResultsState { state ->
+            state.copy(weatherState = WeatherState(status = WeatherStatus.Loading, activeQuery = trimmedQuery))
+        }
         weatherJob =
             scope.launch(workerDispatcher) {
-                updateResultsState { state ->
-                    state.copy(
-                        weatherState = WeatherState(
-                            status = WeatherStatus.Loading,
-                            activeQuery = trimmedQuery,
-                        ),
-                    )
-                }
                 val apiResult = weatherHandler.getWeather(confirmed)
                 if (version != weatherQueryVersion) return@launch
                 if (currentQueryProvider().trim() != trimmedQuery) return@launch
                 apiResult.fold(
-                    onSuccess = { (parsed, modelId) ->
+                    onSuccess = { report ->
                         updateResultsState { state ->
                             state.copy(
                                 weatherState = WeatherState(
                                     status = WeatherStatus.Success,
-                                    location = parsed.location,
-                                    summary = parsed.summary,
+                                    report = report,
                                     activeQuery = trimmedQuery,
-                                    usedModelId = modelId,
-                                    llmProviderId = userPreferences.getWeatherProviderId(),
                                 ),
                             )
                         }

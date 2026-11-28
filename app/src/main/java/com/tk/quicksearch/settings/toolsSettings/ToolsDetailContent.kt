@@ -290,11 +290,12 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
                     onRefreshAvailableLlmModels = callbacks.onRefreshAvailableLlmModels,
                     onProviderModelSelected = { _, _ -> },
                     showNameInput = builtInToolConfig == null,
-                    showPromptInput = builtInToolConfig == null || builtInToolConfig.toolId == AiBackedToolConfigId.WEATHER,
+                    showPromptInput = builtInToolConfig == null,
                     showAliasInput = builtInToolConfig == null || builtInToolConfig.toolId == AiBackedToolConfigId.WEATHER,
                     showLocationInput = builtInToolConfig?.toolId == AiBackedToolConfigId.WEATHER,
                     showWeatherUnitInputs = builtInToolConfig?.toolId == AiBackedToolConfigId.WEATHER,
-                    webSearchAlwaysEnabled = builtInToolConfig?.toolId == AiBackedToolConfigId.WEATHER,
+                    // Weather comes from Open-Meteo, so it has no model, prompt, or web search to set.
+                    showModelSettings = builtInToolConfig?.toolId != AiBackedToolConfigId.WEATHER,
                     shouldAutoFocusTitle = builtInToolConfig == null && shouldAutoFocusTitle,
                     onSave = { name, prompt, location, providerId, modelId, groundingEnabled, aliasCode, thinkingEnabled, advancedPayload, advancedPayloadEnabled, temperatureUnit, windSpeedUnit ->
                         if (builtInToolConfig != null) {

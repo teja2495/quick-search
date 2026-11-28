@@ -77,7 +77,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
             cycleHints[9] to calculatorEnabled,
             cycleHints[10] to (state.worldClockEnabled && state.hasApiKey),
             cycleHints[11] to state.dictionaryEnabled,
-            cycleHints[12] to (state.weatherEnabled && state.hasApiKey),
+            cycleHints[12] to state.weatherEnabled,
             cycleHints[13] to true,
             cycleHints[14] to true,
             cycleHints[15] to true,

@@ -538,6 +538,7 @@ internal class SearchQueryCoordinator(
             }
             refreshRecentItems()
             refreshAliasRecentItems(updatedAliasState.lockedAliasSearchSection)
+            toolCoordinator.runHomeWeatherForBlankAlias()
             return
         }
 
@@ -792,9 +793,6 @@ internal class SearchQueryCoordinator(
             trimmedQuery = trimmedQuery,
             showingTool = showingTool,
         )
-        toolCoordinator.scheduleWeatherLookup(
-            trimmedQuery = trimmedQuery,
-            showingTool = showingTool,
-        )
+        toolCoordinator.scheduleWeatherLookup(trimmedQuery = trimmedQuery, showingTool = showingTool)
     }
 }

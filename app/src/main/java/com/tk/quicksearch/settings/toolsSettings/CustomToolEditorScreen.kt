@@ -4,7 +4,6 @@ import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import com.tk.quicksearch.settings.shared.settingsScrollClip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,17 +34,11 @@ import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
-import com.tk.quicksearch.settings.shared.TavilyKeyState
-import com.tk.quicksearch.settings.shared.rememberTavilyKeyState
 import com.tk.quicksearch.settings.aiSettings.AdvancedPayloadSettingsSection
 import com.tk.quicksearch.shared.ui.components.CardTextField
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.modelSupportsGrounding
-import com.tk.quicksearch.tools.aiSearch.providerSupportsNativeSearch
 import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
 import com.tk.quicksearch.shared.ui.components.AppButton
 
@@ -73,6 +65,7 @@ fun CustomToolEditorScreen(
     showLocationInput: Boolean = false,
     showWeatherUnitInputs: Boolean = false,
     webSearchAlwaysEnabled: Boolean = false,
+    showModelSettings: Boolean = true,
     shouldAutoFocusTitle: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
@@ -117,7 +110,7 @@ fun CustomToolEditorScreen(
     val focusRequester = remember { FocusRequester() }
     val scrollState = rememberScrollState()
 
-    LaunchedEffect(Unit) { onRefreshAvailableLlmModels() }
+    LaunchedEffect(showModelSettings) { if (showModelSettings) onRefreshAvailableLlmModels() }
 
     LaunchedEffect(existingTool?.id, shouldAutoFocusTitle) {
         if (shouldAutoFocusTitle && nameInput.trim().isEmpty()) {
@@ -159,26 +152,12 @@ fun CustomToolEditorScreen(
     val showThinkingToggle = supportsThinkingControl(selectedProviderInput, selectedModelId)
     val supportsAdvancedPayload = selectedProviderInput.isCustom
 
-    val tavilyKeyState = rememberTavilyKeyState()
-    // Tools that force web search on (Weather) produce wrong answers without it, so warn when
-    // neither the model nor Tavily can supply web results.
-    val showWebSearchWarning =
-        webSearchAlwaysEnabled &&
-            tavilyKeyState == TavilyKeyState.Absent &&
-            !(
-                providerSupportsNativeSearch(selectedProviderInput) &&
-                    modelSupportsGrounding(
-                        selectedModelId,
-                        selectedProviderModels,
-                        selectedProviderInput,
-                    )
-            )
-
     val isNameValid = !showNameInput || nameInput.trim().isNotBlank()
     val isPromptValid = !showPromptInput || promptInput.trim().isNotBlank()
     val isAliasValid = !showAliasInput || aliasInput.trim().isNotBlank()
     val canSave =
-        isNameValid && isPromptValid && isAliasValid && selectedModelId.isNotBlank()
+        isNameValid && isPromptValid && isAliasValid &&
+            (!showModelSettings || selectedModelId.isNotBlank())
 
     Column(
         modifier = modifier
@@ -195,30 +174,6 @@ fun CustomToolEditorScreen(
                 .padding(bottom = DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
         ) {
-            if (showWebSearchWarning) {
-                SegmentedTile(
-                    index = 0,
-                    count = 1,
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(SegmentedTileContentPadding),
-                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-                    ) {
-                        Icon(
-                            imageVector = MaterialSymbols.ErrorOutline,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onErrorContainer,
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_weather_no_web_search_warning),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                        )
-                    }
-                }
-            }
-
             if (showNameInput || showPromptInput || showLocationInput || showAliasInput) {
                 CustomToolInputsCard(
                     showNameInput = showNameInput,
@@ -244,7 +199,7 @@ fun CustomToolEditorScreen(
                 )
             }
 
-            ModelFeatureSettingsCard(
+            if (showModelSettings) ModelFeatureSettingsCard(
                 modifier = Modifier.fillMaxWidth(),
                 selectedModelId = selectedModelId,
                 selectedProviderId = selectedProviderInput,
@@ -273,10 +228,9 @@ fun CustomToolEditorScreen(
                 },
                 showThinkingCheckbox = showThinkingToggle,
                 groundingCheckboxEnabled = !webSearchAlwaysEnabled,
-                tavilyKeyState = tavilyKeyState,
             )
 
-            if (supportsAdvancedPayload) {
+            if (showModelSettings && supportsAdvancedPayload) {
                 AdvancedPayloadSettingsSection(
                     payload = advancedPayloadInput,
                     enabled = advancedPayloadEnabled,

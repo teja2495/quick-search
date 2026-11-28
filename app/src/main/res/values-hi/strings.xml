@@ -1121,7 +1121,6 @@
     <string name="weather_location_hint">उदाहरण: नई दिल्ली</string>
     <string name="weather_error_location_required">स्थान दर्ज करें या सेटिंग में डिफ़ॉल्ट स्थान सेट करें</string>
     <string name="get_weather">मौसम देखें</string>
-    <string name="weather_in_location">%1$s का मौसम</string>
     <string name="weather_temperature_unit_label">तापमान इकाई</string>
     <string name="weather_temperature_unit_celsius">सेल्सियस (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">फ़ारेनहाइट (°F)</string>
@@ -1464,7 +1463,6 @@
     <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
     <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
     <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
-    <string name="settings_weather_no_web_search_warning">मौसम के लिए वेब परिणाम ज़रूरी हैं। वेब सर्च सपोर्ट करने वाला मॉडल चुनें, या API Key Setup में Tavily API की जोड़ें।</string>
     <string name="tavily_search_failed_toast">Tavily वेब सर्च विफल रहा। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
     <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
     <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>

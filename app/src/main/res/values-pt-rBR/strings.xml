@@ -1121,7 +1121,6 @@
     <string name="weather_location_hint">Exemplo: São Paulo</string>
     <string name="weather_error_location_required">Informe um local ou configure um local padrão nas Configurações</string>
     <string name="get_weather">Ver clima</string>
-    <string name="weather_in_location">Clima em %1$s</string>
     <string name="weather_temperature_unit_label">Unidade de temperatura</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1464,7 +1463,6 @@
     <string name="settings_tavily_mode_when_unsupported">Como alternativa</string>
     <string name="settings_tavily_mode_always_desc">Usado para pesquisa na web com todos os modelos.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usado apenas quando o modelo selecionado não consegue pesquisar na web.</string>
-    <string name="settings_weather_no_web_search_warning">Clima precisa de resultados da web. Escolha um modelo que ofereça pesquisa na web ou adicione uma chave de API do Tavily em Configuração da chave de API.</string>
     <string name="tavily_search_failed_toast">A pesquisa na web do Tavily falhou. Respondendo sem resultados da web.</string>
     <string name="search_hint_reminders">Pesquisar lembretes…</string>
     <string name="search_hint_bookmarks">Buscar favoritos…</string>

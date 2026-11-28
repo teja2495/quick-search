@@ -1042,7 +1042,6 @@
     <string name="settings_tavily_mode_when_unsupported">As fallback</string>
     <string name="settings_tavily_mode_always_desc">Used for web search with every model.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Used only when the selected model can’t search the web.</string>
-    <string name="settings_weather_no_web_search_warning">Weather needs web results. Pick a model that supports web search, or add a Tavily API key under API Key Setup.</string>
     <string name="tavily_search_failed_toast">Tavily web search failed. Answering without web results.</string>
     <string name="settings_gemini_api_key_reset">Reset Key</string>
     <string name="settings_gemini_api_key_saving">Saving...</string>
@@ -1166,7 +1165,6 @@
     <string name="weather_location_hint">Example: New York, NY</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
     <string name="get_weather">Get weather</string>
-    <string name="weather_in_location">Weather in %1$s</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1576,4 +1574,62 @@
     <string name="settings_reminders_filter_past">Past</string>
     <string name="settings_reminders_filter_future">Future</string>
     <string name="reminders_home_card_dismiss_for_now">Dismiss for now</string>
+
+    <!-- ============================================================================
+         Weather Card (English only, not translated)
+         ============================================================================ -->
+    <string name="weather_condition_clear" translatable="false">Clear</string>
+    <string name="weather_condition_mainly_clear" translatable="false">Mostly clear</string>
+    <string name="weather_condition_partly_cloudy" translatable="false">Partly cloudy</string>
+    <string name="weather_condition_overcast" translatable="false">Cloudy</string>
+    <string name="weather_condition_fog" translatable="false">Fog</string>
+    <string name="weather_condition_drizzle" translatable="false">Drizzle</string>
+    <string name="weather_condition_freezing_drizzle" translatable="false">Icy drizzle</string>
+    <string name="weather_condition_light_rain" translatable="false">Light rain</string>
+    <string name="weather_condition_rain" translatable="false">Rain</string>
+    <string name="weather_condition_heavy_rain" translatable="false">Heavy rain</string>
+    <string name="weather_condition_freezing_rain" translatable="false">Icy rain</string>
+    <string name="weather_condition_light_snow" translatable="false">Light snow</string>
+    <string name="weather_condition_snow" translatable="false">Snow</string>
+    <string name="weather_condition_heavy_snow" translatable="false">Heavy snow</string>
+    <string name="weather_condition_rain_showers" translatable="false">Rain showers</string>
+    <string name="weather_condition_heavy_rain_showers" translatable="false">Heavy rain showers</string>
+    <string name="weather_condition_snow_showers" translatable="false">Snow showers</string>
+    <string name="weather_condition_thunderstorm" translatable="false">Thunderstorm</string>
+    <string name="weather_condition_thunderstorm_hail" translatable="false">Thunderstorm with hail</string>
+    <string name="weather_feels_like" translatable="false">Feels like %1$s</string>
+    <string name="weather_precipitation_chance" translatable="false">Chance of rain %1$s</string>
+    <string name="weather_high" translatable="false">High %1$s</string>
+    <string name="weather_low" translatable="false">Low %1$s</string>
+    <string name="weather_outlook_rain_starts" translatable="false">Rain likely at %1$s</string>
+    <string name="weather_outlook_snow_starts" translatable="false">Snow likely at %1$s</string>
+    <string name="weather_outlook_storm_starts" translatable="false">Thunderstorm likely at %1$s</string>
+    <string name="weather_outlook_rain_stops" translatable="false">Rain stops at %1$s</string>
+    <string name="weather_outlook_snow_stops" translatable="false">Snow stops at %1$s</string>
+    <string name="weather_outlook_storm_stops" translatable="false">Thunderstorm stops at %1$s</string>
+    <string name="weather_outlook_rain_continues" translatable="false">Rain for the next few hours</string>
+    <string name="weather_outlook_snow_continues" translatable="false">Snow for the next few hours</string>
+    <string name="weather_outlook_storm_continues" translatable="false">Thunderstorm for the next few hours</string>
+    <string name="weather_outlook_wind" translatable="false">Windy from %1$s</string>
+    <string name="weather_outlook_clouds" translatable="false">Cloudy from %1$s</string>
+    <string name="weather_outlook_clearing" translatable="false">Clear from %1$s</string>
+    <string name="weather_alert_chance" translatable="false">%1$s · %2$s</string>
+    <string name="weather_alert_gusts" translatable="false">Wind up to %1$s</string>
+    <string name="weather_alert_freezing" translatable="false">Very cold, low %1$s</string>
+    <string name="weather_alert_heat" translatable="false">Very hot, high %1$s</string>
+    <string name="weather_alert_fog" translatable="false">Fog at %1$s</string>
+    <plurals name="weather_next_days" translatable="false">
+        <item quantity="one">Next %1$d day</item>
+        <item quantity="other">Next %1$d days</item>
+    </plurals>
+    <string name="weather_location_not_found" translatable="false">Couldn\'t find %1$s. Add the state or country, like Austin, TX.</string>
+    <string name="weather_unavailable" translatable="false">Weather is not available right now. Try again later.</string>
+    <string name="weather_get_for_location" translatable="false">Get weather for %1$s</string>
+    <string name="weather_attribution" translatable="false">Open-Meteo.com</string>
+    <string name="weather_temperature_degrees" translatable="false">%1$s°</string>
+    <string name="weather_temperature_range" translatable="false">%1$s / %2$s</string>
+    <string name="weather_wind_speed_kmh" translatable="false">%1$s km/h</string>
+    <string name="weather_wind_speed_mph" translatable="false">%1$s mph</string>
+    <string name="weather_wind_speed_ms" translatable="false">%1$s m/s</string>
+    <string name="weather_wind_speed_knots" translatable="false">%1$s kn</string>
 </resources>

@@ -1163,7 +1163,6 @@ www.google.com/search?q={{query}}</string>
     <string name="weather_location_hint">Voorbeeld: Amsterdam</string>
     <string name="weather_error_location_required">Voer een locatie in of stel een standaardlocatie in via Instellingen</string>
     <string name="get_weather">Weer ophalen</string>
-    <string name="weather_in_location">Weer in %1$s</string>
     <string name="weather_temperature_unit_label">Temperatuureenheid</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
@@ -1519,7 +1518,6 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="settings_tavily_mode_when_unsupported">Als terugval</string>
     <string name="settings_tavily_mode_always_desc">Wordt bij elk model gebruikt voor zoeken op het web.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Wordt alleen gebruikt als het gekozen model niet op het web kan zoeken.</string>
-    <string name="settings_weather_no_web_search_warning">Weer heeft webresultaten nodig. Kies een model dat webzoekfunctie ondersteunt of voeg een Tavily-API-sleutel toe bij API-sleutel instellen.</string>
     <string name="tavily_search_failed_toast">Tavily-webzoekopdracht mislukt. Antwoord zonder webresultaten.</string>
     <string name="search_hint_reminders">Herinneringen zoeken…</string>
     <string name="search_hint_bookmarks">Bladwijzers zoeken…</string>

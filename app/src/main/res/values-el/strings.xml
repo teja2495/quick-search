@@ -1121,7 +1121,6 @@
     <string name="weather_location_hint">Παράδειγμα: Αθήνα</string>
     <string name="weather_error_location_required">Εισαγάγετε μια τοποθεσία ή ορίστε μια προεπιλεγμένη στις Ρυθμίσεις</string>
     <string name="get_weather">Λήψη καιρού</string>
-    <string name="weather_in_location">Καιρός στην τοποθεσία %1$s</string>
     <string name="weather_temperature_unit_label">Μονάδα θερμοκρασίας</string>
     <string name="weather_temperature_unit_celsius">Κελσίου (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Φαρενάιτ (°F)</string>
@@ -1464,7 +1463,6 @@
     <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
     <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
-    <string name="settings_weather_no_web_search_warning">Ο Καιρός χρειάζεται αποτελέσματα ιστού. Επίλεξε μοντέλο που υποστηρίζει αναζήτηση ιστού ή πρόσθεσε κλειδί API Tavily στη Ρύθμιση κλειδιού API.</string>
     <string name="tavily_search_failed_toast">Η αναζήτηση ιστού Tavily απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
     <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
     <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>
