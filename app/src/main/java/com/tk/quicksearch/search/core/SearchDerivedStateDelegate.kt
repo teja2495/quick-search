@@ -335,9 +335,8 @@ internal class SearchDerivedStateDelegate(
     }
 
     fun refreshSecondarySearches() {
-        val query = resultsStateProvider().query
-        if (query.isNotBlank()) {
-            secondarySearchOrchestrator.performSecondarySearches(query)
+        if (resultsStateProvider().query.isNotBlank()) {
+            secondarySearchOrchestrator.refreshCurrentSearch()
         }
     }
 

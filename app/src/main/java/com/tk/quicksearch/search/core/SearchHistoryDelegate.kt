@@ -176,7 +176,9 @@ internal class SearchHistoryDelegate(
 
     fun setAliasFileTypeFilter(fileType: FileType?) {
         aliasFileTypeFilter = fileType
-        updateResultsState { it.copy(aliasFileTypeFilter = fileType) }
+        updateResultsState {
+            it.copy(aliasFileTypeFilter = fileType, fileResults = emptyList())
+        }
         refreshAliasRecentItems(SearchSection.FILES)
     }
 

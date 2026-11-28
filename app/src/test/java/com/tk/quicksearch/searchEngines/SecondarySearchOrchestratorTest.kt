@@ -199,6 +199,44 @@ class SecondarySearchOrchestratorTest {
         assertEquals(listOf("remind"), harness.state.reminderResults.map { it.title })
     }
 
+    @Test
+    fun `changing a Files alias chip reruns the same query with the new scope after a miss`() = runTest {
+        val allFileTypes = setOf(FileType.DOCUMENTS, FileType.PICTURES)
+        val harness =
+            Harness(
+                scope = this,
+                disabledSections = allSecondarySections,
+                initialState = SearchUiState(
+                    query = "report",
+                    detectedAliasSearchSection = SearchSection.FILES,
+                    hasFilePermission = true,
+                    enabledFileTypes = allFileTypes,
+                    showFolders = true,
+                ),
+            )
+
+        harness.refreshCurrentSearch()
+        advanceUntilIdle()
+        harness.state = harness.state.copy(aliasFileTypeFilter = FileType.DOCUMENTS)
+        harness.refreshCurrentSearch()
+        advanceUntilIdle()
+        harness.state = harness.state.copy(aliasFileTypeFilter = null)
+        harness.refreshCurrentSearch()
+        advanceUntilIdle()
+
+        assertEquals(listOf("report", "report", "report"), harness.dataSource.queries)
+        assertEquals(List(3) { SearchSection.FILES }, harness.dataSource.aliasSections)
+        assertEquals(
+            listOf(allFileTypes, setOf(FileType.DOCUMENTS), allFileTypes),
+            harness.dataSource.fileTypeFilters,
+        )
+        assertEquals(listOf(true, false, true), harness.dataSource.folderVisibility)
+        assertEquals(
+            List(3) { setOf(SearchSection.FILES) },
+            harness.dataSource.configs.map { configs -> configs.filterValues { it.shouldSearch }.keys },
+        )
+    }
+
     private class Harness(
         scope: TestScope,
         disabledSections: Set<SearchSection> = emptySet(),
@@ -226,6 +264,8 @@ class SecondarySearchOrchestratorTest {
             orchestrator.performSecondarySearches(query)
         }
 
+        fun refreshCurrentSearch() = orchestrator.refreshCurrentSearch()
+
         fun refresh(sections: Set<SearchSection>) {
             orchestrator.refreshSections(state.query, sections)
         }
@@ -236,6 +276,9 @@ class SecondarySearchOrchestratorTest {
     ) : SecondarySearchDataSource {
         val queries = mutableListOf<String>()
         val configs = mutableListOf<Map<SearchSection, UnifiedSectionSearchConfig>>()
+        val aliasSections = mutableListOf<SearchSection?>()
+        val fileTypeFilters = mutableListOf<Set<FileType>>()
+        val folderVisibility = mutableListOf<Boolean>()
 
         override suspend fun performSearch(
             query: String,
@@ -252,6 +295,9 @@ class SecondarySearchOrchestratorTest {
         ): UnifiedSearchResults {
             queries += query
             configs += sectionSearchConfig
+            aliasSections += aliasSection
+            fileTypeFilters += enabledFileTypes
+            folderVisibility += showFolders
             val results = responder(query)
             sectionSearchConfig.filterValues { it.shouldSearch }.keys.forEach { section ->
                 val result =
