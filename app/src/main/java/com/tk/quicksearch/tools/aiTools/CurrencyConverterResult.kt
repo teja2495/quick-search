@@ -54,11 +54,17 @@ fun CurrencyConverterResult(
                 null
             }
 
+    val freshness =
+            currencyConverterState.ratesFetchedAtMillis
+                    ?.takeIf { currencyConverterState.status == CurrencyConverterStatus.Success }
+                    ?.let { stringResource(R.string.currency_converter_updated, formatCurrencyFreshness(it)) }
+
     GeminiResultCard(
             showWallpaperBackground = showWallpaperBackground,
             showAttribution = false,
             usedModelId = null,
             copyText = copyText,
+            footerText = freshness,
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Column(
@@ -84,16 +90,6 @@ fun CurrencyConverterResult(
                                 } else {
                                     code.takeIf { it.isNotBlank() }
                                 }
-                        val updatedAt = currencyConverterState.ratesFetchedAtMillis
-                        val freshness =
-                                if (updatedAt != null) {
-                                    stringResource(
-                                            R.string.currency_converter_updated,
-                                            formatCurrencyFreshness(updatedAt),
-                                    )
-                                } else {
-                                    null
-                                }
                         Box(
                                 modifier = Modifier.fillMaxWidth().heightIn(min = CurrencyConverterMinHeight),
                         ) {
@@ -110,17 +106,6 @@ fun CurrencyConverterResult(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
-                            }
-                            if (freshness != null) {
-                                Text(
-                                        text = freshness,
-                                        modifier =
-                                                Modifier.fillMaxWidth()
-                                                        .align(Alignment.BottomCenter),
-                                        textAlign = TextAlign.Center,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = AppColors.ContentMutedAlpha),
-                                )
                             }
                         }
                     }

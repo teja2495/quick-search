@@ -39,32 +39,64 @@ class CurrencyConverterHandler(
 ) {
     private val preferences = context.getSharedPreferences(RATES_PREFERENCES, Context.MODE_PRIVATE)
 
+    @Volatile private var memoryCachedRates: CachedRates? = null
+
     /** Fetches one complete EUR-based rate snapshot on demand, then reuses it for four hours. */
     suspend fun convert(confirmed: ConfirmedCurrencyQuery): Result<CurrencyConversionModelResult> =
             withCancellableHttp {
-                runCatching {
-                    val ratesSnapshot = loadRates()
-                    val sourceRate = ratesSnapshot.rates[confirmed.fromCurrency]
-                            ?: error(unsupportedCurrencyMessage(confirmed.fromCurrency))
-                    val targetRate = ratesSnapshot.rates[confirmed.toCurrency]
-                            ?: error(unsupportedCurrencyMessage(confirmed.toCurrency))
-                    val converted = confirmed.amount.toBigDecimal()
-                            .multiply(targetRate, CALCULATION_CONTEXT)
-                            .divide(sourceRate, CALCULATION_CONTEXT)
-                    CurrencyConversionModelResult(
-                            convertedAmount = converted.stripTrailingZeros().toPlainString(),
-                            targetCurrencyCode = confirmed.toCurrency,
-                            targetCurrencyName = currencyDisplayName(confirmed.toCurrency),
-                            sourceAmount = confirmed.amount,
-                            sourceCurrencyCode = confirmed.fromCurrency,
-                            ratesFetchedAtMillis = ratesSnapshot.fetchedAtMillis,
-                    )
-                }
+                runCatching { convertWith(loadRates(), confirmed) }
             }
 
+    /**
+     * Converts using the stored snapshot only, without touching the network. Returns null when no
+     * fresh snapshot exists or a currency isn't in it, so the caller falls back to [convert].
+     */
+    fun convertWithFreshCachedRates(confirmed: ConfirmedCurrencyQuery): CurrencyConversionModelResult? =
+            convertWithSnapshot(freshCachedRates(), confirmed)
+
+    /** Same as [convertWithFreshCachedRates] but never reads disk, so it's safe on the main thread. */
+    fun convertWithFreshMemoryRates(confirmed: ConfirmedCurrencyQuery): CurrencyConversionModelResult? =
+            convertWithSnapshot(memoryCachedRates?.takeIf { it.isFresh() }, confirmed)
+
+    private fun convertWithSnapshot(
+            ratesSnapshot: CachedRates?,
+            confirmed: ConfirmedCurrencyQuery,
+    ): CurrencyConversionModelResult? {
+        if (ratesSnapshot == null) return null
+        if (confirmed.fromCurrency !in ratesSnapshot.rates || confirmed.toCurrency !in ratesSnapshot.rates) {
+            return null
+        }
+        return runCatching { convertWith(ratesSnapshot, confirmed) }.getOrNull()
+    }
+
+    private fun convertWith(
+            ratesSnapshot: CachedRates,
+            confirmed: ConfirmedCurrencyQuery,
+    ): CurrencyConversionModelResult {
+        val sourceRate = ratesSnapshot.rates[confirmed.fromCurrency]
+                ?: error(unsupportedCurrencyMessage(confirmed.fromCurrency))
+        val targetRate = ratesSnapshot.rates[confirmed.toCurrency]
+                ?: error(unsupportedCurrencyMessage(confirmed.toCurrency))
+        val converted = confirmed.amount.toBigDecimal()
+                .multiply(targetRate, CALCULATION_CONTEXT)
+                .divide(sourceRate, CALCULATION_CONTEXT)
+        return CurrencyConversionModelResult(
+                convertedAmount = converted.stripTrailingZeros().toPlainString(),
+                targetCurrencyCode = confirmed.toCurrency,
+                targetCurrencyName = currencyDisplayName(confirmed.toCurrency),
+                sourceAmount = confirmed.amount,
+                sourceCurrencyCode = confirmed.fromCurrency,
+                ratesFetchedAtMillis = ratesSnapshot.fetchedAtMillis,
+        )
+    }
+
+    private fun freshCachedRates(): CachedRates? {
+        val cached = memoryCachedRates ?: readCachedRates()?.also { memoryCachedRates = it }
+        return cached?.takeIf { it.isFresh() }
+    }
+
     private suspend fun loadRates(): CachedRates {
-        readCachedRates()?.takeIf { it.fetchedAtMillis + CACHE_DURATION_MS > System.currentTimeMillis() }
-                ?.let { return it }
+        freshCachedRates()?.let { return it }
         val rates = fetchRates()
         currentCoroutineContext().ensureActive()
         return saveRates(rates)
@@ -156,7 +188,7 @@ class CurrencyConverterHandler(
                 .remove(LEGACY_RATES_JSON_KEY)
                 .remove(LEGACY_RATES_FETCHED_AT_KEY)
                 .apply()
-        return CachedRates(fetchedAtMillis, rates)
+        return CachedRates(fetchedAtMillis, rates).also { memoryCachedRates = it }
     }
 
     private fun unsupportedCurrencyMessage(code: String): String =
@@ -168,7 +200,9 @@ class CurrencyConverterHandler(
     private data class CachedRates(
             val fetchedAtMillis: Long,
             val rates: Map<String, BigDecimal>,
-    )
+    ) {
+        fun isFresh(): Boolean = fetchedAtMillis + CACHE_DURATION_MS > System.currentTimeMillis()
+    }
 }
 
 data class CurrencyConversionModelResult(

@@ -6,6 +6,7 @@ import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.tools.aiTools.ConfirmedDictionaryQuery
 import com.tk.quicksearch.tools.aiTools.CurrencyConversionIntentParser
 import com.tk.quicksearch.tools.aiTools.CurrencyConverterHandler
+import com.tk.quicksearch.tools.aiTools.CurrencyConversionModelResult
 import com.tk.quicksearch.tools.aiTools.DictionaryHandler
 import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
 import com.tk.quicksearch.tools.aiTools.WorldClockHandler
@@ -96,7 +97,6 @@ internal class SearchToolCoordinator(
 
     fun scheduleCurrencyConversion(trimmedQuery: String, showingTool: Boolean) {
         currencyConversionJob?.cancel()
-        if (currentResultsProvider().currencyConverterState.status == CurrencyConverterStatus.Idle) return
         val aliasState = toolAliasStateProvider()
         val lockedCurrencyConverterAlias = aliasState.lockedCurrencyConverterAlias
         if (!userPreferences.isCurrencyConverterEnabled() && !lockedCurrencyConverterAlias) {
@@ -135,6 +135,43 @@ internal class SearchToolCoordinator(
             }
             return
         }
+        if (currentResultsProvider().currencyConverterState.status == CurrencyConverterStatus.Idle) {
+            showCachedCurrencyConversion(trimmedQuery)
+        }
+    }
+
+    /**
+     * The conversion for [trimmedQuery] from rates already in memory, or null. The query coordinator
+     * publishes it in the same state update as the new query: a separate later update leaves one
+     * frame with the query but no result, which reserves the "Get Currency Value" slot and makes
+     * the search bar jump.
+     */
+    fun cachedCurrencyConversionState(trimmedQuery: String, showingTool: Boolean): CurrencyConverterState? {
+        if (showingTool || trimmedQuery.isBlank()) return null
+        val lockedAlias = toolAliasStateProvider().lockedCurrencyConverterAlias
+        if (!userPreferences.isCurrencyConverterEnabled() && !lockedAlias) return null
+        if (!lockedAlias && !CurrencyConversionIntentParser.isCandidate(trimmedQuery)) return null
+        val confirmed = CurrencyConversionIntentParser.parseConfirmed(trimmedQuery) ?: return null
+        return currencyConverterHandler.convertWithFreshMemoryRates(confirmed)?.toSuccessState(trimmedQuery)
+    }
+
+    /** Shows the answer without the "Get Currency Value" tap when fresh rates are stored on disk. */
+    private fun showCachedCurrencyConversion(trimmedQuery: String) {
+        val confirmed = CurrencyConversionIntentParser.parseConfirmed(trimmedQuery) ?: return
+        val version = ++currencyConversionQueryVersion
+        currencyConversionJob =
+            scope.launch(workerDispatcher) {
+                val cached = currencyConverterHandler.convertWithFreshCachedRates(confirmed) ?: return@launch
+                if (version != currencyConversionQueryVersion) return@launch
+                if (currentQueryProvider().trim() != trimmedQuery) return@launch
+                updateResultsState { s ->
+                    if (s.currencyConverterState.status != CurrencyConverterStatus.Idle) {
+                        s
+                    } else {
+                        s.copy(currencyConverterState = cached.toSuccessState(trimmedQuery))
+                    }
+                }
+            }
     }
 
     fun executeCurrencyConversion() {
@@ -173,19 +210,7 @@ internal class SearchToolCoordinator(
                 apiResult.fold(
                     onSuccess = { parsed ->
                         updateResultsState { s ->
-                            s.copy(
-                                currencyConverterState =
-                                    CurrencyConverterState(
-                                        status = CurrencyConverterStatus.Success,
-                                        convertedAmount = parsed.convertedAmount,
-                                        targetCurrencyCode = parsed.targetCurrencyCode,
-                                        targetCurrencyName = parsed.targetCurrencyName,
-                                        sourceAmount = parsed.sourceAmount,
-                                        sourceCurrencyCode = parsed.sourceCurrencyCode,
-                                        ratesFetchedAtMillis = parsed.ratesFetchedAtMillis,
-                                        activeQuery = trimmedQuery,
-                                    ),
-                            )
+                            s.copy(currencyConverterState = parsed.toSuccessState(trimmedQuery))
                         }
                     },
                     onFailure = { e ->
@@ -538,3 +563,15 @@ internal class SearchToolCoordinator(
             }
     }
 }
+
+private fun CurrencyConversionModelResult.toSuccessState(activeQuery: String): CurrencyConverterState =
+    CurrencyConverterState(
+        status = CurrencyConverterStatus.Success,
+        convertedAmount = convertedAmount,
+        targetCurrencyCode = targetCurrencyCode,
+        targetCurrencyName = targetCurrencyName,
+        sourceAmount = sourceAmount,
+        sourceCurrencyCode = sourceCurrencyCode,
+        ratesFetchedAtMillis = ratesFetchedAtMillis,
+        activeQuery = activeQuery,
+    )

@@ -55,6 +55,7 @@ internal fun GeminiResultCard(
         onOpenAiSearchConfigure: () -> Unit = {},
         copyText: String? = null,
         toolAttribution: ToolAttribution? = null,
+        footerText: String? = null,
         content: @Composable () -> Unit,
 ) {
     ColumnWithContent(
@@ -68,6 +69,7 @@ internal fun GeminiResultCard(
             onOpenAiSearchConfigure = onOpenAiSearchConfigure,
             copyText = copyText,
             toolAttribution = toolAttribution,
+            footerText = footerText,
     )
 }
 
@@ -89,6 +91,7 @@ private fun ColumnWithContent(
         onOpenAiSearchConfigure: () -> Unit,
         copyText: String?,
         toolAttribution: ToolAttribution?,
+        footerText: String?,
 ) {
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current
@@ -117,13 +120,20 @@ private fun ColumnWithContent(
     ) {
         content()
         val copyAnswer = copyText?.takeIf { it.isNotBlank() }
-        if (toolAttribution != null || showAttribution || copyAnswer != null) {
+        val footerLabel = footerText?.takeIf { it.isNotBlank() }
+        if (toolAttribution != null || showAttribution || footerLabel != null || copyAnswer != null) {
             // Pins the footer to the card's bottom edge when the answer is shorter than the minimum height.
             Spacer(modifier = Modifier.weight(1f))
             InformationCardFooter(
                     source = {
                         if (toolAttribution != null) {
                             ToolAttributionRow(icon = toolAttribution.icon, titleRes = toolAttribution.titleRes)
+                        } else if (footerLabel != null) {
+                            Text(
+                                    text = footerLabel,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = informationAttributionContentColor(),
+                            )
                         } else if (showAttribution) {
                             AiProviderAttributionRow(
                                     usedModelId = usedModelId,
