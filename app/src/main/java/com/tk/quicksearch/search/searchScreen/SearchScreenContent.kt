@@ -166,6 +166,7 @@ internal fun SearchScreenContent(
         onContactActionTrigger: (Long, com.tk.quicksearch.search.contacts.models.ContactCardAction) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val density = LocalDensity.current
     val isPhysicalKeyboardConnected = rememberPhysicalKeyboardConnected()
@@ -724,7 +725,7 @@ internal fun SearchScreenContent(
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,
-                            context,
+                            context, view,
                             { action, target -> onGestureAliasTarget(action, target) },
                             onCloseQuickSearch,
                         )

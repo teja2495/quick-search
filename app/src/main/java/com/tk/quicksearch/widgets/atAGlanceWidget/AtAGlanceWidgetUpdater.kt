@@ -28,6 +28,8 @@ import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.ACTION_WIFI_AP_STATE_CHANGED
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.CaptivePortalWifiCallback
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.registerWifiNetworkCallback
+import com.tk.quicksearch.widgets.utils.BuiltInWidget
+import com.tk.quicksearch.widgets.utils.refreshBuiltInWidget
 import com.tk.quicksearch.widgets.utils.refreshWidget
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
@@ -90,6 +92,11 @@ internal object AtAGlanceWidgetUpdater {
      */
     suspend fun refreshNow(context: Context) {
         refreshMutex.withLock { refreshChanged(context.applicationContext) }
+    }
+
+    /** Redraws every placed widget, taking its turn with the live updates' draws. */
+    suspend fun refreshAll(context: Context) {
+        refreshMutex.withLock { refreshBuiltInWidget(context.applicationContext, BuiltInWidget.AT_A_GLANCE) }
     }
 
     /** Starts watching and redraws, for callers that change what the rows show while no widget is drawing. */

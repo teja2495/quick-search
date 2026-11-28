@@ -178,7 +178,9 @@ internal fun AllAppsDrawer(
             )
         }
         sortedApps = sorted to order
-        if (orderChanged) gridState.scrollToItem(0)
+        // requestScrollToItem applies on the measure that lays out the new order and skips key
+        // tracking; scrollToItem would let the grid follow the old top app to its new position.
+        if (orderChanged) gridState.requestScrollToItem(0)
         // Always finish visible, even when a cancelled run left the grid faded out.
         gridReveal.animateTo(
                 1f,

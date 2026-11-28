@@ -14,6 +14,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import com.tk.quicksearch.R
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -103,7 +104,7 @@ fun launcherWidgetContentScale(
 private const val ONE_UI_RESIZE_RATIO_OPTION = "hsResizeRatio"
 
 /** Redraws placed At a Glance widgets, e.g. when a notification, device state or reminder changes. */
-suspend fun refreshAtAGlanceWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.AT_A_GLANCE)
+suspend fun refreshAtAGlanceWidgets(context: Context) = AtAGlanceWidgetUpdater.refreshAll(context)
 
 /** Fire-and-forget [refreshNoteWidgets] for callers outside a coroutine. */
 fun requestNoteWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.NOTE)

@@ -26,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -124,7 +125,9 @@ class PageSwipeController internal constructor(
         if (destination == settled) return
         direction = directionOverride ?: if (destination.ordinal > settled.ordinal) 1 else -1
         target = destination
-        settle(toTarget = true, velocity = 0f, spec = navigationTween)
+        // The new page is composed on the next frame. Its first composition can be slow (cold start),
+        // and a clock started now would skip most of the slide, so start it after that frame.
+        settle(toTarget = true, velocity = 0f, spec = navigationTween, afterTargetComposed = true)
     }
 
     /** Starts a finger-tracked reveal of [page]; [fingerDirection] is +1 for a drag to the right. */
@@ -165,11 +168,13 @@ class PageSwipeController internal constructor(
         toTarget: Boolean,
         velocity: Float,
         spec: AnimationSpec<Float>,
+        afterTargetComposed: Boolean = false,
     ) {
         animationJob?.cancel()
         headingToTarget = toTarget
         animationJob =
             scope.launch {
+                if (afterTargetComposed) withFrameNanos { }
                 animate(
                     initialValue = progress,
                     targetValue = if (toTarget) 1f else 0f,

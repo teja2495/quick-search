@@ -13,6 +13,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+/** Well inside the shortest (foreground) broadcast timeout of 10 seconds. */
+internal const val BROADCAST_REFRESH_BUDGET_MILLIS = 8_000L
 
 private val atAGlanceRefreshScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -42,7 +46,8 @@ class AtAGlanceWidgetReceiver : GlanceAppWidgetReceiver() {
                 val appContext = context.applicationContext
                 atAGlanceRefreshScope.launch {
                     try {
-                        runCatching { refreshAtAGlanceWidgets(appContext) }
+                        // A draw stuck behind another one must not hold the broadcast open into an ANR.
+                        runCatching { withTimeoutOrNull(BROADCAST_REFRESH_BUDGET_MILLIS) { refreshAtAGlanceWidgets(appContext) } }
                     } finally {
                         pendingResult.finish()
                     }

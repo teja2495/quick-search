@@ -63,6 +63,8 @@ import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.widgets.customButtonsWidget.WidgetActionActivity
 import com.tk.quicksearch.app.startup.StartupTrace
+import com.tk.quicksearch.shared.util.hapticGestureTriggered
+import androidx.compose.ui.platform.LocalView
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -98,25 +100,32 @@ internal fun rememberSearchScreenSwipeActions(
     hasQuery: Boolean = false,
 ): SearchScreenSwipeActions {
     val context = LocalContext.current
+    val view = LocalView.current
     val allAppsDrawer = LocalAllAppsDrawerController.current
     val onLauncherSwipeUp: () -> Unit = {
         when {
             isGestureBlocked() -> Unit
             swipeUpAction == SwipeGestureAction.OPEN_KEYBOARD && !isImeVisible -> {
+                hapticGestureTriggered(view)
                 searchFocusRequester.requestFocus()
                 keyboardController?.show()
             }
             swipeUpAction == SwipeGestureAction.CLOSE_KEYBOARD_OR_NOTIFICATIONS && isImeVisible -> {
+                hapticGestureTriggered(view)
                 keyboardController?.hide()
             }
             hasQuery -> Unit
             swipeUpAction == SwipeGestureAction.SEARCH_ENGINE || swipeUpAction == SwipeGestureAction.TOOL ->
-                swipeUpAliasTarget?.let { onGestureAliasTarget(swipeUpAction, it) }
+                swipeUpAliasTarget?.let {
+                    hapticGestureTriggered(view)
+                    onGestureAliasTarget(swipeUpAction, it)
+                }
             else ->
                 homeSwipeUpAction.performHomeGesture(
                     homeSwipeUpCustomActionJson,
                     homeSwipeUpAliasTarget,
                     context,
+                    view,
                     { action, target -> onGestureAliasTarget(action, target) },
                     onCloseQuickSearch,
                     allAppsDrawer::open,
@@ -127,20 +136,26 @@ internal fun rememberSearchScreenSwipeActions(
         when {
             isGestureBlocked() -> Unit
             swipeDownAction == SwipeGestureAction.OPEN_KEYBOARD && !isImeVisible -> {
+                hapticGestureTriggered(view)
                 searchFocusRequester.requestFocus()
                 keyboardController?.show()
             }
             swipeDownAction == SwipeGestureAction.CLOSE_KEYBOARD_OR_NOTIFICATIONS && isImeVisible -> {
+                hapticGestureTriggered(view)
                 keyboardController?.hide()
             }
             hasQuery -> Unit
             swipeDownAction == SwipeGestureAction.SEARCH_ENGINE || swipeDownAction == SwipeGestureAction.TOOL ->
-                swipeDownAliasTarget?.let { onGestureAliasTarget(swipeDownAction, it) }
+                swipeDownAliasTarget?.let {
+                    hapticGestureTriggered(view)
+                    onGestureAliasTarget(swipeDownAction, it)
+                }
             else ->
                 homeSwipeDownAction.performHomeGesture(
                     homeSwipeDownCustomActionJson,
                     homeSwipeDownAliasTarget,
                     context,
+                    view,
                     { action, target -> onGestureAliasTarget(action, target) },
                     onCloseQuickSearch,
                     allAppsDrawer::open,
@@ -200,10 +215,25 @@ internal fun HomeSwipeGestureAction.performHomeGesture(
     actionJson: String?,
     aliasTarget: String?,
     context: android.content.Context,
+    view: android.view.View,
     onAliasTarget: (HomeSwipeGestureAction, String) -> Unit,
     onCloseQuickSearch: () -> Unit,
     onOpenAllApps: () -> Unit = {},
 ) {
+    val runsHere =
+        when (this) {
+            HomeSwipeGestureAction.SEARCH_ENGINE,
+            HomeSwipeGestureAction.TOOL -> aliasTarget != null
+            HomeSwipeGestureAction.CUSTOM -> actionJson != null
+            HomeSwipeGestureAction.OPEN_QUICK_SEARCH,
+            HomeSwipeGestureAction.PINNED_GLANCE,
+            HomeSwipeGestureAction.WIDGETS_PANEL,
+            HomeSwipeGestureAction.PLAY_PAUSE_MEDIA,
+            HomeSwipeGestureAction.NONE,
+            -> false
+            else -> true
+        }
+    if (runsHere) hapticGestureTriggered(view)
     when (this) {
         HomeSwipeGestureAction.CLOSE_QUICK_SEARCH -> onCloseQuickSearch()
         HomeSwipeGestureAction.LOCK_SCREEN -> LockScreenAccessibilityService.lockScreen(context)

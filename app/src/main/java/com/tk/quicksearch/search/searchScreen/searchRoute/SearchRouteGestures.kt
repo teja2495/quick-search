@@ -29,6 +29,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalView
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.util.hapticGestureThreshold
+import com.tk.quicksearch.shared.util.hapticGestureTriggered
 import com.tk.quicksearch.app.navigation.LocalPageSwipeController
 import com.tk.quicksearch.app.navigation.RootDestination
 import com.tk.quicksearch.app.navigation.detectPageSwipe
@@ -236,6 +237,7 @@ internal fun rememberRouteGestures(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+    val view = LocalView.current
     val closeQuickSearch: () -> Unit = {
         if (!isDefaultLauncher) {
             if (isOverlayPresentation) onOverlayDismissRequest?.invoke() else onCloseAppRequest?.invoke()
@@ -247,10 +249,17 @@ internal fun rememberRouteGestures(
                 if (isDefaultLauncher) {
                     when {
                         !isLauncherSwipeRightEnabled -> Unit
-                        swipeActions[0] == SwipeGestureAction.ALL_APPS -> allAppsDrawer.open()
+                        swipeActions[0] == SwipeGestureAction.ALL_APPS -> {
+                            hapticGestureTriggered(view)
+                            allAppsDrawer.open()
+                        }
                         else -> onOpenWidgetsPanelFromSwipe?.invoke()
                     }
                 } else {
+                    // Widgets panel and Settings slide in under the finger and already tick at the threshold.
+                    if (swipeActions[0].triggersHapticOnHorizontalSwipe(swipeAliasTargets[0], customSwipeActions[0])) {
+                        hapticGestureTriggered(view)
+                    }
                     when (swipeActions[0]) {
                         SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
                         SwipeGestureAction.WIDGETS_PANEL -> onOpenWidgetsPanelFromSwipe?.invoke()
@@ -267,6 +276,10 @@ internal fun rememberRouteGestures(
                 }
             }
             HomeHorizontalSwipe.LEFT -> {
+                // Widgets panel and Settings slide in under the finger and already tick at the threshold.
+                if (swipeActions[1].triggersHapticOnHorizontalSwipe(swipeAliasTargets[1], customSwipeActions[1])) {
+                    hapticGestureTriggered(view)
+                }
                 when (swipeActions[1]) {
                     SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
                     SwipeGestureAction.SETTINGS -> onSettingsClick()
@@ -288,6 +301,7 @@ internal fun rememberRouteGestures(
             gesture.customActionJson,
             gesture.aliasTarget,
             context,
+            view,
             { action, targetId ->
                 if (action == HomeSwipeGestureAction.SEARCH_ENGINE) {
                     viewModel.activateGestureSearchTarget(targetId)
@@ -310,7 +324,6 @@ internal fun rememberRouteGestures(
             onSwipeDown = { if (!homeWidgetEditGuard.isEditing) performTwoFingerSwipe(twoFingerSwipeDown) },
         )
     val pageSwipeController = LocalPageSwipeController.current
-    val view = LocalView.current
     val latestHomeSwipe by rememberUpdatedState(handleHomeHorizontalSwipe)
     val hasQuery by rememberUpdatedState(uiState.query.isNotBlank())
     // No page or two-finger swipes while a Home widget is in edit mode. Checked when the gesture
@@ -412,3 +425,18 @@ private fun UserAppPreferences.twoFingerSwipeDownGesture() =
         customActionFor(HomeGesture.TWO_FINGER_SWIPE_DOWN),
         aliasTargetFor(HomeGesture.TWO_FINGER_SWIPE_DOWN),
     )
+
+private fun SwipeGestureAction.triggersHapticOnHorizontalSwipe(
+    aliasTarget: String?,
+    customActionJson: String?,
+): Boolean =
+    when (this) {
+        SwipeGestureAction.CLOSE_QUICK_SEARCH,
+        SwipeGestureAction.ALL_APPS,
+        -> true
+        SwipeGestureAction.CUSTOM -> customActionJson != null
+        SwipeGestureAction.SEARCH_ENGINE,
+        SwipeGestureAction.TOOL,
+        -> aliasTarget != null
+        else -> false
+    }

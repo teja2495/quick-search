@@ -82,3 +82,8 @@ fun hapticGestureThreshold(
         },
     )
 }
+
+/** Feedback for a gesture (swipe, double tap, two-finger swipe) that just ran its action. */
+fun hapticGestureTriggered(view: View) {
+    performHapticFeedbackSafely(view, HapticFeedbackConstantsCompat.CONFIRM)
+}
