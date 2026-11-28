@@ -1116,7 +1116,7 @@
     <string name="dictionary_toggle_desc">Ejemplo: define serendipity</string>
     <string name="dictionary_toggle_title">Diccionario</string>
     <string name="weather_toggle_title">Clima</string>
-    <string name="weather_toggle_desc">El clima de hoy para la ubicación especificada</string>
+    <string name="weather_toggle_desc">El clima de la ubicación seleccionada</string>
     <string name="weather_location_label">Ubicación predeterminada</string>
     <string name="weather_location_hint">Ejemplo: Madrid</string>
     <string name="weather_error_location_required">Introduce una ubicación o configura una predeterminada en Ajustes</string>
@@ -1125,7 +1125,6 @@
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Obtener valor de divisa</string>
-    <string name="get_time">Obtener hora</string>
     <string name="search_in_dictionary">Buscar en el diccionario</string>
     <string name="unit_converter_category_angle">Ángulo</string>
     <string name="unit_converter_category_area">Área</string>
@@ -1142,7 +1141,6 @@
     <string name="unit_converter_enter_conversion_hint">Introduce una conversión (ej., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Conversor de unidades</string>
     <string name="unit_converter_invalid_or_unsupported_query">Conversión no válida o no compatible</string>
-    <string name="world_clock_error_not_recognized">No se pudo procesar la solicitud de hora. Inténtalo con una ciudad, país, zona horaria u hora específica.</string>
     <string name="world_clock_toggle_desc">Ejemplo: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Reloj mundial</string>
 

@@ -73,7 +73,6 @@ class AliasHandler(
                 FeatureAliasDefinition(
                     featureId = WORD_CLOCK_ALIAS_FEATURE_ID,
                     standaloneMode = StandaloneFeatureAliasMode.WORD_CLOCK,
-                    requiresLlmApiKey = true,
                 ),
                 FeatureAliasDefinition(
                     featureId = DICTIONARY_ALIAS_FEATURE_ID,

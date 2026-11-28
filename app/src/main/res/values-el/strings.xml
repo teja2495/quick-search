@@ -1116,7 +1116,7 @@
     <string name="dictionary_toggle_desc">Παράδειγμα: define serendipity</string>
     <string name="dictionary_toggle_title">Λεξικό</string>
     <string name="weather_toggle_title">Καιρός</string>
-    <string name="weather_toggle_desc">Ο σημερινός καιρός για την καθορισμένη τοποθεσία</string>
+    <string name="weather_toggle_desc">Καιρός για την επιλεγμένη τοποθεσία</string>
     <string name="weather_location_label">Προεπιλεγμένη τοποθεσία</string>
     <string name="weather_location_hint">Παράδειγμα: Αθήνα</string>
     <string name="weather_error_location_required">Εισαγάγετε μια τοποθεσία ή ορίστε μια προεπιλεγμένη στις Ρυθμίσεις</string>
@@ -1125,7 +1125,6 @@
     <string name="weather_temperature_unit_celsius">Κελσίου (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Φαρενάιτ (°F)</string>
     <string name="get_currency_value">Λήψη τιμής νομίσματος</string>
-    <string name="get_time">Λήψη ώρας</string>
     <string name="search_in_dictionary">Αναζήτηση στο λεξικό</string>
     <string name="unit_converter_category_angle">Γωνία</string>
     <string name="unit_converter_category_area">Εμβαδόν</string>
@@ -1142,7 +1141,6 @@
     <string name="unit_converter_enter_conversion_hint">Εισαγάγετε μια μετατροπή (π.χ., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Μετατροπέας μονάδων</string>
     <string name="unit_converter_invalid_or_unsupported_query">Μη έγκυρη ή μη υποστηριζόμενη μετατροπή</string>
-    <string name="world_clock_error_not_recognized">Δεν ήταν δυνατή η επίλυση αυτού του αιτήματος ώρας. Δοκιμάστε μια πόλη, χώρα, ζώνη ώρας ή συγκεκριμένη ώρα.</string>
     <string name="world_clock_toggle_desc">Παράδειγμα: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Παγκόσμιο ρολόι</string>
 

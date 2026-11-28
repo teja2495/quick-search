@@ -181,10 +181,7 @@ internal fun NonSectionLayoutItem(
                 if (showWorldClock) {
                     WorldClockResult(
                             worldClockState = state.worldClockState,
-                            llmProviderId = state.worldClockState.llmProviderId
-                                    ?: state.aiSearchLlmProviderId,
                             showWallpaperBackground = effectiveShowWallpaperBackground,
-                            onGeminiModelInfoClick = onGeminiModelInfoClick,
                     )
                 }
             }

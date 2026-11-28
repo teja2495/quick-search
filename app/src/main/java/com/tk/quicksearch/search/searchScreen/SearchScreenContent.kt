@@ -122,7 +122,7 @@ internal fun SearchScreenContent(
         onCurrencyConversionClick: () -> Unit = {},
         onDictionarySearchClick: () -> Unit = {},
         onWeatherSearchClick: () -> Unit = {},
-        onWorldClockSearchClick: () -> Unit = {},
+        onWorldClockSearchClick: () -> Boolean = { false },
         onQuickSearchHelpClick: () -> Unit = {},
         onCustomToolSearchClick: () -> Unit = {},
         onTaskerIntentClick: () -> Unit = {},
@@ -434,8 +434,6 @@ internal fun SearchScreenContent(
         showTaskerIntentCard = showTaskerIntentCard,
         taskerIntentName = activeTaskerIntent?.name,
         onTaskerIntentClick = onTaskerIntentClick,
-        showWorldClockSearchCard = showWorldClockSearchCard,
-        onWorldClockSearchClick = onWorldClockSearchClick,
     )
     val showOnlyToolActionInCompactSection =
             activeToolCardConfig != null &&

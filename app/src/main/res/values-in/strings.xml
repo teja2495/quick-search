@@ -1117,7 +1117,7 @@
     <string name="dictionary_toggle_desc">Contoh: define serendipity</string>
     <string name="dictionary_toggle_title">Kamus</string>
     <string name="weather_toggle_title">Cuaca</string>
-    <string name="weather_toggle_desc">Cuaca hari ini untuk lokasi yang ditentukan</string>
+    <string name="weather_toggle_desc">Cuaca untuk lokasi yang dipilih</string>
     <string name="weather_location_label">Lokasi Default</string>
     <string name="weather_location_hint">Contoh: Jakarta, Indonesia</string>
     <string name="weather_error_location_required">Masukkan lokasi atau atur lokasi default di Pengaturan</string>
@@ -1126,7 +1126,6 @@
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Lihat Nilai Mata Uang</string>
-    <string name="get_time">Lihat Waktu</string>
     <string name="search_in_dictionary">Cari di Kamus</string>
     <string name="unit_converter_category_angle">Sudut</string>
     <string name="unit_converter_category_area">Luas</string>
@@ -1143,7 +1142,6 @@
     <string name="unit_converter_enter_conversion_hint">Masukkan konversi (mis., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Konverter Satuan</string>
     <string name="unit_converter_invalid_or_unsupported_query">Konversi tidak valid atau tidak didukung</string>
-    <string name="world_clock_error_not_recognized">Tidak dapat mengenali permintaan waktu tersebut. Coba kota, negara, zona waktu, atau waktu eksplisit.</string>
     <string name="world_clock_toggle_desc">Contoh: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Jam Dunia</string>
 

@@ -78,9 +78,12 @@ internal fun searchCardVisibility(
                         trimmedQuery.isNotBlank() &&
                                 DictionaryIntentParser.parseConfirmed(trimmedQuery) != null
                     }
+    // No button for World Clock: its card shows by itself once typing pauses. This still lets
+    // Enter show it right away.
     val showWorldClockSearchCard =
             (state.worldClockEnabled || isWorldClockAliasMode) &&
-                    state.hasApiKey &&
+                    // Already looked up and no place matched: an ordinary query.
+                    state.worldClockState.activeQuery != trimmedQuery &&
                     !showCalculatorResult &&
                     !showCurrencyConverter &&
                     !showWorldClock &&

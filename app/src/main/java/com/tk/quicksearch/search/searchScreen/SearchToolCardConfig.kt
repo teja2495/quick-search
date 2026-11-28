@@ -25,8 +25,6 @@ internal fun toolCardConfig(
     showTaskerIntentCard: Boolean,
     taskerIntentName: String?,
     onTaskerIntentClick: () -> Unit,
-    showWorldClockSearchCard: Boolean,
-    onWorldClockSearchClick: () -> Unit,
 ): ToolCardConfig? {
     return if (isSearchHistoryExpanded) {
                 null
@@ -79,12 +77,6 @@ internal fun toolCardConfig(
                                     ),
                                     appIconPackage = com.tk.quicksearch.tools.tasker.TaskerIntegration.PACKAGE_NAME,
                                     onClick = onTaskerIntentClick,
-                            )
-                    showWorldClockSearchCard ->
-                            ToolCardConfig(
-                                    label = stringResource(R.string.get_time),
-                                    icon = MaterialSymbols.AccessTime,
-                                    onClick = onWorldClockSearchClick,
                             )
                     else -> null
                 }

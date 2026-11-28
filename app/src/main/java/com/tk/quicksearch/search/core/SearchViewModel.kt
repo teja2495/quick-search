@@ -670,6 +670,7 @@ class SearchViewModel(
     }
     fun executeCurrencyConversion() = toolCoordinator.executeCurrencyConversion()
     fun executeWorldClockLookup() = toolCoordinator.executeWorldClockLookup()
+    fun submitWorldClockQuery(): Boolean = toolCoordinator.submitWorldClockQuery()
     fun executeDictionaryLookup() = toolCoordinator.executeDictionaryLookup()
     fun executeWeatherLookup() {
         val currentState = _resultsState.value

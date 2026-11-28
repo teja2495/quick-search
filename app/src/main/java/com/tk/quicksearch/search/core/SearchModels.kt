@@ -242,13 +242,11 @@ data class CurrencyConverterState(
 
 data class WorldClockState(
         val status: WorldClockStatus = WorldClockStatus.Idle,
-        val worldClockText: String? = null,
-        val sourceTimeText: String? = null,
+        /** The place's time zone; the card reads the clock from it, so the time stays current. */
+        val zoneId: String? = null,
         val placeText: String? = null,
         val timeZoneText: String? = null,
         val activeQuery: String? = null,
-        val usedModelId: String? = null,
-        val llmProviderId: AiSearchLlmProviderId? = null,
         val errorMessage: String? = null,
 )
 

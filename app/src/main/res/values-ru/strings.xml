@@ -1144,7 +1144,7 @@
 <string name="dictionary_toggle_desc">Пример: define serendipity</string>
 <string name="dictionary_toggle_title">Словарь</string>
 <string name="weather_toggle_title">Погода</string>
-<string name="weather_toggle_desc">Погода на сегодня для указанного места</string>
+<string name="weather_toggle_desc">Погода для выбранного места</string>
 <string name="weather_location_label">Место по умолчанию</string>
 <string name="weather_location_hint">Пример: Москва</string>
 <string name="weather_error_location_required">Введите место или настройте место по умолчанию</string>
@@ -1153,7 +1153,6 @@
 <string name="weather_temperature_unit_celsius">Цельсий (°C)</string>
 <string name="weather_temperature_unit_fahrenheit">Фаренгейт (°F)</string>
 <string name="get_currency_value">Получить курс валюты</string>
-<string name="get_time">Узнать время</string>
 <string name="search_in_dictionary">Искать в словаре</string>
 <string name="unit_converter_category_angle">Угол</string>
 <string name="unit_converter_category_area">Площадь</string>
@@ -1170,7 +1169,6 @@
     <string name="unit_converter_enter_conversion_hint">Введите запрос для конвертации (например, 5lbs в kgs)</string>
 <string name="unit_converter_info_title">Конвертер величин</string>
 <string name="unit_converter_invalid_or_unsupported_query">Неверное или неподдерживаемое преобразование</string>
-<string name="world_clock_error_not_recognized">Не удалось обработать запрос времени. Попробуйте указать город, страну, часовой пояс или точное время.</string>
 <string name="world_clock_toggle_desc">Пример: Time in Tokyo</string>
 <string name="world_clock_toggle_title">Мировое время</string>
 

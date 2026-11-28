@@ -1116,7 +1116,7 @@
     <string name="dictionary_toggle_desc">ఉదాహరణ: define serendipity</string>
     <string name="dictionary_toggle_title">డిక్షనరీ</string>
     <string name="weather_toggle_title">వాతావరణం</string>
-    <string name="weather_toggle_desc">పేర్కొన్న స్థానానికి నేటి వాతావరణం</string>
+    <string name="weather_toggle_desc">ఎంచుకున్న స్థానానికి వాతావరణం</string>
     <string name="weather_location_label">డిఫాల్ట్ స్థానం</string>
     <string name="weather_location_hint">ఉదాహరణ: హైదరాబాద్</string>
     <string name="weather_error_location_required">స్థానాన్ని నమోదు చేయండి లేదా సెట్టింగ్‌లలో డిఫాల్ట్ స్థానాన్ని సెట్ చేయండి</string>
@@ -1125,7 +1125,6 @@
     <string name="weather_temperature_unit_celsius">సెల్సియస్ (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">ఫారెన్‌హీట్ (°F)</string>
     <string name="get_currency_value">కరెన్సీ విలువను పొందండి</string>
-    <string name="get_time">సమయాన్ని తెలుసుకోండి</string>
     <string name="search_in_dictionary">డిక్షనరీలో శోధించండి</string>
     <string name="unit_converter_category_angle">కోణం</string>
     <string name="unit_converter_category_area">వైశాల్యం</string>
@@ -1142,7 +1141,6 @@
     <string name="unit_converter_enter_conversion_hint">మార్పిడిని నమోదు చేయండి (ఉదా., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">యూనిట్ కన్వర్టర్</string>
     <string name="unit_converter_invalid_or_unsupported_query">చెల్లని లేదా మద్దతు లేని మార్పిడి</string>
-    <string name="world_clock_error_not_recognized">ఆ సమయ అభ్యర్థనను కనుగొనలేకపోయాము. నగరం, దేశం, సమయ మండలి లేదా నిర్దిష్ట సమయాన్ని ప్రయత్నించండి.</string>
     <string name="world_clock_toggle_desc">ఉదాహరణ: Time in Tokyo</string>
     <string name="world_clock_toggle_title">వరల్డ్ క్లాక్</string>
 

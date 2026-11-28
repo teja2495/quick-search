@@ -70,6 +70,10 @@ internal object WorldClockZones {
 
     @Volatile private var cached: Pair<Locale, List<WorldClockZone>>? = null
 
+    /** [all] if it has already been loaded for [locale], else null; never slow. */
+    fun allIfLoaded(locale: Locale = Locale.getDefault()): List<WorldClockZone>? =
+        cached?.takeIf { it.first == locale }?.second
+
     fun isValid(zoneId: String): Boolean = runCatching { ZoneId.of(zoneId) }.isSuccess
 
     /**

@@ -183,7 +183,7 @@ internal class SearchHandlerContainer(
         CurrencyConverterHandler(appContext)
     }
 
-    val worldClockHandler by lazy { WorldClockHandler(appContext, userPreferences) }
+    val worldClockHandler by lazy { WorldClockHandler() }
 
     val dictionaryHandler by lazy { DictionaryHandler(appContext) }
     val weatherHandler by lazy { WeatherHandler(appContext, userPreferences) }

@@ -551,8 +551,8 @@ fun SearchRoute(
                                 CurrencyConversionIntentParser.parseConfirmed(trimmedQuery) != null ->
                             viewModel.executeCurrencyConversion()
                         uiState.worldClockEnabled &&
-                                WorldClockIntentParser.parseConfirmed(trimmedQuery) != null ->
-                            viewModel.executeWorldClockLookup()
+                                WorldClockIntentParser.parseConfirmed(trimmedQuery) != null &&
+                                viewModel.submitWorldClockQuery() -> Unit
                         uiState.dictionaryEnabled &&
                                 DictionaryIntentParser.parseConfirmed(trimmedQuery) != null ->
                             viewModel.executeDictionaryLookup()
@@ -654,7 +654,7 @@ fun SearchRoute(
             onCurrencyConversionClick = viewModel::executeCurrencyConversion,
             onDictionarySearchClick = viewModel::executeDictionaryLookup,
             onWeatherSearchClick = viewModel::executeWeatherLookup,
-            onWorldClockSearchClick = viewModel::executeWorldClockLookup,
+            onWorldClockSearchClick = viewModel::submitWorldClockQuery,
             onQuickSearchHelpClick = viewModel::askQuickSearch,
             onCustomToolSearchClick = viewModel::executeCustomToolSearch,
             onTaskerIntentClick = viewModel::executeTaskerIntent,

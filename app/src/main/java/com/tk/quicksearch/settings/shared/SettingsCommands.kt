@@ -285,8 +285,7 @@ internal fun SearchUiState.isAppSettingToggleEnabled(toggleKey: AppSettingsToggl
         AppSettingsToggleKey.SEARCH_CHROME_BLUR -> searchChromeBlurEnabled
         AppSettingsToggleKey.USE_SYSTEM_FONT -> useSystemFont
         AppSettingsToggleKey.CURRENCY_CONVERTER -> currencyConverterEnabled
-        // AI-backed tools read as off without an API key, matching the Tools settings page.
-        AppSettingsToggleKey.WORLD_CLOCK -> worldClockEnabled && hasApiKey
+        AppSettingsToggleKey.WORLD_CLOCK -> worldClockEnabled
         AppSettingsToggleKey.DICTIONARY -> dictionaryEnabled
         AppSettingsToggleKey.WEATHER -> weatherEnabled
         // Read by rememberAppSettingToggleChecked, which follows their own stores.

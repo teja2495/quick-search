@@ -1160,7 +1160,7 @@
     <string name="dictionary_toggle_desc">Example: define serendipity</string>
     <string name="dictionary_toggle_title">Dictionary</string>
     <string name="weather_toggle_title">Weather</string>
-    <string name="weather_toggle_desc">Today\'s weather for the specified location</string>
+    <string name="weather_toggle_desc">Weather for selected location</string>
     <string name="weather_location_label">Default Location</string>
     <string name="weather_location_hint">Example: New York, NY</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
@@ -1169,7 +1169,6 @@
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>
     <string name="get_currency_value">Get Currency Value</string>
-    <string name="get_time">Get Time</string>
     <string name="search_in_dictionary">Search in Dictionary</string>
     <string name="unit_converter_category_angle">Angle</string>
     <string name="unit_converter_category_area">Area</string>
@@ -1186,7 +1185,6 @@
     <string name="unit_converter_enter_conversion_hint">Enter a conversion (e.g., 5lbs in kgs)</string>
     <string name="unit_converter_info_title">Unit Converter</string>
     <string name="unit_converter_invalid_or_unsupported_query">Invalid or unsupported conversion</string>
-    <string name="world_clock_error_not_recognized">Couldn’t resolve that time request. Try a city, country, timezone, or explicit time.</string>
     <string name="world_clock_toggle_desc">Example: Time in Tokyo</string>
     <string name="world_clock_toggle_title">World Clock</string>
 

@@ -30,7 +30,8 @@ internal fun submitSearchBarAction(
     showTaskerIntentCard: Boolean,
     onTaskerIntentClick: () -> Unit,
     showWorldClockSearchCard: Boolean,
-    onWorldClockSearchClick: () -> Unit,
+    /** Shows the world clock card; false when the query names no known place. */
+    onWorldClockSearchClick: () -> Boolean,
     firstSubmittableGridApp: com.tk.quicksearch.search.models.AppInfo?,
     onAppClick: (com.tk.quicksearch.search.models.AppInfo) -> Unit,
     shouldSubmitTopMatch: Boolean,
@@ -92,8 +93,8 @@ internal fun submitSearchBarAction(
                         onTaskerIntentClick()
                         return true
                     }
-                    if (showWorldClockSearchCard) {
-                        onWorldClockSearchClick()
+                    // An unknown place falls through and is searched like any other query.
+                    if (showWorldClockSearchCard && onWorldClockSearchClick()) {
                         return true // keep keyboard open
                     }
 

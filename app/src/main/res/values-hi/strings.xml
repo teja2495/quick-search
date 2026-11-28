@@ -1116,7 +1116,7 @@
     <string name="dictionary_toggle_desc">उदाहरण: define serendipity</string>
     <string name="dictionary_toggle_title">शब्दकोश</string>
     <string name="weather_toggle_title">मौसम</string>
-    <string name="weather_toggle_desc">निर्दिष्ट स्थान का आज का मौसम</string>
+    <string name="weather_toggle_desc">चुने गए स्थान का मौसम</string>
     <string name="weather_location_label">डिफ़ॉल्ट स्थान</string>
     <string name="weather_location_hint">उदाहरण: नई दिल्ली</string>
     <string name="weather_error_location_required">स्थान दर्ज करें या सेटिंग में डिफ़ॉल्ट स्थान सेट करें</string>
@@ -1125,7 +1125,6 @@
     <string name="weather_temperature_unit_celsius">सेल्सियस (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">फ़ारेनहाइट (°F)</string>
     <string name="get_currency_value">मुद्रा का मूल्य प्राप्त करें</string>
-    <string name="get_time">समय जानें</string>
     <string name="search_in_dictionary">शब्दकोश में खोजें</string>
     <string name="unit_converter_category_angle">कोण</string>
     <string name="unit_converter_category_area">क्षेत्रफल</string>
@@ -1142,7 +1141,6 @@
     <string name="unit_converter_enter_conversion_hint">रूपांतरण दर्ज करें (जैसे, 5lbs in kgs)</string>
     <string name="unit_converter_info_title">यूनिट कन्वर्टर</string>
     <string name="unit_converter_invalid_or_unsupported_query">अमान्य या असमर्थित रूपांतरण</string>
-    <string name="world_clock_error_not_recognized">समय से जुड़े इस अनुरोध को हल नहीं किया जा सका। शहर, देश, टाइमज़ोन या स्पष्ट समय आज़माएं।</string>
     <string name="world_clock_toggle_desc">उदाहरण: Time in Tokyo</string>
     <string name="world_clock_toggle_title">वर्ल्ड क्लॉक</string>
 

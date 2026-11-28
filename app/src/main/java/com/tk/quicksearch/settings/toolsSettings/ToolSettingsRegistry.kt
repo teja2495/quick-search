@@ -83,22 +83,21 @@ internal object ToolSettingsRegistry {
             ),
             ToolSettingDefinition(
                 id = ToolSettingId.WORD_CLOCK,
-                settingsOrder = 6,
-                searchSettingsOrder = 5,
+                // Right below Currency Converter (4).
+                settingsOrder = 5,
+                searchSettingsOrder = 4,
                 aliasFeatureId = AliasHandler.WORD_CLOCK_ALIAS_FEATURE_ID,
                 titleResId = R.string.world_clock_toggle_title,
                 defaultDescriptionResId = R.string.world_clock_toggle_desc,
-                requiresLlmApiKey = true,
-                requiresLlmApiKeyDescriptionResId = R.string.currency_converter_requires_gemini_key,
                 iconProvider = { MaterialSymbols.AccessTime },
                 toggleKey = AppSettingsToggleKey.WORLD_CLOCK,
                 keywords = listOf("time zone", "timezone"),
-                aiBackedModelConfigurable = true,
             ),
             ToolSettingDefinition(
                 id = ToolSettingId.WEATHER,
-                settingsOrder = 7,
-                searchSettingsOrder = 7,
+                // First, above Calculator (0).
+                settingsOrder = -1,
+                searchSettingsOrder = -1,
                 aliasFeatureId = AliasHandler.WEATHER_ALIAS_FEATURE_ID,
                 titleResId = R.string.weather_toggle_title,
                 defaultDescriptionResId = R.string.weather_toggle_desc,

@@ -8,45 +8,64 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.WorldClockState
 import com.tk.quicksearch.search.core.WorldClockStatus
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.InformationCardLoadingAnimation
 import com.tk.quicksearch.tools.aiSearch.GeminiResultCard
+import com.tk.quicksearch.tools.aiSearch.ToolAttribution
+import com.tk.quicksearch.widgets.worldClockWidget.WorldClockFormats
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlinx.coroutines.delay
 
 @Composable
 fun WorldClockResult(
         worldClockState: WorldClockState,
-        llmProviderId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
         showWallpaperBackground: Boolean = false,
-        onGeminiModelInfoClick: () -> Unit = {},
 ) {
     if (worldClockState.status == WorldClockStatus.Idle) return
 
-    val showAttribution =
-            worldClockState.status == WorldClockStatus.Success &&
-                    !worldClockState.worldClockText.isNullOrBlank()
-
-    val copyText =
-            if (worldClockState.status == WorldClockStatus.Success) {
-                worldClockState.worldClockText
-            } else {
-                null
+    val context = LocalContext.current
+    val zone = remember(worldClockState.zoneId) { worldClockState.zoneId?.let { ZoneId.of(it) } }
+    val timeFormatter =
+            remember(context) {
+                DateTimeFormatter.ofPattern(WorldClockFormats.timePattern(WorldClockFormats.is24Hour(context)))
             }
-    val effectiveProviderId = worldClockState.llmProviderId ?: llmProviderId
+    val dateFormatter = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL) }
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(zone) {
+        if (zone == null) return@LaunchedEffect
+        while (true) {
+            nowMillis = System.currentTimeMillis()
+            delay(60_000L - nowMillis % 60_000L)
+        }
+    }
+    val localNow = zone?.let { Instant.ofEpochMilli(nowMillis).atZone(it) }
+    val timeText = localNow?.format(timeFormatter)
+    val dateText = localNow?.format(dateFormatter)
+    val isSuccess = worldClockState.status == WorldClockStatus.Success && timeText != null
 
     GeminiResultCard(
             showWallpaperBackground = showWallpaperBackground,
-            showAttribution = showAttribution,
-            usedModelId = worldClockState.usedModelId,
-            llmProviderId = effectiveProviderId,
-            isAttributionClickable = true,
-            onGeminiModelInfoClick = onGeminiModelInfoClick,
-            copyText = copyText,
+            showAttribution = false,
+            usedModelId = null,
+            copyText = timeText.takeIf { isSuccess },
+            toolAttribution =
+                    ToolAttribution(MaterialSymbols.AccessTime, R.string.world_clock_toggle_title)
+                            .takeIf { isSuccess },
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             Column(
@@ -58,7 +77,7 @@ fun WorldClockResult(
                         InformationCardLoadingAnimation()
                     }
                     WorldClockStatus.Success -> {
-                        val line1 = worldClockState.worldClockText.orEmpty()
+                        val line1 = timeText.orEmpty()
                         val placeLabel = worldClockState.placeText?.trim().orEmpty()
                         val timeZoneLabel = worldClockState.timeZoneText?.trim().orEmpty()
                         Column(
@@ -69,7 +88,7 @@ fun WorldClockResult(
                                     style = MaterialTheme.typography.displaySmall,
                                     color = MaterialTheme.colorScheme.onSurface,
                             )
-                            worldClockState.sourceTimeText?.takeIf { it.isNotBlank() }?.let { source ->
+                            dateText?.takeIf { it.isNotBlank() }?.let { source ->
                                 Text(
                                         text = source,
                                         style = MaterialTheme.typography.titleMedium,
