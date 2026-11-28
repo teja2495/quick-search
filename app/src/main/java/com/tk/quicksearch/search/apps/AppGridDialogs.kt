@@ -41,7 +41,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.animation.core.Animatable
@@ -66,6 +65,7 @@ import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.preferences.UiPreferences
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.shared.ui.components.AppExtendedFloatingActionButton
 import com.tk.quicksearch.shared.ui.components.AppFabTone
@@ -107,6 +107,17 @@ internal fun AllAppsDrawer(
         hasUsagePermission: Boolean = false,
 ) {
     val context = LocalContext.current
+    val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
+    var selectedSort by remember(preferences) { mutableStateOf<Pair<AppSortOption, Boolean>?>(null) }
+    LaunchedEffect(preferences) {
+        selectedSort = withContext(Dispatchers.IO) {
+            val uiPreferences = preferences.uiPreferences
+            uiPreferences.getAllAppsSortOption() to uiPreferences.isAllAppsSortAscending()
+        }
+    }
+    val (selectedSortOption, isSortAscending) = selectedSort ?: return
+    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission) }
+    val sortOption = selectedSortOption.takeIf { it in sortOptions } ?: AppSortOption.NAME
     val view = LocalView.current
     val addToHomeHandler = remember(context) { AddToHomeHandler(context) }
     val privateSpace = rememberPrivateSpaceController()
@@ -127,17 +138,15 @@ internal fun AllAppsDrawer(
             selectedKeys = if (key in selectedKeys) selectedKeys - key else selectedKeys + key
         }
     }
-    // Apps arrive sorted by name; the other orders are sorted off the main thread.
-    var sortOption by rememberSaveable { mutableStateOf(AppSortOption.NAME) }
-    var isSortAscending by rememberSaveable { mutableStateOf(true) }
-    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission) }
-    LaunchedEffect(sortOptions) { if (sortOption !in sortOptions) sortOption = AppSortOption.NAME }
     // Package lookups for size, dates and API level load only once such an order is picked.
     var sortMetadata by remember(apps) { mutableStateOf<Map<String, AppSortMetadata>?>(null) }
     // The order a list was sorted with travels with it, so scrolling to the top waits for the new list.
-    // Not keyed on apps: an install or removal keeps the current order until its re-sort lands,
-    // instead of flashing the name order and jumping to the top.
-    var sortedApps by remember { mutableStateOf(apps to (AppSortOption.NAME to true)) }
+    val order = sortOption to isSortAscending
+    var sortedApps by remember {
+        // Apps arrive in ascending name order. Wait for the first sort for other orders.
+        val initialApps = if (sortOption == AppSortOption.NAME && isSortAscending) apps else emptyList()
+        mutableStateOf(initialApps to order)
+    }
     val displayedApps = sortedApps.first
     val gridState = rememberLazyGridState()
     // Material fade through: the old order fades out, the list swaps and returns to the top while
@@ -156,7 +165,6 @@ internal fun AllAppsDrawer(
                 } else {
                     emptyMap()
                 }
-        val order = sortOption to isSortAscending
         val sorted =
                 withContext(Dispatchers.Default) {
                     val sorted =
@@ -195,6 +203,7 @@ internal fun AllAppsDrawer(
                 parallelism = AllAppsDialogIconPrefetchParallelism,
         )
     }
+    if (displayedApps.isEmpty() && apps.isNotEmpty()) return
     AppPickerDrawer(
             title = title,
             onDismiss = onDismiss,
@@ -208,12 +217,14 @@ internal fun AllAppsDrawer(
                     optionLabel = { stringResource(it.labelResId) },
                     onOptionSelected = {
                         hapticConfirm(view)()
-                        sortOption = it
+                        preferences.uiPreferences.setAllAppsSortOption(it)
+                        selectedSort = selectedSort?.copy(first = it)
                     },
                     isAscending = isSortAscending,
                     onAscendingChange = {
                         hapticConfirm(view)()
-                        isSortAscending = it
+                        preferences.uiPreferences.setAllAppsSortAscending(it)
+                        selectedSort = selectedSort?.copy(second = it)
                     },
                 ) {
                     val selectionAction =

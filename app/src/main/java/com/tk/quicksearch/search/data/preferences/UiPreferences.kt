@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import com.tk.quicksearch.search.apps.AppSortOption
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.CallingApp
@@ -20,6 +21,18 @@ data class CompactLayoutPriorUi(
 
 /** Preferences for UI-related settings such as layout, messaging app, banners, etc. */
 class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
+    internal fun getAllAppsSortOption(): AppSortOption {
+        val savedOption = prefs.getString(KEY_ALL_APPS_SORT_OPTION, null)
+        return AppSortOption.entries.firstOrNull { it.name == savedOption } ?: AppSortOption.NAME
+    }
+
+    internal fun setAllAppsSortOption(option: AppSortOption) =
+        prefs.edit().putString(KEY_ALL_APPS_SORT_OPTION, option.name).apply()
+
+    internal fun isAllAppsSortAscending(): Boolean = getBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, true)
+
+    internal fun setAllAppsSortAscending(ascending: Boolean) = setBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, ascending)
+
     fun isCurrencyConverterEnabled(): Boolean =
             getBooleanPref(UiPreferences.KEY_CURRENCY_CONVERTER_ENABLED, true)
 
@@ -425,6 +438,8 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_APPEARANCE_CARD_EXPANDED_PREFIX = "appearance_card_expanded_"
         const val KEY_PHONE_APP_GRID_COLUMNS = "phone_app_grid_columns"
         const val KEY_APP_ICON_SIZE_STEP = "app_icon_size_step"
+        private const val KEY_ALL_APPS_SORT_OPTION = "all_apps_sort_option"
+        private const val KEY_ALL_APPS_SORT_ASCENDING = "all_apps_sort_ascending"
         const val DEFAULT_PHONE_APP_GRID_COLUMNS = 4
         const val MIN_APP_ICON_SIZE_STEP = 0
         const val MAX_APP_ICON_SIZE_STEP = 10
