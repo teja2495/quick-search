@@ -279,6 +279,8 @@
     <string name="desc_show_options">Opties tonen</string>
     <string name="desc_selected">Geselecteerd</string>
     <string name="desc_voice_search_icon">Spraakgestuurd zoeken starten</string>
+    <string name="desc_voice_search_stop">Stoppen met luisteren</string>
+    <string name="voice_search_listening">Luisteren…</string>
 
     
     <!-- ============================================================================
@@ -1325,6 +1327,8 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_notification_access_desc">Vereist voor meldingsstipjes, de meldingsgeschiedenis en handige In één oogopslag-functies.</string>
     <string name="permissions_accessibility_lock_screen_title">Toegankelijkheid</string>
     <string name="permissions_accessibility_lock_screen_desc">Schakelt gebaren, de zwevende knop en SpeedBump in.</string>
+    <string name="permissions_microphone_title">Microfoon</string>
+    <string name="permissions_microphone_desc">Nodig voor spraakinvoer direct in de zoekbalk, met een subtiele animatie in plaats van een volledig scherm.</string>
     <string name="permissions_contacts_desc">Vereist om je contacten te doorzoeken.</string>
     <string name="permissions_files_desc">Vereist om je documenten en andere bestanden te doorzoeken.</string>
     <string name="permissions_files_title">Bestandstoegang</string>

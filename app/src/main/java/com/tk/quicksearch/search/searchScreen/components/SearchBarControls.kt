@@ -281,7 +281,7 @@ internal class OpenKeyboardPillMemory {
 
 internal val LocalOpenKeyboardPillMemory = staticCompositionLocalOf { OpenKeyboardPillMemory() }
 
-private enum class SearchBarTrailingAction { Clear, Mic, Settings, None }
+private enum class SearchBarTrailingAction { Listening, Clear, Mic, Settings, None }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -294,9 +294,12 @@ internal fun SearchBarTrailingIcon(
     onClear: () -> Unit,
     onSettings: () -> Unit,
     onMic: () -> Unit,
+    isListening: Boolean = false,
+    onStopListening: () -> Unit = {},
 ) {
     val action =
         when {
+            isListening -> SearchBarTrailingAction.Listening
             showClear -> SearchBarTrailingAction.Clear
             showMic -> SearchBarTrailingAction.Mic
             showSettings -> SearchBarTrailingAction.Settings
@@ -328,6 +331,9 @@ internal fun SearchBarTrailingIcon(
         ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
         Box(Modifier.drawWithContent { scale(drawScale) { this@drawWithContent.drawContent() } }) {
         when (target) {
+            SearchBarTrailingAction.Listening ->
+                VoiceListeningIndicator(accentColor = accentColor, onStop = onStopListening)
+
             SearchBarTrailingAction.Clear ->
                 AppIconButton(onClick = onClear, tooltip = stringResource(R.string.desc_clear_search)) {
                     Icon(

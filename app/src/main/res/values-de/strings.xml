@@ -273,6 +273,8 @@
     <string name="desc_show_options">Optionen anzeigen</string>
     <string name="desc_selected">Ausgewählt</string>
     <string name="desc_voice_search_icon">Sprachsuche starten</string>
+    <string name="desc_voice_search_stop">Zuhören beenden</string>
+    <string name="voice_search_listening">Hört zu…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">Erforderlich für Benachrichtigungspunkte, den Benachrichtigungsverlauf und nützliche Auf-einen-Blick-Funktionen.</string>
     <string name="permissions_accessibility_lock_screen_title">Bedienungshilfen</string>
     <string name="permissions_accessibility_lock_screen_desc">Aktiviert Gesten, die schwebende Schaltfläche und SpeedBump.</string>
+    <string name="permissions_microphone_title">Mikrofon</string>
+    <string name="permissions_microphone_desc">Erforderlich für Spracheingabe direkt in der Suchleiste, mit einer dezenten Animation statt eines Vollbilddialogs.</string>
     <string name="permissions_contacts_desc">Erforderlich, um Kontakte zu durchsuchen.</string>
     <string name="permissions_files_desc">Erforderlich, um Dokumente und andere Dateien zu durchsuchen.</string>
     <string name="permissions_files_title">Dateizugriff</string>

@@ -273,6 +273,8 @@
     <string name="desc_show_options">ఎంపికలను చూపించు</string>
     <string name="desc_selected">ఎంచుకోబడింది</string>
     <string name="desc_voice_search_icon">వాయిస్ శోధనను ప్రారంభించు</string>
+    <string name="desc_voice_search_stop">వినడం ఆపు</string>
+    <string name="voice_search_listening">వింటోంది…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">నోటిఫికేషన్ డాట్‌లు, నోటిఫికేషన్ చరిత్ర మరియు ఉపయోగకరమైన ఒక్క చూపులో ఫీచర్‌లను ప్రారంభించడానికి అవసరం.</string>
     <string name="permissions_accessibility_lock_screen_title">యాక్సెసిబిలిటీ</string>
     <string name="permissions_accessibility_lock_screen_desc">హావభావాలు, ఫ్లోటింగ్ బటన్ మరియు SpeedBumpను ప్రారంభిస్తుంది.</string>
+    <string name="permissions_microphone_title">మైక్రోఫోన్</string>
+    <string name="permissions_microphone_desc">సెర్చ్ బార్‌లోనే వాయిస్ టైపింగ్ కోసం అవసరం, ఫుల్-స్క్రీన్ ప్రాంప్ట్‌కు బదులు సున్నితమైన యానిమేషన్‌తో.</string>
     <string name="permissions_contacts_desc">మీ పరిచయాలను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_desc">మీ పత్రాలు మరియు ఇతర ఫైళ్లను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_title">ఫైళ్ల యాక్సెస్</string>

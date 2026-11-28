@@ -9,9 +9,8 @@ import com.tk.quicksearch.search.searchScreen.LocalPinnedGlanceOnly
 import com.tk.quicksearch.search.searchScreen.forPinnedGlanceOnly
 import android.Manifest
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.speech.RecognizerIntent
+import com.tk.quicksearch.search.voiceSearch.rememberVoiceInputStarter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -124,29 +123,7 @@ fun SearchRoute(
     val pinnedGlanceOnly = LocalPinnedGlanceOnly.current
     val searchScreenState = (searchScreenSnapshot ?: uiState).let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
     val context = LocalContext.current
-    val voiceInputLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            result.data
-                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                ?.firstOrNull()
-                ?.takeIf(String::isNotBlank)
-                ?.let(viewModel::onQueryChange)
-        }
-    val startVoiceInput: () -> Unit = {
-        val intent =
-            Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(
-                    RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM,
-                )
-                putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.app_name))
-            }
-        try {
-            voiceInputLauncher.launch(intent)
-        } catch (_: ActivityNotFoundException) {
-            AppMessages.show(context, R.string.voice_input_not_available)
-        }
-    }
+    val startVoiceInput = rememberVoiceInputStarter(viewModel::onQueryChange)
 
     val nicknameUpdateVersion = uiState.nicknameUpdateVersion
     val getAppNickname: (String) -> String? =

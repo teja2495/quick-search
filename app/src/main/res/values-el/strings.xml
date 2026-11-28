@@ -273,6 +273,8 @@
     <string name="desc_show_options">Εμφάνιση επιλογών</string>
     <string name="desc_selected">Επιλέχθηκε</string>
     <string name="desc_voice_search_icon">Έναρξη φωνητικής αναζήτησης</string>
+    <string name="desc_voice_search_stop">Διακοπή ακρόασης</string>
+    <string name="voice_search_listening">Ακρόαση…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">Απαιτείται για τις κουκκίδες ειδοποιήσεων, το ιστορικό ειδοποιήσεων και χρήσιμες λειτουργίες του Με μια ματιά.</string>
     <string name="permissions_accessibility_lock_screen_title">Προσβασιμότητα</string>
     <string name="permissions_accessibility_lock_screen_desc">Ενεργοποιεί χειρονομίες, αιωρούμενο κουμπί και SpeedBump.</string>
+    <string name="permissions_microphone_title">Μικρόφωνο</string>
+    <string name="permissions_microphone_desc">Απαιτείται για φωνητική πληκτρολόγηση απευθείας στη γραμμή αναζήτησης, με διακριτικό κινούμενο εφέ αντί για οθόνη πλήρους προβολής.</string>
     <string name="permissions_contacts_desc">Απαραίτητο για την αναζήτηση των επαφών σας.</string>
     <string name="permissions_files_desc">Απαραίτητο για την αναζήτηση στα έγγραφα και τα υπόλοιπα αρχεία σας.</string>
     <string name="permissions_files_title">Πρόσβαση σε αρχεία</string>

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.components
 
+import com.tk.quicksearch.search.voiceSearch.VoiceRecognitionSession
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
@@ -44,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -170,6 +172,7 @@ internal fun PersistentSearchBar(
     modifier: Modifier = Modifier,
 ) {
     val barShape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
+    val isVoiceListening by VoiceRecognitionSession.isListening.collectAsState()
     val focusRequester = focusRequester ?: remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -603,7 +606,8 @@ internal fun PersistentSearchBar(
             shape = barShape,
             placeholder = {
                 AnimatedContent(
-                    targetState = placeholderText,
+                    targetState =
+                        if (isVoiceListening) stringResource(R.string.voice_search_listening) else placeholderText,
                     transitionSpec = {
                         fadeIn(
                             animationSpec =
@@ -712,6 +716,11 @@ internal fun PersistentSearchBar(
                     onMic = {
                         hapticStrong(view)()
                         onVoiceClick()
+                    },
+                    isListening = isVoiceListening,
+                    onStopListening = {
+                        hapticStrong(view)()
+                        VoiceRecognitionSession.stop()
                     },
                 )
             },

@@ -18,7 +18,6 @@ import android.view.Menu
 import androidx.fragment.app.FragmentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -126,10 +125,6 @@ open class MainActivity : FragmentActivity() {
     private lateinit var userPreferences: UserAppPreferences
     private lateinit var startupCoordinator: StartupCoordinator
     private lateinit var voiceSearchHandler: VoiceSearchHandler
-    private val voiceInputLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            voiceSearchHandler.processVoiceInputResult(result, searchViewModel::onQueryChange)
-        }
     private val pageBackdropTrimState = mutableIntStateOf(0)
     internal val pageBackdropTrimVersion: Int get() = pageBackdropTrimState.intValue
     private val navigationRequest = mutableStateOf<NavigationRequest?>(null)
@@ -370,7 +365,7 @@ open class MainActivity : FragmentActivity() {
     }
 
     private fun initializeVoiceSearchHandler() {
-        voiceSearchHandler = VoiceSearchHandler(this, voiceInputLauncher)
+        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onQueryChange)
     }
 
     private fun setupContent() {

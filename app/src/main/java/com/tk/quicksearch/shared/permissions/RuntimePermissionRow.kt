@@ -16,7 +16,8 @@ internal enum class RuntimePermissionRow(
     val description: (Context, PermissionCardTexts) -> String,
     val icon: () -> ImageVector,
     val refreshRevocations: Boolean = false,
-    val isVisible: (showCalling: Boolean, showCalendar: Boolean) -> Boolean = { _, _ -> true },
+    val isVisible: (showCalling: Boolean, showCalendar: Boolean, showMicrophone: Boolean) -> Boolean =
+        { _, _, _ -> true },
     private val check: ((Context) -> Boolean)? = null,
 ) {
     CONTACTS(
@@ -34,7 +35,7 @@ internal enum class RuntimePermissionRow(
         { _, texts -> texts.callingDescription },
         { MaterialSymbols.Call },
         refreshRevocations = true,
-        isVisible = { showCalling, _ -> showCalling },
+        isVisible = { showCalling, _, _ -> showCalling },
     ),
     CALENDAR(
         Manifest.permission.READ_CALENDAR,
@@ -42,11 +43,20 @@ internal enum class RuntimePermissionRow(
         { _, texts -> texts.calendarTitle },
         { _, texts -> texts.calendarDescription },
         { MaterialSymbols.CalendarMonth },
-        isVisible = { _, showCalendar -> showCalendar },
+        isVisible = { _, showCalendar, _ -> showCalendar },
+    ),
+    MICROPHONE(
+        Manifest.permission.RECORD_AUDIO,
+        Position.LAST,
+        { _, texts -> texts.microphoneTitle },
+        { _, texts -> texts.microphoneDescription },
+        { MaterialSymbols.Mic },
+        refreshRevocations = true,
+        isVisible = { _, _, showMicrophone -> showMicrophone },
     ),
     ;
 
-    enum class Position { AFTER_USAGE, AFTER_FILES, AFTER_ACCESSIBILITY }
+    enum class Position { AFTER_USAGE, AFTER_FILES, AFTER_ACCESSIBILITY, LAST }
 
     fun isGranted(context: Context): Boolean =
         check?.invoke(context) ?: (

@@ -4,20 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContracts
 
 /**
  * Invisible trampoline for the widget mic's Digital Assistant action. It draws nothing, so the
  * search screen doesn't flash before the assistant opens, and finishes once the assistant is up.
  */
 class AssistantLaunchActivity : ComponentActivity() {
-    private val unusedVoiceInputLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            VoiceSearchHandler(this, unusedVoiceInputLauncher)
+            VoiceSearchHandler(this)
                 .handleMicAction(MicAction.DIGITAL_ASSISTANT)
         }
     }

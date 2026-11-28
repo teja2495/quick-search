@@ -272,6 +272,8 @@
 <string name="desc_show_options">Seçenekleri göster</string>
 <string name="desc_selected">Seçildi</string>
 <string name="desc_voice_search_icon">Sesli aramayı başlat</string>
+<string name="desc_voice_search_stop">Dinlemeyi durdur</string>
+<string name="voice_search_listening">Dinleniyor…</string>
 
 <!-- ============================================================================
      Search Result Sections &amp; Ranking
@@ -1276,6 +1278,8 @@
     <string name="permissions_notification_access_desc">Bildirim noktaları, bildirim geçmişi ve kullanışlı Bir Bakışta özelliklerini etkinleştirmek için gereklidir.</string>
 <string name="permissions_accessibility_lock_screen_title">Erişilebilirlik</string>
 <string name="permissions_accessibility_lock_screen_desc">Hareketleri, kayan düğmeyi ve SpeedBump’ı etkinleştirir.</string>
+<string name="permissions_microphone_title">Mikrofon</string>
+<string name="permissions_microphone_desc">Tam ekran bir istem yerine sade bir animasyonla, doğrudan arama çubuğunda sesle yazmak için gerekir.</string>
 <string name="permissions_contacts_desc">Kişilerinde arama yapmak için gereklidir.</string>
 <string name="permissions_files_desc">Belgelerin ve diğer dosyaların arasında arama yapmak için gereklidir.</string>
 <string name="permissions_files_title">Dosya erişimi</string>

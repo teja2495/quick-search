@@ -273,6 +273,8 @@
     <string name="desc_show_options">显示选项</string>
     <string name="desc_selected">已选中</string>
     <string name="desc_voice_search_icon">启动语音搜索</string>
+    <string name="desc_voice_search_stop">停止聆听</string>
+    <string name="voice_search_listening">正在聆听…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1262,6 +1264,8 @@
     <string name="permissions_notification_access_desc">启用通知圆点、通知历史记录和实用的一览功能所需。</string>
     <string name="permissions_accessibility_lock_screen_title">无障碍</string>
     <string name="permissions_accessibility_lock_screen_desc">启用手势、悬浮按钮和 SpeedBump。</string>
+    <string name="permissions_microphone_title">麦克风</string>
+    <string name="permissions_microphone_desc">用于直接在搜索栏中语音输入，以低调的动画代替全屏提示。</string>
     <string name="permissions_contacts_desc">允许检索、匹配并展示您设备通讯录中的联系人信息。</string>
     <string name="permissions_files_desc">用于在您的个人文档、下载内容和其他本地文件中开展精确检索。</string>
     <string name="permissions_files_title">文件读写权限</string>

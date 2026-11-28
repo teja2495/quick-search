@@ -279,6 +279,8 @@
     <string name="desc_show_options">Show options</string>
     <string name="desc_selected">Selected</string>
     <string name="desc_voice_search_icon">Start voice search</string>
+    <string name="desc_voice_search_stop">Stop listening</string>
+    <string name="voice_search_listening">Listening…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1324,6 +1326,8 @@
     <string name="permissions_notification_access_desc">Needed to enable notification dots, notification history, and useful At a Glance features.</string>
     <string name="permissions_accessibility_lock_screen_title">Accessibility</string>
     <string name="permissions_accessibility_lock_screen_desc">Enables gestures, floating button, and SpeedBump.</string>
+    <string name="permissions_microphone_title">Microphone</string>
+    <string name="permissions_microphone_desc">Needed for voice typing right in the search bar, with a subtle animation instead of a full-screen prompt.</string>
     <string name="permissions_contacts_desc">Needed to search your contacts.</string>
     <string name="permissions_files_desc">Needed to search through your documents and other files.</string>
     <string name="permissions_files_title">Files Access</string>

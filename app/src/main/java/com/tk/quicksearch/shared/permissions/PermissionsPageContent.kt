@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
@@ -21,6 +23,7 @@ internal fun PermissionsPageContent(
     onRequestFilePermission: () -> Unit = {},
     onStatesChanged: (PermissionCardStates) -> Unit = {},
 ) {
+    val context = LocalContext.current
     Column(modifier = modifier.fillMaxWidth()) {
         PermissionsTrustPoints(
             modifier = Modifier
@@ -50,6 +53,8 @@ internal fun PermissionsPageContent(
                     notificationAccessDescription = stringResource(R.string.permissions_notification_access_desc),
                     accessibilityTitle = stringResource(R.string.permissions_accessibility_lock_screen_title),
                     accessibilityDescription = stringResource(R.string.permissions_accessibility_lock_screen_desc),
+                    microphoneTitle = stringResource(R.string.permissions_microphone_title),
+                    microphoneDescription = stringResource(R.string.permissions_microphone_desc),
                 ),
             modifier =
                 if (isOnboarding) {
@@ -63,6 +68,9 @@ internal fun PermissionsPageContent(
             showCallingPermission = !isOnboarding,
             showNotificationsPermission = !isOnboarding,
             showAccessibilityPermission = !isOnboarding,
+            // Voice search in the search bar needs a speech recognition service; without one the
+            // system voice screen is used, which needs no permission.
+            showMicrophonePermission = !isOnboarding && VoiceRecognition.isSupported(context),
             segmented = true,
             showItemIcons = false,
             cardContainer = { cardModifier, content ->

@@ -273,6 +273,8 @@
 <string name="desc_show_options">Afficher les options</string>
 <string name="desc_selected">Sélectionné</string>
 <string name="desc_voice_search_icon">Démarrer la recherche vocale</string>
+<string name="desc_voice_search_stop">Arrêter l’écoute</string>
+<string name="voice_search_listening">Écoute…</string>
 
 <!-- ============================================================================
      Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">Requis pour activer les pastilles de notification, l\'historique des notifications et des fonctionnalités utiles d\'En un coup d\'œil.</string>
 <string name="permissions_accessibility_lock_screen_title">Accessibilité</string>
 <string name="permissions_accessibility_lock_screen_desc">Active les gestes, le bouton flottant et SpeedBump.</string>
+<string name="permissions_microphone_title">Micro</string>
+<string name="permissions_microphone_desc">Nécessaire pour la saisie vocale directement dans la barre de recherche, avec une animation discrète au lieu d’un écran plein.</string>
 <string name="permissions_contacts_desc">Requis pour rechercher vos contacts.</string>
 <string name="permissions_files_desc">Requis pour rechercher parmi vos documents et autres fichiers.</string>
 <string name="permissions_files_title">Accès aux fichiers</string>

@@ -274,6 +274,8 @@
     <string name="desc_show_options">オプションを表示</string>
     <string name="desc_selected">選択中</string>
     <string name="desc_voice_search_icon">音声検索を開始</string>
+    <string name="desc_voice_search_stop">聞き取りを停止</string>
+    <string name="voice_search_listening">聞き取り中…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1285,6 +1287,8 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_notification_access_desc">通知ドット、通知履歴、便利な「ひと目で確認」機能を有効にするために必要です。</string>
     <string name="permissions_accessibility_lock_screen_title">ユーザー補助</string>
     <string name="permissions_accessibility_lock_screen_desc">ジェスチャー、フローティングボタン、SpeedBump を有効にします。</string>
+    <string name="permissions_microphone_title">マイク</string>
+    <string name="permissions_microphone_desc">検索バーで直接音声入力するために必要です。全画面の表示ではなく、控えめなアニメーションで表示されます。</string>
     <string name="permissions_contacts_desc">連絡先を検索するために必要です。</string>
     <string name="permissions_files_desc">ドキュメントやその他のファイルを検索するために必要です。</string>
     <string name="permissions_files_title">ファイルへのアクセス</string>

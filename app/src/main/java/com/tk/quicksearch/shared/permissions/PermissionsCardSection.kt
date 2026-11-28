@@ -50,6 +50,8 @@ data class PermissionCardTexts(
     val notificationAccessDescription: String,
     val accessibilityTitle: String,
     val accessibilityDescription: String,
+    val microphoneTitle: String = "",
+    val microphoneDescription: String = "",
 )
 
 data class PermissionCardStates(
@@ -77,6 +79,7 @@ fun PermissionsCardSection(
     showNotificationsPermission: Boolean = true,
     showAccessibilityPermission: Boolean = true,
     showNotificationAccessPermission: Boolean = true,
+    showMicrophonePermission: Boolean = false,
     onRequestUsagePermission: () -> Unit = {},
     onRequestFilePermission: () -> Unit = {},
     onRequestNotificationsPermission: () -> Unit = {},
@@ -249,7 +252,8 @@ fun PermissionsCardSection(
 
     fun runtimeRows(position: RuntimePermissionRow.Position): List<PermissionCardItem> =
         RuntimePermissionRow.entries.filter { row ->
-            row.position == position && row.isVisible(showCallingPermission, showCalendarPermission)
+            row.position == position &&
+                row.isVisible(showCallingPermission, showCalendarPermission, showMicrophonePermission)
         }.map { row ->
             val state = runtimeStates.getValue(row)
             PermissionCardItem(
@@ -406,6 +410,7 @@ fun PermissionsCardSection(
                     ),
                 )
             }
+            addAll(runtimeRows(RuntimePermissionRow.Position.LAST))
         }
 
     PermissionCard(

@@ -273,6 +273,8 @@
     <string name="desc_show_options">Mostrar opções</string>
     <string name="desc_selected">Selecionado</string>
     <string name="desc_voice_search_icon">Iniciar pesquisa por voz</string>
+    <string name="desc_voice_search_stop">Parar de ouvir</string>
+    <string name="voice_search_listening">Ouvindo…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">Necessário para ativar os pontos de notificação, o histórico de notificações e recursos úteis da Visão rápida.</string>
     <string name="permissions_accessibility_lock_screen_title">Acessibilidade</string>
     <string name="permissions_accessibility_lock_screen_desc">Ativa gestos, botão flutuante e SpeedBump.</string>
+    <string name="permissions_microphone_title">Microfone</string>
+    <string name="permissions_microphone_desc">Necessário para digitar por voz direto na barra de pesquisa, com uma animação discreta em vez de uma tela cheia.</string>
     <string name="permissions_contacts_desc">Necessário para pesquisar seus contatos.</string>
     <string name="permissions_files_desc">Necessário para pesquisar em seus documentos e outros arquivos.</string>
     <string name="permissions_files_title">Acesso aos arquivos</string>

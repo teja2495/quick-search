@@ -274,6 +274,8 @@
     <string name="desc_show_options">Pokaż opcje</string>
     <string name="desc_selected">Wybrano</string>
     <string name="desc_voice_search_icon">Rozpocznij wyszukiwanie głosowe</string>
+    <string name="desc_voice_search_stop">Zatrzymaj słuchanie</string>
+    <string name="voice_search_listening">Słucham…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1320,6 +1322,8 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_notification_access_desc">Wymagane do włączenia kropek powiadomień, historii powiadomień i przydatnych funkcji W skrócie.</string>
     <string name="permissions_accessibility_lock_screen_title">Ułatwienia dostępu</string>
     <string name="permissions_accessibility_lock_screen_desc">Włącza gesty, pływający przycisk i SpeedBump.</string>
+    <string name="permissions_microphone_title">Mikrofon</string>
+    <string name="permissions_microphone_desc">Wymagane do pisania głosowego bezpośrednio na pasku wyszukiwania, z subtelną animacją zamiast pełnoekranowego okna.</string>
     <string name="permissions_contacts_desc">Wymagane do wyszukiwania kontaktów.</string>
     <string name="permissions_files_desc">Wymagane do przeszukiwania dokumentów i innych plików.</string>
     <string name="permissions_files_title">Dostęp do plików</string>

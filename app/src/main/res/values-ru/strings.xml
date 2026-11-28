@@ -273,6 +273,8 @@
 <string name="desc_show_options">Показать параметры</string>
 <string name="desc_selected">Выбрано</string>
 <string name="desc_voice_search_icon">Запустить голосовой поиск</string>
+<string name="desc_voice_search_stop">Остановить прослушивание</string>
+<string name="voice_search_listening">Слушаю…</string>
 
 <!-- ============================================================================
      Search Result Sections &amp; Ranking
@@ -1307,6 +1309,8 @@
     <string name="permissions_notification_access_desc">Требуется для значков уведомлений, истории уведомлений и полезных функций «Кратко».</string>
 <string name="permissions_accessibility_lock_screen_title">Специальные возможности</string>
 <string name="permissions_accessibility_lock_screen_desc">Включает жесты, плавающую кнопку и SpeedBump.</string>
+<string name="permissions_microphone_title">Микрофон</string>
+<string name="permissions_microphone_desc">Нужно для голосового ввода прямо в строке поиска: вместо полноэкранного окна — ненавязчивая анимация.</string>
 <string name="permissions_contacts_desc">Требуется для поиска по вашим контактам.</string>
 <string name="permissions_files_desc">Требуется для поиска по вашим документам и другим файлам.</string>
 <string name="permissions_files_title">Доступ к файлам</string>

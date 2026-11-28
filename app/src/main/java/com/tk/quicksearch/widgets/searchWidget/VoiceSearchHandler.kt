@@ -1,6 +1,6 @@
 package com.tk.quicksearch.widgets.searchWidget
 
-import android.app.Activity
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
@@ -8,9 +8,15 @@ import android.net.Uri
 import android.speech.RecognizerIntent
 import android.view.ViewTreeObserver
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.MainActivity
+import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
+import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
+import com.tk.quicksearch.search.voiceSearch.VoiceRecognitionSession
 import com.tk.quicksearch.shared.util.defaultAssistantPackage
 
 private const val CHATGPT_PACKAGE = "com.openai.chatgpt"
@@ -21,13 +27,33 @@ private const val GOOGLE_APP_PACKAGE = "com.google.android.googlequicksearchbox"
 private const val ACTION_VOICE_ASSIST = "android.intent.action.VOICE_ASSIST"
 
 /**
- * Handler for voice search and digital assistant functionality.
- * Encapsulates all voice-related operations to keep MainActivity focused on lifecycle management.
+ * Handler for voice search and digital assistant functionality, for voice search started from
+ * outside the app (widget, voice shortcut, assistant launch). Voice search listens in the search
+ * bar ([VoiceRecognitionSession]) when it can, and otherwise opens the system voice screen. The
+ * first outside launch without the microphone asks for it once; later ones use the fallback.
+ * Create it in onCreate: it registers activity result launchers.
  */
 class VoiceSearchHandler(
-    private val context: Activity,
-    private val voiceInputLauncher: ActivityResultLauncher<Intent>,
+    private val context: ComponentActivity,
+    private val onQueryChange: (String) -> Unit = {},
 ) {
+    private val voiceInputLauncher =
+        context.registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            VoiceRecognition.fallbackResultText(result)?.let(onQueryChange)
+        }
+    private val micPermissionLauncher =
+        context.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) startInAppVoiceInput() else startFallbackVoiceInput()
+        }
+
+    init {
+        context.lifecycle.addObserver(
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_STOP) VoiceRecognitionSession.cancel(context)
+            },
+        )
+    }
+
     fun handleMicAction(micAction: MicAction) {
         when (micAction) {
             MicAction.DEFAULT_VOICE_SEARCH -> {
@@ -45,13 +71,31 @@ class VoiceSearchHandler(
     }
 
     private fun startVoiceInput() {
-        val voiceIntent =
-            Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.app_name))
+        when {
+            !VoiceRecognition.isSupported(context) -> startFallbackVoiceInput()
+            VoiceRecognition.hasPermission(context) -> startInAppVoiceInput()
+            !VoiceSearchPreferences.wasExternalLaunchMicPermissionAsked(context) -> {
+                VoiceSearchPreferences.markExternalLaunchMicPermissionAsked(context)
+                runCatching { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+                    .onFailure { startFallbackVoiceInput() }
             }
+            else -> startFallbackVoiceInput()
+        }
+    }
+
+    private fun startInAppVoiceInput() {
+        VoiceRecognitionSession.start(
+            context = context,
+            owner = context,
+            onText = onQueryChange,
+            onUnavailable = ::startFallbackVoiceInput,
+        )
+    }
+
+    private fun startFallbackVoiceInput() {
+        if (context.isFinishing) return
         try {
-            voiceInputLauncher.launch(voiceIntent)
+            voiceInputLauncher.launch(VoiceRecognition.fallbackIntent(context))
         } catch (e: ActivityNotFoundException) {
             Toast
                 .makeText(
@@ -170,20 +214,6 @@ class VoiceSearchHandler(
                     Intent.EXTRA_EXCLUDE_COMPONENTS,
                     arrayOf(ComponentName(context, MainActivity::class.java)),
                 )
-        }
-    }
-
-    fun processVoiceInputResult(
-        result: androidx.activity.result.ActivityResult,
-        onQueryChange: (String) -> Unit,
-    ) {
-        val data = result.data
-        val spokenText =
-            data
-                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                ?.firstOrNull()
-        if (!spokenText.isNullOrBlank()) {
-            onQueryChange(spokenText)
         }
     }
 }

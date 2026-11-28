@@ -272,6 +272,8 @@
     <string name="desc_show_options">Mostra opzioni</string>
     <string name="desc_selected">Selezionato</string>
     <string name="desc_voice_search_icon">Avvia la ricerca vocale</string>
+    <string name="desc_voice_search_stop">Interrompi l’ascolto</string>
+    <string name="voice_search_listening">In ascolto…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1276,6 +1278,8 @@
     <string name="permissions_notification_access_desc">Necessario per attivare i punti di notifica, la cronologia delle notifiche e utili funzioni di In breve.</string>
     <string name="permissions_accessibility_lock_screen_title">Accessibilità</string>
     <string name="permissions_accessibility_lock_screen_desc">Abilita gesti, pulsante mobile e SpeedBump.</string>
+    <string name="permissions_microphone_title">Microfono</string>
+    <string name="permissions_microphone_desc">Necessario per la dettatura vocale direttamente nella barra di ricerca, con un’animazione discreta invece di una schermata intera.</string>
     <string name="permissions_contacts_desc">Richiesta per cercare tra i tuoi contatti.</string>
     <string name="permissions_files_desc">Richiesta per cercare tra i tuoi documenti e altri file.</string>
     <string name="permissions_files_title">Accesso ai file</string>

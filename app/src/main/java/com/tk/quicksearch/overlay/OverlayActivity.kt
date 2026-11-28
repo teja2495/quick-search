@@ -10,7 +10,6 @@ import android.view.KeyEvent
 import com.tk.quicksearch.app.quickSearchKeyboardShortcuts
 import android.view.KeyboardShortcutGroup
 import android.view.Menu
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -57,10 +56,6 @@ class OverlayActivity : FragmentActivity() {
     private var pinnedGlanceOnly = false
     private var pinnedGlanceAnchorX: Int? = null
     private var isActivityInstanceTracked = false
-    private val voiceInputLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            voiceSearchHandler.processVoiceInputResult(result, searchViewModel::onQueryChange)
-        }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguageManager.wrapContext(newBase))
@@ -191,7 +186,7 @@ class OverlayActivity : FragmentActivity() {
     }
 
     private fun initializeVoiceSearchHandler() {
-        voiceSearchHandler = VoiceSearchHandler(this, voiceInputLauncher)
+        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onQueryChange)
     }
 
     private fun renderOverlayContent() {

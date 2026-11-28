@@ -48,6 +48,8 @@
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- Voice search in the search bar (SpeechRecognizer); without it the system voice screen opens. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Storage Permissions -->
     <uses-permission
@@ -61,6 +63,10 @@
         tools:ignore="ScopedStorage" />
 
     <queries>
+        <!-- Lets SpeechRecognizer find the device's speech recognition service on Android 11+. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />

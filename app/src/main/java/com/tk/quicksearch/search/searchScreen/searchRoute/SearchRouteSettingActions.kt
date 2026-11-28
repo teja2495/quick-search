@@ -26,6 +26,7 @@ import com.tk.quicksearch.appNotifications.AppNotificationsSettings
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberAppNotificationsConfig
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
+import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingTarget
 import com.tk.quicksearch.settings.toolsSettings.ToolSettingsRegistry
 import com.tk.quicksearch.settings.shared.SettingsCommand
@@ -108,6 +109,11 @@ internal fun rememberRouteSettingActions(
     val onAppNotificationsCheckedChange =
         rememberNotificationDotsCheckedChange { enabled -> AppNotificationsSettings.setEnabled(context, enabled) }
 
+    val onMicIconToggle =
+        rememberMicIconToggle { enabled ->
+            viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.MIC_ICON, enabled))
+        }
+
     val onAppSettingToggle: (AppSettingResult, Boolean) -> Unit = onAppSettingToggle@{ setting, enabled ->
         viewModel.trackRecentAppSettingTap(setting.id)
         setting.booleanSetting?.let {
@@ -125,6 +131,7 @@ internal fun rememberRouteSettingActions(
             AppSettingsToggleKey.APP_NOTIFICATIONS -> onAppNotificationsCheckedChange(enabled)
             AppSettingsToggleKey.SPEED_BUMP_OUTSIDE_QUICK_SEARCH -> speedBumpToggle.setEnabled(enabled)
             AppSettingsToggleKey.APP_LOCK_OUTSIDE_QUICK_SEARCH -> appLockToggle.setEnabled(enabled)
+            AppSettingsToggleKey.MIC_ICON -> onMicIconToggle(enabled)
             AppSettingsToggleKey.OVERLAY_MODE -> {
                 val isDefaultHomeApp = context.isDefaultHomeApp()
                 val shouldEnableOverlay = enabled && !isDefaultHomeApp

@@ -274,6 +274,8 @@
     <string name="desc_show_options">عرض الخيارات</string>
     <string name="desc_selected">تم التحديد</string>
     <string name="desc_voice_search_icon">بدء البحث الصوتي</string>
+    <string name="desc_voice_search_stop">إيقاف الاستماع</string>
+    <string name="voice_search_listening">جارٍ الاستماع…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1338,6 +1340,8 @@
     <string name="permissions_notification_access_desc">مطلوب لتفعيل نقاط الإشعارات وسجل الإشعارات وميزات نظرة سريعة المفيدة.</string>
     <string name="permissions_accessibility_lock_screen_title">إمكانية الوصول</string>
     <string name="permissions_accessibility_lock_screen_desc">لتفعيل الإيماءات والزر العائم وSpeedBump.</string>
+    <string name="permissions_microphone_title">الميكروفون</string>
+    <string name="permissions_microphone_desc">مطلوب للكتابة الصوتية مباشرة في شريط البحث، مع رسوم متحركة بسيطة بدلاً من شاشة كاملة.</string>
     <string name="permissions_contacts_desc">مطلوب للبحث في جهات الاتصال الخاصة بك.</string>
     <string name="permissions_files_desc">مطلوب للبحث في ملفاتك ومستنداتك المختلفة.</string>
     <string name="permissions_files_title">إذن الوصول إلى الملفات</string>

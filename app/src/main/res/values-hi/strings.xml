@@ -273,6 +273,8 @@
     <string name="desc_show_options">विकल्प दिखाएं</string>
     <string name="desc_selected">चयनित</string>
     <string name="desc_voice_search_icon">वॉइस खोज शुरू करें</string>
+    <string name="desc_voice_search_stop">सुनना बंद करें</string>
+    <string name="voice_search_listening">सुन रहा है…</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
@@ -1277,6 +1279,8 @@
     <string name="permissions_notification_access_desc">सूचना बिंदु, सूचना इतिहास और एक नज़र में की उपयोगी सुविधाएं चालू करने के लिए आवश्यक।</string>
     <string name="permissions_accessibility_lock_screen_title">सुलभता</string>
     <string name="permissions_accessibility_lock_screen_desc">जेस्चर, फ़्लोटिंग बटन और SpeedBump सक्षम करता है।</string>
+    <string name="permissions_microphone_title">माइक्रोफ़ोन</string>
+    <string name="permissions_microphone_desc">सर्च बार में ही वॉइस टाइपिंग के लिए ज़रूरी, फ़ुल-स्क्रीन प्रॉम्प्ट के बजाय एक हल्के एनिमेशन के साथ।</string>
     <string name="permissions_contacts_desc">आपके कॉन्टैक्ट्स खोजने के लिए आवश्यक।</string>
     <string name="permissions_files_desc">आपके दस्तावेज़ों और अन्य फाइलों में खोजने के लिए आवश्यक।</string>
     <string name="permissions_files_title">फाइल पहुंच</string>

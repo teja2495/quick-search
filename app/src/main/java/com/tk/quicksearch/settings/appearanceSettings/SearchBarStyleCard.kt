@@ -37,6 +37,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
 import com.tk.quicksearch.search.searchScreen.components.backgroundColor
 import com.tk.quicksearch.search.searchScreen.components.borderColor
 import com.tk.quicksearch.search.searchScreen.components.borderWidth
@@ -257,9 +258,10 @@ fun SearchBarStyleCard(
                     title = stringResource(R.string.settings_mic_icon_title),
                     subtitle = stringResource(R.string.settings_mic_icon_desc),
                     checked = searchBarStyle.showMicIcon,
-                    onCheckedChange = { enabled ->
-                        onSetSearchBarStyle(searchBarStyle.copy(showMicIcon = enabled))
-                    },
+                    onCheckedChange =
+                        rememberMicIconToggle { enabled ->
+                            onSetSearchBarStyle(searchBarStyle.copy(showMicIcon = enabled))
+                        },
                     showDivider = false,
                 )
       }
