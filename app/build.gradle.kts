@@ -17,8 +17,8 @@ android {
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 109
-        versionName = "5.1.1"
+        versionCode = 110
+        versionName = "5.1.2"
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 

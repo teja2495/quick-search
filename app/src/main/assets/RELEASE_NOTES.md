@@ -1,4 +1,5 @@
-- Auto-Backup: Automatically back up your settings to a folder of your choice
-- All Apps Drawer: Sort by name, size, usage, install date, update date, or API level, and uninstall multiple apps at once
-- Option to show full app names in results
-- Performance improvements and bug fixes
+- Weather: New design, and it no longer needs an API key. Try "Weather in New York City"
+- World Clock: No longer needs an API key
+- Voice Search: New design
+- Choose whether search engine results open in the in-app browser or your default browser
+- Choose what happens when you tap the World Clock widget

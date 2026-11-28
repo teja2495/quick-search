@@ -2,7 +2,7 @@
 
 This document highlights all the available features. It also includes details about hidden or non-obvious features that you might miss. Sections from **Overlay Mode** onward follow the order of the Settings screen (Tools settings are covered in the **Tools** section above).
 
-**Version**: 5.1.1 (Updated November 27, 2026)
+**Version**: 5.1.2 (Updated November 28, 2026)
 
 ### Search
 
@@ -27,7 +27,7 @@ This document highlights all the available features. It also includes details ab
 
 - **Multi-App Search** - Type a query, then tap any search engine card to search there. In compact mode, tap an engine icon in the bar above the keyboard.
 - **Browser Integration** - Installed browsers automatically appear as search engines.
-- **In-App Browser** - Open links inside Quick Search instead of an external browser.
+- **In-App Browser** - Open links inside Quick Search instead of an external browser. Search engine results open in the matching app when one handles the link, otherwise in the in-app browser; to use your default browser instead, set **Open search results in** to **Default Browser** in Search Engine settings.
 - **Supported Search Engines** (31 total): AI Search, Google, ChatGPT, Gemini, Perplexity, Grok, Google Maps, Waze, Google Drive, Google Photos, Google Play, Google Translate, Kagi, Kagi Assistant, Muse, YouTube, YouTube Music, Spotify, Reddit, Amazon, X (Twitter), Facebook Marketplace, Bing, DuckDuckGo, Brave, Startpage, You.com, AI Mode, Claude, Wikipedia, F-Droid. Waze, Kagi Assistant, and Muse require their apps to be installed.
 - **YouTube Searches in LibreTube or NewPipe** - The YouTube search engine opens YouTube links, so it can open in LibreTube, NewPipe, or another YouTube client. In Android's App Info for that client, open Set as default, turn on Open supported links, and check every link. Then do the opposite for the YouTube app: turn off Open supported links.
 - **AI Search** - Get AI answers directly in Quick Search once an AI provider is set up, and ask follow-up questions to continue the conversation.
@@ -63,9 +63,9 @@ This document highlights all the available features. It also includes details ab
     - **Time offset from a time** — e.g. 3 hours after 5pm, 30 minutes before 9am, 1 hour after 14:00
 - **Alarms & Timers** - Set alarms and start timers directly from search. For example, search `2:45pm` to set an alarm or `15 min` to start a timer.
 - **Dictionary** - Search `define serendipity` or `serendipity meaning` to see a dictionary card; tap it to view the definition.
-- **World Clock** - Search a city name to see its current time. Requires an AI provider API key.
+- **World Clock** - Search a city name to see its current time, updated live. No API key needed.
 - **Currency Converter** - Convert currencies at the current exchange rate, e.g. `100 USD to EUR`. No API key needed.
-- **Weather** - See the current weather for a location directly in search. Requires an AI provider API key and a model with web search (or a Tavily API key).
+- **Weather** - See the weather for a location directly in search, e.g. `Weather in New York City`: current conditions, feels-like temperature, highs and lows, chance of rain, an outlook for the next few hours, weather alerts, and the forecast for the next few days. Powered by Open-Meteo; no API key needed.
 - **Color Visualizer** - Preview a color from its hex code (e.g. `#FF0000`) or RGB value (e.g. `rgb(255, 0, 0)`).
 - **Custom AI Tools** - Create your own AI Search tools with a custom system prompt. Add `{time}` to the prompt to include the current time. Requires an AI provider API key.
 - **Tasker Integration** - Create Tasker actions using broadcast intents and trigger them from Quick Search with aliases; your query is sent to Tasker as an extra. You can also add Tasker tasks from the App Shortcuts page and launch them from search.
@@ -144,7 +144,7 @@ Available when Quick Search is set as your launcher.
 - **Note Widget** - Show any note on your home screen.
 - **At a Glance Widget** - Works on any launcher, just like At a Glance on the Home screen.
 - **Countdown Widget** - Count down to (or up from) any date, with an optional title. Show the time in days, weeks, months, years, a detailed format (e.g. `6 months 5 days`), or as a progress bar. Adjust text size, colors, and transparency. Tap the widget to change its settings.
-- **World Clock Widget** - Show the current time in multiple cities or time zones. Search for any location, pick from popular cities, and rename each clock. Adjust text colors and transparency.
+- **World Clock Widget** - Show the current time in multiple cities or time zones. Search for any location, pick from popular cities, and rename each clock. Adjust text colors and transparency. Use **Tap Action** to choose what tapping the widget does; it opens your clock app by default.
 - **Reminders Widget** - Show your upcoming reminders on your home screen, with an adjustable date range.
 - **Widget Stacks** - Long-press any widget in the Widgets Panel and tap **+** to stack multiple widgets in the same spot. You can reorder the widgets in a stack.
 
@@ -217,7 +217,7 @@ Available when Quick Search is set as your launcher.
 - **Bottom Searchbar** - Move the search bar to the bottom of the screen.
 - **Search Bar Style** - Customize the Home search bar's border width and color, background color and transparency, and corner radius.
 - **Show Status Bar** - Show or hide the Android status bar at the top of the screen.
-- **Mic Button** - Show a mic button in the search bar for voice typing.
+- **Mic Button** - Show a mic button in the search bar for voice typing. Voice search listens right in the search bar with a subtle animation instead of a full-screen prompt.
 - **Search Hints** - Show or hide the rotating hints in the search bar.
 - **Settings Icon** - Show or hide the settings icon in the search bar.
 - **Pinned Sections Order** - Reorder pinned sections on Home.
@@ -293,6 +293,7 @@ The following pages open from Search Results settings.
 - **Enable & Reorder** - Turn search engines on or off and change their order.
 - **Aliases** - Set or edit each engine's alias.
 - **Alias after Query** - Turn off aliases at the end of a query, or choose whether a space is needed to trigger them.
+- **Open search results in** - Choose whether search engine results open in the **In-App Browser** or your **Default Browser**. Found in the **Search Engine Options** card.
 - **Search Engine Style** - Choose between:
     - **Inline**: Search engines scroll with the results.
     - **Compact**: Search engines stay in one or two rows above the keyboard.
@@ -386,6 +387,7 @@ See the status of each permission and grant it from here.
 - **Contacts** - Needed to search contacts and use calls & texts features.
 - **Files / Storage** - Needed for file search.
 - **Phone** - Needed for direct dial and some calling apps.
+- **Microphone** - Needed for voice typing right in the search bar.
 - **Calendar** - Needed to search calendar events.
 - **Notification Access** - Needed for notification dots, notification history, and media controls.
 - **Post Notifications** - Needed for reminder notifications and pinning results to the notification panel.

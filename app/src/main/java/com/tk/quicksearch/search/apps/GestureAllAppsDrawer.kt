@@ -109,7 +109,6 @@ internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
         getAppTrigger = params.getAppTrigger,
         pinnedPackageNames = pinnedPackageNames,
         shortcutsByPackage = shortcutsByPackage,
-        phoneColumnOverride = params.phoneColumnOverride,
         appIconSizeStep = params.appIconSizeStep,
         iconPackPackage = params.iconPackPackage,
         appIconShape = params.appIconShape,

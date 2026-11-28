@@ -100,14 +100,12 @@ internal fun AllAppsDrawer(
         getAppTrigger: (String) -> com.tk.quicksearch.search.data.preferences.ResultTrigger?,
         pinnedPackageNames: Set<String>,
         shortcutsByPackage: Map<String, List<StaticShortcut>>,
-        phoneColumnOverride: Int,
         appIconSizeStep: Int,
         iconPackPackage: String?,
         appIconShape: AppIconShape,
         notificationBadges: NotificationBadges = NotificationBadges.None,
         hasUsagePermission: Boolean = false,
 ) {
-    val dialogColumns = getAppGridColumns(phoneColumnOverride)
     val context = LocalContext.current
     val view = LocalView.current
     val addToHomeHandler = remember(context) { AddToHomeHandler(context) }
@@ -253,7 +251,7 @@ internal fun AllAppsDrawer(
         ) {
             LazyVerticalGrid(
                     state = gridState,
-                    columns = GridCells.Fixed(dialogColumns),
+                    columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = 4)),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(
                         bottom = if (currentSelection.isEmpty()) 0.dp else
