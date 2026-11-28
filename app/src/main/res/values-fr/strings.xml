@@ -1002,8 +1002,11 @@
 <string name="settings_gemini_api_key_saving">Enregistrement...</string>
 <string name="settings_model_picker_search_hint">Rechercher des modèles</string>
 <string name="settings_model_picker_more_models_hint">Affichage des modèles les plus récents. Recherchez pour en trouver d\'autres.</string>
-<string name="settings_search_engine_alias_suffix_desc">Déclenche le moteur de recherche lorsque vous ajoutez un alias à la fin de la requête. Les alias fonctionnent également s\'ils sont placés au début.</string>
+<string name="settings_search_engine_alias_suffix_desc">Déclenche aussi le moteur de recherche lorsque vous ajoutez un alias à la fin de la requête.</string>
 <string name="settings_search_engine_alias_suffix_title">Alias après la recherche</string>
+<string name="settings_search_engine_options_title">Options du moteur de recherche</string>
+<string name="settings_open_search_results_in_title">Ouvrir les résultats de recherche dans</string>
+<string name="settings_search_results_in_app_browser_toggle">Ouvrir les résultats de recherche dans le navigateur intégré</string>
 <string name="settings_search_engine_browser_default">Navigateur par défaut</string>
 <string name="settings_search_engine_browser_label">Ouvrir dans</string>
 <string name="settings_search_engine_display_compact_desc">Toujours visible au-dessus du clavier sous forme de liste horizontale</string>

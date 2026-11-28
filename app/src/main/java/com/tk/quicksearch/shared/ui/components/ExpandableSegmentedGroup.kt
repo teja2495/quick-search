@@ -45,6 +45,7 @@ import com.tk.quicksearch.shared.util.hapticToggle
  * spring; tapping the header toggles [expanded]. Expanded, [firstTileContent] shows under the
  * header in the same tile and [remainingTiles] (each a [SegmentedTile], indexed from 1 of
  * [tileCount]) follow. The first tile's bottom corners morph between the inner and outer radius.
+ * Pass a null [firstTileContent] for a header-only first tile.
  */
 @Composable
 fun ExpandableSegmentedGroup(
@@ -53,7 +54,7 @@ fun ExpandableSegmentedGroup(
     onExpandedChange: (Boolean) -> Unit,
     tileCount: Int,
     modifier: Modifier = Modifier,
-    firstTileContent: @Composable ColumnScope.() -> Unit,
+    firstTileContent: (@Composable ColumnScope.() -> Unit)?,
     remainingTiles: @Composable ColumnScope.() -> Unit = {},
 ) {
     val view = LocalView.current
@@ -93,23 +94,25 @@ fun ExpandableSegmentedGroup(
                             onExpandedChange(!expanded)
                         },
                     )
-                    AnimatedVisibility(
-                        visible = expanded,
-                        enter = expandVertically() + fadeIn(),
-                        exit = shrinkVertically() + fadeOut(),
-                    ) {
-                        Column(
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        start = SegmentedTileContentPadding,
-                                        end = SegmentedTileContentPadding,
-                                        bottom = SegmentedTileContentPadding,
-                                    ),
-                            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-                            content = firstTileContent,
-                        )
+                    if (firstTileContent != null) {
+                        AnimatedVisibility(
+                            visible = expanded,
+                            enter = expandVertically() + fadeIn(),
+                            exit = shrinkVertically() + fadeOut(),
+                        ) {
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(
+                                            start = SegmentedTileContentPadding,
+                                            end = SegmentedTileContentPadding,
+                                            bottom = SegmentedTileContentPadding,
+                                        ),
+                                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                                content = firstTileContent,
+                            )
+                        }
                     }
                 }
             }

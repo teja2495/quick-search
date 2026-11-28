@@ -20,6 +20,10 @@ import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
+import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
+import com.tk.quicksearch.shared.ui.components.ChoiceOption
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
@@ -57,6 +61,10 @@ fun SearchEngines(
     onUpdateCustomSearchEngine: ((String, String, String, String?, String?) -> Unit)? = null,
     onDeleteCustomSearchEngine: ((String) -> Unit)? = null,
     showAiSearchAtTop: Boolean = false,
+    openResultsInAppBrowser: Boolean = true,
+    onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)? = null,
+    optionsExpanded: Boolean = true,
+    onOptionsExpandedChange: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val hasEnabledEngines =
@@ -86,27 +94,21 @@ fun SearchEngines(
     }
 
     if (showAiSearchAtTop && onToggleSearchEngineAliasSuffixEnabled != null) {
-        SearchEngineAliasSuffixCard(
-            enabled = isSearchEngineAliasSuffixEnabled,
-            onToggle = onToggleSearchEngineAliasSuffixEnabled,
+        SearchEngineOptionsCard(
+            expanded = optionsExpanded,
+            onExpandedChange = { onOptionsExpandedChange?.invoke(it) },
+            aliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
+            onToggleAliasSuffix = onToggleSearchEngineAliasSuffixEnabled,
             triggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
             onToggleTriggerAfterSpace = onToggleAliasTriggerAfterSpaceEnabled,
+            openResultsInAppBrowser = openResultsInAppBrowser,
+            onSetOpenResultsInAppBrowser = onSetOpenResultsInAppBrowser,
+            onOpenAiSearchConfigure = onOpenAiSearchConfigure.takeIf { !aiSearchAvailable },
+            modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
         )
-        Spacer(modifier = Modifier.height(DesignTokens.SpacingSmall))
-    }
-
-    if (!aiSearchAvailable && onOpenAiSearchConfigure != null) {
+    } else if (!aiSearchAvailable && onOpenAiSearchConfigure != null) {
         Box(modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding)) {
-            SettingsSegmentNavigationRow(
-                item = SettingsCardItem(
-                    title = stringResource(R.string.settings_direct_search_setup_nav_title),
-                    description = stringResource(R.string.settings_direct_search_setup_nav_desc),
-                    iconResId = R.drawable.direct_search,
-                    actionOnPress = onOpenAiSearchConfigure,
-                ),
-                index = 0,
-                count = 1,
-            )
+            AiSearchSetupRow(onOpenAiSearchConfigure, index = 0, count = 1)
         }
     }
 
@@ -141,28 +143,124 @@ fun SearchEngines(
 
     if (!showAiSearchAtTop && onToggleSearchEngineAliasSuffixEnabled != null) {
         Spacer(modifier = Modifier.height(DesignTokens.SpacingLarge))
-        SearchEngineAliasSuffixCard(
+        SearchEngineAliasSuffixTile(
             enabled = isSearchEngineAliasSuffixEnabled,
             onToggle = onToggleSearchEngineAliasSuffixEnabled,
             triggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
             onToggleTriggerAfterSpace = onToggleAliasTriggerAfterSpaceEnabled,
+            index = 0,
+            count = 1,
+            modifier = Modifier.padding(bottom = DesignTokens.SpacingMedium),
         )
     }
 }
 
+/** Collapsible group: Alias after Query, Open search results in, and the AI Search setup link. */
 @Composable
-private fun SearchEngineAliasSuffixCard(
+private fun SearchEngineOptionsCard(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    aliasSuffixEnabled: Boolean,
+    onToggleAliasSuffix: (Boolean) -> Unit,
+    triggerAfterSpaceEnabled: Boolean,
+    onToggleTriggerAfterSpace: ((Boolean) -> Unit)?,
+    openResultsInAppBrowser: Boolean,
+    onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)?,
+    onOpenAiSearchConfigure: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val showOpenIn = onSetOpenResultsInAppBrowser != null
+    val showAiSetup = onOpenAiSearchConfigure != null
+    val tileCount = 2 + (if (showOpenIn) 1 else 0) + (if (showAiSetup) 1 else 0)
+    ExpandableSegmentedGroup(
+        title = stringResource(R.string.settings_search_engine_options_title),
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        tileCount = tileCount,
+        modifier = modifier,
+        firstTileContent = null,
+        remainingTiles = {
+            var index = 1
+            SearchEngineAliasSuffixTile(
+                enabled = aliasSuffixEnabled,
+                onToggle = onToggleAliasSuffix,
+                triggerAfterSpaceEnabled = triggerAfterSpaceEnabled,
+                onToggleTriggerAfterSpace = onToggleTriggerAfterSpace,
+                index = index++,
+                count = tileCount,
+            )
+            if (onSetOpenResultsInAppBrowser != null) {
+                OpenSearchResultsInTile(
+                    inAppBrowser = openResultsInAppBrowser,
+                    onSelect = onSetOpenResultsInAppBrowser,
+                    index = index++,
+                    count = tileCount,
+                )
+            }
+            if (onOpenAiSearchConfigure != null) {
+                AiSearchSetupRow(onOpenAiSearchConfigure, index = index, count = tileCount)
+            }
+        },
+    )
+}
+
+@Composable
+private fun AiSearchSetupRow(
+    onOpenAiSearchConfigure: () -> Unit,
+    index: Int,
+    count: Int,
+) {
+    SettingsSegmentNavigationRow(
+        item = SettingsCardItem(
+            title = stringResource(R.string.settings_direct_search_setup_nav_title),
+            description = stringResource(R.string.settings_direct_search_setup_nav_desc),
+            iconResId = R.drawable.direct_search,
+            actionOnPress = onOpenAiSearchConfigure,
+        ),
+        index = index,
+        count = count,
+    )
+}
+
+@Composable
+private fun OpenSearchResultsInTile(
+    inAppBrowser: Boolean,
+    onSelect: (Boolean) -> Unit,
+    index: Int,
+    count: Int,
+) {
+    SegmentedTile(index = index, count = count) {
+        SegmentedTileContent {
+            Text(
+                text = stringResource(R.string.settings_open_search_results_in_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            ConnectedChoiceGroup(
+                options =
+                    listOf(
+                        ChoiceOption(true, stringResource(R.string.browser_in_app_name)),
+                        ChoiceOption(false, stringResource(R.string.settings_search_engine_browser_default)),
+                    ),
+                selected = inAppBrowser,
+                onSelect = onSelect,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SearchEngineAliasSuffixTile(
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
-    triggerAfterSpaceEnabled: Boolean = true,
-    onToggleTriggerAfterSpace: ((Boolean) -> Unit)? = null,
+    triggerAfterSpaceEnabled: Boolean,
+    onToggleTriggerAfterSpace: ((Boolean) -> Unit)?,
+    index: Int,
+    count: Int,
+    modifier: Modifier = Modifier,
 ) {
     // One tile: the switch row, with its trigger-after-space option nested below while it is on.
-    SegmentedTile(
-        index = 0,
-        count = 1,
-        modifier = Modifier.padding(bottom = DesignTokens.SpacingMedium),
-    ) {
+    SegmentedTile(index = index, count = count, modifier = modifier) {
         Column {
             SettingsToggleRow(
                 title = stringResource(R.string.settings_search_engine_alias_suffix_title),

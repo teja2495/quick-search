@@ -1002,8 +1002,11 @@
     <string name="settings_gemini_api_key_saving">Αποθήκευση...</string>
     <string name="settings_model_picker_search_hint">Αναζήτηση μοντέλων</string>
     <string name="settings_model_picker_more_models_hint">Εμφανίζονται τα πιο πρόσφατα μοντέλα. Κάντε αναζήτηση για άλλα.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί τη μηχανή αναζήτησης όταν προσθέτετε μια συντομογραφία στο τέλος του ερωτήματος. Οι συντομογραφίες λειτουργούν πάντα και στην αρχή.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί επίσης τη μηχανή αναζήτησης όταν προσθέτετε μια συντομογραφία στο τέλος του ερωτήματος.</string>
     <string name="settings_search_engine_alias_suffix_title">Συντομογραφία μετά το ερώτημα</string>
+    <string name="settings_search_engine_options_title">Επιλογές μηχανής αναζήτησης</string>
+    <string name="settings_open_search_results_in_title">Άνοιγμα αποτελεσμάτων αναζήτησης σε</string>
+    <string name="settings_search_results_in_app_browser_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στο ενσωματωμένο πρόγραμμα περιήγησης</string>
     <string name="settings_search_engine_browser_default">Προεπιλεγμένο πρόγραμμα περιήγησης</string>
     <string name="settings_search_engine_browser_label">Άνοιγμα σε</string>
     <string name="settings_search_engine_display_compact_desc">Πάντα ορατό πάνω από το πληκτρολόγιο ως οριζόντια λίστα</string>

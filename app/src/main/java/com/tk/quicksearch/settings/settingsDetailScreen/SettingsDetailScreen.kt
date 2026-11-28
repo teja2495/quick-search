@@ -234,6 +234,19 @@ internal fun SettingsDetailLevel1Screen(
                             onToggleAliasTriggerAfterSpaceEnabled =
                                 callbacks.onToggleAliasTriggerAfterSpaceEnabled,
                             showAiSearchAtTop = true,
+                            openResultsInAppBrowser =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting
+                                    .valueIn(state.booleanSettings),
+                            optionsExpanded = aiSearchSetupExpanded,
+                            onOptionsExpandedChange = { onToggleAiSearchSetupExpanded?.invoke() },
+                            onSetOpenResultsInAppBrowser = { inAppBrowser ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting,
+                                        inAppBrowser,
+                                    ),
+                                )
+                            },
                         )
                     }
 

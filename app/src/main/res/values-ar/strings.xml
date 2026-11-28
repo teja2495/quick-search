@@ -1059,8 +1059,11 @@
     <string name="settings_gemini_api_key_saving">جارٍ الحفظ…</string>
     <string name="settings_model_picker_search_hint">ابحث عن النماذج</string>
     <string name="settings_model_picker_more_models_hint">يتم عرض أحدث النماذج. ابحث للعثور على غيرها.</string>
-    <string name="settings_search_engine_alias_suffix_desc">تفعيل محرك البحث عند إضافة الاسم المستعار في نهاية عبارة البحث. سيعمل الاسم المستعار دائماً في بداية العبارة.</string>
+    <string name="settings_search_engine_alias_suffix_desc">تفعيل محرك البحث أيضاً عند إضافة الاسم المستعار في نهاية عبارة البحث.</string>
     <string name="settings_search_engine_alias_suffix_title">الاسم المستعار بعد عبارة البحث</string>
+    <string name="settings_search_engine_options_title">خيارات محرك البحث</string>
+    <string name="settings_open_search_results_in_title">فتح نتائج البحث في</string>
+    <string name="settings_search_results_in_app_browser_toggle">فتح نتائج البحث في المتصفح المدمج</string>
     <string name="settings_search_engine_browser_default">المتصفح الافتراضي</string>
     <string name="settings_search_engine_browser_label">الفتح بواسطة</string>
     <string name="settings_search_engine_display_compact_desc">تظهر دائماً كقائمة أفقية فوق لوحة المفاتيح مباشرةً</string>

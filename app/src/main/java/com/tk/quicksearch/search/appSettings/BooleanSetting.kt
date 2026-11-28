@@ -42,6 +42,15 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("apps", "label", "name", "truncate", "wrap", "long"),
         ),
     ),
+    SEARCH_RESULTS_IN_APP_BROWSER(
+        BooleanSetting(
+            preferenceKey = "search_results_in_app_browser",
+            defaultValue = true,
+            searchId = "app_toggle_search_results_in_app_browser",
+            titleRes = R.string.settings_search_results_in_app_browser_toggle,
+            keywords = listOf("search engine", "browser", "default browser", "custom tab", "open links"),
+        ),
+    ),
     NOW_PLAYING_ALBUM_TINT(
         BooleanSetting(
             preferenceKey = "now_playing_album_tint_enabled",

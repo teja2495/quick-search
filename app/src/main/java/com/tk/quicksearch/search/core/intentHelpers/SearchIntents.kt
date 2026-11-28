@@ -3,10 +3,14 @@ package com.tk.quicksearch.search.core.intentHelpers
 import android.app.Application
 import android.app.SearchManager
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import androidx.browser.customtabs.CustomTabsIntent
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.search.data.preferences.BasePreferences
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
 import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
@@ -31,27 +35,19 @@ internal object SearchIntents {
 
         val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
 
+        if (isWebUrl(searchUrl) && prefersInAppBrowser(context)) {
+            // Prefer the engine's own app when it handles this link; otherwise stay in an in-app browser tab.
+            if (tryOpenInNativeApp(context, searchUrl)) return
+            openUrlInCustomTabsOrFallback(context, searchUrl, onShowToast)
+            return
+        }
+
         val intent =
             Intent(Intent.ACTION_VIEW, Uri.parse(searchUrl)).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
-        if (!IntentUtils.canResolveIntent(context, intent)) {
-            onShowToast?.invoke(
-                R.string.common_error_unable_to_open,
-                context.getString(searchEngine.getDisplayNameResId()),
-            )
-            return
-        }
-
-        try {
-            context.startActivity(intent)
-        } catch (exception: ActivityNotFoundException) {
-            onShowToast?.invoke(
-                R.string.common_error_unable_to_open,
-                context.getString(searchEngine.getDisplayNameResId()),
-            )
-        } catch (exception: SecurityException) {
+        if (!IntentUtils.canResolveIntent(context, intent) || !tryStartIntent(context, intent)) {
             onShowToast?.invoke(
                 R.string.common_error_unable_to_open,
                 context.getString(searchEngine.getDisplayNameResId()),
@@ -173,6 +169,11 @@ internal object SearchIntents {
             return
         }
         val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
+        if (isWebUrl(url) && prefersInAppBrowser(context)) {
+            if (tryOpenInNativeApp(context, url)) return
+            openUrlInCustomTabsOrFallback(context, url, onShowToast)
+            return
+        }
         val intent =
             Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
                 addCategory(Intent.CATEGORY_BROWSABLE)
@@ -192,6 +193,67 @@ internal object SearchIntents {
             trimmedUrl.matches(Regex("^[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$")) -> "https://$trimmedUrl"
             else -> "https://www.google.com/search?q=${Uri.encode(trimmedUrl)}"
         }
+    }
+
+    /** "Open search results in": In-App Browser (default) or the default browser. */
+    private fun prefersInAppBrowser(context: Application): Boolean {
+        val setting = BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting
+        return context
+            .getSharedPreferences(BasePreferences.PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean(setting.preferenceKey, setting.defaultValue)
+    }
+
+    private fun isWebUrl(url: String): Boolean {
+        val scheme = Uri.parse(url).scheme?.lowercase(Locale.ROOT)
+        return scheme == "http" || scheme == "https"
+    }
+
+    /**
+     * Opens [url] only in a non-browser app that handles it (an app deep link).
+     * Returns false when only browsers can handle it.
+     */
+    private fun tryOpenInNativeApp(
+        context: Application,
+        url: String,
+    ): Boolean {
+        val uri = Uri.parse(url)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val intent =
+                Intent(Intent.ACTION_VIEW, uri).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER)
+                }
+            return tryStartIntent(context, intent)
+        }
+
+        val packageManager = context.packageManager
+        val browserPackages =
+            runCatching {
+                packageManager
+                    .queryIntentActivities(
+                        Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE),
+                        0,
+                    ).mapTo(HashSet()) { it.activityInfo.packageName }
+            }.getOrDefault(emptySet())
+        val nativePackages =
+            runCatching {
+                packageManager
+                    .queryIntentActivities(
+                        Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE),
+                        0,
+                    ).map { it.activityInfo.packageName }
+                    .filter { it !in browserPackages }
+                    .distinct()
+            }.getOrDefault(emptyList())
+        if (nativePackages.isEmpty()) return false
+
+        val intent =
+            Intent(Intent.ACTION_VIEW, uri).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (nativePackages.size == 1) setPackage(nativePackages.single())
+            }
+        return tryStartIntent(context, intent)
     }
 
     private fun openUrlInCustomTabsOrFallback(

@@ -1003,8 +1003,11 @@
     <string name="settings_gemini_api_key_saving">Menyimpan...</string>
     <string name="settings_model_picker_search_hint">Cari model</string>
     <string name="settings_model_picker_more_models_hint">Menampilkan model terbaru. Cari untuk menemukan model lainnya.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Picu mesin pencari saat Anda menambahkan alias di akhir kueri. Alias akan selalu berfungsi di awal.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Juga picu mesin pencari saat Anda menambahkan alias di akhir kueri.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias Setelah Kueri</string>
+    <string name="settings_search_engine_options_title">Opsi Mesin Pencari</string>
+    <string name="settings_open_search_results_in_title">Buka hasil pencarian di</string>
+    <string name="settings_search_results_in_app_browser_toggle">Buka hasil pencarian di Browser Dalam Aplikasi</string>
     <string name="settings_search_engine_browser_default">Browser Default</string>
     <string name="settings_search_engine_browser_label">Buka di</string>
     <string name="settings_search_engine_display_compact_desc">Selalu terlihat di atas keyboard sebagai daftar horizontal</string>

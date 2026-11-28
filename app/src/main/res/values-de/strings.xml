@@ -1002,8 +1002,11 @@
     <string name="settings_gemini_api_key_saving">Wird gespeichert...</string>
     <string name="settings_model_picker_search_hint">Modelle durchsuchen</string>
     <string name="settings_model_picker_more_models_hint">Es werden die neuesten Modelle angezeigt. Suche nach weiteren.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Löst die Suchmaschine aus, wenn du am Ende der Suchanfrage einen Alias hinzufügst. Aliase funktionieren immer am Anfang.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Löst die Suchmaschine auch aus, wenn du am Ende der Suchanfrage einen Alias hinzufügst.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias nach Anfrage</string>
+    <string name="settings_search_engine_options_title">Suchmaschinenoptionen</string>
+    <string name="settings_open_search_results_in_title">Suchergebnisse öffnen in</string>
+    <string name="settings_search_results_in_app_browser_toggle">Suchergebnisse im In-App-Browser öffnen</string>
     <string name="settings_search_engine_browser_default">Standard-Browser</string>
     <string name="settings_search_engine_browser_label">Öffnen in</string>
     <string name="settings_search_engine_display_compact_desc">Immer als horizontale Liste über der Tastatur sichtbar</string>

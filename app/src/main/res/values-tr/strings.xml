@@ -1001,8 +1001,11 @@
 <string name="settings_gemini_api_key_saving">Kaydediliyor...</string>
 <string name="settings_model_picker_search_hint">Modelleri ara</string>
 <string name="settings_model_picker_more_models_hint">En yeni modeller gösteriliyor. Diğerlerini bulmak için arayın.</string>
-<string name="settings_search_engine_alias_suffix_desc">Sorgunun sonuna bir kısaltma eklediğinde arama motorunu tetikler. Kısaltmalar sorgunun başında da her zaman çalışır.</string>
+<string name="settings_search_engine_alias_suffix_desc">Sorgunun sonuna bir kısaltma eklediğinde de arama motorunu tetikle.</string>
 <string name="settings_search_engine_alias_suffix_title">Sorgudan sonra kısaltma</string>
+<string name="settings_search_engine_options_title">Arama Motoru Seçenekleri</string>
+<string name="settings_open_search_results_in_title">Arama sonuçlarını şurada aç</string>
+<string name="settings_search_results_in_app_browser_toggle">Arama sonuçlarını uygulama içi tarayıcıda aç</string>
 <string name="settings_search_engine_browser_default">Varsayılan tarayıcı</string>
 <string name="settings_search_engine_browser_label">Şurada aç:</string>
 <string name="settings_search_engine_display_compact_desc">Klavyenin üzerinde yatay bir liste olarak her zaman görünür</string>

@@ -107,8 +107,8 @@ fun SettingsDetailRoute(
             remember(detailType) {
                 mutableStateOf(
                         if (detailType == SettingsDetailType.SEARCH_ENGINES) {
-                            // Always start expanded in search engine settings screen
-                            true
+                            // Search Engine Options card; remembers its collapse state.
+                            userPreferences.isAiSearchSetupExpanded()
                         } else {
                             true
                         },
