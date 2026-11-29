@@ -1,5 +1,12 @@
 package com.tk.quicksearch.search.searchScreen.components
 
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.VerticalDivider
+
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -281,7 +288,7 @@ internal class OpenKeyboardPillMemory {
 
 internal val LocalOpenKeyboardPillMemory = staticCompositionLocalOf { OpenKeyboardPillMemory() }
 
-private enum class SearchBarTrailingAction { Listening, Clear, Mic, Settings, None }
+private enum class SearchBarTrailingAction { Listening, Clear, MicAndSettings, Mic, Settings, None }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -301,6 +308,7 @@ internal fun SearchBarTrailingIcon(
         when {
             isListening -> SearchBarTrailingAction.Listening
             showClear -> SearchBarTrailingAction.Clear
+            showMic && showSettings -> SearchBarTrailingAction.MicAndSettings
             showMic -> SearchBarTrailingAction.Mic
             showSettings -> SearchBarTrailingAction.Settings
             else -> SearchBarTrailingAction.None
@@ -343,51 +351,88 @@ internal fun SearchBarTrailingIcon(
                     )
                 }
 
-            SearchBarTrailingAction.Mic ->
-                AppIconButton(onClick = onMic, tooltip = stringResource(R.string.desc_voice_search_icon)) {
-                    Icon(
-                        imageVector = MaterialSymbols.Mic,
-                        contentDescription = stringResource(R.string.desc_voice_search_icon),
-                        tint = iconColor,
-                    )
-                }
+            SearchBarTrailingAction.Mic -> SearchBarMicIconButton(iconColor = iconColor, onClick = onMic)
 
-            SearchBarTrailingAction.Settings -> {
-                val context = LocalContext.current
-                val view = LocalView.current
-                val settingsLabel = stringResource(R.string.desc_open_settings)
-                AppPlainTooltip(text = settingsLabel, preserveLongPress = true) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .size(DesignTokens.Spacing48)
-                                .clip(AppShapes.full)
-                                .combinedClickable(
-                                    hapticFeedbackEnabled = false,
-                                    role = Role.Button,
-                                    onLongClickLabel = stringResource(R.string.desc_open_device_settings),
-                                    onLongClick = {
-                                        hapticStrong(view)()
-                                        openDeviceSettings(context)
-                                    },
-                                    onClick = onSettings,
-                                ),
-                    ) {
-                        Icon(
-                            imageVector = MaterialSymbols.Settings,
-                            contentDescription = settingsLabel,
-                            tint = iconColor,
-                        )
-                    }
+            SearchBarTrailingAction.Settings -> SearchBarSettingsIconButton(iconColor = iconColor, onClick = onSettings)
+
+            // Both stay plain icons inside the bar; a thin divider keeps them from reading as one
+            // control.
+            SearchBarTrailingAction.MicAndSettings ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SearchBarMicIconButton(iconColor = iconColor, onClick = onMic)
+                    VerticalDivider(
+                        modifier = Modifier.height(DesignTokens.SpacingXXLarge),
+                        thickness = DesignTokens.BorderWidth,
+                        color = iconColor.copy(alpha = TrailingDividerAlpha),
+                    )
+                    SearchBarSettingsIconButton(iconColor = iconColor, onClick = onSettings)
                 }
-            }
 
             SearchBarTrailingAction.None -> Unit
         }
         }
     }
 }
+
+@Composable
+private fun SearchBarMicIconButton(
+    iconColor: Color,
+    onClick: () -> Unit,
+) {
+    AppIconButton(onClick = onClick, tooltip = stringResource(R.string.desc_voice_search_icon)) {
+        Icon(
+            imageVector = MaterialSymbols.Mic,
+            contentDescription = stringResource(R.string.desc_voice_search_icon),
+            tint = iconColor,
+        )
+    }
+}
+
+/** Settings icon button; long-press opens the system Settings app. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SearchBarSettingsIconButton(
+    iconColor: Color,
+    onClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val view = LocalView.current
+    val settingsLabel = stringResource(R.string.desc_open_settings)
+    AppPlainTooltip(text = settingsLabel, preserveLongPress = true) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .size(DesignTokens.Spacing48)
+                    .clip(AppShapes.full)
+                    .combinedClickable(
+                        hapticFeedbackEnabled = false,
+                        role = Role.Button,
+                        onLongClickLabel = stringResource(R.string.desc_open_device_settings),
+                        onLongClick = {
+                            hapticStrong(view)()
+                            openDeviceSettings(context)
+                        },
+                        onClick = onClick,
+                    ),
+        ) {
+            Icon(
+                imageVector = MaterialSymbols.Settings,
+                contentDescription = settingsLabel,
+                tint = iconColor,
+            )
+        }
+    }
+}
+
+/** Opens the system Settings app; used by long-press on the search bar's settings icon. */
+internal fun openDeviceSettings(context: Context) {
+    runCatching {
+        context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}
+
+private const val TrailingDividerAlpha = 0.3f
 
 private const val TrailingIconShrinkMs = AppMotion.DurationExit
 private const val TrailingIconGrowMs = AppMotion.DurationShort

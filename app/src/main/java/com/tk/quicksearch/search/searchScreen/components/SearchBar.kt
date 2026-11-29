@@ -714,7 +714,7 @@ internal fun PersistentSearchBar(
                 trailingIcon = {
                     SearchBarTrailingIcon(
                         showClear = isAliasDetected || query.isNotEmpty(),
-                        showSettings = showSettingsIcon && !searchBarStyle.showMicIcon,
+                        showSettings = showSettingsIcon,
                         showMic = searchBarStyle.showMicIcon,
                         accentColor = accentIconColor,
                         iconColor = searchBarIconColor,

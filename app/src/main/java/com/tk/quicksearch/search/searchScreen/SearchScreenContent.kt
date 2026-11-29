@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import com.tk.quicksearch.search.searchScreen.components.SearchBarWithSettingsButton
+import com.tk.quicksearch.search.searchScreen.components.PersistentSearchBar
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.undoSnackbarAvoidArea
 import androidx.compose.foundation.layout.ime
@@ -515,7 +515,7 @@ internal fun SearchScreenContent(
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
 
     val searchFieldContent: @Composable () -> Unit = {
-        SearchBarWithSettingsButton(
+        PersistentSearchBar(
                 query = state.query,
                 selectRetainedQuery = state.selectRetainedQuery,
                 onSelectRetainedQueryHandled = onSelectRetainedQueryHandled,
