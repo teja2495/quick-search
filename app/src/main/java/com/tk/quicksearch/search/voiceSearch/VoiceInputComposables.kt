@@ -17,13 +17,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
 import com.tk.quicksearch.shared.ui.components.AppMessages
 
 /**
  * The search screen's mic action. Listens in the search bar when the device supports it and the
- * microphone is granted, otherwise opens the system voice screen; it never asks for the permission
- * (turning on the mic icon does). Tapping it while listening stops listening. Listening is
- * cancelled when the screen stops.
+ * microphone is granted, otherwise opens the system voice screen. Turning on the mic icon asks for
+ * the permission; for users who turned it on before it did, the first tap without the permission
+ * asks once, then listens in the bar if granted or opens the system voice screen if refused.
+ * Tapping it while listening stops listening. Listening is cancelled when the screen stops.
  */
 @Composable
 fun rememberVoiceInputStarter(onQueryChange: (String) -> Unit): () -> Unit {
@@ -34,6 +36,34 @@ fun rememberVoiceInputStarter(onQueryChange: (String) -> Unit): () -> Unit {
             VoiceRecognition.fallbackResultText(result)?.let { currentOnQueryChange(it) }
         }
     val owner = remember(context) { context.findActivity() ?: context }
+    val startInAppOrFallback =
+        remember(context, owner, fallbackLauncher) {
+            {
+                val launchFallback = {
+                    try {
+                        fallbackLauncher.launch(VoiceRecognition.fallbackIntent(context))
+                    } catch (_: ActivityNotFoundException) {
+                        AppMessages.show(context, R.string.voice_input_not_available)
+                    }
+                }
+                if (VoiceRecognition.canUseInAppInput(context)) {
+                    VoiceRecognitionSession.start(
+                        context = context,
+                        owner = owner,
+                        onText = { currentOnQueryChange(it) },
+                        onUnavailable = launchFallback,
+                    )
+                } else {
+                    launchFallback()
+                }
+            }
+        }
+    val currentStartInAppOrFallback by rememberUpdatedState(startInAppOrFallback)
+    // Either way the user meant to search by voice, so the answer goes straight on to it.
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+            currentStartInAppOrFallback()
+        }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, owner) {
         val observer =
@@ -43,25 +73,17 @@ fun rememberVoiceInputStarter(onQueryChange: (String) -> Unit): () -> Unit {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    return remember(context, owner, fallbackLauncher) {
+    return remember(context, startInAppOrFallback, permissionLauncher) {
         {
-            val launchFallback = {
-                try {
-                    fallbackLauncher.launch(VoiceRecognition.fallbackIntent(context))
-                } catch (_: ActivityNotFoundException) {
-                    AppMessages.show(context, R.string.voice_input_not_available)
-                }
-            }
             when {
                 VoiceRecognitionSession.isListening.value -> VoiceRecognitionSession.stop()
-                VoiceRecognition.canUseInAppInput(context) ->
-                    VoiceRecognitionSession.start(
-                        context = context,
-                        owner = owner,
-                        onText = { currentOnQueryChange(it) },
-                        onUnavailable = launchFallback,
-                    )
-                else -> launchFallback()
+                VoiceRecognition.shouldRequestPermission(context) &&
+                    !VoiceSearchPreferences.wasMicButtonPermissionAsked(context) -> {
+                    VoiceSearchPreferences.markMicButtonPermissionAsked(context)
+                    runCatching { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+                        .onFailure { startInAppOrFallback() }
+                }
+                else -> startInAppOrFallback()
             }
         }
     }
@@ -82,6 +104,8 @@ fun rememberMicIconToggle(onToggle: (Boolean) -> Unit): (Boolean) -> Unit {
         { enabled ->
             currentOnToggle(enabled)
             if (enabled && VoiceRecognition.shouldRequestPermission(context)) {
+                // Asked here, so the mic button's one-time ask for earlier users isn't needed.
+                VoiceSearchPreferences.markMicButtonPermissionAsked(context)
                 runCatching { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) }
             }
         }
