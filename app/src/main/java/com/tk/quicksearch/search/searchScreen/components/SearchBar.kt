@@ -465,6 +465,7 @@ internal fun PersistentSearchBar(
         )
     // Palettes are centralized in AppColors; the sweep settles on the accent, the resting border's color.
     val activeColors = remember(accentColor) { AppColors.SearchFieldGooglePalette + List(SweepAccentTailStops) { accentColor } }
+    val listeningGlow = rememberSearchBarListeningGlow(isVoiceListening)
     val aliasMorphHorizontalTravelPx = with(density) { AliasMorphHorizontalTravel.toPx() }
     val aliasMorphVerticalTravelPx = with(density) { AliasMorphVerticalTravel.toPx() }
 
@@ -474,6 +475,7 @@ internal fun PersistentSearchBar(
                 .fillMaxWidth()
                 .welcomeMorphTarget(cornerRadius, searchBarBackground)
                 .then(if (transparentBackground) Modifier else Modifier.insetCardGlow(restingBorderColor, barShape))
+                .searchBarListeningGlow(listeningGlow, cornerRadius, accentColor)
                 .graphicsLayer {
                     // The inset strip already paints the card behind a transparent bar, so an
                     // accent-tinted shadow would only wash colour across the bar's interior.
