@@ -3,10 +3,14 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
+import com.tk.quicksearch.search.searchScreen.components.openKeyboardNavigationBarBand
+import androidx.compose.runtime.DisposableEffect
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -86,6 +90,7 @@ internal fun SearchScreenBottomChrome(
     showSearchField: Boolean,
     searchFieldContent: @Composable () -> Unit,
     shouldShowOpenKeyboardAction: Boolean,
+    showOpenKeyboardNavigationBand: Boolean,
     delayedOpenKeyboardActionVisible: Boolean,
     hideOpenKeyboardActionInstantly: Boolean,
     openKeyboardText: String,
@@ -313,14 +318,34 @@ internal fun SearchScreenBottomChrome(
             }
         }
 
-        Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
+        // Composed from the pill's enter until its exit animation ends.
+        var openKeyboardActionComposed by remember { mutableStateOf(false) }
+        Box(
+                modifier =
+                        Modifier.fillMaxWidth()
+                                .extendToScreenEdges()
+                                .then(
+                                        if (isOverlayPresentation) {
+                                            Modifier
+                                        } else {
+                                            // From the moment the keyboard starts closing, ahead of
+                                            // the pill, so the wallpaper never shows behind the
+                                            // gesture bar in between.
+                                            Modifier.openKeyboardNavigationBarBand(
+                                                    visible = showOpenKeyboardNavigationBand || openKeyboardActionComposed,
+                                                    showWallpaperBackground = state.showWallpaperBackground,
+                                            )
+                                        },
+                                ),
+        ) {
             androidx.compose.animation.AnimatedVisibility(
                     visible = shouldShowOpenKeyboardAction && delayedOpenKeyboardActionVisible,
                     modifier = Modifier.fillMaxWidth(),
                     // Growing the pill pushes all of Home up, so spread that move evenly: emphasized
                     // decelerate does most of it in the first few frames and reads as a jump.
+                    // No fade on the strip itself: a half-transparent surface lets the wallpaper
+                    // flash through while it grows. Its buttons fade in below instead.
                     enter =
-                            fadeIn(animationSpec = tween(durationMillis = AppMotion.DurationMedium, easing = AppMotion.EmphasizedEasing)) +
                                     expandVertically(
                                             expandFrom = Alignment.Bottom,
                                             animationSpec = tween(durationMillis = AppMotion.DurationLarge, easing = AppMotion.EmphasizedEasing),
@@ -335,13 +360,22 @@ internal fun SearchScreenBottomChrome(
                                 )
                             },
             ) {
+                DisposableEffect(Unit) {
+                    openKeyboardActionComposed = true
+                    onDispose { openKeyboardActionComposed = false }
+                }
+                val buttonsAlpha by
+                        transition.animateFloat(
+                                transitionSpec = { tween(durationMillis = AppMotion.DurationMedium, easing = AppMotion.EmphasizedEasing) },
+                                label = "openKeyboardButtonsAlpha",
+                        ) { if (it == EnterExitState.PreEnter) 0f else 1f }
                 OpenKeyboardAction(
                         text = openKeyboardText,
                         onVoiceClick = onVoiceClick,
                         // The search bar's own mic already covers voice search.
                         showMic = !state.searchBarStyle.showMicIcon,
                         showWallpaperBackground = state.showWallpaperBackground,
-                        extendBehindNavigationBar = !isOverlayPresentation,
+                        contentAlpha = { buttonsAlpha },
                         // Only the engine strip / AI follow-up input bring their own bottom spacing.
                         padTop =
                                 isSearchHistoryExpanded ||

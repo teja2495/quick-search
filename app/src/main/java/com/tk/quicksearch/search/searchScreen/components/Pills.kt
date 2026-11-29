@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.platform.LocalContext
@@ -369,31 +370,18 @@ internal fun OpenKeyboardAction(
     showWallpaperBackground: Boolean,
     modifier: Modifier = Modifier,
     showMic: Boolean = true,
-    extendBehindNavigationBar: Boolean = false,
     padTop: Boolean = false,
+    contentAlpha: () -> Float = { 1f },
 ) {
-    val backgroundColor =
-        insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground))
+    val backgroundColor = openKeyboardActionBackground(showWallpaperBackground)
     // Buttons are tinted from the strip's own foreground, so they sit in the same neutral family as
     // the strip and the cards above it in every theme instead of introducing a new hue.
     val contentColor = MaterialTheme.colorScheme.onSurface
-    // The strip ends at the navigation bar inset; carry its colour on down to the screen edge so it
-    // reads as one surface behind the gesture bar instead of stopping short above it.
-    val navigationBarBottom =
-        if (extendBehindNavigationBar) WindowInsets.navigationBars.getBottom(LocalDensity.current) else 0
     Surface(
         modifier =
             modifier
                 .fillMaxWidth()
-                .drawBehind {
-                    if (navigationBarBottom > 0) {
-                        drawRect(
-                            color = backgroundColor,
-                            topLeft = Offset(0f, size.height),
-                            size = Size(size.width, navigationBarBottom.toFloat()),
-                        )
-                    }
-                }.insetCardBackdrop(true, RectangleShape),
+                .insetCardBackdrop(true, RectangleShape),
         color = backgroundColor,
         tonalElevation = DesignTokens.ElevationLevel0,
     ) {
@@ -401,6 +389,8 @@ internal fun OpenKeyboardAction(
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    // Only the buttons fade; the surface stays solid so no wallpaper shows through.
+                    .graphicsLayer { alpha = contentAlpha() }
                     // An engine strip above already ends with its own bottom padding; without one
                     // ([padTop]) the band needs the same space above the buttons as below them.
                     .padding(
@@ -437,6 +427,30 @@ internal fun OpenKeyboardAction(
     }
 }
 
+
+/** The Open Keyboard strip's surface colour, shared with the band behind the gesture bar below it. */
+@Composable
+internal fun openKeyboardActionBackground(showWallpaperBackground: Boolean): Color =
+    insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground))
+
+/**
+ * Carries the Open Keyboard strip's colour from the bottom of this element down behind the gesture
+ * bar. It lives outside the strip's enter animation so the band is there the moment the keyboard
+ * closes, instead of the wallpaper showing through until the strip has faded in.
+ */
+@Composable
+internal fun Modifier.openKeyboardNavigationBarBand(visible: Boolean, showWallpaperBackground: Boolean): Modifier {
+    val color = openKeyboardActionBackground(showWallpaperBackground)
+    val navigationBarBottom = WindowInsets.navigationBars.getBottom(LocalDensity.current)
+    if (!visible || navigationBarBottom <= 0) return this
+    return drawBehind {
+        drawRect(
+            color = color,
+            topLeft = Offset(0f, size.height),
+            size = Size(size.width, navigationBarBottom.toFloat()),
+        )
+    }
+}
 
 private val VoiceButtonWidth = 72.dp
 

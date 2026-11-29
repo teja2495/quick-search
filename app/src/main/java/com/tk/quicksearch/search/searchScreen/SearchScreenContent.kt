@@ -317,17 +317,18 @@ internal fun SearchScreenContent(
     val overlayActionTint = surfaceColors.overlayActionTint
     val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
-    val shouldShowOpenKeyboardAction =
+    val openKeyboardActionAllowed =
             expandedSection == ExpandedSection.NONE &&
                     !showBottomSearchBar &&
-                    // An already visible pill stays while the keyboard opens over it, then goes.
-                    (if (isImeTargetVisible) isImeOpening && delayedOpenKeyboardActionVisible else !isImeVisible) &&
                     !isPhysicalKeyboardConnected && !isNumberPadVisible &&
                     canShowOpenKeyboardPill &&
                     hasClosedStartupKeyboardAfterLaunch &&
                     !state.restoreSearchKeyboard &&
                     !isSearchHistoryExpanded && !welcomeMorphRunning() &&
                     LocalOpenPopupTracker.current?.hasOpenPopup != true
+    // An already visible pill stays while the keyboard opens over it, then goes.
+    val shouldShowOpenKeyboardAction = openKeyboardActionAllowed &&
+            (if (isImeTargetVisible) isImeOpening && delayedOpenKeyboardActionVisible else !isImeVisible)
 
     LaunchedEffect(shouldShowOpenKeyboardAction) {
         if (!shouldShowOpenKeyboardAction) {
@@ -773,6 +774,8 @@ internal fun SearchScreenContent(
             showSearchField = showSearchField,
             searchFieldContent = searchFieldContent,
             shouldShowOpenKeyboardAction = shouldShowOpenKeyboardAction,
+            // Home settles the moment the keyboard starts closing, so the band must not wait for it.
+            showOpenKeyboardNavigationBand = openKeyboardActionAllowed && !isImeTargetVisible,
             delayedOpenKeyboardActionVisible = delayedOpenKeyboardActionVisible,
             // The opening keyboard has already covered it; collapsing it again would jump.
             hideOpenKeyboardActionInstantly = isImeTargetVisible,
