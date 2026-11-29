@@ -3,6 +3,7 @@ package com.tk.quicksearch.shared.ui.components
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -96,14 +97,17 @@ internal fun AppPlainTooltip(
     } else {
         modifier
     }
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = { PlainTooltip { Text(text) } },
-        state = state,
-        modifier = anchorModifier,
-        enableUserInput = !preserveLongPress,
-        content = content,
-    )
+    // TooltipBox wraps its anchor in an unmodified Box, so parent-data modifiers such as `align`
+    // and `weight` passed to it would be lost. This Box is the direct child of the caller's layout.
+    Box(modifier = anchorModifier, propagateMinConstraints = true) {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+            tooltip = { PlainTooltip { Text(text) } },
+            state = state,
+            enableUserInput = !preserveLongPress,
+            content = content,
+        )
+    }
 }
 
 @Composable
