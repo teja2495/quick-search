@@ -18,7 +18,7 @@ This document highlights all the available features. It also includes details ab
 - **Device Settings Search** - Jump straight to specific device settings.
 - **App Settings Search** - Find any Quick Search setting by searching for it.
 - **App Suggestions** - When the search bar is empty, suggested apps appear. Swipe the row to switch between **New & Updated**, **Pinned**, and **Most Used**. Drag one pinned app onto another to create a folder. Works best with usage access; without it, suggestions are based on apps you opened from Quick Search.
-- **View All Apps** - Browse all installed apps from a button below app suggestions. Turn on **All Apps** in More Options. Use the **Sort by** button at the top to sort by **Name**, **APK Size**, **Install Date**, **Last Update**, or **API Level** (plus **Most Used** and **Least Used** with usage access), and the arrow button next to it to reverse the order. Tap the delete button to select several apps and uninstall them together.
+- **View All Apps** - Browse all installed apps from a button below app suggestions. Turn on **All Apps** in More Options. Use the **Sort by** button at the top to sort by **Name**, **APK Size**, **Install Date**, **Last Update**, or **API Level** (plus **Most Used** and **Least Used** with usage access), and the arrow button next to it to reverse the order; your sort choice is remembered. Tap the search button to search your apps. Tap the delete button to select several apps and uninstall them together.
 - **Screen Time** - Search `screen time` to see today's phone usage. Long-press an app to see its screen time.
 
 ---
@@ -37,7 +37,7 @@ This document highlights all the available features. It also includes details ab
 
 ### Tools
 
-- **Calculator** - Type a math expression to see the result instantly. Switch to the number keyboard to get calculator buttons.
+- **Calculator** - Type a math expression to see the result instantly. The built-in number pad opens with calculator buttons (digits, parentheses, `+ − × ÷`, `.`, and `%`); tap **ABC** to go back to the regular keyboard.
 - **Unit Converter** - Convert units directly from the search bar, e.g. `5 lbs in kgs`. Supported conversions:
     - Length: m, km, cm, mm, µm (um), nm, mi, yd, ft, in, nmi
     - Mass: kg, g, mg, µg (ug), lb, oz, st, tonne (metric ton), US ton (short ton)
@@ -181,7 +181,7 @@ Available when Quick Search is set as your launcher.
     - Tap emails, phone numbers, or links in an answer to email, call, or open them.
     - Tap the "Powered by" text in a result to quickly switch models.
 - **Physical Keyboard Shortcuts** - Navigate results, open items, and perform actions with a physical keyboard.
-- **Keyboard Buttons** - When the keyboard is closed, tap the small **Open Keyboard** button to reopen it. When you type numbers, a **Switch to number** button appears, handy for the calculator.
+- **Keyboard Buttons** - When the keyboard is closed, tap the small **Open Keyboard** button to reopen it. When you type numbers, a **Number Keyboard** button appears; it opens Quick Search's built-in number pad, handy for the calculator. Hold the delete key to keep deleting, and tap **ABC** to switch back to letters.
 - **Remove History Items** - Long-press any search history item to remove it.
 - **Search Engine Long-Press** - Long-press any search engine icon or card (inline or compact) to jump to Search Engines settings, where you can manage engines, order, and aliases.
 - **Contacts**

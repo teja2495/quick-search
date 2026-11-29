@@ -1,5 +1,6 @@
-- Weather: New design, and it no longer needs an API key. Try "Weather in New York City"
-- World Clock: No longer needs an API key
-- Voice Search: New design
+- Weather tool: New design, and it no longer needs an API key. Try "Weather in New York City"
+- World Clock tool no longer needs an API key
+- Updated design for voice search
+- Custom number keyboard
 - Choose whether search engine results open in the in-app browser or your default browser
 - Choose what happens when you tap the World Clock widget
