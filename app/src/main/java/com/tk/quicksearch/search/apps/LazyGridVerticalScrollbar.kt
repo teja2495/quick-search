@@ -43,7 +43,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 
-internal val LazyGridScrollbarTouchWidth = DesignTokens.MinTouchTarget
+// Narrow so the strip covers only the edge of the grid's last column, not its icons and labels.
+internal val LazyGridScrollbarTouchWidth = 24.dp
 private val ThumbWidth = DesignTokens.SpacingXSmall
 private val DraggedThumbWidth = 6.dp
 private const val ThumbHideDelayMillis = 1200L
@@ -64,7 +65,10 @@ internal fun LazyGridVerticalScrollbar(
         state: LazyGridState,
         modifier: Modifier = Modifier,
         onDragFractionChange: (Float?) -> Unit = {},
-        /** Draws the thumb this far past the strip's end edge, e.g. into the container's padding. */
+        /**
+         * Shifts the strip (and its thumb) this far past the container's end edge, e.g. into its
+         * padding, so less of the touch area overlaps the grid's last column.
+         */
         thumbEndOutset: Dp = 0.dp,
 ) {
     val metrics by remember {
@@ -118,6 +122,7 @@ internal fun LazyGridVerticalScrollbar(
     BoxWithConstraints(
             modifier =
                     modifier
+                            .offset(x = thumbEndOutset)
                             .fillMaxHeight()
                             .width(LazyGridScrollbarTouchWidth)
                             // The strip overlays the grid's last column, so it takes touches only
@@ -195,7 +200,7 @@ internal fun LazyGridVerticalScrollbar(
                         Modifier
                                 .offset {
                                     val fraction = dragFraction ?: resolved.scrollFraction
-                                    IntOffset(thumbEndOutset.roundToPx(), (maxOffsetPx * fraction).roundToInt())
+                                    IntOffset(0, (maxOffsetPx * fraction).roundToInt())
                                 }
                                 .padding(end = ThumbEndInset)
                                 .alpha(thumbAlpha)
