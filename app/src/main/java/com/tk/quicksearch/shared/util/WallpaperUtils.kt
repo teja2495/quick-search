@@ -51,6 +51,8 @@ object WallpaperUtils {
     @Volatile
     private var cachedWallpaperAppearance: ImageAppearance? = null
     @Volatile
+    private var cachedWallpaperAppearanceId: Int? = null
+    @Volatile
     private var cachedOverlayCustomAppearanceUri: String? = null
     @Volatile
     private var cachedOverlayCustomAppearance: ImageAppearance? = null
@@ -503,10 +505,13 @@ object WallpaperUtils {
     }
 
     private suspend fun getWallpaperAppearance(context: Context): ImageAppearance? {
-        cachedWallpaperAppearance?.let { return it }
+        // Without a wallpaper-changed receiver running, the id is what notices a new wallpaper.
+        val currentId = withContext(Dispatchers.IO) { getCurrentSystemWallpaperId(context) }
+        fun isCurrent(id: Int?) = currentId == null || id == currentId
+        cachedWallpaperAppearance?.takeIf { isCurrent(cachedWallpaperAppearanceId) }?.let { return it }
         // Analysis samples the image down to a few dozen pixels, so a thumbnail is enough.
         val bitmap =
-            cachedBitmap
+            cachedBitmap?.takeIf { isCurrent(cachedSystemWallpaperId) }
                 ?: withContext(Dispatchers.IO) {
                     loadUncachedWallpaperBitmap(context, divisor = WALLPAPER_THUMBNAIL_DIVISOR)
                 }
@@ -515,6 +520,7 @@ object WallpaperUtils {
             ImageAppearanceUtils.analyze(bitmap)
         }.also { appearance ->
             cachedWallpaperAppearance = appearance
+            cachedWallpaperAppearanceId = currentId
         }
     }
 

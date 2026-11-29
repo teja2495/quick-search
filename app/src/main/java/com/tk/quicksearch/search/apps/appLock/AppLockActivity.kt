@@ -5,7 +5,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +23,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,7 +44,9 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
+import com.tk.quicksearch.shared.util.isDarkTheme
 import com.tk.quicksearch.shared.util.lockPortraitOrientationOnPhones
+import com.tk.quicksearch.shared.util.setSystemBarsDark
 
 /**
  * Covers a locked app that was opened outside Quick Search until the user unlocks it.
@@ -56,6 +61,10 @@ class AppLockActivity : FragmentActivity() {
     private var promptShown = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         lockPortraitOrientationOnPhones()
         @Suppress("DEPRECATION")
@@ -69,6 +78,8 @@ class AppLockActivity : FragmentActivity() {
         if (!bind(intent)) return
         val preferences = UserAppPreferences(this)
         setContent {
+            val useDarkSystemBars = preferences.getAppThemeMode().isDarkTheme()
+            SideEffect { setSystemBarsDark(useDarkSystemBars) }
             QuickSearchTheme(
                 fontScaleMultiplier = preferences.getFontScaleMultiplier(),
                 appTheme = preferences.getAppTheme(),

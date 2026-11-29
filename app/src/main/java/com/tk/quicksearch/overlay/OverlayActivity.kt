@@ -19,10 +19,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -31,14 +29,11 @@ import com.tk.quicksearch.app.startup.StartupCoordinator
 import com.tk.quicksearch.app.startup.StartupMode
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.app.UiSurfaceMemoryManager
-import com.tk.quicksearch.search.core.AppThemeMode
-import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
 import com.tk.quicksearch.shared.util.AppLanguageManager
-import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.widgets.searchWidget.MicAction
 import com.tk.quicksearch.widgets.searchWidget.VoiceSearchHandler
 import com.tk.quicksearch.shared.util.lockPortraitOrientationOnPhones
@@ -192,32 +187,11 @@ class OverlayActivity : FragmentActivity() {
     private fun renderOverlayContent() {
         setContentWithFrostedCards {
             val uiState by searchViewModel.uiState.collectAsStateWithLifecycle()
-            val context = LocalContext.current
+            // The overlay floats over another app, so its bars follow the system's light/dark
+            // setting rather than Quick Search's theme or background. Android can't report the
+            // app underneath's icon color, and this full-screen window decides the bar icons.
             val isSystemDarkTheme = isSystemInDarkTheme()
-            val wallpaperIsDark by produceState<Boolean?>(
-                initialValue = null,
-                uiState.backgroundSource,
-                uiState.customImageUri,
-            ) {
-                value =
-                    if (uiState.backgroundSource == BackgroundSource.THEME) {
-                        null
-                    } else {
-                        WallpaperUtils.getBackgroundAppearance(
-                            context = context,
-                            backgroundSource = uiState.backgroundSource,
-                            customImageUri = uiState.customImageUri,
-                        )?.isDark
-                    }
-            }
-            val useDarkSystemBarsFromTheme =
-                when (uiState.appThemeMode) {
-                    AppThemeMode.LIGHT -> false
-                    AppThemeMode.DARK -> true
-                    AppThemeMode.SYSTEM -> isSystemDarkTheme
-                }
-            val useDarkSystemBars = wallpaperIsDark ?: useDarkSystemBarsFromTheme
-            SideEffect { setSystemBarsDark(useDarkSystemBars) }
+            SideEffect { setSystemBarsDark(isSystemDarkTheme) }
             QuickSearchTheme(
                 fontScaleMultiplier = uiState.fontScaleMultiplier,
                 useSystemFont = uiState.useSystemFont,

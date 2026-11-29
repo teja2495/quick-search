@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,7 +31,6 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.notes.NotesRoomStore
 import com.tk.quicksearch.search.data.preferences.AppGlanceItemSettings
@@ -40,6 +38,8 @@ import com.tk.quicksearch.search.data.preferences.newWidgetGlanceItems
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
 import com.tk.quicksearch.shared.util.AppLanguageManager
+import com.tk.quicksearch.shared.util.isDarkTheme
+import com.tk.quicksearch.shared.util.setSystemBarsDark
 import com.tk.quicksearch.widgets.widgetConfigScreen.WidgetConfigScreen
 import com.tk.quicksearch.widgets.mediaControlsWidget.rememberMediaControlsAccess
 import com.tk.quicksearch.widgets.utils.launcherWidgetContentScale
@@ -102,32 +102,8 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
 
         setContent {
             val uiState by searchViewModel.uiState.collectAsStateWithLifecycle()
-            val isSystemDarkTheme = isSystemInDarkTheme()
-            val useDarkSystemBars =
-                if (uiState.deviceThemeEnabled) {
-                    isSystemDarkTheme
-                } else {
-                    when (uiState.appThemeMode) {
-                        AppThemeMode.LIGHT -> false
-                        AppThemeMode.DARK -> true
-                        AppThemeMode.SYSTEM -> isSystemDarkTheme
-                    }
-                }
-            SideEffect {
-                val systemBarStyle =
-                    if (useDarkSystemBars) {
-                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                    } else {
-                        SystemBarStyle.light(
-                            android.graphics.Color.TRANSPARENT,
-                            android.graphics.Color.TRANSPARENT,
-                        )
-                    }
-                enableEdgeToEdge(
-                    statusBarStyle = systemBarStyle,
-                    navigationBarStyle = systemBarStyle,
-                )
-            }
+            val useDarkSystemBars = uiState.appThemeMode.isDarkTheme()
+            SideEffect { setSystemBarsDark(useDarkSystemBars) }
             QuickSearchTheme(
                 fontScaleMultiplier = uiState.fontScaleMultiplier,
                 useSystemFont = uiState.useSystemFont,

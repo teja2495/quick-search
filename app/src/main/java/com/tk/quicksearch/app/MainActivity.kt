@@ -29,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -48,7 +47,6 @@ import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchViewModel
-import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
@@ -70,6 +68,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.util.lockPortraitOrientationOnPhones
+import com.tk.quicksearch.shared.util.isDarkTheme
+import com.tk.quicksearch.shared.util.rememberBackgroundIsDark
 import com.tk.quicksearch.shared.util.setSystemBarsDark
 
 open class MainActivity : FragmentActivity() {
@@ -383,19 +383,22 @@ open class MainActivity : FragmentActivity() {
             LaunchedEffect(uiState.showStatusBar) {
                 updateStatusBarVisibility(showStatusBar = uiState.showStatusBar)
             }
-            val isSystemDarkTheme = isSystemInDarkTheme()
-            val useDarkSystemBars =
-                when (uiState.appThemeMode) {
-                    AppThemeMode.LIGHT -> false
-                    AppThemeMode.DARK -> true
-                    AppThemeMode.SYSTEM -> isSystemDarkTheme
-                }
-            SideEffect { setSystemBarsDark(useDarkSystemBars) }
             val showsSystemWallpaperBackdrop =
                 canShowSystemWallpaperBackdrop &&
                     uiState.backgroundSource ==
                     com.tk.quicksearch.search.core.BackgroundSource.SYSTEM_WALLPAPER
             SideEffect { updateSystemWallpaperWindowFlag(showsSystemWallpaperBackdrop) }
+            // Every page here (Home, settings, notes) draws the same background, so the bars
+            // follow the wallpaper or custom image when one is applied, and the theme otherwise.
+            val themeIsDark = uiState.appThemeMode.isDarkTheme()
+            val backgroundIsDark =
+                rememberBackgroundIsDark(
+                    backgroundSource = uiState.backgroundSource,
+                    customImageUri = uiState.customImageUri,
+                    systemWallpaperShown = showsSystemWallpaperBackdrop,
+                )
+            val useDarkSystemBars = backgroundIsDark ?: themeIsDark
+            SideEffect { setSystemBarsDark(useDarkSystemBars) }
             QuickSearchTheme(
                 fontScaleMultiplier = uiState.fontScaleMultiplier,
                 useSystemFont = uiState.useSystemFont,

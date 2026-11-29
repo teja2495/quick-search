@@ -11,7 +11,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,6 +52,8 @@ import com.tk.quicksearch.settings.shared.SettingsScreenBackground
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
 import com.tk.quicksearch.shared.util.AppLanguageManager
+import com.tk.quicksearch.shared.util.isDarkTheme
+import com.tk.quicksearch.shared.util.setSystemBarsDark
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
 import com.tk.quicksearch.tools.aiSearch.LlmModelCatalogCache
@@ -96,19 +97,8 @@ class CustomInfoActivity : ComponentActivity() {
         // The time the editor last saved, to tell a changed time from one left as it was.
         var savedDueMillis = editingItem?.dueMillis
         setContent {
-            val useDarkSystemBars = when (preferences.getAppThemeMode()) {
-                com.tk.quicksearch.search.core.AppThemeMode.LIGHT -> false
-                com.tk.quicksearch.search.core.AppThemeMode.DARK -> true
-                com.tk.quicksearch.search.core.AppThemeMode.SYSTEM -> isSystemInDarkTheme()
-            }
-            SideEffect {
-                val style = if (useDarkSystemBars) {
-                    SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                } else {
-                    SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-                }
-                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
-            }
+            val useDarkSystemBars = preferences.getAppThemeMode().isDarkTheme()
+            SideEffect { setSystemBarsDark(useDarkSystemBars) }
             QuickSearchTheme(
                 fontScaleMultiplier = preferences.getFontScaleMultiplier(),
                 useSystemFont = preferences.shouldUseSystemFont(),
