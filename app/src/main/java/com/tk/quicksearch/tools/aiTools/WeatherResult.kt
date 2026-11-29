@@ -75,16 +75,11 @@ fun WeatherResult(
     val formatter = remember(locale) { WeatherFormatter(context, locale) }
     val outlook = remember(report) { report?.let(::weatherOutlook) }
     val alerts = remember(report) { report?.let(::weatherAlerts).orEmpty() }
-    val copyText =
-        remember(report, formatter) {
-            report?.let { formatter.copyText(it, outlook, alerts) }
-        }
 
     GeminiResultCard(
         showWallpaperBackground = showWallpaperBackground,
         showAttribution = false,
         usedModelId = null,
-        copyText = copyText,
         // Open-Meteo data is CC BY 4.0, so the card credits it wherever the data is shown.
         footerText = report?.let { stringResource(R.string.weather_attribution) },
     ) {

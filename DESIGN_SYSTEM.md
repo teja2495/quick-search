@@ -383,6 +383,7 @@ settings and add a property in sorted order.
 | `InformationCard`, `InformationCardFooter` | Tool and AI answer cards. The footer is the Material card action area: source at the start, outlined 20dp `IconButton`s with tooltips at the end |
 | `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping |
 | `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
+| `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions |
 | `WidgetConfigScaffold`, `WidgetSettingTile`, `WidgetColorChoiceGroup`, `WidgetSaveButton` | Widget configuration screens, built on segmented tiles and connected choices |
 

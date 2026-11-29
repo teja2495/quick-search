@@ -145,15 +145,4 @@ internal class WeatherFormatter(
                 context.getString(R.string.weather_precipitation_chance, percent(it))
             },
         ).joinToString(", ")
-
-    fun copyText(report: WeatherReport, outlook: WeatherOutlook?, alerts: List<WeatherAlert>): String =
-        buildString {
-            append(report.locationName)
-            append('\n').append(temperature(report.temperature))
-            conditionLabel(report.condition)?.let { append(' ').append(it) }
-            feelsLike(report)?.let { append(" · ").append(it) }
-            outlook?.let { append('\n').append(outlook(it)) }
-            if (alerts.isNotEmpty()) append('\n').append(alerts.joinToString(" · ") { alert(it, report) })
-            report.days.forEachIndexed { index, day -> append('\n').append(dayDescription(day, index)) }
-        }
 }

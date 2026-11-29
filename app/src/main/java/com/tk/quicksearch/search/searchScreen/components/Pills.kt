@@ -74,8 +74,6 @@ import com.tk.quicksearch.shared.ui.components.ConnectedButtonRow
 
 private val QuickActionIconSize = 16.dp
 
-/** Space above the number keyboard operator row, inside its band. */
-internal val NumberKeyboardOperatorRowTopPadding = DesignTokens.SpacingSmall
 private val QuickActionMinFontSize = 10.sp
 
 /** Auto-size step in sp, shared by the labels and the size they report to [QuickActionLabelSizing]. */
@@ -476,83 +474,6 @@ internal fun OverlayExpandPill(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(DesignTokens.ButtonIconSizeExtraSmall),
             )
-        }
-    }
-}
-
-@Composable
-internal fun NumberKeyboardOperatorPills(
-    onOperatorClick: (String) -> Unit,
-    isOverlayPresentation: Boolean = false,
-    extendToScreenEdges: Boolean = true,
-    showWallpaperBackground: Boolean = false,
-    // Drawn inside a host surface (the bottom search card), whose background shows through.
-    transparentBackground: Boolean = false,
-    modifier: Modifier = Modifier,
-) {
-    val operators = remember { listOf("+", "-", "×", "/", "(", ")") }
-    val containerBackgroundColor =
-        when {
-            transparentBackground -> Color.Transparent
-            // Same frosted band as the engine strip it sits under.
-            showWallpaperBackground ->
-                insetCardBackground(true, AppColors.getSearchEngineSectionBackground(true))
-            isOverlayPresentation -> MaterialTheme.colorScheme.surface
-            MaterialTheme.colorScheme.surface == MaterialTheme.colorScheme.background &&
-                MaterialTheme.colorScheme.background.red < 0.1f &&
-                MaterialTheme.colorScheme.background.green < 0.1f &&
-                MaterialTheme.colorScheme.background.blue < 0.1f ->
-                AppColors.SearchBarBackground
-            else -> MaterialTheme.colorScheme.surface
-        }
-    val operatorChipColor = AppColors.KeyboardPillBackground
-    val operatorChipTextColor = AppColors.KeyboardPillText
-    val operatorChipBorderColor = AppColors.SearchChromeOutlineBorder
-
-    Surface(
-        modifier =
-            (if (extendToScreenEdges) modifier.extendToScreenEdges() else modifier)
-                .insetCardBackdrop(showWallpaperBackground && !transparentBackground, RectangleShape),
-        color = containerBackgroundColor,
-        shape = AppShapes.none,
-        tonalElevation = DesignTokens.ElevationLevel0,
-    ) {
-        BoxWithConstraints(
-            modifier = Modifier.fillMaxWidth().padding(
-                start = DesignTokens.SpacingLarge,
-                end = DesignTokens.SpacingLarge,
-                top = if (transparentBackground) 0.dp else NumberKeyboardOperatorRowTopPadding,
-                bottom = DesignTokens.SpacingSmall,
-            ),
-        ) {
-            val spacing = DesignTokens.SpacingXSmall
-            val keyWidth = ((maxWidth - spacing * operators.lastIndex) / operators.size)
-                .coerceAtLeast(DesignTokens.MinTouchTarget)
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(spacing),
-            ) {
-                operators.forEach { operator ->
-                    Surface(
-                        onClick = { onOperatorClick(operator) },
-                        modifier = Modifier.width(keyWidth).semantics { role = Role.Button },
-                        shape = AppShapes.full,
-                        color = operatorChipColor,
-                        border = BorderStroke(DesignTokens.KeyboardPillBorderStrokeWidth, operatorChipBorderColor),
-                    ) {
-                        Box(
-                            modifier = Modifier.height(DesignTokens.MinTouchTarget),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = operator,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = operatorChipTextColor,
-                            )
-                        }
-                    }
-                }
-            }
         }
     }
 }

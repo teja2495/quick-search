@@ -44,6 +44,7 @@ internal fun rememberSearchBarGeometry(
     expandedSection: ExpandedSection,
     isSearchHistoryExpanded: Boolean,
     isOverlayPresentation: Boolean,
+    isNumberPadVisible: Boolean = false,
 ): SearchBarGeometry {
     val density = LocalDensity.current
     // With the bottom search bar, compact engines turn into a rounded card that the bar sits at the
@@ -66,13 +67,14 @@ internal fun rememberSearchBarGeometry(
     // clear anyway. With the keyboard open nothing reserves that space, so the card spreads to the
     // screen edges and down onto the keyboard. Keyed on the IME animation target so the card starts
     // moving together with the keyboard in both directions instead of after it settles. The overlay
-    // has no gesture handle to clear, so its card always spans the overlay's full width.
+    // has no gesture handle to clear, so its card always spans the overlay's full width. The in-app
+    // number pad stands in for the keyboard, so the card meets it the same way.
     @OptIn(ExperimentalLayoutApi::class)
     val isImeOpeningOrOpen = WindowInsets.imeAnimationTarget.getBottom(density) > 0
     val insetEngineStripFullBleedFractionState =
             animateFloatAsState(
                     targetValue =
-                            if (useInsetEngineStrip && (isOverlayPresentation || isImeOpeningOrOpen)) {
+                            if (useInsetEngineStrip && (isOverlayPresentation || isImeOpeningOrOpen || isNumberPadVisible)) {
                                 1f
                             } else {
                                 0f

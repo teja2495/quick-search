@@ -142,3 +142,14 @@ internal fun Modifier.collapseUnderRisingKeyboard(): Modifier {
         layout(placeable.width, height) { placeable.place(0, 0) }
     }
 }
+
+/** Whether any of the keyboard is on screen right now, opening, open or closing. */
+@Composable
+internal fun rememberKeyboardOnScreen(): State<Boolean> {
+    val density = LocalDensity.current
+    val ime = WindowInsets.ime
+    val navigationBars = WindowInsets.navigationBars
+    return remember(ime, navigationBars, density) {
+        derivedStateOf { ime.getBottom(density) > navigationBars.getBottom(density) }
+    }
+}

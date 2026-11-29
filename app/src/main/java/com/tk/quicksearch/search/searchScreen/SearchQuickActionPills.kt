@@ -61,6 +61,11 @@ internal fun SearchQuickActionPills(
     bottomPadding: Dp = DesignTokens.SpacingMedium,
     /** Pulls the row up into padding the content above already provides, tightening the gap. */
     topOverlap: Dp = 0.dp,
+    /**
+     * The row leaves as part of a larger move (the number pad replacing the keyboard), so it
+     * collapses on the same curve and duration as that move instead of snapping shut at the end.
+     */
+    exitWithLayoutMove: Boolean = false,
 ) {
     val context = LocalContext.current
     val visible =
@@ -154,11 +159,19 @@ internal fun SearchQuickActionPills(
                                             animationSpec = tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing),
                                     ),
                     exit =
-                            fadeOut(animationSpec = tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
+                            if (exitWithLayoutMove) {
+                                fadeOut(animationSpec = tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedEasing)) +
+                                    shrinkVertically(
+                                            shrinkTowards = Alignment.Top,
+                                            animationSpec = tween(AppMotion.DurationStandard, easing = AppMotion.EmphasizedEasing),
+                                    )
+                            } else {
+                                fadeOut(animationSpec = tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
                                     shrinkVertically(
                                             shrinkTowards = Alignment.Top,
                                             animationSpec = tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
-                                    ),
+                                    )
+                            },
             ) {
                 CompositionLocalProvider(LocalQuickActionLabelSizing provides labelSizing) {
                 Row(

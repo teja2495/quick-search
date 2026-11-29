@@ -1,10 +1,13 @@
 package com.tk.quicksearch.search.searchScreen
 
-import com.tk.quicksearch.search.searchScreen.components.NumberKeyboardOperatorPills
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -13,13 +16,15 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.tk.quicksearch.R
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
@@ -27,7 +32,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.ColumnScope
 import com.tk.quicksearch.searchEngines.inline.compactTopDividerColor
-import com.tk.quicksearch.search.searchScreen.components.NumberKeyboardOperatorRowTopPadding
 import com.tk.quicksearch.searchEngines.inline.SearchEngineSectionConstants
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Column
@@ -76,10 +80,9 @@ internal fun SearchScreenBottomChrome(
     predictedTargetForIndicator: PredictedSubmitTarget?,
     activeToolCardConfig: ToolCardConfig?,
     showOnlyToolActionInCompactSection: Boolean,
-    shouldRenderInlineNumberKeyboardOperators: Boolean,
+    numberPad: SearchNumberPadState?,
     showBottomSearchBar: Boolean,
     isOverlayPresentation: Boolean,
-    onQueryChanged: (String) -> Unit,
     showSearchField: Boolean,
     searchFieldContent: @Composable () -> Unit,
     shouldShowOpenKeyboardAction: Boolean,
@@ -100,9 +103,9 @@ internal fun SearchScreenBottomChrome(
                                     detectedTimerSeconds,
                                     detectedReminderSchedule,
                             ),
-                    // "Switch back" answers the user's own tap, so it never waits.
-                    showImmediately =
-                            keyboardSwitchText == stringResource(R.string.keyboard_switch_back),
+                    // Back from the number pad the pills return with the keyboard, in one move,
+                    // instead of popping in after it has settled.
+                    showImmediately = numberPad?.isAwaitingKeyboard == true,
             )
     val keyboardSwitchText = settledQuickActions.keyboardSwitchText
     val shouldShowPhoneCallAction = settledQuickActions.shouldShowPhoneCallAction
@@ -181,6 +184,7 @@ internal fun SearchScreenBottomChrome(
             topPadding = topPadding,
             bottomPadding = bottomPadding,
             topOverlap = topOverlap,
+            exitWithLayoutMove = numberPad != null,
         )
     }
 
@@ -202,18 +206,8 @@ internal fun SearchScreenBottomChrome(
                             state.searchEnginesState is SearchEnginesVisibility.Full ||
                             (state.searchEnginesState is SearchEnginesVisibility.Hidden &&
                                     activeToolCardConfig != null))
-    val numberOperatorsBelowPills =
-            shouldRenderInlineNumberKeyboardOperators &&
-                    (pillsBelowBottomSearchBar || useInsetEngineStrip || !showBottomSearchBar)
-    // The pills' bottom padding mirrors the space above them. A number operator row directly below
-    // adds its own top padding, so it is taken off here to keep the pills centered.
-    val pillsBottomPadding: (androidx.compose.ui.unit.Dp) -> androidx.compose.ui.unit.Dp = { gapAbove ->
-        if (numberOperatorsBelowPills && !useInsetEngineStrip) {
-            (gapAbove - NumberKeyboardOperatorRowTopPadding).coerceAtLeast(0.dp)
-        } else {
-            gapAbove
-        }
-    }
+    // The pills' bottom padding mirrors the space above them.
+    val pillsBottomPadding: (androidx.compose.ui.unit.Dp) -> androidx.compose.ui.unit.Dp = { it }
     // Hosted pills sit right under the engine row, whose own bottom padding is the gap above them.
     // The pills use a tighter gap on both sides, so they pull up into part of that padding; the
     // engine row keeps its full padding whenever no pills are showing.
@@ -261,40 +255,19 @@ internal fun SearchScreenBottomChrome(
         }
     }
 
-    val operatorsVisible = shouldRenderInlineNumberKeyboardOperators
-    // Under the bottom search card the operator row joins the card's own surface, so the card
-    // carries one frosted background down to the keyboard instead of stacking a separate band.
-    val numberOperatorsInInsetCard = useInsetEngineStrip && engineAreaHostsPills
-    val numberKeyboardOperators: @Composable (Boolean, Boolean) -> Unit = { visible, insideCard ->
-        AnimatedVisibility(
-                visible = visible,
-                modifier = Modifier.fillMaxWidth(),
-                enter =
-                        fadeIn(animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
-                                expandVertically(
-                                        expandFrom = Alignment.Bottom,
-                                        animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing),
-                                ),
-                exit =
-                        fadeOut(animationSpec = tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
-                                shrinkVertically(
-                                        shrinkTowards = Alignment.Bottom,
-                                        animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
-                                ),
-        ) {
-            NumberKeyboardOperatorPills(
-                    modifier = if (insideCard) Modifier else Modifier.imePadding(),
-                    isOverlayPresentation = isOverlayPresentation,
-                    extendToScreenEdges = false,
-                    showWallpaperBackground = state.showWallpaperBackground,
-                    transparentBackground = insideCard,
-                    onOperatorClick = { operator -> onQueryChanged(state.query + operator) },
-            )
-        }
-    }
-
     // Surfaces pinned here float over the results, which scroll beneath them and show through blurred.
-    CompositionLocalProvider(LocalInsetCardBackdropTargetsEnabled provides true) {
+    // Over the number pad they fade to solid instead, so the card and the pad read as one surface.
+    val chromeSolidFraction =
+            animateFloatAsState(
+                    // Back to letters, fade out with the rising keyboard, not after it has settled.
+                    targetValue = if (numberPad != null && !numberPad.isAwaitingKeyboard) 1f else 0f,
+                    animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedEasing),
+                    label = "numberPadChromeSolid",
+            )
+    CompositionLocalProvider(
+            LocalInsetCardBackdropTargetsEnabled provides true,
+            LocalInsetCardSolidFraction provides chromeSolidFraction,
+    ) {
         if (expandedSection == ExpandedSection.NONE) {
             if (!useInsetEngineStrip) {
                 CompositionLocalProvider(
@@ -305,35 +278,6 @@ internal fun SearchScreenBottomChrome(
                 }
             }
             if (!useInsetEngineStrip && !pillsBelowBottomSearchBar) standaloneQuickActionPills()
-
-            Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
-                androidx.compose.animation.AnimatedVisibility(
-                        visible = shouldRenderInlineNumberKeyboardOperators && !showBottomSearchBar,
-                        modifier = Modifier.fillMaxWidth(),
-                        enter =
-                                fadeIn(animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
-                                        expandVertically(
-                                                expandFrom = Alignment.Bottom,
-                                                animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing),
-                                        ),
-                        exit =
-                                fadeOut(animationSpec = tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
-                                        shrinkVertically(
-                                                shrinkTowards = Alignment.Bottom,
-                                                animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
-                                        ),
-                ) {
-                    NumberKeyboardOperatorPills(
-                            modifier = Modifier.imePadding(),
-                            isOverlayPresentation = isOverlayPresentation,
-                            extendToScreenEdges = false,
-                            showWallpaperBackground = state.showWallpaperBackground,
-                            onOperatorClick = { operator ->
-                                onQueryChanged(state.query + operator)
-                            },
-                    )
-                }
-            }
         }
 
         if (showSearchField && showBottomSearchBar) {
@@ -347,36 +291,16 @@ internal fun SearchScreenBottomChrome(
                 standaloneQuickActionPills()
             }
             if (useInsetEngineStrip) {
-                CompositionLocalProvider(
-                        LocalSearchEngineAreaFooter provides
-                                if (numberOperatorsInInsetCard) {
-                                    {
-                                        hostedQuickActionPills?.invoke(this)
-                                        numberKeyboardOperators(
-                                                operatorsVisible && expandedSection == ExpandedSection.NONE,
-                                                true,
-                                        )
-                                    }
-                                } else {
-                                    hostedQuickActionPills
-                                },
-                ) {
+                CompositionLocalProvider(LocalSearchEngineAreaFooter provides hostedQuickActionPills) {
                     engineArea()
                 }
                 standaloneQuickActionPills()
-                // Keeps standalone operator pills below from sitting flush against the card's
-                // bottom edge. Otherwise it collapses as the card goes full bleed so the card (and
-                // any operator row inside it) meets the keyboard.
-                val showsStandaloneNumberKeyboardPills =
-                        expandedSection == ExpandedSection.NONE &&
-                                operatorsVisible &&
-                                !numberOperatorsInInsetCard
+                // Collapses as the card goes full bleed so the card meets the keyboard.
                 // Sized in layout so the full-bleed animation does not recompose this chrome.
                 Spacer(
                         modifier =
                                 Modifier.layout { measurable, constraints ->
-                                    val gapFraction =
-                                            if (showsStandaloneNumberKeyboardPills) 0f else insetEngineStripFullBleedFraction()
+                                    val gapFraction = insetEngineStripFullBleedFraction()
                                     val height =
                                             constraints.constrainHeight(
                                                     (DesignTokens.SpacingSmall * (1f - gapFraction)).roundToPx(),
@@ -385,15 +309,6 @@ internal fun SearchScreenBottomChrome(
                                             measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
                                     layout(placeable.width, height) { placeable.place(0, 0) }
                                 },
-                )
-            }
-
-            Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
-                numberKeyboardOperators(
-                        expandedSection == ExpandedSection.NONE &&
-                                operatorsVisible &&
-                                !numberOperatorsInInsetCard,
-                        false,
                 )
             }
         }
@@ -441,6 +356,53 @@ internal fun SearchScreenBottomChrome(
                             onOpenKeyboardActionClicked()
                         },
                 )
+            }
+        }
+
+        // The in-app number pad, where the system keyboard would be. The last pad stays composed
+        // through the exit animation.
+        var lastNumberPad by remember { mutableStateOf(numberPad) }
+        if (numberPad != null) lastNumberPad = numberPad
+        // Coming from the keyboard, the pad is already in place underneath it and is uncovered as the
+        // keyboard slides away, so it must not also grow in, or the search bar jumps.
+        val isKeyboardOnScreen by rememberKeyboardOnScreen()
+        Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
+            AnimatedVisibility(
+                    visible = numberPad != null && expandedSection == ExpandedSection.NONE,
+                    modifier = Modifier.fillMaxWidth(),
+                    enter =
+                            if (isKeyboardOnScreen) {
+                                EnterTransition.None
+                            } else {
+                                fadeIn(animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
+                                    expandVertically(
+                                            expandFrom = Alignment.Top,
+                                            animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing),
+                                    )
+                            },
+                    exit =
+                            fadeOut(animationSpec = tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
+                                    shrinkVertically(
+                                            shrinkTowards = Alignment.Top,
+                                            animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
+                                    ),
+            ) {
+                lastNumberPad?.let { pad ->
+                    SearchNumberPad(
+                            state = pad,
+                            // Takes the keyboard's place: as it rises the pad gives up its height
+                            // and the search bar rides on whichever of the two is taller.
+                            modifier = Modifier.collapseUnderRisingKeyboard(),
+                            containerColor =
+                                    if (useInsetEngineStrip) {
+                                        rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)
+                                                .containerColor
+                                    } else {
+                                        AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground)
+                                    },
+                            extendBehindNavigationBar = !isOverlayPresentation,
+                    )
+                }
             }
         }
     }

@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -123,6 +125,13 @@ internal val LocalInsetCardBackdropTargetsEnabled = staticCompositionLocalOf { f
  * frosted wallpaper or blurred results behind them. Result cards keep their own frost either way.
  */
 internal val LocalSearchChromeBlurEnabled = staticCompositionLocalOf { false }
+
+/**
+ * How far eligible chrome surfaces fade from their see-through background to an opaque one (0 to
+ * 1), such as while the number pad sits under them. A [State] so only the surfaces that read it
+ * recompose as it animates.
+ */
+internal val LocalInsetCardSolidFraction = staticCompositionLocalOf<State<Float>?> { null }
 
 @Composable
 internal fun rememberInsetCardBackdrop(): InsetCardBackdrop = remember { InsetCardBackdrop() }
@@ -266,6 +275,16 @@ internal fun Modifier.insetCardBackdrop(enabled: Boolean, shape: Shape, anywhere
 internal fun insetCardBackground(enabled: Boolean, color: Color, anywhere: Boolean = false): Color {
     if (!enabled) return color
     val eligible = anywhere || LocalInsetCardBackdropTargetsEnabled.current
+    val background = seeThroughInsetCardBackground(eligible, color)
+    // A transparent surface (the bar over the engine card) stays transparent; only real fills fade.
+    val solidFraction =
+        if (eligible && color.alpha > 0f) LocalInsetCardSolidFraction.current?.value ?: 0f else 0f
+    if (solidFraction <= 0f) return background
+    return lerp(background, solidChromeColor(color), solidFraction.coerceAtMost(1f))
+}
+
+@Composable
+private fun seeThroughInsetCardBackground(eligible: Boolean, color: Color): Color {
     if (!LocalSearchChromeBlurEnabled.current) {
         return if (eligible && color.alpha > 0f && color.alpha < 1f) solidChromeColor(color) else color
     }
@@ -330,3 +349,7 @@ private fun solidChromeColor(color: Color): Color {
     val base = if (LocalAmoledThemeActive.current) Color.Black else MaterialTheme.colorScheme.surfaceContainer
     return color.compositeOver(base)
 }
+
+/** [color] made opaque the way chrome surfaces are when they don't see through. */
+@Composable
+internal fun opaqueInsetCardBackground(color: Color): Color = solidChromeColor(color)

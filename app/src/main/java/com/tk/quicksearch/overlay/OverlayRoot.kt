@@ -24,9 +24,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
@@ -68,7 +68,8 @@ import com.tk.quicksearch.shared.ui.components.LocalUndoSnackbarAnchor
 import com.tk.quicksearch.shared.ui.components.UndoSnackbarAnchor
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
 import com.tk.quicksearch.search.searchScreen.SearchScreenBackground
-import com.tk.quicksearch.search.searchScreen.components.NumberKeyboardOperatorPills
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -90,7 +91,7 @@ private const val OVERLAY_EXIT_ANIMATION_MS = AppMotion.DurationStandard
 private const val OVERLAY_ENTER_START_DELAY_MS = 32
 private const val OVERLAY_ENTER_START_SCALE = 0.9f
 private val OVERLAY_BORDER_WIDTH = DesignTokens.BorderWidth
-private val OVERLAY_OPERATOR_ROW_ESTIMATED_HEIGHT = 48.dp
+private val OVERLAY_OPERATOR_ROW_ESTIMATED_HEIGHT = 248.dp // The number pad: four 52dp key rows plus gaps.
 private val OVERLAY_TOP_OFFSET = 16.dp
 private val OVERLAY_BUBBLE_TOP_GAP = 2.dp
 private val OVERLAY_ENTER_START_OFFSET = 56.dp
@@ -143,8 +144,8 @@ fun OverlayRoot(
         val context = LocalContext.current
         val overlaySnackbarHostState = remember { SnackbarHostState() }
         val overlaySnackbarAnchor = remember { UndoSnackbarAnchor() }
-        var overlayManualNumberKeyboard by remember { mutableStateOf(false) }
-        var overlayImeVisible by remember { mutableStateOf(false) }
+        var overlayNumberPad by remember { mutableStateOf<SearchNumberPadState?>(null) }
+        var lastOverlayNumberPad by remember { mutableStateOf<SearchNumberPadState?>(null) }
         var overlayOperatorRowHeightPx by remember { mutableStateOf(0) }
         var wallpaperChangeVersion by remember { mutableIntStateOf(0) }
 
@@ -248,10 +249,7 @@ fun OverlayRoot(
                                 } else {
                                         imeBottomPadding
                                 }
-                        val shouldShowOverlayOperatorRow =
-                                overlayImeVisible &&
-                                        (overlayManualNumberKeyboard ||
-                                                uiState.calculatorState.isCalculatorMode)
+                        val shouldShowOverlayOperatorRow = overlayNumberPad != null
                         val targetOperatorRowReservedHeight =
                                 if (shouldShowOverlayOperatorRow) {
                                         if (overlayOperatorRowHeightPx > 0) {
@@ -537,10 +535,9 @@ fun OverlayRoot(
                                                     viewModel = viewModel,
                                                     isOverlayPresentation = true,
                                                     overlaySnackbarHostState = overlaySnackbarHostState,
-                                                    onOverlayNumberKeyboardUiChanged = {
-                                                        manuallySwitched, isImeOpen ->
-                                                        overlayManualNumberKeyboard = manuallySwitched
-                                                        overlayImeVisible = isImeOpen
+                                                    onOverlayNumberPadChanged = { pad ->
+                                                        overlayNumberPad = pad
+                                                        if (pad != null) lastOverlayNumberPad = pad
                                                     },
                                                     onWelcomeAnimationCompleted = {
                                                             viewModel.onSearchBarWelcomeAnimationCompleted()
@@ -663,20 +660,20 @@ fun OverlayRoot(
                                 enter = fadeIn(animationSpec = tween(durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS, easing = AppMotion.EmphasizedDecelerateEasing)),
                                 exit = fadeOut(animationSpec = tween(durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS, easing = AppMotion.EmphasizedAccelerateEasing)),
                         ) {
-                                NumberKeyboardOperatorPills(
-                                        modifier =
-                                                Modifier.imePadding()
-                                                        .fillMaxWidth()
-                                                        .onSizeChanged { size ->
-                                                                overlayOperatorRowHeightPx = size.height
-                                                        },
-                                        onOperatorClick = { operator ->
-                                                viewModel.onQueryChange(uiState.query + operator)
-                                        },
-                                        isOverlayPresentation = true,
-                                        extendToScreenEdges = false,
-                                        showWallpaperBackground = uiState.showWallpaperBackground,
-                                )
+                                lastOverlayNumberPad?.let { pad ->
+                                        SearchNumberPad(
+                                                state = pad,
+                                                modifier =
+                                                        Modifier.navigationBarsPadding()
+                                                                .fillMaxWidth()
+                                                                .onSizeChanged { size ->
+                                                                        overlayOperatorRowHeightPx = size.height
+                                                                },
+                                                isOverlayPresentation = true,
+                                                extendBehindNavigationBar = true,
+                                                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer,
+                                        )
+                                }
                         }
 
                         AppUndoSnackbarHost(

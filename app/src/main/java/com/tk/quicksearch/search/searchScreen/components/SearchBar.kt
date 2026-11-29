@@ -53,6 +53,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.InterceptPlatformTextInput
+import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
+import kotlinx.coroutines.awaitCancellation
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -246,6 +249,17 @@ internal fun PersistentSearchBar(
     // Local text field state maintains cursor position even when state query changes from voice
     // input.
     val textFieldState = rememberTextFieldState(query, TextRange(query.length))
+    val numberPad = LocalSearchNumberPad.current
+    val clearsAliasOnEmptyBackspace by rememberUpdatedState(isAliasDetected || isCalculatorMode)
+    val latestClearDetectedShortcut by rememberUpdatedState(onClearDetectedShortcut)
+    DisposableEffect(numberPad, textFieldState) {
+        numberPad?.attach(textFieldState) {
+            if (clearsAliasOnEmptyBackspace) latestClearDetectedShortcut()
+        }
+        onDispose { numberPad?.detach(textFieldState) }
+    }
+    // While the number pad stands in for the keyboard, no system keyboard session may start.
+    val blockSoftKeyboard by rememberUpdatedState(shouldUseNumberKeyboard && numberPad != null)
     var localInputAwaitingStateAck by remember { mutableStateOf<String?>(null) }
     var hasLaidOutSearchField by remember { mutableStateOf(false) }
     var showSectionMenu by remember { mutableStateOf(false) }
@@ -263,7 +277,8 @@ internal fun PersistentSearchBar(
     }
     val hasHardwareKeyboard =
         LocalConfiguration.current.hardKeyboardHidden == Configuration.HARDKEYBOARDHIDDEN_NO
-    val showCursor = isImeVisible || hasHardwareKeyboard
+    // The in-app number pad types into the field too (see SearchNumberPadState).
+    val showCursor = isImeVisible || hasHardwareKeyboard || shouldUseNumberKeyboard
     fun submitSearchAction() {
         val keepKeyboardFromAction = onSearchAction()
         if (!keepKeyboardFromAction && query.isNotBlank()) {
@@ -546,209 +561,216 @@ internal fun PersistentSearchBar(
                 .insetCardBackdrop(!transparentBackground && !opaqueBackground, barShape, anywhere = true)
                 .background(insetCardBackground(!opaqueBackground, searchBarBackground, anywhere = true)),
     ) {
-        TextField(
-            state = textFieldState,
-            inputTransformation = SearchQueryInputTransformation,
-            outputTransformation = aliasOutputTransformation,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { focusState ->
-                        if (focusState.isFocused) {
-                            StartupTrace.mark("QS.Home.SearchFieldFocused")
+        InterceptPlatformTextInput(
+            interceptor = { request, nextHandler ->
+                if (blockSoftKeyboard) awaitCancellation() else nextHandler.startInputMethod(request)
+            },
+        ) {
+            TextField(
+                state = textFieldState,
+                inputTransformation = SearchQueryInputTransformation,
+                outputTransformation = aliasOutputTransformation,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                        .onFocusChanged { focusState ->
+                            numberPad?.onFieldFocusChanged(focusState.isFocused)
+                            if (focusState.isFocused) {
+                                StartupTrace.mark("QS.Home.SearchFieldFocused")
+                            }
                         }
-                    }
-                    .onGloballyPositioned {
-                        if (!hasLaidOutSearchField) {
-                            hasLaidOutSearchField = true
+                        .onGloballyPositioned {
+                            if (!hasLaidOutSearchField) {
+                                hasLaidOutSearchField = true
+                            }
                         }
-                    }
-                    .onPreviewKeyEvent { keyEvent ->
-                        when {
-                            keyEvent.type == KeyEventType.KeyDown &&
-                                (keyEvent.key == Key.Backspace || keyEvent.key == Key.Delete) &&
-                                textFieldState.text.isEmpty() &&
-                                (detectedShortcutTarget != null ||
-                                    detectedAliasSearchSection != null ||
-                                    isCurrencyConverterAliasMode ||
-                                    isWorldClockAliasMode ||
-                                    isDictionaryAliasMode ||
-                                    isWeatherAliasMode ||
-                                    detectedCustomToolId != null ||
-                                    detectedTaskerIntentId != null ||
-                                    activeToolType != null ||
-                                    isCalculatorMode) -> {
-                                onClearDetectedShortcut()
-                                true
-                            }
-                            keyEvent.type == KeyEventType.KeyDown &&
-                                keyEvent.key == Key.DirectionUp -> {
-                                onMoveTopResultSelectionUp?.invoke() == true
-                            }
-                            keyEvent.type == KeyEventType.KeyDown &&
-                                keyEvent.key == Key.DirectionDown -> {
-                                onMoveTopResultSelectionDown?.invoke() == true
-                            }
-                            keyEvent.type == KeyEventType.KeyDown &&
-                                (keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) -> {
-                                if (!keyEvent.isShiftPressed) {
-                                    submitSearchAction()
+                        .onPreviewKeyEvent { keyEvent ->
+                            when {
+                                keyEvent.type == KeyEventType.KeyDown &&
+                                    (keyEvent.key == Key.Backspace || keyEvent.key == Key.Delete) &&
+                                    textFieldState.text.isEmpty() &&
+                                    (detectedShortcutTarget != null ||
+                                        detectedAliasSearchSection != null ||
+                                        isCurrencyConverterAliasMode ||
+                                        isWorldClockAliasMode ||
+                                        isDictionaryAliasMode ||
+                                        isWeatherAliasMode ||
+                                        detectedCustomToolId != null ||
+                                        detectedTaskerIntentId != null ||
+                                        activeToolType != null ||
+                                        isCalculatorMode) -> {
+                                    onClearDetectedShortcut()
                                     true
-                                } else {
-                                    false
                                 }
+                                keyEvent.type == KeyEventType.KeyDown &&
+                                    keyEvent.key == Key.DirectionUp -> {
+                                    onMoveTopResultSelectionUp?.invoke() == true
+                                }
+                                keyEvent.type == KeyEventType.KeyDown &&
+                                    keyEvent.key == Key.DirectionDown -> {
+                                    onMoveTopResultSelectionDown?.invoke() == true
+                                }
+                                keyEvent.type == KeyEventType.KeyDown &&
+                                    (keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) -> {
+                                    if (!keyEvent.isShiftPressed) {
+                                        submitSearchAction()
+                                        true
+                                    } else {
+                                        false
+                                    }
+                                }
+                                else -> false
                             }
-                            else -> false
                         }
-                    }
-                    .animateContentSize(),
-            shape = barShape,
-            placeholder = {
-                AnimatedContent(
-                    targetState =
-                        if (isVoiceListening) stringResource(R.string.voice_search_listening) else placeholderText,
-                    transitionSpec = {
-                        fadeIn(
-                            animationSpec =
-                                tween(
-                                    durationMillis = PlaceholderHintTransitionDurationMs,
-                                    delayMillis = PlaceholderHintTransitionDelayMs,
-                                    easing = AppMotion.EmphasizedDecelerateEasing,
-                                ),
-                        ) togetherWith
-                            fadeOut(
+                        .animateContentSize(),
+                shape = barShape,
+                placeholder = {
+                    AnimatedContent(
+                        targetState =
+                            if (isVoiceListening) stringResource(R.string.voice_search_listening) else placeholderText,
+                        transitionSpec = {
+                            fadeIn(
                                 animationSpec =
                                     tween(
                                         durationMillis = PlaceholderHintTransitionDurationMs,
-                                        easing = AppMotion.EmphasizedEasing,
+                                        delayMillis = PlaceholderHintTransitionDelayMs,
+                                        easing = AppMotion.EmphasizedDecelerateEasing,
                                     ),
-                            )
-                    },
-                    label = "SearchPlaceholderHint",
-                ) { text ->
-                    Text(
-                        text = text,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = placeholderColor,
-                    )
-                }
-            },
-            textStyle =
-                MaterialTheme.typography.titleMedium.copy(color = iconAndTextColor),
-            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = SearchFieldMaxLines),
-            leadingIcon = {
-                Box {
-                    AnimatedContent(
-                        targetState = leadingIconState,
-                        transitionSpec = {
-                            (
-                                fadeIn(
+                            ) togetherWith
+                                fadeOut(
                                     animationSpec =
                                         tween(
-                                            durationMillis = LeadingIconEnterDurationMs,
-                                            delayMillis = LeadingIconEnterDelayMs,
-                                            easing = AppMotion.EmphasizedDecelerateEasing,
+                                            durationMillis = PlaceholderHintTransitionDurationMs,
+                                            easing = AppMotion.EmphasizedEasing,
                                         ),
-                                ) +
-                                    scaleIn(
+                                )
+                        },
+                        label = "SearchPlaceholderHint",
+                    ) { text ->
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = placeholderColor,
+                        )
+                    }
+                },
+                textStyle =
+                    MaterialTheme.typography.titleMedium.copy(color = iconAndTextColor),
+                lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = SearchFieldMaxLines),
+                leadingIcon = {
+                    Box {
+                        AnimatedContent(
+                            targetState = leadingIconState,
+                            transitionSpec = {
+                                (
+                                    fadeIn(
                                         animationSpec =
                                             tween(
                                                 durationMillis = LeadingIconEnterDurationMs,
                                                 delayMillis = LeadingIconEnterDelayMs,
                                                 easing = AppMotion.EmphasizedDecelerateEasing,
                                             ),
-                                        initialScale = LeadingIconEnterInitialScale,
-                                    )
-                                )
-                                .togetherWith(
-                                    fadeOut(
-                                        animationSpec = tween(durationMillis = LeadingIconExitDurationMs, easing = AppMotion.EmphasizedAccelerateEasing),
                                     ) +
-                                        scaleOut(
+                                        scaleIn(
+                                            animationSpec =
+                                                tween(
+                                                    durationMillis = LeadingIconEnterDurationMs,
+                                                    delayMillis = LeadingIconEnterDelayMs,
+                                                    easing = AppMotion.EmphasizedDecelerateEasing,
+                                                ),
+                                            initialScale = LeadingIconEnterInitialScale,
+                                        )
+                                    )
+                                    .togetherWith(
+                                        fadeOut(
                                             animationSpec = tween(durationMillis = LeadingIconExitDurationMs, easing = AppMotion.EmphasizedAccelerateEasing),
-                                            targetScale = LeadingIconExitTargetScale,
-                                        ),
+                                        ) +
+                                            scaleOut(
+                                                animationSpec = tween(durationMillis = LeadingIconExitDurationMs, easing = AppMotion.EmphasizedAccelerateEasing),
+                                                targetScale = LeadingIconExitTargetScale,
+                                            ),
+                                    )
+                            },
+                            label = "search_bar_leading_icon",
+                        ) { currentIconState ->
+                            AppIconButton(
+                                onClick = { showSectionMenu = true },
+                                tooltip = stringResource(R.string.search_section_menu_title),
+                            ) {
+                                SearchBarLeadingIcon(
+                                    iconState = currentIconState,
+                                    iconTint = searchBarIconColor,
                                 )
-                        },
-                        label = "search_bar_leading_icon",
-                    ) { currentIconState ->
-                        AppIconButton(
-                            onClick = { showSectionMenu = true },
-                            tooltip = stringResource(R.string.search_section_menu_title),
-                        ) {
-                            SearchBarLeadingIcon(
-                                iconState = currentIconState,
-                                iconTint = searchBarIconColor,
-                            )
+                            }
                         }
+                        SearchBarSectionMenu(
+                            expanded = showSectionMenu,
+                            onDismiss = { showSectionMenu = false },
+                            onSectionSelected = onSectionSelected,
+                        )
                     }
-                    SearchBarSectionMenu(
-                        expanded = showSectionMenu,
-                        onDismiss = { showSectionMenu = false },
-                        onSectionSelected = onSectionSelected,
-                    )
-                }
-            },
-            trailingIcon = {
-                SearchBarTrailingIcon(
-                    showClear = isAliasDetected || query.isNotEmpty(),
-                    showSettings = showSettingsIcon && !searchBarStyle.showMicIcon,
-                    showMic = searchBarStyle.showMicIcon,
-                    accentColor = accentIconColor,
-                    iconColor = searchBarIconColor,
-                    onClear = {
-                        if (query.isNotEmpty()) {
-                            localInputAwaitingStateAck = null
-                            onClearQuery()
-                        } else if (isAliasDetected) {
-                            onClearDetectedShortcut()
-                        }
-                    },
-                    onSettings = {
-                        hapticStrong(view)()
-                        if (dismissKeyboardBeforeSettingsClick) {
-                            view.clearFocus()
-                            keyboardController?.hide()
-                        }
-                        onSettingsClick()
-                    },
-                    onMic = {
-                        hapticStrong(view)()
-                        onVoiceClick()
-                    },
-                    isListening = isVoiceListening,
-                    onStopListening = {
-                        hapticStrong(view)()
-                        VoiceRecognitionSession.stop()
-                    },
-                )
-            },
-            keyboardOptions =
-                KeyboardOptions(
-                    imeAction = ImeAction.Search,
-                    keyboardType =
-                        if (shouldUseNumberKeyboard) {
-                            KeyboardType.Number
-                        } else {
-                            KeyboardType.Text
+                },
+                trailingIcon = {
+                    SearchBarTrailingIcon(
+                        showClear = isAliasDetected || query.isNotEmpty(),
+                        showSettings = showSettingsIcon && !searchBarStyle.showMicIcon,
+                        showMic = searchBarStyle.showMicIcon,
+                        accentColor = accentIconColor,
+                        iconColor = searchBarIconColor,
+                        onClear = {
+                            if (query.isNotEmpty()) {
+                                localInputAwaitingStateAck = null
+                                onClearQuery()
+                            } else if (isAliasDetected) {
+                                onClearDetectedShortcut()
+                            }
                         },
-                ),
-            onKeyboardAction = { submitSearchAction() },
-            colors =
-                TextFieldDefaults.colors(
-                    unfocusedIndicatorColor = AppColors.AppBackgroundTransparent,
-                    focusedIndicatorColor = AppColors.AppBackgroundTransparent,
-                    disabledIndicatorColor = AppColors.AppBackgroundTransparent,
-                    focusedContainerColor = AppColors.AppBackgroundTransparent,
-                    unfocusedContainerColor = AppColors.AppBackgroundTransparent,
-                    disabledContainerColor = AppColors.AppBackgroundTransparent,
-                    focusedTextColor = iconAndTextColor,
-                    unfocusedTextColor = iconAndTextColor,
-                    cursorColor = if (showCursor) accentIconColor else Color.Transparent,
-                ),
-            interactionSource = searchBarInteractionSource,
-        )
+                        onSettings = {
+                            hapticStrong(view)()
+                            if (dismissKeyboardBeforeSettingsClick) {
+                                view.clearFocus()
+                                keyboardController?.hide()
+                            }
+                            onSettingsClick()
+                        },
+                        onMic = {
+                            hapticStrong(view)()
+                            onVoiceClick()
+                        },
+                        isListening = isVoiceListening,
+                        onStopListening = {
+                            hapticStrong(view)()
+                            VoiceRecognitionSession.stop()
+                        },
+                    )
+                },
+                keyboardOptions =
+                    KeyboardOptions(
+                        imeAction = ImeAction.Search,
+                        keyboardType =
+                            if (shouldUseNumberKeyboard) {
+                                KeyboardType.Number
+                            } else {
+                                KeyboardType.Text
+                            },
+                    ),
+                onKeyboardAction = { submitSearchAction() },
+                colors =
+                    TextFieldDefaults.colors(
+                        unfocusedIndicatorColor = AppColors.AppBackgroundTransparent,
+                        focusedIndicatorColor = AppColors.AppBackgroundTransparent,
+                        disabledIndicatorColor = AppColors.AppBackgroundTransparent,
+                        focusedContainerColor = AppColors.AppBackgroundTransparent,
+                        unfocusedContainerColor = AppColors.AppBackgroundTransparent,
+                        disabledContainerColor = AppColors.AppBackgroundTransparent,
+                        focusedTextColor = iconAndTextColor,
+                        unfocusedTextColor = iconAndTextColor,
+                        cursorColor = if (showCursor) accentIconColor else Color.Transparent,
+                    ),
+                interactionSource = searchBarInteractionSource,
+            )
+        }
 
         SearchBarAliasMorphText(
             text = aliasMorphText,

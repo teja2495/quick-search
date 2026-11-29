@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
 import com.tk.quicksearch.onboarding.welcomeContentReveal
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -218,7 +219,7 @@ fun SearchScreen(
     onSaveSecondaryContactCardAction: (Long, ContactCardAction) -> Unit,
     onOverlayExpandRequest: (() -> Unit)? = null,
     isOverlayExpanded: Boolean = false,
-    onOverlayNumberKeyboardUiChanged: ((Boolean, Boolean) -> Unit)? = null,
+    onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<com.tk.quicksearch.search.core.SearchSection>) -> Unit = {},
@@ -405,6 +406,14 @@ fun SearchScreen(
         }
 
         // Main content
+        ProvideSearchNumberPad(
+            manuallySwitched = stateResult.manuallySwitchedToNumberKeyboard,
+            isCalculatorMode = stateResult.effectiveStateForCards.calculatorState.isCalculatorMode,
+            focusRequester = stateResult.searchFocusRequester,
+            onToggleManualSwitch = {
+                stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
+            },
+        ) {
         SearchScreenContent(
             modifier =
                 if (isOverlayPresentation) {
@@ -477,7 +486,7 @@ fun SearchScreen(
             onKeyboardSwitchToggle = {
                 stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
             },
-            onOverlayNumberKeyboardUiChanged = onOverlayNumberKeyboardUiChanged,
+            onOverlayNumberPadChanged = onOverlayNumberPadChanged,
             onOverlayExpandRequest = { onOverlayExpandRequest?.invoke() },
             isOverlayExpanded = isOverlayExpanded,
             expandedSection = stateResult.expandedSection,
@@ -513,6 +522,7 @@ fun SearchScreen(
             getAllContactActionTriggers = getAllContactActionTriggers,
             onContactActionTrigger = onContactActionTrigger,
         )
+        }
 
     }
     } // CompositionLocalProvider(LocalImageBackgroundIsDark)
