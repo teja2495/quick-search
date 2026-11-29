@@ -31,36 +31,38 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Screen Time**: Search `Screen Time` to check daily phone usage.
 - **Top Matches**: See the best result across all categories, with configurable categories and priority.
 - **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps. Drag one pinned app onto another to create a folder.
+- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage, and uninstall several at once.
 - **Search History**: Switch between recent queries and recently opened results.
-- **Aliases & Triggers**: Prefix a query with an alias to target a section, engine, or tool. Long-press any result to set a trigger word that opens it automatically.
+- **Aliases & Triggers**: Prefix a query with an alias to target a section, engine, or tool, with as many aliases as you like. Long-press any result to set trigger words that open it automatically.
 
 ### 🌐 Web & AI
-- **30 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too.
+- **30 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser.
 - **Web Suggestions**: Suggestions as you type, with a configurable count.
 - **AI Search**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, and OpenCode, or any OpenAI-compatible provider. Add a Tavily key for web results on models without built-in search.
 - **Custom AI Tools**: Build your own AI-powered tools (requires an API key).
 
 ### 🧰 Tools
-- **Calculator**: Math expressions, with calculator buttons on the numeric keyboard.
+- **Calculator**: Math expressions, with a built-in number pad of calculator buttons.
 - **Unit Converter**: Length, mass, temperature, area, volume, time, speed, data, energy, power, pressure, angle, and frequency.
 - **Currency Converter**: Live exchange rates, no API key needed (`100 USD to EUR`).
 - **Date & Time**: Natural-language dates, differences, offsets, and time arithmetic.
 - **Alarms & Timers**: `2:45pm` sets an alarm; `15 min` starts a timer.
-- **More**: World clock, weather, dictionary, hex/RGB color visualizer, and Tasker integration.
+- **Weather**: Current conditions, hourly outlook, alerts, and a multi-day forecast from Open-Meteo, no API key needed.
+- **More**: Live world clock, dictionary, hex/RGB color visualizer, and Tasker integration.
 
 ### 🏠 Launcher & Home
 - **Set as Launcher**: Use Quick Search as your home screen, with app lock, Android Private Space support, more system app shortcuts, and customizable swipe and double-tap gestures.
 - **At a Glance**: Today's events, reminders, alarms and timers, media controls, missed and ongoing calls, OTP codes, weather, battery and device status, app notifications, and AI-powered Custom Info. Also available as a widget for any launcher.
-- **Widgets Panel**: Swipe right to open a side panel for any Android widget, and pin widgets to Home. Works with or without Quick Search as your launcher.
-- **Home Screen Widgets**: Search, custom buttons, media controls, note, countdown, and At a Glance widgets with extensive customization.
+- **Widgets Panel**: Swipe right to open a side panel for any Android widget, with multiple pages, widget stacks, and folders, and pin widgets to Home. Works with or without Quick Search as your launcher.
+- **Home Screen Widgets**: Search, custom buttons, media controls, note, countdown, reminders, world clock, and At a Glance widgets with extensive customization.
 - **More Ways to Launch**: Default assistant, Quick Settings tile, overlay mode over other apps, system-wide edge swipe, notch gestures (tap the camera cutout), and a floating button.
 - **SpeedBump**: Add a short delay before chosen apps open to break habitual opening, even when launched from other launchers.
 
 ### 🎨 Customization
 - **Themes**: Mono, Forest, Aurora, and Sunset themes; Material You; custom accent colors; AMOLED black.
 - **Backgrounds**: Use your wallpaper or any image, with transparency and blur controls.
-- **Layout**: Compact card-less layout, bottom search bar, mic button for voice typing, font size, system font, and themed icons.
-- **Backup & Restore**: Import/export settings, plus automatic Android backup.
+- **Layout**: Compact card-less layout, bottom search bar, in-app voice search, font size, system font, adjustable icon corners, and themed icons.
+- **Backup & Restore**: Import/export settings, scheduled auto-backups to a folder you pick, plus automatic Android backup.
 
 [View all features](app/src/main/assets/FEATURES.md)
 
