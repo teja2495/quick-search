@@ -1,6 +1,14 @@
 package com.tk.quicksearch.settings.appearanceSettings
 
 import com.tk.quicksearch.shared.ui.components.AppMessages
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +36,47 @@ internal fun hasWallpaperColorSource(
 ): Boolean =
     backgroundSource == BackgroundSource.CUSTOM_IMAGE ||
         (backgroundSource == BackgroundSource.SYSTEM_WALLPAPER && hasWallpaperPermission && wallpaperAvailable)
+
+/** Accent Color tile: title, a hint when the wallpaper can supply the color, and the choices. */
+@Composable
+internal fun AccentColorTileContent(
+    accentColorMode: AccentColorMode,
+    customAccentColorArgb: Int,
+    wallpaperAccentAvailable: Boolean,
+    appTheme: AppTheme,
+    deviceThemeEnabled: Boolean,
+    onAccentColorModeChange: (AccentColorMode) -> Unit,
+    onCustomAccentColorChange: (Int) -> Unit,
+) {
+    SegmentedTileContent {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingXSmall),
+            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_wallpaper_accent_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (wallpaperAccentAvailable) {
+                Text(
+                    text = stringResource(R.string.settings_wallpaper_accent_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            AccentColorChoices(
+                accentColorMode = accentColorMode,
+                customAccentColorArgb = customAccentColorArgb,
+                wallpaperAccentAvailable = wallpaperAccentAvailable,
+                appTheme = appTheme,
+                deviceThemeEnabled = deviceThemeEnabled,
+                onAccentColorModeChange = onAccentColorModeChange,
+                onCustomAccentColorChange = onCustomAccentColorChange,
+            )
+        }
+    }
+}
 
 @Composable
 internal fun AccentColorChoices(

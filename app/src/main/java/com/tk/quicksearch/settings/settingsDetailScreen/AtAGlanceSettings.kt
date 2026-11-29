@@ -63,7 +63,6 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
-import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
@@ -381,18 +380,6 @@ fun AtAGlanceSettingsSection(
                 item = GlanceItem.NOW_PLAYING,
                 title = stringResource(R.string.section_media),
                 description = stringResource(R.string.settings_now_playing_desc),
-                extras =
-                    onApplySettingsCommand?.takeIf { !isWidget }?.let { onCommand ->
-                        {
-                            val tint = BooleanSettings.NOW_PLAYING_ALBUM_TINT.setting
-                            SettingsNestedCheckbox(
-                                label = stringResource(tint.titleRes),
-                                checked = tint.valueIn(booleanSettings),
-                                onCheckedChange = { onCommand(SettingsCommand.SetBoolean(tint, it)) },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    },
             ),
             permissionToggle(
                 item = GlanceItem.TODAY_EVENTS,

@@ -56,10 +56,10 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import com.tk.quicksearch.shared.ui.components.AppDialogSurface
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
-import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
@@ -73,7 +73,7 @@ private fun recentQueriesDisplayCountOptionIndex(count: Int): Int =
 private fun recentQueriesDisplayCountForOptionIndex(index: Int): Int =
     RecentQueriesDisplayCountOptions[index.coerceIn(RecentQueriesDisplayCountOptions.indices)]
 
-/** Card for app suggestions, web suggestions, recent queries and excluded items. */
+/** Collapsible card for app suggestions, web suggestions, recent queries and excluded items. */
 @Composable
 internal fun SearchOptionsCard(
     appSuggestionsEnabled: Boolean,
@@ -106,6 +106,10 @@ internal fun SearchOptionsCard(
     onNavigateToExcludedItems: () -> Unit,
     onNavigateToNicknames: () -> Unit,
     onNavigateToTriggers: () -> Unit,
+    showAllAppsButton: Boolean,
+    onShowAllAppsButtonToggle: (Boolean) -> Unit,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
@@ -134,11 +138,22 @@ internal fun SearchOptionsCard(
         }
     }
 
-    SegmentedGroup(modifier = modifier) {
-        AnimatedSegmentedTiles {
+    ExpandableSegmentedGroup(
+        title = stringResource(R.string.settings_search_options_title),
+        icon = MaterialSymbols.ManageSearch,
+        description = stringResource(R.string.settings_search_options_card_desc),
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        // Web suggestions, history and ranking always follow the header.
+        tileCount = 4,
+        modifier = modifier,
+        firstTileContent = null,
+    ) {
+        AnimatedSegmentedTiles(firstIndex = 1) {
             tile {
                 SearchResultsSliderToggle(
                     title = stringResource(R.string.web_search_suggestions_title),
+                    subtitle = stringResource(R.string.web_search_suggestions_desc),
                     checked = webSuggestionsEnabled,
                     onCheckedChange = onWebSuggestionsToggle,
                     leadingIcon = MaterialSymbols.Language,
@@ -166,7 +181,15 @@ internal fun SearchOptionsCard(
             tile {
                 SearchResultsSliderToggle(
                     title = stringResource(R.string.recent_queries_toggle_title),
-                    subtitle = stringResource(R.string.recent_queries_toggle_desc),
+                    // Off, say what Search History is; on, the slider below explains the count.
+                    subtitle =
+                        stringResource(
+                            if (recentQueriesEnabled) {
+                                R.string.recent_queries_toggle_desc
+                            } else {
+                                R.string.recent_queries_toggle_off_desc
+                            },
+                        ),
                     checked = recentQueriesEnabled,
                     onCheckedChange = onRecentQueriesToggle,
                     leadingIcon = MaterialSymbols.History,
@@ -203,14 +226,19 @@ internal fun SearchOptionsCard(
                 )
             }
             tile {
+                val currentRanking = secondaryRankingCurrentLabel(secondaryRankingSignal)
                 SearchOptionsNavigationRow(
                     item =
                         SettingsCardItem(
                             title = stringResource(R.string.secondary_ranking_title),
-                            description = secondaryRankingDescription(secondaryRankingSignal),
+                            description = stringResource(R.string.secondary_ranking_dialog_desc),
                             icon = MaterialSymbols.Reorder,
                             actionOnPress = { showSecondaryRankingDialog = true },
                         ),
+                    supportingContent =
+                        currentRanking?.let { label ->
+                            { CurrentValuePill(text = stringResource(R.string.settings_app_language_desc, label)) }
+                        },
                 )
             }
             tile(visible = appResultsEnabled) {
@@ -220,9 +248,22 @@ internal fun SearchOptionsCard(
                 )
             }
             tile {
+                // While on, the description gives way to a compact Choose Tabs pill.
                 SettingsToggleRow(
                     title = stringResource(R.string.app_suggestions_toggle_title),
-                    subtitle = stringResource(R.string.app_suggestions_toggle_desc),
+                    subtitle =
+                        if (appSuggestionsEnabled) null else stringResource(R.string.app_suggestions_toggle_desc),
+                    subtitleContent =
+                        if (appSuggestionsEnabled) {
+                            {
+                                AppSuggestionTabsPill(
+                                    enabledTabs = enabledAppSuggestionTabs,
+                                    onClick = { showAppSuggestionTabsDialog = true },
+                                )
+                            }
+                        } else {
+                            null
+                        },
                     checked = appSuggestionsEnabled,
                     onCheckedChange = onAppSuggestionsToggle,
                     leadingIcon = MaterialSymbols.Apps,
@@ -234,10 +275,14 @@ internal fun SearchOptionsCard(
                     showDivider = false,
                 )
             }
-            tile(visible = appSuggestionsEnabled) {
-                AppSuggestionTabsPickerRow(
-                    enabledTabs = enabledAppSuggestionTabs,
-                    onClick = { showAppSuggestionTabsDialog = true },
+            tile {
+                SettingsToggleRow(
+                    title = stringResource(R.string.settings_app_shortcuts_filter_all_apps),
+                    subtitle = stringResource(R.string.show_all_apps_button_toggle_desc),
+                    checked = showAllAppsButton,
+                    onCheckedChange = onShowAllAppsButtonToggle,
+                    leadingIcon = MaterialSymbols.Apps,
+                    showDivider = false,
                 )
             }
             tile(visible = pinnedNotificationItems.isNotEmpty()) {
@@ -321,36 +366,12 @@ internal fun SearchOptionsCard(
 }
 
 @Composable
-private fun secondaryRankingDescription(signal: SecondaryRankingSignal): String {
-    val description = stringResource(R.string.secondary_ranking_dialog_desc)
-    val currentSelection =
-        secondaryRankingCurrentSelectionLabel(
-            signal = signal,
-            recencyLabel = stringResource(R.string.secondary_ranking_recency),
-            mostOpenedLabel = stringResource(R.string.secondary_ranking_most_opened),
-        )
-    val currentLine =
-        currentSelection?.let {
-            stringResource(R.string.settings_app_language_desc, it)
-        }
-    return buildSecondaryRankingDescription(description, currentLine)
-}
-
-private fun secondaryRankingCurrentSelectionLabel(
-    signal: SecondaryRankingSignal,
-    recencyLabel: String,
-    mostOpenedLabel: String,
-): String? =
+private fun secondaryRankingCurrentLabel(signal: SecondaryRankingSignal): String? =
     when (signal) {
-        SecondaryRankingSignal.RECENCY -> recencyLabel
-        SecondaryRankingSignal.MOST_OPENED -> mostOpenedLabel
+        SecondaryRankingSignal.RECENCY -> stringResource(R.string.secondary_ranking_recency)
+        SecondaryRankingSignal.MOST_OPENED -> stringResource(R.string.secondary_ranking_most_opened)
         SecondaryRankingSignal.NONE -> null
     }
-
-private fun buildSecondaryRankingDescription(
-    description: String,
-    currentSelectionLine: String?,
-): String = currentSelectionLine?.let { "$description\n$it" } ?: description
 
 @Composable
 private fun AppResultRowsSelector(
@@ -372,12 +393,16 @@ private fun AppResultRowsSelector(
 }
 
 @Composable
-private fun SearchOptionsNavigationRow(item: SettingsCardItem) {
+private fun SearchOptionsNavigationRow(
+    item: SettingsCardItem,
+    supportingContent: (@Composable () -> Unit)? = null,
+) {
     SegmentedTileRow(
         title = item.title,
         description = item.description,
         leading = { SettingsIconBadge(item) },
         modifier = Modifier.clickable(role = Role.Button, onClick = item.actionOnPress),
+        supportingContent = supportingContent,
     )
 }
 
@@ -535,8 +560,9 @@ internal fun PinnedNotificationItemsDialog(
     }
 }
 
+/** Compact pill under App Suggestions showing the enabled tabs; tapping it opens Choose Tabs. */
 @Composable
-private fun AppSuggestionTabsPickerRow(
+private fun AppSuggestionTabsPill(
     enabledTabs: Set<AppSuggestionTabType>,
     onClick: () -> Unit,
 ) {
@@ -545,11 +571,17 @@ private fun AppSuggestionTabsPickerRow(
         remember(enabledTabs, tabLabels) {
             buildAppSuggestionTabsSummary(enabledTabs, tabLabels)
         }
-
-    SegmentedTileRow(
-        title = stringResource(R.string.app_suggestions_enabled_tabs_picker_hint),
-        description = stringResource(R.string.settings_app_language_desc, enabledTabsSummary),
-        leading = { TonalIconBadge(icon = MaterialSymbols.Reorder) },
-        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
+    val chooseTabsLabel = stringResource(R.string.app_suggestions_enabled_tabs_picker_hint)
+    CurrentValuePill(
+        text =
+            if (enabledTabsSummary.isBlank()) {
+                chooseTabsLabel
+            } else {
+                stringResource(R.string.settings_app_language_desc, enabledTabsSummary)
+            },
+        trailingIcon = MaterialSymbols.ChevronRight,
+        onClick = onClick,
+        onClickLabel = chooseTabsLabel,
+        modifier = Modifier.padding(top = DesignTokens.SpacingXSmall),
     )
 }

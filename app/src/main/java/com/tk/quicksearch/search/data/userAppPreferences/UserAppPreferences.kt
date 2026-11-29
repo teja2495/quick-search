@@ -71,8 +71,8 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun setEnabledAppSuggestionTabs(tabs: Set<AppSuggestionTabType>) =
             uiPreferences.setEnabledAppSuggestionTabs(tabs)
 
-    fun isAppearanceCardExpanded(cardKey: String): Boolean =
-            uiPreferences.isAppearanceCardExpanded(cardKey)
+    fun isAppearanceCardExpanded(cardKey: String, defaultExpanded: Boolean = false): Boolean =
+            uiPreferences.isAppearanceCardExpanded(cardKey, defaultExpanded)
 
     fun setAppearanceCardExpanded(cardKey: String, expanded: Boolean) =
             uiPreferences.setAppearanceCardExpanded(cardKey, expanded)

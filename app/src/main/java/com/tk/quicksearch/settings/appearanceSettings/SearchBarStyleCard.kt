@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.MaterialTheme
 import com.tk.quicksearch.shared.ui.components.AppSlider
 import androidx.compose.material3.Text
@@ -54,6 +55,10 @@ import com.tk.quicksearch.shared.ui.components.TonalButton
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
+import com.tk.quicksearch.shared.ui.components.AppFilterChip
+import com.tk.quicksearch.shared.ui.components.AppMessages
+import androidx.compose.ui.platform.LocalContext
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -117,9 +122,11 @@ fun SearchBarStyleCard(
 
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_search_bar_style_title),
+        icon = MaterialSymbols.Search,
+        description = stringResource(R.string.settings_search_bar_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
-        tileCount = 5,
+        tileCount = 4,
         modifier = modifier,
         firstTileContent = {
 
@@ -229,7 +236,7 @@ fun SearchBarStyleCard(
             )
         },
     ) {
-      SegmentedTile(index = 1, count = 5) {
+      SegmentedTile(index = 1, count = 4) {
                 SettingsToggleRow(
                     title = stringResource(R.string.settings_search_chrome_blur_title),
                     subtitle = stringResource(R.string.settings_search_chrome_blur_desc),
@@ -238,34 +245,19 @@ fun SearchBarStyleCard(
                     showDivider = false,
                 )
       }
-      SegmentedTile(index = 2, count = 5) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.settings_icon_title),
-                    subtitle =
-                        when {
-                            settingsIconRequired -> stringResource(R.string.settings_icon_required_by_gesture_desc)
-                            settingsIconEnabled -> stringResource(R.string.settings_icon_desc)
-                            else -> stringResource(R.string.settings_icon_off_desc)
-                        },
-                    checked = settingsIconEnabled,
-                    onCheckedChange = onToggleSettingsIcon,
-                    enabled = !settingsIconRequired,
-                    showDivider = false,
-                )
-      }
-      SegmentedTile(index = 3, count = 5) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.settings_mic_icon_title),
-                    subtitle = stringResource(R.string.settings_mic_icon_desc),
-                    checked = searchBarStyle.showMicIcon,
-                    onCheckedChange =
+      SegmentedTile(index = 2, count = 4) {
+                SearchBarIconsRow(
+                    showMicIcon = searchBarStyle.showMicIcon,
+                    onToggleMicIcon =
                         rememberMicIconToggle { enabled ->
                             onSetSearchBarStyle(searchBarStyle.copy(showMicIcon = enabled))
                         },
-                    showDivider = false,
+                    settingsIconEnabled = settingsIconEnabled,
+                    settingsIconRequired = settingsIconRequired,
+                    onToggleSettingsIcon = onToggleSettingsIcon,
                 )
       }
-      SegmentedTile(index = 4, count = 5) {
+      SegmentedTile(index = 3, count = 4) {
             TonalButton(
                 text = stringResource(R.string.settings_launcher_icon_reset_default),
                 icon = MaterialSymbols.RestartAlt,
@@ -313,6 +305,59 @@ fun SearchBarStyleCard(
                     },
                 ),
         )
+    }
+}
+
+/**
+ * Mic and Settings icons as one setting: multi-select filter chips under a title. The Settings
+ * chip can't turn off while the Swipe Left gesture is the only other way into Settings.
+ */
+@Composable
+private fun SearchBarIconsRow(
+    showMicIcon: Boolean,
+    onToggleMicIcon: (Boolean) -> Unit,
+    settingsIconEnabled: Boolean,
+    settingsIconRequired: Boolean,
+    onToggleSettingsIcon: (Boolean) -> Unit,
+) {
+    val context = LocalContext.current
+    val requiredMessage = stringResource(R.string.settings_icon_required_by_gesture_desc)
+    SegmentedTileContent {
+        Text(
+            text = stringResource(R.string.settings_search_bar_icons_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text =
+                if (settingsIconEnabled) {
+                    stringResource(R.string.settings_search_bar_icons_desc)
+                } else {
+                    stringResource(R.string.settings_icon_off_desc)
+                },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
+            AppFilterChip(
+                selected = showMicIcon,
+                onClick = { onToggleMicIcon(!showMicIcon) },
+                label = stringResource(R.string.settings_search_bar_icon_mic),
+                showSelectedCheck = true,
+            )
+            AppFilterChip(
+                selected = settingsIconEnabled,
+                onClick = {
+                    if (settingsIconEnabled && settingsIconRequired) {
+                        AppMessages.show(context, requiredMessage)
+                    } else {
+                        onToggleSettingsIcon(!settingsIconEnabled)
+                    }
+                },
+                label = stringResource(R.string.settings_gesture_settings),
+                showSelectedCheck = true,
+            )
+        }
     }
 }
 
@@ -379,78 +424,63 @@ private fun SearchBarStylePreview(
         .copy(alpha = DesignTokens.SearchFieldPlaceholderAlpha)
         .readableOn(contrastBackground)
     val iconTint = AppColors.getSearchBarSecondaryIconTint(showWallpaperBackground).readableOn(contrastBackground, 3f)
-    val showSettingsOutside = showSettingsIcon && style.showMicIcon
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-        verticalAlignment = Alignment.CenterVertically,
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(PreviewHeight)
+                .then(
+                    if (insetInCard) {
+                        Modifier
+                    } else {
+                        Modifier
+                            .insetCardGlow(style.borderColor(AppColors.Accent), RoundedCornerShape(style.cornerRadius()))
+                            .searchBarPreviewSurface(style, showWallpaperBackground)
+                    },
+                ),
+        contentAlignment = Alignment.CenterStart,
     ) {
-        Box(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .height(PreviewHeight)
-                    .then(
-                        if (insetInCard) {
-                            Modifier
-                        } else {
-                            Modifier
-                                .insetCardGlow(style.borderColor(AppColors.Accent), RoundedCornerShape(style.cornerRadius()))
-                                .searchBarPreviewSurface(style, showWallpaperBackground)
-                        },
-                    ),
-            contentAlignment = Alignment.CenterStart,
+        // Same slots as the real field: 48dp leading and trailing icon buttons around the hint, with
+        // the mic and settings icons side by side behind a thin divider when both are on.
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingXSmall),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge),
-                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.Search,
-                    contentDescription = null,
-                    tint = iconTint,
-                )
-                Text(
-                    text = stringResource(R.string.common_search),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = placeholderColor,
-                    modifier = Modifier.weight(1f),
-                )
-                val trailingIcon =
-                    when {
-                        style.showMicIcon -> MaterialSymbols.Mic
-                        showSettingsIcon -> MaterialSymbols.Settings
-                        else -> null
-                    }
-                trailingIcon?.let { icon ->
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = iconTint,
-                    )
-                }
-            }
-        }
-        if (showSettingsOutside) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(PreviewHeight)
-                        .searchBarPreviewSurface(style, showWallpaperBackground),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.Settings,
-                    contentDescription = null,
-                    tint = iconTint,
+            PreviewIconSlot(icon = MaterialSymbols.Search, tint = iconTint)
+            Text(
+                text = stringResource(R.string.common_search),
+                style = MaterialTheme.typography.titleMedium,
+                color = placeholderColor,
+                maxLines = 1,
+                modifier = Modifier.weight(1f).padding(start = DesignTokens.SpacingXSmall),
+            )
+            if (style.showMicIcon) PreviewIconSlot(icon = MaterialSymbols.Mic, tint = iconTint)
+            if (style.showMicIcon && showSettingsIcon) {
+                VerticalDivider(
+                    modifier = Modifier.height(DesignTokens.SpacingXXLarge),
+                    thickness = DesignTokens.BorderWidth,
+                    color = iconTint.copy(alpha = PreviewTrailingDividerAlpha),
                 )
             }
+            if (showSettingsIcon) PreviewIconSlot(icon = MaterialSymbols.Settings, tint = iconTint)
         }
     }
 }
 
-/** Outline, corner radius and fill shared by the preview bar and its outside settings button. */
+@Composable
+private fun PreviewIconSlot(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: Color,
+) {
+    Box(modifier = Modifier.size(DesignTokens.Spacing48), contentAlignment = Alignment.Center) {
+        Icon(imageVector = icon, contentDescription = null, tint = tint)
+    }
+}
+
+/** Matches the real search bar's divider between the mic and settings icons. */
+private const val PreviewTrailingDividerAlpha = 0.3f
+
+/** Outline, corner radius and fill of the preview bar. */
 @Composable
 private fun Modifier.searchBarPreviewSurface(
     style: SearchBarStyle,

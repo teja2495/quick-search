@@ -104,7 +104,14 @@ fun SearchTargetIcon(
                         backgroundColor.green > 0.9f &&
                         backgroundColor.blue > 0.9f
 
-                if (targetEngine == SearchEngine.WIKIPEDIA) {
+                if (targetEngine == SearchEngine.DIRECT_SEARCH) {
+                    Icon(
+                        imageVector = MaterialSymbols.AutoAwesome,
+                        contentDescription = targetEngine.getContentDescription(),
+                        modifier = modifier.size(iconSize),
+                        tint = AppColors.Accent,
+                    )
+                } else if (targetEngine == SearchEngine.WIKIPEDIA) {
                     Icon(
                         painter = painterResource(id = drawableResId),
                         contentDescription = targetEngine.getContentDescription(),

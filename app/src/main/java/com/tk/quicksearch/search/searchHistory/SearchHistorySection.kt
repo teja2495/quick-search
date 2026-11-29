@@ -567,9 +567,9 @@ internal fun RecentQueryRow(
     ) {
         if (showAiSearchIcon) {
             Icon(
-                painter = painterResource(R.drawable.direct_search),
+                imageVector = MaterialSymbols.AutoAwesome,
                 contentDescription = stringResource(R.string.settings_direct_search_setup_nav_title),
-                tint = Color.Unspecified,
+                tint = AppColors.Accent,
                 modifier =
                     Modifier
                         .size(AI_QUERY_ROW_ICON_SIZE.dp)

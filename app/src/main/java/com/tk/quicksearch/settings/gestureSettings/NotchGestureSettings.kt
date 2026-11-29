@@ -18,7 +18,7 @@ import com.tk.quicksearch.search.data.preferences.HomeGesture
 import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
-import com.tk.quicksearch.shared.ui.components.SegmentedGroup
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import androidx.compose.foundation.clickable
@@ -38,15 +38,22 @@ import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 internal fun NotchGesturesCard(
     state: GestureSettingsState,
     searchState: SearchUiState,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    SegmentedGroup(
-        modifier = modifier,
+    val rows = GestureSettingTarget.notchTargets
+    ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_notch_gestures_title),
-        description = stringResource(R.string.settings_notch_gestures_desc),
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        tileCount = rows.size + 1,
+        modifier = modifier,
+        icon = MaterialSymbols.Swipe,
+        description = stringResource(R.string.settings_notch_gestures_card_desc),
+        firstTileContent = null,
     ) {
-        val rows = GestureSettingTarget.notchTargets
         rows.forEachIndexed { index, target ->
             val gesture = target.gesture
             SettingsSegmentNavigationRow(
@@ -67,8 +74,8 @@ internal fun NotchGesturesCard(
                             },
                         actionOnPress = { state.open(target, context) },
                     ),
-                index = index,
-                count = rows.size,
+                index = index + 1,
+                count = rows.size + 1,
             )
         }
     }

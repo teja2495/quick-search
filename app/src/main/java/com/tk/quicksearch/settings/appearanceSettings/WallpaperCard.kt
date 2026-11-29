@@ -61,12 +61,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.HomeActivity
 import com.tk.quicksearch.app.MainActivity
-import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.AppTheme
-import com.tk.quicksearch.shared.ui.components.SegmentedTile
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.search.data.preferences.UiPreferences
@@ -95,10 +92,6 @@ fun WallpaperCard(
         hasWallpaperPermission: Boolean,
         wallpaperAvailable: Boolean,
         onRequestWallpaperPermission: () -> Unit,
-        accentColorMode: AccentColorMode,
-        customAccentColorArgb: Int,
-        onAccentColorModeChange: (AccentColorMode) -> Unit,
-        onCustomAccentColorChange: (Int) -> Unit,
         appTheme: AppTheme,
         overlayThemeIntensity: Float,
         amoledThemeEnabled: Boolean,
@@ -179,9 +172,11 @@ fun WallpaperCard(
 
     ExpandableSegmentedGroup(
             title = stringResource(R.string.settings_wallpaper_card_title),
+            icon = MaterialSymbols.Image,
+            description = stringResource(R.string.settings_background_card_desc),
             expanded = expanded,
             onExpandedChange = onExpandedChange,
-            tileCount = 2,
+            tileCount = 1,
             modifier = modifier,
             firstTileContent = {
 
@@ -553,39 +548,7 @@ fun WallpaperCard(
 
             }
             },
-    ) {
-      SegmentedTile(index = 1, count = 2) {
-        SegmentedTileContent {
-            Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingXSmall),
-                    verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-            ) {
-                Text(
-                        text = stringResource(R.string.settings_wallpaper_accent_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                )
-                if (wallpaperPixelEffectsAvailable) {
-                    Text(
-                            text = stringResource(R.string.settings_wallpaper_accent_desc),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                AccentColorChoices(
-                        accentColorMode = accentColorMode,
-                        customAccentColorArgb = customAccentColorArgb,
-                        wallpaperAccentAvailable = wallpaperPixelEffectsAvailable,
-                        appTheme = appTheme,
-                        deviceThemeEnabled = deviceThemeEnabled,
-                        onAccentColorModeChange = onAccentColorModeChange,
-                        onCustomAccentColorChange = onCustomAccentColorChange,
-                )
-            }
-        }
-      }
-    }
-
+    )
 }
 
 @Composable

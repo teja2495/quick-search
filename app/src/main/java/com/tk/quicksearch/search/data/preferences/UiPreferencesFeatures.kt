@@ -123,9 +123,9 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
         prefs.edit().putInt(UiPreferences.KEY_CUSTOM_ACCENT_COLOR_ARGB, argb).apply()
     }
 
-    /** Whether the Appearance settings card [cardKey] is expanded; UI state, so not backed up. */
-    fun isAppearanceCardExpanded(cardKey: String): Boolean =
-            sessionPrefs.getBoolean(UiPreferences.KEY_APPEARANCE_CARD_EXPANDED_PREFIX + cardKey, true)
+    /** Whether the collapsible settings card [cardKey] is expanded; UI state, so not backed up. */
+    fun isAppearanceCardExpanded(cardKey: String, defaultExpanded: Boolean = false): Boolean =
+            sessionPrefs.getBoolean(UiPreferences.KEY_APPEARANCE_CARD_EXPANDED_PREFIX + cardKey, defaultExpanded)
 
     fun setAppearanceCardExpanded(cardKey: String, expanded: Boolean) {
         sessionPrefs.edit().putBoolean(UiPreferences.KEY_APPEARANCE_CARD_EXPANDED_PREFIX + cardKey, expanded).apply()
@@ -159,14 +159,14 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
     }
 
     fun isAiSearchSetupExpanded(): Boolean =
-            getBooleanPref(UiPreferences.KEY_AI_SEARCH_SETUP_EXPANDED, true)
+            getBooleanPref(UiPreferences.KEY_AI_SEARCH_SETUP_EXPANDED, false)
 
     fun setAiSearchSetupExpanded(expanded: Boolean) {
         setBooleanPref(UiPreferences.KEY_AI_SEARCH_SETUP_EXPANDED, expanded)
     }
 
     fun isDisabledSearchEnginesExpanded(): Boolean =
-            getBooleanPref(UiPreferences.KEY_DISABLED_SEARCH_ENGINES_EXPANDED, true)
+            getBooleanPref(UiPreferences.KEY_DISABLED_SEARCH_ENGINES_EXPANDED, false)
 
     fun setDisabledSearchEnginesExpanded(expanded: Boolean) {
         setBooleanPref(UiPreferences.KEY_DISABLED_SEARCH_ENGINES_EXPANDED, expanded)

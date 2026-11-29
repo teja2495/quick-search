@@ -47,6 +47,8 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -165,6 +167,12 @@ private fun TopMatchesCard(
                     count = count,
                 )
             }
+            tile(visible = topMatchesEnabled) {
+                TopMatchesLimitSlider(
+                    selectedLimit = topMatchesLimit,
+                    onLimitSelected = onTopMatchesLimitChange,
+                )
+            }
             item(visible = topMatchesEnabled) { index, count ->
                 SettingsSegmentNavigationRow(
                     item = SettingsCardItem(
@@ -175,12 +183,6 @@ private fun TopMatchesCard(
                     ),
                     index = index,
                     count = count,
-                )
-            }
-            tile(visible = topMatchesEnabled) {
-                TopMatchesLimitSlider(
-                    selectedLimit = topMatchesLimit,
-                    onLimitSelected = onTopMatchesLimitChange,
                 )
             }
         }
@@ -232,13 +234,14 @@ private fun TopMatchesLimitSlider(
                 valueLabelWidth = 24.dp,
             ),
         isFirstItem = false,
-        isLastItem = true,
+        isLastItem = false,
         showSwitch = false,
     )
 }
 
+/** Card with buttons that force a refresh of apps, contacts and files. */
 @Composable
-private fun LaunchOptionsCard(
+private fun RefreshDataCard(
     onRefreshApps: (Boolean) -> Unit,
     onRefreshContacts: (Boolean) -> Unit,
     onRefreshFiles: (Boolean) -> Unit,
@@ -372,9 +375,14 @@ fun SearchResultsSettingsSection(
     onNavigateToNotes: () -> Unit,
     onNavigateToReminders: () -> Unit = {},
     onNavigateToBookmarks: () -> Unit = {},
+    showAllAppsButton: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalView.current.context
+    val cardPreferences = remember(context) { UserAppPreferences(context.applicationContext) }
+    var searchOptionsExpanded by remember {
+        mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_SEARCH_OPTIONS))
+    }
 
     // Read once when the section is shown, then off the main thread whenever the settings state
     // changes, instead of re-reading every nickname and trigger map on each recomposition.
@@ -558,10 +566,24 @@ fun SearchResultsSettingsSection(
             onNavigateToExcludedItems = onNavigateToExcludedItems,
             onNavigateToNicknames = onNavigateToNicknames,
             onNavigateToTriggers = onNavigateToTriggers,
+            showAllAppsButton = showAllAppsButton,
+            onShowAllAppsButtonToggle = { enabled ->
+                callbacks.onApplySettingsCommand(
+                    SettingsCommand.Toggle(
+                        key = com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON,
+                        enabled = enabled,
+                    ),
+                )
+            },
+            expanded = searchOptionsExpanded,
+            onExpandedChange = { expanded ->
+                searchOptionsExpanded = expanded
+                cardPreferences.setAppearanceCardExpanded(CARD_SEARCH_OPTIONS, expanded)
+            },
             modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
         )
 
-        LaunchOptionsCard(
+        RefreshDataCard(
             onRefreshApps = callbacks.onRefreshApps,
             onRefreshContacts = callbacks.onRefreshContacts,
             onRefreshFiles = callbacks.onRefreshFiles,
@@ -571,6 +593,8 @@ fun SearchResultsSettingsSection(
         )
     }
 }
+
+private const val CARD_SEARCH_OPTIONS = "search_options"
 
 /** Whether any nickname (first) and any trigger (second) is saved. Reads preferences; call sparingly. */
 private fun readSearchCustomizationFlags(context: android.content.Context): Pair<Boolean, Boolean> {

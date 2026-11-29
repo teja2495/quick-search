@@ -9,6 +9,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.draw.clip
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
@@ -262,97 +263,32 @@ fun SearchEngineListCard(
         }
 
         if (disabledEngines.isNotEmpty()) {
-            val disabledHeaderModifier =
-                Modifier.clip(AppShapes.small).clickable(
-                    role = Role.Button,
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(),
-                ) {
+            ExpandableSegmentedGroup(
+                title = stringResource(R.string.settings_search_engines_more_search_engines),
+                icon = MaterialSymbols.Public,
+                expanded = isDisabledSectionExpanded,
+                onExpandedChange = { expanded ->
                     if (onToggleDisabledSearchEnginesExpanded != null) {
                         onToggleDisabledSearchEnginesExpanded()
                     } else {
-                        localDisabledSectionExpanded = !localDisabledSectionExpanded
+                        localDisabledSectionExpanded = expanded
                     }
-                }
-            val collapsedHeaderTextRes =
-                if (isDisabledSectionExpanded) {
-                    R.string.action_expand_more
-                } else {
-                    R.string.settings_search_engines_more_search_engines
-                }
-
-            if (isDisabledSectionExpanded) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = SegmentedTileContentPadding,
-                                top = if (enabledEngines.isNotEmpty()) 24.dp else 0.dp,
-                                end = SegmentedTileContentPadding,
-                                bottom = DesignTokens.SpacingSmall,
-                            ).then(disabledHeaderModifier),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    // Section header, as on other segmented settings pages.
-                    Text(
-                        text = stringResource(collapsedHeaderTextRes),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = AppColors.Accent,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Icon(
-                        imageVector = MaterialSymbols.ExpandLess,
-                        contentDescription = stringResource(R.string.desc_collapse),
-                        tint = AppColors.Accent,
-                        modifier = Modifier.size(DesignTokens.IconSize),
-                    )
-                }
-            } else {
-                Box(
-                    modifier =
-                        Modifier.padding(top = if (enabledEngines.isNotEmpty()) DesignTokens.SpacingXXLarge else 0.dp, bottom = DesignTokens.SpacingSmall),
-                ) {
-                    SegmentedTile(
-                        index = 0,
-                        count = 1,
-                        onClick = {
-                            if (onToggleDisabledSearchEnginesExpanded != null) {
-                                onToggleDisabledSearchEnginesExpanded()
-                            } else {
-                                localDisabledSectionExpanded = true
-                            }
-                        },
-                    ) {
-                        SegmentedTileRow(
-                            title = stringResource(collapsedHeaderTextRes),
-                            trailing = {
-                                Icon(
-                                    imageVector = MaterialSymbols.ExpandMore,
-                                    contentDescription = stringResource(R.string.desc_expand),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(DesignTokens.IconSize),
-                                )
-                            },
-                        )
-                    }
-                }
-            }
-
-            AnimatedVisibility(
-                visible = isDisabledSectionExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically(),
+                },
+                tileCount = disabledEngines.size + 1,
+                modifier =
+                    Modifier.padding(
+                        top = if (enabledEngines.isNotEmpty()) DesignTokens.SpacingXXLarge else 0.dp,
+                        bottom = DesignTokens.SpacingSmall,
+                    ),
+                firstTileContent = null,
             ) {
-                SegmentedGroup {
                     disabledEngines.forEachIndexed { index, engine ->
                         val engineInfo = (engine as? SearchTarget.Engine)?.engine
                         val targetId = engine.getId()
                         val shortcutCode = shortcutCodes[targetId].orEmpty()
                         val isShortcutEnabled =
                             shortcutEnabled[targetId] ?: shortcutCode.isNotEmpty()
-                        SegmentedTile(index = index, count = disabledEngines.size) {
+                        SegmentedTile(index = index + 1, count = disabledEngines.size + 1) {
                             SearchEngineRowContent(
                                 engine = engine,
                                 isEnabled = false,
@@ -390,7 +326,6 @@ fun SearchEngineListCard(
                             )
                         }
                     }
-                }
             }
         }
 

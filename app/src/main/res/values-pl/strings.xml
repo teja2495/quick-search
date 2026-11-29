@@ -136,9 +136,7 @@
     <string name="overlay_pinned_glance_empty">Nic do wyświetlenia</string>
     <string name="settings_gesture_play_pause_media">Wstrzymaj/odtwórz multimedia</string>
     <string name="settings_notch_gestures_title">Gesty wcięcia</string>
-    <string name="settings_notch_gestures_desc">Dotknij wcięcia lub otworu aparatu w dowolnej aplikacji</string>
     <string name="settings_home_gestures_title">Gesty ekranu głównego</string>
-    <string name="settings_home_gestures_desc">Przesuń lub dotknij w dowolnym miejscu ekranu głównego</string>
     <string name="settings_notch_accessibility_needed">Wymagane uprawnienie ułatwień dostępu</string>
     <string name="settings_notch_single_tap_search_title">Pojedyncze dotknięcie wcięcia</string>
     <string name="settings_notch_double_tap_search_title">Dwukrotne dotknięcie wcięcia</string>
@@ -161,6 +159,9 @@
     <string name="settings_gesture_custom">Własne (Aplikacje, Pliki itp.)</string>
     <string name="settings_keyboard_gestures_title">Gesty klawiatury</string>
     <string name="settings_keyboard_gestures_desc">Działa tylko wtedy, gdy na ekranie głównym nie ma przewijanej zawartości</string>
+    <string name="settings_home_gestures_card_desc">Przesunięcia, podwójne dotknięcie, przesunięcia dwoma palcami itp.</string>
+    <string name="settings_notch_gestures_card_desc">Pojedyncze dotknięcie, podwójne dotknięcie, długie naciśnięcie itp.</string>
+    <string name="settings_keyboard_gestures_card_desc">Otwieranie klawiatury, zamykanie klawiatury itp.</string>
     <string name="action_pin_app">Przypnij</string>
     <string name="action_pin_to_notifications">Przypnij do powiadomień</string>
     <string name="action_unpin_from_notifications">Odepnij z powiadomień</string>
@@ -291,6 +292,7 @@
     <string name="show_all_apps_button_toggle_desc">Pokaż przycisk Wszystkie aplikacje pod sugestiami aplikacji</string>
     <string name="full_app_names_toggle_title">Pokazuj pełne nazwy aplikacji</string>
     <string name="full_app_names_toggle_desc">Zawijaj długie nazwy aplikacji w wynikach zamiast je obcinać</string>
+    <string name="full_app_names_checkbox_label">Pokaż pełne nazwy</string>
     <string name="app_suggestions_usage_access_link">dostęp do danych o użyciu</string>
     <string name="app_suggestions_usage_access_tip">Przyznaj dostęp do danych o użyciu, aby widzieć bardziej trafne sugestie</string>
     <string name="clear_query_toggle_desc">Automatycznie czyść poprzednie zapytanie po uruchomieniu aplikacji</string>
@@ -299,6 +301,7 @@
     <string name="open_keyboard_toggle_desc">Automatycznie otwieraj klawiaturę po uruchomieniu aplikacji</string>
     <string name="open_keyboard_toggle_title">Otwórz klawiaturę przy uruchomieniu</string>
     <string name="recent_queries_toggle_desc">Liczba elementów wyświetlanych przed rozwinięciem</string>
+    <string name="recent_queries_toggle_off_desc">Pokazuj ostatnie wyszukiwania, gdy pasek wyszukiwania jest pusty</string>
     <string name="fuzzy_search_toggle_title">Wyszukiwanie rozmyte</string>
     <string name="fuzzy_search_toggle_desc">Znajduj wyniki nawet wtedy, gdy w zapytaniu pojawi się literówka.</string>
     <string name="secondary_ranking_title">Sortowanie wyników wyszukiwania</string>
@@ -333,7 +336,7 @@
     <string name="section_media">Sterowanie multimediami</string>
     <string name="section_settings">Ustawienia urządzenia</string>
     <string name="search_section_menu_title">Szukaj w</string>
-    <string name="top_matches_count_label">Liczba dopasowań</string>
+    <string name="top_matches_count_label">Liczba wyników</string>
     <string name="top_matches_priority_desc">Zmień priorytet i wyłączaj elementy w najlepszych dopasowaniach</string>
     <string name="top_matches_priority_dialog_info">Przytrzymaj i przeciągnij, aby zmienić kolejność. Włącz lub wyłącz typy wyników.</string>
     <string name="top_matches_priority_title">Zarządzaj najlepszymi dopasowaniami</string>
@@ -341,7 +344,7 @@
     <string name="top_matches_toggle_desc">Pokaż najlepiej dopasowane wyniki ze wszystkich typów na jednej liście</string>
     <string name="top_result_indicator_toggle_desc">Wyróżnij najlepszy wynik, który można otworzyć za pomocą klawiatury.</string>
     <string name="top_result_indicator_toggle_title">Wskaźnik najlepszego wyniku</string>
-    <string name="open_top_result_using_keyboard_toggle_title">Otwórz najlepszy wynik za pomocą klawiatury</string>
+    <string name="open_top_result_using_keyboard_toggle_title">Enter otwiera najlepszy wynik</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Klawisz Enter/Gotowe na klawiaturze otworzy najlepszy wynik</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikacje bez widoku uruchamiania</string>
     <string name="include_non_launchable_apps_toggle_desc">Uwzględniaj w wynikach wyszukiwania aplikacje, które nie mają aktywności uruchamiania.</string>
@@ -358,9 +361,10 @@
         <item quantity="many">%d powiadomień</item>
         <item quantity="other">%d powiadomienia</item>
     </plurals>
-    <string name="show_in_recents_toggle_title">Pokaż w ostatnich</string>
+    <string name="show_in_recents_toggle_title">Pokaż w ostatnich aplikacjach</string>
     <string name="show_in_recents_toggle_desc">Pokaż Quick Search na ekranie ostatnich aplikacji urządzenia</string>
     <string name="web_search_suggestions_title">Sugestie sieciowe</string>
+    <string name="web_search_suggestions_desc">Podpowiadaj wyszukiwania podczas pisania</string>
 
     <!-- ============================================================================
          Apps
@@ -657,7 +661,8 @@
     <string name="settings_calendar_hide_hidden_events">Ukryj ukryte elementy</string>
     <string name="settings_calendar_include_past_events_title">Przeszłe wydarzenia</string>
     <string name="settings_calendar_permission_title">Kalendarz</string>
-    <string name="settings_calendar_default_title">Otwórz wydarzenia w…</string>
+    <string name="settings_calendar_default_title">Otwieraj wydarzenia w</string>
+    <string name="settings_calendar_options_title">Opcje</string>
     <string name="settings_calendar_view_all_events_desc">Wyświetl wszystkie wydarzenia</string>
 
     <!-- ============================================================================
@@ -780,6 +785,19 @@
     <string name="settings_bottom_searchbar_desc">Umieść pasek wyszukiwania na dole ekranu</string>
     <string name="settings_bottom_searchbar_title">Dolny pasek wyszukiwania</string>
     <string name="settings_compact_layout_title">Układ kompaktowy</string>
+    <string name="settings_layout_card_title">Układ</string>
+    <string name="settings_font_card_desc">Rozmiar czcionki, czcionka systemowa, kolor tekstu itp.</string>
+    <string name="settings_theme_card_desc">Tryb ciemny, kolor akcentu, Material You itp.</string>
+    <string name="settings_background_card_desc">Tapeta, własny obraz, rozmycie itp.</string>
+    <string name="settings_search_bar_card_desc">Kolory, obramowanie, narożniki itp.</string>
+    <string name="settings_result_cards_card_desc">Zaokrąglenie narożników, przezroczystość, rozmycie itp.</string>
+    <string name="settings_layout_card_desc">Styl wyszukiwarek, układ kompaktowy itp.</string>
+    <string name="settings_apps_card_desc">Rozmiar ikon, kolumny, pakiet ikon itp.</string>
+    <string name="settings_search_options_card_desc">Sugestie aplikacji, historia wyszukiwania itp.</string>
+    <string name="settings_more_options_apps_card_desc">Kropki powiadomień, blokada aplikacji itp.</string>
+    <string name="settings_more_options_search_card_desc">Podpowiedzi wyszukiwania, otwieranie klawiatury itp.</string>
+    <string name="settings_search_engine_options_card_desc">Alias po zapytaniu, otwieranie wyników w itp.</string>
+    <string name="settings_calendar_options_card_desc">Otwieranie wydarzeń w, minione wydarzenia itp.</string>
     <string name="settings_compact_layout_desc">Układ bez kart na ekranie głównym i w wyszukiwaniu, aby zmieścić więcej treści na ekranie</string>
     <string name="settings_cache_cleared_toast">Pamięć podręczna wyczyszczona. Odbudowywanie indeksu aplikacji…</string>
     <string name="settings_circular_app_icons_desc">Zmień zaokrąglenie rogów ikon aplikacji</string>
@@ -802,6 +820,7 @@
     <string name="settings_font_size_medium">Średni</string>
     <string name="settings_font_size_small">Mały</string>
     <string name="settings_font_size_title">Rozmiar czcionki</string>
+    <string name="settings_font_card_title">Czcionka</string>
     <string name="settings_home_screen_widget_confirm_message">Zamierzasz dodać widżet Quick Search do ekranu głównego. Przytrzymaj widżet, aby przejść do strony ustawień widżetu z wieloma opcjami dostosowywania.</string>
     <string name="settings_home_screen_widget_desc">Dodaj widżet Quick Search do ekranu głównego.</string>
     <string name="settings_home_screen_widget_title">Widżet ekranu głównego</string>
@@ -809,6 +828,9 @@
     <string name="settings_icon_off_desc">Przejdź do ustawień w dowolnym momencie przesuwając w lewo lub przez wyszukiwanie.</string>
     <string name="settings_mic_icon_title">Ikona mikrofonu</string>
     <string name="settings_mic_icon_desc">Uruchamiaj wyszukiwanie głosowe z paska wyszukiwania.</string>
+    <string name="settings_search_bar_icons_title">Ikony paska wyszukiwania</string>
+    <string name="settings_search_bar_icons_desc">Wybierz ikony widoczne na pasku wyszukiwania.</string>
+    <string name="settings_search_bar_icon_mic">Mikrofon</string>
     <string name="settings_icon_required_by_gesture_desc">Ustaw gest przesunięcia w lewo na Otwórz ustawienia, aby wyłączyć tę ikonę.</string>
     <string name="settings_icon_pack_empty">Nie znaleziono pakietów ikon.</string>
     <string name="settings_icon_pack_description_no_packs">Ustaw pakiet ikon dla ikon aplikacji.</string>
@@ -852,7 +874,7 @@
     <string name="settings_search_bar_color_accent">Akcent</string>
     <string name="settings_layout_option_bottom_desc">Najważniejsze elementy pojawiają się na dole dla łatwiejszego dostępu</string>
     <string name="settings_layout_option_bottom_title">Tryb obsługi jedną ręką</string>
-    <string name="settings_unified_pinned_items_title">Ujednolicone przypięte elementy</string>
+    <string name="settings_unified_pinned_items_title">Połącz przypięte sekcje</string>
     <string name="settings_unified_pinned_items_desc">Pokazuj przypięte elementy jako jedną ujednoliconą listę na ekranie głównym.</string>
     <string name="settings_show_status_bar_title">Pokaż pasek stanu</string>
     <string name="settings_show_status_bar_desc">Pokazuj pasek stanu Androida u góry ekranu.</string>
@@ -888,7 +910,7 @@
     <string name="settings_refresh_data_note">Dane są odświeżane automatycznie. Użyj tych przycisków, aby wymusić ręczne odświeżenie.</string>
     <string name="settings_refresh_data_title">Odśwież dane</string>
     <string name="settings_scroll_to_top">Przewiń na górę</string>
-    <string name="settings_search_hints_desc">Włącz/wyłącz cykliczne podpowiedzi wyszukiwania</string>
+    <string name="settings_search_hints_desc">Wyświetlaj zmieniające się przykładowe wyszukiwania na pasku wyszukiwania</string>
     <string name="settings_search_hints_title">Podpowiedzi wyszukiwania</string>
     <string name="settings_search_results_desc">Zarządzaj typami wyników, sugestiami sieciowymi i historią wyszukiwania</string>
     <string name="settings_search_results_title">Wyniki wyszukiwania</string>
@@ -987,8 +1009,6 @@
     <string name="settings_at_a_glance_wifi_sign_in_title">Logowanie do Wi-Fi</string>
     <string name="settings_at_a_glance_wifi_sign_in_desc">Gdy sieć Wi-Fi wymaga zalogowania</string>
     <string name="settings_now_playing_desc">Sterowanie odtwarzaniem tego, co jest aktualnie odtwarzane</string>
-    <string name="settings_now_playing_album_tint_title">Gradient w kolorze albumu</string>
-    <string name="settings_now_playing_album_tint_desc">Barwi kartę multimediów i widżet sterowania multimediami kolorem okładki albumu</string>
     <string name="settings_use_system_font_desc">Używaj czcionki systemowej urządzenia</string>
     <string name="settings_use_system_font_title">Użyj czcionki systemowej</string>
     <string name="settings_accent_color_from_wallpaper">Tapeta</string>
@@ -998,7 +1018,7 @@
     <string name="settings_wallpaper_accent_desc">Pobierz kolor akcentu z tapety lub wybierz własny kolor</string>
     <string name="settings_wallpaper_accent_title">Kolor akcentu</string>
     <string name="settings_wallpaper_blur_label">Rozmycie</string>
-    <string name="settings_wallpaper_card_title">Tło</string>
+    <string name="settings_wallpaper_card_title">Tło ekranu głównego</string>
     <string name="settings_wallpaper_transparency_label">Przezroczystość</string>
 
     <!-- ============================================================================
@@ -1051,6 +1071,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_alias_suffix_desc">Uruchamiaj wyszukiwarkę także po dodaniu aliasu na końcu zapytania.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias po zapytaniu</string>
     <string name="settings_search_engine_options_title">Opcje wyszukiwarki</string>
+    <string name="settings_search_options_title">Opcje wyszukiwania</string>
     <string name="settings_open_search_results_in_title">Otwieraj wyniki wyszukiwania w</string>
     <string name="settings_search_results_in_app_browser_toggle">Otwieraj wyniki wyszukiwania w przeglądarce w aplikacji</string>
     <string name="settings_search_engine_browser_default">Domyślna przeglądarka</string>

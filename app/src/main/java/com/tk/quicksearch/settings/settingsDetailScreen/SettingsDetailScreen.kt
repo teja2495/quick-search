@@ -298,6 +298,7 @@ internal fun SettingsDetailLevel1Screen(
                             onNavigateToBookmarks = {
                                 onNavigateToDetail(SettingsDetailType.BOOKMARKS)
                             },
+                            showAllAppsButton = uiState.showAllAppsButton,
                         )
                     }
 
@@ -446,7 +447,6 @@ internal fun SettingsDetailLevel1Screen(
                             onRequestWallpaperPermission = callbacks.onRequestWallpaperPermission,
                             isSearchEngineCompactMode = state.isSearchEngineCompactMode,
                             searchEngineCompactRowCount = state.searchEngineCompactRowCount,
-                            enabledSearchEngines = enabledSearchEngines,
                             onToggleSearchEngineCompactMode = { enabled ->
                                 callbacks.onApplySettingsCommand(
                                     SettingsCommand.Toggle(
@@ -460,10 +460,22 @@ internal fun SettingsDetailLevel1Screen(
                                     SettingsCommand.SearchEngineCompactRowCount(rowCount),
                                 )
                             },
+                            enabledSearchEngines = enabledSearchEngines,
                             selectedIconPackPackage = state.selectedIconPackPackage,
                             availableIconPacks = state.availableIconPacks,
                             maskUnsupportedIconPackIcons = state.maskUnsupportedIconPackIcons,
                             showAppLabels = state.showAppLabels,
+                            showFullAppNames =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting
+                                    .valueIn(state.booleanSettings),
+                            onToggleFullAppNames = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting,
+                                        enabled,
+                                    ),
+                                )
+                            },
                             onToggleAppLabels = { enabled ->
                                 callbacks.onApplySettingsCommand(
                                     SettingsCommand.Toggle(

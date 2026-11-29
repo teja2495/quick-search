@@ -7,13 +7,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
-import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.appLock.AppLockAccessibilityDisclosureHost
 import com.tk.quicksearch.search.apps.appLock.AppLockOutsideQuickSearchToggleState
 import com.tk.quicksearch.search.apps.appLock.rememberAppLockOutsideQuickSearchToggleState
@@ -24,8 +28,10 @@ import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpOutsideQuickSea
 import com.tk.quicksearch.search.noted.NotedIntegrationSettingCard
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
+import com.tk.quicksearch.shared.ui.components.ExpandableCardStack
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
-import com.tk.quicksearch.settings.shared.BooleanSettingTile
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -86,12 +92,6 @@ fun MoreOptionsSettings(
                 leadingIcon = MaterialSymbols.Spa,
             ),
             ToggleItem(
-                key = AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON,
-                titleRes = R.string.settings_app_shortcuts_filter_all_apps,
-                subtitleRes = R.string.show_all_apps_button_toggle_desc,
-                leadingIcon = MaterialSymbols.Apps,
-            ),
-            ToggleItem(
                 key = AppSettingsToggleKey.INCLUDE_NON_LAUNCHABLE_APPS_IN_SEARCH,
                 titleRes = R.string.include_non_launchable_apps_toggle_title,
                 subtitleRes = R.string.include_non_launchable_apps_toggle_desc,
@@ -105,14 +105,8 @@ fun MoreOptionsSettings(
                 leadingIcon = MaterialSymbols.Archive,
             ).takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM },
         )
-    val otherToggleItems =
+    val searchToggleItems =
         listOf(
-            ToggleItem(
-                key = AppSettingsToggleKey.SHOW_IN_RECENTS,
-                titleRes = R.string.show_in_recents_toggle_title,
-                subtitleRes = R.string.show_in_recents_toggle_desc,
-                leadingIcon = MaterialSymbols.Apps,
-            ),
             ToggleItem(
                 key = AppSettingsToggleKey.SEARCH_HINTS,
                 titleRes = R.string.settings_search_hints_title,
@@ -143,12 +137,6 @@ fun MoreOptionsSettings(
                 subtitleRes = R.string.clear_query_toggle_desc,
                 leadingIcon = MaterialSymbols.SearchOff,
             ),
-            ToggleItem(
-                key = AppSettingsToggleKey.AUTO_CLOSE_OVERLAY,
-                titleRes = R.string.auto_close_overlay_toggle_title,
-                subtitleRes = R.string.auto_close_overlay_toggle_desc,
-                leadingIcon = MaterialSymbols.Close,
-            ),
         )
             .filterNot {
                 isPhysicalKeyboardConnected &&
@@ -159,20 +147,30 @@ fun MoreOptionsSettings(
                     !isToggleEnabled(AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD)
             }
 
-    Column(modifier = modifier.fillMaxWidth()) {
-        MoreOptionsToggleGroup(
-            items = appToggleItems,
-            isDefaultLauncher = isDefaultLauncher,
-            isToggleEnabled = isMoreOptionEnabled,
-            onApplySettingsCommand = onApplySettingsCommand,
-            onNotificationDotsCheckedChange = onNotificationDotsCheckedChange,
-            notificationCountsEnabled = notificationCountsEnabled,
-            speedBumpToggle = speedBumpToggle,
-            appLockToggle = appLockToggle,
-            booleanSettings = booleanSettings,
-            showFullAppNamesTile = true,
+    val otherToggleItems =
+        listOf(
+            ToggleItem(
+                key = AppSettingsToggleKey.SHOW_IN_RECENTS,
+                titleRes = R.string.show_in_recents_toggle_title,
+                subtitleRes = R.string.show_in_recents_toggle_desc,
+                leadingIcon = MaterialSymbols.Apps,
+            ),
+            ToggleItem(
+                key = AppSettingsToggleKey.AUTO_CLOSE_OVERLAY,
+                titleRes = R.string.auto_close_overlay_toggle_title,
+                subtitleRes = R.string.auto_close_overlay_toggle_desc,
+                leadingIcon = MaterialSymbols.Close,
+            ),
         )
-        Spacer(modifier = Modifier.height(DesignTokens.SpacingLarge))
+    val cardPreferences = remember(context) { UserAppPreferences(context.applicationContext) }
+    var appsCardExpanded by remember {
+        mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_MORE_OPTIONS_APPS))
+    }
+    var searchCardExpanded by remember {
+        mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_MORE_OPTIONS_SEARCH))
+    }
+
+    Column(modifier = modifier.fillMaxWidth()) {
         MoreOptionsToggleGroup(
             items = otherToggleItems,
             isDefaultLauncher = isDefaultLauncher,
@@ -183,12 +181,55 @@ fun MoreOptionsSettings(
             speedBumpToggle = speedBumpToggle,
             appLockToggle = appLockToggle,
         )
+        ExpandableCardStack(modifier = Modifier.padding(top = DesignTokens.SpacingLarge)) {
+            card(expanded = appsCardExpanded) {
+                MoreOptionsToggleGroup(
+                    title = stringResource(R.string.section_apps),
+                    icon = MaterialSymbols.Apps,
+                    description = stringResource(R.string.settings_more_options_apps_card_desc),
+                    expanded = appsCardExpanded,
+                    onExpandedChange = { expanded ->
+                        appsCardExpanded = expanded
+                        cardPreferences.setAppearanceCardExpanded(CARD_MORE_OPTIONS_APPS, expanded)
+                    },
+                    items = appToggleItems,
+                    isDefaultLauncher = isDefaultLauncher,
+                    isToggleEnabled = isMoreOptionEnabled,
+                    onApplySettingsCommand = onApplySettingsCommand,
+                    onNotificationDotsCheckedChange = onNotificationDotsCheckedChange,
+                    notificationCountsEnabled = notificationCountsEnabled,
+                    speedBumpToggle = speedBumpToggle,
+                    appLockToggle = appLockToggle,
+                )
+            }
+            card(expanded = searchCardExpanded) {
+                MoreOptionsToggleGroup(
+                    title = stringResource(R.string.settings_search_options_title),
+                    icon = MaterialSymbols.ManageSearch,
+                    description = stringResource(R.string.settings_more_options_search_card_desc),
+                    expanded = searchCardExpanded,
+                    onExpandedChange = { expanded ->
+                        searchCardExpanded = expanded
+                        cardPreferences.setAppearanceCardExpanded(CARD_MORE_OPTIONS_SEARCH, expanded)
+                    },
+                    items = searchToggleItems,
+                    isDefaultLauncher = isDefaultLauncher,
+                    isToggleEnabled = isMoreOptionEnabled,
+                    onApplySettingsCommand = onApplySettingsCommand,
+                    onNotificationDotsCheckedChange = onNotificationDotsCheckedChange,
+                    notificationCountsEnabled = notificationCountsEnabled,
+                    speedBumpToggle = speedBumpToggle,
+                    appLockToggle = appLockToggle,
+                )
+            }
+        }
         if (BuildConfig.NOTED_INTEGRATION) {
             NotedIntegrationSettingCard(modifier = Modifier.padding(top = DesignTokens.SpacingLarge))
         }
     }
 }
 
+/** A card of toggles; with a [title] it is a collapsible card whose header is that title. */
 @Composable
 private fun MoreOptionsToggleGroup(
     items: List<ToggleItem>,
@@ -199,14 +240,17 @@ private fun MoreOptionsToggleGroup(
     notificationCountsEnabled: Boolean,
     speedBumpToggle: SpeedBumpOutsideQuickSearchToggleState,
     appLockToggle: AppLockOutsideQuickSearchToggleState,
-    booleanSettings: Map<String, Boolean> = emptyMap(),
-    showFullAppNamesTile: Boolean = false,
+    title: String? = null,
+    icon: ImageVector? = null,
+    description: String? = null,
+    expanded: Boolean = true,
+    onExpandedChange: (Boolean) -> Unit = {},
 ) {
-    val count = items.size + if (showFullAppNamesTile) 1 else 0
-    SegmentedGroup(
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        items.forEachIndexed { index, item ->
+    val tiles: @Composable () -> Unit = {
+        val firstIndex = if (title != null) 1 else 0
+        val count = items.size + firstIndex
+        items.forEachIndexed { itemIndex, item ->
+            val index = itemIndex + firstIndex
             val isItemEnabled = if (item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY) !isDefaultLauncher else true
             val itemSubtitle = when {
                 item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY && isDefaultLauncher ->
@@ -256,18 +300,29 @@ private fun MoreOptionsToggleGroup(
                     },
             )
         }
-        if (showFullAppNamesTile) {
-            BooleanSettingTile(
-                setting = BooleanSettings.FULL_APP_NAMES.setting,
-                values = booleanSettings,
-                onCommand = onApplySettingsCommand,
-                icon = MaterialSymbols.Apps,
-                index = items.size,
-                count = count,
-            )
+    }
+    if (title != null) {
+        ExpandableSegmentedGroup(
+            title = title,
+            icon = icon,
+            description = description,
+            expanded = expanded,
+            onExpandedChange = onExpandedChange,
+            tileCount = items.size + 1,
+            modifier = Modifier.fillMaxWidth(),
+            firstTileContent = null,
+        ) {
+            tiles()
+        }
+    } else {
+        SegmentedGroup(modifier = Modifier.fillMaxWidth()) {
+            tiles()
         }
     }
 }
+
+private const val CARD_MORE_OPTIONS_APPS = "more_options_apps"
+private const val CARD_MORE_OPTIONS_SEARCH = "more_options_search"
 
 /** Dots or Count for the notification badge on app icons. */
 @Composable

@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols "auto_awesome", matching MaterialSymbols.AutoAwesome. In-app surfaces draw
+     the symbol tinted with the accent colour; this drawable is for widgets, shortcuts and
+     notifications, which need a fixed colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="65"
-    android:viewportHeight="65">
-    <!-- Simplified single-path rendering of provided SVG (Android VectorDrawable
-         does not support filters/masks). Colors captured from the primary gradient. -->
-    <path
-        android:fillColor="#4893FC"
-        android:pathData="M32.447,0c0.68,0 1.273,0.465 1.439,1.125c0.56,2.12 1.24,4.11 1.999,5.905c2.152,5 5.105,9.376 8.854,13.125c3.751,3.75 8.126,6.703 13.125,8.855c1.84,0.78 3.77,1.46 5.906,1.999c0.66,0.166 1.124,0.758 1.124,1.438c0,0.68 -0.464,1.273 -1.125,1.439c-2.11,0.54 -4.08,1.22 -5.905,1.999c-5,2.152 -9.375,5.105 -13.125,8.854c-3.749,3.751 -6.702,8.126 -8.854,13.125c-0.76,1.796 -1.44,3.786 -2,5.906c-0.166,0.661 -0.758,1.125 -1.438,1.125c-0.68,0 -1.272,-0.464 -1.438,-1.125c-0.56,-2.12 -1.24,-4.11 -2,-5.905c-2.151,-5 -5.103,-9.375 -8.854,-13.125c-3.75,-3.749 -8.125,-6.702 -13.125,-8.854c-1.825,-0.779 -3.795,-1.459 -5.905,-2c-0.66,-0.166 -1.125,-0.758 -1.125,-1.438c0,-0.68 0.465,-1.272 1.125,-1.438c2.11,-0.54 4.08,-1.22 5.905,-2c5,-2.151 9.376,-5.104 13.125,-8.854c3.75,-3.749 6.703,-8.125 8.855,-13.125c0.759,-1.795 1.439,-3.785 1.999,-5.905c0.166,-0.66 0.758,-1.125 1.438,-1.125z" />
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FF7C8DB5"
+            android:pathData="m706-706-70-32q-6-3-8.5-8t-2.5-10q0-5 2.5-10t8.5-8l70-32 32-70q3-6 8-9t10-3q5 0 10 3t8 9l32 70 70 32q6 3 9 8t3 10q0 5-3 10t-9 8l-70 32-32 70q-3 6-8 8.5t-10 2.5q-5 0-10-2.5t-8-8.5l-32-70ZM260-380l-160-73q-9-4-13-11.5T83-480q0-8 4-15.5t13-11.5l160-73 73-160q4-9 11.5-13t15.5-4q8 0 15.5 4t11.5 13l73 160 160 73q9 4 13 11.5t4 15.5q0 8-4 15.5T620-453l-160 73-73 160q-4 9-11.5 13t-15.5 4q-8 0-15.5-4T333-220l-73-160Zm450 230-70-32q-6-3-9-8t-3-10q0-5 3-10t9-8l70-32 32-70q3-6 8-9t10-3q5 0 10 3t8 9l32 70 70 32q6 3 9 8t3 10q0 5-3 10t-9 8l-70 32-32 70q-3 6-8 9t-10 3q-5 0-10-3t-8-9l-32-70Z" />
+    </group>
 </vector>
-

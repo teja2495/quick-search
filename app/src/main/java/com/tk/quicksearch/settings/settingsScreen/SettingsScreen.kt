@@ -259,7 +259,7 @@ fun SettingsScreen(
                         SettingsCardItem(
                             title = stringResource(R.string.common_ai_provider),
                             description = stringResource(R.string.settings_gemini_api_config_desc),
-                            iconResId = R.drawable.direct_search,
+                            icon = MaterialSymbols.AutoAwesome,
                             actionOnPress = {
                                 onNavigateToDetail(
                                     if (state.hasApiKey) {

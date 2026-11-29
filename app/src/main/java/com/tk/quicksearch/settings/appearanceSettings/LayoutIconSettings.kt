@@ -39,7 +39,7 @@ import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
-import com.tk.quicksearch.shared.ui.components.SegmentedGroup
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleSliderDetails
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.draw.clip
@@ -52,15 +52,22 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
+import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.util.isTablet
 
-/** Card for app grid columns, app labels, icon pack, and icon appearance settings. */
+/**
+ * Collapsible Apps card: icon size, grid columns, app labels (with full names), icon shape, icon
+ * pack, and themed icons.
+ */
 @Composable
 fun AppIconCard(
         showAppLabels: Boolean,
         onToggleAppLabels: (Boolean) -> Unit,
+        showFullAppNames: Boolean = false,
+        onToggleFullAppNames: (Boolean) -> Unit = {},
         phoneAppGridColumns: Int = UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
         onSetPhoneAppGridColumns: (Int) -> Unit = {},
         appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
@@ -71,6 +78,11 @@ fun AppIconCard(
         appIconShape: AppIconShape,
         onSetAppIconShape: (AppIconShape) -> Unit,
         onSetAppIconCornerPercent: (Int) -> Unit = {},
+        showThemedIconsToggle: Boolean = false,
+        themedIconsEnabled: Boolean = false,
+        onThemedIconsToggle: (Boolean) -> Unit = {},
+        expanded: Boolean = true,
+        onExpandedChange: (Boolean) -> Unit = {},
         modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
@@ -80,9 +92,19 @@ fun AppIconCard(
     }
 
     val showColumns = !isTablet()
-    val count = if (showColumns) 5 else 4
-    SegmentedGroup(modifier = modifier) {
-        var index = 0
+    // The header tile, then size, labels, icon pack and shape, plus columns and themed icons.
+    val count = 5 + (if (showColumns) 1 else 0) + (if (showThemedIconsToggle) 1 else 0)
+    ExpandableSegmentedGroup(
+        title = stringResource(R.string.section_apps),
+        icon = MaterialSymbols.Apps,
+        description = stringResource(R.string.settings_apps_card_desc),
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        tileCount = count,
+        modifier = modifier,
+        firstTileContent = null,
+    ) {
+        var index = 1
         SegmentedTile(index = index++, count = count) {
                 SettingsToggleRow(
                         title = stringResource(R.string.settings_app_icon_size_title),
@@ -127,6 +149,8 @@ fun AppIconCard(
         }
 
         SegmentedTile(index = index++, count = count) {
+            // App Labels, with the full-names option nested below while labels are on.
+            Column {
                 SettingsToggleRow(
                         title = stringResource(R.string.settings_show_app_labels_title),
                         subtitle = stringResource(R.string.settings_show_app_labels_desc),
@@ -135,17 +159,35 @@ fun AppIconCard(
                         isFirstItem = false,
                         showDivider = false,
                 )
+                SettingsRevealVisibility(visible = showAppLabels) {
+                    SettingsNestedCheckbox(
+                            label = stringResource(R.string.full_app_names_checkbox_label),
+                            checked = showFullAppNames,
+                            onCheckedChange = onToggleFullAppNames,
+                            modifier =
+                                    Modifier.padding(
+                                            start = SegmentedTileToggleHorizontalPadding,
+                                            end = SegmentedTileToggleHorizontalPadding,
+                                            bottom = SegmentedTileContentPadding,
+                                    ),
+                    )
+                }
+            }
         }
 
-        SegmentedTile(index = index++, count = count) {
-                AppIconShapeRow(
-                        appIconShape = appIconShape,
-                        onSetAppIconShape = onSetAppIconShape,
-                        onSetAppIconCornerPercent = onSetAppIconCornerPercent,
+        if (showThemedIconsToggle) {
+            SegmentedTile(index = index++, count = count) {
+                SettingsToggleRow(
+                        title = stringResource(R.string.settings_themed_icons_title),
+                        subtitle = stringResource(R.string.settings_themed_icons_desc),
+                        checked = themedIconsEnabled,
+                        onCheckedChange = onThemedIconsToggle,
+                        showDivider = false,
                 )
+            }
         }
 
-        SegmentedTile(index = index, count = count, onClick = onIconPackClick) {
+        SegmentedTile(index = index++, count = count, onClick = onIconPackClick) {
             SegmentedTileRow(
                 title = iconPackTitle,
                 description = iconPackDescription,
@@ -157,6 +199,14 @@ fun AppIconCard(
                     )
                 },
             )
+        }
+
+        SegmentedTile(index = index, count = count) {
+                AppIconShapeRow(
+                        appIconShape = appIconShape,
+                        onSetAppIconShape = onSetAppIconShape,
+                        onSetAppIconCornerPercent = onSetAppIconCornerPercent,
+                )
         }
     }
 }

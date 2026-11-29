@@ -74,7 +74,8 @@ import com.tk.quicksearch.search.data.preferences.CalendarPreferences
 import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.settings.appShortcutsSettings.shortcutMatchPriority
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
-import com.tk.quicksearch.shared.ui.components.SegmentedGroup
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.settings.shared.SettingsCardItem
@@ -100,6 +101,8 @@ private data class CalendarAppTarget(
 
 internal val CalendarSettingsBarCornerShape = AppShapes.extraLarge
 
+private const val CARD_CALENDAR_OPTIONS = "calendar_options"
+
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun CalendarEventsSettingsSection(
@@ -124,6 +127,10 @@ fun CalendarEventsSettingsSection(
     var includePastEvents by remember { mutableStateOf(calendarPreferences.getIncludePastEvents()) }
     var defaultCalendarPackage by remember { mutableStateOf(calendarPreferences.getDefaultCalendarPackage()) }
     var showDefaultCalendarDialog by remember { mutableStateOf(false) }
+    val cardPreferences = remember(context) { UserAppPreferences(context.applicationContext) }
+    var optionsExpanded by remember {
+        mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_CALENDAR_OPTIONS))
+    }
     // Hidden events reuse the calendar exclusion list, so search, history and At a Glance skip them too.
     var hiddenEventIds by remember { mutableStateOf(calendarPreferences.getExcludedEventIds()) }
     val showHiddenEvents by CalendarHiddenEventsState.showHiddenEvents.collectAsState()
@@ -221,8 +228,18 @@ fun CalendarEventsSettingsSection(
 
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     Column(modifier = modifier) {
-        SegmentedGroup(
+        ExpandableSegmentedGroup(
+            title = stringResource(R.string.settings_calendar_options_title),
+            icon = MaterialSymbols.Tune,
+            description = stringResource(R.string.settings_calendar_options_card_desc),
+            expanded = optionsExpanded,
+            onExpandedChange = { expanded ->
+                optionsExpanded = expanded
+                cardPreferences.setAppearanceCardExpanded(CARD_CALENDAR_OPTIONS, expanded)
+            },
+            tileCount = 3,
             modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
+            firstTileContent = null,
         ) {
             SettingsSegmentNavigationRow(
                 item = SettingsCardItem(
@@ -231,8 +248,8 @@ fun CalendarEventsSettingsSection(
                     icon = MaterialSymbols.CalendarMonth,
                     actionOnPress = { showDefaultCalendarDialog = true },
                 ),
-                index = 0,
-                count = 2,
+                index = 1,
+                count = 3,
             )
             SegmentedToggleTile(
                 title = stringResource(R.string.settings_calendar_include_past_events_title),
@@ -243,8 +260,8 @@ fun CalendarEventsSettingsSection(
                     calendarPreferences.setIncludePastEvents(enabled)
                 },
                 icon = MaterialSymbols.History,
-                index = 1,
-                count = 2,
+                index = 2,
+                count = 3,
             )
         }
         if (!hasPermission || sortedEventGroups.isEmpty()) {

@@ -415,8 +415,6 @@ internal fun NowPlayingCard(
     glance: NowPlayingGlance,
     showWallpaperBackground: Boolean,
     showTitle: Boolean = false,
-    /** The album color gradient setting ([com.tk.quicksearch.search.appSettings.BooleanSettings.NOW_PLAYING_ALBUM_TINT]). */
-    albumTint: Boolean = true,
 ) {
     val visibility = remember { MutableTransitionState(true) }
     val currentDismiss by rememberUpdatedState(glance.dismiss)
@@ -442,7 +440,7 @@ internal fun NowPlayingCard(
             AtAGlanceCardShell(
                 showWallpaperBackground = showWallpaperBackground,
                 contentTint = rememberAlbumArtTint(
-                        albumArt = glance.albumArt.takeIf { albumTint },
+                        albumArt = glance.albumArt,
                         trackKey = glance.title to glance.subtitle,
                     ),
             ) {

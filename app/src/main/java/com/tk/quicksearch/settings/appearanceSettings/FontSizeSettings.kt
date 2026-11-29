@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.appearanceSettings
 
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.components.SliderWithValue
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import androidx.compose.foundation.layout.Arrangement
@@ -25,9 +26,8 @@ import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.HomeTextColor
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
-import com.tk.quicksearch.shared.ui.components.SegmentedGroup
+import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlin.math.abs
@@ -44,21 +44,31 @@ fun FontSizeCard(
         backgroundSource: BackgroundSource,
         customImageUri: String?,
         compactLayoutEnabled: Boolean = false,
+        expanded: Boolean = true,
+        onExpandedChange: (Boolean) -> Unit = {},
         modifier: Modifier = Modifier,
 ) {
-    val view = LocalView.current
-    SegmentedGroup(modifier = modifier) {
-        SegmentedTile(index = 0, count = 3) {
+    // Header, then system font, font size and text color.
+    ExpandableSegmentedGroup(
+            title = stringResource(R.string.settings_font_card_title),
+            icon = MaterialSymbols.TextFields,
+            description = stringResource(R.string.settings_font_card_desc),
+            expanded = expanded,
+            onExpandedChange = onExpandedChange,
+            tileCount = 4,
+            modifier = modifier,
+            firstTileContent = null,
+    ) {
+        SegmentedTile(index = 1, count = 4) {
             SettingsToggleRow(
                     title = stringResource(R.string.settings_use_system_font_title),
                     subtitle = stringResource(R.string.settings_use_system_font_desc),
                     checked = useSystemFont,
                     onCheckedChange = onUseSystemFontChange,
-                    leadingIcon = MaterialSymbols.TextFields,
                     showDivider = false,
             )
         }
-        SegmentedTile(index = 1, count = 3) {
+        SegmentedTile(index = 2, count = 4) {
             SegmentedTileContent {
                 FontSizeSlider(
                         fontScaleMultiplier = fontScaleMultiplier,
@@ -66,7 +76,7 @@ fun FontSizeCard(
                 )
             }
         }
-        SegmentedTile(index = 2, count = 3) {
+        SegmentedTile(index = 3, count = 4) {
             SegmentedTileContent {
                 HomeTextColorOptions(
                         selectedColor = homeTextColorOverride,

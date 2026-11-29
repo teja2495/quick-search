@@ -237,6 +237,8 @@ fun SegmentedTileRow(
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     /** Animates [description] in and out when toggled, for rows that reveal it on expand. */
     descriptionVisible: Boolean = true,
+    /** Extra content below the description, such as a current-value pill. */
+    supportingContent: (@Composable () -> Unit)? = null,
 ) {
     Row(
         modifier =
@@ -271,6 +273,11 @@ fun SegmentedTileRow(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+            }
+            if (supportingContent != null) {
+                Box(modifier = Modifier.padding(top = DesignTokens.SpacingXSmall)) {
+                    supportingContent()
                 }
             }
         }

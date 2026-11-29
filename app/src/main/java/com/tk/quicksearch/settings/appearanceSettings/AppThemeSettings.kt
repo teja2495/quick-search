@@ -48,6 +48,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.app.LauncherAppIcon
+import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.app.MainActivity
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.BackgroundSource
@@ -78,12 +80,18 @@ fun AppThemeCard(
         appThemeMode: AppThemeMode,
         onSetAppThemeMode: (AppThemeMode) -> Unit,
         hasWallpaperPermission: Boolean,
-        themedIconsEnabled: Boolean,
-        onThemedIconsToggle: (Boolean) -> Unit,
         deviceThemeEnabled: Boolean,
         onDeviceThemeToggle: (Boolean) -> Unit,
         amoledThemeEnabled: Boolean,
         onAmoledThemeToggle: (Boolean) -> Unit,
+        accentColorMode: AccentColorMode,
+        customAccentColorArgb: Int,
+        wallpaperAccentAvailable: Boolean,
+        onAccentColorModeChange: (AccentColorMode) -> Unit,
+        onCustomAccentColorChange: (Int) -> Unit,
+        showLauncherIcon: Boolean = false,
+        launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,
+        onSetLauncherAppIcon: (LauncherAppIcon) -> Unit = {},
         expanded: Boolean = true,
         onExpandedChange: (Boolean) -> Unit = {},
         modifier: Modifier = Modifier,
@@ -103,7 +111,6 @@ fun AppThemeCard(
     val effectiveSelectedTheme =
             if (useMonoThemeFallback) AppTheme.MONOCHROME else selectedTheme
     val isThemeSourceSelected = effectiveBackgroundSource == BackgroundSource.THEME
-    val showThemedIconsToggle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     val showMaterialYouToggle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val showAmoledThemeToggle = isDarkMode && !deviceThemeEnabled
     val amoledPreviewActive = amoledThemeEnabled && isDarkMode
@@ -150,9 +157,12 @@ fun AppThemeCard(
         )
     }
 
-    val count = 2 + listOf(showMaterialYouToggle, showAmoledThemeToggle, showThemedIconsToggle).count { it }
+    // Header, theme options and accent color, plus the optional toggles and launcher icon.
+    val count = 3 + listOf(showMaterialYouToggle, showAmoledThemeToggle, showLauncherIcon).count { it }
     ExpandableSegmentedGroup(
             title = stringResource(R.string.settings_app_theme_title),
+            icon = MaterialSymbols.Palette,
+            description = stringResource(R.string.settings_theme_card_desc),
             expanded = expanded,
             onExpandedChange = onExpandedChange,
             tileCount = count,
@@ -321,34 +331,41 @@ fun AppThemeCard(
             }
         }
         AnimatedSegmentedTiles(firstIndex = index) {
-            tile(visible = showMaterialYouToggle) {
+            tile(visible = showMaterialYouToggle, key = "material_you") {
                 SettingsToggleRow(
                         title = stringResource(R.string.settings_device_theme_title),
                         subtitle = stringResource(R.string.settings_device_theme_desc),
                         checked = deviceThemeEnabled,
                         onCheckedChange = onDeviceThemeToggle,
-                        isLastItem = !showAmoledThemeToggle && !showThemedIconsToggle,
-                        showDivider = showAmoledThemeToggle || showThemedIconsToggle,
+                        showDivider = false,
                 )
             }
-            tile(visible = showAmoledThemeToggle) {
+            tile(visible = showAmoledThemeToggle, key = "amoled") {
                 SettingsToggleRow(
                         title = stringResource(R.string.settings_amoled_theme_title),
                         subtitle = stringResource(R.string.settings_amoled_theme_desc),
                         checked = amoledThemeEnabled,
                         onCheckedChange = onAmoledThemeToggle,
-                        isLastItem = !showThemedIconsToggle,
-                        showDivider = showThemedIconsToggle,
+                        showDivider = false,
                 )
             }
-            tile(visible = showThemedIconsToggle) {
-                SettingsToggleRow(
-                        title = stringResource(R.string.settings_themed_icons_title),
-                        subtitle = stringResource(R.string.settings_themed_icons_desc),
-                        checked = themedIconsEnabled,
-                        onCheckedChange = onThemedIconsToggle,
-                        isLastItem = true,
-                        showDivider = false,
+            tile(key = "accent_color") {
+                AccentColorTileContent(
+                        accentColorMode = accentColorMode,
+                        customAccentColorArgb = customAccentColorArgb,
+                        wallpaperAccentAvailable = wallpaperAccentAvailable,
+                        appTheme = selectedTheme,
+                        deviceThemeEnabled = deviceThemeEnabled,
+                        onAccentColorModeChange = onAccentColorModeChange,
+                        onCustomAccentColorChange = onCustomAccentColorChange,
+                )
+            }
+            item(visible = showLauncherIcon, key = "launcher_icon") { tileIndex, tileCount ->
+                AppLauncherIconTile(
+                        launcherAppIcon = launcherAppIcon,
+                        onSetLauncherAppIcon = onSetLauncherAppIcon,
+                        index = tileIndex,
+                        count = tileCount,
                 )
             }
         }

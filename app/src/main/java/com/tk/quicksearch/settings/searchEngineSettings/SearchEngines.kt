@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.searchEngineSettings
 
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Box
@@ -10,10 +11,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
@@ -103,31 +109,36 @@ fun SearchEngines(
             onToggleTriggerAfterSpace = onToggleAliasTriggerAfterSpaceEnabled,
             openResultsInAppBrowser = openResultsInAppBrowser,
             onSetOpenResultsInAppBrowser = onSetOpenResultsInAppBrowser,
-            onOpenAiSearchConfigure = onOpenAiSearchConfigure.takeIf { !aiSearchAvailable },
             modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
         )
-    } else if (!aiSearchAvailable && onOpenAiSearchConfigure != null) {
-        Box(modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding)) {
-            AiSearchSetupRow(onOpenAiSearchConfigure, index = 0, count = 1)
-        }
     }
 
-    val enginesToDisplay =
-        (if (aiSearchAvailable) {
-            searchEngineOrder
+    // AI Search always shows in the list. Without an API key it reads as off, and turning it on
+    // asks the user to set up a key first, as custom tools do.
+    var showApiKeyRequiredDialog by remember { mutableStateOf(false) }
+    val aiSearchId = remember { SearchTarget.Engine(SearchEngine.DIRECT_SEARCH).getId() }
+    val displayedDisabledEngines =
+        remember(disabledSearchEngines, aiSearchAvailable, aiSearchId) {
+            if (aiSearchAvailable) disabledSearchEngines else disabledSearchEngines + aiSearchId
+        }
+    val onToggleDisplayedEngine: (SearchTarget, Boolean) -> Unit = { target, enabled ->
+        val isAiSearch = target is SearchTarget.Engine && target.engine == SearchEngine.DIRECT_SEARCH
+        if (isAiSearch && enabled && !aiSearchAvailable) {
+            showApiKeyRequiredDialog = true
         } else {
-            searchEngineOrder.filterNot {
-                it is SearchTarget.Engine && it.engine == SearchEngine.DIRECT_SEARCH
-            }
-        }).filterNot {
+            onToggleSearchEngine(target, enabled)
+        }
+    }
+    val enginesToDisplay =
+        searchEngineOrder.filterNot {
             it is SearchTarget.Browser && isInAppBrowserPackage(it.app.packageName)
         }
     SearchEngineListCard(
         searchEngineOrder = enginesToDisplay,
-        disabledSearchEngines = disabledSearchEngines,
+        disabledSearchEngines = displayedDisabledEngines,
         disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
         onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
-        onToggleSearchEngine = onToggleSearchEngine,
+        onToggleSearchEngine = onToggleDisplayedEngine,
         onReorderSearchEngines = onReorderSearchEngines,
         shortcutCodes = shortcutCodes,
         setAliasCode = setAliasCode,
@@ -140,6 +151,13 @@ fun SearchEngines(
         onUpdateCustomSearchEngine = onUpdateCustomSearchEngine,
         onDeleteCustomSearchEngine = onDeleteCustomSearchEngine,
     )
+
+    if (showApiKeyRequiredDialog) {
+        AiApiKeyRequiredDialog(
+            onDismiss = { showApiKeyRequiredDialog = false },
+            onSetupKey = { onOpenAiSearchConfigure?.invoke() },
+        )
+    }
 
     if (!showAiSearchAtTop && onToggleSearchEngineAliasSuffixEnabled != null) {
         Spacer(modifier = Modifier.height(DesignTokens.SpacingLarge))
@@ -155,7 +173,7 @@ fun SearchEngines(
     }
 }
 
-/** Collapsible group: Alias after Query, Open search results in, and the AI Search setup link. */
+/** Collapsible group: Alias after Query and Open search results in. */
 @Composable
 private fun SearchEngineOptionsCard(
     expanded: Boolean,
@@ -166,14 +184,14 @@ private fun SearchEngineOptionsCard(
     onToggleTriggerAfterSpace: ((Boolean) -> Unit)?,
     openResultsInAppBrowser: Boolean,
     onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)?,
-    onOpenAiSearchConfigure: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val showOpenIn = onSetOpenResultsInAppBrowser != null
-    val showAiSetup = onOpenAiSearchConfigure != null
-    val tileCount = 2 + (if (showOpenIn) 1 else 0) + (if (showAiSetup) 1 else 0)
+    val tileCount = 2 + (if (showOpenIn) 1 else 0)
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_search_engine_options_title),
+        icon = MaterialSymbols.Tune,
+        description = stringResource(R.string.settings_search_engine_options_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
         tileCount = tileCount,
@@ -193,32 +211,11 @@ private fun SearchEngineOptionsCard(
                 OpenSearchResultsInTile(
                     inAppBrowser = openResultsInAppBrowser,
                     onSelect = onSetOpenResultsInAppBrowser,
-                    index = index++,
+                    index = index,
                     count = tileCount,
                 )
             }
-            if (onOpenAiSearchConfigure != null) {
-                AiSearchSetupRow(onOpenAiSearchConfigure, index = index, count = tileCount)
-            }
         },
-    )
-}
-
-@Composable
-private fun AiSearchSetupRow(
-    onOpenAiSearchConfigure: () -> Unit,
-    index: Int,
-    count: Int,
-) {
-    SettingsSegmentNavigationRow(
-        item = SettingsCardItem(
-            title = stringResource(R.string.settings_direct_search_setup_nav_title),
-            description = stringResource(R.string.settings_direct_search_setup_nav_desc),
-            iconResId = R.drawable.direct_search,
-            actionOnPress = onOpenAiSearchConfigure,
-        ),
-        index = index,
-        count = count,
     )
 }
 

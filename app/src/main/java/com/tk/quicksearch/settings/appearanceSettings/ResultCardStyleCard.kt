@@ -52,6 +52,8 @@ fun ResultCardStyleCard(
 
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_result_card_style_title),
+        icon = MaterialSymbols.Layers,
+        description = stringResource(R.string.settings_result_cards_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
         tileCount = 3,

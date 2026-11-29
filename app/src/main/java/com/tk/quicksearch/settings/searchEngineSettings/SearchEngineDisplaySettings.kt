@@ -14,59 +14,55 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
-import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 /**
- * Collapsible card for the search engine section style: an Inline/Compact button group with a
- * line describing the selected style, and the row count group while Compact is selected.
+ * Search Engines Style tile content: title, an Inline/Compact button group with a line describing
+ * the selected style, and the row count group while Compact is selected.
  */
 @Composable
-fun SearchEngineAppearanceCard(
+fun SearchEngineStyleTileContent(
     isSearchEngineCompactMode: Boolean,
     onToggleSearchEngineCompactMode: (Boolean) -> Unit,
     compactRowCount: Int,
     onSetCompactRowCount: (Int) -> Unit,
-    expanded: Boolean = true,
-    onExpandedChange: (Boolean) -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
-    ExpandableSegmentedGroup(
-        title = stringResource(R.string.settings_search_engine_display_title),
-        expanded = expanded,
-        onExpandedChange = onExpandedChange,
-        tileCount = 1,
-        modifier = modifier,
-        firstTileContent = {
-            SearchEngineStyleChoices(
-                compact = isSearchEngineCompactMode,
-                onSelect = onToggleSearchEngineCompactMode,
+    SegmentedTileContent {
+        Text(
+            text = stringResource(R.string.settings_search_engine_display_title),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = DesignTokens.SpacingXSmall),
+        )
+        SearchEngineStyleChoices(
+            compact = isSearchEngineCompactMode,
+            onSelect = onToggleSearchEngineCompactMode,
+        )
+        Text(
+            text =
+                stringResource(
+                    if (isSearchEngineCompactMode) {
+                        R.string.settings_search_engine_display_compact_desc
+                    } else {
+                        R.string.settings_search_engine_display_inline_desc
+                    },
+                ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = DesignTokens.SpacingXSmall),
+        )
+        AnimatedVisibility(
+            visible = isSearchEngineCompactMode,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut(),
+        ) {
+            SearchEngineCompactRowChoices(
+                rowCount = compactRowCount,
+                onSelect = onSetCompactRowCount,
             )
-            Text(
-                text =
-                    stringResource(
-                        if (isSearchEngineCompactMode) {
-                            R.string.settings_search_engine_display_compact_desc
-                        } else {
-                            R.string.settings_search_engine_display_inline_desc
-                        },
-                    ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = DesignTokens.SpacingXSmall),
-            )
-            AnimatedVisibility(
-                visible = isSearchEngineCompactMode,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                SearchEngineCompactRowChoices(
-                    rowCount = compactRowCount,
-                    onSelect = onSetCompactRowCount,
-                )
-            }
-        },
-    )
+        }
+    }
 }
 
 @Composable
