@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -266,6 +267,7 @@ private fun ContactsResultCard(
             ) {
                 ContactList(
                     displayContacts = displayContacts,
+                    isStillListed = { key -> contacts.any { it.contactId.toString() == key } },
                     overlayDividerColor = overlayDividerColor,
                     showWallpaperBackground = showWallpaperBackground,
                     primaryContactButton = primaryContactButton,
@@ -318,6 +320,7 @@ private fun ContactsResultCard(
 @Composable
 private fun ContactList(
     displayContacts: List<ContactInfo>,
+    isStillListed: (String) -> Boolean,
     overlayDividerColor: Color?,
     showWallpaperBackground: Boolean = false,
     primaryContactButton: ContactButtonAction,
@@ -357,14 +360,25 @@ private fun ContactList(
                 vertical = resultRowsContainerVerticalPadding(DesignTokens.SpacingXSmall),
             ).padding(bottom = bottomContentPadding),
     ) {
-        displayContacts.forEachIndexed { index, contactInfo ->
+        val trailingSegments = segmentCount - displayContacts.size
+        AnimatedResultRows(
+            items = displayContacts,
+            keyOf = { it.contactId.toString() },
+            isStillListed = isStillListed,
+        ) { contactInfo, slot ->
+            val index = slot.index
             val isPredictedContact =
                 predictedContactId != null &&
                     contactInfo.contactId == predictedContactId
             val showPredictedOnRow = isPredictedContact && !useCardLevelPrediction
-            ResultSegment(index = index, count = segmentCount) {
+            ResultSegment(
+                index = index,
+                count = slot.count + trailingSegments,
+                cornerIndex = slot.cornerIndex,
+                cornerCount = slot.cornerCount?.plus(trailingSegments),
+            ) {
             Column {
-            key(contactInfo.contactId) {
+            run {
                 ContactResultRow(
                     contactInfo = contactInfo,
                     primaryContactButton =
@@ -409,7 +423,7 @@ private fun ContactList(
             }
             }
             }
-            if (index != displayContacts.lastIndex && !showPredictedOnRow) {
+            if (slot.dividerBelow && !showPredictedOnRow) {
                 ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
             }
         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.appNotifications.AppNotification
+import com.tk.quicksearch.appNotifications.AppNotificationSamples
 import com.tk.quicksearch.appNotifications.AppNotificationsConfig
 import com.tk.quicksearch.appNotifications.AppNotificationsSettings
 import com.tk.quicksearch.search.glance.GlanceNotificationsStore
@@ -85,8 +86,10 @@ internal fun rememberAppNotificationsGlance(
     val refreshKey = rememberResumeRefreshKey()
     val config = rememberAppNotificationsConfig()
     val notifications by GlanceNotificationsStore.appNotifications.collectAsState()
+    val showingSamples by AppNotificationSamples.enabled.collectAsState()
     var expanded by remember(refreshKey) { mutableStateOf(false) }
-    if (!enabled || !hasAccess || config?.isActive != true) return null
+    // Debug samples show whatever the access, apps and keywords.
+    if (!enabled || (!showingSamples && (!hasAccess || config?.isActive != true))) return null
     val matches =
         remember(notifications, excludedKeys) {
             notifications.filter { it.key !in excludedKeys }.sortedByDescending { it.postTime }
@@ -105,7 +108,8 @@ internal fun rememberAppNotificationsGlance(
 
 /**
  * A matched notification's title and text with the posting app's icon, the app and how long ago
- * it was posted below, and a dismiss button that hides just this notification.
+ * it was posted below, and a dismiss button that hides just this notification. The notification's
+ * own buttons and reply field sit under the row.
  */
 @Composable
 internal fun AppNotificationRow(
@@ -142,6 +146,7 @@ internal fun AppNotificationRow(
                 overflow = TextOverflow.Ellipsis,
             )
         },
+        footer = notification.actions.takeIf { it.isNotEmpty() }?.let { { AppNotificationActionsFooter(notification) } },
     )
 }
 

@@ -8,6 +8,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -135,11 +136,21 @@ fun NotesResultsSection(
                                 },
                         ),
             ) {
-                displayNotes.forEachIndexed { index, note ->
-                    key(note.noteId) {
+                val trailingSegments = segmentCount - displayNotes.size
+                AnimatedResultRows(
+                    items = displayNotes,
+                    keyOf = { it.noteId.toString() },
+                    isStillListed = { key -> notes.any { it.noteId.toString() == key } },
+                ) { note, slot ->
+                    run {
                         val isPredicted = predictedNoteId != null && predictedNoteId == note.noteId
                         val showPredictedOnRow = isPredicted && !useCardLevelPrediction
-                        ResultSegment(index = index, count = segmentCount) {
+                        ResultSegment(
+                            index = slot.index,
+                            count = slot.count + trailingSegments,
+                            cornerIndex = slot.cornerIndex,
+                            cornerCount = slot.cornerCount?.plus(trailingSegments),
+                        ) {
                         NoteRow(
                             note = note,
                             isPinned = pinnedNoteIds.contains(note.noteId),
@@ -153,7 +164,7 @@ fun NotesResultsSection(
                             showPinnedItemMenu = showPinnedItemMenu,
                         )
                         }
-                        if (index < displayNotes.lastIndex && !showPredictedOnRow) {
+                        if (slot.dividerBelow && !showPredictedOnRow) {
                             ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
                         }
                     }

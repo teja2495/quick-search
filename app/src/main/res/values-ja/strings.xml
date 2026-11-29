@@ -934,6 +934,10 @@
     <string name="app_notifications_want_all">すべての通知を表示</string>
     <string name="app_notifications_add_keyword">「%1$s」を追加</string>
     <string name="app_notifications_recent_matches">最近の一致</string>
+    <string name="app_notification_reply_hint">返信</string>
+    <string name="app_notification_send_reply">返信を送信</string>
+    <string name="app_notification_reply_sent">返信を送信しました</string>
+    <string name="app_notification_unavailable">この通知は利用できなくなりました</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="other">%d分</item>
     </plurals>

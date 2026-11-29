@@ -2,6 +2,8 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeSectionTitle
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberHomeAppearedContentKeys
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeRowExitTransition
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberAnimatedKeyedRows
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import androidx.compose.animation.AnimatedVisibility
@@ -273,7 +275,7 @@ internal fun AtAGlanceRows(
 ) {
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val segmented = segmentedRowsActive()
-    val rows = rememberAnimatedGlanceRows(items)
+    val rows = rememberAnimatedKeyedRows(items, AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX) { it.key }
     if (rows.isEmpty()) return
     // Segment shapes count only the rows that are staying, so the neighbors of a dismissed row
     // round their outer corners while it collapses instead of snapping once it is gone. A leaving
@@ -285,11 +287,11 @@ internal fun AtAGlanceRows(
     Column(modifier = Modifier.fillMaxWidth()) {
         if (dividerBefore && !segmented) HorizontalDivider(modifier = Modifier.compactEdgeToEdge(), color = dividerColor)
         rows.forEachIndexed { index, row ->
-            key(row.item.key) {
+            key(row.key) {
                 AnimatedVisibility(
                     visibleState = row.visibility,
                     enter = GlanceEnterTransition,
-                    exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+                    exit = HomeRowExitTransition,
                 ) {
                     Column {
                         if (index > 0 && !segmented) {
@@ -311,69 +313,6 @@ internal fun AtAGlanceRows(
         }
         if (dividerAfter && !segmented) HorizontalDivider(modifier = Modifier.compactEdgeToEdge(), color = dividerColor)
     }
-}
-
-private class AnimatedGlanceRow(
-    val item: AtAGlanceItem,
-    val visibility: MutableTransitionState<Boolean>,
-)
-
-/** The rows last shown by [rememberAnimatedGlanceRows]; not snapshot state, only read while composing. */
-private class AnimatedGlanceRows {
-    var rows: List<AnimatedGlanceRow> = emptyList()
-    var initialized = false
-    val seenKeys = mutableSetOf<String>()
-}
-
-/**
- * [items] with the rows that just left kept in their old places until they finish collapsing, so
- * a dismissed row shrinks away and new rows (such as the ones "Show more" unfolds) fade in. Rows
- * present the first time the group is shown appear without animating.
- */
-@Composable
-private fun rememberAnimatedGlanceRows(items: List<AtAGlanceItem>): List<AnimatedGlanceRow> {
-    val holder = remember { AnimatedGlanceRows() }
-    val appearedKeys = rememberHomeAppearedContentKeys()
-    val previous = holder.rows.associateBy { it.item.key }
-    fun rowFor(item: AtAGlanceItem): AnimatedGlanceRow {
-        val visibility =
-            previous[item.key]?.visibility ?: run {
-                // A row that already appeared in this activity, now reloading after a page switch,
-                // shows at once; one that arrives while this group is on screen still grows in.
-                val firstInThisGroup = holder.seenKeys.add(item.key)
-                val appearedBefore = !appearedKeys.add(AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX + item.key)
-                MutableTransitionState(!holder.initialized || (firstInThisGroup && appearedBefore))
-                    .apply { targetState = true }
-            }
-        return AnimatedGlanceRow(item, visibility)
-    }
-    val currentIndex = items.withIndex().associate { (index, item) -> item.key to index }
-    val merged = mutableListOf<AnimatedGlanceRow>()
-    val emitted = mutableSetOf<String>()
-    var next = 0
-    for (old in holder.rows) {
-        val index = currentIndex[old.item.key]
-        if (index != null) {
-            while (next <= index) {
-                val item = items[next++]
-                if (emitted.add(item.key)) merged += rowFor(item)
-            }
-        } else {
-            // Reading the transition state here recomposes once the row has finished leaving.
-            val gone = !old.visibility.targetState && old.visibility.isIdle
-            if (!gone && emitted.add(old.item.key)) merged += old
-        }
-    }
-    while (next < items.size) {
-        val item = items[next++]
-        if (emitted.add(item.key)) merged += rowFor(item)
-    }
-    holder.rows = merged
-    holder.initialized = true
-    SideEffect {
-        merged.forEach { row -> row.visibility.targetState = row.item.key in currentIndex }
-    }
-    return merged
 }
 
 /**

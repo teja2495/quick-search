@@ -10,6 +10,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import android.content.Intent
@@ -169,6 +170,7 @@ fun AppShortcutResultsSection(
                         ) {
                                 AppShortcutsCardContent(
                                         displayShortcuts = displayShortcuts,
+                                        isStillListed = { key -> shortcuts.any { shortcutKey(it) == key } },
                                         overlayDividerColor = overlayDividerColor,
                                         showWallpaperBackground = showWallpaperBackground,
                                         pinnedShortcutIds = pinnedShortcutIds,
@@ -206,6 +208,7 @@ fun AppShortcutResultsSection(
 @Composable
 private fun AppShortcutsCardContent(
         displayShortcuts: List<StaticShortcut>,
+        isStillListed: (String) -> Boolean = { false },
         overlayDividerColor: Color?,
         showWallpaperBackground: Boolean = false,
         pinnedShortcutIds: Set<String>,
@@ -240,14 +243,24 @@ private fun AppShortcutsCardContent(
                         )
                                 .padding(bottom = bottomContentPadding),
         ) {
-                displayShortcuts.forEachIndexed { index, shortcut ->
-                        key(shortcutKey(shortcut)) {
+                val trailingSegments = segmentCount - displayShortcuts.size
+                AnimatedResultRows(
+                        items = displayShortcuts,
+                        keyOf = { shortcutKey(it) },
+                        isStillListed = isStillListed,
+                ) { shortcut, slot ->
+                        run {
                                 val shortcutId = shortcutKey(shortcut)
                                 val isPredictedShortcut =
                                         predictedShortcutId != null && shortcutId == predictedShortcutId
                                 val showPredictedOnRow =
                                         isPredictedShortcut && !useCardLevelPrediction
-                                ResultSegment(index = index, count = segmentCount) {
+                                ResultSegment(
+                                        index = slot.index,
+                                        count = slot.count + trailingSegments,
+                                        cornerIndex = slot.cornerIndex,
+                                        cornerCount = slot.cornerCount?.plus(trailingSegments),
+                                ) {
                                 AppShortcutRow(
                                         shortcut = shortcut,
                                         isPinned = pinnedShortcutIds.contains(shortcutId),
@@ -268,7 +281,7 @@ private fun AppShortcutsCardContent(
                                         showPinnedItemMenu = showPinnedItemMenu,
                                 )
                                 }
-                                if (index < displayShortcuts.lastIndex && !showPredictedOnRow) {
+                                if (slot.dividerBelow && !showPredictedOnRow) {
                                         ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
                                 }
                         }

@@ -13,6 +13,8 @@ internal data class AppNotification(
     val text: String?,
     val postTime: Long,
     val contentIntent: PendingIntent?,
+    /** The notification's own buttons, such as Reply or Mark as read. */
+    val actions: List<AppNotificationAction> = emptyList(),
 ) {
     /** What keywords are matched against. */
     val searchText: String get() = listOfNotNull(title, text).joinToString("\n")
@@ -121,6 +123,7 @@ internal object AppNotifications {
             text = body,
             postTime = postTime,
             contentIntent = notification.contentIntent,
+            actions = notificationActions(notification),
         )
     }
 

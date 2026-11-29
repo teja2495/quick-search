@@ -928,6 +928,10 @@
     <string name="app_notifications_want_all">Θέλω όλες τις ειδοποιήσεις</string>
     <string name="app_notifications_add_keyword">Προσθήκη «%1$s»</string>
     <string name="app_notifications_recent_matches">Πρόσφατες αντιστοιχίες</string>
+    <string name="app_notification_reply_hint">Απάντηση</string>
+    <string name="app_notification_send_reply">Αποστολή απάντησης</string>
+    <string name="app_notification_reply_sent">Η απάντηση στάλθηκε</string>
+    <string name="app_notification_unavailable">Αυτή η ειδοποίηση δεν είναι πλέον διαθέσιμη</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d λεπ.</item>
         <item quantity="other">%d λεπ.</item>

@@ -960,6 +960,10 @@
     <string name="app_notifications_want_all">Chcę wszystkie powiadomienia</string>
     <string name="app_notifications_add_keyword">Dodaj „%1$s”</string>
     <string name="app_notifications_recent_matches">Ostatnie dopasowania</string>
+    <string name="app_notification_reply_hint">Odpowiedz</string>
+    <string name="app_notification_send_reply">Wyślij odpowiedź</string>
+    <string name="app_notification_reply_sent">Wysłano odpowiedź</string>
+    <string name="app_notification_unavailable">To powiadomienie nie jest już dostępne</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d min</item>
         <item quantity="few">%d min</item>

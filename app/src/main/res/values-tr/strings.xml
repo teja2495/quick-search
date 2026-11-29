@@ -927,6 +927,10 @@
     <string name="app_notifications_want_all">Tüm bildirimleri istiyorum</string>
     <string name="app_notifications_add_keyword">“%1$s” ekle</string>
     <string name="app_notifications_recent_matches">Son eşleşmeler</string>
+    <string name="app_notification_reply_hint">Yanıtla</string>
+    <string name="app_notification_send_reply">Yanıtı gönder</string>
+    <string name="app_notification_reply_sent">Yanıt gönderildi</string>
+    <string name="app_notification_unavailable">Bu bildirim artık kullanılamıyor</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d dk</item>
         <item quantity="other">%d dk</item>

@@ -140,6 +140,12 @@ internal enum class AtAGlanceWidgetTapType {
 
     /** Presses button [AtAGlanceWidgetTap.id] of timer [AtAGlanceWidgetTap.key]. */
     TIMER_ACTION,
+
+    /**
+     * Presses button [AtAGlanceWidgetTap.id] of App notifications notification [AtAGlanceWidgetTap.key],
+     * or opens the reply sheet when it is a reply button.
+     */
+    APP_NOTIFICATION_ACTION,
 }
 
 /** What the row's close button hides, matching the rows home lets the user dismiss. */

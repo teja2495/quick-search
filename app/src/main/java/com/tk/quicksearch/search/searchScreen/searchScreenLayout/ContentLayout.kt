@@ -616,23 +616,8 @@ internal fun ContentLayout(
                 } else {
                     sectionContextForRecentHistoryExpansion
                 }
-            if (
-                skipItemlessHomeSections &&
-                section != SearchSection.APPS &&
-                !homePinnedSectionHasItems(section, sectionContext)
-            ) {
-                return
-            }
-            val homeSectionContentReady =
-                section != SearchSection.APPS ||
-                    (
-                        sectionContext.shouldRenderApps &&
-                            (
-                                effectiveAppsParams.hasAppResults && effectiveAppsParams.apps.isNotEmpty() ||
-                                    effectiveAppsParams.showAllAppsButton && effectiveAppsParams.allApps.isNotEmpty()
-                            )
-                    )
-            if (homeSectionContentReady) {
+            @Composable
+            fun renderHomeSection(context: SectionRenderContext) {
                 HomeLoadingAnimatedContent(
                     animationKey = "home-section-${section.name}",
                     enabled = !hasQuery && !isHomeCalendarExpanded,
@@ -647,10 +632,29 @@ internal fun ContentLayout(
                         effectiveShowWallpaperBackground = effectiveShowWallpaperBackground,
                         onShowOrderDialog = { showPinnedSectionOrderDialog = true },
                     ) {
-                        renderSection(section, regularSectionParams, sectionContext)
+                        renderSection(section, regularSectionParams, context)
                     }
                 }
             }
+            if (skipItemlessHomeSections && section != SearchSection.APPS) {
+                // Unpinning a section's last item collapses the section away instead of dropping it.
+                HomeSectionExit(
+                    enabled = !isHomeCalendarExpanded,
+                    hasItems = homePinnedSectionHasItems(section, sectionContext),
+                    context = sectionContext,
+                ) { context -> renderHomeSection(context) }
+                return
+            }
+            val homeSectionContentReady =
+                section != SearchSection.APPS ||
+                    (
+                        sectionContext.shouldRenderApps &&
+                            (
+                                effectiveAppsParams.hasAppResults && effectiveAppsParams.apps.isNotEmpty() ||
+                                    effectiveAppsParams.showAllAppsButton && effectiveAppsParams.allApps.isNotEmpty()
+                            )
+                    )
+            if (homeSectionContentReady) renderHomeSection(sectionContext)
             return
         }
 

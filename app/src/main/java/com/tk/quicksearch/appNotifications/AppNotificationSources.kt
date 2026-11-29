@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
 import com.tk.quicksearch.appNotifications.AppNotificationFilters
 import com.tk.quicksearch.search.glance.GlanceNotificationsStore
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AppNotificationActionsFooter
 import com.tk.quicksearch.search.notificationHistory.NotificationHistoryEntry
 import com.tk.quicksearch.search.notificationHistory.NotificationHistoryStore
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberAppLabel
@@ -56,6 +57,8 @@ private class RecentNotification(
     val title: String?,
     val text: String?,
     val postTime: Long,
+    /** The posted notification, while it is still in the shade, for its buttons and reply field. */
+    val live: AppNotification? = null,
 ) {
     /** Title and text lowercased once, for [AppNotificationFilters.matchesLowercased]. */
     val lowercasedSearchText: String = listOfNotNull(title, text).joinToString("\n").lowercase()
@@ -83,7 +86,7 @@ private fun mergeRecentNotifications(
     live: List<AppNotification>,
     ownPackageName: String,
 ): List<RecentNotification> {
-    val fromShade = live.map { RecentNotification(it.key, it.packageName, it.title, it.text, it.postTime) }
+    val fromShade = live.map { RecentNotification(it.key, it.packageName, it.title, it.text, it.postTime, live = it) }
     val fromHistory = history
         .filter { it.appNotificationCandidate }
         .map { entry ->
@@ -111,7 +114,9 @@ internal fun AppNotificationRecentMatches(filters: AppNotificationFilters) {
         recent
             .asSequence()
             .takeWhile { it.postTime >= since }
-            .filter { filters.matchesLowercased(it.packageName, it.lowercasedSearchText) }
+            .filter {
+                AppNotificationSamples.isSample(it.key) || filters.matchesLowercased(it.packageName, it.lowercasedSearchText)
+            }
             .take(MAX_RECENT_MATCHES)
             .toList()
     }
@@ -142,13 +147,16 @@ internal fun AppNotificationRecentMatches(filters: AppNotificationFilters) {
     }
 }
 
-/** One matched notification: app icon, title with its age, and the first line of its text. */
+/**
+ * One matched notification: app icon, title with its age, and the first line of its text. While
+ * it is still posted, its buttons and reply field sit below, as on Home.
+ */
 @Composable
 private fun RecentMatchRow(notification: RecentNotification) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = if (notification.live?.actions.isNullOrEmpty()) Alignment.CenterVertically else Alignment.Top,
     ) {
         AppPickerDrawerAppIcon(notification.packageName)
         Column(
@@ -182,6 +190,9 @@ private fun RecentMatchRow(notification: RecentNotification) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+            notification.live?.let { live ->
+                AppNotificationActionsFooter(live, modifier = Modifier.padding(top = DesignTokens.SpacingSmall))
             }
         }
     }

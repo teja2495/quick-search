@@ -961,6 +961,10 @@
     <string name="app_notifications_want_all">Ik wil alle meldingen</string>
     <string name="app_notifications_add_keyword">“%1$s” toevoegen</string>
     <string name="app_notifications_recent_matches">Recente overeenkomsten</string>
+    <string name="app_notification_reply_hint">Beantwoorden</string>
+    <string name="app_notification_send_reply">Antwoord versturen</string>
+    <string name="app_notification_reply_sent">Antwoord verstuurd</string>
+    <string name="app_notification_unavailable">Deze melding is niet meer beschikbaar</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d min</item>
         <item quantity="other">%d min</item>

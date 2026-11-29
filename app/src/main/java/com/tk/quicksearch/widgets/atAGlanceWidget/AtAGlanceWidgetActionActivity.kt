@@ -15,6 +15,9 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.tk.quicksearch.R
+import com.tk.quicksearch.appNotifications.AppNotificationReplyActivity
+import com.tk.quicksearch.appNotifications.press
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.customInfo.CustomInfoItem
 import com.tk.quicksearch.customInfo.CustomInfoRepository
 import com.tk.quicksearch.customInfo.CustomInfoScheduler
@@ -130,6 +133,7 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
                     ?.getOrNull(id.toInt())
                     ?.intent
                     ?.sendFromUserTap()
+            AtAGlanceWidgetTapType.APP_NOTIFICATION_ACTION -> pressAppNotificationAction(key, id.toInt())
             null -> Unit
         }
         finish()
@@ -141,7 +145,7 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
             GlanceNotificationsStore.ongoingCalls.value.firstOrNull { it.key == key }?.contentIntent
                 ?: GlanceNotificationsStore.otps.value.firstOrNull { it.key == key }?.contentIntent
                 ?: GlanceNotificationsStore.timers.value.firstOrNull { it.key == key }?.contentIntent
-                ?: GlanceNotificationsStore.appNotificationCandidates.value.firstOrNull { it.key == key }?.contentIntent
+                ?: GlanceNotificationsStore.appNotification(key)?.contentIntent
                 ?: GlanceNotificationsStore.progress.value.firstOrNull { it.key == key }?.contentIntent
                 ?: GlanceNotificationsStore.finishedProgress.value.firstOrNull { it.key == key }?.contentIntent
                 ?: GlanceNotificationsStore.workouts.value.firstOrNull { it.key == key }?.contentIntent
@@ -165,6 +169,19 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
             finish()
         }
         return false
+    }
+
+    /** Presses the notification's button, or opens the reply sheet for a reply button. */
+    private fun pressAppNotificationAction(
+        key: String?,
+        index: Int,
+    ) {
+        val action = GlanceNotificationsStore.appNotification(key)?.actions?.getOrNull(index)
+        when {
+            action == null -> AppMessages.show(this, R.string.app_notification_unavailable)
+            action.reply != null -> key?.let { startActivity(AppNotificationReplyActivity.createIntent(this, it, index)) }
+            !action.press() -> AppMessages.show(this, R.string.app_notification_unavailable)
+        }
     }
 
     /** Copies the code; Android 13+ confirms a copy itself. */
@@ -221,7 +238,7 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
         ): Intent =
             Intent(context, AtAGlanceWidgetActionActivity::class.java)
                 // A distinct URI per row and tap keeps each PendingIntent from replacing another's.
-                .setData(Uri.parse("quicksearch-glance-widget://row/${Uri.encode(row.key)}/${tap.type.name}"))
+                .setData(Uri.parse("quicksearch-glance-widget://row/${Uri.encode(row.key)}/${tap.type.name}/${tap.id}"))
                 .putExtra(EXTRA_TYPE, tap.type.name)
                 .putExtra(EXTRA_KEY, tap.key)
                 .putExtra(EXTRA_PACKAGE, tap.packageName)

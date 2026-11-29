@@ -916,6 +916,10 @@
     <string name="app_notifications_want_all">我想要所有通知</string>
     <string name="app_notifications_add_keyword">添加“%1$s”</string>
     <string name="app_notifications_recent_matches">最近匹配</string>
+    <string name="app_notification_reply_hint">回复</string>
+    <string name="app_notification_send_reply">发送回复</string>
+    <string name="app_notification_reply_sent">已发送回复</string>
+    <string name="app_notification_unavailable">此通知已不可用</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="other">%d分钟</item>
     </plurals>

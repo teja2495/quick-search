@@ -928,6 +928,10 @@
     <string name="app_notifications_want_all">मुझे सभी सूचनाएं चाहिए</string>
     <string name="app_notifications_add_keyword">“%1$s” जोड़ें</string>
     <string name="app_notifications_recent_matches">हाल के मिलान</string>
+    <string name="app_notification_reply_hint">जवाब दें</string>
+    <string name="app_notification_send_reply">जवाब भेजें</string>
+    <string name="app_notification_reply_sent">जवाब भेजा गया</string>
+    <string name="app_notification_unavailable">यह सूचना अब उपलब्ध नहीं है</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d मिनट</item>
         <item quantity="other">%d मिनट</item>

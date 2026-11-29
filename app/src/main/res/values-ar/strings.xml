@@ -977,6 +977,10 @@
     <string name="app_notifications_want_all">أريد كل الإشعارات</string>
     <string name="app_notifications_add_keyword">إضافة “%1$s”</string>
     <string name="app_notifications_recent_matches">المطابقات الأخيرة</string>
+    <string name="app_notification_reply_hint">رد</string>
+    <string name="app_notification_send_reply">إرسال الرد</string>
+    <string name="app_notification_reply_sent">تم إرسال الرد</string>
+    <string name="app_notification_unavailable">لم يعد هذا الإشعار متاحًا</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="zero">%d د</item>
         <item quantity="one">%d د</item>

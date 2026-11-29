@@ -5,6 +5,7 @@ import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
@@ -250,6 +251,7 @@ private fun FilesResultCard(
                     }
             FileCardContent(
                     displayFiles = displayFiles,
+                    isStillListed = { key -> files.any { it.uri.toString() == key } },
                     overlayDividerColor = overlayDividerColor,
                     showWallpaperBackground = showWallpaperBackground,
                     shouldShowExpandButton = cardState.shouldShowExpandButton,
@@ -290,6 +292,7 @@ private fun FilesResultCard(
 private fun FileCardContent(
         modifier: Modifier = Modifier,
         displayFiles: List<DeviceFile>,
+        isStillListed: (String) -> Boolean = { false },
         overlayDividerColor: Color?,
         showWallpaperBackground: Boolean = false,
         shouldShowExpandButton: Boolean,
@@ -392,12 +395,22 @@ private fun FileCardContent(
                                 )
                                 .padding(bottom = bottomContentPadding)
         ) {
-            displayFiles.forEachIndexed { index, file ->
+            val trailingSegments = segmentCount - displayFiles.size
+            AnimatedResultRows(
+                    items = displayFiles,
+                    keyOf = { it.uri.toString() },
+                    isStillListed = isStillListed,
+            ) { file, slot ->
                 val isPredictedFile =
                         predictedFileUri != null &&
                                 file.uri.toString() == predictedFileUri
                 val showPredictedOnRow = isPredictedFile && !useCardLevelPrediction
-                ResultSegment(index = index, count = segmentCount) {
+                ResultSegment(
+                        index = slot.index,
+                        count = slot.count + trailingSegments,
+                        cornerIndex = slot.cornerIndex,
+                        cornerCount = slot.cornerCount?.plus(trailingSegments),
+                ) {
                 FileResultRow(
                         deviceFile = file,
                         onClick = onFileClick,
@@ -415,7 +428,7 @@ private fun FileCardContent(
                         showPinnedItemMenu = showPinnedItemMenu,
                 )
                 }
-                if (index != displayFiles.lastIndex && !showPredictedOnRow) {
+                if (slot.dividerBelow && !showPredictedOnRow) {
                     ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
                 }
             }

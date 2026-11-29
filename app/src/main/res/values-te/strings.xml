@@ -928,6 +928,10 @@
     <string name="app_notifications_want_all">నాకు అన్ని నోటిఫికేషన్‌లు కావాలి</string>
     <string name="app_notifications_add_keyword">“%1$s” జోడించండి</string>
     <string name="app_notifications_recent_matches">ఇటీవలి సరిపోలికలు</string>
+    <string name="app_notification_reply_hint">ప్రత్యుత్తరం</string>
+    <string name="app_notification_send_reply">ప్రత్యుత్తరం పంపండి</string>
+    <string name="app_notification_reply_sent">ప్రత్యుత్తరం పంపబడింది</string>
+    <string name="app_notification_unavailable">ఈ నోటిఫికేషన్ ఇక అందుబాటులో లేదు</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d నిమి</item>
         <item quantity="other">%d నిమి</item>

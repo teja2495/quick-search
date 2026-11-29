@@ -928,6 +928,10 @@
     <string name="app_notifications_want_all">Quiero todas las notificaciones</string>
     <string name="app_notifications_add_keyword">Añadir “%1$s”</string>
     <string name="app_notifications_recent_matches">Coincidencias recientes</string>
+    <string name="app_notification_reply_hint">Responder</string>
+    <string name="app_notification_send_reply">Enviar respuesta</string>
+    <string name="app_notification_reply_sent">Respuesta enviada</string>
+    <string name="app_notification_unavailable">Esta notificación ya no está disponible</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d min</item>
         <item quantity="other">%d min</item>

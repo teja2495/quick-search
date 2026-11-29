@@ -725,6 +725,16 @@
             android:taskAffinity="${applicationId}.applock"
             android:theme="@style/Theme.QuickSearch" />
 
+        <!-- An At a Glance widget's reply sheet for App notifications; own task so closing returns to the launcher. -->
+        <activity
+            android:name=".appNotifications.AppNotificationReplyActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.QuickSearch" />
+
         <activity
             android:name=".pinnedNotifications.PinnedNotificationChoiceActivity"
             android:exported="false"

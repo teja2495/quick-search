@@ -931,6 +931,10 @@
     <string name="app_notifications_want_all">Saya ingin semua notifikasi</string>
     <string name="app_notifications_add_keyword">Tambahkan “%1$s”</string>
     <string name="app_notifications_recent_matches">Kecocokan terbaru</string>
+    <string name="app_notification_reply_hint">Balas</string>
+    <string name="app_notification_send_reply">Kirim balasan</string>
+    <string name="app_notification_reply_sent">Balasan terkirim</string>
+    <string name="app_notification_unavailable">Notifikasi ini sudah tidak tersedia</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="other">%d mnt</item>
     </plurals>

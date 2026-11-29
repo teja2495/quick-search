@@ -13,7 +13,6 @@ import com.tk.quicksearch.customInfo.CustomInfoRepository
 import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
 import com.tk.quicksearch.search.calendar.calendarRelativeTimeLabel
 import com.tk.quicksearch.appNotifications.AppNotificationFilters
-import com.tk.quicksearch.appNotifications.AppNotificationsSettings
 import com.tk.quicksearch.search.data.CalendarRepository
 import com.tk.quicksearch.search.data.ContactBirthday
 import com.tk.quicksearch.search.data.ContactBirthdaysRepository
@@ -116,11 +115,11 @@ internal class AtAGlanceWidgetRowLoader(
     val nowMillis: Long,
     val items: GlanceItemSettings = AppGlanceItemSettings(context),
     /** The widget's own App notifications apps and keywords; null to show what Home's match. */
-    private val appNotificationFilters: AppNotificationFilters? = null,
+    val appNotificationFilters: AppNotificationFilters? = null,
 ) {
     val glancePreferences = GlancePreferences(context)
     private val calendarPreferences = CalendarPreferences(context)
-    private val hasNotificationAccess = NotificationDotsPermission.hasNotificationListenerAccess(context)
+    val hasNotificationAccess = NotificationDotsPermission.hasNotificationListenerAccess(context)
     private val timeFormat = DateFormat.getTimeFormat(context)
     private val narrowDurationFormat = MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.NARROW)
     private val appLabels = mutableMapOf<String, String>()
@@ -194,7 +193,7 @@ internal class AtAGlanceWidgetRowLoader(
         }
 
     /** Home's notification age: "Now" for a minute, then "5 min ago", refreshed when it changes. */
-    private fun notificationAge(postTime: Long): String {
+    fun notificationAge(postTime: Long): String {
         val age = nowMillis - postTime
         if (age < JUST_NOW_MILLIS) {
             changesAt(postTime + JUST_NOW_MILLIS)
@@ -210,7 +209,7 @@ internal class AtAGlanceWidgetRowLoader(
     }
 
     /** A notification's row, which wraps its title in full as on home. */
-    private fun notificationRow(
+    fun notificationRow(
         prefix: String,
         key: String,
         packageName: String,
@@ -512,34 +511,6 @@ internal class AtAGlanceWidgetRowLoader(
         if (call.fromPhoneApp) return call.caller
         val appLabel = appLabel(call.packageName)
         return call.caller?.let { string(R.string.home_missed_call_from_app, it, appLabel) } ?: appLabel
-    }
-
-    /**
-     * Every notification matching the widget's App notifications apps and keywords, or the app's when it
-     * has none of its own; the widget scrolls instead of folding them. The widget's toggle, not Home's, decides.
-     */
-    fun appNotificationRows(): List<AtAGlanceWidgetRow> {
-        if (!hasNotificationAccess || !items.isShown(GlanceItem.APP_NOTIFICATIONS)) return emptyList()
-        val filters =
-            appNotificationFilters
-                ?: (AppNotificationsSettings.config.value ?: AppNotificationsSettings.load(context)).filters
-        val otpKey = GlanceNotificationsStore.otps.value.firstOrNull()?.key
-        return GlanceNotificationsStore.appNotificationsMatching(filters)
-            .filter { it.key != otpKey }
-            .sortedByDescending { it.postTime }
-            .map { notification ->
-                val appLabel = appLabel(notification.packageName)
-                notificationRow(
-                    prefix = "app-notification",
-                    key = notification.key,
-                    packageName = notification.packageName,
-                    title = notification.title ?: notification.text ?: appLabel,
-                    subtitle = notification.text.takeIf { notification.title != null },
-                    dismiss = AtAGlanceWidgetDismissType.APP_NOTIFICATION,
-                    footer = "$appLabel • ${notificationAge(notification.postTime)}",
-                    dismissAtTop = true,
-                )
-            }
     }
 
     /** Running progress and Live Updates first, then those that finished. */

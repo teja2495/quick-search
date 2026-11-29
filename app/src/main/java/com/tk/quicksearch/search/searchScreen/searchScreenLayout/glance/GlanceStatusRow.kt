@@ -143,6 +143,11 @@ internal fun GlanceStatusRow(
     belowText: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     iconSize: Dp = DesignTokens.IconSize,
+    /**
+     * Content below the whole row and outside its tap target, lined up with the text, such as a
+     * notification's buttons and reply field.
+     */
+    footer: (@Composable () -> Unit)? = null,
 ) {
     val verticalPadding = glanceRowVerticalPadding()
     val openSettings = rememberOpenAtAGlanceSettings()
@@ -150,148 +155,160 @@ internal fun GlanceStatusRow(
     val hasMenu = menuItems != null || openSettings != null
     val showOptionsLabel = stringResource(R.string.desc_show_options)
     val haptics = LocalHapticFeedback.current
-    Row(
-        modifier =
-            Modifier.fillMaxWidth().heightIn(min = glanceRowMinHeight(GlanceRowMinHeight)).padding(
-                start = DesignTokens.GlanceRowHorizontalPadding,
-                end = if (onDismiss == null) DesignTokens.GlanceRowHorizontalPadding else 0.dp,
-                top = verticalPadding,
-                bottom = verticalPadding,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier =
-                Modifier.weight(1f).then(
-                    when {
-                        onClick != null ->
-                            Modifier.combinedClickable(
-                                role = Role.Button,
-                                onClick = onClick,
-                                onLongClickLabel = showOptionsLabel,
-                                onLongClick = if (hasMenu) ({ showMenu = true }) else null,
-                            )
-                        // No tap action, so no ripple on tap: only the long press opens the menu.
-                        hasMenu ->
-                            Modifier
-                                .pointerInput(Unit) {
-                                    detectTapGestures(
-                                        onLongPress = {
-                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            showMenu = true
-                                        },
-                                    )
-                                }.semantics {
-                                    onLongClick(label = showOptionsLabel) {
-                                        showMenu = true
-                                        true
-                                    }
-                                }
-                        else -> Modifier
-                    },
+                Modifier.fillMaxWidth().heightIn(min = glanceRowMinHeight(GlanceRowMinHeight)).padding(
+                    start = DesignTokens.GlanceRowHorizontalPadding,
+                    end = if (onDismiss == null) DesignTokens.GlanceRowHorizontalPadding else 0.dp,
+                    top = verticalPadding,
+                    bottom = if (footer == null) verticalPadding else 0.dp,
                 ),
-            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+            Row(
+                modifier =
+                    Modifier.weight(1f).then(
+                        when {
+                            onClick != null ->
+                                Modifier.combinedClickable(
+                                    role = Role.Button,
+                                    onClick = onClick,
+                                    onLongClickLabel = showOptionsLabel,
+                                    onLongClick = if (hasMenu) ({ showMenu = true }) else null,
+                                )
+                            // No tap action, so no ripple on tap: only the long press opens the menu.
+                            hasMenu ->
+                                Modifier
+                                    .pointerInput(Unit) {
+                                        detectTapGestures(
+                                            onLongPress = {
+                                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                showMenu = true
+                                            },
+                                        )
+                                    }.semantics {
+                                        onLongClick(label = showOptionsLabel) {
+                                            showMenu = true
+                                            true
+                                        }
+                                    }
+                            else -> Modifier
+                        },
+                    ),
+                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (headline != null) {
+                Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+                ) {
+                    if (headline != null) {
+                        Text(
+                            text = headline,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Medium,
+                            color = titleColor,
+                            maxLines = GlanceTextMaxLines,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     Text(
-                        text = headline,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Medium,
+                        text = title,
+                        style = titleStyle,
                         color = titleColor,
-                        maxLines = GlanceTextMaxLines,
+                        maxLines = titleMaxLines,
                         overflow = TextOverflow.Ellipsis,
                     )
-                }
-                Text(
-                    text = title,
-                    style = titleStyle,
-                    color = titleColor,
-                    maxLines = titleMaxLines,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        style = subtitleStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = GlanceTextMaxLines,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                belowText?.invoke()
-            }
-            if (pillText != null) {
-                Box(
-                    modifier =
-                        Modifier
-                            .clip(AppShapes.full)
-                            .background(pillColors.container)
-                            .padding(horizontal = DesignTokens.SpacingMedium, vertical = DesignTokens.SpacingXSmall),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (pillWidthText != null) {
+                    if (subtitle != null) {
                         Text(
-                            text = pillWidthText,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            modifier = Modifier.alpha(0f).clearAndSetSemantics {},
+                            text = subtitle,
+                            style = subtitleStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = GlanceTextMaxLines,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                        verticalAlignment = Alignment.CenterVertically,
+                    belowText?.invoke()
+                }
+                if (pillText != null) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .clip(AppShapes.full)
+                                .background(pillColors.container)
+                                .padding(horizontal = DesignTokens.SpacingMedium, vertical = DesignTokens.SpacingXSmall),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        if (pillIcon != null) {
-                            CompositionLocalProvider(LocalContentColor provides pillColors.content) { pillIcon() }
+                        if (pillWidthText != null) {
+                            Text(
+                                text = pillWidthText,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                modifier = Modifier.alpha(0f).clearAndSetSemantics {},
+                            )
                         }
-                        Text(
-                            text = pillText,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = pillColors.content,
-                            maxLines = 1,
-                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (pillIcon != null) {
+                                CompositionLocalProvider(LocalContentColor provides pillColors.content) { pillIcon() }
+                            }
+                            Text(
+                                text = pillText,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = pillColors.content,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
+                if (hasMenu) {
+                    AppDropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false },
+                    ) {
+                        val closeMenu = { showMenu = false }
+                        menuItems?.invoke(this, closeMenu)
+                        if (openSettings != null) {
+                            if (menuItems != null) AppDropdownMenuDivider()
+                            AtAGlanceSettingsMenuItem(openSettings = openSettings, closeMenu = closeMenu)
+                        }
                     }
                 }
             }
-            if (hasMenu) {
-                AppDropdownMenu(
-                    expanded = showMenu,
-                    onDismissRequest = { showMenu = false },
+            if (trailing != null) {
+                Box(modifier = Modifier.padding(start = DesignTokens.SpacingSmall)) { trailing() }
+            }
+            if (onDismiss != null) {
+                AppIconButton(
+                    onClick = onDismiss,
+                    tooltip = stringResource(R.string.common_close),
+                    modifier = Modifier.size(GlanceDismissButtonSize),
+                    anchorModifier = if (dismissAtTop) Modifier.align(Alignment.Top) else Modifier,
                 ) {
-                    val closeMenu = { showMenu = false }
-                    menuItems?.invoke(this, closeMenu)
-                    if (openSettings != null) {
-                        if (menuItems != null) AppDropdownMenuDivider()
-                        AtAGlanceSettingsMenuItem(openSettings = openSettings, closeMenu = closeMenu)
-                    }
+                    Icon(
+                        imageVector = MaterialSymbols.Close,
+                        contentDescription = stringResource(R.string.common_close),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
                 }
             }
         }
-        if (trailing != null) {
-            Box(modifier = Modifier.padding(start = DesignTokens.SpacingSmall)) { trailing() }
-        }
-        if (onDismiss != null) {
-            AppIconButton(
-                onClick = onDismiss,
-                tooltip = stringResource(R.string.common_close),
-                modifier = Modifier.size(GlanceDismissButtonSize),
-                anchorModifier = if (dismissAtTop) Modifier.align(Alignment.Top) else Modifier,
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.Close,
-                    contentDescription = stringResource(R.string.common_close),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+        if (footer != null) {
+            Box(
+                modifier =
+                    Modifier.fillMaxWidth().padding(
+                        start = DesignTokens.GlanceRowHorizontalPadding + iconSize + DesignTokens.SpacingMedium,
+                        end = DesignTokens.GlanceRowHorizontalPadding,
+                        bottom = verticalPadding,
+                    ),
+            ) { footer() }
         }
     }
 }

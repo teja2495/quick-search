@@ -952,6 +952,10 @@
     <string name="app_notifications_want_all">Показывать все уведомления</string>
     <string name="app_notifications_add_keyword">Добавить «%1$s»</string>
     <string name="app_notifications_recent_matches">Недавние совпадения</string>
+    <string name="app_notification_reply_hint">Ответить</string>
+    <string name="app_notification_send_reply">Отправить ответ</string>
+    <string name="app_notification_reply_sent">Ответ отправлен</string>
+    <string name="app_notification_unavailable">Это уведомление больше недоступно</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d мин</item>
         <item quantity="few">%d мин</item>

@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -145,12 +146,22 @@ fun DeviceSettingsResultsSection(
                                                                 },
                                                 ),
                                 ) {
-                                        displayRows.forEachIndexed { index, shortcut ->
+                                        val trailingSegments = segmentCount - displayRows.size
+                                        AnimatedResultRows(
+                                                items = displayRows,
+                                                keyOf = { it.id },
+                                                isStillListed = { key -> settings.any { it.id == key } },
+                                        ) { shortcut, slot ->
                                                 val showPredictedOnRow =
                                                         predictedSettingId == shortcut.id &&
                                                                 !useCardLevelPrediction
 
-                                                ResultSegment(index = index, count = segmentCount) {
+                                                ResultSegment(
+                                                        index = slot.index,
+                                                        count = slot.count + trailingSegments,
+                                                        cornerIndex = slot.cornerIndex,
+                                                        cornerCount = slot.cornerCount?.plus(trailingSegments),
+                                                ) {
                                                 SettingResultRow(
                                                         shortcut = shortcut,
                                                         isPinned =
@@ -173,7 +184,7 @@ fun DeviceSettingsResultsSection(
                                                 )
                                                 }
 
-                                                if (index != displayRows.lastIndex &&
+                                                if (slot.dividerBelow &&
                                                         !showPredictedOnRow) {
                                                         ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
                                                 }

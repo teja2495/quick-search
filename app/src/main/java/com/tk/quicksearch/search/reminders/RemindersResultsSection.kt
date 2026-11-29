@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.reminders.ReminderRepeat
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import android.text.format.DateFormat
@@ -137,9 +138,19 @@ fun RemindersResultsSection(
                                 if (cardState.shouldFillExpandedHeight) DesignTokens.SpacingSmall else 0.dp,
                         ),
             ) {
-                displayReminders.forEachIndexed { index, reminder ->
-                    key(reminder.reminderId) {
-                        ResultSegment(index = index, count = segmentCount) {
+                val trailingSegments = segmentCount - displayReminders.size
+                AnimatedResultRows(
+                    items = displayReminders,
+                    keyOf = { it.reminderId.toString() },
+                    isStillListed = { key -> reminders.any { it.reminderId.toString() == key } },
+                ) { reminder, slot ->
+                    run {
+                        ResultSegment(
+                            index = slot.index,
+                            count = slot.count + trailingSegments,
+                            cornerIndex = slot.cornerIndex,
+                            cornerCount = slot.cornerCount?.plus(trailingSegments),
+                        ) {
                         ReminderRow(
                             reminder = reminder,
                             isPinned = pinnedReminderIds.contains(reminder.reminderId),
@@ -152,7 +163,7 @@ fun RemindersResultsSection(
                             showPinnedItemMenu = showPinnedItemMenu,
                         )
                         }
-                        if (index < displayReminders.lastIndex) {
+                        if (slot.dividerBelow) {
                             ResultRowDivider(showWallpaperBackground, color = overlayDividerColor)
                         }
                     }

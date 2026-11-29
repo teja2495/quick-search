@@ -44,6 +44,7 @@ import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.LocalAnimateResultRowRemoval
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonDivider
@@ -215,9 +216,9 @@ fun CalendarEventsSection(
                 if (showGlanceContent && glanceContentFirst) {
                     glanceContent.invoke(false, true)
                 }
-                // On Home a row marked done (or ended) collapses away instead of vanishing.
+                // On Home a row marked done (or ended), or unpinned, collapses away instead of vanishing.
                 val rows =
-                    if (isHomeScreenMode) {
+                    if (isHomeScreenMode || LocalAnimateResultRowRemoval.current) {
                         rememberAnimatedCalendarEventRows(displayEvents, resetKey = cardState.displayAsExpanded)
                     } else {
                         null
