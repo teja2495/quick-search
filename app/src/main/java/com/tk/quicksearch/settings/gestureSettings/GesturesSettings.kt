@@ -48,16 +48,12 @@ fun GesturesSettingsSection(
                     when (target) {
                         is GestureSettingTarget.Swipe -> {
                             val direction = target.direction
-                            if (direction == SwipeDirection.RIGHT && state.isDefaultLauncher) {
-                                stringResource(state.launcherSwipeRightAction.labelResId())
-                            } else {
-                                gestureDescription(
-                                    state.actions.getValue(direction),
-                                    state.customActions[direction],
-                                    state.aliasTargets[direction],
-                                    searchState,
-                                )
-                            }
+                            gestureDescription(
+                                state.selectedSwipeAction(direction),
+                                state.customActions[direction],
+                                state.aliasTargets[direction],
+                                searchState,
+                            )
                         }
                         is GestureSettingTarget.Home -> {
                             val gesture = target.gesture

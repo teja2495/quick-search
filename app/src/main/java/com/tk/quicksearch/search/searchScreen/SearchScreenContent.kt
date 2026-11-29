@@ -606,7 +606,7 @@ internal fun SearchScreenContent(
     }
 
     val homeWidgetEditGuard = com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard.current
-    val isHomeWidgetEditing = { homeWidgetEditGuard?.isEditing == true }
+    val areHomeGesturesBlocked = { homeWidgetEditGuard?.blocksHomeGestures == true }
     val (onLauncherSwipeUp, onLauncherSwipeDown, bottomBarSwipeModifier) = rememberSearchScreenSwipeActions(
         swipeUpAction = swipeUpAction,
         swipeDownAction = swipeDownAction,
@@ -623,7 +623,7 @@ internal fun SearchScreenContent(
         isImeVisible = isImeVisible,
         searchFocusRequester = searchFocusRequester,
         keyboardController = keyboardController,
-        isGestureBlocked = isHomeWidgetEditing,
+        isGestureBlocked = areHomeGesturesBlocked,
         hasQuery = state.query.isNotBlank(),
     )
 
@@ -708,7 +708,7 @@ internal fun SearchScreenContent(
                 aiSearchState = state.AiSearchState,
                 isOverlayPresentation = isOverlayPresentation,
                 onBottomOneHandedOverscrollUp = {
-                    if (!isHomeWidgetEditing()) {
+                    if (!areHomeGesturesBlocked()) {
                         searchFocusRequester.requestFocus()
                         keyboardController?.show()
                     }
@@ -716,7 +716,7 @@ internal fun SearchScreenContent(
                 onLauncherOverscrollUp = onLauncherSwipeUp,
                 onLauncherOverscrollDown = onLauncherSwipeDown,
                 onHomeDoubleTap = {
-                    if (!isHomeWidgetEditing() && state.query.isBlank()) {
+                    if (!areHomeGesturesBlocked() && state.query.isBlank()) {
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,

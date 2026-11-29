@@ -32,6 +32,20 @@ enum class HomeSwipeGestureAction {
     NONE,
 }
 
+/**
+ * Swipe right as the default launcher. It has its own on/off flag, and Close Quick Search does
+ * nothing there, so a stored Close (set while not the launcher) falls back to the widgets panel.
+ */
+fun resolveLauncherSwipeRightAction(
+    isEnabled: Boolean,
+    storedAction: SwipeGestureAction,
+): SwipeGestureAction =
+    when {
+        !isEnabled -> SwipeGestureAction.NONE
+        storedAction == SwipeGestureAction.CLOSE_QUICK_SEARCH -> SwipeGestureAction.WIDGETS_PANEL
+        else -> storedAction
+    }
+
 class GesturesPreferences(
     context: Context,
 ) : BasePreferences(context) {

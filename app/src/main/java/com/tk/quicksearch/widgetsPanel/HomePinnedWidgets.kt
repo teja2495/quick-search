@@ -100,6 +100,16 @@ internal class HomeWidgetEditGuard {
     internal var onDismiss: (() -> Unit)? by mutableStateOf(null)
     internal val isEditing: Boolean get() = onDismiss != null
     internal var originInWindow: Offset = Offset.Zero
+
+    // Pinned grid tiles currently held or being dragged to reorder them.
+    private var heldPinnedTiles by mutableIntStateOf(0)
+
+    internal fun onPinnedTileHeldChange(held: Boolean) {
+        heldPinnedTiles = (heldPinnedTiles + if (held) 1 else -1).coerceAtLeast(0)
+    }
+
+    /** True while screen-level Home gestures must not run: a widget is in edit mode or a pinned tile is held. */
+    internal val blocksHomeGestures: Boolean get() = isEditing || heldPinnedTiles > 0
 }
 
 internal val LocalHomeWidgetEditGuard = staticCompositionLocalOf<HomeWidgetEditGuard?> { null }

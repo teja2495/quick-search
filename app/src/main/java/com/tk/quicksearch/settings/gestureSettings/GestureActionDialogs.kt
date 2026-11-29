@@ -24,28 +24,6 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 
 @Composable
-internal fun LauncherSwipeRightActionDialog(
-    selectedAction: SwipeGestureAction,
-    onSelect: (SwipeGestureAction) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    GestureActionDrawer(
-        title = stringResource(R.string.settings_gesture_swipe_right),
-        sections =
-            listOf(
-                GestureOptionSection(
-                    listOf(
-                        SwipeGestureAction.NONE,
-                        SwipeGestureAction.WIDGETS_PANEL,
-                        SwipeGestureAction.ALL_APPS,
-                    ).map { action -> swipeOption(action, selectedAction, onSelect) },
-                ),
-            ),
-        onDismiss = onDismiss,
-    )
-}
-
-@Composable
 internal fun HomeVerticalGestureDialog(
     titleResId: Int,
     availableActions: List<HomeSwipeGestureAction>,

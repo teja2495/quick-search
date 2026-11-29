@@ -33,6 +33,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.searchScreen.hasAnySearchResults
@@ -49,45 +50,47 @@ internal fun rememberSearchContentOverscrollConnection(
     onLauncherOverscrollUp: () -> Unit,
     onLauncherOverscrollDown: () -> Unit,
 ): NestedScrollConnection {
-    return remember(
-            bottomOneHandedOverscrollEnabled,
-            launcherOverscrollUpEnabled,
-            launcherOverscrollDownEnabled,
-            onBottomOneHandedOverscrollUp,
-            onLauncherOverscrollUp,
-            onLauncherOverscrollDown,
-        ) {
-            object : NestedScrollConnection {
-                override fun onPostScroll(
-                    consumed: Offset,
-                    available: Offset,
-                    source: NestedScrollSource,
-                ): Offset {
-                    if (
-                        bottomOneHandedOverscrollEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onBottomOneHandedOverscrollUp()
+    val oneHandedUpEnabled by rememberUpdatedState(bottomOneHandedOverscrollEnabled)
+    val upEnabled by rememberUpdatedState(launcherOverscrollUpEnabled)
+    val downEnabled by rememberUpdatedState(launcherOverscrollDownEnabled)
+    val onOneHandedUp by rememberUpdatedState(onBottomOneHandedOverscrollUp)
+    val onUp by rememberUpdatedState(onLauncherOverscrollUp)
+    val onDown by rememberUpdatedState(onLauncherOverscrollDown)
+    // One connection for the screen's lifetime, so the per-drag flag survives recomposition
+    // (the callbacks are recreated on every one).
+    return remember {
+        object : NestedScrollConnection {
+            // A drag delivers a scroll event every frame; run the action once per drag, not
+            // on every frame that moves past the threshold.
+            var handledThisDrag = false
+
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                if (handledThisDrag || source != NestedScrollSource.UserInput) return Offset.Zero
+                when {
+                    available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX -> {
+                        if (oneHandedUpEnabled) onOneHandedUp()
+                        if (upEnabled) onUp()
+                        if (oneHandedUpEnabled || upEnabled) handledThisDrag = true
                     }
-                    if (
-                        launcherOverscrollUpEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y < -OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onLauncherOverscrollUp()
+                    available.y > OVERSCROLL_FOCUS_THRESHOLD_PX && downEnabled -> {
+                        onDown()
+                        handledThisDrag = true
                     }
-                    if (
-                        launcherOverscrollDownEnabled &&
-                            source == NestedScrollSource.UserInput &&
-                            available.y > OVERSCROLL_FOCUS_THRESHOLD_PX
-                    ) {
-                        onLauncherOverscrollDown()
-                    }
-                    return Offset.Zero
                 }
+                return Offset.Zero
+            }
+
+            // Called when the finger lifts, ending the drag.
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                handledThisDrag = false
+                return Velocity.Zero
             }
         }
+    }
 }
 
 internal fun Modifier.searchHistoryExpandedTabSwipe(

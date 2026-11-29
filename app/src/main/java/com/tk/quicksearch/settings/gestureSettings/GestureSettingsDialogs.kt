@@ -18,6 +18,7 @@ import com.tk.quicksearch.search.data.preferences.HomeGesture
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
+import com.tk.quicksearch.search.data.preferences.resolveLauncherSwipeRightAction
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
 import com.tk.quicksearch.searchEngines.getId
@@ -142,25 +143,43 @@ internal class GestureSettingsState(
         homeAliasTargets = homeAliasTargets + (gesture to aliasTarget)
     }
 
-    /** As the default launcher, swipe right opens the widget panel or All Apps, or does nothing. */
+    /** Swipe right as the default launcher, which also honors the launcher-only off switch. */
     val launcherSwipeRightAction: SwipeGestureAction
-        get() =
-            when {
-                !isLauncherSwipeRightEnabled -> SwipeGestureAction.NONE
-                actions[SwipeDirection.RIGHT] == SwipeGestureAction.ALL_APPS -> SwipeGestureAction.ALL_APPS
-                else -> SwipeGestureAction.WIDGETS_PANEL
-            }
+        get() = resolveLauncherSwipeRightAction(isLauncherSwipeRightEnabled, actions.getValue(SwipeDirection.RIGHT))
 
-    fun selectLauncherSwipeRight(action: SwipeGestureAction) {
+    /** As the default launcher, None turns swipe right off; any other choice turns it back on. */
+    fun saveLauncherSwipeRight(
+        action: SwipeGestureAction,
+        customAction: CustomWidgetButtonAction? = null,
+        aliasTarget: String? = null,
+    ) {
         val enabled = action != SwipeGestureAction.NONE
         preferences.setLauncherSwipeRightEnabled(enabled)
         isLauncherSwipeRightEnabled = enabled
-        if (action == SwipeGestureAction.ALL_APPS) {
-            save(SwipeDirection.RIGHT, SwipeGestureAction.ALL_APPS)
-        } else if (enabled && actions[SwipeDirection.RIGHT] == SwipeGestureAction.ALL_APPS) {
-            save(SwipeDirection.RIGHT, SwipeGestureAction.WIDGETS_PANEL)
+        if (enabled) save(SwipeDirection.RIGHT, action, customAction, aliasTarget)
+    }
+
+    /** Saves a swipe direction, routing launcher swipe right through its on/off switch. */
+    fun saveSwipe(
+        direction: SwipeDirection,
+        action: SwipeGestureAction,
+        customAction: CustomWidgetButtonAction? = null,
+        aliasTarget: String? = null,
+    ) {
+        if (direction == SwipeDirection.RIGHT && isDefaultLauncher) {
+            saveLauncherSwipeRight(action, customAction, aliasTarget)
+        } else {
+            save(direction, action, customAction, aliasTarget)
         }
     }
+
+    /** The action the swipe dialog shows as selected for [direction]. */
+    fun selectedSwipeAction(direction: SwipeDirection): SwipeGestureAction =
+        if (direction == SwipeDirection.RIGHT && isDefaultLauncher) {
+            launcherSwipeRightAction
+        } else {
+            actions.getValue(direction)
+        }
 
     fun deleteCustomAction(actionJson: String) {
         SwipeDirection.entries.forEach { direction ->
@@ -259,55 +278,44 @@ internal fun GestureSettingsDialogs(
     val searchState by searchViewModel.uiState.collectAsStateWithLifecycle()
 
     state.selectedDirection?.let { direction ->
-        if (direction == SwipeDirection.RIGHT && state.isDefaultLauncher) {
-            LauncherSwipeRightActionDialog(
-                selectedAction = state.launcherSwipeRightAction,
-                onSelect = { action ->
-                    state.selectLauncherSwipeRight(action)
-                    state.selectedDirection = null
-                },
-                onDismiss = { state.selectedDirection = null },
-            )
-        } else {
-            GestureActionDialog(
-                direction = direction,
-                allowsCloseQuickSearch = !state.isDefaultLauncher,
-                selectedAction = state.actions.getValue(direction),
-                selectedCustomActionJson = state.customActions[direction],
-                selectedAliasTarget = state.aliasTargets[direction],
-                customActions = allCustomActions(state.customActions, state.homeCustomActions),
-                aliasItems = allGestureAliasItems(searchState, state.aliasTargets, state.homeAliasTargets),
-                onSelectDefault = { action ->
-                    state.save(direction, action)
-                    state.selectedDirection = null
-                },
-                onPickCustom = {
-                    state.selectedDirection = null
-                    state.customPickerDirection = direction
-                },
-                onPickSearchEngine = {
-                    state.selectedDirection = null
-                    state.aliasPickerDirection = direction
-                    state.aliasPickerKind = AliasPickerKind.SEARCH_ENGINE
-                },
-                onPickTool = {
-                    state.selectedDirection = null
-                    state.aliasPickerDirection = direction
-                    state.aliasPickerKind = AliasPickerKind.TOOL
-                },
-                onSelectCustom = { action ->
-                    state.save(direction, SwipeGestureAction.CUSTOM, action)
-                    state.selectedDirection = null
-                },
-                onSelectAlias = { action, targetId ->
-                    state.save(direction, action, aliasTarget = targetId)
-                    state.selectedDirection = null
-                },
-                onDeleteCustom = state::deleteCustomAction,
-                onDeleteAlias = state::deleteAliasTarget,
-                onDismiss = { state.selectedDirection = null },
-            )
-        }
+        GestureActionDialog(
+            direction = direction,
+            allowsCloseQuickSearch = !state.isDefaultLauncher,
+            selectedAction = state.selectedSwipeAction(direction),
+            selectedCustomActionJson = state.customActions[direction],
+            selectedAliasTarget = state.aliasTargets[direction],
+            customActions = allCustomActions(state.customActions, state.homeCustomActions),
+            aliasItems = allGestureAliasItems(searchState, state.aliasTargets, state.homeAliasTargets),
+            onSelectDefault = { action ->
+                state.saveSwipe(direction, action)
+                state.selectedDirection = null
+            },
+            onPickCustom = {
+                state.selectedDirection = null
+                state.customPickerDirection = direction
+            },
+            onPickSearchEngine = {
+                state.selectedDirection = null
+                state.aliasPickerDirection = direction
+                state.aliasPickerKind = AliasPickerKind.SEARCH_ENGINE
+            },
+            onPickTool = {
+                state.selectedDirection = null
+                state.aliasPickerDirection = direction
+                state.aliasPickerKind = AliasPickerKind.TOOL
+            },
+            onSelectCustom = { action ->
+                state.saveSwipe(direction, SwipeGestureAction.CUSTOM, action)
+                state.selectedDirection = null
+            },
+            onSelectAlias = { action, targetId ->
+                state.saveSwipe(direction, action, aliasTarget = targetId)
+                state.selectedDirection = null
+            },
+            onDeleteCustom = state::deleteCustomAction,
+            onDeleteAlias = state::deleteAliasTarget,
+            onDismiss = { state.selectedDirection = null },
+        )
     }
 
     when (state.aliasPickerKind) {
@@ -318,7 +326,7 @@ internal fun GestureSettingsDialogs(
                 onSelect = { target ->
                     val targetId = target.getId()
                     state.aliasPickerDirection?.let {
-                        state.save(it, SwipeGestureAction.SEARCH_ENGINE, aliasTarget = targetId)
+                        state.saveSwipe(it, SwipeGestureAction.SEARCH_ENGINE, aliasTarget = targetId)
                     }
                     state.aliasPickerHomeGesture?.let { gesture ->
                         state.saveHome(gesture, HomeSwipeGestureAction.SEARCH_ENGINE, aliasTarget = targetId)
@@ -332,7 +340,7 @@ internal fun GestureSettingsDialogs(
                 onDismiss = { state.closeAliasPicker(reopenPrevious = true) },
                 onSelect = { targetId ->
                     state.aliasPickerDirection?.let { direction ->
-                        state.save(direction, SwipeGestureAction.TOOL, aliasTarget = targetId)
+                        state.saveSwipe(direction, SwipeGestureAction.TOOL, aliasTarget = targetId)
                     }
                     state.aliasPickerHomeGesture?.let { gesture ->
                         state.saveHome(gesture, HomeSwipeGestureAction.TOOL, aliasTarget = targetId)
@@ -357,7 +365,7 @@ internal fun GestureSettingsDialogs(
                 state.selectedDirection = direction
             },
             onSelect = { action ->
-                state.save(direction, SwipeGestureAction.CUSTOM, action)
+                state.saveSwipe(direction, SwipeGestureAction.CUSTOM, action)
                 searchViewModel.onQueryChange(queryBeforePicker)
                 state.customPickerDirection = null
             },

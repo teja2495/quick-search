@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.util.hapticConfirm
+import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 
 // Holding a pinned tile still this long, from touch down, picks it up: it can then drag, or opens
 // its options menu when released without moving.
@@ -70,6 +71,7 @@ internal fun rememberPinnedGridDragModifier(
         onHoldChange: ((Boolean) -> Unit)? = null,
 ): Modifier {
     val view = LocalView.current
+    val editGuard = LocalHomeWidgetEditGuard.current
     val currentClick by rememberUpdatedState(onClick)
     val currentShowOptions by rememberUpdatedState(onShowOptions)
     val currentLocalDraggingChange by rememberUpdatedState(onLocalDraggingChange)
@@ -107,6 +109,9 @@ internal fun rememberPinnedGridDragModifier(
             }
             hapticConfirm(view)()
             currentHoldChange?.invoke(true)
+            // Keeps Home swipes (notifications, widgets panel, …) from firing while the tile is reordered.
+            val heldGuard = editGuard
+            heldGuard?.onPinnedTileHeldChange(true)
             try {
                 val drag =
                         awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
@@ -149,6 +154,7 @@ internal fun rememberPinnedGridDragModifier(
                     currentPinnedDragEnd?.invoke(completed)
                 }
             } finally {
+                heldGuard?.onPinnedTileHeldChange(false)
                 currentHoldChange?.invoke(false)
             }
         }

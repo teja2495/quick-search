@@ -40,6 +40,7 @@ import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
+import com.tk.quicksearch.search.data.preferences.resolveLauncherSwipeRightAction
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
@@ -243,36 +244,34 @@ internal fun rememberRouteGestures(
             if (isOverlayPresentation) onOverlayDismissRequest?.invoke() else onCloseAppRequest?.invoke()
         }
     }
+    // As the default launcher, swipe right also has its own off switch and never closes Quick Search.
+    val rightSwipeAction: () -> SwipeGestureAction = {
+        if (isDefaultLauncher) {
+            resolveLauncherSwipeRightAction(isLauncherSwipeRightEnabled, swipeActions[0])
+        } else {
+            swipeActions[0]
+        }
+    }
     val handleHomeHorizontalSwipe: (HomeHorizontalSwipe) -> Unit = { swipe ->
         when (swipe) {
             HomeHorizontalSwipe.RIGHT -> {
-                if (isDefaultLauncher) {
-                    when {
-                        !isLauncherSwipeRightEnabled -> Unit
-                        swipeActions[0] == SwipeGestureAction.ALL_APPS -> {
-                            hapticGestureTriggered(view)
-                            allAppsDrawer.open()
-                        }
-                        else -> onOpenWidgetsPanelFromSwipe?.invoke()
+                val action = rightSwipeAction()
+                // Widgets panel and Settings slide in under the finger and already tick at the threshold.
+                if (action.triggersHapticOnHorizontalSwipe(swipeAliasTargets[0], customSwipeActions[0])) {
+                    hapticGestureTriggered(view)
+                }
+                when (action) {
+                    SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
+                    SwipeGestureAction.WIDGETS_PANEL -> onOpenWidgetsPanelFromSwipe?.invoke()
+                    SwipeGestureAction.ALL_APPS -> allAppsDrawer.open()
+                    SwipeGestureAction.CUSTOM -> {
+                        com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
+                            .fromJson(customSwipeActions[0])
+                            ?.let { action -> com.tk.quicksearch.widgets.customButtonsWidget.WidgetActionActivity.launch(context, action) }
                     }
-                } else {
-                    // Widgets panel and Settings slide in under the finger and already tick at the threshold.
-                    if (swipeActions[0].triggersHapticOnHorizontalSwipe(swipeAliasTargets[0], customSwipeActions[0])) {
-                        hapticGestureTriggered(view)
-                    }
-                    when (swipeActions[0]) {
-                        SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
-                        SwipeGestureAction.WIDGETS_PANEL -> onOpenWidgetsPanelFromSwipe?.invoke()
-                        SwipeGestureAction.ALL_APPS -> allAppsDrawer.open()
-                        SwipeGestureAction.CUSTOM -> {
-                            com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
-                                .fromJson(customSwipeActions[0])
-                                ?.let { action -> com.tk.quicksearch.widgets.customButtonsWidget.WidgetActionActivity.launch(context, action) }
-                        }
-                        SwipeGestureAction.SEARCH_ENGINE -> swipeAliasTargets[0]?.let(viewModel::activateGestureSearchTarget)
-                        SwipeGestureAction.TOOL -> swipeAliasTargets[0]?.let(viewModel::activateGestureTool)
-                        else -> Unit
-                    }
+                    SwipeGestureAction.SEARCH_ENGINE -> swipeAliasTargets[0]?.let(viewModel::activateGestureSearchTarget)
+                    SwipeGestureAction.TOOL -> swipeAliasTargets[0]?.let(viewModel::activateGestureTool)
+                    else -> Unit
                 }
             }
             HomeHorizontalSwipe.LEFT -> {
@@ -320,8 +319,8 @@ internal fun rememberRouteGestures(
                 uiState.query.isBlank() &&
                     (twoFingerSwipeUp.action != HomeSwipeGestureAction.NONE ||
                         twoFingerSwipeDown.action != HomeSwipeGestureAction.NONE),
-            onSwipeUp = { if (!homeWidgetEditGuard.isEditing) performTwoFingerSwipe(twoFingerSwipeUp) },
-            onSwipeDown = { if (!homeWidgetEditGuard.isEditing) performTwoFingerSwipe(twoFingerSwipeDown) },
+            onSwipeUp = { if (!homeWidgetEditGuard.blocksHomeGestures) performTwoFingerSwipe(twoFingerSwipeUp) },
+            onSwipeDown = { if (!homeWidgetEditGuard.blocksHomeGestures) performTwoFingerSwipe(twoFingerSwipeDown) },
         )
     val pageSwipeController = LocalPageSwipeController.current
     val latestHomeSwipe by rememberUpdatedState(handleHomeHorizontalSwipe)
@@ -336,18 +335,14 @@ internal fun rememberRouteGestures(
                 thresholdPx = SWIPE_NAVIGATION_THRESHOLD_PX,
                 targetFor = { direction ->
                     when {
-                        homeWidgetEditGuard.isEditing || hasQuery -> null
-                        direction > 0 && isDefaultLauncher ->
-                            RootDestination.WidgetsPanel.takeIf {
-                                isLauncherSwipeRightEnabled && swipeActions[0] != SwipeGestureAction.ALL_APPS
-                            }
+                        homeWidgetEditGuard.blocksHomeGestures || hasQuery -> null
                         direction > 0 ->
-                            RootDestination.WidgetsPanel.takeIf { swipeActions[0] == SwipeGestureAction.WIDGETS_PANEL }
+                            RootDestination.WidgetsPanel.takeIf { rightSwipeAction() == SwipeGestureAction.WIDGETS_PANEL }
                         else -> RootDestination.Settings.takeIf { swipeActions[1] == SwipeGestureAction.SETTINGS }
                     }
                 },
                 onSwipe = { direction ->
-                    if (!homeWidgetEditGuard.isEditing && !hasQuery) latestHomeSwipe(
+                    if (!homeWidgetEditGuard.blocksHomeGestures && !hasQuery) latestHomeSwipe(
                         if (direction > 0) HomeHorizontalSwipe.RIGHT else HomeHorizontalSwipe.LEFT,
                     )
                 },
