@@ -1058,6 +1058,8 @@
     <string name="settings_direct_search_personal_context_unsupported">Personal context is not available for this model.</string>
     <string name="settings_direct_search_setup_nav_desc">Add an API key to enable AI-powered search</string>
     <string name="settings_direct_search_setup_nav_title">AI Search</string>
+    <string name="settings_ai_search_setup_title">Setup AI Search</string>
+    <string name="settings_ai_search_setup_desc">Add an API key to get AI answers without leaving the app</string>
     <string name="settings_direct_search_thinking_label">Thinking</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Search Engine</string>
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>

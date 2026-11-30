@@ -1007,6 +1007,8 @@
     <string name="settings_direct_search_personal_context_unsupported">该模型不支持个人背景信息功能。</string>
     <string name="settings_direct_search_setup_nav_desc">添加 API 密钥以解锁开启 AI 搜索</string>
     <string name="settings_direct_search_setup_nav_title">AI 搜索</string>
+    <string name="settings_ai_search_setup_title">设置 AI 搜索</string>
+    <string name="settings_ai_search_setup_desc">添加 API 密钥，无需离开应用即可获取 AI 回答</string>
     <string name="settings_direct_search_thinking_label">思考过程</string>
     <string name="settings_edit_search_engine_dialog_title">编辑搜索引擎</string>
     <string name="settings_gemini_api_config_desc">配置您的 AI 提供商来支持 AI 搜索和专属工具</string>

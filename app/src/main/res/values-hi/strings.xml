@@ -1021,6 +1021,8 @@
     <string name="settings_direct_search_personal_context_unsupported">इस मॉडल के लिए व्यक्तिगत संदर्भ उपलब्ध नहीं है।</string>
     <string name="settings_direct_search_setup_nav_desc">AI-आधारित खोज सक्षम करने के लिए API key जोड़ें</string>
     <string name="settings_direct_search_setup_nav_title">AI खोज</string>
+    <string name="settings_ai_search_setup_title">AI खोज सेट करें</string>
+    <string name="settings_ai_search_setup_desc">ऐप छोड़े बिना AI जवाब पाने के लिए API key जोड़ें</string>
     <string name="settings_direct_search_thinking_label">विचार</string>
     <string name="settings_edit_search_engine_dialog_title">सर्च इंजन संपादित करें</string>
     <string name="settings_gemini_api_config_desc">AI-आधारित खोज और टूल्स के लिए अपना AI provider कॉन्फ़िगर करें</string>

@@ -1021,6 +1021,8 @@
     <string name="settings_direct_search_personal_context_unsupported">El contexto personal no está disponible para este modelo.</string>
     <string name="settings_direct_search_setup_nav_desc">Añade una clave API para activar la búsqueda con AI</string>
     <string name="settings_direct_search_setup_nav_title">Búsqueda con AI</string>
+    <string name="settings_ai_search_setup_title">Configurar búsqueda con AI</string>
+    <string name="settings_ai_search_setup_desc">Añade una clave API para obtener respuestas de AI sin salir de la app</string>
     <string name="settings_direct_search_thinking_label">Razonamiento</string>
     <string name="settings_edit_search_engine_dialog_title">Editar motor de búsqueda</string>
     <string name="settings_gemini_api_config_desc">Configura tu AI Provider para la búsqueda y herramientas asistidas por AI</string>

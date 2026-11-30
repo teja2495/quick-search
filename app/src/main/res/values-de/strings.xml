@@ -1021,6 +1021,8 @@
     <string name="settings_direct_search_personal_context_unsupported">Persönlicher Kontext ist für dieses Modell nicht verfügbar.</string>
     <string name="settings_direct_search_setup_nav_desc">API-Schlüssel hinzufügen, um KI-gestützte Suche zu aktivieren</string>
     <string name="settings_direct_search_setup_nav_title">AI-Suche</string>
+    <string name="settings_ai_search_setup_title">KI-Suche einrichten</string>
+    <string name="settings_ai_search_setup_desc">API-Schlüssel hinzufügen, um KI-Antworten direkt in der App zu erhalten</string>
     <string name="settings_direct_search_thinking_label">Nachdenken</string>
     <string name="settings_edit_search_engine_dialog_title">Suchmaschine bearbeiten</string>
     <string name="settings_gemini_api_config_desc">AI-Anbieter für KI-gestützte Suche und Tools konfigurieren</string>

@@ -23,6 +23,7 @@ import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
+import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
@@ -95,6 +96,23 @@ fun SearchEngines(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = DesignTokens.SectionDescriptionBottomPadding),
+            )
+        }
+    }
+
+    if (showAiSearchAtTop && !aiSearchAvailable && onOpenAiSearchConfigure != null) {
+        // Shown only while no API key is set; the row opens API key setup.
+        SegmentedGroup(modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding)) {
+            SettingsSegmentNavigationRow(
+                item =
+                    SettingsCardItem(
+                        title = stringResource(R.string.settings_ai_search_setup_title),
+                        description = stringResource(R.string.settings_ai_search_setup_desc),
+                        icon = MaterialSymbols.AutoAwesome,
+                        actionOnPress = onOpenAiSearchConfigure,
+                    ),
+                index = 0,
+                count = 1,
             )
         }
     }

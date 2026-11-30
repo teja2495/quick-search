@@ -1020,6 +1020,8 @@
 <string name="settings_direct_search_personal_context_unsupported">Kişisel bağlam bu model için desteklenmiyor.</string>
 <string name="settings_direct_search_setup_nav_desc">AI destekli aramayı etkinleştirmek için bir API anahtarı ek</string>
 <string name="settings_direct_search_setup_nav_title">AI arama</string>
+<string name="settings_ai_search_setup_title">AI Aramayı Kur</string>
+<string name="settings_ai_search_setup_desc">Uygulamadan çıkmadan AI yanıtları almak için bir API anahtarı ekleyin</string>
 <string name="settings_direct_search_thinking_label">Düşünme</string>
 <string name="settings_edit_search_engine_dialog_title">Arama motorunu düzenle</string>
 <string name="settings_gemini_api_config_desc">AI destekli arama ve araçlar için AI sağlayıcını yapılandır</string>

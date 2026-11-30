@@ -1022,6 +1022,8 @@
     <string name="settings_direct_search_personal_context_unsupported">Konteks pribadi tidak tersedia untuk model ini.</string>
     <string name="settings_direct_search_setup_nav_desc">Tambahkan kunci API untuk mengaktifkan pencarian bertenaga AI</string>
     <string name="settings_direct_search_setup_nav_title">Pencarian AI</string>
+    <string name="settings_ai_search_setup_title">Siapkan Pencarian AI</string>
+    <string name="settings_ai_search_setup_desc">Tambahkan kunci API untuk mendapatkan jawaban AI tanpa keluar dari aplikasi</string>
     <string name="settings_direct_search_thinking_label">Berpikir</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Mesin Pencari</string>
     <string name="settings_gemini_api_config_desc">Konfigurasikan penyedia AI Anda untuk pencarian dan alat bertenaga AI</string>

@@ -1021,6 +1021,8 @@
     <string name="settings_direct_search_personal_context_unsupported">ఈ మోడల్‌కు వ్యక్తిగత సందర్భం (Personal Context) అందుబాటులో లేదు.</string>
     <string name="settings_direct_search_setup_nav_desc">AI-ఆధారిత శోధనను ప్రారంభించడానికి API కీని జోడించండి</string>
     <string name="settings_direct_search_setup_nav_title">AI శోధన</string>
+    <string name="settings_ai_search_setup_title">AI శోధనను సెటప్ చేయండి</string>
+    <string name="settings_ai_search_setup_desc">యాప్ నుండి బయటకు వెళ్లకుండా AI సమాధానాలు పొందడానికి API కీని జోడించండి</string>
     <string name="settings_direct_search_thinking_label">ఆలోచించడం (Thinking)</string>
     <string name="settings_edit_search_engine_dialog_title">శోధన ఇంజిన్‌ను సవరించండి</string>
     <string name="settings_gemini_api_config_desc">AI-ఆధారిత శోధన మరియు సాధనాల కోసం మీ AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>

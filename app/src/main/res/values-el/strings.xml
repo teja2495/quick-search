@@ -1021,6 +1021,8 @@
     <string name="settings_direct_search_personal_context_unsupported">Το προσωπικό πλαίσιο δεν είναι διαθέσιμο για αυτό το μοντέλο.</string>
     <string name="settings_direct_search_setup_nav_desc">Προσθέστε ένα κλειδί API για να ενεργοποιήσετε την αναζήτηση με υποστήριξη AI</string>
     <string name="settings_direct_search_setup_nav_title">Αναζήτηση AI</string>
+    <string name="settings_ai_search_setup_title">Ρύθμιση αναζήτησης AI</string>
+    <string name="settings_ai_search_setup_desc">Προσθέστε ένα κλειδί API για απαντήσεις AI χωρίς να φύγετε από την εφαρμογή</string>
     <string name="settings_direct_search_thinking_label">Σκέψη</string>
     <string name="settings_edit_search_engine_dialog_title">Επεξεργασία μηχανής αναζήτησης</string>
     <string name="settings_gemini_api_config_desc">Διαμορφώστε τον πάροχο AI για αναζήτηση και εργαλεία με υποστήριξη AI</string>

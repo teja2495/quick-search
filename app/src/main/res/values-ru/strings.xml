@@ -1049,6 +1049,8 @@
 <string name="settings_direct_search_personal_context_unsupported">Персональный контекст не поддерживается для этой модели.</string>
 <string name="settings_direct_search_setup_nav_desc">Добавьте API-ключ для активации поиска на базе ИИ</string>
 <string name="settings_direct_search_setup_nav_title">AI-поиск</string>
+<string name="settings_ai_search_setup_title">Настроить поиск ИИ</string>
+<string name="settings_ai_search_setup_desc">Добавьте API-ключ, чтобы получать ответы ИИ, не выходя из приложения</string>
     <string name="settings_direct_search_thinking_label">Рассуждения</string>
 <string name="settings_edit_search_engine_dialog_title">Редактировать поисковую систему</string>
 <string name="settings_gemini_api_config_desc">Настройте AI-провайдера для поиска и инструментов на базе искусственного интеллекта</string>

@@ -1078,6 +1078,8 @@
     <string name="settings_direct_search_personal_context_unsupported">السياق الشخصي غير مدعوم في هذا النموذج.</string>
     <string name="settings_direct_search_setup_nav_desc">أضف مفتاح API لتفعيل البحث المدعوم بـ AI</string>
     <string name="settings_direct_search_setup_nav_title">البحث بذكاء اصطناعي (AI)</string>
+    <string name="settings_ai_search_setup_title">إعداد بحث AI</string>
+    <string name="settings_ai_search_setup_desc">أضف مفتاح API للحصول على إجابات AI دون مغادرة التطبيق</string>
     <string name="settings_direct_search_thinking_label">التفكير</string>
     <string name="settings_edit_search_engine_dialog_title">تعديل محرك البحث</string>
     <string name="settings_gemini_api_config_desc">إعداد مزود AI المفضل لديك لتفعيل ميزات البحث والأدوات المدعومة بـ AI</string>
