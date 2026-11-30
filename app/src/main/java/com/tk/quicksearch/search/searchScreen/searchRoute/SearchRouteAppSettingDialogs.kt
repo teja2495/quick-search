@@ -18,7 +18,6 @@ import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.settings.appearanceSettings.LauncherIconDrawer
 import com.tk.quicksearch.settings.appearanceSettings.PinnedSectionsOrderDrawer
 import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
-import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabsDialog
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingsDialogs
 import com.tk.quicksearch.settings.settingsDetailScreen.PinnedNotificationItemsDialog
 import com.tk.quicksearch.settings.settingsDetailScreen.PriorityReorderDialog
@@ -35,7 +34,6 @@ import com.tk.quicksearch.tools.aiSearch.ModelPickerDialog
 /** Settings dialogs opened directly from app-setting search results. */
 internal enum class AppSettingRouteDialog {
     TOP_MATCHES_PRIORITY,
-    APP_SUGGESTION_TABS,
     LAUNCHER_ICON,
     PINNED_SECTIONS_ORDER,
     PINNED_NOTIFICATION_ITEMS,
@@ -75,14 +73,6 @@ internal fun AppSettingRouteDialogs(
                 heightFraction = TOP_MATCHES_DRAWER_HEIGHT_FRACTION,
             )
         }
-        AppSettingRouteDialog.APP_SUGGESTION_TABS ->
-            AppSuggestionTabsDialog(
-                enabledTabs = uiState.enabledAppSuggestionTabs,
-                onTabEnabledChange = { tab, enabled ->
-                    viewModel.applySettingsCommand(SettingsCommand.AppSuggestionTabEnabled(tab, enabled))
-                },
-                onDismiss = onDismiss,
-            )
         AppSettingRouteDialog.LAUNCHER_ICON ->
             LauncherIconDrawer(
                 selectedIcon = uiState.launcherAppIcon,

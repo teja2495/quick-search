@@ -358,16 +358,7 @@ private fun SecondaryRankingSelector(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        ConnectedChoiceGroup(
-            options =
-                listOf(
-                    ChoiceOption(SecondaryRankingSignal.RECENCY, stringResource(R.string.secondary_ranking_recency)),
-                    ChoiceOption(SecondaryRankingSignal.MOST_OPENED, stringResource(R.string.secondary_ranking_most_opened)),
-                    ChoiceOption(SecondaryRankingSignal.NONE, stringResource(R.string.settings_gesture_none)),
-                ),
-            selected = selectedSignal,
-            onSelect = onSelectSignal,
-        )
+        SecondaryRankingChoices(selectedSignal = selectedSignal, onSelectSignal = onSelectSignal)
     }
 }
 
@@ -558,37 +549,20 @@ internal fun PinnedNotificationItemsDialog(
     }
 }
 
-/**
- * The App Suggestions tabs as a stacked list of nested checkboxes under the toggle, like At a
- * Glance's sub-options. Pinned isn't listed: that tab always shows.
- */
+/** The App Suggestions tab checkboxes, inset to line up with the toggle row above them. */
 @Composable
 private fun AppSuggestionTabChips(
     enabledTabs: Set<AppSuggestionTabType>,
     onTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit,
 ) {
-    val tabLabels = rememberAppSuggestionTabLabels()
-    Column(
+    AppSuggestionTabCheckboxes(
+        enabledTabs = enabledTabs,
+        onTabEnabledChange = onTabEnabledChange,
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = SegmentedTileToggleHorizontalPadding,
-                    end = SegmentedTileToggleHorizontalPadding,
-                    bottom = SegmentedTileContentPadding,
-                ),
-        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
-    ) {
-        // One connected group: large outer corners, small inner ones, split by the segment gap.
-        val tabs = listOf(AppSuggestionTabType.RECENTS, AppSuggestionTabType.MOST_USED, AppSuggestionTabType.NEW_UPDATED)
-        tabs.forEachIndexed { index, tab ->
-            SettingsNestedCheckbox(
-                label = requireNotNull(tabLabels[tab]),
-                checked = tab in enabledTabs,
-                onCheckedChange = { onTabEnabledChange(tab, it) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = AppShapes.segment(index = index, count = tabs.size, outer = DesignTokens.CornerLarge),
-            )
-        }
-    }
+            Modifier.padding(
+                start = SegmentedTileToggleHorizontalPadding,
+                end = SegmentedTileToggleHorizontalPadding,
+                bottom = SegmentedTileContentPadding,
+            ),
+    )
 }

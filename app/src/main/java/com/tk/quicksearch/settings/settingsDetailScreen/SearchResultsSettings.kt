@@ -55,52 +55,30 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.components.AppTonalButton
 
+/**
+ * The App Suggestions tabs as one connected group of checkboxes: large outer corners, small inner
+ * ones, split by the segment gap. Pinned isn't listed: that tab always shows.
+ */
 @Composable
-internal fun AppSuggestionTabsDialog(
+internal fun AppSuggestionTabCheckboxes(
     enabledTabs: Set<AppSuggestionTabType>,
     onTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit,
-    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val tabLabels = rememberAppSuggestionTabLabels()
-    // The Pinned tab is always shown: it holds pinned apps, shortcuts, and folders.
-    val configurableTabs =
-        remember(tabLabels) {
-            listOf(
-                AppSuggestionTabType.RECENTS to requireNotNull(tabLabels[AppSuggestionTabType.RECENTS]),
-                AppSuggestionTabType.NEW_UPDATED to requireNotNull(tabLabels[AppSuggestionTabType.NEW_UPDATED]),
-                AppSuggestionTabType.MOST_USED to requireNotNull(tabLabels[AppSuggestionTabType.MOST_USED]),
-            )
-        }
-
-    AppPickerDrawer(
-        title = stringResource(R.string.app_suggestions_tabs_dialog_title),
-        onDismiss = onDismiss,
-        header = {
-            Text(
-                text = stringResource(R.string.app_suggestions_tabs_dialog_message),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
+    val tabs = listOf(AppSuggestionTabType.RECENTS, AppSuggestionTabType.MOST_USED, AppSuggestionTabType.NEW_UPDATED)
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().clip(AppShapes.extraLarge),
-            verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
-        ) {
-            itemsIndexed(configurableTabs, key = { _, tab -> tab.first.name }) { index, (tab, title) ->
-                SegmentedToggleTile(
-                    title = title,
-                    checked = tab in enabledTabs,
-                    onCheckedChange = { onTabEnabledChange(tab, it) },
-                    icon = when (tab) {
-                        AppSuggestionTabType.RECENTS -> MaterialSymbols.History
-                        AppSuggestionTabType.NEW_UPDATED -> MaterialSymbols.Refresh
-                        else -> MaterialSymbols.Apps
-                    },
-                    index = index,
-                    count = configurableTabs.size,
-                )
-            }
+        tabs.forEachIndexed { index, tab ->
+            SettingsNestedCheckbox(
+                label = requireNotNull(tabLabels[tab]),
+                checked = tab in enabledTabs,
+                onCheckedChange = { onTabEnabledChange(tab, it) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = AppShapes.segment(index = index, count = tabs.size, outer = DesignTokens.CornerLarge),
+            )
         }
     }
 }

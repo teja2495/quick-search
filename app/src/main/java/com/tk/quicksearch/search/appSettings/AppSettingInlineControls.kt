@@ -25,7 +25,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.core.AccentColorMode
+import com.tk.quicksearch.search.models.SecondaryRankingSignal
+import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
+import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.BackgroundSource
@@ -47,6 +51,8 @@ import kotlin.math.roundToInt
 
 internal const val THEME_MODE_SETTING_ID = "app_settings_theme_mode"
 internal const val TOP_MATCHES_COUNT_SETTING_ID = "app_settings_top_matches_count"
+internal const val SEARCH_RESULT_RANKING_SETTING_ID = "app_settings_search_result_ranking"
+internal const val APP_SUGGESTION_TABS_SETTING_ID = "app_settings_app_suggestion_tabs"
 
 /** State and callbacks for app-setting rows that edit their value inline instead of toggling. */
 data class AppSettingInlineControls(
@@ -80,6 +86,10 @@ data class AppSettingInlineControls(
     val onAccentColorModeChange: (AccentColorMode) -> Unit = {},
     val onCustomAccentColorChange: (Int) -> Unit = {},
     val aiModel: AiModelInlineState = AiModelInlineState(),
+    val secondaryRankingSignal: SecondaryRankingSignal = SecondaryRankingSignal.DEFAULT,
+    val onSecondaryRankingSignalChange: (SecondaryRankingSignal) -> Unit = {},
+    val enabledAppSuggestionTabs: Set<AppSuggestionTabType> = AppSuggestionTabType.DefaultEnabledTabs,
+    val onAppSuggestionTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit = { _, _ -> },
 )
 
 val LocalAppSettingInlineControls = compositionLocalOf { AppSettingInlineControls() }
@@ -93,6 +103,8 @@ internal val AppSettingResult.hasInlineControl: Boolean
             toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_COMPACT_MODE ||
             id == THEME_MODE_SETTING_ID ||
             id == TOP_MATCHES_COUNT_SETTING_ID ||
+            id == SEARCH_RESULT_RANKING_SETTING_ID ||
+            id == APP_SUGGESTION_TABS_SETTING_ID ||
             destination == AppSettingsRouteAction.AI_MODEL
 
 @Composable
@@ -137,6 +149,18 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
             ThemeModeInlineChips(controls)
         setting.id == TOP_MATCHES_COUNT_SETTING_ID ->
             TopMatchesCountInlineSlider(controls.topMatchesLimit, controls.onTopMatchesLimitChange)
+        setting.id == SEARCH_RESULT_RANKING_SETTING_ID ->
+            SecondaryRankingChoices(
+                selectedSignal = controls.secondaryRankingSignal,
+                onSelectSignal = controls.onSecondaryRankingSignalChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+            )
+        setting.id == APP_SUGGESTION_TABS_SETTING_ID ->
+            AppSuggestionTabCheckboxes(
+                enabledTabs = controls.enabledAppSuggestionTabs,
+                onTabEnabledChange = controls.onAppSuggestionTabEnabledChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+            )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
     }
 }

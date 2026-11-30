@@ -89,7 +89,7 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
         titleRes = R.string.settings_mic_icon_title,
         descriptionRes = R.string.settings_mic_icon_desc,
         toggleKey = AppSettingsToggleKey.MIC_ICON,
-        keywords = listOf("voice", "microphone", "speech"),
+        keywords = listOf("voice", "microphone", "speech", "search bar buttons", "buttons"),
     )
     addToggle(
         id = "app_toggle_app_labels",
@@ -145,10 +145,10 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
         toggleKey = AppSettingsToggleKey.APP_SUGGESTIONS,
     )
     addNavigation(
-        id = "app_settings_app_suggestion_tabs",
+        id = APP_SUGGESTION_TABS_SETTING_ID,
         titleRes = R.string.app_suggestions_tabs_dialog_title,
         descriptionRes = R.string.app_suggestions_tabs_dialog_message,
-        destination = AppSettingsRouteAction.APP_SUGGESTION_TABS,
+        destination = AppSettingsTarget.Page(SettingsDetailType.SEARCH_RESULTS),
         keywords = listOf("app suggestions", "tabs", "recents", "most used", "new", "updated"),
     )
     addToggle(
@@ -247,10 +247,10 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
         keywords = listOf("typo", "approximate", "matching"),
     )
     addNavigation(
-        id = "app_settings_search_result_ranking",
+        id = SEARCH_RESULT_RANKING_SETTING_ID,
         titleRes = R.string.secondary_ranking_title,
         descriptionRes = R.string.secondary_ranking_dialog_desc,
-        destination = AppSettingsRouteAction.SEARCH_RESULT_RANKING,
+        destination = AppSettingsTarget.Page(SettingsDetailType.SEARCH_RESULTS),
         keywords = listOf("ranking", "recency", "most opened", "sort", "order"),
     )
     addToggle(

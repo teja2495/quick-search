@@ -85,7 +85,6 @@ internal fun rememberRouteSettingActions(
     onShowToast: (Int) -> Unit,
     onPendingDirectDialToggleChange: (Boolean) -> Unit,
     onCallPermissionRequest: () -> Unit,
-    onShowSecondaryRankingDialog: () -> Unit,
     onShowIconPackDialog: () -> Unit,
     onShowDefaultCalendarDialog: () -> Unit,
     onOpenAppSettingDestination: (AppSettingsTarget.Host) -> Unit,
@@ -177,13 +176,11 @@ internal fun rememberRouteSettingActions(
             is AppSettingsTarget.Host -> onOpenAppSettingDestination(destination)
             is AppSettingsTarget.Gesture -> activeGestureDialog.value = destination.gesture
             is AppSettingsRouteAction -> when (destination) {
-                AppSettingsRouteAction.SEARCH_RESULT_RANKING -> onShowSecondaryRankingDialog()
                 AppSettingsRouteAction.ICON_PACKS -> {
                     viewModel.refreshIconPacks()
                     onShowIconPackDialog()
                 }
                 AppSettingsRouteAction.TOP_MATCHES_PRIORITY -> activeDialog.value = AppSettingRouteDialog.TOP_MATCHES_PRIORITY
-                AppSettingsRouteAction.APP_SUGGESTION_TABS -> activeDialog.value = AppSettingRouteDialog.APP_SUGGESTION_TABS
                 AppSettingsRouteAction.LAUNCHER_ICON -> activeDialog.value = AppSettingRouteDialog.LAUNCHER_ICON
                 AppSettingsRouteAction.PINNED_SECTIONS_ORDER -> activeDialog.value = AppSettingRouteDialog.PINNED_SECTIONS_ORDER
                 AppSettingsRouteAction.PINNED_NOTIFICATION_ITEMS -> activeDialog.value = AppSettingRouteDialog.PINNED_NOTIFICATION_ITEMS

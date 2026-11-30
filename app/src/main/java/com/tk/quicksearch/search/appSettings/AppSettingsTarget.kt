@@ -42,9 +42,7 @@ enum class AppSettingsAction(internal val perform: (AppSettingsDestinationHandle
 /** Opens UI owned by the current search presentation. */
 enum class AppSettingsRouteAction : AppSettingsTarget {
     ICON_PACKS,
-    SEARCH_RESULT_RANKING,
     TOP_MATCHES_PRIORITY,
-    APP_SUGGESTION_TABS,
     LAUNCHER_ICON,
     PINNED_SECTIONS_ORDER,
     APP_NOTIFICATIONS,

@@ -61,4 +61,12 @@ internal fun appSettingInlineControls(
                 onGroundingChange = viewModel::setActiveLlmGroundingEnabled,
                 onRefreshModels = viewModel::refreshAvailableLlmModels,
             ),
+        secondaryRankingSignal = uiState.secondaryRankingSignal,
+        onSecondaryRankingSignalChange = { signal ->
+            viewModel.setSecondaryRankingSignal(signal)
+            // Re-run the query so the visible results take the new order.
+            viewModel.onQueryChange(uiState.query)
+        },
+        enabledAppSuggestionTabs = uiState.enabledAppSuggestionTabs,
+        onAppSuggestionTabEnabledChange = viewModel::setAppSuggestionTabEnabled,
     )

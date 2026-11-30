@@ -100,6 +100,8 @@ class AppSettingsSearchHandler(
         val hideAppSuggestionTabs by lazy(LazyThreadSafetyMode.NONE) {
             !userPreferences.areAppSuggestionsEnabled()
         }
+        // Assistant Voice Mode only applies, and only shows in Settings, while Quick Search is the assistant.
+        val hideAssistantVoiceMode by lazy(LazyThreadSafetyMode.NONE) { !repository.isDefaultAssistant() }
         // AI provider settings (model, personal context) only exist once a key is set up.
         val hideAiProvider by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.hasConfiguredAiProviderHint() }
         val hideAppResultRows by lazy(LazyThreadSafetyMode.NONE) {
@@ -125,13 +127,14 @@ class AppSettingsSearchHandler(
                     setting.toggleKey == AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE && hideAliasTriggerAfterSpace -> true
                     (setting.destination == AppSettingsRouteAction.TOP_MATCHES_PRIORITY ||
                         setting.id == TOP_MATCHES_COUNT_SETTING_ID) && hideTopMatchesOptions -> true
-                    setting.destination == AppSettingsRouteAction.APP_SUGGESTION_TABS && hideAppSuggestionTabs -> true
+                    setting.id == APP_SUGGESTION_TABS_SETTING_ID && hideAppSuggestionTabs -> true
                     (setting.destination == AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG) ||
                         setting.destination == AppSettingsRouteAction.AI_MODEL) && hideAiProvider -> true
                     setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH && isLowRamDevice -> true
                     setting.toggleKey == AppSettingsToggleKey.APP_RESULT_ROWS && hideAppResultRows -> true
                     setting.toggleKey == AppSettingsToggleKey.INCLUDE_ARCHIVED_APPS_IN_SEARCH && hideArchivedApps -> true
                     setting.toggleKey == AppSettingsToggleKey.AMOLED_THEME && hideAmoledTheme -> true
+                    setting.toggleKey == AppSettingsToggleKey.ASSISTANT_LAUNCH_VOICE_MODE && hideAssistantVoiceMode -> true
                     else -> false
                 }
             !hidden

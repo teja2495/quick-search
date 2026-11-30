@@ -15,7 +15,6 @@ import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.apps.speedBump.SpeedBumpOverlay
 import com.tk.quicksearch.shared.permissions.PermissionSettingsDialog
 import com.tk.quicksearch.settings.calendarSettings.DefaultCalendarDialog
-import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingDialog
 import com.tk.quicksearch.settings.appearanceSettings.IconPackPickerDialog
 
 internal fun launchSystemWallpaperPicker(context: Context) {
@@ -38,8 +37,6 @@ internal fun SearchRouteOverlays(
     pendingPermissionSettingsType: Int?,
     onPermissionConfirm: () -> Unit,
     onPermissionDismiss: () -> Unit,
-    showSecondaryRankingDialog: Boolean,
-    onSecondaryRankingDismiss: () -> Unit,
     showIconPackDialog: Boolean,
     onIconPackDismiss: () -> Unit,
     showDefaultCalendarDialog: Boolean,
@@ -63,16 +60,6 @@ internal fun SearchRouteOverlays(
             )
         }
 
-        if (showSecondaryRankingDialog) {
-            SecondaryRankingDialog(
-                selectedSignal = uiState.secondaryRankingSignal,
-                onSignalSelected = { signal ->
-                    viewModel.setSecondaryRankingSignal(signal)
-                    viewModel.onQueryChange(uiState.query)
-                },
-                onDismiss = onSecondaryRankingDismiss,
-            )
-        }
 
         if (showIconPackDialog) {
             IconPackPickerDialog(

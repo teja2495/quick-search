@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import com.tk.quicksearch.R
 import com.tk.quicksearch.pinnedNotifications.PinnedNotifications
+import com.tk.quicksearch.shared.util.isDefaultDigitalAssistant
 import com.tk.quicksearch.search.data.preferences.RATE_QUICK_SEARCH_ENABLED
 import com.tk.quicksearch.search.utils.SearchQueryContext
 
@@ -283,6 +284,8 @@ class AppSettingsRepository(
     }
 
     fun hasPinnedNotificationItems(): Boolean = PinnedNotifications.pinnedItems(context).isNotEmpty()
+
+    fun isDefaultAssistant(): Boolean = context.isDefaultDigitalAssistant()
 
     private val descriptionResolver = AppSettingDescriptionResolver(context)
 

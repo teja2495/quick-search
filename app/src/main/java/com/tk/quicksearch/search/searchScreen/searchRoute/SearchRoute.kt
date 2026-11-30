@@ -200,7 +200,6 @@ fun SearchRoute(
         viewModel.dismissContactMethodsBottomSheet()
     }
     var showPermissionSettingsDialog by remember { mutableStateOf(false) }
-    var showSecondaryRankingDialog by remember { mutableStateOf(false) }
     var showIconPackDialog by remember { mutableStateOf(false) }
     var showDefaultCalendarDialog by remember { mutableStateOf(false) }
     var pendingPermissionSettingsAction by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -275,7 +274,6 @@ fun SearchRoute(
         onShowToast = onShowToast,
         onPendingDirectDialToggleChange = { pendingDirectDialToggleFromAppSetting = it },
         onCallPermissionRequest = { callPermissionLauncher?.launch(Manifest.permission.CALL_PHONE) },
-        onShowSecondaryRankingDialog = { showSecondaryRankingDialog = true },
         onShowIconPackDialog = { showIconPackDialog = true },
         onShowDefaultCalendarDialog = { showDefaultCalendarDialog = true },
         onOpenAppSettingDestination = onOpenAppSettingDestination,
@@ -738,8 +736,6 @@ fun SearchRoute(
                 pendingPermissionSettingsAction = null
                 pendingPermissionSettingsType = null
             },
-            showSecondaryRankingDialog = showSecondaryRankingDialog,
-            onSecondaryRankingDismiss = { showSecondaryRankingDialog = false },
             showIconPackDialog = showIconPackDialog,
             onIconPackDismiss = { showIconPackDialog = false },
             showDefaultCalendarDialog = showDefaultCalendarDialog,
