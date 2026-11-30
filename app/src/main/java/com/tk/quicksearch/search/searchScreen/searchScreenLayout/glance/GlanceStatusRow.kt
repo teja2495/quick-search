@@ -44,6 +44,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.HorizontalAlignmentLine
+import androidx.compose.ui.layout.layout
+import kotlin.math.roundToInt
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -64,6 +67,12 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 
 internal val GlanceDismissButtonSize = 28.dp
+
+/** The middle of the title's first line, which a row's top-corner buttons line up with. */
+private val TitleFirstLineCenter = HorizontalAlignmentLine(::minOf)
+
+/** Lines a top-corner button's middle up with [TitleFirstLineCenter]. */
+private fun RowScope.alignedWithTitle(): Modifier = Modifier.alignBy { it.measuredHeight / 2 }
 
 /** Same height as a search history row, so the home cards line up. */
 private val GlanceRowMinHeight = (QUERY_ROW_ICON_SIZE + QUERY_ROW_VERTICAL_PADDING * 2).dp
@@ -155,6 +164,8 @@ internal fun GlanceStatusRow(
     val hasMenu = menuItems != null || openSettings != null
     val showOptionsLabel = stringResource(R.string.desc_show_options)
     val haptics = LocalHapticFeedback.current
+    // Written while the title measures, then read right after in the same pass; not state.
+    val titleLineCenter = remember { intArrayOf(0) }
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier =
@@ -169,6 +180,8 @@ internal fun GlanceStatusRow(
             Row(
                 modifier =
                     Modifier.weight(1f).then(
+                        if (dismissAtTop) Modifier.alignBy(TitleFirstLineCenter) else Modifier,
+                    ).then(
                         when {
                             onClick != null ->
                                 Modifier.combinedClickable(
@@ -220,6 +233,18 @@ internal fun GlanceStatusRow(
                         color = titleColor,
                         maxLines = titleMaxLines,
                         overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { layout ->
+                            titleLineCenter[0] = ((layout.getLineTop(0) + layout.getLineBottom(0)) / 2).roundToInt()
+                        },
+                        modifier =
+                            Modifier.layout { measurable, constraints ->
+                                val placeable = measurable.measure(constraints)
+                                layout(
+                                    placeable.width,
+                                    placeable.height,
+                                    mapOf(TitleFirstLineCenter to titleLineCenter[0]),
+                                ) { placeable.place(0, 0) }
+                            },
                     )
                     if (subtitle != null) {
                         Text(
@@ -282,14 +307,19 @@ internal fun GlanceStatusRow(
                 }
             }
             if (trailing != null) {
-                Box(modifier = Modifier.padding(start = DesignTokens.SpacingSmall)) { trailing() }
+                Box(
+                    modifier =
+                        Modifier
+                            .then(if (dismissAtTop) alignedWithTitle() else Modifier)
+                            .padding(start = DesignTokens.SpacingSmall),
+                ) { trailing() }
             }
             if (onDismiss != null) {
                 AppIconButton(
                     onClick = onDismiss,
                     tooltip = stringResource(R.string.common_close),
                     modifier = Modifier.size(GlanceDismissButtonSize),
-                    anchorModifier = if (dismissAtTop) Modifier.align(Alignment.Top) else Modifier,
+                    anchorModifier = if (dismissAtTop) alignedWithTitle() else Modifier,
                 ) {
                     Icon(
                         imageVector = MaterialSymbols.Close,

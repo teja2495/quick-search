@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <application>
-        <!-- The made-up app behind App notifications' sample notifications (debug builds only). -->
-        <receiver
-            android:name="com.tk.quicksearch.appNotifications.AppNotificationSampleReceiver"
-            android:exported="false" />
-    </application>
-
 </manifest>

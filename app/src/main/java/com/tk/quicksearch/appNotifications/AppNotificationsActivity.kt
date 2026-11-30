@@ -34,7 +34,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +48,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.appNotifications.AppNotificationFilters
@@ -60,7 +58,6 @@ import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailHeader
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
-import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.settings.shared.SettingsScreenBackground
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -259,23 +256,7 @@ private fun AppNotificationsScreen(
                 }
             }
 
-            val showingSamples by AppNotificationSamples.enabled.collectAsState()
-            if (BuildConfig.DEBUG && !viewModel.isWidget) {
-                val context = LocalContext.current
-                SegmentedGroup {
-                    SegmentedToggleTile(
-                        title = stringResource(R.string.debug_app_notification_samples_title),
-                        description = stringResource(R.string.debug_app_notification_samples_desc),
-                        icon = MaterialSymbols.Notifications,
-                        checked = showingSamples,
-                        onCheckedChange = { AppNotificationSamples.setEnabled(context, it) },
-                        index = 0,
-                        count = 1,
-                    )
-                }
-            }
-
-            if (!filters.isEmpty || showingSamples) AppNotificationRecentMatches(filters)
+            if (!filters.isEmpty) AppNotificationRecentMatches(filters)
         }
     }
 

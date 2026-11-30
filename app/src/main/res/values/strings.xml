@@ -985,8 +985,6 @@
     <string name="app_notification_send_reply">Send reply</string>
     <string name="app_notification_reply_sent">Reply sent</string>
     <string name="app_notification_unavailable">This notification is no longer available</string>
-    <string name="debug_app_notification_samples_title" translatable="false">Sample notifications (debug)</string>
-    <string name="debug_app_notification_samples_desc" translatable="false">Adds made-up notifications with buttons and replies to Home, At a Glance widgets and Recent matches. Cleared when the app restarts.</string>
     <plurals name="app_notifications_age_minutes">
         <item quantity="one">%d min</item>
         <item quantity="other">%d min</item>

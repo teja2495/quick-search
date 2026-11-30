@@ -248,7 +248,9 @@ internal fun SearchContentArea(
     // A keyboard-open search can already contain text. Keep the downward
     // overscroll active in that state so the configured close-keyboard action
     // still receives the gesture before the notification panel does.
-    val launcherOverscrollDownEnabled = keyboardGesturesEnabled
+    // Unlike swipe up, swipe down doesn't compete with scrolling: it only sees the pull left over
+    // once the content is at its top, so it stays on for a Home taller than the screen.
+    val launcherOverscrollDownEnabled = true
     val bottomOneHandedOverscrollEnabled =
         state.bottomSearchBarEnabled && useOneHandedMode && alignResultsToBottom
     val bottomOneHandedOverscrollConnection = rememberSearchContentOverscrollConnection(
@@ -258,6 +260,10 @@ internal fun SearchContentArea(
         onBottomOneHandedOverscrollUp = onBottomOneHandedOverscrollUp,
         onLauncherOverscrollUp = onLauncherOverscrollUp,
         onLauncherOverscrollDown = onLauncherOverscrollDown,
+        // One-handed mode scrolls in reverse, so its visual top is the end of the scroll range.
+        isAtVisualTop = {
+            if (alignResultsToBottom) scrollState.value >= scrollState.maxValue else scrollState.value <= 0
+        },
     )
     var searchHistorySelectedTab by rememberSaveable { mutableStateOf(SearchHistoryTab.SEARCHES) }
     val canSwitchSearchHistoryTabs =

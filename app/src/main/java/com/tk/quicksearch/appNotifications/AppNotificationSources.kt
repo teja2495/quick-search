@@ -114,9 +114,7 @@ internal fun AppNotificationRecentMatches(filters: AppNotificationFilters) {
         recent
             .asSequence()
             .takeWhile { it.postTime >= since }
-            .filter {
-                AppNotificationSamples.isSample(it.key) || filters.matchesLowercased(it.packageName, it.lowercasedSearchText)
-            }
+            .filter { filters.matchesLowercased(it.packageName, it.lowercasedSearchText) }
             .take(MAX_RECENT_MATCHES)
             .toList()
     }

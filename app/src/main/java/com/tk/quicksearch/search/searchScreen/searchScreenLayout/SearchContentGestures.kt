@@ -49,6 +49,12 @@ internal fun rememberSearchContentOverscrollConnection(
     onBottomOneHandedOverscrollUp: () -> Unit,
     onLauncherOverscrollUp: () -> Unit,
     onLauncherOverscrollDown: () -> Unit,
+    /**
+     * Whether the content sits at its visual top (no more room to scroll toward the top edge).
+     * Swipe down only runs for drags that start there, so pulling a long Home back to the top
+     * doesn't fire it partway through the same drag.
+     */
+    isAtVisualTop: () -> Boolean = { true },
 ): NestedScrollConnection {
     val oneHandedUpEnabled by rememberUpdatedState(bottomOneHandedOverscrollEnabled)
     val upEnabled by rememberUpdatedState(launcherOverscrollUpEnabled)
@@ -56,6 +62,7 @@ internal fun rememberSearchContentOverscrollConnection(
     val onOneHandedUp by rememberUpdatedState(onBottomOneHandedOverscrollUp)
     val onUp by rememberUpdatedState(onLauncherOverscrollUp)
     val onDown by rememberUpdatedState(onLauncherOverscrollDown)
+    val atVisualTop by rememberUpdatedState(isAtVisualTop)
     // One connection for the screen's lifetime, so the per-drag flag survives recomposition
     // (the callbacks are recreated on every one).
     return remember {
@@ -63,6 +70,19 @@ internal fun rememberSearchContentOverscrollConnection(
             // A drag delivers a scroll event every frame; run the action once per drag, not
             // on every frame that moves past the threshold.
             var handledThisDrag = false
+            var dragInProgress = false
+            var dragStartedAtTop = false
+
+            override fun onPreScroll(
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                if (source == NestedScrollSource.UserInput && !dragInProgress) {
+                    dragInProgress = true
+                    dragStartedAtTop = atVisualTop()
+                }
+                return Offset.Zero
+            }
 
             override fun onPostScroll(
                 consumed: Offset,
@@ -76,7 +96,7 @@ internal fun rememberSearchContentOverscrollConnection(
                         if (upEnabled) onUp()
                         if (oneHandedUpEnabled || upEnabled) handledThisDrag = true
                     }
-                    available.y > OVERSCROLL_FOCUS_THRESHOLD_PX && downEnabled -> {
+                    available.y > OVERSCROLL_FOCUS_THRESHOLD_PX && downEnabled && dragStartedAtTop -> {
                         onDown()
                         handledThisDrag = true
                     }
@@ -87,6 +107,7 @@ internal fun rememberSearchContentOverscrollConnection(
             // Called when the finger lifts, ending the drag.
             override suspend fun onPreFling(available: Velocity): Velocity {
                 handledThisDrag = false
+                dragInProgress = false
                 return Velocity.Zero
             }
         }

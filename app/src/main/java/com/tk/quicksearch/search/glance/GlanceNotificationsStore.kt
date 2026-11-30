@@ -20,7 +20,6 @@ import android.widget.RemoteViews
 import android.widget.TextView
 import com.tk.quicksearch.appNotifications.AppNotification
 import com.tk.quicksearch.appNotifications.AppNotificationFilters
-import com.tk.quicksearch.appNotifications.AppNotificationSamples
 import com.tk.quicksearch.appNotifications.AppNotifications
 import com.tk.quicksearch.appNotifications.AppNotificationsConfig
 import com.tk.quicksearch.appNotifications.AppNotificationsSettings
@@ -107,7 +106,7 @@ internal object GlanceNotificationsStore {
     private var coveredKeys = emptySet<String>()
     private val appNotificationsLock = Any()
 
-    /** The posted notifications App notifications could show, before samples are added. Guarded by [appNotificationsLock]. */
+    /** The posted notifications App notifications could show. Guarded by [appNotificationsLock]. */
     private var postedCandidates = emptyList<AppNotification>()
 
     /** Timers read from custom chronometer views, by notification key, reused until the notification changes. */
@@ -136,36 +135,23 @@ internal object GlanceNotificationsStore {
 
     /** The notifications [filters] matches, newest first, for an At a Glance widget with its own apps and keywords. */
     fun appNotificationsMatching(filters: AppNotificationFilters): List<AppNotification> =
-        AppNotificationSamples.current +
-            AppNotifications.select(
-                synchronized(appNotificationsLock) { postedCandidates },
-                emptySet(),
-                AppNotificationsConfig(enabled = true, filters),
-            )
+        AppNotifications.select(
+            synchronized(appNotificationsLock) { postedCandidates },
+            emptySet(),
+            AppNotificationsConfig(enabled = true, filters),
+        )
 
-    /** A notification App notifications could show, posted or a sample, by key. */
+    /** A notification App notifications could show, by key. */
     fun appNotification(key: String?): AppNotification? =
         key?.let { appNotificationCandidatesState.value.firstOrNull { it.key == key } }
 
     /**
-     * Publishes the posted candidates plus the debug samples, which show whatever the apps and
-     * keywords. Null [config] keeps the current matches when the settings haven't been read yet.
+     * Publishes the posted candidates and the ones the settings match. Null [config] keeps the
+     * current matches when the settings haven't been read yet.
      */
     private fun publishAppNotifications(config: AppNotificationsConfig?) {
-        val samples = AppNotificationSamples.current
-        appNotificationCandidatesState.value = samples + postedCandidates
-        val matches =
-            if (config != null) {
-                AppNotifications.select(postedCandidates, emptySet(), config)
-            } else {
-                appNotificationsState.value.filterNot { AppNotificationSamples.isSample(it.key) }
-            }
-        appNotificationsState.value = samples + matches
-    }
-
-    /** Shows the debug samples' latest state, from any thread. */
-    fun refreshSamples() {
-        synchronized(appNotificationsLock) { publishAppNotifications(AppNotificationsSettings.config.value) }
+        appNotificationCandidatesState.value = postedCandidates
+        if (config != null) appNotificationsState.value = AppNotifications.select(postedCandidates, emptySet(), config)
     }
 
     // The listener updates from its rescan thread while dismissals come from the UI, so everything
@@ -275,7 +261,6 @@ internal object GlanceNotificationsStore {
      */
     @Synchronized
     fun dismissAppNotification(notification: AppNotification) {
-        if (AppNotificationSamples.isSample(notification.key)) return AppNotificationSamples.remove(notification.key)
         NotificationDotsListenerService.cancelNotification(notification.key)
         synchronized(appNotificationsLock) {
             AppNotifications.dismiss(notification)

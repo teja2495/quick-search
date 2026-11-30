@@ -201,7 +201,7 @@ internal fun rememberAtAGlanceItems(
             appNotifications?.let { glance ->
                 glance.visible.map { notification ->
                     AtAGlanceItem(key = "app-notification-${notification.key}") {
-                        AppNotificationRow(notification, glance.nowMillis)
+                        AppNotificationRow(notification)
                     }
                 } +
                     listOfNotNull(

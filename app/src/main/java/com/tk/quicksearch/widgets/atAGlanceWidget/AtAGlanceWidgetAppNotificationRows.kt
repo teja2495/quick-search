@@ -1,6 +1,5 @@
 package com.tk.quicksearch.widgets.atAGlanceWidget
 
-import com.tk.quicksearch.appNotifications.AppNotificationSamples
 import com.tk.quicksearch.appNotifications.AppNotificationsSettings
 import com.tk.quicksearch.search.data.preferences.GlanceItem
 import com.tk.quicksearch.search.glance.GlanceNotificationsStore
@@ -11,9 +10,7 @@ import com.tk.quicksearch.search.glance.GlanceNotificationsStore
  * The notification's own buttons sit below its text; a reply button opens a reply sheet.
  */
 internal fun AtAGlanceWidgetRowLoader.appNotificationRows(): List<AtAGlanceWidgetRow> {
-    // Debug samples show without notification access.
-    val hasSamples = AppNotificationSamples.current.isNotEmpty()
-    if ((!hasNotificationAccess && !hasSamples) || !items.isShown(GlanceItem.APP_NOTIFICATIONS)) return emptyList()
+    if (!hasNotificationAccess || !items.isShown(GlanceItem.APP_NOTIFICATIONS)) return emptyList()
     val filters =
         appNotificationFilters
             ?: (AppNotificationsSettings.config.value ?: AppNotificationsSettings.load(context)).filters
