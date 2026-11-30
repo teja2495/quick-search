@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberAnimate
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -85,6 +86,13 @@ private class RetainedAtAGlanceItems {
 /** At a Glance appears with the same fade as other Home content, at its final height. */
 private val GlanceEnterTransition =
     fadeIn(tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedEasing))
+
+/** A row that arrives while the card is on screen grows open from the top while fading in. */
+private val GlanceRowEnterTransition =
+    expandVertically(
+        animationSpec = tween(durationMillis = AppMotion.DurationMedium, easing = AppMotion.EmphasizedEasing),
+        expandFrom = Alignment.Top,
+    ) + GlanceEnterTransition
 
 private const val AT_A_GLANCE_CARD_APPEARED_KEY = "at-a-glance-card"
 private const val AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX = "at-a-glance-row-"
@@ -290,7 +298,7 @@ internal fun AtAGlanceRows(
             key(row.key) {
                 AnimatedVisibility(
                     visibleState = row.visibility,
-                    enter = GlanceEnterTransition,
+                    enter = GlanceRowEnterTransition,
                     exit = HomeRowExitTransition,
                 ) {
                     Column {

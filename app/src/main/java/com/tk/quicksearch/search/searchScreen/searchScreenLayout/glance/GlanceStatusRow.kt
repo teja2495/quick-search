@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.HorizontalAlignmentLine
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import kotlin.math.roundToInt
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -73,6 +74,20 @@ private val TitleFirstLineCenter = HorizontalAlignmentLine(::minOf)
 
 /** Lines a top-corner button's middle up with [TitleFirstLineCenter]. */
 private fun RowScope.alignedWithTitle(): Modifier = Modifier.alignBy { it.measuredHeight / 2 }
+
+/**
+ * Lays a button out at its visual [height] (and [width], when given) and centers its larger touch
+ * target over that slot, so the 48dp target doesn't push the title line or the row taller.
+ */
+internal fun Modifier.glanceCompactSlot(height: Dp, width: Dp? = null): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
+        val slotWidth = width?.roundToPx() ?: placeable.width
+        val slotHeight = height.roundToPx()
+        layout(slotWidth, slotHeight) {
+            placeable.place((slotWidth - placeable.width) / 2, (slotHeight - placeable.height) / 2)
+        }
+    }
 
 /** Same height as a search history row, so the home cards line up. */
 private val GlanceRowMinHeight = (QUERY_ROW_ICON_SIZE + QUERY_ROW_VERTICAL_PADDING * 2).dp
@@ -120,7 +135,7 @@ internal fun glanceNeutralPillColors() =
  * The common At a Glance row layout, matching [LowBatteryRow]: a 24dp icon, a title with an
  * optional subtitle and extra content below it, an optional value pill, and an optional [trailing]
  * action or dismiss button outside the row's tap target, centered or, with [dismissAtTop], in the
- * top right corner. [pillWidthText] is the widest value the
+ * top right corner; [titleTrailing] sits right after the title text. [pillWidthText] is the widest value the
  * pill can show; the pill always reserves its width, so a changing value doesn't shift the row.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -151,6 +166,8 @@ internal fun GlanceStatusRow(
     dismissAtTop: Boolean = false,
     belowText: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    /** A small control right after the title text, such as a notification's expand chevron. */
+    titleTrailing: (@Composable () -> Unit)? = null,
     iconSize: Dp = DesignTokens.IconSize,
     /**
      * Content below the whole row and outside its tap target, lined up with the text, such as a
@@ -227,25 +244,36 @@ internal fun GlanceStatusRow(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Text(
-                        text = title,
-                        style = titleStyle,
-                        color = titleColor,
-                        maxLines = titleMaxLines,
-                        overflow = TextOverflow.Ellipsis,
-                        onTextLayout = { layout ->
-                            titleLineCenter[0] = ((layout.getLineTop(0) + layout.getLineBottom(0)) / 2).roundToInt()
-                        },
-                        modifier =
-                            Modifier.layout { measurable, constraints ->
-                                val placeable = measurable.measure(constraints)
-                                layout(
-                                    placeable.width,
-                                    placeable.height,
-                                    mapOf(TitleFirstLineCenter to titleLineCenter[0]),
-                                ) { placeable.place(0, 0) }
+                    val titleText: @Composable (Modifier) -> Unit = { textModifier ->
+                        Text(
+                            text = title,
+                            style = titleStyle,
+                            color = titleColor,
+                            maxLines = titleMaxLines,
+                            overflow = TextOverflow.Ellipsis,
+                            onTextLayout = { layout ->
+                                titleLineCenter[0] = ((layout.getLineTop(0) + layout.getLineBottom(0)) / 2).roundToInt()
                             },
-                    )
+                            modifier =
+                                textModifier.layout { measurable, constraints ->
+                                    val placeable = measurable.measure(constraints)
+                                    layout(
+                                        placeable.width,
+                                        placeable.height,
+                                        mapOf(TitleFirstLineCenter to titleLineCenter[0]),
+                                    ) { placeable.place(0, 0) }
+                                },
+                        )
+                    }
+                    if (titleTrailing == null) {
+                        titleText(Modifier)
+                    } else {
+                        // The control sits right after the title, centered on its first line.
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall)) {
+                            titleText(Modifier.weight(1f, fill = false).alignBy(TitleFirstLineCenter))
+                            Box(modifier = alignedWithTitle()) { titleTrailing() }
+                        }
+                    }
                     if (subtitle != null) {
                         Text(
                             text = subtitle,
@@ -319,7 +347,8 @@ internal fun GlanceStatusRow(
                     onClick = onDismiss,
                     tooltip = stringResource(R.string.common_close),
                     modifier = Modifier.size(GlanceDismissButtonSize),
-                    anchorModifier = if (dismissAtTop) alignedWithTitle() else Modifier,
+                    anchorModifier =
+                        if (dismissAtTop) alignedWithTitle().glanceCompactSlot(GlanceDismissButtonSize) else Modifier,
                 ) {
                     Icon(
                         imageVector = MaterialSymbols.Close,

@@ -7,12 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +30,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
@@ -43,7 +41,9 @@ import com.tk.quicksearch.search.glance.GlanceNotificationsStore
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
 import com.tk.quicksearch.shared.ui.components.AppDrawerHeader
 import com.tk.quicksearch.shared.ui.components.AppMessages
-import com.tk.quicksearch.shared.ui.components.AppTextButton
+import com.tk.quicksearch.shared.ui.components.AppIconButton
+import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -85,9 +85,10 @@ internal fun AppNotificationActionsFooter(
 }
 
 /**
- * Replying to one notification: a sheet with the notification's app, title and messages, then
- * [AppNotificationReplyComposer] above the keyboard. Used from Home, Recent matches and the
- * widget's reply activity. It closes after sending, or when the notification goes away.
+ * Replying to one notification: a sheet titled Reply, the notification as a quoted card (app icon,
+ * title and latest messages), then [AppNotificationReplyComposer] above the keyboard. Used from
+ * Home, Recent matches and the widget's reply activity. It closes after sending, or when the
+ * notification goes away.
  */
 @Composable
 internal fun AppNotificationReplySheet(
@@ -106,7 +107,6 @@ internal fun AppNotificationReplySheet(
             ?: return
     AppBottomSheet(onDismissRequest = onClose) { dismiss ->
         LaunchedEffect(live == null) { if (live == null) dismiss() }
-        val appLabel = rememberAppLabel(notification.packageName)
         Column(
             modifier =
                 Modifier
@@ -115,40 +115,65 @@ internal fun AppNotificationReplySheet(
                     .padding(bottom = DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
         ) {
-            AppDrawerHeader(
-                onClose = dismiss,
-                leadingContent = {
-                    Box(modifier = Modifier.size(DesignTokens.IconSize), contentAlignment = Alignment.Center) {
-                        NotificationAppIcon(notification.packageName)
-                    }
-                },
-            ) {
+            AppDrawerHeader(onClose = dismiss) {
                 Text(
-                    text = notification.title ?: appLabel,
+                    text = action.title,
                     style = MaterialTheme.typography.titleLarge,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            notification.text?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = REPLY_SHEET_TEXT_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            QuotedNotificationCard(notification)
             AppNotificationReplyComposer(notificationKey = key, action = action, onSent = dismiss)
         }
     }
 }
 
+/** The notification being replied to, as a tile: the app's icon beside its title and messages. */
+@Composable
+private fun QuotedNotificationCard(notification: AppNotification) {
+    val appLabel = rememberAppLabel(notification.packageName)
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(AppShapes.large)
+                .background(AppColors.DrawerTileBackground)
+                .padding(DesignTokens.SpacingLarge),
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+    ) {
+        Box(modifier = Modifier.size(DesignTokens.IconSize), contentAlignment = Alignment.Center) {
+            NotificationAppIcon(notification.packageName)
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+        ) {
+            Text(
+                text = notification.title ?: appLabel,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            notification.text?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = REPLY_SHEET_TEXT_LINES,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
 /**
- * The shade's reply bar in the app's colors: the app's suggested answers as pill buttons (sent on
- * a tap), then a tonal accent bar with a borderless field and a Send button, when the app takes
- * free text. The field takes focus, and the keyboard, when it opens. [onSent] runs once the app
- * has taken the reply.
+ * The reply box: the app's suggested answers as pill buttons (sent on a tap), then, when the app
+ * takes free text, a tonal accent box with a borderless field, one line tall until the reply
+ * wraps, and a round filled send button at its bottom end. The field takes focus, and the keyboard, when it opens. [onSent]
+ * runs once the app has taken the reply.
  */
 @Composable
 internal fun AppNotificationReplyComposer(
@@ -188,15 +213,21 @@ internal fun AppNotificationReplyComposer(
         }
         if (reply.allowsFreeText) {
             val textStyle = MaterialTheme.typography.bodyLarge
+            val sendLabel = stringResource(R.string.app_notification_send_reply)
+            // One line tall to start, growing as the reply wraps; the send button stays at the bottom.
             Row(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = DesignTokens.MinTouchTarget)
-                        .clip(AppShapes.extraLarge)
+                        .clip(AppShapes.large)
                         .background(AppColors.AccentTintTonal)
-                        .padding(start = DesignTokens.SpacingLarge, end = DesignTokens.SpacingXSmall),
-                verticalAlignment = Alignment.CenterVertically,
+                        .padding(
+                            start = DesignTokens.SpacingLarge,
+                            end = DesignTokens.SpacingXSmall,
+                            top = DesignTokens.SpacingXSmall,
+                            bottom = DesignTokens.SpacingXSmall,
+                        ),
+                verticalAlignment = Alignment.Bottom,
             ) {
                 BasicTextField(
                     value = text,
@@ -204,19 +235,16 @@ internal fun AppNotificationReplyComposer(
                     modifier =
                         Modifier
                             .weight(1f)
+                            .padding(end = DesignTokens.SpacingSmall)
+                            // Centers a single line on the 48dp send button beside it.
                             .padding(vertical = DesignTokens.SpacingMedium)
                             .focusRequester(focusRequester),
                     textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
                     cursorBrush = SolidColor(AppColors.Accent),
                     maxLines = REPLY_MAX_LINES,
-                    keyboardOptions =
-                        KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Sentences,
-                            imeAction = ImeAction.Send,
-                        ),
-                    keyboardActions = KeyboardActions(onSend = { send(text, false) }),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     decorationBox = { field ->
-                        Box(contentAlignment = Alignment.CenterStart) {
+                        Box {
                             if (text.isEmpty()) {
                                 Text(
                                     text = reply.label ?: stringResource(R.string.app_notification_reply_hint),
@@ -230,8 +258,13 @@ internal fun AppNotificationReplyComposer(
                         }
                     },
                 )
-                AppTextButton(onClick = { send(text, false) }, enabled = text.isNotBlank()) {
-                    Text(stringResource(R.string.dialog_send))
+                AppIconButton(
+                    onClick = { send(text, false) },
+                    tooltip = sendLabel,
+                    enabled = text.isNotBlank(),
+                    style = AppIconButtonStyle.Filled,
+                ) {
+                    Icon(imageVector = MaterialSymbols.ArrowUpward, contentDescription = sendLabel)
                 }
             }
             LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
@@ -239,5 +272,5 @@ internal fun AppNotificationReplyComposer(
     }
 }
 
-private const val REPLY_MAX_LINES = 4
+private const val REPLY_MAX_LINES = 6
 private const val REPLY_SHEET_TEXT_LINES = 6
