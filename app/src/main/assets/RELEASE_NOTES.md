@@ -5,5 +5,4 @@
 - Auto-Backup: Automatically back up your settings to a folder on your device
 - Updated All Apps drawer with sorting & batch-uninstall options
 - Option to enable full app names in results
-- Organized settings
-- Bug fixes
+- Organized settings and fixed a few bugs

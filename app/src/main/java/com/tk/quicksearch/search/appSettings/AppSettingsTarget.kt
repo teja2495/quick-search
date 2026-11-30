@@ -52,5 +52,4 @@ enum class AppSettingsRouteAction : AppSettingsTarget {
     EXPORT_SETTINGS,
     IMPORT_SETTINGS,
     APP_LANGUAGE,
-    RELEASE_NOTES,
 }

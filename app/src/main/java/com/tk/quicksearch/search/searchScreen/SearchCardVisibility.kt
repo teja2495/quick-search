@@ -92,8 +92,11 @@ internal fun searchCardVisibility(
                     if (isWorldClockAliasMode) {
                         true
                     } else {
+                        // "<place> time" may be no place ("screen time"), so it doesn't claim
+                        // Enter or hide the top result before its card has found the place.
                         trimmedQuery.isNotBlank() &&
-                                WorldClockIntentParser.parseConfirmed(trimmedQuery) != null
+                                WorldClockIntentParser.parseConfirmed(trimmedQuery)
+                                        ?.exactPlaceOnly == false
                     }
     val confirmedWeatherQuery =
             if (isWeatherAliasMode) {

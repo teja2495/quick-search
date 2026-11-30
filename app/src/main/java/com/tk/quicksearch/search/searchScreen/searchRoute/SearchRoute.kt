@@ -87,7 +87,7 @@ fun SearchRoute(
     onOpenAiSearchConfigure: () -> Unit = {},
     onOpenToolsSettings: () -> Unit = {},
     onOpenCustomToolSettings: (String) -> Unit = {},
-    onOpenReleaseNotesFeatures: () -> Unit = {},
+    onOpenReleaseNotesPage: (SettingsDetailType) -> Unit = {},
     onOpenAppSettingDestination: (AppSettingsTarget.Host) -> Unit = {},
     onOpenNotesDetail: (Long?) -> Unit = {},
     onOpenNotificationHistory: () -> Unit = {},
@@ -633,9 +633,9 @@ fun SearchRoute(
             onDirectDialChoiceSelected = viewModel::onDirectDialChoiceSelected,
             onDismissDirectDialChoice = viewModel::dismissDirectDialChoice,
             onReleaseNotesAcknowledged = viewModel::acknowledgeReleaseNotes,
-            onReleaseNotesViewAllFeatures = {
+            onReleaseNotesOpenPage = { page ->
                 viewModel.acknowledgeReleaseNotes()
-                onOpenReleaseNotesFeatures()
+                onOpenReleaseNotesPage(page)
             },
             onAccessibilityPermissionDisclaimerDismissed =
                 viewModel::dismissAccessibilityPermissionDisclaimer,

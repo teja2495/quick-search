@@ -29,13 +29,27 @@ class WorldClockHandler {
         return resolve(confirmed, zones) == null
     }
 
+    /** True only when the places are loaded and one matches; false while still unknown. */
+    fun isKnownPlace(confirmed: ConfirmedWorldClockQuery): Boolean {
+        val zones = WorldClockZones.allIfLoaded() ?: return false
+        return resolve(confirmed, zones) != null
+    }
+
     private fun resolve(
         confirmed: ConfirmedWorldClockQuery,
         zones: List<WorldClockZone>,
     ): WorldClockPlace? {
         val query = confirmed.timeExpression.replace(placePunctuation, " ").trim()
         if (query.isEmpty()) return null
-        val results = WorldClockZoneSearch.search(query, zones)
+        val results =
+            WorldClockZoneSearch.search(query, zones).let { matches ->
+                if (confirmed.exactPlaceOnly) {
+                    val normalized = WorldClockZones.normalize(query)
+                    matches.filter { normalized in it.searchTerms }
+                } else {
+                    matches
+                }
+            }
         val zone = pickZone(query, results) ?: return null
         val city = WorldClockZoneSearch.matchedCity(query, zone) ?: zone.city
         return WorldClockPlace(

@@ -1089,8 +1089,6 @@ www.google.com/search?q={{query}}</string>
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
 
-    <string name="release_notes_action_all_features">Alle functies</string>
-    <string name="release_notes_action_more">Oudere versies bekijken</string>
     <string name="release_notes_previous_versions">Vorige versies</string>
     <string name="release_notes_previous_versions_unavailable">Kan vorige versies niet laden</string>
     <string name="release_notes_action_got_it">Begrepen</string>

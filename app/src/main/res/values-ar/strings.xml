@@ -1106,8 +1106,6 @@
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
-    <string name="release_notes_action_all_features">كل الميزات</string>
-    <string name="release_notes_action_more">عرض الإصدارات الأقدم</string>
     <string name="release_notes_previous_versions">الإصدارات السابقة</string>
     <string name="release_notes_previous_versions_unavailable">تعذّر تحميل الإصدارات السابقة</string>
     <string name="release_notes_action_got_it">حسناً</string>

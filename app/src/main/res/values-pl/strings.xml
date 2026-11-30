@@ -1088,8 +1088,6 @@ www.google.com/search?q={{query}}</string>
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
-    <string name="release_notes_action_all_features">Wszystkie funkcje</string>
-    <string name="release_notes_action_more">Zobacz starsze wersje</string>
     <string name="release_notes_previous_versions">Poprzednie wersje</string>
     <string name="release_notes_previous_versions_unavailable">Nie udało się załadować poprzednich wersji</string>
     <string name="release_notes_action_got_it">Rozumiem</string>

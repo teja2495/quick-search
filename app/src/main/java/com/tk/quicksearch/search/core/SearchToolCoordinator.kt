@@ -282,7 +282,13 @@ internal class SearchToolCoordinator(
             return worldClockState.status != WorldClockStatus.Idle
         }
         val confirmed = confirmedWorldClockQuery(trimmedQuery) ?: return false
-        if (worldClockHandler.isUnknownPlace(confirmed)) return false
+        // "<place> time" is often no place at all ("screen time"), so it claims Enter only once
+        // the place is known; otherwise the query is searched as usual.
+        if (confirmed.exactPlaceOnly) {
+            if (!worldClockHandler.isKnownPlace(confirmed)) return false
+        } else if (worldClockHandler.isUnknownPlace(confirmed)) {
+            return false
+        }
         executeWorldClockLookup()
         return true
     }

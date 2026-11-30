@@ -1,14 +1,9 @@
 package com.tk.quicksearch.settings.appearanceSettings
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -35,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.verticalScrollbar
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.CUSTOM_APP_THEME_PALETTES
 import com.tk.quicksearch.shared.ui.theme.AppThemeColors
@@ -88,7 +84,12 @@ internal fun ThemePaletteDrawer(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(max = maxGridHeight)
-                        .verticalScrollbar(scrollState, thumbColor)
+                        .verticalScrollbar(
+                            scrollState,
+                            thumbColor = thumbColor,
+                            thumbWidth = ScrollbarThumbWidth,
+                            minThumbHeight = ScrollbarMinThumbHeight,
+                        )
                         .verticalScroll(scrollState)
                         .padding(end = ScrollbarGutter),
                 verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
@@ -219,26 +220,4 @@ internal fun themeOptionPreviewColors(
             AppThemeColors(theme = selectedTheme, isDarkMode = isDarkMode, intensity = intensity)
         amoledPreviewActive -> listOf(Color.Black, Color.Black)
         else -> AppThemeColors(theme = AppTheme.MONOCHROME, isDarkMode = isDarkMode, intensity = intensity)
-    }
-
-/** Always-visible scrollbar thumb at the end edge while the content overflows. */
-private fun Modifier.verticalScrollbar(
-    state: ScrollState,
-    color: Color,
-): Modifier =
-    drawWithContent {
-        drawContent()
-        val maxScroll = state.maxValue
-        if (maxScroll <= 0 || maxScroll == Int.MAX_VALUE) return@drawWithContent
-        val viewport = size.height
-        val thumbWidth = ScrollbarThumbWidth.toPx()
-        val thumbHeight =
-            (viewport * viewport / (viewport + maxScroll)).coerceAtLeast(ScrollbarMinThumbHeight.toPx())
-        val thumbTop = (viewport - thumbHeight) * state.value / maxScroll
-        drawRoundRect(
-            color = color,
-            topLeft = Offset(size.width - thumbWidth, thumbTop),
-            size = Size(thumbWidth, thumbHeight),
-            cornerRadius = CornerRadius(thumbWidth / 2),
-        )
     }

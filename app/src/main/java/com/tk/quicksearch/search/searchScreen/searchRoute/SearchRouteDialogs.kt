@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,7 +61,7 @@ internal fun SearchScreenDialogLogic(
     onContactActionTriggerClick: (ContactInfo, ContactCardAction, String) -> Unit,
     onDismissContactMethods: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
-    onReleaseNotesViewAllFeatures: () -> Unit,
+    onReleaseNotesOpenPage: (SettingsDetailType) -> Unit,
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit,
     onDismissNicknameDialog: () -> Unit,
     onDismissTriggerDialog: () -> Unit,
@@ -248,7 +249,7 @@ internal fun SearchScreenDialogLogic(
         onContactActionTriggerClick = onContactActionTriggerClick,
         onDismissContactMethods = onDismissContactMethods,
         onReleaseNotesAcknowledged = onReleaseNotesAcknowledged,
-        onReleaseNotesViewAllFeatures = onReleaseNotesViewAllFeatures,
+        onReleaseNotesOpenPage = onReleaseNotesOpenPage,
         onAccessibilityPermissionDisclaimerDismissed =
             onAccessibilityPermissionDisclaimerDismissed,
         onDismissNicknameDialog = onDismissNicknameDialog,

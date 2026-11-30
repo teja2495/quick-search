@@ -31,6 +31,7 @@ import androidx.compose.material3.Surface
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -70,6 +71,10 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
  * @param bottomPadding Space between the popup's content and its bottom edge.
  * @param animateSizeChanges Animate content-driven height changes while keeping the bottom anchored.
  * @param showCloseButton Whether the header shows a close button after the title.
+ * @param belowCardContent Optional content pinned below the content card, outside its scroll
+ *   area, so it stays visible however long the content is (e.g. action buttons).
+ * @param showContentScrollbar Show a subtle scrollbar beside the scrollable content while it
+ *   overflows, so it's clear there is more to read.
  * @param bottomOverlay Optional content drawn over the popup's bottom edge, clipped to its shape.
  * @param content Content rendered inside the scrollable card.
  */
@@ -82,6 +87,8 @@ fun AppBottomPopup(
     contentCardColor: Color = AppColors.getSettingsCardContainerColor(),
     leadingContent: (@Composable () -> Unit)? = null,
     aboveCardContent: (@Composable () -> Unit)? = null,
+    belowCardContent: (@Composable () -> Unit)? = null,
+    showContentScrollbar: Boolean = false,
     fixedTopContent: (@Composable () -> Unit)? = null,
     showFixedTopDivider: Boolean = true,
     maxInnerCardHeight: Dp? = null,
@@ -191,9 +198,29 @@ fun AppBottomPopup(
 
                         aboveCardContent?.invoke()
 
+                        val scrollState = rememberScrollState()
+                        val scrollbarThumbColor =
+                            MaterialTheme.colorScheme.primary.copy(alpha = AppColors.ContentHighAlpha)
+                        val scrollbarTrackColor =
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintLightAlpha)
                         Card(
                             modifier =
                                 Modifier.fillMaxWidth().weight(1f, fill = drawerHeight != null).then(
+                                    // Drawn outside the card's clip, in the popup's end padding.
+                                    if (fixedTopContent == null && contentScrollable && showContentScrollbar) {
+                                        Modifier.verticalScrollbar(
+                                            scrollState,
+                                            thumbColor = scrollbarThumbColor,
+                                            trackColor = scrollbarTrackColor,
+                                            trackWidth = PopupScrollbarTrackWidth,
+                                            thumbWidth = PopupScrollbarThumbWidth,
+                                            verticalInset = DesignTokens.SpacingSmall,
+                                            endInset = -(DesignTokens.ContentHorizontalPadding - PopupScrollbarEdgeGap),
+                                        )
+                                    } else {
+                                        Modifier
+                                    },
+                                ).then(
                                     when {
                                         drawerHeight != null -> Modifier
                                         innerCardHeight != null -> Modifier.height(innerCardHeight)
@@ -204,7 +231,6 @@ fun AppBottomPopup(
                             shape = AppShapes.large,
                         ) {
                             if (fixedTopContent == null) {
-                                val scrollState = rememberScrollState()
                                 Column(
                                     modifier =
                                             Modifier
@@ -271,6 +297,8 @@ fun AppBottomPopup(
                                 }
                             }
                         }
+
+                        belowCardContent?.invoke()
                     }
                     bottomOverlay?.invoke(this)
                 }
@@ -281,6 +309,10 @@ fun AppBottomPopup(
         }
     }
 }
+
+private val PopupScrollbarThumbWidth = 3.dp
+private val PopupScrollbarTrackWidth = 1.dp
+private val PopupScrollbarEdgeGap = DesignTokens.SpacingSmall
 
 /** Content drawn above every [AppBottomPopup], in the popup's own window. */
 val LocalPopupOverlayContent = staticCompositionLocalOf<(@Composable BoxScope.() -> Unit)?> { null }

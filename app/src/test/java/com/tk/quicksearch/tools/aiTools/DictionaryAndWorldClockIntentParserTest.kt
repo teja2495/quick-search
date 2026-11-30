@@ -28,9 +28,21 @@ class DictionaryAndWorldClockIntentParserTest {
     }
 
     @Test
-    fun worldClockRequiresTheTimeInPrefix() {
-        assertFalse(WorldClockIntentParser.isCandidate("tokyo time"))
+    fun worldClockAcceptsThePlaceBeforeTime() {
+        val india = WorldClockIntentParser.parseConfirmed("India time")
+        assertEquals("India", india?.timeExpression)
+        assertTrue(india?.exactPlaceOnly == true)
+        assertEquals("new york", WorldClockIntentParser.parseConfirmed(" new york  TIME ")?.timeExpression)
+        assertFalse(WorldClockIntentParser.parseConfirmed("time in tokyo")?.exactPlaceOnly ?: true)
+    }
+
+    @Test
+    fun worldClockIgnoresQueriesThatOnlyContainTime() {
         assertFalse(WorldClockIntentParser.isCandidate("overtime in office"))
+        assertFalse(WorldClockIntentParser.isCandidate("time"))
+        assertFalse(WorldClockIntentParser.isCandidate("timer"))
+        assertFalse(WorldClockIntentParser.isCandidate("me time"))
+        assertFalse(WorldClockIntentParser.isCandidate("tokyo times"))
         assertNull(WorldClockIntentParser.parseConfirmed("time in "))
     }
 }

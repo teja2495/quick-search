@@ -195,7 +195,6 @@ internal fun rememberRouteSettingActions(
                         onAppNotificationsCheckedChange(true)
                     }
                 }
-                AppSettingsRouteAction.RELEASE_NOTES -> viewModel.showReleaseNotes()
                 AppSettingsRouteAction.OPEN_EVENTS_IN -> onShowDefaultCalendarDialog()
             }
             null -> Unit

@@ -402,7 +402,6 @@ fun SettingsRoute(
         onNavigateToDetail = onNavigateToDetail,
         showReleaseNotesDialog = uiState.showReleaseNotesDialog,
         releaseNotesVersionName = uiState.releaseNotesVersionName,
-        onOpenReleaseNotes = viewModel::showReleaseNotes,
         onReleaseNotesAcknowledged = viewModel::acknowledgeReleaseNotes,
         showAccessibilityPermissionDisclaimer =
             uiState.showAccessibilityPermissionDisclaimer,

@@ -1048,8 +1048,6 @@
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
-    <string name="release_notes_action_all_features">Tutte le funzioni</string>
-    <string name="release_notes_action_more">Visualizza versioni precedenti</string>
     <string name="release_notes_previous_versions">Versioni precedenti</string>
     <string name="release_notes_previous_versions_unavailable">Impossibile caricare le versioni precedenti</string>
     <string name="release_notes_action_got_it">Capito</string>

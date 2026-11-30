@@ -231,6 +231,15 @@ enum class SettingsDetailType(
             descriptionRes = R.string.settings_all_quick_search_features_desc,
         ),
     ),
+    RELEASE_NOTES(
+        titleResId = R.string.settings_release_notes_title,
+        level = 1,
+        searchShortcut = SettingsPageSearchShortcut(
+            id = "app_settings_release_notes",
+            descriptionRes = R.string.settings_release_notes_desc,
+            keywords = listOf("what's new", "changelog", "update", "version"),
+        ),
+    ),
     OPEN_SOURCE_LICENSES(
         titleResId = R.string.settings_open_source_licenses_title,
         level = 1,

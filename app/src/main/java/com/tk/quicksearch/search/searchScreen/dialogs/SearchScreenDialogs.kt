@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.dialogs
 
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
@@ -39,7 +40,7 @@ internal fun SearchScreenDialogs(
     onContactActionTriggerClick: (ContactInfo, com.tk.quicksearch.search.contacts.models.ContactCardAction, String) -> Unit,
     onDismissContactMethods: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
-    onReleaseNotesViewAllFeatures: () -> Unit,
+    onReleaseNotesOpenPage: (SettingsDetailType) -> Unit,
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit,
     onDismissNicknameDialog: () -> Unit,
     onDismissTriggerDialog: () -> Unit,
@@ -109,7 +110,7 @@ internal fun SearchScreenDialogs(
         ReleaseNotesDrawer(
             versionName = state.releaseNotesVersionName,
             onAcknowledge = onReleaseNotesAcknowledged,
-            onViewAllFeatures = onReleaseNotesViewAllFeatures,
+            onOpenPage = onReleaseNotesOpenPage,
         )
     }
 

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
 import com.tk.quicksearch.onboarding.welcomeContentReveal
 import androidx.compose.foundation.background
@@ -182,7 +183,7 @@ fun SearchScreen(
     onDirectDialChoiceSelected: (DirectDialOption, Boolean) -> Unit,
     onDismissDirectDialChoice: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
-    onReleaseNotesViewAllFeatures: () -> Unit = {},
+    onReleaseNotesOpenPage: (SettingsDetailType) -> Unit = {},
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit = {},
     onWebSuggestionClick: (String) -> Unit = {},
     onContactActionHintDismissed: () -> Unit = {},
@@ -523,7 +524,7 @@ fun SearchScreen(
         },
         onDismissContactMethods = onDismissContactMethods,
         onReleaseNotesAcknowledged = onReleaseNotesAcknowledged,
-        onReleaseNotesViewAllFeatures = onReleaseNotesViewAllFeatures,
+        onReleaseNotesOpenPage = onReleaseNotesOpenPage,
         onAccessibilityPermissionDisclaimerDismissed =
             onAccessibilityPermissionDisclaimerDismissed,
         onDismissNicknameDialog = { stateResult.setNicknameDialogState(null) },

@@ -241,13 +241,7 @@ class AppSettingsRepository(
                 keywords = listOf("github", "code"),
             )
             addPageShortcut(SettingsDetailType.FEATURES_LIST)
-            addNavigation(
-                id = "app_settings_release_notes",
-                titleRes = R.string.settings_release_notes_title,
-                descriptionRes = R.string.settings_release_notes_desc,
-                destination = AppSettingsRouteAction.RELEASE_NOTES,
-                keywords = listOf("what's new", "changelog", "update", "version"),
-            )
+            addPageShortcut(SettingsDetailType.RELEASE_NOTES)
             addNavigation(
                 id = "app_settings_app_language",
                 titleRes = R.string.settings_app_language_title,

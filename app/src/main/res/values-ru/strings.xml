@@ -1077,8 +1077,6 @@
 <!-- ============================================================================
      Settings - Backup, Feedback &amp; About
      ============================================================================ -->
-<string name="release_notes_action_all_features">Все функции</string>
-<string name="release_notes_action_more">Посмотреть старые версии</string>
 <string name="release_notes_previous_versions">Предыдущие версии</string>
 <string name="release_notes_previous_versions_unavailable">Не удалось загрузить предыдущие версии</string>
 <string name="release_notes_action_got_it">Понятно</string>

@@ -1035,8 +1035,6 @@
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
-    <string name="release_notes_action_all_features">所有功能</string>
-    <string name="release_notes_action_more">查看旧版本</string>
     <string name="release_notes_previous_versions">历史版本</string>
     <string name="release_notes_previous_versions_unavailable">无法加载历史版本</string>
     <string name="release_notes_action_got_it">知道了</string>

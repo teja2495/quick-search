@@ -83,10 +83,6 @@ class ReleaseNotesHandler(
         showReleaseNotes(currentVersion)
     }
 
-    fun showReleaseNotes() {
-        getCurrentVersionName()?.let(::showReleaseNotes)
-    }
-
     private fun showReleaseNotes(versionName: String) {
         uiStateUpdater {
             it.copy(

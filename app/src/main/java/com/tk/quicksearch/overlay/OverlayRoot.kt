@@ -631,12 +631,11 @@ fun OverlayRoot(
                                                             )
                                                             handleClose()
                                                     },
-                                                    onOpenReleaseNotesFeatures = {
+                                                    onOpenReleaseNotesPage = { page ->
                                                             OverlayModeController.openMainActivity(
                                                                     context,
                                                                     openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsDetailType.FEATURES_LIST,
+                                                                    settingsDetailType = page,
                                                             )
                                                             handleClose()
                                                     },

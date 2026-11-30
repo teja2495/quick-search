@@ -75,7 +75,6 @@ fun SettingsScreen(
     onNavigateToDetail: (SettingsDetailType) -> Unit,
     showReleaseNotesDialog: Boolean,
     releaseNotesVersionName: String?,
-    onOpenReleaseNotes: () -> Unit,
     onReleaseNotesAcknowledged: () -> Unit,
     showAccessibilityPermissionDisclaimer: Boolean,
     onAccessibilityPermissionDisclaimerDismissed: () -> Unit,
@@ -355,7 +354,7 @@ fun SettingsScreen(
             }
 
             SettingsMoreOptions(
-                onOpenReleaseNotes = onOpenReleaseNotes,
+                onOpenReleaseNotes = { onNavigateToDetail(SettingsDetailType.RELEASE_NOTES) },
                 onOpenFeaturesList = { onNavigateToDetail(SettingsDetailType.FEATURES_LIST) },
                 onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
             )
@@ -371,9 +370,9 @@ fun SettingsScreen(
         ReleaseNotesDrawer(
             versionName = releaseNotesVersionName,
             onAcknowledge = onReleaseNotesAcknowledged,
-            onViewAllFeatures = {
+            onOpenPage = { page ->
                 onReleaseNotesAcknowledged()
-                onNavigateToDetail(SettingsDetailType.FEATURES_LIST)
+                onNavigateToDetail(page)
             },
         )
     }

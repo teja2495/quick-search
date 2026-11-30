@@ -662,8 +662,8 @@ private fun NavigationContent(
                                     CustomToolNavigationMemory.setPendingToolId(toolId)
                                     navigateToSettings(SettingsDetailType.CUSTOM_TOOL_EDITOR)
                                 },
-                                onOpenReleaseNotesFeatures = {
-                                    navigateToSettings(SettingsDetailType.FEATURES_LIST)
+                                onOpenReleaseNotesPage = { page ->
+                                    navigateToSettings(page)
                                 },
                                 onWelcomeAnimationCompleted = {
                                     viewModel.onSearchBarWelcomeAnimationCompleted()

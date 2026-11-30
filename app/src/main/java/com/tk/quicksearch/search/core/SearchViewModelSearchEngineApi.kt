@@ -33,7 +33,6 @@ internal interface SearchViewModelSearchEngineApi {
     fun dismissAccessibilityPermissionDisclaimer() =
         searchEngineApiDelegate.dismissAccessibilityPermissionDisclaimer()
 
-    fun showReleaseNotes() = searchEngineApiDelegate.showReleaseNotes()
 
     fun requestAiSearch(query: String) = searchEngineApiDelegate.requestAiSearch(query)
 
@@ -119,10 +118,6 @@ class SearchViewModelSearchEngineApiDelegate internal constructor(
 
     fun dismissAccessibilityPermissionDisclaimer() {
         releaseNotesHandler().dismissAccessibilityPermissionDisclaimer()
-    }
-
-    fun showReleaseNotes() {
-        releaseNotesHandler().showReleaseNotes()
     }
 
     fun requestAiSearch(query: String) = aiSearchHandler().requestAiSearch(query)
