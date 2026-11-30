@@ -1,6 +1,9 @@
-- Weather tool: New design, and it no longer needs an API key. Try "Weather in New York City"
+- Weather results got an updated design, and they no longer need an API key. Try "Weather in Chicago"
 - World Clock tool no longer needs an API key
 - Updated design for voice search
-- Custom number keyboard
-- Choose whether search engine results open in the in-app browser or your default browser
-- Choose what happens when you tap the World Clock widget
+- Choose whether search engines open in the in-app browser or your default browser
+- Auto-Backup: Automatically back up your settings to a folder on your device
+- Updated All Apps drawer with sorting & batch-uninstall options
+- Option to enable full app names in results
+- Organized settings
+- Bug fixes
