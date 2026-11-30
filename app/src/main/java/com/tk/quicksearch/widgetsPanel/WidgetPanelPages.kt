@@ -19,8 +19,14 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/** Page slides use the grid's layout motion, so a widget moved to the next page keeps pace with it. */
-private val WidgetPanelPageMotion = AppMotion.settle<Float>()
+/**
+ * Page slides use the grid's layout motion, so a widget moved to the next page keeps pace with it.
+ * The values are scroll pixels. With the default Float threshold (0.01) the spring runs on for a
+ * few hundred ms after the page looks settled, and while it runs the panel's scroll "catches" the
+ * next touch, swallowing a horizontal swipe to Search. Ending within half a pixel avoids that.
+ */
+private val WidgetPanelPageMotion = AppMotion.settle(visibilityThreshold = WIDGET_PANEL_PAGE_SETTLE_THRESHOLD_PX)
+private const val WIDGET_PANEL_PAGE_SETTLE_THRESHOLD_PX = 0.5f
 
 /** Drop zones at the panel's top and bottom edges while a widget is dragged. */
 internal enum class WidgetPanelPageZone { Previous, Next, NewPage }
