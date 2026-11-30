@@ -1071,7 +1071,7 @@
     <string name="settings_backup_export_option_api_keys">API కీలు</string>
     <string name="settings_backup_export_selection_title">డేటాను ఎగుమతి చేయి</string>
     <string name="auto_backup_schedule_title">ఆటో-బ్యాకప్ షెడ్యూల్ చేయండి</string>
-    <string name="auto_backup_configured_title">ఆటో-బ్యాకప్ సెట్ చేయబడింది</string>
+    <string name="auto_backup_title">ఆటో-బ్యాకప్</string>
     <string name="auto_backup_schedule_desc">డేటాను ఎగుమతి చేయి‌లో ఎంచుకున్న అంశాలను మీరు ఎంచుకున్న ఫోల్డర్‌కు బ్యాకప్ చేస్తుంది.</string>
     <string name="auto_backup_frequency_every_3_days">ప్రతి 3 రోజులకు</string>
     <string name="auto_backup_choose_folder">ఫోల్డర్ ఎంచుకోండి</string>

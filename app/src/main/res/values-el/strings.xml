@@ -1071,7 +1071,7 @@
     <string name="settings_backup_export_option_api_keys">Κλειδιά API</string>
     <string name="settings_backup_export_selection_title">Εξαγωγή δεδομένων</string>
     <string name="auto_backup_schedule_title">Προγραμματισμός αυτόματου αντιγράφου ασφαλείας</string>
-    <string name="auto_backup_configured_title">Η αυτόματη δημιουργία αντιγράφων ασφαλείας ρυθμίστηκε</string>
+    <string name="auto_backup_title">Αυτόματα αντίγραφα ασφαλείας</string>
     <string name="auto_backup_schedule_desc">Δημιουργεί αντίγραφο ασφαλείας των στοιχείων που έχουν επιλεγεί στην Εξαγωγή δεδομένων σε φάκελο της επιλογής σας.</string>
     <string name="auto_backup_frequency_every_3_days">Κάθε 3 ημέρες</string>
     <string name="auto_backup_choose_folder">Επιλογή φακέλου</string>

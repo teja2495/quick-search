@@ -1071,7 +1071,7 @@
     <string name="settings_backup_export_option_api_keys">API-Schlüssel</string>
     <string name="settings_backup_export_selection_title">Daten exportieren</string>
     <string name="auto_backup_schedule_title">Automatische Sicherung planen</string>
-    <string name="auto_backup_configured_title">Automatische Sicherung eingerichtet</string>
+    <string name="auto_backup_title">Automatische Sicherung</string>
     <string name="auto_backup_schedule_desc">Sichert die unter „Daten exportieren“ ausgewählten Elemente in einem Ordner deiner Wahl.</string>
     <string name="auto_backup_frequency_every_3_days">Alle 3 Tage</string>
     <string name="auto_backup_choose_folder">Ordner wählen</string>

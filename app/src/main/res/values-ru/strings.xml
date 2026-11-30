@@ -1099,7 +1099,7 @@
 <string name="settings_backup_export_option_api_keys">API-ключи</string>
 <string name="settings_backup_export_selection_title">Экспорт данных</string>
 <string name="auto_backup_schedule_title">Расписание автобэкапа</string>
-<string name="auto_backup_configured_title">Автоматическое резервное копирование настроено</string>
+<string name="auto_backup_title">Автоматическое резервное копирование</string>
 <string name="auto_backup_schedule_desc">Сохраняет отмеченные в «Экспорт данных» элементы в выбранную папку.</string>
 <string name="auto_backup_frequency_every_3_days">Каждые 3 дня</string>
 <string name="auto_backup_choose_folder">Выбрать папку</string>

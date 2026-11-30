@@ -1116,7 +1116,8 @@
     <string name="settings_backup_export_option_api_keys">API Keys</string>
     <string name="settings_backup_export_selection_title">Export Data</string>
     <string name="auto_backup_schedule_title">Schedule Auto-Backup</string>
-    <string name="auto_backup_configured_title">Auto-Backup Configured</string>
+    <string name="auto_backup_summary" translatable="false">%1$s · %2$s</string>
+    <string name="auto_backup_title">Auto-Backup</string>
     <string name="auto_backup_schedule_desc">Backs up the items checked in Export Data to a folder you pick.</string>
     <string name="auto_backup_frequency_every_3_days">Every 3 days</string>
     <string name="auto_backup_choose_folder">Choose folder</string>

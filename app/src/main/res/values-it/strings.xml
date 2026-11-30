@@ -1070,7 +1070,7 @@
     <string name="settings_backup_export_option_api_keys">Chiavi API</string>
     <string name="settings_backup_export_selection_title">Esporta dati</string>
     <string name="auto_backup_schedule_title">Pianifica backup automatico</string>
-    <string name="auto_backup_configured_title">Backup automatico configurato</string>
+    <string name="auto_backup_title">Backup automatico</string>
     <string name="auto_backup_schedule_desc">Esegue il backup degli elementi selezionati in Esporta dati in una cartella a tua scelta.</string>
     <string name="auto_backup_frequency_every_3_days">Ogni 3 giorni</string>
     <string name="auto_backup_choose_folder">Scegli cartella</string>

@@ -1071,7 +1071,7 @@
     <string name="settings_backup_export_option_api_keys">API keys</string>
     <string name="settings_backup_export_selection_title">डेटा एक्सपोर्ट करें</string>
     <string name="auto_backup_schedule_title">ऑटो-बैकअप शेड्यूल करें</string>
-    <string name="auto_backup_configured_title">ऑटो-बैकअप सेट है</string>
+    <string name="auto_backup_title">ऑटो-बैकअप</string>
     <string name="auto_backup_schedule_desc">डेटा एक्सपोर्ट करें में चुने गए आइटम का बैकअप आपके चुने फ़ोल्डर में लेता है।</string>
     <string name="auto_backup_frequency_every_3_days">हर 3 दिन</string>
     <string name="auto_backup_choose_folder">फ़ोल्डर चुनें</string>

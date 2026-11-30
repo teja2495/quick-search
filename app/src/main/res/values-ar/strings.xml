@@ -1128,7 +1128,7 @@
     <string name="settings_backup_export_option_api_keys">مفاتيح API</string>
     <string name="settings_backup_export_selection_title">تصدير البيانات</string>
     <string name="auto_backup_schedule_title">جدولة النسخ الاحتياطي التلقائي</string>
-    <string name="auto_backup_configured_title">تم إعداد النسخ الاحتياطي التلقائي</string>
+    <string name="auto_backup_title">النسخ الاحتياطي التلقائي</string>
     <string name="auto_backup_schedule_desc">ينسخ العناصر المحددة في تصدير البيانات احتياطيًا إلى مجلد تختاره.</string>
     <string name="auto_backup_frequency_every_3_days">كل 3 أيام</string>
     <string name="auto_backup_choose_folder">اختيار مجلد</string>

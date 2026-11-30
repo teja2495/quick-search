@@ -1072,7 +1072,7 @@
     <string name="settings_backup_export_option_api_keys">Kunci API</string>
     <string name="settings_backup_export_selection_title">Ekspor Data</string>
     <string name="auto_backup_schedule_title">Jadwalkan Pencadangan Otomatis</string>
-    <string name="auto_backup_configured_title">Pencadangan Otomatis Dikonfigurasi</string>
+    <string name="auto_backup_title">Pencadangan Otomatis</string>
     <string name="auto_backup_schedule_desc">Mencadangkan item yang dicentang di Ekspor Data ke folder pilihan Anda.</string>
     <string name="auto_backup_frequency_every_3_days">Setiap 3 hari</string>
     <string name="auto_backup_choose_folder">Pilih folder</string>

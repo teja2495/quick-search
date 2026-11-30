@@ -1070,7 +1070,7 @@
 <string name="settings_backup_export_option_api_keys">API anahtarları</string>
 <string name="settings_backup_export_selection_title">Verileri dışa aktar</string>
 <string name="auto_backup_schedule_title">Otomatik yedeklemeyi planla</string>
-<string name="auto_backup_configured_title">Otomatik Yedekleme Yapılandırıldı</string>
+<string name="auto_backup_title">Otomatik Yedekleme</string>
 <string name="auto_backup_schedule_desc">Verileri dışa aktar bölümünde işaretli öğeleri seçtiğiniz bir klasöre yedekler.</string>
 <string name="auto_backup_frequency_every_3_days">3 günde bir</string>
 <string name="auto_backup_choose_folder">Klasör seç</string>

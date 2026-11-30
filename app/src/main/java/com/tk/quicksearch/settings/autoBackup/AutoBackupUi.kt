@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -29,14 +27,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppButton
@@ -48,6 +44,7 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
+import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -104,23 +101,6 @@ fun AutoBackupStatusLine(state: AutoBackupState, modifier: Modifier = Modifier) 
     )
 }
 
-/** One detail of a scheduled auto-backup, such as its folder or frequency, after its [icon]. */
-@Composable
-private fun AutoBackupDetailLine(icon: ImageVector, text: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(DetailIconSize),
-        )
-        Text(text = text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
 /**
  * Readable path of the backup folder on device storage, like "Documents/Backups". Folders from
  * other providers, and a storage root, give the folder's display name.
@@ -137,62 +117,43 @@ private fun autoBackupFolderPath(folderUri: Uri, folderName: String): String {
     return documentId.substringAfter(':', "").trim('/').ifEmpty { folderName }
 }
 
-/** The Export Data drawer's tile that opens the schedule picker, or shows and clears the schedule. */
+/**
+ * The Export Data drawer's auto-backup row. The row opens the schedule picker; once a schedule is
+ * set, a trailing clear button turns it off.
+ */
 @Composable
 fun ScheduleAutoBackupTile(
     state: AutoBackupState?,
     onClick: () -> Unit,
     onClear: () -> Unit,
 ) {
+    val description =
+        if (state == null) {
+            stringResource(R.string.widget_icon_off)
+        } else {
+            stringResource(R.string.auto_backup_summary, stringResource(state.frequency.labelRes), state.folderPath())
+        }
     SegmentedGroup {
         SegmentedTile(index = 0, count = 1, onClick = onClick) {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = TileMinHeight)
-                        .padding(start = DesignTokens.SpacingLarge, end = DesignTokens.SpacingSmall)
-                        .padding(vertical = DesignTokens.SpacingLarge),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall / 2),
-                ) {
-                    Text(
-                        text =
-                            stringResource(
-                                if (state == null) R.string.auto_backup_schedule_title else R.string.auto_backup_configured_title,
-                            ),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+            SegmentedTileRow(
+                title = stringResource(R.string.auto_backup_title),
+                description = description,
+                leading = { TonalIconBadge(MaterialSymbols.History) },
+                trailing = {
                     if (state == null) {
-                        Text(
-                            text = stringResource(R.string.widget_icon_off),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        Icon(
+                            imageVector = MaterialSymbols.ChevronRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     } else {
-                        AutoBackupDetailLine(MaterialSymbols.Folder, state.folderPath())
-                        AutoBackupDetailLine(MaterialSymbols.Repeat, stringResource(state.frequency.labelRes))
+                        val clearLabel = stringResource(R.string.common_action_clear)
+                        AppIconButton(onClick = onClear, tooltip = clearLabel) {
+                            Icon(imageVector = MaterialSymbols.Close, contentDescription = clearLabel)
+                        }
                     }
-                }
-                if (state == null) {
-                    Icon(
-                        imageVector = MaterialSymbols.ChevronRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(end = DesignTokens.SpacingSmall),
-                    )
-                } else {
-                    val clearLabel = stringResource(R.string.common_action_clear)
-                    AppIconButton(onClick = onClear, tooltip = clearLabel) {
-                        Icon(imageVector = MaterialSymbols.Close, contentDescription = clearLabel)
-                    }
-                }
-            }
+                },
+            )
         }
     }
 }
@@ -285,5 +246,3 @@ fun AutoBackupScheduleDrawer(
 private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 private const val StatusIconId = "status_icon"
 private const val StatusIconEm = 1.15f
-private val DetailIconSize = 16.dp
-private val TileMinHeight = 72.dp

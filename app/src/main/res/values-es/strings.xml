@@ -1071,7 +1071,7 @@
     <string name="settings_backup_export_option_api_keys">Claves API</string>
     <string name="settings_backup_export_selection_title">Exportar datos</string>
     <string name="auto_backup_schedule_title">Programar copia de seguridad automática</string>
-    <string name="auto_backup_configured_title">Copia de seguridad automática configurada</string>
+    <string name="auto_backup_title">Copia de seguridad automática</string>
     <string name="auto_backup_schedule_desc">Guarda una copia de los elementos marcados en Exportar datos en la carpeta que elijas.</string>
     <string name="auto_backup_frequency_every_3_days">Cada 3 días</string>
     <string name="auto_backup_choose_folder">Elegir carpeta</string>
