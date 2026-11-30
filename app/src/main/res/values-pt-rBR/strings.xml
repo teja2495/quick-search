@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">Recentes</string>
     <string name="app_suggestions_tabs_dialog_message">Escolha quais guias de sugestões de apps aparecem na tela inicial.</string>
     <string name="app_suggestions_tabs_dialog_title">Guias de sugestões de apps</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Escolher guias</string>
     <string name="app_suggestions_toggle_desc">Mostrar ou ocultar apps sugeridos na tela inicial</string>
     <string name="app_suggestions_toggle_title">Sugestões de apps</string>
     <string name="show_all_apps_button_toggle_desc">Mostrar o botão \"Todos os aplicativos\" abaixo das sugestões de apps</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">Cores, borda, cantos etc.</string>
     <string name="settings_result_cards_card_desc">Raio dos cantos, transparência, desfoque etc.</string>
     <string name="settings_layout_card_desc">Estilo dos buscadores, layout compacto etc.</string>
+    <string name="settings_pinned_items_card_title">Itens fixados</string>
+    <string name="settings_pinned_items_card_desc">Combinar seções, ordem das seções etc.</string>
     <string name="settings_apps_card_desc">Tamanho dos ícones, colunas, pacote de ícones etc.</string>
     <string name="settings_search_options_card_desc">Sugestões de apps, histórico de pesquisa etc.</string>
     <string name="settings_more_options_apps_card_desc">Pontos de notificação, bloqueio de apps etc.</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">Acesse as configurações a qualquer momento deslizando para a esquerda ou pesquisando.</string>
     <string name="settings_mic_icon_title">Ícone de microfone</string>
     <string name="settings_mic_icon_desc">Inicie a pesquisa por voz pela barra de pesquisa.</string>
-    <string name="settings_search_bar_icons_title">Ícones da barra de pesquisa</string>
-    <string name="settings_search_bar_icons_desc">Escolha quais ícones aparecem na barra de pesquisa.</string>
+    <string name="settings_search_bar_buttons_title">Botões da barra de pesquisa</string>
+    <string name="settings_search_bar_buttons_desc">Escolha quais botões aparecem na barra de pesquisa.</string>
     <string name="settings_search_bar_icon_mic">Microfone</string>
     <string name="settings_icon_required_by_gesture_desc">Defina o gesto de Deslizar para a Esquerda como \"Abrir Configurações\" para desativar este ícone.</string>
     <string name="settings_icon_pack_empty">Nenhum pacote de ícones encontrado.</string>

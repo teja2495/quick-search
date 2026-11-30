@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">Zuletzt verwendet</string>
     <string name="app_suggestions_tabs_dialog_message">Wählen Sie aus, welche App-Vorschlagstabs auf dem Startbildschirm angezeigt werden.</string>
     <string name="app_suggestions_tabs_dialog_title">App-Vorschlagstabs</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Tabs auswählen</string>
     <string name="app_suggestions_toggle_desc">Vorgeschlagene Apps auf dem Startbildschirm ein- oder ausblenden</string>
     <string name="app_suggestions_toggle_title">App-Vorschläge</string>
     <string name="show_all_apps_button_toggle_desc">Schaltfläche \"Alle Apps\" unter App-Vorschlägen anzeigen</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">Farben, Rahmen, Ecken usw.</string>
     <string name="settings_result_cards_card_desc">Eckenradius, Transparenz, Unschärfe usw.</string>
     <string name="settings_layout_card_desc">Suchmaschinenstil, kompaktes Layout usw.</string>
+    <string name="settings_pinned_items_card_title">Angeheftete Elemente</string>
+    <string name="settings_pinned_items_card_desc">Bereiche zusammenfassen, Reihenfolge usw.</string>
     <string name="settings_apps_card_desc">Symbolgröße, Spalten, Symbolpaket usw.</string>
     <string name="settings_search_options_card_desc">App-Vorschläge, Suchverlauf usw.</string>
     <string name="settings_more_options_apps_card_desc">Benachrichtigungspunkte, App-Sperre usw.</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">Einstellungen jederzeit durch Wischen nach links oder per Suche aufrufen.</string>
     <string name="settings_mic_icon_title">Mikrofonsymbol</string>
     <string name="settings_mic_icon_desc">Sprachsuche direkt aus der Suchleiste starten.</string>
-    <string name="settings_search_bar_icons_title">Symbole in der Suchleiste</string>
-    <string name="settings_search_bar_icons_desc">Wähle, welche Symbole in der Suchleiste angezeigt werden.</string>
+    <string name="settings_search_bar_buttons_title">Schaltflächen in der Suchleiste</string>
+    <string name="settings_search_bar_buttons_desc">Wähle, welche Schaltflächen in der Suchleiste angezeigt werden.</string>
     <string name="settings_search_bar_icon_mic">Mikrofon</string>
     <string name="settings_icon_required_by_gesture_desc">Legen Sie die Geste \"Nach links wischen\" auf \"Einstellungen öffnen\" fest, um dieses Symbol auszublenden.</string>
     <string name="settings_icon_pack_empty">Keine Icon-Packs gefunden.</string>

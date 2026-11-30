@@ -285,7 +285,6 @@
 <string name="app_suggestions_tab_recent">Недавние</string>
 <string name="app_suggestions_tabs_dialog_message">Выберите, какие вкладки с подсказками приложений отображать на главном экране.</string>
 <string name="app_suggestions_tabs_dialog_title">Вкладки с подсказками приложений</string>
-<string name="app_suggestions_enabled_tabs_picker_hint">Выбрать вкладки</string>
 <string name="app_suggestions_toggle_desc">Показывать или скрывать рекомендуемые приложения на главном экране</string>
 <string name="app_suggestions_toggle_title">Подсказки приложений</string>
 <string name="show_all_apps_button_toggle_desc">Показывать кнопку \"Все приложения\" под подсказками приложений</string>
@@ -784,6 +783,8 @@
 <string name="settings_search_bar_card_desc">Цвета, рамка, углы и т. д.</string>
 <string name="settings_result_cards_card_desc">Скругление углов, прозрачность, размытие и т. д.</string>
 <string name="settings_layout_card_desc">Стиль поисковиков, компактный макет и т. д.</string>
+<string name="settings_pinned_items_card_title">Закреплённые элементы</string>
+<string name="settings_pinned_items_card_desc">Объединение разделов, порядок разделов и т. д.</string>
 <string name="settings_apps_card_desc">Размер значков, столбцы, набор значков и т. д.</string>
 <string name="settings_search_options_card_desc">Подсказки приложений, история поиска и т. д.</string>
 <string name="settings_more_options_apps_card_desc">Точки уведомлений, блокировка приложений и т. д.</string>
@@ -820,8 +821,8 @@
     <string name="settings_icon_off_desc">Вы всегда можете перейти в настройки свайпом влево или через поиск.</string>
     <string name="settings_mic_icon_title">Значок микрофона</string>
     <string name="settings_mic_icon_desc">Запускайте голосовой поиск из поисковой строки.</string>
-    <string name="settings_search_bar_icons_title">Значки поисковой строки</string>
-    <string name="settings_search_bar_icons_desc">Выберите, какие значки показывать в поисковой строке.</string>
+    <string name="settings_search_bar_buttons_title">Кнопки поисковой строки</string>
+    <string name="settings_search_bar_buttons_desc">Выберите, какие кнопки показывать в поисковой строке.</string>
     <string name="settings_search_bar_icon_mic">Микрофон</string>
     <string name="settings_icon_required_by_gesture_desc">Установите жест \"Смахивание влево\" на \"Открыть настройки\", чтобы скрыть этот значок.</string>
 <string name="settings_icon_pack_empty">Пакеты значков не найдены.</string>

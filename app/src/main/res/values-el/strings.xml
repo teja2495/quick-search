@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">Πρόσφατες</string>
     <string name="app_suggestions_tabs_dialog_message">Επιλέξτε ποιες καρτέλες προτάσεων εφαρμογών θα εμφανίζονται στην αρχική οθόνη.</string>
     <string name="app_suggestions_tabs_dialog_title">Καρτέλες προτάσεων εφαρμογών</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Επιλογή καρτελών</string>
     <string name="app_suggestions_toggle_desc">Εμφάνιση ή απόκρυψη προτεινόμενων εφαρμογών στην αρχική οθόνη</string>
     <string name="app_suggestions_toggle_title">Προτάσεις εφαρμογών</string>
     <string name="show_all_apps_button_toggle_desc">Εμφάνιση του κουμπιού \"Όλες οι εφαρμογές\" κάτω από τις προτάσεις εφαρμογών</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">Χρώματα, περίγραμμα, γωνίες κ.λπ.</string>
     <string name="settings_result_cards_card_desc">Ακτίνα γωνιών, διαφάνεια, θάμπωμα κ.λπ.</string>
     <string name="settings_layout_card_desc">Στυλ μηχανών αναζήτησης, συμπαγής διάταξη κ.λπ.</string>
+    <string name="settings_pinned_items_card_title">Καρφιτσωμένα στοιχεία</string>
+    <string name="settings_pinned_items_card_desc">Συνδυασμός ενοτήτων, σειρά ενοτήτων κ.λπ.</string>
     <string name="settings_apps_card_desc">Μέγεθος εικονιδίων, στήλες, πακέτο εικονιδίων κ.λπ.</string>
     <string name="settings_search_options_card_desc">Προτάσεις εφαρμογών, ιστορικό αναζήτησης κ.λπ.</string>
     <string name="settings_more_options_apps_card_desc">Κουκκίδες ειδοποιήσεων, κλείδωμα εφαρμογών κ.λπ.</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">Αποκτήστε πρόσβαση στις ρυθμίσεις ανά πάσα στιγμή κάνοντας σάρωση προς τα αριστερά ή μέσω αναζήτησης.</string>
     <string name="settings_mic_icon_title">Εικονίδιο μικροφώνου</string>
     <string name="settings_mic_icon_desc">Ξεκινήστε φωνητική αναζήτηση από τη γραμμή αναζήτησης.</string>
-    <string name="settings_search_bar_icons_title">Εικονίδια γραμμής αναζήτησης</string>
-    <string name="settings_search_bar_icons_desc">Επιλέξτε ποια εικονίδια εμφανίζονται στη γραμμή αναζήτησης.</string>
+    <string name="settings_search_bar_buttons_title">Κουμπιά γραμμής αναζήτησης</string>
+    <string name="settings_search_bar_buttons_desc">Επιλέξτε ποια κουμπιά εμφανίζονται στη γραμμή αναζήτησης.</string>
     <string name="settings_search_bar_icon_mic">Μικρόφωνο</string>
     <string name="settings_icon_required_by_gesture_desc">Ορίστε τη χειρονομία \"Σάρωση αριστερά\" σε \"Άνοιγμα ρυθμίσεων\" για να απενεργοποιήσετε αυτό το εικονίδιο.</string>
     <string name="settings_icon_pack_empty">Δεν βρέθηκαν πακέτα εικονιδίων.</string>

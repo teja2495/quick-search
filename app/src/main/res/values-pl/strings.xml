@@ -286,7 +286,6 @@
     <string name="app_suggestions_tab_recent">Ostatnie</string>
     <string name="app_suggestions_tabs_dialog_message">Wybierz karty sugestii aplikacji, które mają być widoczne na ekranie głównym.</string>
     <string name="app_suggestions_tabs_dialog_title">Karty sugestii aplikacji</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Wybierz karty</string>
     <string name="app_suggestions_toggle_desc">Pokaż lub ukryj sugerowane aplikacje na ekranie głównym</string>
     <string name="app_suggestions_toggle_title">Sugestie aplikacji</string>
     <string name="show_all_apps_button_toggle_desc">Pokaż przycisk Wszystkie aplikacje pod sugestiami aplikacji</string>
@@ -792,6 +791,8 @@
     <string name="settings_search_bar_card_desc">Kolory, obramowanie, narożniki itp.</string>
     <string name="settings_result_cards_card_desc">Zaokrąglenie narożników, przezroczystość, rozmycie itp.</string>
     <string name="settings_layout_card_desc">Styl wyszukiwarek, układ kompaktowy itp.</string>
+    <string name="settings_pinned_items_card_title">Przypięte elementy</string>
+    <string name="settings_pinned_items_card_desc">Łączenie sekcji, kolejność sekcji itp.</string>
     <string name="settings_apps_card_desc">Rozmiar ikon, kolumny, pakiet ikon itp.</string>
     <string name="settings_search_options_card_desc">Sugestie aplikacji, historia wyszukiwania itp.</string>
     <string name="settings_more_options_apps_card_desc">Kropki powiadomień, blokada aplikacji itp.</string>
@@ -828,8 +829,8 @@
     <string name="settings_icon_off_desc">Przejdź do ustawień w dowolnym momencie przesuwając w lewo lub przez wyszukiwanie.</string>
     <string name="settings_mic_icon_title">Ikona mikrofonu</string>
     <string name="settings_mic_icon_desc">Uruchamiaj wyszukiwanie głosowe z paska wyszukiwania.</string>
-    <string name="settings_search_bar_icons_title">Ikony paska wyszukiwania</string>
-    <string name="settings_search_bar_icons_desc">Wybierz ikony widoczne na pasku wyszukiwania.</string>
+    <string name="settings_search_bar_buttons_title">Przyciski paska wyszukiwania</string>
+    <string name="settings_search_bar_buttons_desc">Wybierz przyciski widoczne na pasku wyszukiwania.</string>
     <string name="settings_search_bar_icon_mic">Mikrofon</string>
     <string name="settings_icon_required_by_gesture_desc">Ustaw gest przesunięcia w lewo na Otwórz ustawienia, aby wyłączyć tę ikonę.</string>
     <string name="settings_icon_pack_empty">Nie znaleziono pakietów ikon.</string>

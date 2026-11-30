@@ -158,6 +158,7 @@ fun AppearanceSettingsSection(
     var searchBarCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_SEARCH_BAR)) }
     var resultCardsCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_RESULT_CARDS)) }
     var layoutCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_LAYOUT)) }
+    var pinnedCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_PINNED)) }
     var appIconsCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_APP_ICONS)) }
     var showIconPackDialog by remember { mutableStateOf(false) }
     var showPinnedSectionOrderDialog by rememberSaveable { mutableStateOf(false) }
@@ -326,6 +327,23 @@ fun AppearanceSettingsSection(
                             )
                         }
                     }
+                }
+            }
+        }
+        card(expanded = pinnedCardExpanded) {
+            ExpandableSegmentedGroup(
+                    title = stringResource(R.string.settings_pinned_items_card_title),
+                    icon = MaterialSymbols.PushPin,
+                    description = stringResource(R.string.settings_pinned_items_card_desc),
+                    expanded = pinnedCardExpanded,
+                    onExpandedChange = { expanded ->
+                        pinnedCardExpanded = expanded
+                        gesturePreferences.setAppearanceCardExpanded(CARD_PINNED, expanded)
+                    },
+                    tileCount = if (unifiedPinnedItemsEnabled) 3 else 4,
+                    firstTileContent = null,
+            ) {
+                AnimatedSegmentedTiles(firstIndex = 1) {
                     tile(key = "unified_pinned") {
                         SettingsToggleRow(
                                 title = stringResource(R.string.settings_unified_pinned_items_title),
@@ -433,6 +451,7 @@ private const val CARD_BACKGROUND = "background"
 private const val CARD_SEARCH_BAR = "search_bar"
 private const val CARD_RESULT_CARDS = "result_cards"
 private const val CARD_LAYOUT = "layout"
+private const val CARD_PINNED = "pinned_items"
 private const val CARD_APP_ICONS = "app_icons"
 
 @Composable

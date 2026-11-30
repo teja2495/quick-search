@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">Recientes</string>
     <string name="app_suggestions_tabs_dialog_message">Elige qué pestañas de sugerencias de apps aparecen en la pantalla de inicio.</string>
     <string name="app_suggestions_tabs_dialog_title">Pestañas de sugerencias de apps</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Elegir pestañas</string>
     <string name="app_suggestions_toggle_desc">Muestra u oculta las apps sugeridas en la pantalla de inicio</string>
     <string name="app_suggestions_toggle_title">Sugerencias de apps</string>
     <string name="show_all_apps_button_toggle_desc">Muestra el botón \"Todas las aplicaciones\" debajo de las sugerencias de apps</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">Colores, borde, esquinas, etc.</string>
     <string name="settings_result_cards_card_desc">Radio de las esquinas, transparencia, desenfoque, etc.</string>
     <string name="settings_layout_card_desc">Estilo de buscadores, diseño compacto, etc.</string>
+    <string name="settings_pinned_items_card_title">Elementos fijados</string>
+    <string name="settings_pinned_items_card_desc">Combinar secciones, orden de secciones, etc.</string>
     <string name="settings_apps_card_desc">Tamaño de iconos, columnas, paquete de iconos, etc.</string>
     <string name="settings_search_options_card_desc">Sugerencias de apps, historial de búsqueda, etc.</string>
     <string name="settings_more_options_apps_card_desc">Puntos de notificación, bloqueo de apps, etc.</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">Entra en ajustes en cualquier momento deslizando hacia la izquierda o buscando.</string>
     <string name="settings_mic_icon_title">Icono de micrófono</string>
     <string name="settings_mic_icon_desc">Inicia la búsqueda por voz desde la barra de búsqueda.</string>
-    <string name="settings_search_bar_icons_title">Iconos de la barra de búsqueda</string>
-    <string name="settings_search_bar_icons_desc">Elige qué iconos se muestran en la barra de búsqueda.</string>
+    <string name="settings_search_bar_buttons_title">Botones de la barra de búsqueda</string>
+    <string name="settings_search_bar_buttons_desc">Elige qué botones se muestran en la barra de búsqueda.</string>
     <string name="settings_search_bar_icon_mic">Micrófono</string>
     <string name="settings_icon_required_by_gesture_desc">Establece el gesto \"Deslizar a la izquierda\" en \"Abrir ajustes\" para desactivar este icono.</string>
     <string name="settings_icon_pack_empty">No se encontraron paquetes de iconos.</string>

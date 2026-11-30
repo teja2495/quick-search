@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -49,6 +50,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.util.performHapticFeedbackSafely
@@ -58,6 +60,9 @@ import com.tk.quicksearch.shared.ui.components.AppDialogSurface
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
+import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
+import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
@@ -116,8 +121,6 @@ internal fun SearchOptionsCard(
     var appSuggestionsTipDismissed by rememberSaveable { mutableStateOf(false) }
     var lastWebStep by remember { mutableStateOf(webSuggestionsCount) }
     var lastRecentQueriesDisplayCount by remember { mutableStateOf(recentQueriesDisplayCount) }
-    var showAppSuggestionTabsDialog by rememberSaveable { mutableStateOf(false) }
-    var showSecondaryRankingDialog by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     var pinnedNotificationItems by remember { mutableStateOf(PinnedNotifications.pinnedItems(context)) }
     var showPinnedNotificationItemsDialog by rememberSaveable { mutableStateOf(false) }
@@ -226,19 +229,9 @@ internal fun SearchOptionsCard(
                 )
             }
             tile {
-                val currentRanking = secondaryRankingCurrentLabel(secondaryRankingSignal)
-                SearchOptionsNavigationRow(
-                    item =
-                        SettingsCardItem(
-                            title = stringResource(R.string.secondary_ranking_title),
-                            description = stringResource(R.string.secondary_ranking_dialog_desc),
-                            icon = MaterialSymbols.Reorder,
-                            actionOnPress = { showSecondaryRankingDialog = true },
-                        ),
-                    supportingContent =
-                        currentRanking?.let { label ->
-                            { CurrentValuePill(text = stringResource(R.string.settings_app_language_desc, label)) }
-                        },
+                SecondaryRankingSelector(
+                    selectedSignal = secondaryRankingSignal,
+                    onSelectSignal = onSecondaryRankingSignalChange,
                 )
             }
             tile(visible = appResultsEnabled) {
@@ -248,32 +241,28 @@ internal fun SearchOptionsCard(
                 )
             }
             tile {
-                // While on, the description gives way to a compact Choose Tabs pill.
-                SettingsToggleRow(
-                    title = stringResource(R.string.app_suggestions_toggle_title),
-                    subtitle =
-                        if (appSuggestionsEnabled) null else stringResource(R.string.app_suggestions_toggle_desc),
-                    subtitleContent =
-                        if (appSuggestionsEnabled) {
-                            {
-                                AppSuggestionTabsPill(
-                                    enabledTabs = enabledAppSuggestionTabs,
-                                    onClick = { showAppSuggestionTabsDialog = true },
-                                )
-                            }
-                        } else {
-                            null
-                        },
-                    checked = appSuggestionsEnabled,
-                    onCheckedChange = onAppSuggestionsToggle,
-                    leadingIcon = MaterialSymbols.Apps,
-                    showTipBanner = appSuggestionsEnabled && !hasUsagePermission && !appSuggestionsTipDismissed,
-                    tipBannerText = stringResource(R.string.app_suggestions_usage_access_tip),
-                    tipBannerLinkText = stringResource(R.string.app_suggestions_usage_access_link),
-                    onTipBannerLinkClick = onRequestUsagePermission,
-                    onTipBannerDismiss = { appSuggestionsTipDismissed = true },
-                    showDivider = false,
-                )
+                // While on, the tab choices show inline below the toggle.
+                Column {
+                    SettingsToggleRow(
+                        title = stringResource(R.string.app_suggestions_toggle_title),
+                        subtitle = stringResource(R.string.app_suggestions_toggle_desc),
+                        checked = appSuggestionsEnabled,
+                        onCheckedChange = onAppSuggestionsToggle,
+                        leadingIcon = MaterialSymbols.Apps,
+                        showTipBanner = appSuggestionsEnabled && !hasUsagePermission && !appSuggestionsTipDismissed,
+                        tipBannerText = stringResource(R.string.app_suggestions_usage_access_tip),
+                        tipBannerLinkText = stringResource(R.string.app_suggestions_usage_access_link),
+                        onTipBannerLinkClick = onRequestUsagePermission,
+                        onTipBannerDismiss = { appSuggestionsTipDismissed = true },
+                        showDivider = false,
+                    )
+                    SettingsRevealVisibility(visible = appSuggestionsEnabled) {
+                        AppSuggestionTabChips(
+                            enabledTabs = enabledAppSuggestionTabs,
+                            onTabEnabledChange = onAppSuggestionTabEnabledChange,
+                        )
+                    }
+                }
             }
             tile {
                 SettingsToggleRow(
@@ -332,14 +321,6 @@ internal fun SearchOptionsCard(
         }
     }
 
-    if (showAppSuggestionTabsDialog) {
-        AppSuggestionTabsDialog(
-            enabledTabs = enabledAppSuggestionTabs,
-            onTabEnabledChange = onAppSuggestionTabEnabledChange,
-            onDismiss = { showAppSuggestionTabsDialog = false },
-        )
-    }
-
     if (showPinnedNotificationItemsDialog) {
         PinnedNotificationItemsDialog(
             items = pinnedNotificationItems,
@@ -356,22 +337,39 @@ internal fun SearchOptionsCard(
         )
     }
 
-    if (showSecondaryRankingDialog) {
-        SecondaryRankingDialog(
-            selectedSignal = secondaryRankingSignal,
-            onSignalSelected = onSecondaryRankingSignalChange,
-            onDismiss = { showSecondaryRankingDialog = false },
+}
+
+/** Search Result Ranking as an inline connected choice, like App Result Rows below it. */
+@Composable
+private fun SecondaryRankingSelector(
+    selectedSignal: SecondaryRankingSignal,
+    onSelectSignal: (SecondaryRankingSignal) -> Unit,
+) {
+    SegmentedTileContent {
+        Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall)) {
+            Text(
+                text = stringResource(R.string.secondary_ranking_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.secondary_ranking_dialog_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        ConnectedChoiceGroup(
+            options =
+                listOf(
+                    ChoiceOption(SecondaryRankingSignal.RECENCY, stringResource(R.string.secondary_ranking_recency)),
+                    ChoiceOption(SecondaryRankingSignal.MOST_OPENED, stringResource(R.string.secondary_ranking_most_opened)),
+                    ChoiceOption(SecondaryRankingSignal.NONE, stringResource(R.string.settings_gesture_none)),
+                ),
+            selected = selectedSignal,
+            onSelect = onSelectSignal,
         )
     }
 }
-
-@Composable
-private fun secondaryRankingCurrentLabel(signal: SecondaryRankingSignal): String? =
-    when (signal) {
-        SecondaryRankingSignal.RECENCY -> stringResource(R.string.secondary_ranking_recency)
-        SecondaryRankingSignal.MOST_OPENED -> stringResource(R.string.secondary_ranking_most_opened)
-        SecondaryRankingSignal.NONE -> null
-    }
 
 @Composable
 private fun AppResultRowsSelector(
@@ -560,28 +558,37 @@ internal fun PinnedNotificationItemsDialog(
     }
 }
 
-/** Compact pill under App Suggestions showing the enabled tabs; tapping it opens Choose Tabs. */
+/**
+ * The App Suggestions tabs as a stacked list of nested checkboxes under the toggle, like At a
+ * Glance's sub-options. Pinned isn't listed: that tab always shows.
+ */
 @Composable
-private fun AppSuggestionTabsPill(
+private fun AppSuggestionTabChips(
     enabledTabs: Set<AppSuggestionTabType>,
-    onClick: () -> Unit,
+    onTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit,
 ) {
     val tabLabels = rememberAppSuggestionTabLabels()
-    val enabledTabsSummary =
-        remember(enabledTabs, tabLabels) {
-            buildAppSuggestionTabsSummary(enabledTabs, tabLabels)
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    start = SegmentedTileToggleHorizontalPadding,
+                    end = SegmentedTileToggleHorizontalPadding,
+                    bottom = SegmentedTileContentPadding,
+                ),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
+    ) {
+        // One connected group: large outer corners, small inner ones, split by the segment gap.
+        val tabs = listOf(AppSuggestionTabType.RECENTS, AppSuggestionTabType.MOST_USED, AppSuggestionTabType.NEW_UPDATED)
+        tabs.forEachIndexed { index, tab ->
+            SettingsNestedCheckbox(
+                label = requireNotNull(tabLabels[tab]),
+                checked = tab in enabledTabs,
+                onCheckedChange = { onTabEnabledChange(tab, it) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = AppShapes.segment(index = index, count = tabs.size, outer = DesignTokens.CornerLarge),
+            )
         }
-    val chooseTabsLabel = stringResource(R.string.app_suggestions_enabled_tabs_picker_hint)
-    CurrentValuePill(
-        text =
-            if (enabledTabsSummary.isBlank()) {
-                chooseTabsLabel
-            } else {
-                stringResource(R.string.settings_app_language_desc, enabledTabsSummary)
-            },
-        trailingIcon = MaterialSymbols.ChevronRight,
-        onClick = onClick,
-        onClickLabel = chooseTabsLabel,
-        modifier = Modifier.padding(top = DesignTokens.SpacingXSmall),
-    )
+    }
 }

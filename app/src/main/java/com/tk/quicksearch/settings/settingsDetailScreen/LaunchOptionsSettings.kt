@@ -3,6 +3,10 @@ package com.tk.quicksearch.settings.settingsDetailScreen
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
 import com.tk.quicksearch.settings.gestureSettings.NotchLaunchOptionRow
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,11 +16,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.R
+import com.tk.quicksearch.settings.shared.SettingsIconBadge
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
+import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
-import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
@@ -66,7 +75,6 @@ fun LaunchOptionsSettings(
 
     val options = LaunchOption.entries.filter { option ->
         when (option) {
-            LaunchOption.VOICE -> isDefaultAssistant
             LaunchOption.WIDGET -> !isDefaultLauncher
             LaunchOption.NOTCH -> notchGesturesSupported
             else -> true
@@ -75,15 +83,41 @@ fun LaunchOptionsSettings(
     SegmentedGroup(modifier = modifier) {
         options.forEachIndexed { index, option ->
             when (option) {
-                LaunchOption.VOICE -> SegmentedToggleTile(
-                    title = stringResource(R.string.settings_assistant_voice_mode_title),
-                    description = stringResource(R.string.settings_assistant_voice_mode_desc),
-                    icon = MaterialSymbols.Mic,
-                    checked = assistantLaunchVoiceModeEnabled,
-                    onCheckedChange = onToggleAssistantLaunchVoiceMode,
-                    index = index,
-                    count = options.size,
-                )
+                LaunchOption.ASSISTANT -> SegmentedTile(index = index, count = options.size) {
+                    // Voice mode only applies while this app is the assistant, so it nests below.
+                    val item = SettingsCardItem(
+                        title = stringResource(R.string.settings_default_assistant_title),
+                        description = stringResource(
+                            if (isDefaultAssistant) R.string.settings_default_assistant_desc_change
+                            else R.string.settings_default_assistant_desc,
+                        ),
+                        icon = MaterialSymbols.AutoAwesome,
+                        actionOnPress = onSetDefaultAssistant,
+                    )
+                    Column {
+                        SegmentedTileRow(
+                            title = item.title,
+                            description = item.description,
+                            leading = { SettingsIconBadge(item) },
+                            modifier = Modifier.clickable(role = Role.Button, onClick = onSetDefaultAssistant),
+                        )
+                        if (isDefaultAssistant) {
+                            SettingsNestedCheckbox(
+                                label = stringResource(R.string.settings_assistant_voice_mode_desc),
+                                checked = assistantLaunchVoiceModeEnabled,
+                                onCheckedChange = onToggleAssistantLaunchVoiceMode,
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(
+                                            start = DesignTokens.SpacingLarge,
+                                            end = DesignTokens.SpacingLarge,
+                                            bottom = SegmentedTileContentPadding,
+                                        ),
+                            )
+                        }
+                    }
+                }
                 LaunchOption.NOTCH -> SegmentedTile(index = index, count = options.size) {
                     NotchLaunchOptionRow()
                 }
@@ -94,15 +128,6 @@ fun LaunchOptionsSettings(
                             description = stringResource(R.string.settings_default_launcher_desc),
                             icon = MaterialSymbols.Home,
                             actionOnPress = onSetDefaultLauncher,
-                        )
-                        LaunchOption.ASSISTANT -> SettingsCardItem(
-                            title = stringResource(R.string.settings_default_assistant_title),
-                            description = stringResource(
-                                if (isDefaultAssistant) R.string.settings_default_assistant_desc_change
-                                else R.string.settings_default_assistant_desc,
-                            ),
-                            icon = MaterialSymbols.AutoAwesome,
-                            actionOnPress = onSetDefaultAssistant,
                         )
                         LaunchOption.WIDGET -> SettingsCardItem(
                             title = stringResource(R.string.settings_home_screen_widget_title),
@@ -128,6 +153,7 @@ fun LaunchOptionsSettings(
                             icon = MaterialSymbols.Layers,
                             actionOnPress = onOpenFloatingButton,
                         )
+                        else -> return@forEachIndexed
                     }
                     SettingsSegmentNavigationRow(item = item, index = index, count = options.size)
                 }
@@ -136,4 +162,4 @@ fun LaunchOptionsSettings(
     }
 }
 
-private enum class LaunchOption { LAUNCHER, ASSISTANT, VOICE, WIDGET, TILE, EDGE, FLOATING, NOTCH }
+private enum class LaunchOption { LAUNCHER, ASSISTANT, WIDGET, TILE, EDGE, FLOATING, NOTCH }

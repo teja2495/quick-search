@@ -285,7 +285,6 @@
 <string name="app_suggestions_tab_recent">Récents</string>
 <string name="app_suggestions_tabs_dialog_message">Choisissez les onglets de suggestions d\'applications à afficher sur l\'écran d\'accueil.</string>
 <string name="app_suggestions_tabs_dialog_title">Onglets de suggestions d\'applications</string>
-<string name="app_suggestions_enabled_tabs_picker_hint">Choisir les onglets</string>
 <string name="app_suggestions_toggle_desc">Afficher ou masquer les applications suggérées sur l\'écran d\'accueil</string>
 <string name="app_suggestions_toggle_title">Suggestions d\'applications</string>
 <string name="show_all_apps_button_toggle_desc">Afficher le bouton \"Toutes les applications\" sous les suggestions d\'applications</string>
@@ -760,6 +759,8 @@
 <string name="settings_search_bar_card_desc">Couleurs, bordure, coins, etc.</string>
 <string name="settings_result_cards_card_desc">Arrondi des coins, transparence, flou, etc.</string>
 <string name="settings_layout_card_desc">Style des moteurs, disposition compacte, etc.</string>
+<string name="settings_pinned_items_card_title">Éléments épinglés</string>
+<string name="settings_pinned_items_card_desc">Combiner les sections, ordre des sections, etc.</string>
 <string name="settings_apps_card_desc">Taille des icônes, colonnes, pack d’icônes, etc.</string>
 <string name="settings_search_options_card_desc">Suggestions d’applis, historique de recherche, etc.</string>
 <string name="settings_more_options_apps_card_desc">Pastilles de notification, verrouillage d’applis, etc.</string>
@@ -796,8 +797,8 @@
 <string name="settings_icon_off_desc">Accédez aux paramètres à tout moment en glissant vers la gauche ou en effectuant une recherche.</string>
 <string name="settings_mic_icon_title">Icône du micro</string>
 <string name="settings_mic_icon_desc">Lancez la recherche vocale depuis la barre de recherche.</string>
-<string name="settings_search_bar_icons_title">Icônes de la barre de recherche</string>
-<string name="settings_search_bar_icons_desc">Choisissez les icônes affichées dans la barre de recherche.</string>
+<string name="settings_search_bar_buttons_title">Boutons de la barre de recherche</string>
+<string name="settings_search_bar_buttons_desc">Choisissez les boutons affichés dans la barre de recherche.</string>
 <string name="settings_search_bar_icon_mic">Micro</string>
 <string name="settings_icon_required_by_gesture_desc">Définissez le geste \"Balayer vers la gauche\" sur \"Ouvrir les paramètres\" pour masquer cette icône.</string>
 <string name="settings_icon_pack_empty">Aucun pack d\'icônes trouvé.</string>

@@ -286,7 +286,6 @@
     <string name="app_suggestions_tab_recent">الأخيرة</string>
     <string name="app_suggestions_tabs_dialog_message">اختر تبويبات اقتراحات التطبيقات التي تظهر على الشاشة الرئيسية.</string>
     <string name="app_suggestions_tabs_dialog_title">تبويبات اقتراحات التطبيقات</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">اختر التبويبات</string>
     <string name="app_suggestions_toggle_desc">إظهار أو إخفاء التطبيقات المقترحة على الشاشة الرئيسية</string>
     <string name="app_suggestions_toggle_title">اقتراحات التطبيقات</string>
     <string name="show_all_apps_button_toggle_desc">إظهار زر \"جميع التطبيقات\" أسفل اقتراحات التطبيقات</string>
@@ -809,6 +808,8 @@
     <string name="settings_search_bar_card_desc">الألوان، الحدود، الزوايا، إلخ.</string>
     <string name="settings_result_cards_card_desc">نصف قطر الزوايا، الشفافية، التمويه، إلخ.</string>
     <string name="settings_layout_card_desc">نمط محركات البحث، التخطيط المضغوط، إلخ.</string>
+    <string name="settings_pinned_items_card_title">العناصر المثبتة</string>
+    <string name="settings_pinned_items_card_desc">دمج الأقسام، ترتيب الأقسام، إلخ.</string>
     <string name="settings_apps_card_desc">حجم الأيقونات، الأعمدة، حزمة الأيقونات، إلخ.</string>
     <string name="settings_search_options_card_desc">اقتراحات التطبيقات، سجل البحث، إلخ.</string>
     <string name="settings_more_options_apps_card_desc">نقاط الإشعارات، قفل التطبيقات، إلخ.</string>
@@ -845,8 +846,8 @@
     <string name="settings_icon_off_desc">يمكنك دائماً الوصول للإعدادات بالسحب يساراً أو عبر البحث عنها.</string>
     <string name="settings_mic_icon_title">أيقونة الميكروفون</string>
     <string name="settings_mic_icon_desc">ابدأ البحث الصوتي من شريط البحث.</string>
-    <string name="settings_search_bar_icons_title">أيقونات شريط البحث</string>
-    <string name="settings_search_bar_icons_desc">اختر الأيقونات التي تظهر في شريط البحث.</string>
+    <string name="settings_search_bar_buttons_title">أزرار شريط البحث</string>
+    <string name="settings_search_bar_buttons_desc">اختر الأزرار التي تظهر في شريط البحث.</string>
     <string name="settings_search_bar_icon_mic">الميكروفون</string>
     <string name="settings_icon_required_by_gesture_desc">اضبط إيماءة السحب لليسار لفتح الإعدادات لإيقاف تشغيل هذا الرمز.</string>
     <string name="settings_icon_pack_empty">لم يتم العثور على أي حزم أيقونات.</string>

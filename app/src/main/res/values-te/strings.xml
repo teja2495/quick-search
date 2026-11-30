@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">ఇటీవలివి</string>
     <string name="app_suggestions_tabs_dialog_message">హోమ్ స్క్రీన్‌పై ఏ యాప్ సూచన ట్యాబ్‌లు కనిపించాలో ఎంచుకోండి.</string>
     <string name="app_suggestions_tabs_dialog_title">యాప్ సూచన ట్యాబ్‌లు</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">ట్యాబ్‌లను ఎంచుకోండి</string>
     <string name="app_suggestions_toggle_desc">హోమ్ స్క్రీన్‌పై సూచించిన యాప్‌లను చూపించు లేదా దాచు</string>
     <string name="app_suggestions_toggle_title">యాప్ సూచనలు</string>
     <string name="show_all_apps_button_toggle_desc">యాప్ సూచనల క్రింద \"అన్ని యాప్‌లు\" బటన్‌ను చూపించు</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">రంగులు, అంచు, మూలలు మొదలైనవి</string>
     <string name="settings_result_cards_card_desc">మూలల వక్రత, పారదర్శకత, బ్లర్ మొదలైనవి</string>
     <string name="settings_layout_card_desc">సెర్చ్ ఇంజిన్ శైలి, కాంపాక్ట్ లేఅవుట్ మొదలైనవి</string>
+    <string name="settings_pinned_items_card_title">పిన్ చేసిన అంశాలు</string>
+    <string name="settings_pinned_items_card_desc">విభాగాలను కలపడం, విభాగాల క్రమం మొదలైనవి</string>
     <string name="settings_apps_card_desc">ఐకాన్ పరిమాణం, నిలువు వరుసలు, ఐకాన్ ప్యాక్ మొదలైనవి</string>
     <string name="settings_search_options_card_desc">యాప్ సూచనలు, సెర్చ్ చరిత్ర మొదలైనవి</string>
     <string name="settings_more_options_apps_card_desc">నోటిఫికేషన్ చుక్కలు, యాప్ లాక్ మొదలైనవి</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">ఎడమవైపుకు స్వైప్ చేయడం ద్వారా లేదా శోధించడం ద్వారా ఎప్పుడైనా సెట్టింగ్‌లను యాక్సెస్ చేయండి.</string>
     <string name="settings_mic_icon_title">మైక్ ఐకాన్</string>
     <string name="settings_mic_icon_desc">శోధన పట్టీ నుండి వాయిస్ శోధనను ప్రారంభించండి.</string>
-    <string name="settings_search_bar_icons_title">శోధన బార్ ఐకాన్‌లు</string>
-    <string name="settings_search_bar_icons_desc">శోధన బార్‌లో ఏ ఐకాన్‌లు కనిపించాలో ఎంచుకోండి.</string>
+    <string name="settings_search_bar_buttons_title">శోధన బార్ బటన్‌లు</string>
+    <string name="settings_search_bar_buttons_desc">శోధన బార్‌లో ఏ బటన్‌లు కనిపించాలో ఎంచుకోండి.</string>
     <string name="settings_search_bar_icon_mic">మైక్</string>
     <string name="settings_icon_required_by_gesture_desc">ఈ చిహ్నాన్ని నిలిపివేయడానికి \"సెట్టింగులను తెరవండి\" కి ఎడమకు స్వైప్ హావాభావాన్ని సెట్ చేయండి.</string>
     <string name="settings_icon_pack_empty">ఐకాన్ ప్యాక్‌లు ఏవీ కనుగొనబడలేదు.</string>

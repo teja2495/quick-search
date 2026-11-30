@@ -293,7 +293,6 @@
     <string name="app_suggestions_tab_recent">Recent</string>
     <string name="app_suggestions_tabs_dialog_message">Kies welke appsuggestie-tabbladen op het startscherm worden weergegeven.</string>
     <string name="app_suggestions_tabs_dialog_title">Suggestietabbladen</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Tabbladen kiezen</string>
     <string name="app_suggestions_toggle_desc">Aanbevolen apps op het startscherm tonen of verbergen</string>
     <string name="app_suggestions_toggle_title">Appsuggesties</string>
     <string name="show_all_apps_button_toggle_desc">Toon een knop om alle apps te openen</string>
@@ -793,6 +792,8 @@
     <string name="settings_search_bar_card_desc">Kleuren, rand, hoeken, enz.</string>
     <string name="settings_result_cards_card_desc">Hoekradius, transparantie, vervaging, enz.</string>
     <string name="settings_layout_card_desc">Stijl van zoekmachines, compacte indeling, enz.</string>
+    <string name="settings_pinned_items_card_title">Vastgezette items</string>
+    <string name="settings_pinned_items_card_desc">Secties combineren, volgorde van secties, enz.</string>
     <string name="settings_apps_card_desc">Pictogramgrootte, kolommen, pictogrampakket, enz.</string>
     <string name="settings_search_options_card_desc">App-suggesties, zoekgeschiedenis, enz.</string>
     <string name="settings_more_options_apps_card_desc">Meldingsstippen, app-vergrendeling, enz.</string>
@@ -829,8 +830,8 @@
     <string name="settings_icon_off_desc">Open instellingen altijd door naar links te vegen of door te zoeken.</string>
     <string name="settings_mic_icon_title">Microfoon-icoon</string>
     <string name="settings_mic_icon_desc">Start spraakgestuurd zoeken vanuit de zoekbalk.</string>
-    <string name="settings_search_bar_icons_title">Zoekbalkpictogrammen</string>
-    <string name="settings_search_bar_icons_desc">Kies welke pictogrammen in de zoekbalk staan.</string>
+    <string name="settings_search_bar_buttons_title">Zoekbalkknoppen</string>
+    <string name="settings_search_bar_buttons_desc">Kies welke knoppen in de zoekbalk staan.</string>
     <string name="settings_search_bar_icon_mic">Microfoon</string>
     <string name="settings_icon_required_by_gesture_desc">Stel het gebaar \'Naar links vegen\' in op \'Instellingen openen\' om dit icoon uit te schakelen.</string>
     <string name="settings_icon_pack_empty">Geen icoonpakketten gevonden.</string>

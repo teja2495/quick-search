@@ -284,7 +284,6 @@
 <string name="app_suggestions_tab_recent">Son kullanılanlar</string>
 <string name="app_suggestions_tabs_dialog_message">Ana ekranda hangi uygulama önerisi sekmelerinin görüneceğini seçin.</string>
 <string name="app_suggestions_tabs_dialog_title">Uygulama Önerisi Sekmeleri</string>
-<string name="app_suggestions_enabled_tabs_picker_hint">Sekmeleri Seç</string>
 <string name="app_suggestions_toggle_desc">Ana ekranda önerilen uygulamaları göster veya gizle</string>
 <string name="app_suggestions_toggle_title">Uygulama önerileri</string>
 <string name="show_all_apps_button_toggle_desc">Uygulama önerilerinin altında \"Tüm uygulamalar\" düğmesini göster</string>
@@ -759,6 +758,8 @@
 <string name="settings_search_bar_card_desc">Renkler, kenarlık, köşeler vb.</string>
 <string name="settings_result_cards_card_desc">Köşe yarıçapı, saydamlık, bulanıklık vb.</string>
 <string name="settings_layout_card_desc">Arama motoru stili, kompakt düzen vb.</string>
+<string name="settings_pinned_items_card_title">Sabitlenmiş Öğeler</string>
+<string name="settings_pinned_items_card_desc">Bölümleri birleştirme, bölüm sırası vb.</string>
 <string name="settings_apps_card_desc">Simge boyutu, sütunlar, simge paketi vb.</string>
 <string name="settings_search_options_card_desc">Uygulama önerileri, arama geçmişi vb.</string>
 <string name="settings_more_options_apps_card_desc">Bildirim noktaları, uygulama kilidi vb.</string>
@@ -795,8 +796,8 @@
 <string name="settings_icon_off_desc">Sola kaydırarak veya arama yaparak ayarlara istediğin zaman erişebilirsin.</string>
 <string name="settings_mic_icon_title">Mikrofon simgesi</string>
 <string name="settings_mic_icon_desc">Sesli aramayı arama çubuğundan başlat.</string>
-<string name="settings_search_bar_icons_title">Arama Çubuğu Simgeleri</string>
-<string name="settings_search_bar_icons_desc">Arama çubuğunda hangi simgelerin görüneceğini seçin.</string>
+<string name="settings_search_bar_buttons_title">Arama Çubuğu Düğmeleri</string>
+<string name="settings_search_bar_buttons_desc">Arama çubuğunda hangi düğmelerin görüneceğini seçin.</string>
 <string name="settings_search_bar_icon_mic">Mikrofon</string>
 <string name="settings_icon_required_by_gesture_desc">Bu simgeyi kapatmak için Sola Kaydırma Hareketini \"Ayarları Aç\" olarak ayarlayın.</string>
 <string name="settings_icon_pack_empty">Simge paketi bulunamadı.</string>

@@ -324,26 +324,30 @@ private fun SearchBarIconsRow(
     val requiredMessage = stringResource(R.string.settings_icon_required_by_gesture_desc)
     SegmentedTileContent {
         Text(
-            text = stringResource(R.string.settings_search_bar_icons_title),
+            text = stringResource(R.string.settings_search_bar_buttons_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
             text =
                 if (settingsIconEnabled) {
-                    stringResource(R.string.settings_search_bar_icons_desc)
+                    stringResource(R.string.settings_search_bar_buttons_desc)
                 } else {
                     stringResource(R.string.settings_icon_off_desc)
                 },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+        ) {
             AppFilterChip(
                 selected = showMicIcon,
                 onClick = { onToggleMicIcon(!showMicIcon) },
                 label = stringResource(R.string.settings_search_bar_icon_mic),
-                showSelectedCheck = true,
+                icon = MaterialSymbols.Mic,
+                modifier = Modifier.weight(1f),
             )
             AppFilterChip(
                 selected = settingsIconEnabled,
@@ -355,7 +359,8 @@ private fun SearchBarIconsRow(
                     }
                 },
                 label = stringResource(R.string.settings_gesture_settings),
-                showSelectedCheck = true,
+                icon = MaterialSymbols.Settings,
+                modifier = Modifier.weight(1f),
             )
         }
     }

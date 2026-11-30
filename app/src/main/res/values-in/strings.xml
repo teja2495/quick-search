@@ -286,7 +286,6 @@
     <string name="app_suggestions_tab_recent">Terbaru</string>
     <string name="app_suggestions_tabs_dialog_message">Pilih tab saran aplikasi yang ditampilkan di layar utama.</string>
     <string name="app_suggestions_tabs_dialog_title">Tab Saran Aplikasi</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Pilih Tab</string>
     <string name="app_suggestions_toggle_desc">Tampilkan atau sembunyikan aplikasi yang disarankan di layar utama</string>
     <string name="app_suggestions_toggle_title">Saran Aplikasi</string>
     <string name="show_all_apps_button_toggle_desc">Tampilkan tombol Semua Aplikasi di bawah saran aplikasi</string>
@@ -763,6 +762,8 @@
     <string name="settings_search_bar_card_desc">Warna, bingkai, sudut, dll.</string>
     <string name="settings_result_cards_card_desc">Radius sudut, transparansi, blur, dll.</string>
     <string name="settings_layout_card_desc">Gaya mesin pencari, tata letak ringkas, dll.</string>
+    <string name="settings_pinned_items_card_title">Item yang Disematkan</string>
+    <string name="settings_pinned_items_card_desc">Gabungkan bagian, urutan bagian, dll.</string>
     <string name="settings_apps_card_desc">Ukuran ikon, kolom, paket ikon, dll.</string>
     <string name="settings_search_options_card_desc">Saran aplikasi, riwayat pencarian, dll.</string>
     <string name="settings_more_options_apps_card_desc">Titik notifikasi, kunci aplikasi, dll.</string>
@@ -799,8 +800,8 @@
     <string name="settings_icon_off_desc">Buka pengaturan kapan saja dengan menggeser ke kiri atau melalui pencarian.</string>
     <string name="settings_mic_icon_title">Ikon Mikrofon</string>
     <string name="settings_mic_icon_desc">Mulai pencarian suara dari bilah pencarian.</string>
-    <string name="settings_search_bar_icons_title">Ikon Bilah Pencarian</string>
-    <string name="settings_search_bar_icons_desc">Pilih ikon yang ditampilkan di bilah pencarian.</string>
+    <string name="settings_search_bar_buttons_title">Tombol Bilah Pencarian</string>
+    <string name="settings_search_bar_buttons_desc">Pilih tombol yang ditampilkan di bilah pencarian.</string>
     <string name="settings_search_bar_icon_mic">Mikrofon</string>
     <string name="settings_icon_required_by_gesture_desc">Atur Gestur Geser ke Kiri ke "Buka Pengaturan" untuk menonaktifkan ikon ini.</string>
     <string name="settings_icon_pack_empty">Paket ikon tidak ditemukan.</string>

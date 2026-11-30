@@ -114,24 +114,6 @@ internal fun rememberAppSuggestionTabLabels(): Map<AppSuggestionTabType, String>
         AppSuggestionTabType.MOST_USED to stringResource(R.string.common_most_used),
     )
 
-internal fun buildAppSuggestionTabsSummary(
-    enabledTabs: Set<AppSuggestionTabType>,
-    labels: Map<AppSuggestionTabType, String>,
-): String {
-    val orderedTabs =
-        listOf(
-            AppSuggestionTabType.PINNED,
-            AppSuggestionTabType.RECENTS,
-            AppSuggestionTabType.NEW_UPDATED,
-            AppSuggestionTabType.MOST_USED,
-        )
-
-    return orderedTabs
-        .filter { it in enabledTabs }
-        .mapNotNull(labels::get)
-        .joinToString(separator = ", ")
-}
-
 @Composable
 private fun TopMatchesCard(
     topMatchesEnabled: Boolean,

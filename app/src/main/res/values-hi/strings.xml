@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">हाल के</string>
     <string name="app_suggestions_tabs_dialog_message">चुनें कि होम स्क्रीन पर कौन से ऐप सुझाव टैब दिखाई दें।</string>
     <string name="app_suggestions_tabs_dialog_title">ऐप सुझाव टैब</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">टैब चुनें</string>
     <string name="app_suggestions_toggle_desc">होम स्क्रीन पर सुझाए गए ऐप दिखाएं या छिपाएं</string>
     <string name="app_suggestions_toggle_title">ऐप सुझाव</string>
     <string name="show_all_apps_button_toggle_desc">ऐप सुझावों के नीचे \"सभी ऐप्स\" बटन दिखाएं</string>
@@ -760,6 +759,8 @@
     <string name="settings_search_bar_card_desc">रंग, बॉर्डर, कोने आदि</string>
     <string name="settings_result_cards_card_desc">कोनों की गोलाई, पारदर्शिता, ब्लर आदि</string>
     <string name="settings_layout_card_desc">सर्च इंजन स्टाइल, कॉम्पैक्ट लेआउट आदि</string>
+    <string name="settings_pinned_items_card_title">पिन किए गए आइटम</string>
+    <string name="settings_pinned_items_card_desc">सेक्शन मिलाना, सेक्शन का क्रम आदि</string>
     <string name="settings_apps_card_desc">आइकन आकार, कॉलम, आइकन पैक आदि</string>
     <string name="settings_search_options_card_desc">ऐप सुझाव, सर्च इतिहास आदि</string>
     <string name="settings_more_options_apps_card_desc">नोटिफ़िकेशन डॉट, ऐप लॉक आदि</string>
@@ -796,8 +797,8 @@
     <string name="settings_icon_off_desc">बाएं स्वाइप करके या खोजकर कभी भी सेटिंग्स खोलें।</string>
     <string name="settings_mic_icon_title">माइक आइकन</string>
     <string name="settings_mic_icon_desc">सर्च बार से वॉइस खोज शुरू करें।</string>
-    <string name="settings_search_bar_icons_title">सर्च बार आइकन</string>
-    <string name="settings_search_bar_icons_desc">चुनें कि सर्च बार में कौन-से आइकन दिखें।</string>
+    <string name="settings_search_bar_buttons_title">सर्च बार बटन</string>
+    <string name="settings_search_bar_buttons_desc">चुनें कि सर्च बार में कौन-से बटन दिखें।</string>
     <string name="settings_search_bar_icon_mic">माइक</string>
     <string name="settings_icon_required_by_gesture_desc">इस आइकन को बंद करने के लिए \"सेटिंग्स खोलें\" पर स्वाइप लेफ्ट जेस्चर सेट करें।</string>
     <string name="settings_icon_pack_empty">कोई आइकन पैक नहीं मिला।</string>

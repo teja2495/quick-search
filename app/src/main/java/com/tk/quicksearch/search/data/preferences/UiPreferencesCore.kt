@@ -569,7 +569,7 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                                             com.tk.quicksearch.search.core.SearchBarStyle.MIN_CORNER_RADIUS_DP,
                                             com.tk.quicksearch.search.core.SearchBarStyle.MAX_CORNER_RADIUS_DP,
                                     ),
-                    showMicIcon = prefs.getBoolean(UiPreferences.KEY_SEARCH_BAR_SHOW_MIC_ICON, false),
+                    showMicIcon = prefs.getBoolean(UiPreferences.KEY_SEARCH_BAR_SHOW_MIC_ICON, true),
             )
 
     fun setSearchBarStyle(style: com.tk.quicksearch.search.core.SearchBarStyle) {

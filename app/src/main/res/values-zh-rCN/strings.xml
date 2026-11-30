@@ -285,7 +285,6 @@
     <string name="app_suggestions_tab_recent">最近使用</string>
     <string name="app_suggestions_tabs_dialog_message">选择要在主屏幕上显示哪些应用建议标签页。</string>
     <string name="app_suggestions_tabs_dialog_title">应用建议标签页</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">选择标签页</string>
     <string name="app_suggestions_toggle_desc">在主屏幕上显示或隐藏建议的应用</string>
     <string name="app_suggestions_toggle_title">应用建议</string>
     <string name="show_all_apps_button_toggle_desc">在应用建议下方显示\"所有应用\"按钮</string>
@@ -748,6 +747,8 @@
     <string name="settings_search_bar_card_desc">颜色、边框、圆角等</string>
     <string name="settings_result_cards_card_desc">圆角半径、透明度、模糊等</string>
     <string name="settings_layout_card_desc">搜索引擎样式、紧凑布局等</string>
+    <string name="settings_pinned_items_card_title">固定项</string>
+    <string name="settings_pinned_items_card_desc">合并分区、分区顺序等</string>
     <string name="settings_apps_card_desc">图标大小、列数、图标包等</string>
     <string name="settings_search_options_card_desc">应用建议、搜索历史等</string>
     <string name="settings_more_options_apps_card_desc">通知圆点、应用锁等</string>
@@ -784,8 +785,8 @@
     <string name="settings_icon_off_desc">您随时可以通过向左滑动或进行搜索来访问设置。</string>
     <string name="settings_mic_icon_title">麦克风图标</string>
     <string name="settings_mic_icon_desc">从搜索栏启动语音搜索。</string>
-    <string name="settings_search_bar_icons_title">搜索栏图标</string>
-    <string name="settings_search_bar_icons_desc">选择搜索栏中显示的图标。</string>
+    <string name="settings_search_bar_buttons_title">搜索栏按钮</string>
+    <string name="settings_search_bar_buttons_desc">选择搜索栏中显示的按钮。</string>
     <string name="settings_search_bar_icon_mic">麦克风</string>
     <string name="settings_icon_required_by_gesture_desc">将“向左滑动手势”设置为“打开设置”即可关闭此图标。</string>
     <string name="settings_icon_pack_empty">未找到任何图标包。</string>

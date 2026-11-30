@@ -292,7 +292,6 @@
     <string name="app_suggestions_tab_recent">Recents</string>
     <string name="app_suggestions_tabs_dialog_message">Choose which app suggestion tabs appear on the home screen.</string>
     <string name="app_suggestions_tabs_dialog_title">App Suggestion Tabs</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">Choose Tabs</string>
     <string name="app_suggestions_toggle_desc">Show or hide suggested apps on the home screen</string>
     <string name="app_suggestions_toggle_title">App Suggestions</string>
     <string name="show_all_apps_button_toggle_desc">Show All Apps button below app suggestions</string>
@@ -789,6 +788,8 @@
     <string name="settings_search_bar_card_desc">Colors, border, corners, etc.</string>
     <string name="settings_result_cards_card_desc">Corner radius, transparency, blur, etc.</string>
     <string name="settings_layout_card_desc">Search engine style, compact layout, etc.</string>
+    <string name="settings_pinned_items_card_title">Pinned Items</string>
+    <string name="settings_pinned_items_card_desc">Combine sections, section order, etc.</string>
     <string name="settings_apps_card_desc">Icon size, columns, icon pack, etc.</string>
     <string name="settings_search_options_card_desc">App suggestions, search history, etc.</string>
     <string name="settings_more_options_apps_card_desc">Notification dots, app lock, etc.</string>
@@ -826,8 +827,8 @@
     <string name="settings_icon_off_desc">Access settings anytime by swiping left or by searching.</string>
     <string name="settings_mic_icon_title">Mic Icon</string>
     <string name="settings_mic_icon_desc">Start voice search from the search bar.</string>
-    <string name="settings_search_bar_icons_title">Search Bar Icons</string>
-    <string name="settings_search_bar_icons_desc">Choose which icons show in the search bar.</string>
+    <string name="settings_search_bar_buttons_title">Search Bar Buttons</string>
+    <string name="settings_search_bar_buttons_desc">Choose which buttons show in the search bar.</string>
     <string name="settings_search_bar_icon_mic">Mic</string>
     <string name="settings_icon_required_by_gesture_desc">Set Swipe Left Gesture to Open Settings to turn this icon off.</string>
     <string name="settings_icon_pack_empty">No icon packs found.</string>

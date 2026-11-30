@@ -286,7 +286,6 @@
     <string name="app_suggestions_tab_recent">最近</string>
     <string name="app_suggestions_tabs_dialog_message">ホーム画面に表示するアプリ候補タブを選択してください。</string>
     <string name="app_suggestions_tabs_dialog_title">アプリ候補タブ</string>
-    <string name="app_suggestions_enabled_tabs_picker_hint">タブを選択</string>
     <string name="app_suggestions_toggle_desc">ホーム画面に候補アプリを表示または非表示にします</string>
     <string name="app_suggestions_toggle_title">アプリ候補</string>
     <string name="show_all_apps_button_toggle_desc">アプリ候補の下に「すべてのアプリ」ボタンを表示</string>
@@ -766,6 +765,8 @@
     <string name="settings_search_bar_card_desc">色、枠線、角など</string>
     <string name="settings_result_cards_card_desc">角の丸み、透明度、ぼかしなど</string>
     <string name="settings_layout_card_desc">検索エンジンのスタイル、コンパクトレイアウトなど</string>
+    <string name="settings_pinned_items_card_title">固定アイテム</string>
+    <string name="settings_pinned_items_card_desc">セクションの統合、セクションの順序など</string>
     <string name="settings_apps_card_desc">アイコンサイズ、列数、アイコンパックなど</string>
     <string name="settings_search_options_card_desc">アプリの候補、検索履歴など</string>
     <string name="settings_more_options_apps_card_desc">通知ドット、アプリロックなど</string>
@@ -802,8 +803,8 @@
     <string name="settings_icon_off_desc">左スワイプまたは検索からいつでも設定にアクセスできます。</string>
     <string name="settings_mic_icon_title">マイクアイコン</string>
     <string name="settings_mic_icon_desc">検索バーから音声検索を開始します。</string>
-    <string name="settings_search_bar_icons_title">検索バーのアイコン</string>
-    <string name="settings_search_bar_icons_desc">検索バーに表示するアイコンを選択します。</string>
+    <string name="settings_search_bar_buttons_title">検索バーのボタン</string>
+    <string name="settings_search_bar_buttons_desc">検索バーに表示するボタンを選択します。</string>
     <string name="settings_search_bar_icon_mic">マイク</string>
     <string name="settings_icon_required_by_gesture_desc">このアイコンを非表示にするには、左スワイプジェスチャーを「設定を開く」に設定してください。</string>
     <string name="settings_icon_pack_empty">アイコンパックが見つかりません。</string>
