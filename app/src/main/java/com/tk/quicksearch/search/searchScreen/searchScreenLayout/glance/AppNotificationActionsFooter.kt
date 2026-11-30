@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -184,12 +188,12 @@ internal fun AppNotificationReplyComposer(
 ) {
     val reply = action.reply ?: return
     val context = LocalContext.current
-    var text by rememberSaveable(notificationKey, action.title) { mutableStateOf("") }
+    val textState = rememberSaveable(notificationKey, action.title, saver = TextFieldState.Saver) { TextFieldState() }
     val focusRequester = remember { FocusRequester() }
     val send: (String, Boolean) -> Unit = { message, fromChoice ->
         if (message.isNotBlank()) {
             if (action.sendReply(context, message.trim(), fromChoice)) {
-                text = ""
+                textState.clearText()
                 AppMessages.show(context, R.string.app_notification_reply_sent)
                 onSent()
             } else {
@@ -230,8 +234,7 @@ internal fun AppNotificationReplyComposer(
                 verticalAlignment = Alignment.Bottom,
             ) {
                 BasicTextField(
-                    value = text,
-                    onValueChange = { text = it },
+                    state = textState,
                     modifier =
                         Modifier
                             .weight(1f)
@@ -241,11 +244,11 @@ internal fun AppNotificationReplyComposer(
                             .focusRequester(focusRequester),
                     textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
                     cursorBrush = SolidColor(AppColors.Accent),
-                    maxLines = REPLY_MAX_LINES,
+                    lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = REPLY_MAX_LINES),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    decorationBox = { field ->
+                    decorator = TextFieldDecorator { field ->
                         Box {
-                            if (text.isEmpty()) {
+                            if (textState.text.isEmpty()) {
                                 Text(
                                     text = reply.label ?: stringResource(R.string.app_notification_reply_hint),
                                     style = textStyle,
@@ -259,9 +262,9 @@ internal fun AppNotificationReplyComposer(
                     },
                 )
                 AppIconButton(
-                    onClick = { send(text, false) },
+                    onClick = { send(textState.text.toString(), false) },
                     tooltip = sendLabel,
-                    enabled = text.isNotBlank(),
+                    enabled = textState.text.isNotBlank(),
                     style = AppIconButtonStyle.Filled,
                 ) {
                     Icon(imageVector = MaterialSymbols.ArrowUpward, contentDescription = sendLabel)

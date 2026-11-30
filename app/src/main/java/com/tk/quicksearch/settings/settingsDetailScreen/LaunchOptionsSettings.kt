@@ -153,7 +153,6 @@ fun LaunchOptionsSettings(
                             icon = MaterialSymbols.Layers,
                             actionOnPress = onOpenFloatingButton,
                         )
-                        else -> return@forEachIndexed
                     }
                     SettingsSegmentNavigationRow(item = item, index = index, count = options.size)
                 }
