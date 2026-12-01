@@ -837,6 +837,7 @@
     <string name="settings_app_language_desc">現在: %1$s</string>
     <string name="settings_app_language_picker_title">アプリの言語を選択</string>
     <string name="settings_app_language_system_default">システムのデフォルト</string>
+    <string name="settings_app_language_voice_search_english">音声検索に英語を使用</string>
     <string name="settings_launcher_icon_reset_default">デフォルトに戻す</string>
     <string name="settings_launcher_icon_title">アプリアイコンを変更</string>
     <string name="settings_search_bar_style_title">検索バー</string>

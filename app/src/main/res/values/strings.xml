@@ -861,6 +861,7 @@
     <string name="settings_app_language_desc">Current: %1$s</string>
     <string name="settings_app_language_picker_title">Choose App Language</string>
     <string name="settings_app_language_system_default">System default</string>
+    <string name="settings_app_language_voice_search_english">Use English for voice search</string>
     <string name="settings_launcher_icon_reset_default">Reset to default</string>
     <string name="settings_launcher_icon_title">Change App Icon</string>
     <string name="settings_search_bar_style_title">Search Bar</string>

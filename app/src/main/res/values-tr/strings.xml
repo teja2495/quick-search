@@ -830,6 +830,7 @@
 <string name="settings_app_language_desc">Mevcut: %1$s</string>
 <string name="settings_app_language_picker_title">Uygulama dilini seçin</string>
 <string name="settings_app_language_system_default">Sistem varsayılanı</string>
+<string name="settings_app_language_voice_search_english">Sesli aramada İngilizce kullan</string>
 <string name="settings_launcher_icon_reset_default">Varsayılana sıfırla</string>
 <string name="settings_launcher_icon_title">Uygulama simgesini değiştir</string>
 <string name="settings_search_bar_style_title">Arama çubuğu</string>

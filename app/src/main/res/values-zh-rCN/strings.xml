@@ -819,6 +819,7 @@
     <string name="settings_app_language_desc">当前: %1$s</string>
     <string name="settings_app_language_picker_title">选择应用语言</string>
     <string name="settings_app_language_system_default">跟随系统</string>
+    <string name="settings_app_language_voice_search_english">语音搜索使用英语</string>
     <string name="settings_launcher_icon_reset_default">重置为默认</string>
     <string name="settings_launcher_icon_title">更改应用图标</string>
     <string name="settings_search_bar_style_title">搜索栏</string>

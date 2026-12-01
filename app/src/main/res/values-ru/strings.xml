@@ -855,6 +855,7 @@
 <string name="settings_app_language_desc">Текущий: %1$s</string>
 <string name="settings_app_language_picker_title">Выберите язык приложения</string>
 <string name="settings_app_language_system_default">Системный язык</string>
+<string name="settings_app_language_voice_search_english">Английский для голосового поиска</string>
 <string name="settings_launcher_icon_reset_default">Сбросить по умолчанию</string>
 <string name="settings_launcher_icon_title">Изменить значок приложения</string>
 <string name="settings_search_bar_style_title">Строка поиска</string>

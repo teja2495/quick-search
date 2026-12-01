@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">वर्तमान: %1$s</string>
     <string name="settings_app_language_picker_title">ऐप की भाषा चुनें</string>
     <string name="settings_app_language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_app_language_voice_search_english">वॉइस सर्च के लिए अंग्रेज़ी इस्तेमाल करें</string>
     <string name="settings_launcher_icon_reset_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="settings_launcher_icon_title">ऐप आइकन बदलें</string>
     <string name="settings_search_bar_style_title">सर्च बार</string>

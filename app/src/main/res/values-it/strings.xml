@@ -830,6 +830,7 @@
     <string name="settings_app_language_desc">In uso: %1$s</string>
     <string name="settings_app_language_picker_title">Scegli la lingua dell’app</string>
     <string name="settings_app_language_system_default">Predefinita di sistema</string>
+    <string name="settings_app_language_voice_search_english">Usa l\'inglese per la ricerca vocale</string>
     <string name="settings_launcher_icon_reset_default">Ripristina predefinita</string>
     <string name="settings_launcher_icon_title">Cambia icona dell’app</string>
     <string name="settings_search_bar_style_title">Barra di ricerca</string>

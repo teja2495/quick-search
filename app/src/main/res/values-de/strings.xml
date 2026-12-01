@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">Aktuell: %1$s</string>
     <string name="settings_app_language_picker_title">App-Sprache auswählen</string>
     <string name="settings_app_language_system_default">Systemstandard</string>
+    <string name="settings_app_language_voice_search_english">Englisch für die Sprachsuche verwenden</string>
     <string name="settings_launcher_icon_reset_default">Standard wiederherstellen</string>
     <string name="settings_launcher_icon_title">App-Symbol ändern</string>
     <string name="settings_search_bar_style_title">Suchleiste</string>

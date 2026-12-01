@@ -834,6 +834,7 @@
     <string name="settings_app_language_desc">Saat ini: %1$s</string>
     <string name="settings_app_language_picker_title">Pilih Bahasa Aplikasi</string>
     <string name="settings_app_language_system_default">Default sistem</string>
+    <string name="settings_app_language_voice_search_english">Gunakan bahasa Inggris untuk penelusuran suara</string>
     <string name="settings_launcher_icon_reset_default">Reset ke default</string>
     <string name="settings_launcher_icon_title">Ubah Ikon Aplikasi</string>
     <string name="settings_search_bar_style_title">Bilah Pencarian</string>

@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">Τρέχον: %1$s</string>
     <string name="settings_app_language_picker_title">Επιλογή γλώσσας εφαρμογής</string>
     <string name="settings_app_language_system_default">Προεπιλογή συστήματος</string>
+    <string name="settings_app_language_voice_search_english">Χρήση Αγγλικών για φωνητική αναζήτηση</string>
     <string name="settings_launcher_icon_reset_default">Επαναφορά στο προεπιλεγμένο</string>
     <string name="settings_launcher_icon_title">Αλλαγή εικονιδίου εφαρμογής</string>
     <string name="settings_search_bar_style_title">Γραμμή αναζήτησης</string>

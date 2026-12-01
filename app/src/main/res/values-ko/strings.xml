@@ -822,6 +822,7 @@
     <string name="settings_app_language_desc">현재: %1$s</string>
     <string name="settings_app_language_picker_title">앱 언어 선택</string>
     <string name="settings_app_language_system_default">시스템 기본값</string>
+    <string name="settings_app_language_voice_search_english">음성 검색에 영어 사용</string>
     <string name="settings_launcher_icon_reset_default">기본값으로 재설정</string>
     <string name="settings_launcher_icon_title">앱 아이콘 변경</string>
     <string name="settings_search_bar_style_title">검색창</string>

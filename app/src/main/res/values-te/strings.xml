@@ -831,6 +831,7 @@
     <string name="settings_app_language_desc">ప్రస్తుత: %1$s</string>
     <string name="settings_app_language_picker_title">యాప్ భాషను ఎంచుకోండి</string>
     <string name="settings_app_language_system_default">సిస్టమ్ డిఫాల్ట్</string>
+    <string name="settings_app_language_voice_search_english">వాయిస్ సెర్చ్‌కు ఇంగ్లీష్ ఉపయోగించండి</string>
     <string name="settings_launcher_icon_reset_default">డిఫాల్ట్‌కి రీసెట్ చేయి</string>
     <string name="settings_launcher_icon_title">యాప్ ఐకాన్ మార్చు</string>
     <string name="settings_search_bar_style_title">సెర్చ్ బార్</string>

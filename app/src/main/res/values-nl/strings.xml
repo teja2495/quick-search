@@ -864,6 +864,7 @@
     <string name="settings_app_language_desc">Huidig: %1$s</string>
     <string name="settings_app_language_picker_title">App-taal kiezen</string>
     <string name="settings_app_language_system_default">Systeemstandaard</string>
+    <string name="settings_app_language_voice_search_english">Engels gebruiken voor zoeken met spraak</string>
     <string name="settings_launcher_icon_reset_default">Herstellen naar standaard</string>
     <string name="settings_launcher_icon_title">App-icoon wijzigen</string>
     <string name="settings_search_bar_style_title">Zoekbalk</string>

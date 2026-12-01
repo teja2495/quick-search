@@ -880,6 +880,7 @@
     <string name="settings_app_language_desc">الحالي: %1$s</string>
     <string name="settings_app_language_picker_title">اختيار لغة التطبيق</string>
     <string name="settings_app_language_system_default">الإعداد الافتراضي للنظام</string>
+    <string name="settings_app_language_voice_search_english">استخدام الإنجليزية للبحث الصوتي</string>
     <string name="settings_launcher_icon_reset_default">إعادة تعيين للأيقونة الافتراضية</string>
     <string name="settings_launcher_icon_title">تغيير أيقونة التطبيق</string>
     <string name="settings_search_bar_style_title">شريط البحث</string>

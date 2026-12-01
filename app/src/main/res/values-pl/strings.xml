@@ -863,6 +863,7 @@
     <string name="settings_app_language_desc">Bieżący: %1$s</string>
     <string name="settings_app_language_picker_title">Wybierz język aplikacji</string>
     <string name="settings_app_language_system_default">Domyślny systemowy</string>
+    <string name="settings_app_language_voice_search_english">Używaj angielskiego w wyszukiwaniu głosowym</string>
     <string name="settings_launcher_icon_reset_default">Przywróć domyślną</string>
     <string name="settings_launcher_icon_title">Zmień ikonę aplikacji</string>
     <string name="settings_search_bar_style_title">Pasek wyszukiwania</string>
