@@ -1,5 +1,8 @@
 package com.tk.quicksearch.widgets.utils
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.os.Build
 import androidx.compose.foundation.background
@@ -80,7 +83,6 @@ fun WidgetPreviewCard(
     launcherContentScale: Float = 1f,
 ) {
     val previewState = state.enforceVariantConstraints(widgetVariant)
-    val context = LocalContext.current
     val wallpaperBitmap = rememberWidgetPreviewWallpaper()
     if (widgetVariant == WidgetVariant.MEDIA_CONTROLS) {
         MediaControlsWidgetPreview(state = previewState, wallpaperBitmap = wallpaperBitmap)
@@ -98,6 +100,25 @@ fun WidgetPreviewCard(
         )
         return
     }
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        SearchBarWidgetPreview(
+            previewState = previewState,
+            widgetVariant = widgetVariant,
+            wallpaperBitmap = wallpaperBitmap,
+            measuredWidth = maxWidth - PREVIEW_WALLPAPER_HORIZONTAL_PADDING * 2,
+        )
+    }
+}
+
+/** The search bar and Custom Buttons previews; [measuredWidth] is the room the bar gets on screen. */
+@Composable
+private fun SearchBarWidgetPreview(
+    previewState: WidgetPreferences,
+    widgetVariant: WidgetVariant,
+    wallpaperBitmap: ImageBitmap?,
+    measuredWidth: androidx.compose.ui.unit.Dp,
+) {
+    val context = LocalContext.current
     val colors = calculatePreviewColors(previewState)
     val borderShape = RoundedCornerShape(previewState.borderRadiusDp.dp)
     val shouldShowBorder = previewState.borderWidthDp >= WidgetConfigConstants.BORDER_VISIBILITY_THRESHOLD
@@ -113,9 +134,23 @@ fun WidgetPreviewCard(
         )
     val verticalInset = previewState.internalVerticalPaddingDp.finiteOr(0f).dp
     val innerHorizontalPadding = WidgetConfigConstants.PREVIEW_INNER_PADDING
-    val previewBarHeight = (WidgetConfigConstants.PREVIEW_HEIGHT - (verticalInset * 2)).coerceAtLeast(1.dp)
     val customButtons = previewState.customButtons.filterNotNull()
     val iconSize = WidgetConfigConstants.PREVIEW_ICON_SIZE * previewState.iconSizeScale
+    // Shows every row the buttons need at the width the preview has; the placed widget shows as many
+    // rows as its height allows.
+    val customButtonsGrid =
+        if (widgetVariant == WidgetVariant.CUSTOM_BUTTONS_ONLY) {
+            WidgetLayoutUtils.customButtonsGrid(
+                count = customButtons.size,
+                availableWidth = measuredWidth - (outerHorizontalPadding + WidgetLayoutUtils.customButtonsInset) * 2,
+                gap = WidgetLayoutUtils.customButtonsGap(customButtons.size, measuredWidth),
+                cellSize = WidgetLayoutUtils.customButtonCellSize(iconSize),
+            )
+        } else {
+            null
+        }
+    val previewBarHeight =
+        ((customButtonsGrid?.barHeight ?: WidgetConfigConstants.PREVIEW_HEIGHT) - (verticalInset * 2)).coerceAtLeast(1.dp)
     val showMic = previewState.micAction != MicAction.OFF
     val searchShortcuts = if (widgetVariant == WidgetVariant.STANDARD) {
         customButtons.take(
@@ -304,12 +339,9 @@ fun WidgetPreviewCard(
                             R.drawable.ic_widget_shortcut,
                             R.drawable.ic_widget_settings,
                         )
-                    val touchSpace = DesignTokens.MinTouchTarget
-                    val availableWidth = previewWidth - (outerHorizontalPadding + WidgetLayoutUtils.customButtonsInset) * 2
-                    val capacity = WidgetLayoutUtils.buttonCapacity(
-                        availableWidth, WidgetLayoutUtils.customButtonsGap(customButtons.size, previewWidth),
-                    )
-                    val visibleButtons = customButtons.take(capacity)
+                    val grid = customButtonsGrid ?: WidgetLayoutUtils.CustomButtonsGrid(columns = 0, rows = 1)
+                    val touchSpace = grid.cellSize
+                    val visibleButtons = customButtons.take(grid.capacity)
                     Box(
                         modifier =
                             Modifier
@@ -317,37 +349,57 @@ fun WidgetPreviewCard(
                                 .padding(horizontal = WidgetLayoutUtils.customButtonsInset),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Row(
+                        Column(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             if (visibleButtons.isNotEmpty()) {
-                                visibleButtons.forEach { action ->
-                                    Box(
-                                        modifier = Modifier.size(touchSpace),
-                                        contentAlignment = Alignment.Center,
+                                // Each row keeps a full row's spacing, so columns line up and a short last row centers.
+                                val columns = minOf(grid.columns, visibleButtons.size).coerceAtLeast(1)
+                                val contentWidth = measuredWidth - (outerHorizontalPadding + WidgetLayoutUtils.customButtonsInset) * 2
+                                val gap = ((contentWidth - touchSpace * columns) / (columns + 1)).coerceAtLeast(0.dp)
+                                visibleButtons.chunked(columns).forEach { rowButtons ->
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center,
                                     ) {
-                                        CustomWidgetButtonIcon(
-                                            action = action,
-                                            iconSize = iconSize,
-                                            iconPackPackage = iconPackPackage,
-                                            tintColor = colors.textIcon,
-                                        )
+                                        rowButtons.forEach { action ->
+                                            Box(
+                                                modifier =
+                                                    Modifier
+                                                        .padding(horizontal = gap / 2)
+                                                        .size(touchSpace),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                CustomWidgetButtonIcon(
+                                                    action = action,
+                                                    iconSize = iconSize,
+                                                    iconPackPackage = iconPackPackage,
+                                                    tintColor = colors.textIcon,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             } else {
-                                placeholderIcons.take(capacity).forEach { iconRes ->
-                                    Box(
-                                        modifier = Modifier.size(touchSpace),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = iconRes),
-                                            contentDescription = null,
-                                            tint = colors.textIcon,
-                                            modifier = Modifier.size(iconSize),
-                                        )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                ) {
+                                    placeholderIcons.take(grid.columns).forEach { iconRes ->
+                                        Box(
+                                            modifier = Modifier.size(touchSpace),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = iconRes),
+                                                contentDescription = null,
+                                                tint = colors.textIcon,
+                                                modifier = Modifier.size(iconSize),
+                                            )
+                                        }
                                     }
                                 }
                             }

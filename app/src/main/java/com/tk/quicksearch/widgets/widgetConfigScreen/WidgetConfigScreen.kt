@@ -22,6 +22,7 @@ import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetConfigScaf
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetItemsSection
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonsSection
 import com.tk.quicksearch.widgets.utils.WidgetButtonSlotConfig
+import com.tk.quicksearch.widgets.utils.WidgetRanges
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetBackgroundSection
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetSelectedNoteSection
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetTextColorSection
@@ -146,9 +147,10 @@ fun WidgetConfigScreen(
                     CustomWidgetButtonsSection(
                         state = constrainedState,
                         searchViewModel = searchViewModel,
+                        // The Custom Buttons widget takes any number of buttons; the search widget has two slots.
                         maxButtons =
                             if (widgetVariant == WidgetVariant.CUSTOM_BUTTONS_ONLY) {
-                                WidgetButtonSlotConfig.CUSTOM_ONLY_COUNT
+                                null
                             } else {
                                 WidgetButtonSlotConfig.STANDARD_COUNT
                             },
@@ -210,6 +212,17 @@ fun WidgetConfigScreen(
                 )
                 if (isAtAGlance) {
                     WidgetTextSizeSection(state = constrainedState, onStateChange = onConstrainedStateChange)
+                }
+                if (widgetVariant == WidgetVariant.CUSTOM_BUTTONS_ONLY) {
+                    // Larger icons get larger tap cells, so fewer fit in each row.
+                    SegmentedGroup {
+                        WidgetIconSizeSection(
+                            state = constrainedState,
+                            valueRange = WidgetRanges.ICON_SIZE_SCALE_MIN..WidgetRanges.ICON_SIZE_SCALE_MAX,
+                            steps = 11,
+                            onStateChange = onConstrainedStateChange,
+                        )
+                    }
                 }
                 if (widgetVariant == WidgetVariant.STANDARD) {
                     // The search bar's own options as one group of tiles.

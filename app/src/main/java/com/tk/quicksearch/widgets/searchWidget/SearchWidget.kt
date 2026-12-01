@@ -110,17 +110,34 @@ class SearchWidget(
         val widgetPadding = 0.dp
         val resolvedWidth = WidgetLayoutUtils.resolveOr(widgetSize.width, defaultWidth)
         val widthDp = (resolvedWidth.value.finiteOr(defaultWidth.value)).dp
-        // Force fixed height regardless of grid size
-        val heightDp = defaultHeight
         val isNarrowWidth = widthDp <= WidgetLayoutUtils.TWO_COLUMN_WIDTH_DP.dp
         val displayedWidthDp = widthDp - (widgetPadding * 2)
-        val displayedHeightDp = heightDp - (widgetPadding * 2)
         val outerHorizontalPadding =
             computeSafeOuterHorizontalPadding(
                 widthDp = widthDp,
                 requestedPaddingDp = config.internalHorizontalPaddingDp,
             )
         val verticalInset = config.internalVerticalPaddingDp.finiteOr(0f).dp
+        val customButtons = config.customButtons.filterNotNull()
+        // The Custom Buttons widget grows a row at a time when the widget is tall enough; the
+        // search bar keeps a fixed height regardless of grid size.
+        val customButtonsGrid =
+            if (variant == WidgetVariant.CUSTOM_BUTTONS_ONLY) {
+                customButtonsGridFor(
+                    widthDp = widthDp,
+                    outerHorizontalPadding = outerHorizontalPadding,
+                    // The bar is drawn at its height minus twice the inset, so this keeps the drawn bar
+                    // inside the widget.
+                    availableHeight =
+                        WidgetLayoutUtils.resolveOr(widgetSize.height, defaultHeight) + verticalInset * 2,
+                    count = customButtons.size,
+                    iconSize = (20f * config.iconSizeScale).dp,
+                )
+            } else {
+                null
+            }
+        val heightDp = customButtonsGrid?.barHeight ?: defaultHeight
+        val displayedHeightDp = heightDp - (widgetPadding * 2)
         val renderedBarWidthDp = (displayedWidthDp - (outerHorizontalPadding * 2)).coerceAtLeast(1.dp)
         val renderedBarHeightDp = (displayedHeightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
 
@@ -168,7 +185,6 @@ class SearchWidget(
                     micAction = config.micAction,
                 )
             }
-        val customButtons = config.customButtons.filterNotNull()
 
         when (variant) {
             WidgetVariant.STANDARD ->
@@ -212,6 +228,7 @@ class SearchWidget(
                     internalHorizontalPaddingDp = config.internalHorizontalPaddingDp,
                     internalVerticalPaddingDp = config.internalVerticalPaddingDp,
                     customButtons = customButtons,
+                    grid = customButtonsGrid ?: WidgetLayoutUtils.CustomButtonsGrid(columns = 0, rows = 1),
                 )
             // Rendered by MediaControlsWidget, NoteWidget and AtAGlanceWidget; SearchWidget is never bound to those providers.
             WidgetVariant.MEDIA_CONTROLS,

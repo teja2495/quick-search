@@ -111,14 +111,17 @@ fun WidgetIconSizeSection(
     state: WidgetPreferences,
     index: Int = 0,
     count: Int = 1,
+    valueRange: ClosedFloatingPointRange<Float> =
+        WidgetRanges.SEARCH_ICON_SIZE_SCALE_MIN..WidgetRanges.SEARCH_ICON_SIZE_SCALE_MAX,
+    steps: Int = 8,
     onStateChange: (WidgetPreferences) -> Unit,
 ) {
     WidgetSettingTile(index = index, count = count) {
         SliderRow(
             label = stringResource(R.string.widget_slider_icon_size),
-            value = state.iconSizeScale,
-            valueRange = 1f..1.4f,
-            steps = 8,
+            value = state.iconSizeScale.coerceIn(valueRange),
+            valueRange = valueRange,
+            steps = steps,
             valueFormatter = { "${(it * 100).roundToInt()}%" },
             onValueChange = { onStateChange(state.copy(iconSizeScale = it)) },
         )

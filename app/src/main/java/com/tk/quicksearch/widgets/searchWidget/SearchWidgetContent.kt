@@ -36,6 +36,7 @@ import androidx.glance.background
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
+import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
@@ -87,6 +88,22 @@ internal fun Context.customButtonWidgetClickAction(action: CustomWidgetButtonAct
 private fun Context.commandButtonIconKey(action: CustomWidgetButtonAction): Int? =
     (action as? CustomWidgetButtonAction.Command)?.choice()?.currentIcon?.invoke(this)
 
+/** Rows and columns of custom buttons for a widget [widthDp] wide, matching [CustomButtonsOnlyWidgetContent]. */
+internal fun customButtonsGridFor(
+    widthDp: Dp,
+    outerHorizontalPadding: Dp,
+    availableHeight: Dp?,
+    count: Int,
+    iconSize: Dp,
+): WidgetLayoutUtils.CustomButtonsGrid =
+    WidgetLayoutUtils.customButtonsGrid(
+        count = count,
+        availableWidth = widthDp - outerHorizontalPadding * 2 - WidgetLayoutUtils.customButtonsInset * 2,
+        gap = WidgetLayoutUtils.customButtonsGap(count, widthDp),
+        availableHeight = availableHeight,
+        cellSize = WidgetLayoutUtils.customButtonCellSize(iconSize),
+    )
+
 @Composable
 internal fun CustomButtonsOnlyWidgetContent(
     widthDp: Dp,
@@ -103,6 +120,7 @@ internal fun CustomButtonsOnlyWidgetContent(
     internalHorizontalPaddingDp: Float,
     internalVerticalPaddingDp: Float,
     customButtons: List<CustomWidgetButtonAction>,
+    grid: WidgetLayoutUtils.CustomButtonsGrid,
 ) {
     val context = LocalContext.current
     val iconPackPackage =
@@ -111,7 +129,7 @@ internal fun CustomButtonsOnlyWidgetContent(
         }
     val density = context.resources.displayMetrics.density
     val iconSizePx = (iconSize.value * density).roundToInt().coerceAtLeast(1)
-    val touchSpace = DesignTokens.MinTouchTarget
+    val touchSpace = grid.cellSize
     val outerHorizontalPadding =
         computeSafeOuterHorizontalPadding(
             widthDp = widthDp,
@@ -120,18 +138,18 @@ internal fun CustomButtonsOnlyWidgetContent(
     val verticalInset = internalVerticalPaddingDp.finiteOr(0f).dp
     val contentHorizontalPadding = WidgetLayoutUtils.customButtonsInset
     val barHeight = (heightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
-    val minimumGap = WidgetLayoutUtils.customButtonsGap(customButtons.size, widthDp)
     val containerWidth = (widthDp.value - (outerHorizontalPadding.value * 2f)).coerceAtLeast(0f)
-    val availableWidth = containerWidth.dp - contentHorizontalPadding * 2
-    val visibleButtons = customButtons.take(WidgetLayoutUtils.buttonCapacity(availableWidth, minimumGap))
+    val visibleButtons = customButtons.take(grid.capacity)
+    // Every row spaces its buttons as a full row would, so columns line up and a short last row centers.
+    val columnsPerRow = minOf(grid.columns, visibleButtons.size)
     val gapWidth =
-        if (visibleButtons.isEmpty()) {
+        if (columnsPerRow == 0) {
             0.dp
         } else {
-            val totalButtonWidth = touchSpace.value * visibleButtons.size
+            val totalButtonWidth = touchSpace.value * columnsPerRow
             val available =
                 (containerWidth - (contentHorizontalPadding.value * 2f) - totalButtonWidth).coerceAtLeast(0f)
-            (available / (visibleButtons.size + 1)).dp
+            (available / (columnsPerRow + 1)).dp
         }
     val buttonHorizontalPadding = (gapWidth.value / 2f).dp
 
@@ -161,63 +179,97 @@ internal fun CustomButtonsOnlyWidgetContent(
                     contentHorizontalPadding = contentHorizontalPadding,
                     contentAlignment = Alignment.Center,
                 ) {}
-                Row(
+                Column(
                     modifier = GlanceModifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    visibleButtons.forEach { action ->
-                        val icon =
-                            remember(
-                                action,
-                                iconPackPackage,
-                                iconSizePx,
-                                textIconColor,
-                                context.commandButtonIconKey(action),
-                            ) {
-                                rememberWidgetButtonIcon(
-                                    context = context,
+                    visibleButtons.chunked(grid.columns.coerceAtLeast(1)).forEach { rowButtons ->
+                        Row(
+                            modifier = GlanceModifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            rowButtons.forEach { action ->
+                                CustomWidgetButtonCell(
                                     action = action,
+                                    iconPackPackage = iconPackPackage,
+                                    iconSize = iconSize,
                                     iconSizePx = iconSizePx,
                                     textIconColor = textIconColor,
-                                    iconPackPackage = iconPackPackage,
-                                )
-                            }
-                        Box(
-                            modifier =
-                                GlanceModifier
-                                    .padding(horizontal = buttonHorizontalPadding),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                modifier =
-                                    GlanceModifier
-                                        .size(touchSpace)
-                                        .clickable(context.customButtonWidgetClickAction(action)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val imageProvider =
-                                    when {
-                                        icon.bitmap != null -> ImageProvider(icon.bitmap)
-                                        icon.drawableResId != null -> ImageProvider(icon.drawableResId)
-                                        else -> ImageProvider(R.drawable.ic_widget_search)
-                                    }
-                                Image(
-                                    provider = imageProvider,
-                                    contentDescription = action.contentDescription(),
-                                    modifier = GlanceModifier.size(iconSize),
-                                    colorFilter =
-                                        if (icon.shouldTint) {
-                                            ColorFilter.tint(textIconColorProvider)
-                                        } else {
-                                            null
-                                        },
+                                    textIconColorProvider = textIconColorProvider,
+                                    horizontalPadding = buttonHorizontalPadding,
+                                    cellSize = touchSpace,
                                 )
                             }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun CustomWidgetButtonCell(
+    action: CustomWidgetButtonAction,
+    iconPackPackage: String?,
+    iconSize: Dp,
+    iconSizePx: Int,
+    textIconColor: Color,
+    textIconColorProvider: ColorProvider,
+    horizontalPadding: Dp,
+    cellSize: Dp,
+) {
+    val context = LocalContext.current
+    val touchSpace = cellSize
+
+    val icon =
+        remember(
+            action,
+            iconPackPackage,
+            iconSizePx,
+            textIconColor,
+            context.commandButtonIconKey(action),
+        ) {
+            rememberWidgetButtonIcon(
+                context = context,
+                action = action,
+                iconSizePx = iconSizePx,
+                textIconColor = textIconColor,
+                iconPackPackage = iconPackPackage,
+            )
+        }
+    Box(
+        modifier =
+            GlanceModifier
+                .padding(horizontal = horizontalPadding),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier =
+                GlanceModifier
+                    .size(touchSpace)
+                    .clickable(context.customButtonWidgetClickAction(action)),
+            contentAlignment = Alignment.Center,
+        ) {
+            val imageProvider =
+                when {
+                    icon.bitmap != null -> ImageProvider(icon.bitmap)
+                    icon.drawableResId != null -> ImageProvider(icon.drawableResId)
+                    else -> ImageProvider(R.drawable.ic_widget_search)
+                }
+            Image(
+                provider = imageProvider,
+                contentDescription = action.contentDescription(),
+                modifier = GlanceModifier.size(iconSize),
+                colorFilter =
+                    if (icon.shouldTint) {
+                        ColorFilter.tint(textIconColorProvider)
+                    } else {
+                        null
+                    },
+            )
         }
     }
 }

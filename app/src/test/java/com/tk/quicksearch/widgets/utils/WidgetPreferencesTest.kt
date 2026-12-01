@@ -34,4 +34,14 @@ class WidgetPreferencesTest {
         assertEquals(SearchIconDisplay.OFF, constrained.searchIconDisplay)
         assertFalse(constrained.showLabel)
     }
+
+    @Test
+    fun `custom buttons widget keeps every button and drops empty slots`() {
+        val buttons = List(9) { CustomWidgetButtonAction.App("com.example.app$it", "Example $it") }
+        val preferences = WidgetPreferences(customButtons = listOf(null) + buttons + null)
+
+        val constrained = preferences.enforceVariantConstraints(WidgetVariant.CUSTOM_BUTTONS_ONLY)
+
+        assertEquals(buttons, constrained.customButtons)
+    }
 }

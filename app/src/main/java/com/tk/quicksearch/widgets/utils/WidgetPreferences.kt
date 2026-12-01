@@ -67,8 +67,9 @@ enum class WidgetVariant {
 
 internal object WidgetButtonSlotConfig {
     const val STANDARD_COUNT = 2
-    const val CUSTOM_ONLY_COUNT = 6
-    const val MAX_COUNT = CUSTOM_ONLY_COUNT
+
+    /** The Custom Buttons widget has no fixed slots; this only guards against runaway lists. */
+    const val MAX_COUNT = 100
 }
 
 internal object WidgetDefaults {
@@ -108,8 +109,11 @@ internal object WidgetRanges {
     const val INTERNAL_HORIZONTAL_PADDING_MAX = 16f
     const val INTERNAL_VERTICAL_PADDING_MIN = -12f
     const val INTERNAL_VERTICAL_PADDING_MAX = 12f
-    const val ICON_SIZE_SCALE_MIN = 1f
-    const val ICON_SIZE_SCALE_MAX = 1.4f
+    // The Custom Buttons widget uses the full range; the search widget keeps its own narrower one.
+    const val ICON_SIZE_SCALE_MIN = 0.8f
+    const val ICON_SIZE_SCALE_MAX = 2f
+    const val SEARCH_ICON_SIZE_SCALE_MIN = 1f
+    const val SEARCH_ICON_SIZE_SCALE_MAX = 1.4f
     const val TEXT_SCALE_MIN = 0.8f
     const val TEXT_SCALE_MAX = 1.5f
 }
@@ -139,6 +143,10 @@ private object WidgetKeys {
         booleanPreferencesKey("quick_search_widget_use_device_theme_background")
     val USE_HOME_SCREEN_APPEARANCE =
         booleanPreferencesKey("quick_search_widget_use_home_screen_appearance")
+    /** JSON array of every custom button; empty slots are JSON null. Replaces the per-slot keys below. */
+    val CUSTOM_BUTTONS = stringPreferencesKey("quick_search_widget_custom_buttons")
+
+    // Per-slot keys from before the button list; read only when [CUSTOM_BUTTONS] is missing.
     val CUSTOM_BUTTON_0 = stringPreferencesKey("quick_search_widget_custom_button_0")
     val CUSTOM_BUTTON_1 = stringPreferencesKey("quick_search_widget_custom_button_1")
     val CUSTOM_BUTTON_2 = stringPreferencesKey("quick_search_widget_custom_button_2")
@@ -201,7 +209,7 @@ data class WidgetPreferences(
         get() = customButtons.any { it != null }
 
     fun coerceToValidRanges(): WidgetPreferences {
-        val normalizedButtons = normalizeCustomButtons(customButtons, WidgetButtonSlotConfig.MAX_COUNT)
+        val normalizedButtons = customButtons.take(WidgetButtonSlotConfig.MAX_COUNT)
         val hasCustomButtons = normalizedButtons.any { it != null }
         return copy(
             borderRadiusDp =
@@ -277,15 +285,7 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
             WidgetTheme.entries.find { it.value == themeString }
         } ?: WidgetDefaults.THEME
 
-    val customButtons =
-        listOf(
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_0]),
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_1]),
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_2]),
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_3]),
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_4]),
-            customWidgetActionFromManagedJson(context, this[WidgetKeys.CUSTOM_BUTTON_5]),
-        )
+    val customButtons = decodeCustomButtons(context)
 
     return WidgetPreferences(
         borderColor = this[WidgetKeys.BORDER_COLOR] ?: WidgetDefaults.BORDER_COLOR_ARGB,
@@ -366,19 +366,15 @@ fun MutablePreferences.applyWidgetPreferences(
     this[WidgetKeys.INTERNAL_VERTICAL_PADDING] = validated.internalVerticalPaddingDp
     this[WidgetKeys.USE_DEVICE_THEME_BACKGROUND] = validated.useDeviceThemeBackground
     this[WidgetKeys.USE_HOME_SCREEN_APPEARANCE] = validated.useHomeScreenAppearance
-    val customButtons = normalizeCustomButtons(validated.customButtons, WidgetButtonSlotConfig.MAX_COUNT)
-    customButtons.getOrNull(0)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_0] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_0)
-    customButtons.getOrNull(1)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_1] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_1)
-    customButtons.getOrNull(2)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_2] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_2)
-    customButtons.getOrNull(3)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_3] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_3)
-    customButtons.getOrNull(4)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_4] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_4)
-    customButtons.getOrNull(5)?.let { action -> this[WidgetKeys.CUSTOM_BUTTON_5] = action.toManagedJson(context) }
-        ?: remove(WidgetKeys.CUSTOM_BUTTON_5)
+    val customButtons = validated.customButtons.take(WidgetButtonSlotConfig.MAX_COUNT).dropLastWhile { it == null }
+    if (customButtons.isEmpty()) {
+        remove(WidgetKeys.CUSTOM_BUTTONS)
+    } else {
+        val array = org.json.JSONArray()
+        customButtons.forEach { action -> array.put(action?.let { org.json.JSONObject(it.toManagedJson(context)) } ?: org.json.JSONObject.NULL) }
+        this[WidgetKeys.CUSTOM_BUTTONS] = array.toString()
+    }
+    LEGACY_CUSTOM_BUTTON_KEYS.forEach { remove(it) }
     validated.noteId?.let { this[WidgetKeys.NOTE_ID] = it } ?: remove(WidgetKeys.NOTE_ID)
     if (validated.glanceItems.isEmpty()) {
         remove(WidgetKeys.GLANCE_ITEMS)
@@ -388,6 +384,25 @@ fun MutablePreferences.applyWidgetPreferences(
     validated.glanceAppNotificationFilters?.let { this[WidgetKeys.GLANCE_APP_NOTIFICATION_FILTERS] = AppNotificationFiltersCodec.encode(it) }
         ?: remove(WidgetKeys.GLANCE_APP_NOTIFICATION_FILTERS)
     this[WidgetKeys.SHOW_EMPTY_DATE] = validated.showEmptyDate
+}
+
+private val LEGACY_CUSTOM_BUTTON_KEYS =
+    listOf(
+        WidgetKeys.CUSTOM_BUTTON_0,
+        WidgetKeys.CUSTOM_BUTTON_1,
+        WidgetKeys.CUSTOM_BUTTON_2,
+        WidgetKeys.CUSTOM_BUTTON_3,
+        WidgetKeys.CUSTOM_BUTTON_4,
+        WidgetKeys.CUSTOM_BUTTON_5,
+    )
+
+private fun Preferences.decodeCustomButtons(context: Context): List<CustomWidgetButtonAction?> {
+    val raw = this[WidgetKeys.CUSTOM_BUTTONS]
+        ?: return LEGACY_CUSTOM_BUTTON_KEYS.map { customWidgetActionFromManagedJson(context, this[it]) }
+    val array = runCatching { org.json.JSONArray(raw) }.getOrNull() ?: return emptyList()
+    return (0 until minOf(array.length(), WidgetButtonSlotConfig.MAX_COUNT)).map { index ->
+        array.optJSONObject(index)?.let { customWidgetActionFromManagedJson(context, it.toString()) }
+    }
 }
 
 private fun decodeGlanceItems(raw: String?): Map<String, Boolean> {
@@ -449,6 +464,11 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
     return when (variant) {
         WidgetVariant.STANDARD ->
             normalized.copy(
+                iconSizeScale =
+                    normalized.iconSizeScale.coerceIn(
+                        WidgetRanges.SEARCH_ICON_SIZE_SCALE_MIN,
+                        WidgetRanges.SEARCH_ICON_SIZE_SCALE_MAX,
+                    ),
                 customButtons =
                     normalizeCustomButtons(
                         normalized.customButtons,
@@ -460,11 +480,7 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
                 showLabel = false,
                 searchIconDisplay = SearchIconDisplay.OFF,
                 micAction = OFF,
-                customButtons =
-                    normalizeCustomButtons(
-                        normalized.customButtons,
-                        WidgetButtonSlotConfig.CUSTOM_ONLY_COUNT,
-                    ),
+                customButtons = normalized.customButtons.filterNotNull(),
             )
         // Only the background (light, dark or a custom color), text and icon color (white, black
         // or a custom color), corner radius and background transparency are configurable.

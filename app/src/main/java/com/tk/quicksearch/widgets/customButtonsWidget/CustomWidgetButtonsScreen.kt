@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,9 +80,27 @@ import kotlinx.coroutines.withContext
 fun CustomWidgetButtonsSection(
     state: WidgetPreferences,
     searchViewModel: SearchViewModel,
-    maxButtons: Int = WidgetButtonSlotConfig.STANDARD_COUNT,
+    /** Fixed slot count, or null for an open list that ends in a single Add tile. */
+    maxButtons: Int? = WidgetButtonSlotConfig.STANDARD_COUNT,
     onStateChange: (WidgetPreferences) -> Unit,
 ) {
+    val slots =
+        if (maxButtons == null) {
+            state.customButtons.filterNotNull()
+        } else {
+            state.customButtons.normalizedSlots(maxButtons)
+        }
+
+    // Sets the button at [index]; past the end it appends, and clearing one in an open list removes it.
+    fun slotsWith(index: Int, action: CustomWidgetButtonAction?): List<CustomWidgetButtonAction?> =
+        slots.toMutableList().apply {
+            when {
+                index !in indices -> if (action != null) add(action)
+                action == null && maxButtons == null -> removeAt(index)
+                else -> this[index] = action
+            }
+        }
+
     val searchState by searchViewModel.uiState.collectAsState()
     val iconPackPackage = searchState.selectedIconPackPackage
     val context = LocalContext.current
@@ -101,10 +120,8 @@ fun CustomWidgetButtonsSection(
                 loadCustomIconAsBase64(context, uri, maxSizePx = 128)
             }
             if (encoded != null) {
-                val updatedButtons = state.customButtons.normalizedSlots(maxButtons).toMutableList()
-                val existing = updatedButtons.getOrNull(slotIndex) ?: return@launch
-                updatedButtons[slotIndex] = existing.withCustomIcon(encoded)
-                onStateChange(state.copy(customButtons = updatedButtons))
+                val existing = slots.getOrNull(slotIndex) ?: return@launch
+                onStateChange(state.copy(customButtons = slotsWith(slotIndex, existing.withCustomIcon(encoded))))
             }
         }
     }
@@ -116,12 +133,12 @@ fun CustomWidgetButtonsSection(
 
     WidgetSettingTile(title = stringResource(R.string.widget_custom_buttons_title)) {
         CustomButtonsRow(
-            actions = state.customButtons.normalizedSlots(maxButtons),
+            actions = if (maxButtons == null) slots + null else slots,
             iconPackPackage = iconPackPackage,
-            compactMode = maxButtons > WidgetButtonSlotConfig.STANDARD_COUNT,
+            compactMode = maxButtons == null,
             onSlotClick = { index -> activeSlotIndex = index },
             onReorder = { reordered ->
-                val normalized = reordered.normalizedSlots(maxButtons)
+                val normalized = if (maxButtons == null) reordered.filterNotNull() else reordered.normalizedSlots(maxButtons)
                 val hasButtons = normalized.any { it != null }
                 val updated =
                     state.copy(
@@ -131,8 +148,7 @@ fun CustomWidgetButtonsSection(
                 onStateChange(updated)
             },
             onReset = { index ->
-                val updatedButtons = state.customButtons.normalizedSlots(maxButtons).toMutableList()
-                updatedButtons[index] = null
+                val updatedButtons = slotsWith(index, null)
                 val hasButtons = updatedButtons.any { it != null }
                 val updated =
                     state.copy(
@@ -150,15 +166,13 @@ fun CustomWidgetButtonsSection(
     }
 
     folderColourEditSlotIndex?.let { slotIndex ->
-        val folderAction = state.customButtons.normalizedSlots(maxButtons).getOrNull(slotIndex)
+        val folderAction = slots.getOrNull(slotIndex)
         if (folderAction is CustomWidgetButtonAction.File && folderAction.isDirectory) {
             FolderIconColourDialog(
                 selectedColour = folderAction.resolvedFolderIconColorArgb(),
                 onDismiss = { folderColourEditSlotIndex = null },
                 onColourSelected = { colour ->
-                    val updatedButtons = state.customButtons.normalizedSlots(maxButtons).toMutableList()
-                    updatedButtons[slotIndex] = folderAction.withFolderIconColor(colour.toArgb())
-                    onStateChange(state.copy(customButtons = updatedButtons))
+                    onStateChange(state.copy(customButtons = slotsWith(slotIndex, folderAction.withFolderIconColor(colour.toArgb()))))
                     folderColourEditSlotIndex = null
                 },
             )
@@ -170,15 +184,13 @@ fun CustomWidgetButtonsSection(
     val slotIndex = activeSlotIndex
     if (slotIndex != null) {
         CustomWidgetButtonPickerDialog(
-            currentAction = state.customButtons.normalizedSlots(maxButtons).getOrNull(slotIndex),
+            currentAction = slots.getOrNull(slotIndex),
             searchState = searchState,
             iconPackPackage = iconPackPackage,
             onQueryChange = searchViewModel::onQueryChange,
             onDismiss = onDismissDialog,
             onSelect = { action ->
-                val updatedButtons = state.customButtons.normalizedSlots(maxButtons).toMutableList()
-                updatedButtons[slotIndex] = action
-                val updated = state.copy(customButtons = updatedButtons, showLabel = false)
+                val updated = state.copy(customButtons = slotsWith(slotIndex, action), showLabel = false)
                 onStateChange(updated)
                 onDismissDialog()
             },
@@ -220,14 +232,14 @@ private fun CustomButtonsRow(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
         ) {
-            actions.chunked(3).forEachIndexed { rowIndex, rowActions ->
+            actions.chunked(COMPACT_COLUMNS).forEachIndexed { rowIndex, rowActions ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     rowActions.forEachIndexed { columnIndex, action ->
-                        val index = rowIndex * 3 + columnIndex
+                        val index = rowIndex * COMPACT_COLUMNS + columnIndex
                         var showMenu by remember { mutableStateOf(false) }
                         Box(
                             modifier =
@@ -288,6 +300,8 @@ private fun CustomButtonsRow(
                             }
                         }
                     }
+                    // Keep tiles in a short last row the same width as the rows above.
+                    repeat(COMPACT_COLUMNS - rowActions.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
@@ -433,6 +447,8 @@ private fun FolderIconColourDialog(
         onConfirm = onColourSelected,
     )
 }
+
+private const val COMPACT_COLUMNS = 3
 
 private const val DEFAULT_FOLDER_ICON_COLOR_ARGB = 0xFF4F8F74.toInt()
 
