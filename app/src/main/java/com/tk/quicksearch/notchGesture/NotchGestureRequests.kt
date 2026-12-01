@@ -4,10 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/**
- * Something the search screen should open once it is in front: from a notch tap, or (All Apps) from
- * the Search Results settings page.
- */
+/** Something the search screen should open once a notch tap brings it to the front. */
 sealed interface NotchGestureRequest {
     data object AllApps : NotchGestureRequest
 

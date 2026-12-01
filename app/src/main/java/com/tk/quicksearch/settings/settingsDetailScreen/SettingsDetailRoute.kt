@@ -66,6 +66,7 @@ fun SettingsDetailRoute(
     LaunchedEffect(Unit) { viewModel.loadExcludedItemsForSettings(onlyIfNotLoaded = true) }
 
     val state = uiState.toSettingsScreenState()
+    var showAllAppsDrawer by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -413,8 +414,16 @@ fun SettingsDetailRoute(
                 disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                 onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
                 onNavigateToDetail = onNavigateToDetail,
-                onNavigateToSearch = onNavigateToSearch,
+                onOpenAllAppsDrawer = { showAllAppsDrawer = true },
                 scrollState = scrollState,
+        )
+    }
+
+    if (showAllAppsDrawer) {
+        SettingsAllAppsDrawer(
+                viewModel = viewModel,
+                uiState = uiState,
+                onDismiss = { showAllAppsDrawer = false },
         )
     }
 

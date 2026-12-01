@@ -12,6 +12,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.notificationDots.rememberNotificationBadges
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.isShortcutDisabled
+import com.tk.quicksearch.search.data.preferences.ResultTrigger
+import com.tk.quicksearch.search.folders.AppFolder
 import com.tk.quicksearch.search.folders.appFolderMemberKey
 import com.tk.quicksearch.search.folders.resolveAppFolders
 import com.tk.quicksearch.search.models.AppInfo
@@ -53,40 +55,16 @@ internal fun List<StaticShortcut>.enabledByPackage(
 @Composable
 internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
     val controller = LocalAllAppsDrawerController.current
-    if (!controller.isOpen || params == null || params.allAppsDrawerApps.isEmpty()) return
-    val notificationBadges = rememberNotificationBadges(params.notificationDotsEnabled, params.notificationCountsEnabled)
-    val apps = remember(params.allAppsDrawerApps) { params.allAppsDrawerApps.sortedForAllApps() }
-    val shortcutsByPackage =
-        remember(params.appShortcuts, params.disabledAppShortcutIds) {
-            params.appShortcuts.enabledByPackage(params.disabledAppShortcutIds)
-        }
-    val folderIdByMemberKey =
-        remember(params.appFolders, params.allApps, params.appShortcuts, params.disabledAppShortcutIds) {
-            resolveAppFolders(params.appFolders, params.allApps, params.appShortcuts, params.disabledAppShortcutIds)
-                .flatMap { folder -> folder.members.map { it.memberKey to folder.id } }
-                .toMap()
-        }
-    // Apps inside a folder are unpinned from the grid but still count as pinned.
-    val pinnedPackageNames =
-        remember(params.pinnedPackageNames, params.appFolders, params.allApps) {
-            val appsByMemberKey = params.allApps.associateBy { appFolderMemberKey(it) }
-            params.pinnedPackageNames +
-                folderIdByMemberKey.keys.mapNotNull { appsByMemberKey[it]?.launchCountKey() }
-        }
-    val unpinFromFolder: (AppInfo) -> Boolean = { app ->
-        val memberKey = appFolderMemberKey(app)
-        val folderId = folderIdByMemberKey[memberKey]
-        val folderActions = params.appFolderActions
-        if (folderId != null && folderActions != null) {
-            folderActions.onUnpinFromFolder(folderId, memberKey, params.pinnedAppGridOrder)
-            true
-        } else {
-            false
-        }
-    }
-    AllAppsDrawer(
-        title = stringResource(R.string.settings_app_shortcuts_filter_all_apps),
-        apps = apps,
+    if (!controller.isOpen || params == null) return
+    AppFolderAwareAllAppsDrawer(
+        apps = params.allAppsDrawerApps,
+        allApps = params.allApps,
+        appShortcuts = params.appShortcuts,
+        disabledAppShortcutIds = params.disabledAppShortcutIds,
+        appFolders = params.appFolders,
+        pinnedAppGridOrder = params.pinnedAppGridOrder,
+        pinnedPackageNames = params.pinnedPackageNames,
+        onUnpinFromFolder = params.appFolderActions?.onUnpinFromFolder,
         onDismiss = controller::dismiss,
         onAppClick = { app ->
             controller.dismiss()
@@ -95,24 +73,115 @@ internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
         onAppShortcutClick = params.onAppShortcutClick,
         onAppInfoClick = params.onAppInfoClick,
         onUninstallClick = params.onUninstallClick,
-        onHideApp = { app ->
-            unpinFromFolder(app)
-            params.onHideApp(app)
-        },
+        onHideApp = params.onHideApp,
         onDisableAppShortcut = params.onDisableAppShortcut,
         onPinApp = params.onPinApp,
-        onUnpinApp = { app -> if (!unpinFromFolder(app)) params.onUnpinApp(app) },
+        onUnpinApp = params.onUnpinApp,
         onNicknameClick = params.onNicknameClick,
         onTriggerClick = params.onTriggerClick,
         onOpenInSplitScreen = params.onOpenInSplitScreen,
         getAppNickname = params.getAppNickname,
         getAppTrigger = params.getAppTrigger,
-        pinnedPackageNames = pinnedPackageNames,
-        shortcutsByPackage = shortcutsByPackage,
         appIconSizeStep = params.appIconSizeStep,
         iconPackPackage = params.iconPackPackage,
         appIconShape = params.appIconShape,
-        notificationBadges = notificationBadges,
+        notificationDotsEnabled = params.notificationDotsEnabled,
+        notificationCountsEnabled = params.notificationCountsEnabled,
         hasUsagePermission = params.hasUsagePermission,
+    )
+}
+
+/**
+ * The All Apps drawer with app folders accounted for: apps inside a folder count as pinned, and
+ * hiding or unpinning one takes it out of its folder. Shared by the search screen and Settings.
+ */
+@Composable
+internal fun AppFolderAwareAllAppsDrawer(
+    apps: List<AppInfo>,
+    allApps: List<AppInfo>,
+    appShortcuts: List<StaticShortcut>,
+    disabledAppShortcutIds: Set<String>,
+    appFolders: List<AppFolder>,
+    pinnedAppGridOrder: List<String>,
+    pinnedPackageNames: Set<String>,
+    onUnpinFromFolder: ((folderId: String, memberKey: String, orderKeys: List<String>) -> Unit)?,
+    onDismiss: () -> Unit,
+    onAppClick: (AppInfo) -> Unit,
+    onAppShortcutClick: (StaticShortcut) -> Unit,
+    onAppInfoClick: (AppInfo) -> Unit,
+    onUninstallClick: (AppInfo) -> Unit,
+    onHideApp: (AppInfo) -> Unit,
+    onDisableAppShortcut: (StaticShortcut) -> Unit,
+    onPinApp: (AppInfo) -> Unit,
+    onUnpinApp: (AppInfo) -> Unit,
+    onNicknameClick: (AppInfo) -> Unit,
+    onTriggerClick: (AppInfo) -> Unit,
+    onOpenInSplitScreen: (AppInfo) -> Unit,
+    getAppNickname: (String) -> String?,
+    getAppTrigger: (String) -> ResultTrigger?,
+    appIconSizeStep: Int,
+    iconPackPackage: String?,
+    appIconShape: AppIconShape,
+    notificationDotsEnabled: Boolean,
+    notificationCountsEnabled: Boolean,
+    hasUsagePermission: Boolean,
+) {
+    if (apps.isEmpty()) return
+    val notificationBadges = rememberNotificationBadges(notificationDotsEnabled, notificationCountsEnabled)
+    val sortedApps = remember(apps) { apps.sortedForAllApps() }
+    val shortcutsByPackage =
+        remember(appShortcuts, disabledAppShortcutIds) {
+            appShortcuts.enabledByPackage(disabledAppShortcutIds)
+        }
+    val folderIdByMemberKey =
+        remember(appFolders, allApps, appShortcuts, disabledAppShortcutIds) {
+            resolveAppFolders(appFolders, allApps, appShortcuts, disabledAppShortcutIds)
+                .flatMap { folder -> folder.members.map { it.memberKey to folder.id } }
+                .toMap()
+        }
+    // Apps inside a folder are unpinned from the grid but still count as pinned.
+    val drawerPinnedPackageNames =
+        remember(pinnedPackageNames, folderIdByMemberKey, allApps) {
+            val appsByMemberKey = allApps.associateBy { appFolderMemberKey(it) }
+            pinnedPackageNames +
+                folderIdByMemberKey.keys.mapNotNull { appsByMemberKey[it]?.launchCountKey() }
+        }
+    val unpinFromFolder: (AppInfo) -> Boolean = { app ->
+        val memberKey = appFolderMemberKey(app)
+        val folderId = folderIdByMemberKey[memberKey]
+        if (folderId != null && onUnpinFromFolder != null) {
+            onUnpinFromFolder(folderId, memberKey, pinnedAppGridOrder)
+            true
+        } else {
+            false
+        }
+    }
+    AllAppsDrawer(
+        title = stringResource(R.string.settings_app_shortcuts_filter_all_apps),
+        apps = sortedApps,
+        onDismiss = onDismiss,
+        onAppClick = onAppClick,
+        onAppShortcutClick = onAppShortcutClick,
+        onAppInfoClick = onAppInfoClick,
+        onUninstallClick = onUninstallClick,
+        onHideApp = { app ->
+            unpinFromFolder(app)
+            onHideApp(app)
+        },
+        onDisableAppShortcut = onDisableAppShortcut,
+        onPinApp = onPinApp,
+        onUnpinApp = { app -> if (!unpinFromFolder(app)) onUnpinApp(app) },
+        onNicknameClick = onNicknameClick,
+        onTriggerClick = onTriggerClick,
+        onOpenInSplitScreen = onOpenInSplitScreen,
+        getAppNickname = getAppNickname,
+        getAppTrigger = getAppTrigger,
+        pinnedPackageNames = drawerPinnedPackageNames,
+        shortcutsByPackage = shortcutsByPackage,
+        appIconSizeStep = appIconSizeStep,
+        iconPackPackage = iconPackPackage,
+        appIconShape = appIconShape,
+        notificationBadges = notificationBadges,
+        hasUsagePermission = hasUsagePermission,
     )
 }

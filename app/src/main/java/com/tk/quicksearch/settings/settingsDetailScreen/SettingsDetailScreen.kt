@@ -1,7 +1,5 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
-import com.tk.quicksearch.notchGesture.NotchGestureRequest
-import com.tk.quicksearch.notchGesture.NotchGestureRequests
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppTopAppBar
@@ -87,7 +85,7 @@ internal fun SettingsDetailLevel1Screen(
     disabledSearchEnginesExpanded: Boolean = true,
     onToggleDisabledSearchEnginesExpanded: (() -> Unit)? = null,
     onNavigateToDetail: (SettingsDetailType) -> Unit = {},
-    onNavigateToSearch: () -> Unit = {},
+    onOpenAllAppsDrawer: () -> Unit = {},
     scrollState: androidx.compose.foundation.ScrollState =
         androidx.compose.foundation.rememberScrollState(),
 ) {
@@ -277,10 +275,7 @@ internal fun SettingsDetailLevel1Screen(
                             onNavigateToTriggers = {
                                 onNavigateToDetail(SettingsDetailType.TRIGGERS)
                             },
-                            onOpenAllAppsDrawer = {
-                                NotchGestureRequests.post(NotchGestureRequest.AllApps)
-                                onNavigateToSearch()
-                            },
+                            onOpenAllAppsDrawer = onOpenAllAppsDrawer,
                             onNavigateToAppShortcuts = {
                                 onNavigateToDetail(SettingsDetailType.APP_SHORTCUTS)
                             },
