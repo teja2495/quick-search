@@ -10,8 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppIconButton
@@ -50,8 +50,7 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 internal fun AllAppsSearchRow(
-        query: TextFieldValue,
-        onQueryChange: (TextFieldValue) -> Unit,
+        queryState: TextFieldState,
         focusRequester: FocusRequester,
         isSettled: () -> Boolean,
         onClose: () -> Unit,
@@ -71,8 +70,7 @@ internal fun AllAppsSearchRow(
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
         BasicTextField(
-            value = query,
-            onValueChange = onQueryChange,
+            state = queryState,
             modifier =
                 Modifier
                     .weight(1f)
@@ -80,11 +78,11 @@ internal fun AllAppsSearchRow(
                     .focusRequester(focusRequester)
                     .semantics { contentDescription = placeholder },
             textStyle = textStyle,
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             cursorBrush = SolidColor(AppColors.Accent),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { keyboardController?.hide() }),
-            decorationBox = { innerTextField ->
+            onKeyboardAction = { keyboardController?.hide() },
+            decorator = { innerTextField ->
                 Row(
                     modifier =
                         Modifier
@@ -102,7 +100,7 @@ internal fun AllAppsSearchRow(
                         modifier = Modifier.size(DesignTokens.IconSize),
                     )
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (query.text.isEmpty()) {
+                        if (queryState.text.isEmpty()) {
                             Text(
                                 text = placeholder,
                                 style = textStyle,

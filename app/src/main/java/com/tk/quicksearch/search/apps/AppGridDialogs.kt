@@ -25,7 +25,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.VisibilityThreshold
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
@@ -173,7 +174,7 @@ internal fun AllAppsDrawer(
     }
     // Search mode swaps the sort row for a search field; the list filters in the current order.
     var isSearching by remember { mutableStateOf(false) }
-    var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+    val searchQuery = rememberTextFieldState()
     val searchFocusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -181,10 +182,12 @@ internal fun AllAppsDrawer(
         focusManager.clearFocus()
         keyboardController?.hide()
         isSearching = false
-        searchQuery = TextFieldValue("")
+        searchQuery.clearText()
     }
     val normalizedQuery =
-        remember(searchQuery.text) { SearchTextNormalizer.normalizeForSearch(searchQuery.text.trim()) }
+        searchQuery.text.toString().let { query ->
+            remember(query) { SearchTextNormalizer.normalizeForSearch(query.trim()) }
+        }
     // Normalized names are built once off the main thread; typing then only runs substring checks.
     val normalizedNames by
         produceState(emptyMap<String, String>(), apps) {
@@ -311,8 +314,7 @@ internal fun AllAppsDrawer(
                     if (searching) {
                         val headerTransition = transition
                         AllAppsSearchRow(
-                            query = searchQuery,
-                            onQueryChange = { searchQuery = it },
+                            queryState = searchQuery,
                             focusRequester = searchFocusRequester,
                             isSettled = {
                                 headerTransition.currentState == EnterExitState.Visible && !headerTransition.isRunning
