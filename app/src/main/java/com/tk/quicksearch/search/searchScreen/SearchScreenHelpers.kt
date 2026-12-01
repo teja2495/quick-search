@@ -473,10 +473,11 @@ data class RemindersSectionParams(
  * True when every character could belong to a calculator expression: digits, whitespace, or one of
  * the operators the number keyboard offers. Deliberately stricter than "contains no letters" so
  * punctuation that only shows up in non-arithmetic queries (a time's colon, a URL's slash-slash)
- * does not offer the number keyboard.
+ * does not offer the number keyboard. The query must contain a digit, so symbols alone such as a
+ * lone comma do not offer it either.
  */
 internal fun String.isCalculatorStyleQuery(): Boolean =
-        isNotEmpty() && all { it.isDigit() || it.isWhitespace() || it in CALCULATOR_QUERY_CHARS }
+        any { it.isDigit() } && all { it.isDigit() || it.isWhitespace() || it in CALCULATOR_QUERY_CHARS }
 
 internal const val CALCULATOR_QUERY_CHARS = "+-*/×÷()[].,%^"
 
