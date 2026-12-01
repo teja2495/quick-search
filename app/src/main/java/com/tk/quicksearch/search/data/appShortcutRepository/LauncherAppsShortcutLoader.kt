@@ -93,6 +93,8 @@ fun loadShortcutsViaLauncherApps(
     var rawTotal = 0
     var droppedDisabled = 0
     var droppedConversion = 0
+    var droppedInactiveActivity = 0
+    val launchableActivityCache = mutableMapOf<Pair<String, UserHandle>, Set<android.content.ComponentName>>()
 
     for (userHandle in profiles) {
         val fetchResult =
@@ -107,6 +109,10 @@ fun loadShortcutsViaLauncherApps(
         for (info in infos) {
             if (!info.isEnabled) {
                 droppedDisabled++
+                continue
+            }
+            if (!isAttachedToLaunchableActivity(launcherApps, info, launchableActivityCache)) {
+                droppedInactiveActivity++
                 continue
             }
             val failureReason = StringBuilder()
@@ -134,7 +140,7 @@ fun loadShortcutsViaLauncherApps(
     val filtered = filterShortcuts(results, packageManager, context)
     Log.d(
         TAG,
-        "summary: raw=$rawTotal disabled=$droppedDisabled convertFail=$droppedConversion " +
+        "summary: raw=$rawTotal disabled=$droppedDisabled inactiveActivity=$droppedInactiveActivity convertFail=$droppedConversion " +
             "converted=$beforeFilter postFilter=${filtered.size} queryFlags=0x${queryFlags.toString(16)}",
     )
     if (convertFailReasons.isNotEmpty()) {
@@ -146,6 +152,29 @@ fun loadShortcutsViaLauncherApps(
             .thenBy { shortcutDisplayName(it).lowercase(locale) }
             .thenBy { it.id },
     )
+}
+
+/**
+ * Apps like YouTube declare the same manifest shortcuts on several activity aliases (alternate
+ * app icons), of which only one is enabled as a launcher entry at a time. The system still
+ * publishes shortcuts for every alias, so keep only shortcuts attached to an activity that is
+ * currently launchable, like launchers do. Shortcuts without an activity, or packages whose
+ * launchable activities can't be resolved, are kept.
+ */
+private fun isAttachedToLaunchableActivity(
+    launcherApps: LauncherApps,
+    info: ShortcutInfo,
+    cache: MutableMap<Pair<String, UserHandle>, Set<android.content.ComponentName>>,
+): Boolean {
+    val activity = info.activity ?: return true
+    val launchable =
+        cache.getOrPut(info.`package` to info.userHandle) {
+            kotlin.runCatching {
+                launcherApps.getActivityList(info.`package`, info.userHandle)
+                    .mapTo(mutableSetOf()) { it.componentName }
+            }.getOrDefault(emptySet())
+        }
+    return launchable.isEmpty() || activity in launchable
 }
 
 private fun convertShortcutInfo(
