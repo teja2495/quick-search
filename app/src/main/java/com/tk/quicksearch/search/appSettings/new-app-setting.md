@@ -33,7 +33,7 @@ For anything else, pick a type:
 
 ## 1) Strings
 
-Title (and optional description) in `values/strings.xml` plus all 16 localized
+Title (and optional description) in `values/strings.xml` plus all localized
 `values-*/strings.xml`. Reuse an existing string when the text matches exactly.
 
 ## Searchable pages and actions

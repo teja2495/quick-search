@@ -14,7 +14,7 @@ EXAMPLE(
 
 - Use `%s` where the encoded query goes. Choose a unique shortcut code, or use an empty string
   when the engine should have no default alias.
-- Add the name to `values/strings.xml` and all 16 localized string files with
+- Add the name to `values/strings.xml` and all localized string files with
   [scripts/add_strings.py](../../../../../../../../scripts/add_strings.py). Brand names usually
   stay the same across locales.
 - Add a drawable in `res/drawable/`. An install-only engine can omit it to use the installed

@@ -88,6 +88,7 @@ android {
                 "in",
                 "it",
                 "ja",
+                "ko",
                 "nl",
                 "pl",
                 "pt-rBR",

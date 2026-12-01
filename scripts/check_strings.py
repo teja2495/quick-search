@@ -33,6 +33,7 @@ PLURAL_QUANTITIES = {
     "in": {"other"},
     "it": {"one", "other"},
     "ja": {"other"},
+    "ko": {"other"},
     "nl": {"one", "other"},
     "pl": {"one", "few", "many", "other"},
     "pt-rBR": {"one", "other"},

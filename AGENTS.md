@@ -61,7 +61,7 @@ The relative-time and schedule-parsing helpers are ported copies shared by Quick
 ### Strings
 
 - All user-facing text goes in resources. Reuse an existing string when the content matches exactly; don't add duplicates.
-- When adding or changing copy, update `values/strings.xml` and all 16 localized `values-*/strings.xml` files unless the user narrows scope. `StringResourceParityTest` (and `scripts/check_strings.py`) fail on missing or stale keys and mismatched format arguments. Use the `localize-strings` skill (`.claude/skills/localize-strings/SKILL.md`) and `scripts/add_strings.py` to write all locales at once.
+- When adding or changing copy, update `values/strings.xml` and all localized `values-*/strings.xml` files unless the user narrows scope. `StringResourceParityTest` (and `scripts/check_strings.py`) fail on missing or stale keys and mismatched format arguments. Use the `localize-strings` skill (`.claude/skills/localize-strings/SKILL.md`) and `scripts/add_strings.py` to write all locales at once.
 
 ### Startup and caches
 
