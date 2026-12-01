@@ -164,7 +164,6 @@ class AppSettingsRepository(
             )
             addPageShortcut(SettingsDetailType.MORE_OPTIONS)
             addPageShortcut(SettingsDetailType.PERMISSIONS)
-            addPageShortcut(SettingsDetailType.APP_MANAGEMENT)
             addPageShortcut(SettingsDetailType.APP_SHORTCUTS)
             addPageShortcut(SettingsDetailType.CALLS_TEXTS)
             addToggle(

@@ -177,10 +177,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <intent-filter>
-                <action android:name="com.tk.quicksearch.action.OPEN_MANAGE_APPS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter>
                 <action android:name="com.tk.quicksearch.action.OPEN_OVERLAY" />
                 <action android:name="com.tk.quicksearch.action.OPEN_FULL_SCREEN" />
                 <category android:name="android.intent.category.DEFAULT" />

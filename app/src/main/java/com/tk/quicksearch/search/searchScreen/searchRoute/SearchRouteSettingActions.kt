@@ -88,6 +88,7 @@ internal fun rememberRouteSettingActions(
     onShowIconPackDialog: () -> Unit,
     onShowDefaultCalendarDialog: () -> Unit,
     onOpenAppSettingDestination: (AppSettingsTarget.Host) -> Unit,
+    onOpenAllAppsDrawer: () -> Unit,
 ): RouteSettingActions {
     val context = LocalContext.current
     val activeDialog = remember { mutableStateOf<AppSettingRouteDialog?>(null) }
@@ -196,6 +197,7 @@ internal fun rememberRouteSettingActions(
                     }
                 }
                 AppSettingsRouteAction.OPEN_EVENTS_IN -> onShowDefaultCalendarDialog()
+                AppSettingsRouteAction.ALL_APPS_DRAWER -> onOpenAllAppsDrawer()
             }
             null -> Unit
         }

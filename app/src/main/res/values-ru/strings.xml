@@ -74,7 +74,6 @@
 <string name="action_add_trigger">Добавить триггер</string>
 <string name="action_app_info">О приложении</string>
 <string name="action_open_in_google_play">Открыть в Google Play</string>
-<string name="action_manage_all_apps">Управление всеми приложениями</string>
 <string name="action_app_shortcuts_settings">Настройки ярлыков приложений</string>
 <string name="action_files_settings">Настройки файлов</string>
 <string name="action_at_a_glance_settings">Настройки раздела «Кратко»</string>
@@ -288,6 +287,7 @@
 <string name="app_suggestions_toggle_desc">Показывать или скрывать рекомендуемые приложения на главном экране</string>
 <string name="app_suggestions_toggle_title">Подсказки приложений</string>
 <string name="show_all_apps_button_toggle_desc">Показывать кнопку \"Все приложения\" под подсказками приложений</string>
+<string name="all_apps_show_button_checkbox">Показывать кнопку под подсказками приложений</string>
 <string name="full_app_names_toggle_title">Показывать полные названия приложений</string>
 <string name="full_app_names_toggle_desc">Переносить длинные названия приложений в результатах вместо обрезки</string>
 <string name="full_app_names_checkbox_label">Показывать полные названия</string>
@@ -380,7 +380,6 @@
 <string name="error_uninstall_app">Не удалось удалить %1$s</string>
 <string name="error_uninstall_self">Вы не можете удалить Quick Search отсюда.</string>
 <string name="failed_to_refresh_apps">Не удалось обновить список приложений</string>
-<string name="settings_app_apk_size_format">Размер APK: %1$.2f МБ</string>
 <string name="settings_app_columns_title">Приложений в строке</string>
 <string name="settings_app_result_rows_title">Строки результатов приложений</string>
 <string name="settings_app_icon_size_title">Размер значков</string>
@@ -392,7 +391,6 @@
 <string name="settings_app_info_version">Версия</string>
 <string name="settings_app_info_package_name">Имя пакета</string>
 <string name="settings_app_info_version_code">Код версии</string>
-<string name="settings_app_sort_api_level">Уровень API</string>
 <string name="settings_app_sort_apk_size">Размер APK</string>
 <string name="settings_app_sort_ascending">По возрастанию</string>
 <string name="settings_app_sort_by_format">Сортировка: %1$s</string>
@@ -402,9 +400,7 @@
     <string name="settings_app_sort_usage">Использование</string>
 <string name="settings_app_uninstall_selected_format">Удалить (%1$d)</string>
 <string name="all_apps_select_to_uninstall">Выберите приложения для удаления</string>
-<string name="settings_apps_empty">Приложения не найдены.</string>
 <string name="settings_manage_apps_desc">Управление вашими приложениями</string>
-<string name="settings_manage_apps_title">Управление приложениями</string>
 <string name="settings_refresh_apps_disabled">Поиск приложений отключен, невозможно обновить данные приложений</string>
     <string name="settings_refresh_apps_title">Обновить приложения</string>
 <string name="usage_permission_subtitle">Если вы хотите видеть недавно использованные приложения в подсказках, предоставьте доступ к истории использования.</string>

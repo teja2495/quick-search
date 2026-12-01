@@ -79,7 +79,6 @@
     <string name="action_add_trigger">Trigger</string>
     <string name="action_app_info">App Info</string>
     <string name="action_open_in_google_play">Open in Google Play</string>
-    <string name="action_manage_all_apps">Manage all Apps</string>
     <string name="action_app_shortcuts_settings">App shortcuts settings</string>
     <string name="action_files_settings">Files settings</string>
     <string name="action_at_a_glance_settings">At a Glance settings</string>
@@ -295,6 +294,7 @@
     <string name="app_suggestions_toggle_desc">Show or hide suggested apps on the home screen</string>
     <string name="app_suggestions_toggle_title">App Suggestions</string>
     <string name="show_all_apps_button_toggle_desc">Show All Apps button below app suggestions</string>
+    <string name="all_apps_show_button_checkbox">Show button below app suggestions</string>
     <string name="full_app_names_toggle_title">Show Full App Names</string>
     <string name="full_app_names_toggle_desc">Wrap long app names in app results instead of cutting them off</string>
     <string name="full_app_names_checkbox_label">Show full names</string>
@@ -390,7 +390,6 @@
     <string name="error_uninstall_app">Unable to uninstall %1$s</string>
     <string name="error_uninstall_self">You can\u2019t uninstall Quick Search from here.</string>
     <string name="failed_to_refresh_apps">Failed to refresh apps</string>
-    <string name="settings_app_apk_size_format">APK Size: %1$.2f Mb</string>
     <string name="settings_app_columns_4" translatable="false">4</string>
     <string name="settings_app_columns_5" translatable="false">5</string>
     <string name="settings_app_columns_title">Apps Per Row</string>
@@ -405,7 +404,6 @@
     <string name="settings_app_info_version">Version</string>
     <string name="settings_app_info_package_name">Package Name</string>
     <string name="settings_app_info_version_code">Version Code</string>
-    <string name="settings_app_sort_api_level">API Level</string>
     <string name="settings_app_sort_apk_size">APK Size</string>
     <string name="settings_app_sort_ascending">Sort ascending</string>
     <string name="settings_app_sort_by_format">Sort by: %1$s</string>
@@ -415,9 +413,7 @@
     <string name="settings_app_sort_usage">Usage</string>
     <string name="settings_app_uninstall_selected_format">Uninstall (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Select apps to uninstall</string>
-    <string name="settings_apps_empty">No apps found.</string>
     <string name="settings_manage_apps_desc">Manage your apps</string>
-    <string name="settings_manage_apps_title">Manage Apps</string>
     <string name="settings_refresh_apps_disabled">App search is disabled, cannot refresh apps data</string>
     <string name="settings_refresh_apps_title">Refresh Apps</string>
     <string name="usage_permission_subtitle">If you want to see your recently used apps in suggestions, grant usage access.</string>

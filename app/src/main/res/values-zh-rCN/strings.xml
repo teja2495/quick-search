@@ -74,7 +74,6 @@
     <string name="action_add_trigger">添加触发词</string>
     <string name="action_app_info">应用信息</string>
     <string name="action_open_in_google_play">在 Google Play 中打开</string>
-    <string name="action_manage_all_apps">管理所有应用</string>
     <string name="action_app_shortcuts_settings">应用快捷方式设置</string>
     <string name="action_files_settings">文件设置</string>
     <string name="action_at_a_glance_settings">一览设置</string>
@@ -288,6 +287,7 @@
     <string name="app_suggestions_toggle_desc">在主屏幕上显示或隐藏建议的应用</string>
     <string name="app_suggestions_toggle_title">应用建议</string>
     <string name="show_all_apps_button_toggle_desc">在应用建议下方显示\"所有应用\"按钮</string>
+    <string name="all_apps_show_button_checkbox">在应用建议下方显示按钮</string>
     <string name="full_app_names_toggle_title">显示完整应用名称</string>
     <string name="full_app_names_toggle_desc">在应用结果中换行显示较长的应用名称，而不是截断</string>
     <string name="full_app_names_checkbox_label">显示完整名称</string>
@@ -377,7 +377,6 @@
     <string name="error_uninstall_app">无法卸载 %1$s</string>
     <string name="error_uninstall_self">您无法在此处卸载 Quick Search。</string>
     <string name="failed_to_refresh_apps">刷新应用失败</string>
-    <string name="settings_app_apk_size_format">APK 大小: %1$.2f Mb</string>
     <string name="settings_app_columns_title">每行应用数</string>
     <string name="settings_app_result_rows_title">应用结果行数</string>
     <string name="settings_app_icon_size_title">应用图标大小</string>
@@ -389,7 +388,6 @@
     <string name="settings_app_info_version">版本</string>
     <string name="settings_app_info_package_name">包名</string>
     <string name="settings_app_info_version_code">版本代码</string>
-    <string name="settings_app_sort_api_level">API 级别</string>
     <string name="settings_app_sort_apk_size">APK 大小</string>
     <string name="settings_app_sort_ascending">升序排列</string>
     <string name="settings_app_sort_by_format">排序方式: %1$s</string>
@@ -399,9 +397,7 @@
     <string name="settings_app_sort_usage">使用情况</string>
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
-    <string name="settings_apps_empty">未找到任何应用。</string>
     <string name="settings_manage_apps_desc">管理您的应用</string>
-    <string name="settings_manage_apps_title">管理应用</string>
     <string name="settings_refresh_apps_disabled">应用搜索功能已被停用，无法刷新应用数据</string>
     <string name="settings_refresh_apps_title">刷新应用</string>
     <string name="usage_permission_subtitle">如果您希望在建议中看到最近使用的应用，请授予使用情况访问权限。</string>

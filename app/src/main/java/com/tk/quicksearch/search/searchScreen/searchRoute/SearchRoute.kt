@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.rememberSearchSurfacePopupTracker
@@ -267,6 +268,8 @@ fun SearchRoute(
 
     val isAppSettingToggleChecked = rememberAppSettingToggleChecked(uiState)
 
+    // Created here rather than with the gestures so setting rows can open the drawer too.
+    val allAppsDrawer = remember { AllAppsDrawerController() }
     val settingActions = rememberRouteSettingActions(
         viewModel = viewModel,
         uiState = uiState,
@@ -277,6 +280,7 @@ fun SearchRoute(
         onShowIconPackDialog = { showIconPackDialog = true },
         onShowDefaultCalendarDialog = { showDefaultCalendarDialog = true },
         onOpenAppSettingDestination = onOpenAppSettingDestination,
+        onOpenAllAppsDrawer = allAppsDrawer::open,
     )
     val onAppSettingToggle = settingActions.onAppSettingToggle
     val onAppSettingClick = settingActions.onAppSettingClick
@@ -326,6 +330,7 @@ fun SearchRoute(
         onOpenWidgetsPanelFromSwipe = onOpenWidgetsPanelFromSwipe,
         onOverlayDismissRequest = onOverlayDismissRequest,
         onCloseAppRequest = onCloseAppRequest,
+        allAppsDrawer = allAppsDrawer,
     )
     val requestBiometricAuthentication = gestures.requestBiometricAuthentication
     val requestDeviceCredentialAuthentication = gestures.requestDeviceCredentialAuthentication

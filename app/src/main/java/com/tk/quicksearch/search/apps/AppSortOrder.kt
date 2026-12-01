@@ -9,7 +9,7 @@ import com.tk.quicksearch.search.models.AppInfo
 import java.io.File
 
 /**
- * Sort orders shared by Manage Apps and the All Apps drawer. Picking an order switches the
+ * Sort orders for the All Apps drawer. Picking an order switches the
  * direction to its [defaultAscending]: A to Z by name, but largest, newest and most used first.
  */
 internal enum class AppSortOption(
@@ -22,7 +22,6 @@ internal enum class AppSortOption(
     USAGE(R.string.settings_app_sort_usage, defaultAscending = false, requiresUsagePermission = true),
     INSTALLATION_DATE(R.string.settings_app_info_install_date, defaultAscending = false),
     LAST_UPDATE(R.string.settings_app_info_last_update, defaultAscending = false),
-    API_LEVEL(R.string.settings_app_sort_api_level, defaultAscending = true),
     ;
 
     companion object {
@@ -35,18 +34,13 @@ internal enum class AppSortOption(
 internal val AppSortOption.needsMetadata: Boolean
     get() =
         when (this) {
-            AppSortOption.APK_SIZE, AppSortOption.INSTALLATION_DATE, AppSortOption.LAST_UPDATE, AppSortOption.API_LEVEL -> true
+            AppSortOption.APK_SIZE, AppSortOption.INSTALLATION_DATE, AppSortOption.LAST_UPDATE -> true
             AppSortOption.NAME, AppSortOption.USAGE -> false
         }
 
-/** Orders offered to the user; the All Apps drawer passes [includeApiLevel] false. */
-internal fun availableAppSortOptions(
-    hasUsagePermission: Boolean,
-    includeApiLevel: Boolean = true,
-): List<AppSortOption> =
-    AppSortOption.entries.filter {
-        (!it.requiresUsagePermission || hasUsagePermission) && (includeApiLevel || it != AppSortOption.API_LEVEL)
-    }
+/** Orders offered to the user; usage needs usage access. */
+internal fun availableAppSortOptions(hasUsagePermission: Boolean): List<AppSortOption> =
+    AppSortOption.entries.filter { !it.requiresUsagePermission || hasUsagePermission }
 
 /** Ascending comparator for [option]; ties fall back to [nameKey]. */
 internal fun appSortComparator(
@@ -62,7 +56,6 @@ internal fun appSortComparator(
             AppSortOption.USAGE -> compareBy<AppInfo> { it.launchCount }.thenBy { it.totalTimeInForeground }
             AppSortOption.INSTALLATION_DATE -> compareBy<AppInfo> { meta(it)?.installTimeMillis ?: it.firstInstallTime }
             AppSortOption.LAST_UPDATE -> compareBy<AppInfo> { meta(it)?.lastUpdateTimeMillis ?: 0L }
-            AppSortOption.API_LEVEL -> compareBy<AppInfo> { meta(it)?.targetSdk ?: 0 }
         }
     return primary.thenBy(nameKey)
 }
@@ -71,7 +64,6 @@ internal data class AppSortMetadata(
     val sizeBytes: Long,
     val installTimeMillis: Long,
     val lastUpdateTimeMillis: Long,
-    val targetSdk: Int,
 )
 
 internal fun loadAppSortMetadata(
@@ -98,7 +90,6 @@ internal fun loadAppSortMetadata(
         sizeBytes = appSizeBytes,
         installTimeMillis = packageInfo?.firstInstallTime ?: app.firstInstallTime,
         lastUpdateTimeMillis = packageInfo?.lastUpdateTime ?: 0L,
-        targetSdk = packageInfo?.applicationInfo?.targetSdkVersion ?: 0,
     )
 }
 

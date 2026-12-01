@@ -1,5 +1,9 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
+import com.tk.quicksearch.settings.shared.applySettingsCommand
+import com.tk.quicksearch.settings.shared.SettingsCommand
+import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
 import com.tk.quicksearch.search.appSettings.AiModelInlineState
 import com.tk.quicksearch.search.appSettings.AppSettingInlineControls
 import com.tk.quicksearch.search.core.SearchUiState
@@ -69,4 +73,8 @@ internal fun appSettingInlineControls(
         },
         enabledAppSuggestionTabs = uiState.enabledAppSuggestionTabs,
         onAppSuggestionTabEnabledChange = viewModel::setAppSuggestionTabEnabled,
+        showAllAppsButton = uiState.isAppSettingToggleEnabled(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON),
+        onShowAllAppsButtonChange = { enabled ->
+            viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
+        },
     )

@@ -30,6 +30,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.BackgroundSource
@@ -53,6 +54,7 @@ internal const val THEME_MODE_SETTING_ID = "app_settings_theme_mode"
 internal const val TOP_MATCHES_COUNT_SETTING_ID = "app_settings_top_matches_count"
 internal const val SEARCH_RESULT_RANKING_SETTING_ID = "app_settings_search_result_ranking"
 internal const val APP_SUGGESTION_TABS_SETTING_ID = "app_settings_app_suggestion_tabs"
+internal const val ALL_APPS_SETTING_ID = "app_settings_all_apps"
 
 /** State and callbacks for app-setting rows that edit their value inline instead of toggling. */
 data class AppSettingInlineControls(
@@ -90,6 +92,8 @@ data class AppSettingInlineControls(
     val onSecondaryRankingSignalChange: (SecondaryRankingSignal) -> Unit = {},
     val enabledAppSuggestionTabs: Set<AppSuggestionTabType> = AppSuggestionTabType.DefaultEnabledTabs,
     val onAppSuggestionTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit = { _, _ -> },
+    val showAllAppsButton: Boolean = false,
+    val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
 )
 
 val LocalAppSettingInlineControls = compositionLocalOf { AppSettingInlineControls() }
@@ -105,6 +109,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == TOP_MATCHES_COUNT_SETTING_ID ||
             id == SEARCH_RESULT_RANKING_SETTING_ID ||
             id == APP_SUGGESTION_TABS_SETTING_ID ||
+            id == ALL_APPS_SETTING_ID ||
             destination == AppSettingsRouteAction.AI_MODEL
 
 @Composable
@@ -160,6 +165,13 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
                 enabledTabs = controls.enabledAppSuggestionTabs,
                 onTabEnabledChange = controls.onAppSuggestionTabEnabledChange,
                 modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+            )
+        setting.id == ALL_APPS_SETTING_ID ->
+            SettingsNestedCheckbox(
+                label = stringResource(R.string.all_apps_show_button_checkbox),
+                checked = controls.showAllAppsButton,
+                onCheckedChange = controls.onShowAllAppsButtonChange,
+                modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
             )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
     }

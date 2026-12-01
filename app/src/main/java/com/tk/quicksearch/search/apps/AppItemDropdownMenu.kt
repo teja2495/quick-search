@@ -1,7 +1,5 @@
 package com.tk.quicksearch.search.apps
 
-import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
-import com.tk.quicksearch.search.appSettings.AppSettingsTarget
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -147,7 +145,9 @@ fun AppItemDropdownMenu(
         mutableStateOf(AppLock.isLocked(context, appInfo.packageName))
     }
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
-    val openAppSettingDestination = LocalOpenAppSettingDestination.current
+    // LocalOpenAppSettingDestination is provided only by the search route.
+    val isOnSearchScreen = LocalOpenAppSettingDestination.current != null
+    val allAppsDrawer = LocalAllAppsDrawerController.current
     val authenticate = LocalAppLockAuthenticator.current
     val authenticateWithDeviceCredential = LocalAppLockCredentialAuthenticator.current
     // Non-null while the explainer is up; true when it followed the user first turning it on.
@@ -386,11 +386,12 @@ fun AppItemDropdownMenu(
                 destructive = true,
             ))
         }
-        openAppSettingDestination?.let { openDestination ->
+        // Only on the search screen, which owns the drawer, and not from inside the drawer itself.
+        if (isOnSearchScreen && !allAppsDrawer.isOpen) {
             add(ItemMenuRow(
-                label = stringResource(R.string.action_manage_all_apps),
-                icon = { Icon(imageVector = MaterialSymbols.Settings, contentDescription = null) },
-                onClick = { onDismiss(); openDestination(AppSettingsTarget.Page(SettingsDetailType.APP_MANAGEMENT)) },
+                label = stringResource(R.string.settings_app_shortcuts_filter_all_apps),
+                icon = { Icon(imageVector = MaterialSymbols.Apps, contentDescription = null) },
+                onClick = { onDismiss(); allAppsDrawer.open() },
                 iconOnly = true,
             ))
         }
@@ -506,7 +507,6 @@ fun AppItemDropdownMenu(
                 appDetails?.let { details ->
                     AppDetailsContent(
                         details = details,
-                        showPackageName = true,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = DesignTokens.SpacingLarge, vertical = DesignTokens.SpacingSmall),

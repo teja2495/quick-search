@@ -390,8 +390,6 @@ data class SettingsScreenCallbacks(
     val onLaunchCalendarEvent: (CalendarEventInfo) -> Unit,
     val onHideCalendarEvent: (CalendarEventInfo) -> Unit,
     val onUnhideCalendarEvent: (CalendarEventInfo) -> Unit,
-    val onRequestAppUninstall: (AppInfo) -> Unit,
-    val onOpenAppInfo: (AppInfo) -> Unit,
     val onAddHomeScreenWidget: () -> Unit,
     val onAddQuickSettingsTile: () -> Unit,
     val onSetDefaultAssistant: () -> Unit,

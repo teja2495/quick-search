@@ -73,7 +73,6 @@
     <string name="action_add_trigger">Aggiungi trigger</string>
     <string name="action_app_info">Info app</string>
     <string name="action_open_in_google_play">Apri in Google Play</string>
-    <string name="action_manage_all_apps">Gestisci tutte le app</string>
     <string name="action_app_shortcuts_settings">Impostazioni scorciatoie app</string>
     <string name="action_files_settings">Impostazioni file</string>
     <string name="action_at_a_glance_settings">Impostazioni In breve</string>
@@ -287,6 +286,7 @@
     <string name="app_suggestions_toggle_desc">Mostra o nascondi le app consigliate nella schermata iniziale</string>
     <string name="app_suggestions_toggle_title">Suggerimenti app</string>
     <string name="show_all_apps_button_toggle_desc">Mostra il pulsante \"Tutte le app\" sotto i suggerimenti di app</string>
+    <string name="all_apps_show_button_checkbox">Mostra il pulsante sotto i suggerimenti di app</string>
     <string name="full_app_names_toggle_title">Mostra nomi completi delle app</string>
     <string name="full_app_names_toggle_desc">Manda a capo i nomi lunghi delle app nei risultati invece di troncarli</string>
     <string name="full_app_names_checkbox_label">Mostra nomi completi</string>
@@ -377,7 +377,6 @@
     <string name="error_uninstall_app">Impossibile disinstallare %1$s</string>
     <string name="error_uninstall_self">Non puoi disinstallare Quick Search da qui.</string>
     <string name="failed_to_refresh_apps">Impossibile aggiornare le app</string>
-    <string name="settings_app_apk_size_format">Dimensione APK: %1$.2f MB</string>
     <string name="settings_app_columns_title">App per riga</string>
     <string name="settings_app_result_rows_title">Righe dei risultati delle app</string>
     <string name="settings_app_icon_size_title">Dimensione icone app</string>
@@ -389,7 +388,6 @@
     <string name="settings_app_info_version">Versione</string>
     <string name="settings_app_info_package_name">Nome pacchetto</string>
     <string name="settings_app_info_version_code">Codice versione</string>
-    <string name="settings_app_sort_api_level">Livello API</string>
     <string name="settings_app_sort_apk_size">Dimensione APK</string>
     <string name="settings_app_sort_ascending">Ordinamento crescente</string>
     <string name="settings_app_sort_by_format">Ordina per: %1$s</string>
@@ -399,9 +397,7 @@
     <string name="settings_app_sort_usage">Utilizzo</string>
     <string name="settings_app_uninstall_selected_format">Disinstalla (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Seleziona le app da disinstallare</string>
-    <string name="settings_apps_empty">Nessuna app trovata.</string>
     <string name="settings_manage_apps_desc">Gestisci le tue app</string>
-    <string name="settings_manage_apps_title">Gestisci app</string>
     <string name="settings_refresh_apps_disabled">La ricerca delle app è disattivata, impossibile aggiornare i dati delle app</string>
     <string name="settings_refresh_apps_title">Aggiorna app</string>
     <string name="usage_permission_subtitle">Se desideri visualizzare nei suggerimenti le app usate di recente, concedi l\u2019accesso ai dati di utilizzo.</string>

@@ -73,7 +73,6 @@
     <string name="action_add_trigger">Pemicu</string>
     <string name="action_app_info">Info Aplikasi</string>
     <string name="action_open_in_google_play">Buka di Google Play</string>
-    <string name="action_manage_all_apps">Kelola Semua Aplikasi</string>
     <string name="action_app_shortcuts_settings">Pengaturan pintasan aplikasi</string>
     <string name="action_files_settings">Pengaturan file</string>
     <string name="action_at_a_glance_settings">Pengaturan Sekilas</string>
@@ -289,6 +288,7 @@
     <string name="app_suggestions_toggle_desc">Tampilkan atau sembunyikan aplikasi yang disarankan di layar utama</string>
     <string name="app_suggestions_toggle_title">Saran Aplikasi</string>
     <string name="show_all_apps_button_toggle_desc">Tampilkan tombol Semua Aplikasi di bawah saran aplikasi</string>
+    <string name="all_apps_show_button_checkbox">Tampilkan tombol di bawah saran aplikasi</string>
     <string name="full_app_names_toggle_title">Tampilkan nama aplikasi lengkap</string>
     <string name="full_app_names_toggle_desc">Tampilkan nama aplikasi panjang dalam beberapa baris di hasil aplikasi alih-alih memotongnya</string>
     <string name="full_app_names_checkbox_label">Tampilkan nama lengkap</string>
@@ -378,7 +378,6 @@
     <string name="error_uninstall_app">Tidak dapat mencopot pemasangan %1$s</string>
     <string name="error_uninstall_self">Anda tidak dapat mencopot pemasangan Quick Search dari sini.</string>
     <string name="failed_to_refresh_apps">Gagal memperbarui aplikasi</string>
-    <string name="settings_app_apk_size_format">Ukuran APK: %1$.2f Mb</string>
     <string name="settings_app_columns_title">Aplikasi Per Baris</string>
     <string name="settings_app_result_rows_title">Baris Hasil Aplikasi</string>
     <string name="settings_app_icon_size_title">Ukuran Ikon Aplikasi</string>
@@ -390,7 +389,6 @@
     <string name="settings_app_info_version">Versi</string>
     <string name="settings_app_info_package_name">Nama Paket</string>
     <string name="settings_app_info_version_code">Kode Versi</string>
-    <string name="settings_app_sort_api_level">Tingkat API</string>
     <string name="settings_app_sort_apk_size">Ukuran APK</string>
     <string name="settings_app_sort_ascending">Urutkan naik</string>
     <string name="settings_app_sort_by_format">Urutkan berdasarkan: %1$s</string>
@@ -400,9 +398,7 @@
     <string name="settings_app_sort_usage">Penggunaan</string>
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
-    <string name="settings_apps_empty">Aplikasi tidak ditemukan.</string>
     <string name="settings_manage_apps_desc">Kelola aplikasi Anda</string>
-    <string name="settings_manage_apps_title">Kelola Aplikasi</string>
     <string name="settings_refresh_apps_disabled">Pencarian aplikasi dinonaktifkan, tidak dapat memuat ulang data aplikasi</string>
     <string name="settings_refresh_apps_title">Segarkan Aplikasi</string>
     <string name="usage_permission_subtitle">Jika Anda ingin melihat aplikasi yang baru saja digunakan dalam saran, berikan akses penggunaan.</string>

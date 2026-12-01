@@ -81,6 +81,7 @@ internal fun rememberRouteGestures(
     onOpenWidgetsPanelFromSwipe: (() -> Unit)?,
     onOverlayDismissRequest: (() -> Unit)?,
     onCloseAppRequest: (() -> Unit)?,
+    allAppsDrawer: AllAppsDrawerController,
 ): RouteGestures {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -88,7 +89,6 @@ internal fun rememberRouteGestures(
         UserAppPreferences(context.applicationContext)
     }
     var isDefaultLauncher by remember { mutableStateOf(context.cachedDefaultHomeAppStatus()) }
-    val allAppsDrawer = remember { AllAppsDrawerController() }
     var pendingDeviceCredentialAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     val deviceCredentialLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->

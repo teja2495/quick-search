@@ -75,7 +75,6 @@
     <string name="action_add_trigger">إضافة كلمة تشغيل</string>
     <string name="action_app_info">معلومات التطبيق</string>
     <string name="action_open_in_google_play">فتح في Google Play</string>
-    <string name="action_manage_all_apps">إدارة كل التطبيقات</string>
     <string name="action_app_shortcuts_settings">إعدادات اختصارات التطبيقات</string>
     <string name="action_files_settings">إعدادات الملفات</string>
     <string name="action_at_a_glance_settings">إعدادات نظرة سريعة</string>
@@ -289,6 +288,7 @@
     <string name="app_suggestions_toggle_desc">إظهار أو إخفاء التطبيقات المقترحة على الشاشة الرئيسية</string>
     <string name="app_suggestions_toggle_title">اقتراحات التطبيقات</string>
     <string name="show_all_apps_button_toggle_desc">إظهار زر \"جميع التطبيقات\" أسفل اقتراحات التطبيقات</string>
+    <string name="all_apps_show_button_checkbox">إظهار الزر أسفل اقتراحات التطبيقات</string>
     <string name="full_app_names_toggle_title">عرض أسماء التطبيقات كاملة</string>
     <string name="full_app_names_toggle_desc">التفاف أسماء التطبيقات الطويلة في نتائج التطبيقات بدلاً من قصّها</string>
     <string name="full_app_names_checkbox_label">إظهار الأسماء الكاملة</string>
@@ -383,7 +383,6 @@
     <string name="error_uninstall_app">تعذر إلغاء تثبيت %1$s</string>
     <string name="error_uninstall_self">لا يمكنك إلغاء تثبيت Quick Search من هنا.</string>
     <string name="failed_to_refresh_apps">فشل تحديث التطبيقات</string>
-    <string name="settings_app_apk_size_format">حجم APK: %1$.2f ميغابايت</string>
     <string name="settings_app_columns_title">عدد التطبيقات في كل صف</string>
     <string name="settings_app_result_rows_title">صفوف نتائج التطبيقات</string>
     <string name="settings_app_icon_size_title">حجم أيقونات التطبيقات</string>
@@ -395,7 +394,6 @@
     <string name="settings_app_info_version">الإصدار</string>
     <string name="settings_app_info_package_name">اسم الحزمة</string>
     <string name="settings_app_info_version_code">رمز الإصدار</string>
-    <string name="settings_app_sort_api_level">مستوى API</string>
     <string name="settings_app_sort_apk_size">حجم APK</string>
     <string name="settings_app_sort_ascending">فرز تصاعدي</string>
     <string name="settings_app_sort_by_format">فرز حسب: %1$s</string>
@@ -405,9 +403,7 @@
     <string name="settings_app_sort_usage">الاستخدام</string>
     <string name="settings_app_uninstall_selected_format">إلغاء التثبيت (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اختر التطبيقات لإلغاء تثبيتها</string>
-    <string name="settings_apps_empty">لم يتم العثور على أي تطبيقات.</string>
     <string name="settings_manage_apps_desc">إدارة تطبيقاتك</string>
-    <string name="settings_manage_apps_title">إدارة التطبيقات</string>
     <string name="settings_refresh_apps_disabled">البحث في التطبيقات معطل، لا يمكن تحديث بيانات التطبيقات</string>
     <string name="settings_refresh_apps_title">تحديث التطبيقات</string>
     <string name="usage_permission_subtitle">لرؤية تطبيقاتك المستخدمة مؤخراً في الاقتراحات، يرجى منح إذن الوصول إلى بيانات الاستخدام.</string>

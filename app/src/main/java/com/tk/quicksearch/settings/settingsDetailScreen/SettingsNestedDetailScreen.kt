@@ -101,7 +101,6 @@ internal fun SettingsNestedDetailScreen(
     val imeBottom = WindowInsets.ime.getBottom(density)
     var showClearAllConfirmation by remember { mutableStateOf(false) }
     var appShortcutsSearchQuery by remember { mutableStateOf("") }
-    var appManagementSearchQuery by remember { mutableStateOf("") }
     var calendarEventsSearchQuery by remember { mutableStateOf("") }
     var atAGlanceSearchQuery by remember { mutableStateOf("") }
     var remindersSearchQuery by remember { mutableStateOf("") }
@@ -274,27 +273,7 @@ internal fun SettingsNestedDetailScreen(
                 )
             }
 
-            if (detailType == SettingsDetailType.APP_MANAGEMENT) {
-                AppManagementSettingsSection(
-                    apps = state.allApps,
-                    hasUsagePermission = hasUsagePermission,
-                    iconPackPackage = state.selectedIconPackPackage,
-                    searchQuery = appManagementSearchQuery,
-                    onRequestAppUninstall = callbacks.onRequestAppUninstall,
-                    onOpenAppInfo = callbacks.onOpenAppInfo,
-                    onRefreshApps = callbacks.onRefreshApps,
-                    modifier =
-                        Modifier
-                            .settingsContentWidth()
-                            .fillMaxHeight()
-                            .align(androidx.compose.ui.Alignment.CenterHorizontally)
-                            .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
-                                bottom = 96.dp,
-                            )
-                )
-            } else if (detailType == SettingsDetailType.APP_SHORTCUTS) {
+            if (detailType == SettingsDetailType.APP_SHORTCUTS) {
                 AppShortcutsDetailContent(
                     state = state,
                     callbacks = callbacks,
@@ -501,31 +480,13 @@ internal fun SettingsNestedDetailScreen(
                         .align(Alignment.BottomCenter)
                         .fillMaxWidth(),
             )
-        } else if (
-            (detailType == SettingsDetailType.APP_SHORTCUTS && !isAppShortcutsLoading) ||
-                detailType == SettingsDetailType.APP_MANAGEMENT
-        ) {
-            val query =
-                when (detailType) {
-                    SettingsDetailType.APP_SHORTCUTS -> appShortcutsSearchQuery
-                    SettingsDetailType.APP_MANAGEMENT -> appManagementSearchQuery
-                }
+        } else if (detailType == SettingsDetailType.APP_SHORTCUTS && !isAppShortcutsLoading) {
             SettingsManagementSearchBar(
-                query = query,
-                onQueryChange = { updatedQuery ->
-                    when (detailType) {
-                        SettingsDetailType.APP_SHORTCUTS -> appShortcutsSearchQuery = updatedQuery
-                        SettingsDetailType.APP_MANAGEMENT -> appManagementSearchQuery = updatedQuery
-                    }
-                },
+                query = appShortcutsSearchQuery,
+                onQueryChange = { appShortcutsSearchQuery = it },
                 onClear = {
-                    when (detailType) {
-                        SettingsDetailType.APP_SHORTCUTS -> {
-                            appShortcutsCollapseAllTrigger++
-                            appShortcutsSearchQuery = ""
-                        }
-                        SettingsDetailType.APP_MANAGEMENT -> appManagementSearchQuery = ""
-                    }
+                    appShortcutsCollapseAllTrigger++
+                    appShortcutsSearchQuery = ""
                 },
                 modifier = Modifier.align(Alignment.BottomEnd),
             )

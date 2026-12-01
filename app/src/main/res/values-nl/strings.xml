@@ -76,7 +76,6 @@
     <string name="action_add_trigger">Trigger</string>
     <string name="action_app_info">App-info</string>
     <string name="action_open_in_google_play">Openen in Google Play</string>
-    <string name="action_manage_all_apps">Alle apps beheren</string>
     <string name="action_app_shortcuts_settings">Instellingen app-snelkoppelingen</string>
     <string name="action_files_settings">Bestandsinstellingen</string>
     <string name="action_at_a_glance_settings">Instellingen In één oogopslag</string>
@@ -296,6 +295,7 @@
     <string name="app_suggestions_toggle_desc">Aanbevolen apps op het startscherm tonen of verbergen</string>
     <string name="app_suggestions_toggle_title">Appsuggesties</string>
     <string name="show_all_apps_button_toggle_desc">Toon een knop om alle apps te openen</string>
+    <string name="all_apps_show_button_checkbox">Knop onder app-suggesties tonen</string>
     <string name="full_app_names_toggle_title">Volledige app-namen tonen</string>
     <string name="full_app_names_toggle_desc">Lange app-namen in app-resultaten laten doorlopen in plaats van afkappen</string>
     <string name="full_app_names_checkbox_label">Volledige namen tonen</string>
@@ -388,7 +388,6 @@
     <string name="error_uninstall_app">Kan %1$s niet verwijderen</string>
     <string name="error_uninstall_self">Je kunt Quick Search hier niet verwijderen.</string>
     <string name="failed_to_refresh_apps">Vernieuwen van apps mislukt</string>
-    <string name="settings_app_apk_size_format">APK-grootte: %1$.2f MB</string>
     <string name="settings_app_columns_title">Apps per rij</string>
     <string name="settings_app_result_rows_title">Rijen met app-resultaten</string>
     <string name="settings_app_icon_size_title">App-icoongrootte</string>
@@ -400,7 +399,6 @@
     <string name="settings_app_info_version">Versie</string>
     <string name="settings_app_info_package_name">Pakketnaam</string>
     <string name="settings_app_info_version_code">Versiecode</string>
-    <string name="settings_app_sort_api_level">API-niveau</string>
     <string name="settings_app_sort_apk_size">APK-grootte</string>
     <string name="settings_app_sort_ascending">Oplopend sorteren</string>
     <string name="settings_app_sort_by_format">Sorteren op: %1$s</string>
@@ -410,9 +408,7 @@
     <string name="settings_app_sort_usage">Gebruik</string>
     <string name="settings_app_uninstall_selected_format">Verwijderen (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps selecteren om te verwijderen</string>
-    <string name="settings_apps_empty">Geen apps gevonden.</string>
     <string name="settings_manage_apps_desc">Beheer je apps</string>
-    <string name="settings_manage_apps_title">Apps beheren</string>
     <string name="settings_refresh_apps_disabled">App-zoeken is uitgeschakeld, kan app-gegevens niet vernieuwen</string>
     <string name="settings_refresh_apps_title">Apps vernieuwen</string>
     <string name="usage_permission_subtitle">Als je je recent gebruikte apps in suggesties wilt zien, verleen dan toegang tot gebruiksstatistieken.</string>

@@ -52,4 +52,5 @@ enum class AppSettingsRouteAction : AppSettingsTarget {
     EXPORT_SETTINGS,
     IMPORT_SETTINGS,
     APP_LANGUAGE,
+    ALL_APPS_DRAWER,
 }

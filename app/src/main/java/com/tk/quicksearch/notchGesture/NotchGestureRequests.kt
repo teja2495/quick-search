@@ -4,7 +4,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Something a notch tap asked the search screen to open once it is in front. */
+/**
+ * Something the search screen should open once it is in front: from a notch tap, or (All Apps) from
+ * the Search Results settings page.
+ */
 sealed interface NotchGestureRequest {
     data object AllApps : NotchGestureRequest
 
@@ -14,8 +17,9 @@ sealed interface NotchGestureRequest {
 }
 
 /**
- * Hands a notch request from the accessibility service to whichever search surface (Home or the
- * overlay) resumes next. Process-wide because the service and the activities share the process.
+ * Hands a request from the accessibility service or Settings to whichever
+ * search surface (Home or the overlay) resumes next. Process-wide because the service and the
+ * activities share the process.
  */
 object NotchGestureRequests {
     private val pendingRequest = MutableStateFlow<NotchGestureRequest?>(null)

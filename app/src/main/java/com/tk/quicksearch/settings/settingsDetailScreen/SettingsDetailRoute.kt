@@ -413,6 +413,7 @@ fun SettingsDetailRoute(
                 disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                 onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
                 onNavigateToDetail = onNavigateToDetail,
+                onNavigateToSearch = onNavigateToSearch,
                 scrollState = scrollState,
         )
     }

@@ -44,17 +44,6 @@ enum class SettingsDetailType(
             keywords = listOf("history", "suggestions"),
         ),
     ),
-    APP_MANAGEMENT(
-        titleResId = R.string.settings_manage_apps_title,
-        level = 2,
-        fallbackBackDestination = { SettingsDetailType.SEARCH_RESULTS },
-        searchShortcut = SettingsPageSearchShortcut(
-            id = "app_settings_app_management",
-            titleRes = R.string.section_apps,
-            descriptionRes = R.string.settings_manage_apps_desc,
-            keywords = listOf("uninstall", "app info", "apps"),
-        ),
-    ),
     APP_SHORTCUTS(
         titleResId = R.string.section_app_shortcuts,
         level = 2,

@@ -150,7 +150,7 @@ internal fun AllAppsDrawer(
         }
     }
     val (selectedSortOption, isSortAscending) = selectedSort ?: return
-    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission, includeApiLevel = false) }
+    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission) }
     val sortOption = selectedSortOption.takeIf { it in sortOptions } ?: AppSortOption.NAME
     val view = LocalView.current
     val addToHomeHandler = remember(context) { AddToHomeHandler(context) }

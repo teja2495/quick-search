@@ -12,15 +12,6 @@
             android:targetClass="com.tk.quicksearch.app.MainActivity" />
     </shortcut>
     <shortcut
-        android:shortcutId="manage_apps"
-        android:enabled="true"
-        android:icon="@drawable/ic_shortcut_manage_apps"
-        android:shortcutShortLabel="@string/settings_manage_apps_title">
-        <intent
-            android:action="com.tk.quicksearch.action.OPEN_MANAGE_APPS"
-            android:targetClass="com.tk.quicksearch.app.MainActivity" />
-    </shortcut>
-    <shortcut
         android:shortcutId="widgets"
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_widgets"

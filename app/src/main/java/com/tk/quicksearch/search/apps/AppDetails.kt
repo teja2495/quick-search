@@ -1,8 +1,10 @@
 package com.tk.quicksearch.search.apps
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,18 +22,20 @@ import androidx.core.content.pm.PackageInfoCompat
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import java.io.File
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Package details shown in Manage apps' details dialog and on the app menu's swipe-left page. */
+/** Package details shown on the app menu's swipe-left page. */
 data class AppDetails(
     val packageName: String,
     val versionName: String,
     val versionCode: String,
     val targetSdk: String,
     val minimumSdk: String,
+    val apkSize: String,
     val installDate: String,
     val lastUpdate: String,
 )
@@ -56,13 +60,11 @@ fun rememberAppDetails(app: AppInfo, enabled: Boolean = true): AppDetails? {
     return details
 }
 
-/** Version, SDK levels and install / update dates, grouped with dividers between them. */
+/** Package name, version, SDK levels, dates and APK size, grouped with dividers between them. */
 @Composable
 fun AppDetailsContent(
     details: AppDetails,
     modifier: Modifier = Modifier,
-    /** Off where the package name is already shown, such as the details dialog's title. */
-    showPackageName: Boolean = false,
 ) {
     val detailGroups = listOf(
         listOf(
@@ -78,13 +80,11 @@ fun AppDetailsContent(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
     ) {
-        if (showPackageName) {
-            AppDetailLine(
-                label = stringResource(R.string.settings_app_info_package_name),
-                value = details.packageName,
-            )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        }
+        AppDetailLine(
+            label = stringResource(R.string.settings_app_info_package_name),
+            value = details.packageName,
+        )
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         detailGroups.forEach { group ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -107,6 +107,10 @@ fun AppDetailsContent(
         AppDetailLine(
             label = stringResource(R.string.settings_app_info_last_update),
             value = details.lastUpdate,
+        )
+        AppDetailLine(
+            label = stringResource(R.string.settings_app_sort_apk_size),
+            value = details.apkSize,
         )
     }
 }
@@ -167,6 +171,7 @@ fun loadAppDetails(
             } else {
                 fallback
             },
+        apkSize = apkSizeBytes(applicationInfo)?.let { Formatter.formatShortFileSize(context, it) } ?: fallback,
         installDate =
             formatDateTime(
                 timestampMillis = packageInfo?.firstInstallTime ?: app.firstInstallTime,
@@ -180,6 +185,13 @@ fun loadAppDetails(
                 fallback = fallback,
             ),
     )
+}
+
+/** Base APK plus any split APKs; null when the package or its files can't be read. */
+private fun apkSizeBytes(applicationInfo: ApplicationInfo?): Long? {
+    val paths = listOfNotNull(applicationInfo?.sourceDir) + applicationInfo?.splitSourceDirs.orEmpty()
+    val total = paths.sumOf { path -> runCatching { File(path).length() }.getOrDefault(0L) }
+    return total.takeIf { it > 0L }
 }
 
 /** Jan 1, 2008, before Android's first release; earlier package timestamps are placeholders. */

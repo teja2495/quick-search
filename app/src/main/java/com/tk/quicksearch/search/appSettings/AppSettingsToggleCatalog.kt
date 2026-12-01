@@ -172,12 +172,12 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
         toggleKey = AppSettingsToggleKey.SPEED_BUMP_OUTSIDE_QUICK_SEARCH,
         keywords = listOf("speedbump", "speed bump", "pause", "delay", "launcher", "mindful", "addiction"),
     )
-    addToggle(
-        id = "app_toggle_show_all_apps_button",
+    addNavigation(
+        id = ALL_APPS_SETTING_ID,
         titleRes = R.string.settings_app_shortcuts_filter_all_apps,
-        descriptionRes = R.string.show_all_apps_button_toggle_desc,
-        toggleKey = AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON,
-        keywords = listOf("all apps", "app drawer"),
+        descriptionRes = R.string.settings_manage_apps_desc,
+        destination = AppSettingsRouteAction.ALL_APPS_DRAWER,
+        keywords = listOf("all apps", "app drawer", "manage apps", "apps", "uninstall", "app info", "all apps button"),
     )
     addToggle(
         id = "app_toggle_include_non_launchable_apps",

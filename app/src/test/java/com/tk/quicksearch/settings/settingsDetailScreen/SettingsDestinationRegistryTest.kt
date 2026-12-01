@@ -18,7 +18,7 @@ class SettingsDestinationRegistryTest {
     fun resolveBackDestinationUsesExpectedFallbacks() {
         assertEquals(
             SettingsDetailType.SEARCH_RESULTS,
-            SettingsDetailType.APP_MANAGEMENT.resolveBackDestination(sourceDetailType = null),
+            SettingsDetailType.APP_SHORTCUTS.resolveBackDestination(sourceDetailType = null),
         )
         assertEquals(
             SettingsDetailType.TOOLS,

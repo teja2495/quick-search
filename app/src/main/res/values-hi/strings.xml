@@ -74,7 +74,6 @@
     <string name="action_add_trigger">ट्रिगर जोड़ें</string>
     <string name="action_app_info">ऐप जानकारी</string>
     <string name="action_open_in_google_play">Google Play में खोलें</string>
-    <string name="action_manage_all_apps">सभी ऐप्स प्रबंधित करें</string>
     <string name="action_app_shortcuts_settings">ऐप शॉर्टकट सेटिंग्स</string>
     <string name="action_files_settings">फ़ाइल सेटिंग्स</string>
     <string name="action_at_a_glance_settings">एक नज़र में सेटिंग्स</string>
@@ -288,6 +287,7 @@
     <string name="app_suggestions_toggle_desc">होम स्क्रीन पर सुझाए गए ऐप दिखाएं या छिपाएं</string>
     <string name="app_suggestions_toggle_title">ऐप सुझाव</string>
     <string name="show_all_apps_button_toggle_desc">ऐप सुझावों के नीचे \"सभी ऐप्स\" बटन दिखाएं</string>
+    <string name="all_apps_show_button_checkbox">ऐप सुझावों के नीचे बटन दिखाएं</string>
     <string name="full_app_names_toggle_title">ऐप के पूरे नाम दिखाएं</string>
     <string name="full_app_names_toggle_desc">ऐप परिणामों में लंबे ऐप नामों को काटने के बजाय अगली पंक्ति में दिखाएं</string>
     <string name="full_app_names_checkbox_label">पूरे नाम दिखाएँ</string>
@@ -378,7 +378,6 @@
     <string name="error_uninstall_app">%1$s अनइंस्टॉल नहीं हो सका</string>
     <string name="error_uninstall_self">आप यहां से Quick Search अनइंस्टॉल नहीं कर सकते।</string>
     <string name="failed_to_refresh_apps">ऐप्स रिफ्रेश नहीं हो सके</string>
-    <string name="settings_app_apk_size_format">APK आकार: %1$.2f Mb</string>
     <string name="settings_app_columns_title">प्रति पंक्ति ऐप्स</string>
     <string name="settings_app_result_rows_title">ऐप परिणाम पंक्तियाँ</string>
     <string name="settings_app_icon_size_title">ऐप आइकन आकार</string>
@@ -390,7 +389,6 @@
     <string name="settings_app_info_version">संस्करण</string>
     <string name="settings_app_info_package_name">पैकेज नाम</string>
     <string name="settings_app_info_version_code">संस्करण कोड</string>
-    <string name="settings_app_sort_api_level">API स्तर</string>
     <string name="settings_app_sort_apk_size">APK आकार</string>
     <string name="settings_app_sort_ascending">आरोही क्रम में छांटें</string>
     <string name="settings_app_sort_by_format">इसके अनुसार छांटें: %1$s</string>
@@ -400,9 +398,7 @@
     <string name="settings_app_sort_usage">उपयोग</string>
     <string name="settings_app_uninstall_selected_format">अनइंस्टॉल (%1$d)</string>
     <string name="all_apps_select_to_uninstall">अनइंस्टॉल करने के लिए ऐप्लिकेशन चुनें</string>
-    <string name="settings_apps_empty">कोई ऐप नहीं मिला।</string>
     <string name="settings_manage_apps_desc">अपने ऐप्स प्रबंधित करें</string>
-    <string name="settings_manage_apps_title">ऐप्स प्रबंधित करें</string>
     <string name="settings_refresh_apps_disabled">ऐप खोज बंद है, ऐप्स डेटा रिफ्रेश नहीं किया जा सकता</string>
     <string name="settings_refresh_apps_title">ऐप्स रिफ्रेश करें</string>
     <string name="usage_permission_subtitle">अगर आप सुझावों में हाल ही में उपयोग किए गए ऐप्स देखना चाहते हैं, तो उपयोग पहुंच दें।</string>

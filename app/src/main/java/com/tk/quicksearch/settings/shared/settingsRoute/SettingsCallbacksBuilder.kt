@@ -160,8 +160,6 @@ internal fun buildSettingsScreenCallbacks(
         onLaunchCalendarEvent = viewModel::openCalendarEvent,
         onHideCalendarEvent = viewModel::excludeCalendarEvent,
         onUnhideCalendarEvent = viewModel::removeExcludedCalendarEvent,
-        onRequestAppUninstall = viewModel::requestUninstall,
-        onOpenAppInfo = viewModel::openAppInfo,
         onAddHomeScreenWidget = handlers.onAddHomeScreenWidget,
         onAddQuickSettingsTile = handlers.onAddQuickSettingsTile,
         onSetDefaultAssistant = handlers.onSetDefaultAssistant,

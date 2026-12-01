@@ -87,7 +87,6 @@ open class MainActivity : FragmentActivity() {
         const val ACTION_OPEN_NOTIFICATION_HISTORY =
             "com.tk.quicksearch.action.OPEN_NOTIFICATION_HISTORY"
         /** Public intent action that opens the Manage Apps screen. */
-        const val ACTION_OPEN_MANAGE_APPS = "com.tk.quicksearch.action.OPEN_MANAGE_APPS"
         /** Public intent action that opens the overlay, even when Overlay Mode is off. */
         const val ACTION_OPEN_OVERLAY = "com.tk.quicksearch.action.OPEN_OVERLAY"
         /** Public intent action that opens full-screen search, even when Overlay Mode is on. */
@@ -337,7 +336,6 @@ open class MainActivity : FragmentActivity() {
             val isWidgetsPanelLaunch = intent?.action == ACTION_OPEN_WIDGETS_PANEL
             if (isWidgetsPanelLaunch) return false
             if (intent?.action == ACTION_OPEN_NOTIFICATION_HISTORY) return false
-            if (intent?.action == ACTION_OPEN_MANAGE_APPS) return false
             val isAssistantLaunch = intent.isAssistantLaunch()
             val startVoiceForAssistant =
                 isAssistantLaunch && userPreferences.isAssistantLaunchVoiceModeEnabled()
@@ -629,13 +627,6 @@ open class MainActivity : FragmentActivity() {
                 NavigationRequest(
                     destination = RootDestination.Settings,
                     settingsDetailType = SettingsDetailType.NOTIFICATION_HISTORY,
-                )
-        }
-        if (intent?.action == ACTION_OPEN_MANAGE_APPS) {
-            navigationRequest.value =
-                NavigationRequest(
-                    destination = RootDestination.Settings,
-                    settingsDetailType = SettingsDetailType.APP_MANAGEMENT,
                 )
         }
         if (

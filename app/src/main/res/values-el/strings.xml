@@ -74,7 +74,6 @@
     <string name="action_add_trigger">Ενεργοποίηση</string>
     <string name="action_app_info">Πληροφορίες εφαρμογής</string>
     <string name="action_open_in_google_play">Άνοιγμα στο Google Play</string>
-    <string name="action_manage_all_apps">Διαχείριση όλων των εφαρμογών</string>
     <string name="action_app_shortcuts_settings">Ρυθμίσεις συντομεύσεων εφαρμογών</string>
     <string name="action_files_settings">Ρυθμίσεις αρχείων</string>
     <string name="action_at_a_glance_settings">Ρυθμίσεις «Με μια ματιά»</string>
@@ -288,6 +287,7 @@
     <string name="app_suggestions_toggle_desc">Εμφάνιση ή απόκρυψη προτεινόμενων εφαρμογών στην αρχική οθόνη</string>
     <string name="app_suggestions_toggle_title">Προτάσεις εφαρμογών</string>
     <string name="show_all_apps_button_toggle_desc">Εμφάνιση του κουμπιού \"Όλες οι εφαρμογές\" κάτω από τις προτάσεις εφαρμογών</string>
+    <string name="all_apps_show_button_checkbox">Εμφάνιση κουμπιού κάτω από τις προτάσεις εφαρμογών</string>
     <string name="full_app_names_toggle_title">Εμφάνιση πλήρων ονομάτων εφαρμογών</string>
     <string name="full_app_names_toggle_desc">Αναδίπλωση μεγάλων ονομάτων εφαρμογών στα αποτελέσματα αντί για περικοπή</string>
     <string name="full_app_names_checkbox_label">Εμφάνιση πλήρων ονομάτων</string>
@@ -378,7 +378,6 @@
     <string name="error_uninstall_app">Αδυναμία απεγκατάστασης του %1$s</string>
     <string name="error_uninstall_self">Δεν μπορείτε να απεγκαταστήσετε το Quick Search από εδώ.</string>
     <string name="failed_to_refresh_apps">Αποτυχία ανανέωσης εφαρμογών</string>
-    <string name="settings_app_apk_size_format">Μέγεθος APK: %1$.2f Mb</string>
     <string name="settings_app_columns_title">Εφαρμογές ανά σειρά</string>
     <string name="settings_app_result_rows_title">Σειρές αποτελεσμάτων εφαρμογών</string>
     <string name="settings_app_icon_size_title">Μέγεθος εικονιδίων εφαρμογών</string>
@@ -390,7 +389,6 @@
     <string name="settings_app_info_version">Έκδοση</string>
     <string name="settings_app_info_package_name">Όνομα πακέτου</string>
     <string name="settings_app_info_version_code">Κωδικός έκδοσης</string>
-    <string name="settings_app_sort_api_level">API Level</string>
     <string name="settings_app_sort_apk_size">Μέγεθος APK</string>
     <string name="settings_app_sort_ascending">Αύξουσα ταξινόμηση</string>
     <string name="settings_app_sort_by_format">Ταξινόμηση κατά: %1$s</string>
@@ -400,9 +398,7 @@
     <string name="settings_app_sort_usage">Χρήση</string>
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
-    <string name="settings_apps_empty">Δεν βρέθηκαν εφαρμογές.</string>
     <string name="settings_manage_apps_desc">Διαχειριστείτε τις εφαρμογές σας</string>
-    <string name="settings_manage_apps_title">Διαχείριση εφαρμογών</string>
     <string name="settings_refresh_apps_disabled">Η αναζήτηση εφαρμογών είναι απενεργοποιημένη, αδυναμία ανανέωσης δεδομένων</string>
     <string name="settings_refresh_apps_title">Ανανέωση εφαρμογών</string>
     <string name="usage_permission_subtitle">Αν θέλετε να βλέπετε τις πρόσφατα χρησιμοποιημένες εφαρμογές σας στις προτάσεις, χορηγήστε πρόσβαση στη χρήση.</string>
