@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.tasker
 
+import com.tk.quicksearch.search.utils.CommaListInput
 import com.tk.quicksearch.settings.shared.settingsScrollClip
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import androidx.compose.ui.semantics.heading
@@ -92,7 +93,7 @@ fun TaskerIntegrationScreen(
                 )
                 AppOutlinedTextField(
                     value = alias,
-                    onValueChange = { alias = it },
+                    onValueChange = { alias = CommaListInput.format(alias, it, lowercase = true) },
                     modifier = Modifier.fillMaxWidth(),
                     label = stringResource(R.string.settings_custom_tool_alias_label),
                     supportingText = if (aliasConflict) {

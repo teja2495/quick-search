@@ -9,8 +9,13 @@ object NicknameUtils {
     private const val SEPARATOR = ','
     private const val DISPLAY_SEPARATOR = ", "
 
-    /** True when the stored value holds more than one alias and therefore needs splitting. */
-    fun hasMultiple(nickname: String): Boolean = nickname.indexOf(SEPARATOR) >= 0
+    /**
+     * True when the stored value holds more than one alias and therefore needs splitting. An
+     * unbroken run of commas (",", ",,") is itself the nickname; commas only separate when there
+     * are other characters.
+     */
+    fun hasMultiple(nickname: String): Boolean =
+        nickname.indexOf(SEPARATOR) >= 0 && !nickname.trim().all { it == SEPARATOR }
 
     /** Splits a stored nickname into its individual aliases, dropping blanks and duplicates. */
     fun split(nickname: String?): List<String> {

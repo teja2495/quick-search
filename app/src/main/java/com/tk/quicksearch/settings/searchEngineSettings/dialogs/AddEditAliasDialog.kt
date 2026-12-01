@@ -31,7 +31,7 @@ import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
-import com.tk.quicksearch.searchEngines.AliasValidator.sanitizeAliasInput
+import com.tk.quicksearch.search.utils.CommaListInput
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.components.AppTextButton
@@ -72,7 +72,7 @@ fun AddEditAliasDialog(
     infoText: String? = null,
     onDismiss: () -> Unit,
 ) {
-    val initialText = normalizeShortcutCodeInput(currentCode)
+    val initialText = CommaListInput.formatStored(normalizeShortcutCodeInput(currentCode))
     var editingCode by remember(currentCode) {
         mutableStateOf(
             TextFieldValue(
@@ -152,7 +152,7 @@ fun AddEditAliasDialog(
                 AppOutlinedTextField(
                     value = editingCode,
                     onValueChange = {
-                        editingCode = it.copy(text = sanitizeAliasInput(it.text))
+                        editingCode = CommaListInput.format(editingCode, it, lowercase = true)
                     },
                     modifier =
                         Modifier

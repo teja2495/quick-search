@@ -10,7 +10,17 @@ class AliasValidatorTest {
     fun normalizeKeepsEachCommaSeparatedAliasOnce() {
         assertEquals("yt,tube", AliasValidator.normalizeShortcutCodeInput(" YT , tube,,yt, "))
         assertEquals("g", AliasValidator.normalizeShortcutCodeInput("G"))
-        assertEquals("", AliasValidator.normalizeShortcutCodeInput(" , "))
+    }
+
+    @Test
+    fun unbrokenCommasAreItselfAnAlias() {
+        assertEquals(listOf(","), AliasValidator.splitAliasCodes(" , "))
+        assertEquals(listOf(",,"), AliasValidator.splitAliasCodes(",,"))
+        assertEquals(",,,", AliasValidator.normalizeShortcutCodeInput(",,,"))
+        assertTrue(AliasValidator.isValidGeneralAliasCode(","))
+        assertTrue(AliasValidator.isValidGeneralAliasCode(",,"))
+        assertTrue(AliasValidator.hasExactAliasConflict(",,", mapOf("google" to ",,")))
+        assertFalse(AliasValidator.hasExactAliasConflict(",", mapOf("google" to ",,")))
     }
 
     @Test
@@ -19,9 +29,9 @@ class AliasValidatorTest {
     }
 
     @Test
-    fun onlyCommasIsNotAValidAlias() {
-        assertFalse(AliasValidator.isValidGeneralAliasCode(",,"))
+    fun trailingCommaAfterAWordIsJustASeparator() {
         assertTrue(AliasValidator.isValidGeneralAliasCode("a,"))
+        assertEquals("a", AliasValidator.normalizeShortcutCodeInput("a,"))
     }
 
     @Test

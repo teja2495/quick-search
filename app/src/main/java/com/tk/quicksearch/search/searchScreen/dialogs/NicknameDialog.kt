@@ -24,6 +24,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.utils.CommaListInput
 import com.tk.quicksearch.search.utils.NicknameUtils
 import kotlinx.coroutines.delay
 import com.tk.quicksearch.shared.ui.components.AppTextButton
@@ -35,7 +36,7 @@ fun NicknameDialog(
     onSave: (String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val initialText = currentNickname ?: ""
+    val initialText = CommaListInput.formatStored(currentNickname.orEmpty())
     var nicknameText by
         remember(currentNickname) {
             mutableStateOf(
@@ -84,7 +85,7 @@ fun NicknameDialog(
 
                 AppOutlinedTextField(
                     value = nicknameText,
-                    onValueChange = { nicknameText = it },
+                    onValueChange = { nicknameText = CommaListInput.format(nicknameText, it) },
                     label = stringResource(R.string.common_nickname),
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                     onClear = { nicknameText = TextFieldValue("") },

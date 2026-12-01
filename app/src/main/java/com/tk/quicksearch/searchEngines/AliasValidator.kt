@@ -13,17 +13,17 @@ import java.util.Locale
 object AliasValidator {
     const val ALIAS_SEPARATOR = ','
 
-    /**
-     * Lowercases and removes whitespace while the user types, keeping commas (including a trailing
-     * one) so another alias can be typed after it.
-     */
+    /** Lowercases and removes whitespace, keeping commas. */
     fun sanitizeAliasInput(input: String): String =
         input.lowercase(Locale.getDefault()).filterNot { char -> char.isWhitespace() }
 
-    /** Splits a comma-separated alias string into its distinct, non-empty aliases. */
+    /**
+     * Splits a comma-separated alias string into its distinct, non-empty aliases. An unbroken run of
+     * commas (",", ",,") is itself the alias; commas only separate when there are other characters.
+     */
     fun splitAliasCodes(input: String): List<String> {
         if (input.isEmpty()) return emptyList()
-        if (ALIAS_SEPARATOR !in input) {
+        if (ALIAS_SEPARATOR !in input || isOnlyCommas(input)) {
             return sanitizeAliasInput(input).takeIf { it.isNotEmpty() }?.let(::listOf).orEmpty()
         }
         return input
@@ -70,6 +70,8 @@ object AliasValidator {
             }
         return aliasTokens.any { it in triggerTokens }
     }
+
+    private fun isOnlyCommas(input: String): Boolean = input.trim().all { it == ALIAS_SEPARATOR }
 
     private fun conflictToken(word: String): String? =
         SearchTextNormalizer.normalizeForSearch(word).trim().substringBefore(' ').takeIf { it.isNotBlank() }

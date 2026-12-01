@@ -44,7 +44,7 @@ import com.tk.quicksearch.searchEngines.*
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
-import com.tk.quicksearch.searchEngines.AliasValidator.sanitizeAliasInput
+import com.tk.quicksearch.search.utils.CommaListInput
 import com.tk.quicksearch.shared.util.withoutWhitespaces
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,10 +95,11 @@ fun EditCustomSearchEngineDialog(
         )
     }
     var shortcutInput by remember(customEngine.id, currentShortcutCode) {
+        val initialShortcut = CommaListInput.formatStored(normalizeShortcutCodeInput(currentShortcutCode))
         mutableStateOf(
             TextFieldValue(
-                text = normalizeShortcutCodeInput(currentShortcutCode),
-                selection = TextRange(normalizeShortcutCodeInput(currentShortcutCode).length),
+                text = initialShortcut,
+                selection = TextRange(initialShortcut.length),
             ),
         )
     }
@@ -230,7 +231,7 @@ fun EditCustomSearchEngineDialog(
                 AppOutlinedTextField(
                     value = shortcutInput,
                     onValueChange = {
-                        shortcutInput = it.copy(text = sanitizeAliasInput(it.text))
+                        shortcutInput = CommaListInput.format(shortcutInput, it, lowercase = true)
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = stringResource(R.string.settings_alias_label),

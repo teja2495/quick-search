@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.dialogs
 
+import com.tk.quicksearch.search.utils.CommaListInput
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,7 +43,7 @@ fun TriggerDialog(
     onSave: (ResultTrigger?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val initialText = currentTrigger?.word.orEmpty()
+    val initialText = CommaListInput.formatStored(currentTrigger?.word.orEmpty(), lowercase = true)
     var triggerText by
         remember(currentTrigger) {
             mutableStateOf(
@@ -105,12 +106,7 @@ fun TriggerDialog(
                     value = triggerText,
                     onValueChange = { value ->
                         // Words are separated by commas, so spaces are dropped rather than ending input.
-                        val words = AliasValidator.sanitizeAliasInput(value.text)
-                        triggerText =
-                            value.copy(
-                                text = words,
-                                selection = TextRange(words.length),
-                            )
+                        triggerText = CommaListInput.format(triggerText, value, lowercase = true)
                     },
                     label = stringResource(R.string.dialog_trigger_hint),
                     modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
