@@ -205,6 +205,7 @@ internal fun SearchContentArea(
         hadQueryLastFrame = hasQuery
         homeHiddenByQueryClear = homeHideFromQueryClear
     }
+    val snapHomeSwapOnReturn = rememberSnapHomeSwapOnReturn(hideHomeWhileAwaitingQuery)
     val isUrlQuery = remember(state.query) { isLikelyWebUrl(state.query) }
     val alignResultsToBottom =
             useOneHandedMode &&
@@ -572,7 +573,7 @@ internal fun SearchContentArea(
                         ) {
                         // Composed ahead of the keyboard: building the grid on its first frame dropped frames.
                         if (!state.openKeyboardOnLaunch && !hasQuery && shouldShowAwaitingQueryRecentApps(appsParams)) {
-                            AwaitingSwapSlot(visible = hideHomeWhileAwaitingQuery, enterOffset = DesignTokens.SpacingLarge) {
+                            AwaitingSwapSlot(visible = hideHomeWhileAwaitingQuery, enterOffset = DesignTokens.SpacingLarge, snap = snapHomeSwapOnReturn) {
                                 AwaitingQueryRecentApps(appsParams = appsParams)
                             }
                         }
@@ -581,7 +582,7 @@ internal fun SearchContentArea(
                         AwaitingSwapSlot(
                             visible = !hideHomeWhileAwaitingQuery,
                             enterOffset = -DesignTokens.SpacingLarge,
-                            snap = homeHideFromQueryClear || hasQuery,
+                            snap = homeHideFromQueryClear || hasQuery || snapHomeSwapOnReturn,
                         ) {
                         key(state.backgroundSource, state.showWallpaperBackground) {
                             ContentLayout(

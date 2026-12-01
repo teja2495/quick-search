@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.delay
 import com.tk.quicksearch.search.apps.AppGridView
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.searchScreen.AppsSectionParams
@@ -38,12 +42,12 @@ internal fun AwaitingSwapSlot(
 ) {
     val progress = remember { Animatable(if (visible) 1f else 0f) }
     var entering by remember { mutableStateOf(false) }
-    val currentSnap by rememberUpdatedState(snap)
-    LaunchedEffect(visible) {
+    // Keyed on snap too, so a snap that arrives mid-fade (on returning to the app) settles it.
+    LaunchedEffect(visible, snap) {
         entering = visible
         val target = if (visible) 1f else 0f
         when {
-            currentSnap -> progress.snapTo(target)
+            snap -> progress.snapTo(target)
             visible -> progress.animateTo(target, SwapEnter)
             else -> progress.animateTo(target, SwapExit)
         }
@@ -66,6 +70,42 @@ internal fun AwaitingSwapSlot(
             },
     ) { content() }
 }
+
+/**
+ * True while the Home/recents swap should snap because the user is returning to the app: leaving
+ * from the recents grid (an app launched from it) closes the keyboard, and fading Home back in on
+ * return reads as the pinned grid reloading. Armed whenever the screen stops, which also settles a
+ * fade that started on the way out and was suspended; cleared once resumed with Home showing, or
+ * shortly after resuming if the keyboard stayed open.
+ */
+@Composable
+internal fun rememberSnapHomeSwapOnReturn(homeHidden: Boolean): Boolean {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var armed by remember { mutableStateOf(false) }
+    var resumed by remember { mutableStateOf(true) }
+    DisposableEffect(lifecycleOwner) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_STOP -> armed = true
+                    Lifecycle.Event.ON_PAUSE -> resumed = false
+                    Lifecycle.Event.ON_RESUME -> resumed = true
+                    else -> Unit
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    // Runs after the slots have read the snap for this composition's swap.
+    LaunchedEffect(armed, homeHidden, resumed) {
+        if (!armed || !resumed) return@LaunchedEffect
+        if (homeHidden) delay(ReturnSnapWindowMillis)
+        armed = false
+    }
+    return armed
+}
+
+private const val ReturnSnapWindowMillis = 1_000L
 
 private val SwapExit = tween<Float>(AppMotion.DurationQuick, easing = LinearEasing)
 
