@@ -7,6 +7,9 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
@@ -30,6 +33,7 @@ import com.tk.quicksearch.search.core.intentHelpers.AppManagementIntents
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -98,23 +102,30 @@ internal fun rememberAllAppsBatchUninstall(availableApps: Map<String, AppInfo>):
     return batch
 }
 
-private val SelectionBadgeSize = 22.dp
+private val SelectionBadgeSize = 26.dp
+private val SelectionBadgeCutoutWidth = 3.dp
 private val SelectionBadgeRingWidth = 2.dp
 
 /** Icon scale while selected: the tonal tile shows around the icon, as in Material photo grids. */
 internal const val SelectedAppIconScale = 0.82f
 
 /**
- * The selection mark at an app icon's top-end corner: an empty outlined circle until picked, then
- * a filled primary circle with a check that springs in.
+ * The selection mark at an app icon's top-end corner. A ring of the tile's color ([tileColor] over
+ * the sheet) cuts it out of the icon so it stays readable over any icon: an empty `onSurface` ring
+ * until picked, then a filled primary circle with a check that springs in.
  */
 @Composable
-internal fun BoxScope.UninstallSelectionBadge(selected: Boolean) {
+internal fun BoxScope.UninstallSelectionBadge(selected: Boolean, tileColor: Color) {
     val colors = MaterialTheme.colorScheme
     val fill by animateColorAsState(
-        targetValue = if (selected) colors.primary else colors.surfaceContainerHighest.copy(alpha = 0.85f),
+        targetValue = if (selected) colors.primary else colors.scrim.copy(alpha = 0.32f),
         animationSpec = AppMotion.fastSpatial(),
         label = "selectionBadgeFill",
+    )
+    val ring by animateColorAsState(
+        targetValue = if (selected) colors.primary else colors.onSurface,
+        animationSpec = AppMotion.fastSpatial(),
+        label = "selectionBadgeRing",
     )
     val checkScale by animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
@@ -126,19 +137,18 @@ internal fun BoxScope.UninstallSelectionBadge(selected: Boolean) {
             Modifier
                 .align(Alignment.TopEnd)
                 .size(SelectionBadgeSize)
+                .background(tileColor.compositeOver(AppColors.DialogBackground), AppShapes.full)
+                .padding(SelectionBadgeCutoutWidth)
                 .clip(AppShapes.full)
                 .background(fill)
-                .then(
-                    if (selected) Modifier
-                    else Modifier.border(SelectionBadgeRingWidth, colors.outline, AppShapes.full),
-                ),
+                .border(SelectionBadgeRingWidth, ring, AppShapes.full),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = MaterialSymbols.Check,
             contentDescription = null,
             tint = colors.onPrimary,
-            modifier = Modifier.size(SelectionBadgeSize - DesignTokens.SpacingXSmall).scale(checkScale),
+            modifier = Modifier.size(SelectionBadgeSize - DesignTokens.SpacingSmall).scale(checkScale),
         )
     }
 }

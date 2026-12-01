@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,9 +46,9 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 val SortRowIconButtonSize = DesignTokens.TonalSettingsButtonHeight
 
 /**
- * A full-width sort row: a tonal "Sort by" button that stretches across the free space and opens
- * the criteria menu (as wide as the button), then a tonal direction toggle, then [trailingActions]
- * (use [SortRowIconButtonSize] for their buttons).
+ * A full-width sort row: a Material 3 split button whose leading part ("Sort by" over the chosen
+ * order) stretches across the free space and opens the criteria menu, and whose trailing part
+ * flips the direction; then [trailingActions] (use [SortRowIconButtonSize] for their buttons).
  */
 @Composable
 fun <T> AppSortControls(
@@ -70,85 +71,98 @@ fun <T> AppSortControls(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
-        Box(modifier = Modifier.weight(1f).onSizeChanged { buttonWidthPx = it.width }) {
-            // Two lines, a small "Sort by" over the chosen order, so the order name has the full
-            // width instead of being truncated after the prefix.
-            AppTonalButton(
-                onClick = { isMenuExpanded = true },
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = DesignTokens.TonalSettingsButtonHeight),
-                contentPadding =
-                    PaddingValues(
-                        start = DesignTokens.SpacingLarge,
-                        end = DesignTokens.SpacingMedium,
-                        top = DesignTokens.SpacingXSmall,
-                        bottom = DesignTokens.SpacingXSmall,
-                    ),
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f).clearAndSetSemantics { contentDescription = pillLabel },
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_app_sort_by_label),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = LocalContentColor.current.copy(alpha = AppColors.ContentStrongAlpha),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = optionLabel(selectedOption),
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                val arrowRotation by animateFloatAsState(
-                    targetValue = if (isMenuExpanded) 180f else 0f,
-                    animationSpec = AppMotion.fastSpatial(),
-                    label = "sortMenuArrow",
-                )
-                Icon(
-                    imageVector = MaterialSymbols.ExpandMore,
-                    contentDescription = null,
-                    modifier = Modifier.size(DesignTokens.IconSize).rotate(arrowRotation),
-                )
-            }
-            AppDropdownMenu(
-                expanded = isMenuExpanded,
-                onDismissRequest = { isMenuExpanded = false },
-                modifier = Modifier.width(with(density) { buttonWidthPx.toDp() }),
-                offset = DpOffset(0.dp, DesignTokens.SpacingXSmall),
-                focusable = true,
-            ) {
-                options.forEach { option ->
-                    AppSelectableDropdownMenuItem(
-                        text = optionLabel(option),
-                        selected = option == selectedOption,
-                        onClick = {
-                            onOptionSelected(option)
-                            isMenuExpanded = false
-                        },
-                    )
-                }
-            }
-        }
-        val ascendingLabel = stringResource(R.string.settings_app_sort_ascending)
-        val descendingLabel = stringResource(R.string.settings_app_sort_descending)
-        val directionAction = if (isAscending) descendingLabel else ascendingLabel
-        val directionState = if (isAscending) ascendingLabel else descendingLabel
-        AppIconButton(
-            onClick = { onAscendingChange(!isAscending) },
-            tooltip = directionAction,
-            style = AppIconButtonStyle.Tonal,
-            modifier = Modifier.size(SortRowIconButtonSize).semantics { stateDescription = directionState },
+        Row(
+            modifier = Modifier.weight(1f).onSizeChanged { buttonWidthPx = it.width },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
         ) {
-            Icon(
-                imageVector = if (isAscending) MaterialSymbols.ArrowUpward else MaterialSymbols.ArrowDownward,
-                contentDescription = directionAction,
-            )
+            Box(modifier = Modifier.weight(1f)) {
+                // Two lines, a small "Sort by" over the chosen order, so the order name has the
+                // full width instead of being truncated after the prefix.
+                AppTonalButton(
+                    onClick = { isMenuExpanded = true },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = DesignTokens.TonalSettingsButtonHeight),
+                    shapes = connectedButtonShapes(isStart = true, isEnd = false),
+                    contentPadding =
+                        PaddingValues(
+                            start = DesignTokens.SpacingLarge,
+                            end = DesignTokens.SpacingMedium,
+                            top = DesignTokens.SpacingXSmall,
+                            bottom = DesignTokens.SpacingXSmall,
+                        ),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f).clearAndSetSemantics { contentDescription = pillLabel },
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_app_sort_by_label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = LocalContentColor.current.copy(alpha = AppColors.ContentStrongAlpha),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = optionLabel(selectedOption),
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    val arrowRotation by animateFloatAsState(
+                        targetValue = if (isMenuExpanded) 180f else 0f,
+                        animationSpec = AppMotion.fastSpatial(),
+                        label = "sortMenuArrow",
+                    )
+                    Icon(
+                        imageVector = MaterialSymbols.ExpandMore,
+                        contentDescription = null,
+                        modifier = Modifier.size(DesignTokens.IconSize).rotate(arrowRotation),
+                    )
+                }
+                AppDropdownMenu(
+                    expanded = isMenuExpanded,
+                    onDismissRequest = { isMenuExpanded = false },
+                    modifier = Modifier.width(with(density) { buttonWidthPx.toDp() }),
+                    offset = DpOffset(0.dp, DesignTokens.SpacingXSmall),
+                    focusable = true,
+                ) {
+                    options.forEach { option ->
+                        AppSelectableDropdownMenuItem(
+                            text = optionLabel(option),
+                            selected = option == selectedOption,
+                            onClick = {
+                                onOptionSelected(option)
+                                isMenuExpanded = false
+                            },
+                        )
+                    }
+                }
+            }
+            val ascendingLabel = stringResource(R.string.settings_app_sort_ascending)
+            val descendingLabel = stringResource(R.string.settings_app_sort_descending)
+            val directionAction = if (isAscending) descendingLabel else ascendingLabel
+            val directionState = if (isAscending) ascendingLabel else descendingLabel
+            AppPlainTooltip(text = directionAction) {
+                AppTonalButton(
+                    onClick = { onAscendingChange(!isAscending) },
+                    modifier =
+                        Modifier
+                            .size(SortRowIconButtonSize)
+                            .semantics { stateDescription = directionState },
+                    shapes = connectedButtonShapes(isStart = false, isEnd = true),
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Icon(
+                        imageVector = if (isAscending) MaterialSymbols.ArrowUpward else MaterialSymbols.ArrowDownward,
+                        contentDescription = directionAction,
+                        modifier = Modifier.size(DesignTokens.IconSize),
+                    )
+                }
+            }
         }
         trailingActions()
     }

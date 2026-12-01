@@ -118,7 +118,10 @@ fun AppButton(
     ) { ButtonContent(icon, size, content) }
 }
 
-/** Medium-emphasis tonal button: a tint of the tone's color under content in that color. */
+/**
+ * Medium-emphasis tonal button: a tint of the tone's color under content in that color. [shapes]
+ * overrides the round pill, e.g. with [connectedButtonShapes] for one half of a split button.
+ */
 @Composable
 fun AppTonalButton(
     onClick: () -> Unit,
@@ -129,13 +132,14 @@ fun AppTonalButton(
     icon: ImageVector? = null,
     contentPadding: PaddingValues? = null,
     interactionSource: MutableInteractionSource? = null,
+    shapes: ButtonShapes? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     FilledTonalButton(
         onClick = onClick,
         modifier = modifier.heightIn(min = size.height),
         enabled = enabled,
-        shapes = size.shapes(),
+        shapes = shapes ?: size.shapes(),
         colors = tone.tonalColors(),
         contentPadding = contentPadding ?: size.padding(icon != null),
         interactionSource = interactionSource,

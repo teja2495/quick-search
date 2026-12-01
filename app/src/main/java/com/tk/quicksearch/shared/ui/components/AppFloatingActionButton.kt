@@ -1,20 +1,30 @@
 package com.tk.quicksearch.shared.ui.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.floatingActionShape
 
@@ -112,4 +122,32 @@ fun AppExtendedFloatingActionButton(
             )
         },
     )
+}
+
+/**
+ * Material 3 Expressive floating toolbar: one fully round `surfaceContainerHighest` pill with a
+ * level-3 shadow that holds a few related actions, such as Uninstall and Cancel while selecting
+ * apps. Put 56dp actions inside ([AppButton] with `AppButtonSize.Medium`, [AppIconButton] sized to
+ * `FloatingActionHeight`); the pill resizes smoothly as actions appear or leave.
+ */
+@Composable
+fun AppFloatingToolbar(
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(DesignTokens.SpacingXSmall),
+    content: @Composable RowScope.() -> Unit,
+) {
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shadowElevation = DesignTokens.ElevationLevel3,
+    ) {
+        Row(
+            modifier = Modifier.animateContentSize(AppMotion.defaultSpatial()).padding(contentPadding),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+            content = content,
+        )
+    }
 }
