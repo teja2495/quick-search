@@ -213,11 +213,13 @@ internal fun WidgetsPanelScreen(
     val scope = rememberCoroutineScope()
     var scrollViewportHeightPx by remember { mutableIntStateOf(0) }
     // Pages keep their height while the keyboard shrinks the viewport, so the layout doesn't reflow.
-    val imeBottomPx = WindowInsets.ime.getBottom(density)
-    val currentImeBottomPx by rememberUpdatedState(imeBottomPx)
+    val imeInsets = WindowInsets.ime
+    val imeBottomPx = imeInsets.getBottom(density)
     // What imePadding takes from the viewport (the navigation bar inset is already consumed above it).
-    val imeShrinkPx = WindowInsets.ime.exclude(WindowInsets.navigationBars).getBottom(density)
-    val currentImeShrinkPx by rememberUpdatedState(imeShrinkPx)
+    val imeShrinkInsets = imeInsets.exclude(WindowInsets.navigationBars)
+    // The picker's search keyboard must not shrink the pages: a widget added from it would be
+    // placed, and the saved layout reflowed, against a page that only looks short.
+    val currentShowPicker by rememberUpdatedState(showPicker)
 
     fun persistWidgets(next: List<PanelWidgetInfo>) {
         if (next == widgets) return
@@ -593,11 +595,17 @@ internal fun WidgetsPanelScreen(
                                     // Pages don't count the header area the viewport borrows mid-drag.
                                     val viewportHeight = size.height - dragTopReachPx
                                     scrollViewportHeightPx = viewportHeight
-                                    if (currentImeBottomPx == 0 || pager.pageHeightPx == 0) {
+                                    // Insets are read here, at layout time, so they match the size just
+                                    // measured; a value from the last composition lags the keyboard by
+                                    // a frame and lets its first shrink through.
+                                    val imeBottomNow = imeInsets.getBottom(density)
+                                    val pagesFrozen = currentShowPicker && pager.pageHeightPx > 0
+                                    if (!pagesFrozen && (imeBottomNow == 0 || pager.pageHeightPx == 0)) {
                                         // The panel can open while the search keyboard is still up (or
                                         // closing). Measure pages at their keyboard-free height, or fewer
                                         // rows fit and the saved layout gets reflowed onto other pages.
-                                        val pageHeight = viewportHeight + currentImeShrinkPx
+                                        val imeShrinkNow = imeShrinkInsets.getBottom(density)
+                                        val pageHeight = viewportHeight + imeShrinkNow
                                         pager.pageHeightPx = pageHeight
                                         pager.pageRows =
                                             widgetPanelPageRows(

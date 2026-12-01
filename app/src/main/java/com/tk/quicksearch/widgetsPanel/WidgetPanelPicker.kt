@@ -93,6 +93,31 @@ private data class WidgetPickerApp(
     val key: String = "$packageName:$profileId"
 }
 
+private class WidgetPickerSearch(
+    val apps: List<WidgetPickerApp>,
+    /** Apps listed only because some of their widgets' names match; they show just those widgets. */
+    val widgetMatchKeys: Set<String>,
+)
+
+/** Keeps apps whose name matches [query] whole, and narrows the rest to the widgets whose names do. */
+private fun filterWidgetPickerApps(
+    apps: List<WidgetPickerApp>,
+    query: String,
+): WidgetPickerSearch {
+    val normalizedQuery = query.trim().lowercase()
+    if (normalizedQuery.isBlank()) return WidgetPickerSearch(apps, emptySet())
+    val widgetMatchKeys = mutableSetOf<String>()
+    val filtered =
+        apps.mapNotNull { app ->
+            if (app.appLabel.lowercase().contains(normalizedQuery)) return@mapNotNull app
+            val matches = app.widgets.filter { it.label.lowercase().contains(normalizedQuery) }
+            if (matches.isEmpty()) return@mapNotNull null
+            widgetMatchKeys += app.key
+            app.copy(widgets = matches)
+        }
+    return WidgetPickerSearch(filtered, widgetMatchKeys)
+}
+
 /** A provider with its label, resolved once while the list loads rather than on every draw. */
 private data class WidgetPickerProvider(
     val info: AppWidgetProviderInfo,
@@ -190,16 +215,8 @@ internal fun WidgetPickerSheet(
                     .sortedBy { it.appLabel.lowercase() }
             }
     }
-    val filteredApps =
-        remember(apps, query) {
-            val loadedApps = apps.orEmpty()
-            val normalizedQuery = query.text.trim().lowercase()
-            if (normalizedQuery.isBlank()) {
-                loadedApps
-            } else {
-                loadedApps.filter { app -> app.appLabel.lowercase().contains(normalizedQuery) }
-            }
-        }
+    val search = remember(apps, query.text) { filterWidgetPickerApps(apps.orEmpty(), query.text) }
+    val filteredApps = search.apps
     var expandedApps by rememberSaveable { mutableStateOf(setOf<String>()) }
     val previewCache = remember { WidgetPickerPreviewCache() }
     DisposableEffect(previewCache) { onDispose { previewCache.clear() } }
@@ -234,7 +251,8 @@ internal fun WidgetPickerSheet(
                     item(key = "quick_note", contentType = "quick_note") { QuickNotePickerRow(onClick = onAddQuickNote) }
                 }
                 filteredApps.forEachIndexed { appIndex, app ->
-                    val isExpanded = app.key in expandedApps
+                    // Apps found by a widget name open on their matches; a tap still collapses them.
+                    val isExpanded = (app.key in expandedApps) != (app.key in search.widgetMatchKeys)
                     item(key = "app:${app.key}", contentType = "app") {
                         WidgetPickerAppHeader(
                             app = app,
