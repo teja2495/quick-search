@@ -388,6 +388,7 @@
     <string name="settings_app_info_not_available">Tidak tersedia</string>
     <string name="settings_app_info_target_sdk">SDK Target</string>
     <string name="settings_app_info_version">Versi</string>
+    <string name="settings_app_info_package_name">Nama Paket</string>
     <string name="settings_app_info_version_code">Kode Versi</string>
     <string name="settings_app_sort_api_level">Tingkat API</string>
     <string name="settings_app_sort_apk_size">Ukuran APK</string>
@@ -1418,6 +1419,7 @@
     <string name="tasker_broadcast_failed">Tidak dapat mengirim broadcast Tasker</string>
     <string name="app_menu_usage_today">Digunakan selama %1$s hari ini · %2$s</string>
     <string name="app_menu_version">Versi %1$s</string>
+    <string name="app_menu_details_hint">Geser ke kiri untuk melihat info selengkapnya tentang aplikasi</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d kali dibuka</item><item quantity="other">%d kali dibuka</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d jam</item><item quantity="other">%d jam</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d mnt</item><item quantity="other">%d mnt</item></plurals>

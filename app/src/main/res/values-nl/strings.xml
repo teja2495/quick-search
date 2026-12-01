@@ -398,6 +398,7 @@
     <string name="settings_app_info_not_available">Niet beschikbaar</string>
     <string name="settings_app_info_target_sdk">Doel-SDK</string>
     <string name="settings_app_info_version">Versie</string>
+    <string name="settings_app_info_package_name">Pakketnaam</string>
     <string name="settings_app_info_version_code">Versiecode</string>
     <string name="settings_app_sort_api_level">API-niveau</string>
     <string name="settings_app_sort_apk_size">APK-grootte</string>
@@ -1470,6 +1471,7 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="tasker_broadcast_failed">Kan de Tasker-broadcast niet verzenden</string>
     <string name="app_menu_usage_today">Vandaag %1$s gebruikt · %2$s</string>
     <string name="app_menu_version">Versie %1$s</string>
+    <string name="app_menu_details_hint">Veeg naar links voor meer info over de app</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d keer geopend</item>
         <item quantity="other">%d keer geopend</item>

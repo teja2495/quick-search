@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -75,6 +76,9 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
  *   area, so it stays visible however long the content is (e.g. action buttons).
  * @param showContentScrollbar Show a subtle scrollbar beside the scrollable content while it
  *   overflows, so it's clear there is more to read.
+ * @param contentScrollState Optional hoisted state for the scrollable content (without
+ *   [fixedTopContent]), for callers that need to read its offset.
+ * @param contentScrollEnabled Whether the user can scroll that content; its position is kept.
  * @param bottomOverlay Optional content drawn over the popup's bottom edge, clipped to its shape.
  * @param content Content rendered inside the scrollable card.
  */
@@ -100,6 +104,8 @@ fun AppBottomPopup(
     contentBottomPadding: Dp = 24.dp,
     contentHorizontalPadding: Dp = 16.dp,
     contentScrollable: Boolean = true,
+    contentScrollState: ScrollState? = null,
+    contentScrollEnabled: Boolean = true,
     bottomOverlay: (@Composable BoxScope.() -> Unit)? = null,
     showCloseButton: Boolean = true,
     animateSizeChanges: Boolean = false,
@@ -198,7 +204,7 @@ fun AppBottomPopup(
 
                         aboveCardContent?.invoke()
 
-                        val scrollState = rememberScrollState()
+                        val scrollState = contentScrollState ?: rememberScrollState()
                         val scrollbarThumbColor =
                             MaterialTheme.colorScheme.primary.copy(alpha = AppColors.ContentHighAlpha)
                         val scrollbarTrackColor =
@@ -236,8 +242,11 @@ fun AppBottomPopup(
                                             Modifier
                                                 .fillMaxWidth()
                                                 .then(
-                                                    if (contentScrollable) Modifier.verticalScroll(scrollState)
-                                                    else Modifier.fillMaxSize(),
+                                                    if (contentScrollable) {
+                                                        Modifier.verticalScroll(scrollState, enabled = contentScrollEnabled)
+                                                    } else {
+                                                        Modifier.fillMaxSize()
+                                                    },
                                                 )
                                             .padding(
                                                 start = contentHorizontalPadding,

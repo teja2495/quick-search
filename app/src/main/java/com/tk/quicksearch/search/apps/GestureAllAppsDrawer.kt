@@ -53,9 +53,9 @@ internal fun List<StaticShortcut>.enabledByPackage(
 @Composable
 internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
     val controller = LocalAllAppsDrawerController.current
-    if (!controller.isOpen || params == null || params.allApps.isEmpty()) return
+    if (!controller.isOpen || params == null || params.allAppsDrawerApps.isEmpty()) return
     val notificationBadges = rememberNotificationBadges(params.notificationDotsEnabled, params.notificationCountsEnabled)
-    val apps = remember(params.allApps) { params.allApps.sortedForAllApps() }
+    val apps = remember(params.allAppsDrawerApps) { params.allAppsDrawerApps.sortedForAllApps() }
     val shortcutsByPackage =
         remember(params.appShortcuts, params.disabledAppShortcutIds) {
             params.appShortcuts.enabledByPackage(params.disabledAppShortcutIds)

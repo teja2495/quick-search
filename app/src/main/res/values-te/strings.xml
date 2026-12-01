@@ -388,6 +388,7 @@
     <string name="settings_app_info_not_available">అందుబాటులో లేదు</string>
     <string name="settings_app_info_target_sdk">లక్ష్య SDK</string>
     <string name="settings_app_info_version">వెర్షన్</string>
+    <string name="settings_app_info_package_name">ప్యాకేజీ పేరు</string>
     <string name="settings_app_info_version_code">వెర్షన్ కోడ్</string>
     <string name="settings_app_sort_api_level">API స్థాయి</string>
     <string name="settings_app_sort_apk_size">APK పరిమాణం</string>
@@ -1424,6 +1425,7 @@
     <string name="icon_picker_download_icon_packs">డౌన్‌లోడ్ చేయండి</string>
     <string name="app_menu_usage_today">ఈరోజు %1$s ఉపయోగించారు · %2$s సార్లు తెరిచారు</string>
     <string name="app_menu_version">వెర్షన్ %1$s</string>
+    <string name="app_menu_details_hint">యాప్ గురించి మరింత సమాచారం చూడటానికి ఎడమవైపు స్వైప్ చేయండి</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d సారి</item><item quantity="other">%d సార్లు</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d గం.</item><item quantity="other">%d గం.</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d ని.</item><item quantity="other">%d ని.</item></plurals>

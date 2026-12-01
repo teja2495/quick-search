@@ -388,6 +388,7 @@
     <string name="settings_app_info_not_available">Nicht verfügbar</string>
     <string name="settings_app_info_target_sdk">Ziel-SDK</string>
     <string name="settings_app_info_version">Version</string>
+    <string name="settings_app_info_package_name">Paketname</string>
     <string name="settings_app_info_version_code">Versionscode</string>
     <string name="settings_app_sort_api_level">API-Level</string>
     <string name="settings_app_sort_apk_size">APK-Größe</string>
@@ -1424,6 +1425,7 @@
     <string name="icon_picker_download_icon_packs">Herunterladen</string>
     <string name="app_menu_usage_today">Heute %1$s genutzt · %2$s geöffnet</string>
     <string name="app_menu_version">Version %1$s</string>
+    <string name="app_menu_details_hint">Wische nach links, um mehr Infos zur App zu sehen</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d Mal</item><item quantity="other">%d Mal</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d Std.</item><item quantity="other">%d Std.</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d Min.</item><item quantity="other">%d Min.</item></plurals>

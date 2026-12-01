@@ -387,6 +387,7 @@
     <string name="settings_app_info_not_available">不可用</string>
     <string name="settings_app_info_target_sdk">目标 SDK</string>
     <string name="settings_app_info_version">版本</string>
+    <string name="settings_app_info_package_name">包名</string>
     <string name="settings_app_info_version_code">版本代码</string>
     <string name="settings_app_sort_api_level">API 级别</string>
     <string name="settings_app_sort_apk_size">APK 大小</string>
@@ -1409,6 +1410,7 @@
     <string name="icon_picker_download_icon_packs">下载</string>
     <string name="app_menu_usage_today">今天已使用 %1$s · 已打开 %2$s</string>
     <string name="app_menu_version">版本 %1$s</string>
+    <string name="app_menu_details_hint">向左滑动查看应用的更多信息</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d 次</item><item quantity="other">%d 次</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d 小时</item><item quantity="other">%d 小时</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d 分钟</item><item quantity="other">%d 分钟</item></plurals>

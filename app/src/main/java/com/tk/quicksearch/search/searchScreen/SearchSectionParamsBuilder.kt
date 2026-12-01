@@ -470,6 +470,10 @@ internal fun buildSectionParams(
                 app.hasLaunchIntent && !suggestionExcludedKeys.contains(app.launchCountKey())
             }
         }
+    val allAppsDrawerApps =
+        remember(state.allApps, state.includeNonLaunchableAppsInSearch) {
+            state.allApps.filter { app -> state.includeNonLaunchableAppsInSearch || app.hasLaunchIntent }
+        }
     // Kept out of appsParams so rebuilding it (any of its many keys changing) does not hand every
     // app tile new callbacks, which recomposes the whole grid.
     val onAppNicknameClick: (AppInfo) -> Unit =
@@ -513,11 +517,12 @@ internal fun buildSectionParams(
             onOpenInSplitScreen, onAppInfoClick, onUninstallClick, onHideApp, onPinApp, onUnpinApp,
             onReorderPinnedApps, onReorderPinnedAppGrid, appFolderActions, onSuggestionTabSelected,
             onUpdateClick, onUpdateNotNowClick, getAppNickname, onUpdateNicknameDialogState,
-            onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, appShortcutParams,
+            onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, allAppsDrawerApps, appShortcutParams,
         ) {
             AppsSectionParams(
                 apps = derivedState.displayApps,
                 allApps = allSuggestionApps,
+                allAppsDrawerApps = allAppsDrawerApps,
                 pinnedAndRecentApps = derivedState.pinnedAndRecentApps,
                 pinnedApps = state.pinnedApps,
                 newOrUpdatedApps = derivedState.newOrUpdatedApps,

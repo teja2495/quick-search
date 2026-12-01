@@ -390,6 +390,7 @@
 <string name="settings_app_info_not_available">Нет данных</string>
 <string name="settings_app_info_target_sdk">Целевая версия SDK</string>
 <string name="settings_app_info_version">Версия</string>
+<string name="settings_app_info_package_name">Имя пакета</string>
 <string name="settings_app_info_version_code">Код версии</string>
 <string name="settings_app_sort_api_level">Уровень API</string>
 <string name="settings_app_sort_apk_size">Размер APK</string>
@@ -1454,6 +1455,7 @@
 <string name="icon_picker_download_icon_packs">Скачать</string>
     <string name="app_menu_usage_today">%1$s сегодня · Открыто %2$s</string>
     <string name="app_menu_version">Версия %1$s</string>
+    <string name="app_menu_details_hint">Проведите влево, чтобы увидеть больше информации о приложении</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d раз</item>
         <item quantity="few">%d раза</item>

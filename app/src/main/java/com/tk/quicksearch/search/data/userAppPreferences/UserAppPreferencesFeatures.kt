@@ -580,6 +580,11 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setHasSeenSettingsSearchTip(seen: Boolean) =
             uiPreferences.setHasSeenSettingsSearchTip(seen)
 
+    fun hasSeenAppMenuDetailsHint(): Boolean = uiPreferences.hasSeenAppMenuDetailsHint()
+
+    fun setHasSeenAppMenuDetailsHint(seen: Boolean) =
+            uiPreferences.setHasSeenAppMenuDetailsHint(seen)
+
     fun getLastSeenVersionName(): String? = uiPreferences.getLastSeenVersionName()
 
     fun setLastSeenVersionName(versionName: String?) =

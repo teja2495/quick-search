@@ -265,6 +265,16 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
                 .apply()
     }
 
+    fun hasSeenAppMenuDetailsHint(): Boolean =
+            firstLaunchPrefs.getBoolean(UiPreferences.KEY_HAS_SEEN_APP_MENU_DETAILS_HINT, false)
+
+    fun setHasSeenAppMenuDetailsHint(seen: Boolean) {
+        firstLaunchPrefs
+                .edit()
+                .putBoolean(UiPreferences.KEY_HAS_SEEN_APP_MENU_DETAILS_HINT, seen)
+                .apply()
+    }
+
     fun getLastSeenVersionName(): String? =
             sessionPrefs.getString(UiPreferences.KEY_LAST_SEEN_VERSION, null)
 

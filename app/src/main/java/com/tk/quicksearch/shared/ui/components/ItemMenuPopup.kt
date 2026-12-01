@@ -1,6 +1,7 @@
 package com.tk.quicksearch.shared.ui.components
 
 import androidx.compose.ui.semantics.Role
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -22,7 +23,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -55,6 +60,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -128,6 +134,7 @@ private const val ItemMenuGridColumns = 4
  * then [buttonRows] of side-by-side buttons (e.g. Swipe up and Swipe down), a list of settings-like [rows],
  * then [footer] buttons sharing one row (e.g. App info and Uninstall), and finally a small centered [caption]. Empty groups are skipped, and grid titles are only shown when both grids are
  * present. A grid that fits in one row spreads its tiles across the full width, and labels that don't fit scroll as a marquee.
+ * When [detailsPage] is set, swiping the menu left shows it as a second page under the same header.
  */
 @Composable
 fun ItemMenuPopup(
@@ -142,7 +149,13 @@ fun ItemMenuPopup(
     buttonRows: List<List<ItemMenuRow>> = emptyList(),
     footer: List<ItemMenuRow> = emptyList(),
     caption: (@Composable () -> Unit)? = null,
+    /** Hiding the [caption] shrinks and fades it out, e.g. when a hint banner is dismissed. */
+    captionVisible: Boolean = true,
+    /** Optional second page, reached by swiping the menu left (e.g. an app's details). */
+    detailsPage: (@Composable () -> Unit)? = null,
 ) {
+    val pagerState = rememberPagerState(pageCount = { 2 })
+    val contentScrollState = rememberScrollState()
     AppBottomPopup(
         onDismiss = onDismiss,
         title = title,
@@ -156,43 +169,101 @@ fun ItemMenuPopup(
         contentBottomPadding = 0.dp,
         // Lets the tiles and rows use more of the popup's width.
         contentHorizontalPadding = 0.dp,
+        contentScrollState = contentScrollState,
+        // The details page keeps the menu's height but doesn't scroll through it.
+        contentScrollEnabled = detailsPage == null || pagerState.settledPage == 0,
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            val showGridTitles = shortcuts.isNotEmpty() && actions.isNotEmpty()
-            if (shortcuts.isNotEmpty()) {
-                if (showGridTitles) ItemMenuSectionTitle(shortcutsTitle)
-                ItemMenuTileGrid(tiles = shortcuts)
-                if (actions.isNotEmpty()) Spacer(Modifier.height(DesignTokens.SpacingSmall))
-            }
-            if (actions.isNotEmpty()) {
-                if (showGridTitles) ItemMenuSectionTitle(actionsTitle)
-                ItemMenuTileGrid(tiles = actions)
-            }
-            val hasGrids = shortcuts.isNotEmpty() || actions.isNotEmpty()
-            val visibleButtonRows = buttonRows.filter { it.isNotEmpty() }
-            if (visibleButtonRows.isNotEmpty()) {
-                if (hasGrids) Spacer(Modifier.height(DesignTokens.SpacingSmall))
-                Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
-                    visibleButtonRows.forEach { buttons -> ItemMenuButtonRow(buttons) }
-                }
-            }
-            if (rows.isNotEmpty()) {
-                if (visibleButtonRows.isNotEmpty()) {
-                    Spacer(Modifier.height(DesignTokens.SpacingSmall))
-                } else if (hasGrids) {
-                    Spacer(Modifier.height(DesignTokens.SpacingSmall))
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap)) {
-                    rows.forEachIndexed { index, row ->
-                        ItemMenuListRow(row, index == 0, index == rows.lastIndex)
+        val mainPage: @Composable () -> Unit = {
+            ItemMenuMainPage(
+                shortcutsTitle = shortcutsTitle,
+                actionsTitle = actionsTitle,
+                actions = actions,
+                rows = rows,
+                shortcuts = shortcuts,
+                buttonRows = buttonRows,
+                footer = footer,
+                caption = caption,
+                captionVisible = captionVisible,
+            )
+        }
+        if (detailsPage == null) {
+            mainPage()
+        } else {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxWidth(),
+                // Both pages stay measured, so the pager is always as tall as the taller one (the menu).
+                beyondViewportPageCount = 1,
+                pageSpacing = DesignTokens.SpacingLarge,
+                verticalAlignment = Alignment.Top,
+            ) { page ->
+                if (page == 0) {
+                    mainPage()
+                } else {
+                    // Pinned to the top of the visible area, wherever the menu was scrolled to.
+                    Box(modifier = Modifier.offset { IntOffset(0, contentScrollState.value) }) {
+                        detailsPage()
                     }
                 }
             }
-            if (footer.isNotEmpty()) {
-                Spacer(Modifier.height(DesignTokens.SpacingSmall))
-                ItemMenuButtonRow(footer)
+        }
+    }
+}
+
+/** The menu's first page: grids, button rows, rows, footer and caption. */
+@Composable
+private fun ItemMenuMainPage(
+    shortcutsTitle: String,
+    actionsTitle: String,
+    actions: List<ItemMenuTile>,
+    rows: List<ItemMenuRow>,
+    shortcuts: List<ItemMenuTile>,
+    buttonRows: List<List<ItemMenuRow>>,
+    footer: List<ItemMenuRow>,
+    caption: (@Composable () -> Unit)?,
+    captionVisible: Boolean,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        val showGridTitles = shortcuts.isNotEmpty() && actions.isNotEmpty()
+        if (shortcuts.isNotEmpty()) {
+            if (showGridTitles) ItemMenuSectionTitle(shortcutsTitle)
+            ItemMenuTileGrid(tiles = shortcuts)
+            if (actions.isNotEmpty()) Spacer(Modifier.height(DesignTokens.SpacingSmall))
+        }
+        if (actions.isNotEmpty()) {
+            if (showGridTitles) ItemMenuSectionTitle(actionsTitle)
+            ItemMenuTileGrid(tiles = actions)
+        }
+        val hasGrids = shortcuts.isNotEmpty() || actions.isNotEmpty()
+        val visibleButtonRows = buttonRows.filter { it.isNotEmpty() }
+        if (visibleButtonRows.isNotEmpty()) {
+            if (hasGrids) Spacer(Modifier.height(DesignTokens.SpacingSmall))
+            Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
+                visibleButtonRows.forEach { buttons -> ItemMenuButtonRow(buttons) }
             }
-            if (caption != null) {
+        }
+        if (rows.isNotEmpty()) {
+            if (visibleButtonRows.isNotEmpty()) {
+                Spacer(Modifier.height(DesignTokens.SpacingSmall))
+            } else if (hasGrids) {
+                Spacer(Modifier.height(DesignTokens.SpacingSmall))
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap)) {
+                rows.forEachIndexed { index, row ->
+                    ItemMenuListRow(row, index == 0, index == rows.lastIndex)
+                }
+            }
+        }
+        if (footer.isNotEmpty()) {
+            Spacer(Modifier.height(DesignTokens.SpacingSmall))
+            ItemMenuButtonRow(footer)
+        }
+        if (caption != null) {
+            AnimatedVisibility(
+                visible = captionVisible,
+                enter = SettingsRevealEnter,
+                exit = SettingsRevealExit,
+            ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()

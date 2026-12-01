@@ -388,6 +388,7 @@
     <string name="settings_app_info_not_available">उपलब्ध नहीं</string>
     <string name="settings_app_info_target_sdk">लक्ष्य SDK</string>
     <string name="settings_app_info_version">संस्करण</string>
+    <string name="settings_app_info_package_name">पैकेज नाम</string>
     <string name="settings_app_info_version_code">संस्करण कोड</string>
     <string name="settings_app_sort_api_level">API स्तर</string>
     <string name="settings_app_sort_apk_size">APK आकार</string>
@@ -1424,6 +1425,7 @@
     <string name="icon_picker_download_icon_packs">डाउनलोड करें</string>
     <string name="app_menu_usage_today">आज %1$s इस्तेमाल किया · %2$s बार खोला</string>
     <string name="app_menu_version">संस्करण %1$s</string>
+    <string name="app_menu_details_hint">ऐप के बारे में अधिक जानकारी देखने के लिए बाईं ओर स्वाइप करें</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d बार</item><item quantity="other">%d बार</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d घंटा</item><item quantity="other">%d घंटे</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d मिनट</item><item quantity="other">%d मिनट</item></plurals>

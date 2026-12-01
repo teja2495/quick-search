@@ -338,6 +338,8 @@ data class ContactsSectionParams(
 data class AppsSectionParams(
     val apps: List<AppInfo>,
     val allApps: List<AppInfo>,
+    /** Every app for the All Apps drawer: hidden ones too, plus non-launchable ones when enabled. */
+    val allAppsDrawerApps: List<AppInfo>,
     val pinnedAndRecentApps: List<AppInfo>,
     val pinnedApps: List<AppInfo>,
     val newOrUpdatedApps: List<AppInfo>,

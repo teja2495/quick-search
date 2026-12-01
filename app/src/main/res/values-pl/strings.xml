@@ -391,6 +391,7 @@
     <string name="settings_app_info_not_available">Niedostępne</string>
     <string name="settings_app_info_target_sdk">Docelowy SDK</string>
     <string name="settings_app_info_version">Wersja</string>
+    <string name="settings_app_info_package_name">Nazwa pakietu</string>
     <string name="settings_app_info_version_code">Kod wersji</string>
     <string name="settings_app_sort_api_level">Poziom API</string>
     <string name="settings_app_sort_apk_size">Rozmiar APK</string>
@@ -1461,6 +1462,7 @@ www.google.com/search?q={{query}}</string>
     <string name="tasker_broadcast_failed">Nie udało się wysłać komunikatu rozgłoszeniowego Taskera</string>
     <string name="app_menu_usage_today">Czas użycia dzisiaj: %1$s · %2$s</string>
     <string name="app_menu_version">Wersja %1$s</string>
+    <string name="app_menu_details_hint">Przesuń w lewo, aby zobaczyć więcej informacji o aplikacji</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d otwarcie</item><item quantity="few">%d otwarcia</item><item quantity="many">%d otwarć</item><item quantity="other">%d otwarcia</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d godz.</item><item quantity="few">%d godz.</item><item quantity="many">%d godz.</item><item quantity="other">%d godz.</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d min</item><item quantity="few">%d min</item><item quantity="many">%d min</item><item quantity="other">%d min</item></plurals>

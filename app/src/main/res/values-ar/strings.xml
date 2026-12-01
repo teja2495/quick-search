@@ -393,6 +393,7 @@
     <string name="settings_app_info_not_available">غير متاح</string>
     <string name="settings_app_info_target_sdk">الهدف SDK</string>
     <string name="settings_app_info_version">الإصدار</string>
+    <string name="settings_app_info_package_name">اسم الحزمة</string>
     <string name="settings_app_info_version_code">رمز الإصدار</string>
     <string name="settings_app_sort_api_level">مستوى API</string>
     <string name="settings_app_sort_apk_size">حجم APK</string>
@@ -1486,6 +1487,7 @@
     <string name="icon_picker_download_icon_packs">تنزيل</string>
     <string name="app_menu_usage_today">%1$s اليوم · فُتح %2$s</string>
     <string name="app_menu_version">الإصدار %1$s</string>
+    <string name="app_menu_details_hint">اسحب لليسار لعرض مزيد من المعلومات عن التطبيق</string>
     <plurals name="app_menu_opened_count">
         <item quantity="zero">%d مرة</item>
         <item quantity="one">مرة واحدة</item>

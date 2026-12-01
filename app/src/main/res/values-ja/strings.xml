@@ -388,6 +388,7 @@
     <string name="settings_app_info_not_available">利用不可</string>
     <string name="settings_app_info_target_sdk">ターゲットSDK</string>
     <string name="settings_app_info_version">バージョン</string>
+    <string name="settings_app_info_package_name">パッケージ名</string>
     <string name="settings_app_info_version_code">バージョンコード</string>
     <string name="settings_app_sort_api_level">APIレベル</string>
     <string name="settings_app_sort_apk_size">APKサイズ</string>
@@ -1426,6 +1427,7 @@ www.google.com/search?q={{query}}</string>
     <string name="tasker_broadcast_failed">Tasker ブロードキャストを送信できませんでした</string>
     <string name="app_menu_usage_today">本日 %1$s使用 · %2$s</string>
     <string name="app_menu_version">バージョン %1$s</string>
+    <string name="app_menu_details_hint">左にスワイプするとアプリの詳細情報を表示します</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d回起動</item><item quantity="other">%d回起動</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d時間</item><item quantity="other">%d時間</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d分</item><item quantity="other">%d分</item></plurals>

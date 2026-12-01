@@ -387,6 +387,7 @@
 <string name="settings_app_info_not_available">Kullanılamıyor</string>
 <string name="settings_app_info_target_sdk">Hedef SDK</string>
 <string name="settings_app_info_version">Sürüm</string>
+<string name="settings_app_info_package_name">Paket adı</string>
 <string name="settings_app_info_version_code">Sürüm kodu</string>
 <string name="settings_app_sort_api_level">API seviyesi</string>
 <string name="settings_app_sort_apk_size">APK boyutu</string>
@@ -1423,6 +1424,7 @@
 <string name="icon_picker_download_icon_packs">İndir</string>
     <string name="app_menu_usage_today">Bugün %1$s kullanıldı · %2$s kez açıldı</string>
     <string name="app_menu_version">Sürüm %1$s</string>
+    <string name="app_menu_details_hint">Uygulama hakkında daha fazla bilgi için sola kaydırın</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d kez</item><item quantity="other">%d kez</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d sa.</item><item quantity="other">%d sa.</item></plurals>
     <plurals name="app_menu_usage_minutes"><item quantity="one">%d dk.</item><item quantity="other">%d dk.</item></plurals>
