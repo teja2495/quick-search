@@ -395,8 +395,8 @@
     <string name="settings_app_sort_by_format">इसके अनुसार छांटें: %1$s</string>
     <string name="settings_app_sort_by_label">इसके अनुसार छांटें</string>
     <string name="settings_app_sort_descending">अवरोही क्रम में छांटें</string>
-    <string name="settings_app_sort_least_used">सबसे कम उपयोग</string>
     <string name="settings_app_sort_name">नाम</string>
+    <string name="settings_app_sort_usage">उपयोग</string>
     <string name="settings_app_uninstall_selected_format">अनइंस्टॉल (%1$d)</string>
     <string name="all_apps_select_to_uninstall">अनइंस्टॉल करने के लिए ऐप्लिकेशन चुनें</string>
     <string name="settings_apps_empty">कोई ऐप नहीं मिला।</string>

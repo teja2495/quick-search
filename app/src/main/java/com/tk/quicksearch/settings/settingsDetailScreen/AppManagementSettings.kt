@@ -121,6 +121,7 @@ fun AppManagementSettingsSection(
     LaunchedEffect(availableSortOptions, selectedSortOption) {
         if (selectedSortOption !in availableSortOptions) {
             selectedSortOption = AppSortOption.NAME
+            isSortAscending = AppSortOption.NAME.defaultAscending
         }
     }
     val pageData = LocalSettingsPageData.current ?: remember { SettingsPageData() }
@@ -212,7 +213,10 @@ fun AppManagementSettingsSection(
             options = availableSortOptions,
             selectedOption = selectedSortOption,
             optionLabel = { stringResource(it.labelResId) },
-            onOptionSelected = { selectedSortOption = it },
+            onOptionSelected = {
+                selectedSortOption = it
+                isSortAscending = it.defaultAscending
+            },
             isAscending = isSortAscending,
             onAscendingChange = { isSortAscending = it },
             modifier = Modifier.padding(bottom = DesignTokens.SpacingMedium),

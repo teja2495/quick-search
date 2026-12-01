@@ -149,7 +149,7 @@ internal fun AllAppsDrawer(
         }
     }
     val (selectedSortOption, isSortAscending) = selectedSort ?: return
-    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission) }
+    val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission, includeApiLevel = false) }
     val sortOption = selectedSortOption.takeIf { it in sortOptions } ?: AppSortOption.NAME
     val view = LocalView.current
     val addToHomeHandler = remember(context) { AddToHomeHandler(context) }
@@ -330,7 +330,8 @@ internal fun AllAppsDrawer(
                             onOptionSelected = {
                                 hapticConfirm(view)()
                                 preferences.uiPreferences.setAllAppsSortOption(it)
-                                selectedSort = selectedSort?.copy(first = it)
+                                preferences.uiPreferences.setAllAppsSortAscending(it.defaultAscending)
+                                selectedSort = it to it.defaultAscending
                             },
                             isAscending = isSortAscending,
                             onAscendingChange = {

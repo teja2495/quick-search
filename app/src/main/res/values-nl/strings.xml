@@ -405,8 +405,8 @@
     <string name="settings_app_sort_by_format">Sorteren op: %1$s</string>
     <string name="settings_app_sort_by_label">Sorteren op</string>
     <string name="settings_app_sort_descending">Aflopend sorteren</string>
-    <string name="settings_app_sort_least_used">Minst gebruikt</string>
     <string name="settings_app_sort_name">Naam</string>
+    <string name="settings_app_sort_usage">Gebruik</string>
     <string name="settings_app_uninstall_selected_format">Verwijderen (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps selecteren om te verwijderen</string>
     <string name="settings_apps_empty">Geen apps gevonden.</string>

@@ -394,8 +394,8 @@
     <string name="settings_app_sort_by_format">排序方式: %1$s</string>
     <string name="settings_app_sort_by_label">排序方式</string>
     <string name="settings_app_sort_descending">降序排列</string>
-    <string name="settings_app_sort_least_used">最少使用</string>
     <string name="settings_app_sort_name">名称</string>
+    <string name="settings_app_sort_usage">使用情况</string>
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
     <string name="settings_apps_empty">未找到任何应用。</string>

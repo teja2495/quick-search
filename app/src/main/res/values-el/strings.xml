@@ -395,8 +395,8 @@
     <string name="settings_app_sort_by_format">Ταξινόμηση κατά: %1$s</string>
     <string name="settings_app_sort_by_label">Ταξινόμηση κατά</string>
     <string name="settings_app_sort_descending">Φθίνουσα ταξινόμηση</string>
-    <string name="settings_app_sort_least_used">Λιγότερο χρησιμοποιούμενα</string>
     <string name="settings_app_sort_name">Όνομα</string>
+    <string name="settings_app_sort_usage">Χρήση</string>
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
     <string name="settings_apps_empty">Δεν βρέθηκαν εφαρμογές.</string>

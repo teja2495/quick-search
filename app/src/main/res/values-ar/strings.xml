@@ -400,8 +400,8 @@
     <string name="settings_app_sort_by_format">فرز حسب: %1$s</string>
     <string name="settings_app_sort_by_label">فرز حسب</string>
     <string name="settings_app_sort_descending">فرز تنازلي</string>
-    <string name="settings_app_sort_least_used">الأقل استخداماً</string>
     <string name="settings_app_sort_name">الاسم</string>
+    <string name="settings_app_sort_usage">الاستخدام</string>
     <string name="settings_app_uninstall_selected_format">إلغاء التثبيت (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اختر التطبيقات لإلغاء تثبيتها</string>
     <string name="settings_apps_empty">لم يتم العثور على أي تطبيقات.</string>

@@ -395,8 +395,8 @@
     <string name="settings_app_sort_by_format">Urutkan berdasarkan: %1$s</string>
     <string name="settings_app_sort_by_label">Urutkan berdasarkan</string>
     <string name="settings_app_sort_descending">Urutkan turun</string>
-    <string name="settings_app_sort_least_used">Paling Jarang Digunakan</string>
     <string name="settings_app_sort_name">Nama</string>
+    <string name="settings_app_sort_usage">Penggunaan</string>
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
     <string name="settings_apps_empty">Aplikasi tidak ditemukan.</string>

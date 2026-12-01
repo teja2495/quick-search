@@ -395,8 +395,8 @@
 <string name="settings_app_sort_by_format">Trier par : %1$s</string>
 <string name="settings_app_sort_by_label">Trier par</string>
 <string name="settings_app_sort_descending">Tri décroissant</string>
-<string name="settings_app_sort_least_used">Moins utilisées</string>
 <string name="settings_app_sort_name">Nom</string>
+<string name="settings_app_sort_usage">Utilisation</string>
 <string name="settings_app_uninstall_selected_format">Désinstaller (%1$d)</string>
 <string name="all_apps_select_to_uninstall">Sélectionner les applications à désinstaller</string>
 <string name="settings_apps_empty">Aucune application trouvée.</string>

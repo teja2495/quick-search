@@ -394,8 +394,8 @@
 <string name="settings_app_sort_by_format">Sıralama ölçütü: %1$s</string>
 <string name="settings_app_sort_by_label">Sıralama ölçütü</string>
 <string name="settings_app_sort_descending">Azalan düzende sırala</string>
-<string name="settings_app_sort_least_used">En az kullanılan</string>
 <string name="settings_app_sort_name">Ad</string>
+<string name="settings_app_sort_usage">Kullanım</string>
 <string name="settings_app_uninstall_selected_format">Kaldır (%1$d)</string>
 <string name="all_apps_select_to_uninstall">Kaldırılacak uygulamaları seçin</string>
 <string name="settings_apps_empty">Uygulama bulunamadı.</string>

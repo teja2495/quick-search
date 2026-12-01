@@ -395,8 +395,8 @@
     <string name="settings_app_sort_by_format">దీని ప్రకారం అమర్చు: %1$s</string>
     <string name="settings_app_sort_by_label">దీని ప్రకారం అమర్చు</string>
     <string name="settings_app_sort_descending">అవరోహణ క్రమం</string>
-    <string name="settings_app_sort_least_used">అత్యంత తక్కువగా ఉపయోగించినవి</string>
     <string name="settings_app_sort_name">పేరు</string>
+    <string name="settings_app_sort_usage">వినియోగం</string>
     <string name="settings_app_uninstall_selected_format">అన్‌ఇన్‌స్టాల్ చేయి (%1$d)</string>
     <string name="all_apps_select_to_uninstall">అన్‌ఇన్‌స్టాల్ చేయడానికి యాప్‌లను ఎంచుకోండి</string>
     <string name="settings_apps_empty">యాప్‌లు ఏవీ కనుగొనబడలేదు.</string>
