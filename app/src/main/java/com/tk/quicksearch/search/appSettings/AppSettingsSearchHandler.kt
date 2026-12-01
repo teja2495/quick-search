@@ -135,6 +135,8 @@ class AppSettingsSearchHandler(
                     setting.toggleKey == AppSettingsToggleKey.INCLUDE_ARCHIVED_APPS_IN_SEARCH && hideArchivedApps -> true
                     setting.toggleKey == AppSettingsToggleKey.AMOLED_THEME && hideAmoledTheme -> true
                     setting.toggleKey == AppSettingsToggleKey.ASSISTANT_LAUNCH_VOICE_MODE && hideAssistantVoiceMode -> true
+                    setting.id == BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId &&
+                        userPreferences.isBottomSearchBarEnabled() -> true
                     else -> false
                 }
             !hidden

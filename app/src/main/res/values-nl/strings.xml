@@ -1414,6 +1414,8 @@ www.google.com/search?q={{query}}</string>
 
     <string name="auto_close_overlay_toggle_desc">Sluit de app automatisch nadat een resultaat is geopend</string>
     <string name="auto_close_overlay_toggle_title">App automatisch sluiten</string>
+    <string name="open_keyboard_button_toggle_title">Knop Toetsenbord openen</string>
+    <string name="open_keyboard_button_toggle_desc">Toon de knop voor toetsenbord en microfoon als het toetsenbord niet open is.</string>
     <string name="excluded_item_type_app_results">App (Resultaten)</string>
     <string name="excluded_item_type_app_shortcut">App-snelkoppeling</string>
     <string name="excluded_item_type_app_suggestions">App (Suggesties)</string>

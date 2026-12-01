@@ -1359,6 +1359,8 @@
      ============================================================================ -->
 <string name="auto_close_overlay_toggle_desc">Sonuç açıldıktan sonra uygulamayı otomatik olarak kapat</string>
 <string name="auto_close_overlay_toggle_title">Uygulamayı otomatik kapat</string>
+<string name="open_keyboard_button_toggle_title">Klavyeyi Aç Düğmesi</string>
+<string name="open_keyboard_button_toggle_desc">Klavye açık değilken klavyeyi aç ve mikrofon düğmesini göster.</string>
 <string name="excluded_item_type_app_results">Uygulama (Sonuçlar)</string>
 <string name="excluded_item_type_app_shortcut">Uygulama kısayolu</string>
 <string name="excluded_item_type_app_suggestions">Uygulama (Öneriler)</string>

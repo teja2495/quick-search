@@ -1405,6 +1405,8 @@ www.google.com/search?q={{query}}</string>
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Automatycznie zamykaj aplikację po otwarciu wyniku</string>
     <string name="auto_close_overlay_toggle_title">Autozamykanie aplikacji</string>
+    <string name="open_keyboard_button_toggle_title">Przycisk otwierania klawiatury</string>
+    <string name="open_keyboard_button_toggle_desc">Pokazuj przycisk otwierania klawiatury i mikrofonu, gdy klawiatura nie jest otwarta.</string>
     <string name="excluded_item_type_app_results">Aplikacja (Wyniki)</string>
     <string name="excluded_item_type_app_shortcut">Skrót aplikacji</string>
     <string name="excluded_item_type_app_suggestions">Aplikacja (Sugestie)</string>

@@ -1359,6 +1359,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">결과를 열면 앱을 자동으로 닫습니다.</string>
     <string name="auto_close_overlay_toggle_title">앱 자동 닫기</string>
+    <string name="open_keyboard_button_toggle_title">키보드 열기 버튼</string>
+    <string name="open_keyboard_button_toggle_desc">키보드가 열려 있지 않을 때 키보드 열기 및 마이크 버튼을 표시합니다.</string>
     <string name="excluded_item_type_app_results">앱(검색 결과)</string>
     <string name="excluded_item_type_app_shortcut">앱 바로가기</string>
     <string name="excluded_item_type_app_suggestions">앱(추천)</string>

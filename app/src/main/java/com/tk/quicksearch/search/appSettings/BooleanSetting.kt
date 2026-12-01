@@ -51,6 +51,16 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("search engine", "browser", "default browser", "custom tab", "open links"),
         ),
     ),
+    OPEN_KEYBOARD_BUTTON(
+        BooleanSetting(
+            preferenceKey = "open_keyboard_button_enabled",
+            defaultValue = true,
+            searchId = "app_toggle_open_keyboard_button",
+            titleRes = R.string.open_keyboard_button_toggle_title,
+            descriptionRes = R.string.open_keyboard_button_toggle_desc,
+            keywords = listOf("keyboard", "mic", "voice", "button", "pill"),
+        ),
+    ),
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>

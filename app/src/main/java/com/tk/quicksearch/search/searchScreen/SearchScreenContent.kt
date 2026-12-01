@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.searchScreen
 
 import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.onboarding.ReportWelcomeBarPlacement
 import com.tk.quicksearch.onboarding.welcomeMorphHoldsKeyboard
 import com.tk.quicksearch.onboarding.welcomeMorphRunning
@@ -320,6 +321,7 @@ internal fun SearchScreenContent(
     val openKeyboardActionAllowed =
             expandedSection == ExpandedSection.NONE &&
                     !showBottomSearchBar &&
+                    state.isBooleanSettingEnabled(BooleanSettings.OPEN_KEYBOARD_BUTTON.setting) &&
                     !isPhysicalKeyboardConnected && !isNumberPadVisible &&
                     canShowOpenKeyboardPill &&
                     hasClosedStartupKeyboardAfterLaunch &&

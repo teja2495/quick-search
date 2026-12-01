@@ -1360,6 +1360,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">ఫలితం తెరిచిన తర్వాత యాప్‌ను స్వయంచాలకంగా మూసివేయి</string>
     <string name="auto_close_overlay_toggle_title">యాప్‌ను స్వయంచాలకంగా మూసివేయి</string>
+    <string name="open_keyboard_button_toggle_title">కీబోర్డ్ తెరువు బటన్</string>
+    <string name="open_keyboard_button_toggle_desc">కీబోర్డ్ తెరిచి లేనప్పుడు కీబోర్డ్ తెరువు &amp; మైక్ బటన్‌ను చూపించు.</string>
     <string name="excluded_item_type_app_results">యాప్ (ఫలితాలు)</string>
     <string name="excluded_item_type_app_shortcut">యాప్ షార్ట్‌కట్</string>
     <string name="excluded_item_type_app_suggestions">యాప్ (సూచనలు)</string>

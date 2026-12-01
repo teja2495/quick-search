@@ -1345,6 +1345,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">当成功开启搜索结果目标项后，应用将自动退出至后台</string>
     <string name="auto_close_overlay_toggle_title">自动关闭应用</string>
+    <string name="open_keyboard_button_toggle_title">打开键盘按钮</string>
+    <string name="open_keyboard_button_toggle_desc">键盘未打开时显示打开键盘和麦克风按钮。</string>
     <string name="excluded_item_type_app_results">应用 (搜索结果)</string>
     <string name="excluded_item_type_app_shortcut">应用快捷方式</string>
     <string name="excluded_item_type_app_suggestions">应用 (桌面建议)</string>

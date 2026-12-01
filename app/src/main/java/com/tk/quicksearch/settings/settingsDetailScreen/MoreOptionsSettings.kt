@@ -18,6 +18,8 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
+import com.tk.quicksearch.search.appSettings.BooleanSetting
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.appLock.AppLockAccessibilityDisclosureHost
 import com.tk.quicksearch.search.apps.appLock.AppLockOutsideQuickSearchToggleState
 import com.tk.quicksearch.search.apps.appLock.rememberAppLockOutsideQuickSearchToggleState
@@ -32,6 +34,7 @@ import com.tk.quicksearch.shared.ui.components.ExpandableCardStack
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.settings.shared.BooleanSettingTile
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -44,6 +47,7 @@ fun MoreOptionsSettings(
     isToggleEnabled: (AppSettingsToggleKey) -> Boolean,
     notificationCountsEnabled: Boolean,
     booleanSettings: Map<String, Boolean>,
+    bottomSearchBarEnabled: Boolean,
     onApplySettingsCommand: (SettingsCommand) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -180,6 +184,14 @@ fun MoreOptionsSettings(
             notificationCountsEnabled = notificationCountsEnabled,
             speedBumpToggle = speedBumpToggle,
             appLockToggle = appLockToggle,
+            // The bottom search bar never shows the open keyboard button.
+            trailingBooleanSettings =
+                if (bottomSearchBarEnabled) {
+                    emptyList()
+                } else {
+                    listOf(BooleanSettings.OPEN_KEYBOARD_BUTTON.setting to MaterialSymbols.Keyboard)
+                },
+            booleanSettings = booleanSettings,
         )
         ExpandableCardStack(modifier = Modifier.padding(top = DesignTokens.SpacingLarge)) {
             card(expanded = appsCardExpanded) {
@@ -240,6 +252,8 @@ private fun MoreOptionsToggleGroup(
     notificationCountsEnabled: Boolean,
     speedBumpToggle: SpeedBumpOutsideQuickSearchToggleState,
     appLockToggle: AppLockOutsideQuickSearchToggleState,
+    trailingBooleanSettings: List<Pair<BooleanSetting, ImageVector>> = emptyList(),
+    booleanSettings: Map<String, Boolean> = emptyMap(),
     title: String? = null,
     icon: ImageVector? = null,
     description: String? = null,
@@ -248,7 +262,7 @@ private fun MoreOptionsToggleGroup(
 ) {
     val tiles: @Composable () -> Unit = {
         val firstIndex = if (title != null) 1 else 0
-        val count = items.size + firstIndex
+        val count = items.size + trailingBooleanSettings.size + firstIndex
         items.forEachIndexed { itemIndex, item ->
             val index = itemIndex + firstIndex
             val isItemEnabled = if (item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY) !isDefaultLauncher else true
@@ -300,6 +314,16 @@ private fun MoreOptionsToggleGroup(
                     },
             )
         }
+        trailingBooleanSettings.forEachIndexed { settingIndex, (setting, settingIcon) ->
+            BooleanSettingTile(
+                setting = setting,
+                values = booleanSettings,
+                onCommand = onApplySettingsCommand,
+                icon = settingIcon,
+                index = firstIndex + items.size + settingIndex,
+                count = count,
+            )
+        }
     }
     if (title != null) {
         ExpandableSegmentedGroup(
@@ -308,7 +332,7 @@ private fun MoreOptionsToggleGroup(
             description = description,
             expanded = expanded,
             onExpandedChange = onExpandedChange,
-            tileCount = items.size + 1,
+            tileCount = items.size + trailingBooleanSettings.size + 1,
             modifier = Modifier.fillMaxWidth(),
             firstTileContent = null,
         ) {

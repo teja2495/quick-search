@@ -1370,6 +1370,8 @@ www.google.com/search?q={{query}}</string>
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">検索結果を開いた後にアプリを自動的に閉じる</string>
     <string name="auto_close_overlay_toggle_title">アプリの自動終了</string>
+    <string name="open_keyboard_button_toggle_title">キーボードを開くボタン</string>
+    <string name="open_keyboard_button_toggle_desc">キーボードが開いていないときに、キーボードとマイクのボタンを表示します。</string>
     <string name="excluded_item_type_app_results">アプリ（検索結果）</string>
     <string name="excluded_item_type_app_shortcut">アプリのショートカット</string>
     <string name="excluded_item_type_app_suggestions">アプリ（候補）</string>

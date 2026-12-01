@@ -1364,6 +1364,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Tutup aplikasi secara otomatis setelah hasil dibuka</string>
     <string name="auto_close_overlay_toggle_title">Tutup Otomatis Aplikasi</string>
+    <string name="open_keyboard_button_toggle_title">Tombol Buka Keyboard</string>
+    <string name="open_keyboard_button_toggle_desc">Tampilkan tombol buka keyboard &amp; mikrofon saat keyboard tidak terbuka.</string>
     <string name="excluded_item_type_app_results">Aplikasi (Hasil)</string>
     <string name="excluded_item_type_app_shortcut">Pintasan Aplikasi</string>
     <string name="excluded_item_type_app_suggestions">Aplikasi (Saran)</string>

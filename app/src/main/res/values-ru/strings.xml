@@ -1390,6 +1390,8 @@
      ============================================================================ -->
 <string name="auto_close_overlay_toggle_desc">Автоматически закрывать приложение после открытия результата</string>
 <string name="auto_close_overlay_toggle_title">Автозакрытие приложения</string>
+<string name="open_keyboard_button_toggle_title">Кнопка открытия клавиатуры</string>
+<string name="open_keyboard_button_toggle_desc">Показывать кнопку открытия клавиатуры и микрофона, когда клавиатура закрыта.</string>
 <string name="excluded_item_type_app_results">Приложение (в результатах)</string>
 <string name="excluded_item_type_app_shortcut">Ярлык приложения</string>
 <string name="excluded_item_type_app_suggestions">Приложение (в подсказках)</string>

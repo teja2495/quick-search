@@ -1360,6 +1360,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Αυτόματο κλείσιμο της εφαρμογής μετά το άνοιγμα ενός αποτελέσματος</string>
     <string name="auto_close_overlay_toggle_title">Αυτόματο κλείσιμο εφαρμογής</string>
+    <string name="open_keyboard_button_toggle_title">Κουμπί ανοίγματος πληκτρολογίου</string>
+    <string name="open_keyboard_button_toggle_desc">Εμφάνιση κουμπιού ανοίγματος πληκτρολογίου και μικροφώνου όταν το πληκτρολόγιο δεν είναι ανοιχτό.</string>
     <string name="excluded_item_type_app_results">Εφαρμογή (Αποτελέσματα)</string>
     <string name="excluded_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="excluded_item_type_app_suggestions">Εφαρμογή (Προτάσεις)</string>

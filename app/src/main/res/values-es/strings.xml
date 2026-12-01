@@ -1360,6 +1360,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">Cierra automáticamente la app después de abrir un resultado</string>
     <string name="auto_close_overlay_toggle_title">Cierre automático de la app</string>
+    <string name="open_keyboard_button_toggle_title">Botón Abrir teclado</string>
+    <string name="open_keyboard_button_toggle_desc">Mostrar el botón de abrir teclado y micrófono cuando el teclado no está abierto.</string>
     <string name="excluded_item_type_app_results">App (Resultados)</string>
     <string name="excluded_item_type_app_shortcut">Acceso directo de app</string>
     <string name="excluded_item_type_app_suggestions">App (Sugerencias)</string>

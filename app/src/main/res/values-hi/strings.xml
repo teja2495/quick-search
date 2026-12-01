@@ -1360,6 +1360,8 @@
          ============================================================================ -->
     <string name="auto_close_overlay_toggle_desc">परिणाम खुलने के बाद ऐप अपने आप बंद करें</string>
     <string name="auto_close_overlay_toggle_title">ऐप अपने आप बंद करें</string>
+    <string name="open_keyboard_button_toggle_title">कीबोर्ड खोलें बटन</string>
+    <string name="open_keyboard_button_toggle_desc">कीबोर्ड बंद होने पर कीबोर्ड खोलें और माइक बटन दिखाएं।</string>
     <string name="excluded_item_type_app_results">ऐप (परिणाम)</string>
     <string name="excluded_item_type_app_shortcut">ऐप शॉर्टकट</string>
     <string name="excluded_item_type_app_suggestions">ऐप (सुझाव)</string>
