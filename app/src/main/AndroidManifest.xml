@@ -8,6 +8,10 @@
     <uses-feature
         android:name="android.hardware.telephony.calling"
         android:required="false" />
+    <!-- RECORD_AUDIO would otherwise make Play require a microphone; voice search is optional. -->
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
 
     <!-- Network Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
