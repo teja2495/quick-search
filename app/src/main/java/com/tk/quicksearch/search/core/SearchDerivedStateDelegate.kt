@@ -43,7 +43,7 @@ internal class SearchDerivedStateDelegate(
     private var searchableAppsSnapshotVersion: Long = -1L
 
     @Volatile
-    private var lastCustomizationSnapshot: Map<String, *>? = null
+    private var lastCustomizationVersion: Long? = null
 
     private val appSearchManager get() = handlersProvider().appSearchManager
     private val iconPackHandler get() = handlersProvider().iconPackHandler
@@ -105,9 +105,9 @@ internal class SearchDerivedStateDelegate(
         val startedAtElapsedMs = SystemClock.elapsedRealtime()
         // Nicknames, triggers and aliases all live in the search customization store. Only a
         // change there should invalidate the UI's nickname/trigger lookups, which re-keys every row.
-        val customizationSnapshot = userPreferences.getSearchCustomizationSnapshot()
-        val customizationChanged = customizationSnapshot != lastCustomizationSnapshot
-        lastCustomizationSnapshot = customizationSnapshot
+        val customizationVersion = userPreferences.getSearchCustomizationVersion()
+        val customizationChanged = customizationVersion != lastCustomizationVersion
+        lastCustomizationVersion = customizationVersion
         if (customizationChanged) appSearchManager.refreshNicknames()
 
         val catalogVersionAtRead = appSearchManager.catalogVersion

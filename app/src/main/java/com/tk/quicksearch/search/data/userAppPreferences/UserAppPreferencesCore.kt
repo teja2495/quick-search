@@ -580,7 +580,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getAllAppNicknames(): Map<String, String> = nicknamePreferences.getAllAppNicknames()
 
-    fun getSearchCustomizationSnapshot(): Map<String, *> = nicknamePreferences.getSearchCustomizationSnapshot()
+    /** Changes whenever any nickname, trigger or alias entry is written. */
+    fun getSearchCustomizationVersion(): Long = nicknamePreferences.getSearchCustomizationVersion()
 
     fun getAppNickname(appKey: String): String? =
             nicknamePreferences.getAppNickname(appKey)
@@ -650,13 +651,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
             nickname: String?,
     ) = nicknamePreferences.setCalendarEventNickname(eventId, nickname)
 
-    fun hasAnyNicknameItems(): Boolean =
-            getAllAppNicknames().isNotEmpty() ||
-                    getAllAppShortcutNicknames().isNotEmpty() ||
-                    nicknamePreferences.getAllContactNicknames().isNotEmpty() ||
-                    nicknamePreferences.getAllFileNicknames().isNotEmpty() ||
-                    nicknamePreferences.getAllSettingNicknames().isNotEmpty() ||
-                    nicknamePreferences.getAllCalendarEventNicknames().isNotEmpty()
+    fun hasAnyNicknameItems(): Boolean = nicknamePreferences.hasAnyNickname()
 
     // ============================================================================
     // Trigger Preferences

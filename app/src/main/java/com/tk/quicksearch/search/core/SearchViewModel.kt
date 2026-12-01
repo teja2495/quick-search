@@ -608,6 +608,7 @@ class SearchViewModel(
         staticDataDelegate.refreshAppShortcutsState(updateResults)
     private fun loadPinnedAndExcludedCalendarEvents() =
         staticDataDelegate.loadPinnedAndExcludedCalendarEvents()
+    fun loadExcludedItemsForSettings(onlyIfNotLoaded: Boolean) = staticDataDelegate.loadExcludedItemsForSettings(onlyIfNotLoaded)
     fun refreshCalendarEvents() {
         viewModelScope.launch(Dispatchers.IO) { loadPinnedAndExcludedCalendarEvents() }
     }

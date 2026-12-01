@@ -269,7 +269,7 @@ internal class SearchStaticDataDelegate(
         val pinned =
             calendarRepository.getEventsByIds(pinnedIds)
                 .sortedByPinnedOrder(userPreferences.getPinnedCalendarEventOrder()) { it.eventId }
-        val excluded = calendarRepository.getEventsByIds(excludedIds)
+        val excluded = if (pinningHandler.excludedItemsRequested) calendarRepository.getEventsByIds(excludedIds) else null
         val todayEvents = if (userPreferences.getShowTodayEvents()) userPreferences.getTodayGlanceEvents(calendarRepository) else null
         val today = todayEvents?.visible.orEmpty()
         scheduleTodayEventsReload(todayEvents?.nextVisibleAtMillis)
@@ -277,11 +277,30 @@ internal class SearchStaticDataDelegate(
         updateResultsState {
             it.copy(
                 pinnedCalendarEvents = pinned,
-                excludedCalendarEvents = excluded,
+                excludedCalendarEvents = excluded ?: it.excludedCalendarEvents,
                 todayCalendarEvents = today,
             )
         }
         StartupTrace.mark("QS.Home.CalendarAvailable")
+    }
+
+    /**
+     * Excluded contacts, files and events appear only in Settings, so they load when it opens
+     * instead of at startup. [onlyIfNotLoaded] skips the reload once they have been loaded.
+     */
+    fun loadExcludedItemsForSettings(onlyIfNotLoaded: Boolean) {
+        if (onlyIfNotLoaded && pinningHandler.excludedItemsRequested) return
+        pinningHandler.excludedItemsRequested = true
+        pinningHandler.loadExcludedContactsAndFiles()
+        scope.launch(Dispatchers.IO) {
+            val excluded =
+                if (hasCalendarPermission()) {
+                    calendarRepository.getEventsByIds(userPreferences.getExcludedCalendarEventIds())
+                } else {
+                    emptyList()
+                }
+            updateResultsState { it.copy(excludedCalendarEvents = excluded) }
+        }
     }
 
     /** Reloads when an all-day event reaches its morning start. */

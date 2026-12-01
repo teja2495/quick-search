@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.settings.shared.SettingsRemoveButton
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
+import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.appShortcutRepository.AppShortcutCache
 import com.tk.quicksearch.search.data.preferences.NicknamePreferences
 import com.tk.quicksearch.search.deviceSettings.DeviceSettingsRepository
@@ -114,8 +115,16 @@ fun NicknameItemsScreen(
                     val contactName = contactNames[contactId] ?: contactId.toString()
                     add(NicknameItem.Contact(contactId = contactId, nickname = nickname, itemName = contactName))
                 }
-                prefs.getAllFileNicknames().forEach { (uri, nickname) ->
-                    val fileName = try {
+                val fileNicknames = prefs.getAllFileNicknames()
+                // One batched MediaStore query for most files; the rest are looked up one by one.
+                val batchedFileNames =
+                    try {
+                        FileSearchRepository(context).getMediaStoreDisplayNames(fileNicknames.keys)
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                fileNicknames.forEach { (uri, nickname) ->
+                    val fileName = batchedFileNames[uri] ?: try {
                         context.contentResolver.query(
                             android.net.Uri.parse(uri),
                             arrayOf(OpenableColumns.DISPLAY_NAME),

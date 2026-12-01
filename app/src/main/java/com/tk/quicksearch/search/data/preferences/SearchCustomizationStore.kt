@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Small preference store for search indexes that are enumerated as a group.
@@ -36,9 +37,18 @@ internal class SearchCustomizationStore private constructor(context: Context, up
         key: String,
         value: String?,
     ) {
+        // Skip writes that change nothing, so they don't invalidate caches keyed on [version].
+        if (value == null) {
+            if (!indexedPrefs.contains(key)) return
+        } else if (indexedPrefs.getString(key, null) == value) {
+            return
+        }
         val indexedEditor = indexedPrefs.edit()
         if (value == null) indexedEditor.remove(key) else indexedEditor.putString(key, value)
+        // apply() updates the in-memory map before returning, so a reader that sees the new
+        // version also reads the new value.
         indexedEditor.apply()
+        markChanged()
     }
 
     private fun upgradeDualWrittenIndex() {
@@ -53,6 +63,7 @@ internal class SearchCustomizationStore private constructor(context: Context, up
                 if (value is String && !indexedPrefs.contains(key)) indexEditor.putString(key, value)
             }
             if (!indexEditor.putInt(KEY_SCHEMA_VERSION, SCHEMA_VERSION).commit()) return
+            markChanged()
             if (legacyKeys.isNotEmpty()) {
                 legacyPrefs.edit().apply { legacyKeys.keys.forEach(::remove) }.commit()
             }
@@ -65,6 +76,17 @@ internal class SearchCustomizationStore private constructor(context: Context, up
         private const val DUAL_WRITTEN_SCHEMA = 1
         private const val SCHEMA_VERSION = 2
         private val migrationLock = Any()
+        private val writeVersion = AtomicLong()
+
+        /**
+         * Process-wide count of writes to the index. Every write goes through this class, so
+         * caches compare it instead of copying and diffing the whole store.
+         */
+        val version: Long get() = writeVersion.get()
+
+        fun markChanged() {
+            writeVersion.incrementAndGet()
+        }
         private val INDEXED_PREFIXES =
             listOf(
                 BasePreferences.KEY_ALIAS_CODE_PREFIX,
@@ -101,6 +123,7 @@ internal class SearchCustomizationStore private constructor(context: Context, up
                 }
                 indexEditor.putInt(KEY_SCHEMA_VERSION, SCHEMA_VERSION)
                 if (!indexEditor.commit()) error("Failed to import search customizations")
+                markChanged()
                 if (imported.isNotEmpty()) {
                     store.legacyPrefs.edit().apply { imported.keys.forEach(::remove) }.commit()
                 }

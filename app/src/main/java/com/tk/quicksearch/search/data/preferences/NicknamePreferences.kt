@@ -1,71 +1,27 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
-import android.content.SharedPreferences
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Preferences for managing nicknames for apps, app shortcuts, contacts, files, and settings. Uses
- * in-memory caching to avoid expensive SharedPreferences iteration on every search.
+ * Preferences for managing nicknames for apps, app shortcuts, contacts, files, and settings.
+ *
+ * Reads are served from one process-wide [NicknameIndex], so every instance (the search
+ * ViewModels, Settings screens) sees the same data without keeping its own copy. The index is
+ * rebuilt lazily when [SearchCustomizationStore.version] shows that any write landed.
  */
 class NicknamePreferences(
     context: Context,
 ) : BasePreferences(context) {
     private val customizationStore = SearchCustomizationStore(context)
-    private val appShortcutNicknameCache = ConcurrentHashMap<String, String>()
-    private val contactNicknameCache = ConcurrentHashMap<Long, String>()
-    private val fileNicknameCache = ConcurrentHashMap<String, String>()
-    private val settingNicknameCache = ConcurrentHashMap<String, String>()
-    private val calendarEventNicknameCache = ConcurrentHashMap<Long, String>()
 
-    init {
-        loadNicknameCaches()
-    }
+    private val index: NicknameIndex get() = NicknameIndexCache.get(customizationStore)
 
+    /** Forces the next read to rebuild the index, e.g. after a settings import. */
     fun reloadCaches() {
-        AppNicknameCache.invalidate()
-        appShortcutNicknameCache.clear()
-        contactNicknameCache.clear()
-        fileNicknameCache.clear()
-        settingNicknameCache.clear()
-        calendarEventNicknameCache.clear()
-        loadNicknameCaches()
-    }
-
-    private fun loadNicknameCaches() {
-        val allPrefs = customizationStore.snapshot()
-        for ((key, value) in allPrefs) {
-            if (value !is String) continue
-
-            when {
-                key.startsWith(BasePreferences.KEY_NICKNAME_CONTACT_PREFIX) -> {
-                    val contactIdStr = key.removePrefix(BasePreferences.KEY_NICKNAME_CONTACT_PREFIX)
-                    contactIdStr.toLongOrNull()?.let { contactNicknameCache[it] = value }
-                }
-
-                key.startsWith(BasePreferences.KEY_NICKNAME_FILE_PREFIX) -> {
-                    val fileUri = key.removePrefix(BasePreferences.KEY_NICKNAME_FILE_PREFIX)
-                    fileNicknameCache[fileUri] = value
-                }
-
-                key.startsWith(BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX) -> {
-                    val shortcutId = key.removePrefix(BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX)
-                    appShortcutNicknameCache[shortcutId] = value
-                }
-
-                key.startsWith(BasePreferences.KEY_NICKNAME_SETTING_PREFIX) -> {
-                    val id = key.removePrefix(BasePreferences.KEY_NICKNAME_SETTING_PREFIX)
-                    settingNicknameCache[id] = value
-                }
-
-                key.startsWith(BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX) -> {
-                    val eventId = key.removePrefix(BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX)
-                    eventId.toLongOrNull()?.let { calendarEventNicknameCache[it] = value }
-                }
-            }
-        }
+        SearchCustomizationStore.markChanged()
     }
 
     // ============================================================================
@@ -73,187 +29,113 @@ class NicknamePreferences(
     // ============================================================================
 
     // App nicknames are keyed by AppInfo.launchCountKey(): the package name, plus ":<userId>" for
-    // cloned and work-profile apps.
-    // Rows read this during composition, so it is served from a process-wide map rather than
-    // two SharedPreferences lookups per app.
-    fun getAppNickname(appKey: String): String? = AppNicknameCache.get(customizationStore)[appKey]
+    // cloned and work-profile apps. Rows read this during composition, so it is a map lookup.
+    fun getAppNickname(appKey: String): String? = index.apps[appKey]
 
     fun setAppNickname(
         appKey: String,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_APP_PREFIX}$appKey"
-        customizationStore.putString(key, NicknameUtils.normalizeInput(nickname))
-        // apply() has already updated the in-memory preferences, so the next read reloads the write.
-        AppNicknameCache.invalidate()
+        write("${BasePreferences.KEY_NICKNAME_APP_PREFIX}$appKey", nickname)
     }
 
-    /** Every nickname, trigger and alias entry, for detecting whether any of them changed. */
-    fun getSearchCustomizationSnapshot(): Map<String, *> = customizationStore.snapshot()
+    /** Changes whenever any nickname, trigger or alias entry is written. */
+    fun getSearchCustomizationVersion(): Long = SearchCustomizationStore.version
 
-    fun getAllAppNicknames(): Map<String, String> = readAppNicknames(customizationStore.snapshot())
+    fun getAllAppNicknames(): Map<String, String> = index.apps
 
-    fun getAppShortcutNickname(shortcutId: String): String? = appShortcutNicknameCache[shortcutId]
+    fun getAppShortcutNickname(shortcutId: String): String? = index.appShortcuts[shortcutId]
 
     fun setAppShortcutNickname(
         shortcutId: String,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX}$shortcutId"
-        val normalized = NicknameUtils.normalizeInput(nickname)
-        customizationStore.putString(key, normalized)
-        if (normalized == null) {
-            appShortcutNicknameCache.remove(shortcutId)
-        } else {
-            appShortcutNicknameCache[shortcutId] = normalized
-        }
+        write("${BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX}$shortcutId", nickname)
     }
 
-    fun getAllAppShortcutNicknames(): Map<String, String> = appShortcutNicknameCache.toMap()
+    fun getAllAppShortcutNicknames(): Map<String, String> = index.appShortcuts
 
-    fun getAllContactNicknames(): Map<Long, String> = contactNicknameCache.toMap()
+    fun getAllContactNicknames(): Map<Long, String> = index.contacts
 
-    fun getContactNickname(contactId: Long): String? = contactNicknameCache[contactId]
+    fun getContactNickname(contactId: Long): String? = index.contacts[contactId]
 
     fun setContactNickname(
         contactId: Long,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_CONTACT_PREFIX}$contactId"
-        val normalized = NicknameUtils.normalizeInput(nickname)
-        customizationStore.putString(key, normalized)
-        if (normalized == null) {
-            contactNicknameCache.remove(contactId)
-        } else {
-            contactNicknameCache[contactId] = normalized
-        }
+        write("${BasePreferences.KEY_NICKNAME_CONTACT_PREFIX}$contactId", nickname)
     }
 
-    fun getAllFileNicknames(): Map<String, String> = fileNicknameCache.toMap()
+    fun getAllFileNicknames(): Map<String, String> = index.files
 
-    fun getFileNickname(uri: String): String? = fileNicknameCache[uri]
+    fun getFileNickname(uri: String): String? = index.files[uri]
 
     fun setFileNickname(
         uri: String,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_FILE_PREFIX}$uri"
-        val normalized = NicknameUtils.normalizeInput(nickname)
-        customizationStore.putString(key, normalized)
-        if (normalized == null) {
-            fileNicknameCache.remove(uri)
-        } else {
-            fileNicknameCache[uri] = normalized
-        }
+        write("${BasePreferences.KEY_NICKNAME_FILE_PREFIX}$uri", nickname)
     }
 
-    fun getAllSettingNicknames(): Map<String, String> = settingNicknameCache.toMap()
+    fun getAllSettingNicknames(): Map<String, String> = index.settings
 
-    fun getSettingNickname(id: String): String? = settingNicknameCache[id]
+    fun getSettingNickname(id: String): String? = index.settings[id]
 
     fun setSettingNickname(
         id: String,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_SETTING_PREFIX}$id"
-        val normalized = NicknameUtils.normalizeInput(nickname)
-        customizationStore.putString(key, normalized)
-        if (normalized == null) {
-            settingNicknameCache.remove(id)
-        } else {
-            settingNicknameCache[id] = normalized
-        }
+        write("${BasePreferences.KEY_NICKNAME_SETTING_PREFIX}$id", nickname)
     }
 
-    fun getAllCalendarEventNicknames(): Map<Long, String> = calendarEventNicknameCache.toMap()
+    fun getAllCalendarEventNicknames(): Map<Long, String> = index.calendarEvents
 
-    fun getCalendarEventNickname(eventId: Long): String? = calendarEventNicknameCache[eventId]
+    fun getCalendarEventNickname(eventId: Long): String? = index.calendarEvents[eventId]
 
     fun setCalendarEventNickname(
         eventId: Long,
         nickname: String?,
     ) {
-        val key = "${BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX}$eventId"
-        val normalized = NicknameUtils.normalizeInput(nickname)
-        customizationStore.putString(key, normalized)
-        if (normalized == null) {
-            calendarEventNicknameCache.remove(eventId)
-        } else {
-            calendarEventNicknameCache[eventId] = normalized
-        }
+        write("${BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX}$eventId", nickname)
     }
 
-    /**
-     * Finds contact IDs that have nicknames matching the query. Uses in-memory cache for O(1)
-     * lookup instead of O(n) SharedPreferences iteration.
-     */
-    fun findContactsWithMatchingNickname(query: String): Set<Long> {
-        val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query).trim()
-        if (normalizedQuery.isBlank()) return emptySet()
-        val compactQuery = SearchTextNormalizer.removeSearchWhitespace(normalizedQuery)
+    /** Whether any item of any type has a nickname, without copying the maps. */
+    fun hasAnyNickname(): Boolean = index.hasAny
 
-        val matchingContactIds = mutableSetOf<Long>()
-        for ((contactId, nickname) in contactNicknameCache) {
-            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) {
-                matchingContactIds.add(contactId)
-            }
-        }
+    /** Finds contact IDs that have nicknames matching the query. */
+    fun findContactsWithMatchingNickname(query: String): Set<Long> = findMatching(index.contacts, query)
 
-        return matchingContactIds
-    }
+    /** Finds file URIs that have nicknames matching the query. */
+    fun findFilesWithMatchingNickname(query: String): Set<String> = findMatching(index.files, query)
 
-    /**
-     * Finds file URIs that have nicknames matching the query. Uses in-memory cache for O(1) lookup
-     * instead of O(n) SharedPreferences iteration.
-     */
-    fun findFilesWithMatchingNickname(query: String): Set<String> {
-        val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query).trim()
-        if (normalizedQuery.isBlank()) return emptySet()
-        val compactQuery = SearchTextNormalizer.removeSearchWhitespace(normalizedQuery)
-
-        val matchingFileUris = mutableSetOf<String>()
-        for ((uri, nickname) in fileNicknameCache) {
-            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) {
-                matchingFileUris.add(uri)
-            }
-        }
-
-        return matchingFileUris
-    }
-
-    /**
-     * Finds settings that have nicknames matching the query. Uses in-memory cache for O(1) lookup
-     * instead of O(n) SharedPreferences iteration.
-     */
-    fun findSettingsWithMatchingNickname(query: String): Set<String> {
-        val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query).trim()
-        if (normalizedQuery.isBlank()) return emptySet()
-        val compactQuery = SearchTextNormalizer.removeSearchWhitespace(normalizedQuery)
-
-        val matchingSettingIds = mutableSetOf<String>()
-        for ((id, nickname) in settingNicknameCache) {
-            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) {
-                matchingSettingIds.add(id)
-            }
-        }
-
-        return matchingSettingIds
-    }
+    /** Finds settings that have nicknames matching the query. */
+    fun findSettingsWithMatchingNickname(query: String): Set<String> = findMatching(index.settings, query)
 
     /** Finds calendar event IDs that have nicknames matching the query. */
-    fun findCalendarEventsWithMatchingNickname(query: String): Set<Long> {
+    fun findCalendarEventsWithMatchingNickname(query: String): Set<Long> = findMatching(index.calendarEvents, query)
+
+    // The store bumps its version on every write, so the next read rebuilds the shared index.
+    private fun write(
+        key: String,
+        nickname: String?,
+    ) {
+        customizationStore.putString(key, NicknameUtils.normalizeInput(nickname))
+    }
+
+    private fun <K> findMatching(
+        nicknames: Map<K, String>,
+        query: String,
+    ): Set<K> {
+        if (nicknames.isEmpty()) return emptySet()
         val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query).trim()
         if (normalizedQuery.isBlank()) return emptySet()
         val compactQuery = SearchTextNormalizer.removeSearchWhitespace(normalizedQuery)
 
-        val matchingEventIds = mutableSetOf<Long>()
-        for ((eventId, nickname) in calendarEventNicknameCache) {
-            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) {
-                matchingEventIds.add(eventId)
-            }
+        val matching = mutableSetOf<K>()
+        for ((id, nickname) in nicknames) {
+            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) matching.add(id)
         }
-
-        return matchingEventIds
+        return matching
     }
 
     private fun nicknameMatchesQuery(
@@ -270,68 +152,97 @@ class NicknamePreferences(
         val compact: String,
     )
 
-    /**
-     * Process-wide app nickname map. Any write invalidates it: [setAppNickname] directly, and other
-     * writers (backup restore, clears) through a listener on the store, so the next read reloads
-     * from preferences instead of serving a stale value.
-     */
-    private object AppNicknameCache {
+    /** Immutable view of every nickname, built from one store snapshot. */
+    private class NicknameIndex(
+        val version: Long,
+        val source: Any,
+        val apps: Map<String, String>,
+        val appShortcuts: Map<String, String>,
+        val contacts: Map<Long, String>,
+        val files: Map<String, String>,
+        val settings: Map<String, String>,
+        val calendarEvents: Map<Long, String>,
+    ) {
+        val hasAny: Boolean =
+            apps.isNotEmpty() || appShortcuts.isNotEmpty() || contacts.isNotEmpty() ||
+                files.isNotEmpty() || settings.isNotEmpty() || calendarEvents.isNotEmpty()
+    }
+
+    private object NicknameIndexCache {
         private val lock = Any()
 
         @Volatile
-        private var nicknames: Map<String, String>? = null
+        private var index: NicknameIndex? = null
 
-        @Volatile
-        private var source: Any? = null
-
-        // Held strongly here: SharedPreferences keeps its listeners only weakly.
-        private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
-
-        fun get(store: SearchCustomizationStore): Map<String, String> {
-            val current = nicknames
-            if (current != null && source === store.preferencesIdentity) return current
+        fun get(store: SearchCustomizationStore): NicknameIndex {
+            val current = index
+            if (current != null && isCurrent(current, store)) return current
             return synchronized(lock) {
-                val identity = store.preferencesIdentity
-                nicknames?.takeIf { source === identity }
-                    ?: readAppNicknames(store.snapshot()).also { loaded ->
-                        if (source !== identity) {
-                            // Only differs from the first instance when the preferences object was
-                            // replaced (a new Application in tests); listen to the live one.
-                            val changeListener =
-                                SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                                    if (key == null || isAppNicknameKey(key)) invalidate()
-                                }
-                            listener = changeListener
-                            store.registerChangeListener(changeListener)
-                            source = identity
-                        }
-                        nicknames = loaded
-                    }
+                index?.takeIf { isCurrent(it, store) }
+                    ?: build(store).also { index = it }
             }
         }
 
-        fun invalidate() {
-            synchronized(lock) { nicknames = null }
+        // The source check only matters when the preferences object is replaced (a new
+        // Application in tests).
+        private fun isCurrent(
+            index: NicknameIndex,
+            store: SearchCustomizationStore,
+        ): Boolean = index.version == SearchCustomizationStore.version && index.source === store.preferencesIdentity
+
+        private fun build(store: SearchCustomizationStore): NicknameIndex {
+            // Read the version before the snapshot: a write that lands in between leaves the index
+            // stamped older than its data, which costs one extra rebuild instead of a stale read.
+            val version = SearchCustomizationStore.version
+            val apps = HashMap<String, String>()
+            val appShortcuts = HashMap<String, String>()
+            val contacts = HashMap<Long, String>()
+            val files = HashMap<String, String>()
+            val settings = HashMap<String, String>()
+            val calendarEvents = HashMap<Long, String>()
+            for ((key, value) in store.snapshot()) {
+                if (value !is String) continue
+                when {
+                    // The shortcut prefix extends the app prefix, so check it first.
+                    key.startsWith(BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX) ->
+                        appShortcuts[key.removePrefix(BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX)] = value
+
+                    key.startsWith(BasePreferences.KEY_NICKNAME_APP_PREFIX) ->
+                        apps[key.removePrefix(BasePreferences.KEY_NICKNAME_APP_PREFIX)] = value
+
+                    key.startsWith(BasePreferences.KEY_NICKNAME_CONTACT_PREFIX) ->
+                        key.removePrefix(BasePreferences.KEY_NICKNAME_CONTACT_PREFIX).toLongOrNull()?.let {
+                            contacts[it] = value
+                        }
+
+                    key.startsWith(BasePreferences.KEY_NICKNAME_FILE_PREFIX) ->
+                        files[key.removePrefix(BasePreferences.KEY_NICKNAME_FILE_PREFIX)] = value
+
+                    key.startsWith(BasePreferences.KEY_NICKNAME_SETTING_PREFIX) ->
+                        settings[key.removePrefix(BasePreferences.KEY_NICKNAME_SETTING_PREFIX)] = value
+
+                    key.startsWith(BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX) ->
+                        key.removePrefix(BasePreferences.KEY_NICKNAME_CALENDAR_EVENT_PREFIX).toLongOrNull()?.let {
+                            calendarEvents[it] = value
+                        }
+                }
+            }
+            return NicknameIndex(
+                version = version,
+                source = store.preferencesIdentity,
+                apps = apps,
+                appShortcuts = appShortcuts,
+                contacts = contacts,
+                files = files,
+                settings = settings,
+                calendarEvents = calendarEvents,
+            )
         }
     }
 
     private companion object {
         private const val MAX_NORMALIZED_ALIAS_CACHE_SIZE = 2_048
         private val normalizedAliasCache = ConcurrentHashMap<String, List<NormalizedAlias>>()
-
-        fun isAppNicknameKey(key: String): Boolean =
-            key.startsWith(BasePreferences.KEY_NICKNAME_APP_PREFIX) &&
-                !key.startsWith(BasePreferences.KEY_NICKNAME_APP_SHORTCUT_PREFIX)
-
-        fun readAppNicknames(allPrefs: Map<String, *>): Map<String, String> {
-            val nicknames = mutableMapOf<String, String>()
-            for ((key, value) in allPrefs) {
-                if (isAppNicknameKey(key) && value is String) {
-                    nicknames[key.removePrefix(BasePreferences.KEY_NICKNAME_APP_PREFIX)] = value
-                }
-            }
-            return nicknames
-        }
 
         /** Normalizing is pure, so each saved nickname is normalized once instead of per query. */
         fun normalizedAliases(nickname: String): List<NormalizedAlias> =

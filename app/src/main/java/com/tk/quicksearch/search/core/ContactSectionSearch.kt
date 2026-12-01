@@ -5,8 +5,10 @@ import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.withQueryCancellation
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
+import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -24,6 +26,10 @@ internal class ContactSectionSearch(
         internal companion object {
                 /** Rows hydrated before the first emission; covers an expanded card's first screen. */
                 const val EAGER_HYDRATION_COUNT = 12
+
+                // Nickname-only contacts loaded per query, matching the file section's cap.
+                private const val NICKNAME_ONLY_LIMIT_MULTIPLIER = 2
+                private const val MIN_NICKNAME_ONLY_LOOKUPS = 50
         }
 
         internal class Request(
@@ -133,7 +139,7 @@ internal class ContactSectionSearch(
          * Contacts reachable only by nickname. They are loaded without photos or contact methods
          * because ranking needs just names; the shown rows are hydrated afterwards.
          */
-        private fun findNicknameOnlyContacts(
+        private suspend fun findNicknameOnlyContacts(
                 displayNameContacts: List<ContactInfo>,
                 request: Request,
         ): List<ContactInfo> {
@@ -144,11 +150,33 @@ internal class ContactSectionSearch(
                 if (nicknameMatchingIds.isEmpty()) return emptyList()
 
                 val displayNameMatchedIds = displayNameContacts.mapTo(HashSet()) { it.contactId }
-                val nicknameOnlyIds = nicknameMatchingIds.filterNotTo(HashSet()) { it in displayNameMatchedIds }
-                return if (nicknameOnlyIds.isNotEmpty()) {
-                        contactRepository.getContactsByIdsMinimal(nicknameOnlyIds)
-                } else {
-                        emptyList()
+                val nicknameOnlyIds = nicknameMatchingIds.filterNot { it in displayNameMatchedIds }
+                if (nicknameOnlyIds.isEmpty()) return emptyList()
+                val idsToLoad = limitNicknameOnlyIds(nicknameOnlyIds, request)
+                currentCoroutineContext().ensureActive()
+                return withQueryCancellation { cancellationSignal ->
+                        contactRepository.getContactsByIdsMinimal(idsToLoad, cancellationSignal)
                 }
+        }
+
+        /**
+         * Bounds the provider lookup when a short query matches many nicknames. Nicknames that start
+         * with the query are kept first, since ranking puts them above plain substring matches.
+         */
+        private fun limitNicknameOnlyIds(
+                ids: List<Long>,
+                request: Request,
+        ): Set<Long> {
+                val limit = maxOf(request.resultLimit * NICKNAME_ONLY_LIMIT_MULTIPLIER, MIN_NICKNAME_ONLY_LOOKUPS)
+                if (ids.size <= limit) return ids.toSet()
+                val normalizedQuery = SearchTextNormalizer.normalizeForSearch(request.queryContext.normalizedQuery).trim()
+                val (prefixMatches, otherMatches) =
+                        ids.partition { id ->
+                                val nickname = userPreferences.getContactNickname(id) ?: return@partition false
+                                NicknameUtils.split(nickname).any { alias ->
+                                        SearchTextNormalizer.normalizeForSearch(alias).trim().startsWith(normalizedQuery)
+                                }
+                        }
+                return (prefixMatches.asSequence() + otherMatches.asSequence()).take(limit).toSet()
         }
 }

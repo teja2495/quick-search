@@ -196,12 +196,15 @@ class ContactRepository(
      * Returns the lightweight phone-provider data for the requested contacts without hydrating
      * photos or app-specific contact methods. Used to restore pinned contacts promptly at startup.
      */
-    fun getContactsByIdsMinimal(contactIds: Set<Long>): List<ContactInfo> {
+    fun getContactsByIdsMinimal(
+        contactIds: Set<Long>,
+        cancellationSignal: CancellationSignal? = null,
+    ): List<ContactInfo> {
         if (contactIds.isEmpty() || !hasPermission()) {
             return emptyList()
         }
 
-        return queryContactsByIds(contactIds)
+        return queryContactsByIds(contactIds, cancellationSignal)
             .values
             .map { it.toMinimalContactInfo() }
             .sortedBy { it.displayName.lowercase(Locale.getDefault()) }
@@ -317,7 +320,10 @@ class ContactRepository(
 
     // ==================== Private Helpers ====================
 
-    private fun queryContactsByIds(contactIds: Set<Long>): LinkedHashMap<Long, MutableContact> {
+    private fun queryContactsByIds(
+        contactIds: Set<Long>,
+        cancellationSignal: CancellationSignal? = null,
+    ): LinkedHashMap<Long, MutableContact> {
         val selection =
             buildInClause(
                 ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
@@ -331,6 +337,7 @@ class ContactRepository(
                 selection,
                 null,
                 SORT_ORDER,
+                cancellationSignal,
             ) ?: return LinkedHashMap()
 
         return cursor.use { processPhoneCursor(it) }

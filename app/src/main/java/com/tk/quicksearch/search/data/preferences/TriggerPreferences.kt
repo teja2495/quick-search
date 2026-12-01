@@ -26,6 +26,12 @@ class TriggerPreferences(
         registerTriggerIndexListener(customizationStore)
     }
 
+    /** Whether any item has a trigger; stops at the first one instead of building every map. */
+    fun hasAnyTrigger(): Boolean =
+        customizationStore.snapshot().any { (key, value) ->
+            key.startsWith(KEY_TRIGGER_COMMON_PREFIX) && readTriggerValue(value) != null
+        }
+
     /** Partitions every trigger category from one SharedPreferences snapshot. */
     fun getAllTriggerWordsById(): Map<String, String> {
         val snapshot = customizationStore.snapshot()

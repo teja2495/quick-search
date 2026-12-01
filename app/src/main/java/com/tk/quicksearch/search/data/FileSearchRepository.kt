@@ -182,6 +182,30 @@ class FileSearchRepository(
         return resultsByUri.values.sortedBy { it.displayName.lowercase(Locale.getDefault()) }
     }
 
+    /**
+     * Display names for MediaStore [uris], keyed by the original string, from the cache or one
+     * batched query per volume. Other URIs (SAF, documents) are left out for the caller to resolve.
+     */
+    fun getMediaStoreDisplayNames(uris: Collection<String>): Map<String, String> {
+        if (uris.isEmpty() || !hasPermission()) return emptyMap()
+        val names = HashMap<String, String>(uris.size)
+        val batchableKeys = mutableMapOf<MediaStoreLookupKey, String>()
+        uris.forEach { uriString ->
+            val cachedFile = getCachedFile(uriString)
+            if (cachedFile != null) {
+                names[uriString] = cachedFile.displayName
+            } else {
+                parseMediaStoreLookupKey(uriString)?.let { batchableKeys.putIfAbsent(it, uriString) }
+            }
+        }
+        if (batchableKeys.isNotEmpty()) {
+            queryBatchableMediaStoreUris(batchableKeys).forEach { (originalUri, file) ->
+                names[originalUri] = file.displayName
+            }
+        }
+        return names
+    }
+
     /** With [extension], only files ending in `.<extension>` match and [query] may be blank. */
     fun searchFiles(
         query: String,

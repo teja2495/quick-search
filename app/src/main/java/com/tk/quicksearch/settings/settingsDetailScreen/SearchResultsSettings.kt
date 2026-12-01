@@ -344,8 +344,8 @@ fun SearchResultsSettingsSection(
         mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_SEARCH_OPTIONS))
     }
 
-    // Read once when the section is shown, then off the main thread whenever the settings state
-    // changes, instead of re-reading every nickname and trigger map on each recomposition.
+    // A cheap first read (shared nickname index, early-exit trigger scan) avoids rows popping in;
+    // later refreshes run off the main thread whenever the settings state changes.
     val initialCustomizationFlags = remember(context) { readSearchCustomizationFlags(context) }
     val customizationFlags by
         produceState(initialValue = initialCustomizationFlags, context, state) {
@@ -556,26 +556,9 @@ fun SearchResultsSettingsSection(
 
 private const val CARD_SEARCH_OPTIONS = "search_options"
 
-/** Whether any nickname (first) and any trigger (second) is saved. Reads preferences; call sparingly. */
-private fun readSearchCustomizationFlags(context: android.content.Context): Pair<Boolean, Boolean> {
-    val hasNicknames =
-        NicknamePreferences(context).run {
-            getAllAppNicknames().isNotEmpty() ||
-                getAllAppShortcutNicknames().isNotEmpty() ||
-                getAllContactNicknames().isNotEmpty() ||
-                getAllFileNicknames().isNotEmpty() ||
-                getAllSettingNicknames().isNotEmpty() ||
-                getAllCalendarEventNicknames().isNotEmpty()
-        }
-    val hasTriggers =
-        TriggerPreferences(context).run {
-            getAllAppTriggers().isNotEmpty() ||
-                getAllAppShortcutTriggers().isNotEmpty() ||
-                getAllContactTriggers().isNotEmpty() ||
-                getAllContactActionTriggers().isNotEmpty() ||
-                getAllFileTriggers().isNotEmpty() ||
-                getAllSettingTriggers().isNotEmpty() ||
-                getAllNoteTriggers().isNotEmpty()
-        }
-    return hasNicknames to hasTriggers
-}
+/**
+ * Whether any nickname (first) and any trigger (second) is saved. Nicknames come from the shared
+ * in-memory index and the trigger scan stops at the first match, so this stays cheap.
+ */
+private fun readSearchCustomizationFlags(context: android.content.Context): Pair<Boolean, Boolean> =
+    NicknamePreferences(context).hasAnyNickname() to TriggerPreferences(context).hasAnyTrigger()

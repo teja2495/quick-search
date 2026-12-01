@@ -62,6 +62,8 @@ fun SettingsDetailRoute(
                 androidx.compose.foundation.rememberScrollState(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Detail pages opened directly (without the main Settings screen) still need excluded items.
+    LaunchedEffect(Unit) { viewModel.loadExcludedItemsForSettings(onlyIfNotLoaded = true) }
 
     val state = uiState.toSettingsScreenState()
 

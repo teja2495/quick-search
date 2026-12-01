@@ -25,6 +25,13 @@ class PinningHandler(
     private val userPreferences: UserAppPreferences,
     private val uiStateUpdater: ((SearchUiState) -> SearchUiState) -> Unit,
 ) {
+    /**
+     * Excluded contacts and files are shown only in Settings. Until Settings asks for them they
+     * aren't read from the providers; after that every reload below keeps them current.
+     */
+    @Volatile
+    var excludedItemsRequested = false
+
     suspend fun loadPinnedContactsForStartup() {
         withContext(Dispatchers.IO) {
             val pinnedContacts =
@@ -81,8 +88,8 @@ class PinningHandler(
 
             uiStateUpdater { state ->
                 state.copy(
-                    excludedContacts = excludedContacts,
-                    excludedFiles = excludedFiles,
+                    excludedContacts = excludedContacts ?: state.excludedContacts,
+                    excludedFiles = excludedFiles ?: state.excludedFiles,
                     excludedFileExtensions = userPreferences.getExcludedFileExtensions(),
                 )
             }
@@ -99,7 +106,7 @@ class PinningHandler(
             uiStateUpdater { state ->
                 state.copy(
                     pinnedContacts = pinnedContacts,
-                    excludedContacts = excludedContacts,
+                    excludedContacts = excludedContacts ?: state.excludedContacts,
                 )
             }
         }
@@ -114,7 +121,7 @@ class PinningHandler(
             uiStateUpdater { state ->
                 state.copy(
                     pinnedFiles = pinnedFiles,
-                    excludedFiles = excludedFiles,
+                    excludedFiles = excludedFiles ?: state.excludedFiles,
                     excludedFileExtensions = userPreferences.getExcludedFileExtensions(),
                 )
             }
@@ -161,7 +168,9 @@ class PinningHandler(
             .sortedByPinnedOrder(userPreferences.getPinnedFileOrder()) { it.uri.toString() }
     }
 
-    private fun loadExcludedContacts(hasPermission: Boolean): List<com.tk.quicksearch.search.models.ContactInfo> {
+    /** Null leaves the current list alone because Settings hasn't asked for it yet. */
+    private fun loadExcludedContacts(hasPermission: Boolean): List<com.tk.quicksearch.search.models.ContactInfo>? {
+        if (!excludedItemsRequested) return null
         if (!hasPermission) return emptyList()
 
         val excludedIds = userPreferences.getExcludedContactIds()
@@ -171,7 +180,8 @@ class PinningHandler(
         return contactRepository.getContactsByIdsMinimal(excludedIds)
     }
 
-    private fun loadExcludedFiles(hasPermission: Boolean): List<com.tk.quicksearch.search.models.DeviceFile> {
+    private fun loadExcludedFiles(hasPermission: Boolean): List<com.tk.quicksearch.search.models.DeviceFile>? {
+        if (!excludedItemsRequested) return null
         if (!hasPermission) return emptyList()
 
         val excludedUris = userPreferences.getExcludedFileUris()
