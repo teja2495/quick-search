@@ -26,6 +26,7 @@ import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnable
 import com.tk.quicksearch.search.searchScreen.shared.LocalSegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.SegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
+import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -359,6 +360,7 @@ internal fun AtAGlanceCardShell(
     segmented: Boolean = false,
     /** Drawn edge to edge behind the content, inside the card's shape; ignored in the flat layout. */
     contentTint: Brush? = null,
+    showBorder: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     if (segmented && LocalSearchCardLayoutEnabled.current) {
@@ -371,6 +373,7 @@ internal fun AtAGlanceCardShell(
     SearchResultCard(
         modifier = Modifier.fillMaxWidth(),
         showWallpaperBackground = showWallpaperBackground,
+        styleOverrides = SearchResultCardStyleOverrides(showBorder = showBorder),
     ) {
         Column(
             modifier =
@@ -451,6 +454,7 @@ internal fun NowPlayingCard(
                         albumArt = glance.albumArt,
                         trackKey = glance.title to glance.subtitle,
                     ),
+                showBorder = false,
             ) {
                 ResultSegment(index = 0, count = 1, padCompactOuterEdges = true) {
                     NowPlayingRow(glance, onDismiss = { visibility.targetState = false })
