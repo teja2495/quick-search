@@ -59,6 +59,8 @@ fun AppearanceSettingsSection(
         onHomePinnedSectionOrderChange: (List<SearchSection>) -> Unit,
         pinnedAppShortcutsInAppGrid: Boolean,
         onTogglePinnedAppShortcutsInAppGrid: (Boolean) -> Unit,
+        compactPinnedContacts: Boolean,
+        onToggleCompactPinnedContacts: (Boolean) -> Unit,
         showStatusBar: Boolean,
         onToggleShowStatusBar: (Boolean) -> Unit,
         searchChromeBlurEnabled: Boolean,
@@ -340,7 +342,7 @@ fun AppearanceSettingsSection(
                         pinnedCardExpanded = expanded
                         gesturePreferences.setAppearanceCardExpanded(CARD_PINNED, expanded)
                     },
-                    tileCount = if (unifiedPinnedItemsEnabled) 3 else 4,
+                    tileCount = if (unifiedPinnedItemsEnabled) 4 else 5,
                     firstTileContent = null,
             ) {
                 AnimatedSegmentedTiles(firstIndex = 1) {
@@ -367,6 +369,14 @@ fun AppearanceSettingsSection(
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             },
+                        )
+                    }
+                    tile(key = "compact_pinned_contacts") {
+                        SettingsToggleRow(
+                                title = stringResource(R.string.settings_compact_pinned_contacts_title),
+                                subtitle = stringResource(R.string.settings_compact_pinned_contacts_desc),
+                                checked = compactPinnedContacts,
+                                onCheckedChange = onToggleCompactPinnedContacts,
                         )
                     }
                     tile(key = "pinned_shortcuts_in_grid") {

@@ -882,6 +882,8 @@
     <string name="settings_pinned_sections_order_title">Kolejność przypiętych sekcji</string>
     <string name="settings_pinned_sections_order_desc">Zmień kolejność przypiętych sekcji na ekranie głównym</string>
     <string name="settings_pinned_sections_order_dialog_info">Przytrzymaj i przeciągnij, aby zmienić kolejność przypiętych sekcji na ekranie głównym.</string>
+    <string name="settings_compact_pinned_contacts_title">Kompaktowe przypięte kontakty</string>
+    <string name="settings_compact_pinned_contacts_desc">Pokazuj przypięte kontakty w widoku siatki</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Przypięte skróty aplikacji w siatce aplikacji</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Pokazuj przypięte skróty aplikacji w siatce aplikacji razem z aplikacjami.</string>
     <string name="settings_more_options_desc">Różne opcje dostosowywania</string>

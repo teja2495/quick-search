@@ -475,6 +475,7 @@ fun SearchRoute(
             onPinContact = viewModel::pinContact,
             onUnpinContact = viewModel::unpinContact,
             onMovePinnedContact = viewModel::movePinnedContact,
+            onReorderPinnedContacts = viewModel::reorderPinnedContacts,
             onExcludeContact = onExcludeContactWithUndo,
             onCalendarEventClick = viewModel::openCalendarEvent,
             onPinCalendarEvent = viewModel::pinCalendarEvent,

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.core
 
 import android.content.Intent
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.data.appShortcutRepository.SearchTargetShortcutMode
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
@@ -184,16 +185,55 @@ class SearchViewModelManagementApiDelegate internal constructor(
         refreshRecentItems()
     }
 
-    fun movePinnedContact(contactInfo: ContactInfo, moveUp: Boolean) =
-        movePinnedItem(
-            item = contactInfo,
-            nonAppKey = contactInfo.pinnedNonAppItemKey(),
-            moveUp = moveUp,
-            items = { pinnedContacts },
-            sameItem = { a, b -> a.contactId == b.contactId },
-            withItems = { copy(pinnedContacts = it) },
-            persistOrder = { reordered -> userPreferences.setPinnedContactOrder(reordered.map { it.contactId }) },
-        )
+    /** Moves the contacts grid as one block, or just this contact's row when not compact. */
+    fun movePinnedContact(contactInfo: ContactInfo, moveUp: Boolean) {
+        if (!compactPinnedContacts()) {
+            return movePinnedItem(
+                item = contactInfo,
+                nonAppKey = contactInfo.pinnedNonAppItemKey(),
+                moveUp = moveUp,
+                items = { pinnedContacts },
+                sameItem = { a, b -> a.contactId == b.contactId },
+                withItems = { copy(pinnedContacts = it) },
+                persistOrder = { reordered -> userPreferences.setPinnedContactOrder(reordered.map { it.contactId }) },
+            )
+        }
+        var updatedOrder: List<String>? = null
+        updateUiState { state ->
+            val currentOrder = state.completePinnedNonAppItemOrder()
+            val movedOrder = movePinnedOrderKey(currentOrder, contactInfo.pinnedNonAppItemKey(), moveUp)
+            if (movedOrder == currentOrder) {
+                state
+            } else {
+                updatedOrder = movedOrder
+                state.copy(pinnedNonAppItemOrder = movedOrder)
+            }
+        }
+        updatedOrder?.let(userPreferences::setPinnedNonAppItemOrder)
+    }
+
+    /** Saves the pinned contacts grid order after a drag, keeping the grid's place among other items. */
+    fun reorderPinnedContacts(orderedContacts: List<ContactInfo>) {
+        var reordered: List<ContactInfo>? = null
+        var updatedOrder: List<String>? = null
+        updateUiState { state ->
+            val orderedIds = orderedContacts.map { it.contactId }.distinct()
+            val orderIndex = orderedIds.withIndex().associate { it.value to it.index }
+            val contacts = state.pinnedContacts.sortedBy { orderIndex[it.contactId] ?: Int.MAX_VALUE }
+            val currentOrder = state.completePinnedNonAppItemOrder()
+            val groupedOrder =
+                pinnedOrderWithContactsGrouped(currentOrder, contacts.map { it.pinnedNonAppItemKey() })
+            if (contacts == state.pinnedContacts && groupedOrder == state.pinnedNonAppItemOrder) {
+                state
+            } else {
+                reordered = contacts
+                updatedOrder = groupedOrder
+                state.copy(pinnedContacts = contacts, pinnedNonAppItemOrder = groupedOrder)
+            }
+        }
+        reordered?.let { contacts -> userPreferences.setPinnedContactOrder(contacts.map { it.contactId }) }
+        updatedOrder?.let(userPreferences::setPinnedNonAppItemOrder)
+    }
 
     fun excludeContact(contactInfo: ContactInfo) = contactManager().excludeContact(contactInfo)
 
@@ -542,7 +582,8 @@ class SearchViewModelManagementApiDelegate internal constructor(
         updateUiState { state ->
             val movedItems = state.items().moveItem(item = item, moveUp = moveUp, sameItem = sameItem)
             val currentOrder = state.completePinnedNonAppItemOrder()
-            val movedOrder = currentOrder.moveItem(nonAppKey, moveUp) { a, b -> a == b } ?: currentOrder
+            // Steps over the pinned contacts grid as a whole when Home shows one.
+            val movedOrder = movePinnedOrderKey(currentOrder, nonAppKey, moveUp, compactPinnedContacts())
             reordered = movedItems
             updatedOrder = movedOrder
             state.withItems(movedItems ?: state.items()).copy(pinnedNonAppItemOrder = movedOrder)
@@ -550,6 +591,9 @@ class SearchViewModelManagementApiDelegate internal constructor(
         reordered?.let(persistOrder)
         updatedOrder?.let(userPreferences::setPinnedNonAppItemOrder)
     }
+
+    private fun compactPinnedContacts(): Boolean =
+        userPreferences.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACTS.setting)
 
     fun removeExcludedAppShortcut(shortcut: StaticShortcut) =
         appShortcutManager().removeExcludedShortcut(shortcut)

@@ -13,9 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.appShortcuts.AppShortcutRow
 import com.tk.quicksearch.search.calendar.CalendarEventRow
-import com.tk.quicksearch.search.contacts.components.ContactResultRow
-import com.tk.quicksearch.search.contacts.models.ContactButtonAction
-import com.tk.quicksearch.search.contacts.utils.ContactButtonResolver
+import com.tk.quicksearch.search.core.PINNED_CONTACT_ITEM_KEY_PREFIX
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
@@ -70,6 +68,7 @@ internal fun PinnedNonAppItemsSection(
             calendarEvents,
             notes,
             reminders,
+            contactsParams.compactPinnedGrid,
         ) {
             orderedPinnedNonAppItems(
                 pinnedItemOrder = pinnedItemOrder,
@@ -80,6 +79,7 @@ internal fun PinnedNonAppItemsSection(
                 calendarEvents = calendarEvents,
                 notes = notes,
                 reminders = reminders,
+                compactContacts = contactsParams.compactPinnedGrid,
             )
         }
 
@@ -132,41 +132,17 @@ internal fun PinnedNonAppItemsSection(
                                     )
                                 }
 
+                                is PinnedNonAppItem.Contacts -> {
+                                    PinnedContactsGrid(
+                                        contacts = item.contacts,
+                                        contactsParams = contactsParams,
+                                    )
+                                }
+
                                 is PinnedNonAppItem.Contact -> {
-                                    val contact = item.contact
-                                    ContactResultRow(
-                                        contactInfo = contact,
-                                        primaryContactButton =
-                                            ContactButtonResolver.resolveForContact(
-                                                contact,
-                                                contactsParams.primaryContactButton ?: ContactButtonAction.CALL,
-                                                isPrimary = true,
-                                            ),
-                                        secondaryContactButton =
-                                            ContactButtonResolver.resolveForContact(
-                                                contact,
-                                                contactsParams.secondaryContactButton ?: ContactButtonAction.SMS,
-                                                isPrimary = false,
-                                            ),
-                                        primaryAction = contactsParams.getPrimaryContactCardAction(contact.contactId),
-                                        secondaryAction = contactsParams.getSecondaryContactCardAction(contact.contactId),
-                                        onContactClick = contactsParams.onContactClick,
-                                        onShowContactMethods = contactsParams.onShowContactMethods,
-                                        onCallContact = contactsParams.onCallContact,
-                                        onSmsContact = contactsParams.onSmsContact,
-                                        onContactMethodClick = { method -> contactsParams.onContactMethodClick(contact, method) },
-                                        isPinned = contactsParams.pinnedContactIds.contains(contact.contactId),
-                                        onTogglePin = contactsParams.onTogglePin,
-                                        onMovePinned = contactsParams.onMovePinned,
-                                        onExclude = contactsParams.onExclude,
-                                        onNicknameClick = contactsParams.onNicknameClick,
-                                        hasNickname = !contactsParams.getContactNickname(contact.contactId).isNullOrBlank(),
-                                        onTriggerClick = contactsParams.onTriggerClick,
-                                        hasTrigger = contactsParams.getContactTrigger(contact.contactId)?.word?.isNotBlank() == true,
-                                        onPrimaryActionLongPress = contactsParams.onPrimaryActionLongPress,
-                                        onSecondaryActionLongPress = contactsParams.onSecondaryActionLongPress,
-                                        onCustomAction = contactsParams.onCustomAction,
-                                        showPinnedItemMenu = true,
+                                    PinnedContactRow(
+                                        contact = item.contact,
+                                        contactsParams = contactsParams,
                                     )
                                 }
 
@@ -302,6 +278,9 @@ private sealed class PinnedNonAppItem(
     val key: String,
 ) {
     class AppShortcut(val shortcut: StaticShortcut) : PinnedNonAppItem("shortcut:${shortcutKey(shortcut)}")
+    /** Every pinned contact, shown together as one grid. */
+    class Contacts(val contacts: List<ContactInfo>) : PinnedNonAppItem(PINNED_CONTACTS_GRID_KEY)
+    /** One pinned contact as a full row, when Compact Pinned Contacts is off. */
     class Contact(val contact: ContactInfo) : PinnedNonAppItem("contact:${contact.contactId}")
     class File(val file: DeviceFile) : PinnedNonAppItem("file:${file.uri}")
     class Setting(val setting: DeviceSetting) : PinnedNonAppItem("setting:${setting.id}")
@@ -319,21 +298,44 @@ private fun orderedPinnedNonAppItems(
     calendarEvents: List<CalendarEventInfo>,
     notes: List<NoteInfo>,
     reminders: List<ReminderInfo>,
+    compactContacts: Boolean,
 ): List<PinnedNonAppItem> {
     val defaultItems =
         buildList {
             addAll(appShortcuts.map { PinnedNonAppItem.AppShortcut(it) })
-            addAll(contacts.map { PinnedNonAppItem.Contact(it) })
             addAll(files.map { PinnedNonAppItem.File(it) })
             addAll(calendarEvents.map { PinnedNonAppItem.CalendarEvent(it) })
             addAll(settings.map { PinnedNonAppItem.Setting(it) })
             addAll(notes.map { PinnedNonAppItem.Note(it) })
             addAll(reminders.map { PinnedNonAppItem.Reminder(it) })
         }
-    if (defaultItems.isEmpty()) return emptyList()
+    if (defaultItems.isEmpty() && contacts.isEmpty()) return emptyList()
 
+    // Contacts follow the saved order. In compact mode they sit together as one grid where the
+    // first one falls; otherwise each keeps its own row.
+    val contactByKey = contacts.associateBy { "$PINNED_CONTACT_ITEM_KEY_PREFIX${it.contactId}" }
+    // Unsaved items keep the default order: app shortcuts, then contacts, then the rest.
+    val shortcutCount = appShortcuts.size
+    val keys =
+        defaultItems.take(shortcutCount).map { it.key } + contactByKey.keys +
+            defaultItems.drop(shortcutCount).map { it.key }
+    val keySet = keys.toSet()
+    val orderedKeys = pinnedItemOrder.filter { it in keySet }.distinct()
+    val missingKeys = keys.filterNot { it in orderedKeys }
     val itemByKey = defaultItems.associateBy { it.key }
-    val orderedKeys = pinnedItemOrder.filter { it in itemByKey }
-    val missingKeys = defaultItems.map { it.key }.filterNot { it in orderedKeys }
-    return (orderedKeys + missingKeys).mapNotNull(itemByKey::get)
+    val resolvedKeys = orderedKeys + missingKeys
+    val orderedContacts = resolvedKeys.mapNotNull(contactByKey::get)
+    val firstContactIndex = resolvedKeys.indexOfFirst { it in contactByKey }
+    return buildList {
+        resolvedKeys.forEachIndexed { index, key ->
+            if (compactContacts) {
+                if (index == firstContactIndex) add(PinnedNonAppItem.Contacts(orderedContacts))
+            } else {
+                contactByKey[key]?.let { add(PinnedNonAppItem.Contact(it)) }
+            }
+            itemByKey[key]?.let(::add)
+        }
+    }
 }
+
+private const val PINNED_CONTACTS_GRID_KEY = "contacts-grid"

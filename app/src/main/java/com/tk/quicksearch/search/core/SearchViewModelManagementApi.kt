@@ -90,6 +90,9 @@ internal interface SearchViewModelManagementApi {
     fun movePinnedContact(contactInfo: ContactInfo, moveUp: Boolean) =
         managementApiDelegate.movePinnedContact(contactInfo, moveUp)
 
+    fun reorderPinnedContacts(orderedContacts: List<ContactInfo>) =
+        managementApiDelegate.reorderPinnedContacts(orderedContacts)
+
     fun excludeContact(contactInfo: ContactInfo) = managementApiDelegate.excludeContact(contactInfo)
 
     fun removeExcludedContact(contactInfo: ContactInfo) =

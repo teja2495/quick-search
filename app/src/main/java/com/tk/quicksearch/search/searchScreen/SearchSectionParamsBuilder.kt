@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.search.appSettings.AppSettingResult
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
@@ -75,6 +76,7 @@ internal fun buildSectionParams(
     onPinContact: (ContactInfo) -> Unit,
     onUnpinContact: (ContactInfo) -> Unit,
     onMovePinnedContact: (ContactInfo, Boolean) -> Unit,
+    onReorderPinnedContacts: (List<ContactInfo>) -> Unit,
     onExcludeContact: (ContactInfo) -> Unit,
     onCalendarEventClick: (CalendarEventInfo) -> Unit,
     onPinCalendarEvent: (CalendarEventInfo) -> Unit,
@@ -373,7 +375,8 @@ internal fun buildSectionParams(
             state.secondaryContactButton, derivedState.pinnedContactIds, state.showContactActionHint,
             derivedState.isSearching, state.showWallpaperBackground, onContactClick, onShowContactMethods,
             onCallContact, onSmsContact, onContactMethodClick, onPinContact, onUnpinContact,
-            onMovePinnedContact, onExcludeContact, getPrimaryContactCardAction,
+            onMovePinnedContact, onReorderPinnedContacts, state.phoneAppGridColumns, state.booleanSettings,
+            onExcludeContact, getPrimaryContactCardAction,
             getSecondaryContactCardAction, onPrimaryActionLongPress, onSecondaryActionLongPress,
             onCustomAction, onContactActionHintDismissed, onOpenAppSettings, getContactNickname,
             onUpdateNicknameDialogState, onUpdateTriggerDialogState, getContactTrigger,
@@ -402,6 +405,9 @@ internal fun buildSectionParams(
                     }
                 },
                 onMovePinned = onMovePinnedContact,
+                onReorderPinned = onReorderPinnedContacts,
+                pinnedGridPhoneColumns = state.phoneAppGridColumns,
+                compactPinnedGrid = state.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACTS.setting),
                 onExclude = onExcludeContact,
                 onNicknameClick = { contact ->
                     onUpdateNicknameDialogState(

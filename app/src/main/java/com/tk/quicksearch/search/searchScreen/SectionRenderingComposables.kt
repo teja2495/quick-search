@@ -125,6 +125,14 @@ private fun renderContactsSection(
                 showExpandControls = context.showContactsExpandControls,
                 onExpandClick = context.contactsExpandClick,
             )
+        // Home's pinned contacts, shown as a grid when Compact Pinned Contacts is on.
+        if (
+            context.showAllContactsResults && contactsParams.compactPinnedGrid &&
+            contactsParams.hasPermission && contactsParams.contacts.isNotEmpty()
+        ) {
+            PinnedContactsGridCard(contactsParams = contactsParams)
+            return
+        }
         ContactResultsSection(
             hasPermission = contactsParams.hasPermission,
             contacts = contactsParams.contacts,
