@@ -116,13 +116,7 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
         titleRes = R.string.settings_search_engine_alias_suffix_title,
         descriptionRes = R.string.settings_search_engine_alias_suffix_desc,
         toggleKey = AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX,
-        keywords = listOf("suffix", "alias", "end of query", "search engine"),
-    )
-    addToggle(
-        id = "app_toggle_alias_trigger_after_space",
-        titleRes = R.string.settings_alias_suffix_space_required,
-        toggleKey = AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE,
-        keywords = listOf("alias after query", "suffix", "alias", "space"),
+        keywords = listOf("suffix", "alias", "end of query", "search engine", "space"),
     )
     ToolSettingsRegistry.definitions.sortedBy { it.searchSettingsOrder }.forEach { tool ->
         val booleanSetting = tool.booleanSetting

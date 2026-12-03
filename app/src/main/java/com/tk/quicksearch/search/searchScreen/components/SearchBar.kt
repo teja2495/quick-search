@@ -141,7 +141,7 @@ internal fun PersistentSearchBar(
     shortcutCodes: Map<String, String> = emptyMap(),
     shortcutEnabled: Map<String, Boolean> = emptyMap(),
     triggerWords: Collection<String> = emptyList(),
-    isAliasSuffixEnabled: Boolean = true,
+    isAliasSuffixEnabled: Boolean = false,
     onSearchAction: () -> Boolean,
     onMoveTopResultSelectionUp: (() -> Boolean)? = null,
     onMoveTopResultSelectionDown: (() -> Boolean)? = null,

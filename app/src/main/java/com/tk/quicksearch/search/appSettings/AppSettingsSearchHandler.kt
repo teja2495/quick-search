@@ -93,9 +93,6 @@ class AppSettingsSearchHandler(
         val hidePinnedSectionsOrder by lazy(LazyThreadSafetyMode.NONE) {
             userPreferences.isUnifiedPinnedItemsEnabled()
         }
-        val hideAliasTriggerAfterSpace by lazy(LazyThreadSafetyMode.NONE) {
-            !userPreferences.isAliasSuffixEnabled()
-        }
         val hideTopMatchesOptions by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.isTopMatchesEnabled() }
         val hideAppSuggestionTabs by lazy(LazyThreadSafetyMode.NONE) {
             !userPreferences.areAppSuggestionsEnabled()
@@ -124,7 +121,6 @@ class AppSettingsSearchHandler(
                         hidePinnedNotificationItems -> true
                     setting.toggleKey == AppSettingsToggleKey.TOP_RESULT_INDICATOR && hideTopResultIndicator -> true
                     setting.destination == AppSettingsRouteAction.PINNED_SECTIONS_ORDER && hidePinnedSectionsOrder -> true
-                    setting.toggleKey == AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE && hideAliasTriggerAfterSpace -> true
                     (setting.destination == AppSettingsRouteAction.TOP_MATCHES_PRIORITY ||
                         setting.id == TOP_MATCHES_COUNT_SETTING_ID) && hideTopMatchesOptions -> true
                     setting.id == APP_SUGGESTION_TABS_SETTING_ID && hideAppSuggestionTabs -> true

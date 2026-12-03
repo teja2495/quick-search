@@ -96,6 +96,8 @@ data class AppSettingInlineControls(
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
     val compactPinnedContactLabels: Boolean = true,
     val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
+    val aliasTriggerAfterSpace: Boolean = true,
+    val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
 
 val LocalAppSettingInlineControls = compositionLocalOf { AppSettingInlineControls() }
@@ -321,6 +323,18 @@ internal fun CompactPinnedContactLabelsInlineCheckbox() {
         label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
         checked = controls.compactPinnedContactLabels,
         onCheckedChange = controls.onCompactPinnedContactLabelsChange,
+        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Space required after Alias, nested under the Alias after Query row while it's on. */
+@Composable
+internal fun AliasSuffixSpaceInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    SettingsNestedCheckbox(
+        label = stringResource(R.string.settings_alias_suffix_space_required),
+        checked = controls.aliasTriggerAfterSpace,
+        onCheckedChange = controls.onAliasTriggerAfterSpaceChange,
         modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
     )
 }

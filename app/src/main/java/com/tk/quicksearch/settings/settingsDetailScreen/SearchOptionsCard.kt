@@ -66,7 +66,6 @@ import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
-import com.tk.quicksearch.shared.ui.components.TonalIconBadgeSize
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.AppTextButton
@@ -295,16 +294,14 @@ internal fun SearchOptionsCard(
                             label = stringResource(R.string.settings_alias_suffix_space_required),
                             checked = aliasTriggerAfterSpaceEnabled,
                             onCheckedChange = onAliasTriggerAfterSpaceToggle,
-                            // Starts in line with the title and description, past the icon badge.
                             modifier =
-                                Modifier.padding(
-                                    start =
-                                        SegmentedTileToggleHorizontalPadding +
-                                            TonalIconBadgeSize +
-                                            DesignTokens.ItemRowSpacing,
-                                    end = SegmentedTileToggleHorizontalPadding,
-                                    bottom = SegmentedTileContentPadding,
-                                ),
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = SegmentedTileToggleHorizontalPadding,
+                                        end = SegmentedTileToggleHorizontalPadding,
+                                        bottom = SegmentedTileContentPadding,
+                                    ),
                         )
                     }
                 }

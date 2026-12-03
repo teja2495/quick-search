@@ -65,7 +65,7 @@ class SearchEnginePreferences(
     }
 
     fun isAliasSuffixEnabled(): Boolean =
-        getBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, true)
+        getBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, false)
 
     fun setAliasSuffixEnabled(enabled: Boolean) {
         setBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, enabled)

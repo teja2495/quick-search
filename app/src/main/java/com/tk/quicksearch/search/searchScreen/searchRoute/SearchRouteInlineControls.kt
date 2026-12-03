@@ -85,4 +85,10 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting, enabled),
             )
         },
+        aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
+        onAliasTriggerAfterSpaceChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.Toggle(AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE, enabled),
+            )
+        },
     )

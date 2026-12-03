@@ -165,7 +165,7 @@ data class SearchFeatureState(
         val disabledSearchTargetIds: Set<String> = emptySet(),
         val isSearchEngineCompactMode: Boolean = false,
         val searchEngineCompactRowCount: Int = 1,
-        val isAliasSuffixEnabled: Boolean = true,
+        val isAliasSuffixEnabled: Boolean = false,
         val isAliasTriggerAfterSpaceEnabled: Boolean = true,
         val amazonDomain: String? = null,
         // App shortcuts

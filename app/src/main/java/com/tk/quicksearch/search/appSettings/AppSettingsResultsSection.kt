@@ -345,6 +345,8 @@ internal fun AppSettingResultRow(
                 AppIconCornerInlineSlider()
             } else if (checked && setting.id == BooleanSettings.COMPACT_PINNED_CONTACTS.setting.searchId) {
                 CompactPinnedContactLabelsInlineCheckbox()
+            } else if (checked && setting.toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX) {
+                AliasSuffixSpaceInlineCheckbox()
             }
         }
 
