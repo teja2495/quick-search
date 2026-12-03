@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.searchWidget
 
+import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -28,8 +29,6 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.state.PreferencesGlanceStateDefinition
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.notes.NotesRoomStore
@@ -198,13 +197,13 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
 
     private fun resolveDeviceThemeBackgroundColor(useDarkTheme: Boolean): Int {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val dynamicScheme =
+            return getColor(
                 if (useDarkTheme) {
-                    dynamicDarkColorScheme(this)
+                    android.R.color.system_neutral2_800
                 } else {
-                    dynamicLightColorScheme(this)
-                }
-            return dynamicScheme.primary.toArgb()
+                    android.R.color.system_neutral2_100
+                },
+            )
         }
         return if (useDarkTheme) {
             AppColors.WidgetBackgroundDark.toArgb()
@@ -258,6 +257,10 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
                         useDeviceThemeBackground = true,
                     )
             }
+            // The other widgets start on the Device background too while the app uses Material You.
+            if (!loaded.hasStoredConfig && deviceThemeEnabled && widgetVariant in MATERIAL_YOU_DEFAULT_VARIANTS) {
+                config = config.withMaterialYouBackground()
+            }
             isLoaded = true
         }
 
@@ -282,7 +285,6 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
         WidgetConfigScreen(
             state = config,
             launcherContentScale = remember(appWidgetId) { launcherWidgetContentScale(this, appWidgetId) },
-            showDeviceThemeOption = deviceThemeEnabled,
             isLoaded = isLoaded,
             isSaveEnabled =
                 isLoaded &&
@@ -318,3 +320,6 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
         )
     }
 }
+
+private val MATERIAL_YOU_DEFAULT_VARIANTS =
+    setOf(WidgetVariant.NOTE, WidgetVariant.AT_A_GLANCE, WidgetVariant.MEDIA_CONTROLS)

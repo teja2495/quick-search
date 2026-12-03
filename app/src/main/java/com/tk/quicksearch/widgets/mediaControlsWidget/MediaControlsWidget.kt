@@ -1,6 +1,7 @@
 package com.tk.quicksearch.widgets.mediaControlsWidget
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
@@ -135,7 +136,9 @@ class MediaControlsWidget : GlanceAppWidget() {
         val storedConfig = prefs.toWidgetPreferences(context).enforceVariantConstraints(WidgetVariant.MEDIA_CONTROLS)
         // Before the first save the state is empty; start dark like the configure screen does.
         val config = if (prefs.asMap().isEmpty()) storedConfig.copy(theme = WidgetTheme.DARK) else storedConfig
-        val colors = config.mediaControlsColors()
+        val isSystemDark =
+            (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val colors = config.mediaControlsColors(context, isSystemDark)
         val media = readMediaControlsSnapshot(context)
         val size = LocalSize.current
         val widthDp = WidgetLayoutUtils.resolveOr(size.width, WidgetLayoutUtils.DEFAULT_WIDTH_DP.dp)

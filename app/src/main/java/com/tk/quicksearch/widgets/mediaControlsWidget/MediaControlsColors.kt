@@ -1,10 +1,13 @@
 package com.tk.quicksearch.widgets.mediaControlsWidget
 
+import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.tk.quicksearch.widgets.utils.TextIconColorOverride
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
 import com.tk.quicksearch.widgets.utils.WidgetTheme
+import com.tk.quicksearch.widgets.utils.usesMaterialYou
 
 private const val LightColorLuminance = 0.5f
 private const val ProminentCircleBorderAlpha = 0.35f
@@ -29,12 +32,30 @@ internal data class MediaControlsColors(
     val artPlaceholderIcon: Color get() = content.copy(alpha = ArtPlaceholderIconAlpha)
 }
 
-internal fun WidgetPreferences.mediaControlsColors(): MediaControlsColors {
+/**
+ * Colors for these settings. System and Material You are resolved for the current mode
+ * ([isSystemDark]); the widget redraws when the system theme or wallpaper changes. Automatic text
+ * is white or black, whichever reads on the background.
+ */
+internal fun WidgetPreferences.mediaControlsColors(
+    context: Context,
+    isSystemDark: Boolean,
+): MediaControlsColors {
+    val materialYouSurface = if (usesMaterialYou) WidgetMaterialYou.surface(context, isSystemDark) else null
     val background =
-        backgroundColor?.let(::Color)
-            ?: if (theme == WidgetTheme.LIGHT) Color.White else Color.Black
+        materialYouSurface
+            ?: backgroundColor?.let(::Color)
+            ?: when (theme) {
+                WidgetTheme.LIGHT -> Color.White
+                WidgetTheme.DARK -> Color.Black
+                WidgetTheme.SYSTEM -> if (isSystemDark) Color.Black else Color.White
+            }
     val content =
         customTextIconColor?.let(::Color)
-            ?: if (textIconColorOverride == TextIconColorOverride.BLACK) Color.Black else Color.White
+            ?: when (textIconColorOverride) {
+                TextIconColorOverride.BLACK -> Color.Black
+                TextIconColorOverride.WHITE -> Color.White
+                TextIconColorOverride.THEME -> if (background.luminance() > LightColorLuminance) Color.Black else Color.White
+            }
     return MediaControlsColors(background = background, content = content)
 }

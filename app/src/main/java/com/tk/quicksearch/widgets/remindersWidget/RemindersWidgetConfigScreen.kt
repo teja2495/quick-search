@@ -1,5 +1,7 @@
 package com.tk.quicksearch.widgets.remindersWidget
 
+import com.tk.quicksearch.shared.ui.theme.LocalDeviceDynamicColorsActive
+import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,11 +59,12 @@ fun RemindersWidgetConfigContent(
     onCancel: () -> Unit,
 ) {
     val context = LocalContext.current
+    val materialYouDefault = LocalDeviceDynamicColorsActive.current
     var config by rememberSaveable { mutableStateOf<RemindersWidgetConfig?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(appWidgetId) {
-        if (config == null) config = loadRemindersConfig(context, appWidgetId)
+        if (config == null) config = loadRemindersConfig(context, appWidgetId, materialYouDefault)
     }
 
     val loaded = config
@@ -182,12 +185,17 @@ private suspend fun glanceIdFor(
     appWidgetId: Int,
 ): GlanceId? = runCatching { GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId) }.getOrNull()
 
+/** A new widget starts on the Device background while the app uses Material You ([materialYouDefault]). */
 private suspend fun loadRemindersConfig(
     context: Context,
     appWidgetId: Int,
+    materialYouDefault: Boolean,
 ): RemindersWidgetConfig {
-    val glanceId = glanceIdFor(context, appWidgetId) ?: return RemindersWidgetConfig()
-    return getAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId).toRemindersWidgetConfig(context)
+    val glanceId = glanceIdFor(context, appWidgetId)
+    val prefs = glanceId?.let { getAppWidgetState(context, PreferencesGlanceStateDefinition, it) }
+    val config = prefs?.toRemindersWidgetConfig(context) ?: RemindersWidgetConfig()
+    val isNew = prefs == null || prefs[RemindersWidgetKeys.SAVED] != true
+    return if (isNew && materialYouDefault) config.copy(style = config.style.withMaterialYouBackground()) else config
 }
 
 private suspend fun saveRemindersConfig(

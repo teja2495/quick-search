@@ -70,7 +70,7 @@ fun WorldClockWidgetPreview(
     onMaxTimeSizeChange: (Float) -> Unit = {},
 ) {
     val context = LocalContext.current
-    val colors = WorldClockWidgetColors.forWidget(config, isSystemDark = isSystemInDarkTheme())
+    val colors = WorldClockWidgetColors.forWidget(config, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
     val fontScale = LocalConfiguration.current.fontScale
     val is24Hour = remember { WorldClockFormats.is24Hour(context) }
     val names = config.locations.map(WorldClockZones::displayName)

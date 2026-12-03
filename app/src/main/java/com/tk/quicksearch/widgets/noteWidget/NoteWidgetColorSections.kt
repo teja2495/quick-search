@@ -1,10 +1,7 @@
 package com.tk.quicksearch.widgets.noteWidget
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -13,15 +10,13 @@ import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.widgets.utils.TextIconColorOverride
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
-import com.tk.quicksearch.widgets.utils.WidgetTheme
-import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetColorChoiceGroup
+import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetBackgroundThemeTile
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetSettingTile
 
 /**
- * Background choice for the Note widget: follow the system theme, white, black, or a custom color
- * from the picker. A custom color is stored in [WidgetPreferences.backgroundColor]; null means one
- * of the themes. Picking a theme makes the text automatic again so it reads on the new background.
- * A tile at [index] of [count] in the caller's group.
+ * Background choice for the Note-style widgets (Note, At a Glance, Reminders, Countdown, World
+ * Clock), the same tile the search widget uses. A new background makes the text automatic again
+ * so it reads on it. A tile at [index] of [count] in the caller's group.
  */
 @Composable
 fun NoteWidgetBackgroundSection(
@@ -30,30 +25,13 @@ fun NoteWidgetBackgroundSection(
     count: Int = 1,
     onStateChange: (WidgetPreferences) -> Unit,
 ) {
-    val customColor = state.backgroundColor?.let(::Color)
-    WidgetSettingTile(title = stringResource(R.string.settings_app_theme_title), index = index, count = count) {
-        WidgetColorChoiceGroup(
-            options =
-                listOf(
-                    ChoiceOption(WidgetTheme.SYSTEM.name, stringResource(R.string.common_theme_system)),
-                    ChoiceOption(WidgetTheme.LIGHT.name, stringResource(R.string.common_theme_light)),
-                    ChoiceOption(WidgetTheme.DARK.name, stringResource(R.string.common_theme_dark)),
-                ),
-            selected = state.theme.name,
-            onSelect = { name ->
-                onStateChange(
-                    state.copy(
-                        theme = WidgetTheme.valueOf(name),
-                        backgroundColor = null,
-                        textIconColorOverride = TextIconColorOverride.THEME,
-                    ),
-                )
-            },
-            customColor = customColor,
-            pickerInitialColor = customColor ?: MaterialTheme.colorScheme.primary,
-            onCustomColorPicked = { onStateChange(state.copy(backgroundColor = it.toArgb())) },
-        )
-    }
+    WidgetBackgroundThemeTile(
+        state = state,
+        index = index,
+        count = count,
+        onStateChange = onStateChange,
+        onBackgroundChange = { it.copy(textIconColorOverride = TextIconColorOverride.THEME) },
+    )
 }
 
 /**

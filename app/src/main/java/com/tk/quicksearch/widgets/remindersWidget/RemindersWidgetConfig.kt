@@ -24,7 +24,7 @@ import java.time.Instant
 import java.time.ZoneId
 import kotlinx.parcelize.Parcelize
 
-private object RemindersWidgetKeys {
+internal object RemindersWidgetKeys {
     /** Set on the first save, so an unsaved widget starts from the Note look instead of the shared defaults. */
     val SAVED = booleanPreferencesKey("reminders_widget_saved")
     val UPCOMING_DAYS = intPreferencesKey("reminders_widget_upcoming_days")

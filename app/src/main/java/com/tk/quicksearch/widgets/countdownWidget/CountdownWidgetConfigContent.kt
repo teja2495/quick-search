@@ -1,5 +1,7 @@
 package com.tk.quicksearch.widgets.countdownWidget
 
+import com.tk.quicksearch.shared.ui.theme.LocalDeviceDynamicColorsActive
+import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.content.Context
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,11 +32,12 @@ fun CountdownWidgetConfigContent(
     onCancel: () -> Unit,
 ) {
     val context = LocalContext.current
+    val materialYouDefault = LocalDeviceDynamicColorsActive.current
     var config by rememberSaveable { mutableStateOf<CountdownWidgetConfig?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(appWidgetId) {
-        if (config == null) config = loadCountdownConfig(context, appWidgetId)
+        if (config == null) config = loadCountdownConfig(context, appWidgetId, materialYouDefault)
     }
 
     val loaded = config
@@ -60,12 +63,17 @@ private suspend fun glanceIdFor(
     appWidgetId: Int,
 ): GlanceId? = runCatching { GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId) }.getOrNull()
 
+/** A new widget starts on the Device background while the app uses Material You ([materialYouDefault]). */
 private suspend fun loadCountdownConfig(
     context: Context,
     appWidgetId: Int,
+    materialYouDefault: Boolean,
 ): CountdownWidgetConfig {
-    val glanceId = glanceIdFor(context, appWidgetId) ?: return CountdownWidgetConfig()
-    return getAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId).toCountdownWidgetConfig(context)
+    val glanceId = glanceIdFor(context, appWidgetId)
+    val prefs = glanceId?.let { getAppWidgetState(context, PreferencesGlanceStateDefinition, it) }
+    val config = prefs?.toCountdownWidgetConfig(context) ?: CountdownWidgetConfig()
+    val isNew = prefs == null || prefs[CountdownKeys.TARGET_EPOCH_DAY] == null
+    return if (isNew && materialYouDefault) config.copy(style = config.style.withMaterialYouBackground()) else config
 }
 
 private suspend fun saveCountdownConfig(

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.atAGlanceWidget
 
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
@@ -222,7 +223,7 @@ class AtAGlanceWidget : GlanceAppWidget() {
                 // Day/night colors let the launcher switch the card with the system theme.
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                     GlanceModifier
-                        .background(DayNightColorProvider(day = dayColors.background, night = nightColors.background))
+                        .background(WidgetMaterialYou.backgroundProvider(config, dayColors.background, nightColors.background))
                         .cornerRadius(config.borderRadiusDp.dp)
                 // Corner radii need Android 12+ in Glance, so older versions draw the card as a bitmap.
                 else ->

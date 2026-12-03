@@ -204,9 +204,16 @@ internal fun customPaletteLabelRes(palette: AppTheme): Int =
         AppTheme.MONOCHROME -> R.string.settings_app_theme_monochrome
     }
 
+/** Palettes blended on a Colorful button until a palette is chosen. */
+private val COLORFUL_PREVIEW_PALETTES = listOf(AppTheme.ROSE, AppTheme.AMBER, AppTheme.FOREST, AppTheme.AURORA)
+
+/** A blend of several palettes, shown on a Colorful button until a palette is chosen. */
+internal fun colorfulPreviewColors(isDarkMode: Boolean): List<Color> =
+    COLORFUL_PREVIEW_PALETTES.map { AppThemeColors(theme = it, isDarkMode = isDarkMode).first() }
+
 /**
  * Preview gradient for the Default / Colorful theme tiles. The Colorful tile shows the chosen
- * palette, or the Default gradient until one is chosen (with a palette icon on top).
+ * palette, or a blend of palettes until one is chosen (with a palette icon on top).
  */
 internal fun themeOptionPreviewColors(
     isCustom: Boolean,
@@ -218,6 +225,7 @@ internal fun themeOptionPreviewColors(
     when {
         isCustom && selectedTheme != AppTheme.MONOCHROME ->
             AppThemeColors(theme = selectedTheme, isDarkMode = isDarkMode, intensity = intensity)
+        isCustom -> colorfulPreviewColors(isDarkMode)
         amoledPreviewActive -> listOf(Color.Black, Color.Black)
         else -> AppThemeColors(theme = AppTheme.MONOCHROME, isDarkMode = isDarkMode, intensity = intensity)
     }

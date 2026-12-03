@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.worldClockWidget
 
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
@@ -102,7 +103,7 @@ class WorldClockWidget : GlanceAppWidget() {
                 config.style.backgroundAlpha <= 0f -> GlanceModifier
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                     GlanceModifier
-                        .background(DayNightColorProvider(day = dayColors.background, night = nightColors.background))
+                        .background(WidgetMaterialYou.backgroundProvider(config.style, dayColors.background, nightColors.background))
                         .cornerRadius(config.style.borderRadiusDp.dp)
                 // Corner radii need Android 12+ in Glance, so older versions draw the card as a bitmap.
                 else ->

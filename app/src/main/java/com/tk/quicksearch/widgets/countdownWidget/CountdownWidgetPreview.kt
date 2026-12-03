@@ -40,7 +40,7 @@ fun CountdownWidgetPreview(
     wallpaperBitmap: ImageBitmap?,
 ) {
     val context = LocalContext.current
-    val colors = CountdownWidgetColors.forWidget(config, isSystemDark = isSystemInDarkTheme())
+    val colors = CountdownWidgetColors.forWidget(config, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
     val content = countdownContent(context, config)
 
     Box(

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.noteWidget
 
+import android.content.Context
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
@@ -9,6 +10,8 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.widgets.utils.TextIconColorOverride
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
 import com.tk.quicksearch.widgets.utils.WidgetTheme
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
+import com.tk.quicksearch.widgets.utils.usesMaterialYou
 import kotlin.math.floor
 
 /** Shared by the placed widget and the configure-screen preview so both render the same card. */
@@ -66,16 +69,20 @@ internal data class NoteWidgetColors(
 
         /**
          * Colors for [config]'s background and text choices while the system is in [isSystemDark]
-         * mode. Only the System background depends on the system mode. Automatic text
+         * mode. Only the System and Material You backgrounds depend on the system mode. Pass [context]
+         * for the real Material You color, as previews do; placed widgets draw it from a resource. Automatic text
          * ([TextIconColorOverride.THEME]) is white or black, whichever reads on the background.
          */
         fun forWidget(
             config: WidgetPreferences,
             isSystemDark: Boolean,
+            context: Context? = null,
         ): NoteWidgetColors {
-            val customBackground = config.backgroundColor?.let(::Color)
+            val materialYou = config.usesMaterialYou
+            val customBackground = if (materialYou) null else config.backgroundColor?.let(::Color)
             val isDark =
                 when {
+                    materialYou -> isSystemDark
                     customBackground != null -> customBackground.luminance() < 0.5f
                     config.theme == WidgetTheme.LIGHT -> false
                     config.theme == WidgetTheme.DARK -> true
@@ -88,7 +95,9 @@ internal data class NoteWidgetColors(
                     TextIconColorOverride.THEME -> if (isDark) AppColors.WidgetTextLight else AppColors.WidgetTextDark
                 }
             val background =
-                customBackground ?: if (isDark) AppColors.WidgetBackgroundDark else AppColors.WidgetBackgroundLight
+                customBackground
+                    ?: context?.takeIf { materialYou }?.let { WidgetMaterialYou.surface(it, isSystemDark) }
+                    ?: if (isDark) AppColors.WidgetBackgroundDark else AppColors.WidgetBackgroundLight
             return NoteWidgetColors(
                 background = background.copy(alpha = config.backgroundAlpha),
                 title = content,

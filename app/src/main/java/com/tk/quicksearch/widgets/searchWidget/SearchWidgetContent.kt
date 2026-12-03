@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.searchWidget
 
+import com.tk.quicksearch.widgets.utils.WidgetMaterialYou
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -613,19 +614,7 @@ internal fun deviceThemeBackgroundColorRes(backgroundAlpha: Float): Int {
     if (nearlyEqual(clampedAlpha, WidgetDefaults.BACKGROUND_ALPHA)) {
         return R.color.quick_search_widget_device_primary
     }
-    return when ((clampedAlpha * 10f).roundToInt()) {
-        0 -> R.color.quick_search_widget_device_primary_alpha_0
-        1 -> R.color.quick_search_widget_device_primary_alpha_10
-        2 -> R.color.quick_search_widget_device_primary_alpha_20
-        3 -> R.color.quick_search_widget_device_primary_alpha_30
-        4 -> R.color.quick_search_widget_device_primary_alpha_40
-        5 -> R.color.quick_search_widget_device_primary_alpha_50
-        6 -> R.color.quick_search_widget_device_primary_alpha_60
-        7 -> R.color.quick_search_widget_device_primary_alpha_70
-        8 -> R.color.quick_search_widget_device_primary_alpha_80
-        9 -> R.color.quick_search_widget_device_primary_alpha_90
-        else -> R.color.quick_search_widget_device_primary_alpha_100
-    }
+    return WidgetMaterialYou.surfaceColorRes(clampedAlpha)
 }
 
 internal fun Float.finiteOr(default: Float): Float = if (isFinite()) this else default

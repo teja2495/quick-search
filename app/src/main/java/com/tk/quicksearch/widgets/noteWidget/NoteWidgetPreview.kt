@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.noteWidget
 
+import androidx.compose.ui.platform.LocalContext
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -38,7 +39,7 @@ fun NoteWidgetPreview(
     wallpaperBitmap: ImageBitmap?,
 ) {
     val note = rememberWidgetNote(state.noteId)
-    val colors = NoteWidgetColors.forWidget(state, isSystemDark = isSystemInDarkTheme())
+    val colors = NoteWidgetColors.forWidget(state, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
     val fontScale = LocalDensity.current.fontScale
 
     Box(

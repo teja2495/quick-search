@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.mediaControlsWidget
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.media.MediaMetadata
@@ -69,7 +70,7 @@ fun MediaControlsWidgetPreview(
     wallpaperBitmap: ImageBitmap?,
 ) {
     val media = rememberLiveMediaControlsSnapshot()
-    val colors = state.mediaControlsColors()
+    val colors = state.mediaControlsColors(LocalContext.current, isSystemInDarkTheme())
     val shape = RoundedCornerShape(state.borderRadiusDp.dp)
 
     Box(

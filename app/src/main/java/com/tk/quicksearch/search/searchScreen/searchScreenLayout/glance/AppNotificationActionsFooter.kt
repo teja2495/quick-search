@@ -109,7 +109,10 @@ internal fun AppNotificationReplySheet(
         notification.actions.getOrNull(actionIndex)?.takeIf { it.reply != null }
             ?: opened.actions.getOrNull(actionIndex)
             ?: return
-    AppBottomSheet(onDismissRequest = onClose) { dismiss ->
+    // Focus (and the keyboard) waits for the sheet to settle: an inset that changes mid-animation
+    // can leave the sheet at its pre-keyboard height, with the reply box hidden under the keyboard.
+    var sheetSettled by remember { mutableStateOf(false) }
+    AppBottomSheet(onDismissRequest = onClose, onFullyExpanded = { sheetSettled = true }) { dismiss ->
         LaunchedEffect(live == null) { if (live == null) dismiss() }
         Column(
             modifier =
@@ -128,7 +131,12 @@ internal fun AppNotificationReplySheet(
                 )
             }
             QuotedNotificationCard(notification)
-            AppNotificationReplyComposer(notificationKey = key, action = action, onSent = dismiss)
+            AppNotificationReplyComposer(
+                notificationKey = key,
+                action = action,
+                onSent = dismiss,
+                requestFocus = sheetSettled,
+            )
         }
     }
 }
@@ -176,7 +184,8 @@ private fun QuotedNotificationCard(notification: AppNotification) {
 /**
  * The reply box: the app's suggested answers as pill buttons (sent on a tap), then, when the app
  * takes free text, a tonal accent box with a borderless field, one line tall until the reply
- * wraps, and a round filled send button at its bottom end. The field takes focus, and the keyboard, when it opens. [onSent]
+ * wraps, and a round filled send button at its bottom end. The field takes focus, and the keyboard, once
+ * [requestFocus] is true. [onSent]
  * runs once the app has taken the reply.
  */
 @Composable
@@ -185,6 +194,7 @@ internal fun AppNotificationReplyComposer(
     action: AppNotificationAction,
     onSent: () -> Unit,
     modifier: Modifier = Modifier,
+    requestFocus: Boolean = true,
 ) {
     val reply = action.reply ?: return
     val context = LocalContext.current
@@ -270,7 +280,7 @@ internal fun AppNotificationReplyComposer(
                     Icon(imageVector = MaterialSymbols.ArrowUpward, contentDescription = sendLabel)
                 }
             }
-            LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
+            LaunchedEffect(requestFocus) { if (requestFocus) runCatching { focusRequester.requestFocus() } }
         }
     }
 }

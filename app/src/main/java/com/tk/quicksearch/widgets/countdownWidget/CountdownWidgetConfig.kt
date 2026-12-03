@@ -38,7 +38,7 @@ enum class CountdownFormat(
     PROGRESS("progress"),
 }
 
-private object CountdownKeys {
+internal object CountdownKeys {
     val TARGET_EPOCH_DAY = longPreferencesKey("countdown_widget_target_epoch_day")
     val START_MILLIS = longPreferencesKey("countdown_widget_start_millis")
     val FORMAT = stringPreferencesKey("countdown_widget_format")
@@ -127,8 +127,9 @@ internal data class CountdownWidgetColors(
         fun forWidget(
             config: CountdownWidgetConfig,
             isSystemDark: Boolean,
+            context: Context? = null,
         ): CountdownWidgetColors {
-            val base = NoteWidgetColors.forWidget(config.style, isSystemDark)
+            val base = NoteWidgetColors.forWidget(config.style, isSystemDark, context)
             val text = config.style.customTextIconColor?.let(::Color) ?: base.title
             return CountdownWidgetColors(
                 background = base.background,

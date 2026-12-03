@@ -13,7 +13,7 @@ import com.tk.quicksearch.shared.ui.theme.LightWallpaperSearchResultCardAlpha
 import com.tk.quicksearch.shared.ui.theme.SearchColorTheme
 import com.tk.quicksearch.shared.ui.theme.ThemeColorRegistry
 
-private const val NEUTRAL_APP_THEME_INTENSITY = 0.5f
+internal const val NEUTRAL_APP_THEME_INTENSITY = 0.5f
 private const val MAX_APP_THEME_TONE_SHIFT = 0.38f
 
 internal fun isAmoledSurfaceTheme(

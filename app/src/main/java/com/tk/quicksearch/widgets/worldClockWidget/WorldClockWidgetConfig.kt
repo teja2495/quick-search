@@ -22,7 +22,7 @@ data class WorldClockLocation(
     val label: String = "",
 ) : Parcelable
 
-private object WorldClockKeys {
+internal object WorldClockKeys {
     val LOCATIONS = stringPreferencesKey("world_clock_widget_locations")
     val TEXT_SIZE = floatPreferencesKey("world_clock_widget_text_size")
     val TAP_ACTION = stringPreferencesKey("world_clock_widget_tap_action")
@@ -130,8 +130,9 @@ internal data class WorldClockWidgetColors(
         fun forWidget(
             config: WorldClockWidgetConfig,
             isSystemDark: Boolean,
+            context: Context? = null,
         ): WorldClockWidgetColors {
-            val base = NoteWidgetColors.forWidget(config.style, isSystemDark)
+            val base = NoteWidgetColors.forWidget(config.style, isSystemDark, context)
             val text = config.style.customTextIconColor?.let(::Color) ?: base.title
             return WorldClockWidgetColors(
                 background = base.background,

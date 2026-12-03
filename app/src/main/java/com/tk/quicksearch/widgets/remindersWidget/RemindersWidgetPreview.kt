@@ -64,7 +64,7 @@ fun RemindersWidgetPreview(
             }
     }
     val style = config.style
-    val colors = NoteWidgetColors.forWidget(style, isSystemDark = isSystemInDarkTheme())
+    val colors = NoteWidgetColors.forWidget(style, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
     // Launchers draw the widget at the system font scale only, so the preview drops the app's multiplier.
     val density = LocalDensity.current
     val widgetDensity = Density(density.density, LocalConfiguration.current.fontScale)

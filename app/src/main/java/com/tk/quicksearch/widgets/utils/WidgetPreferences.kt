@@ -482,19 +482,12 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
                 micAction = OFF,
                 customButtons = normalized.customButtons.filterNotNull(),
             )
-        // Only the background (light, dark or a custom color), text and icon color (white, black
-        // or a custom color), corner radius and background transparency are configurable.
+        // Only the background (light, dark, system, Material You, a palette or a custom color), text and
+        // icon color (automatic, white, black or a custom color), corner radius and background
+        // transparency are configurable.
         WidgetVariant.MEDIA_CONTROLS ->
             normalized.copy(
-                theme = if (normalized.theme == WidgetTheme.LIGHT) WidgetTheme.LIGHT else WidgetTheme.DARK,
-                useDeviceThemeBackground = false,
                 useHomeScreenAppearance = false,
-                textIconColorOverride =
-                    if (normalized.textIconColorOverride == TextIconColorOverride.BLACK) {
-                        TextIconColorOverride.BLACK
-                    } else {
-                        TextIconColorOverride.WHITE
-                    },
                 borderWidthDp = 0f,
                 showLabel = false,
                 searchIconDisplay = SearchIconDisplay.OFF,
@@ -503,14 +496,13 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
                 internalVerticalPaddingDp = 0f,
                 customButtons = emptyList(),
             )
-        // The note, background (system, light, dark or a custom color), text color (automatic,
+        // The note, background (system, light, dark, Material You, a palette or a custom color), text color (automatic,
         // white or black), corner radius and background transparency are configurable. At a
         // Glance offers the same, without a note.
         WidgetVariant.NOTE,
         WidgetVariant.AT_A_GLANCE,
         ->
             normalized.copy(
-                useDeviceThemeBackground = false,
                 useHomeScreenAppearance = false,
                 customTextIconColor = null,
                 borderWidthDp = 0f,

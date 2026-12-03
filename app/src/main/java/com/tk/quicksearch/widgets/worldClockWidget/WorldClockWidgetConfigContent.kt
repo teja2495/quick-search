@@ -1,5 +1,7 @@
 package com.tk.quicksearch.widgets.worldClockWidget
 
+import com.tk.quicksearch.shared.ui.theme.LocalDeviceDynamicColorsActive
+import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.content.Context
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,11 +36,12 @@ fun WorldClockWidgetConfigContent(
     onCancel: () -> Unit,
 ) {
     val context = LocalContext.current
+    val materialYouDefault = LocalDeviceDynamicColorsActive.current
     var config by rememberSaveable { mutableStateOf<WorldClockWidgetConfig?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(appWidgetId) {
-        if (config == null) config = loadWorldClockConfig(context, appWidgetId)
+        if (config == null) config = loadWorldClockConfig(context, appWidgetId, materialYouDefault)
     }
 
     val loaded = config
@@ -69,12 +72,17 @@ private suspend fun glanceIdFor(
     appWidgetId: Int,
 ): GlanceId? = runCatching { GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId) }.getOrNull()
 
+/** A new widget starts on the Device background while the app uses Material You ([materialYouDefault]). */
 private suspend fun loadWorldClockConfig(
     context: Context,
     appWidgetId: Int,
+    materialYouDefault: Boolean,
 ): WorldClockWidgetConfig {
-    val glanceId = glanceIdFor(context, appWidgetId) ?: return WorldClockWidgetConfig()
-    return getAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId).toWorldClockWidgetConfig(context)
+    val glanceId = glanceIdFor(context, appWidgetId)
+    val prefs = glanceId?.let { getAppWidgetState(context, PreferencesGlanceStateDefinition, it) }
+    val config = prefs?.toWorldClockWidgetConfig(context) ?: WorldClockWidgetConfig()
+    val isNew = prefs == null || prefs[WorldClockKeys.LOCATIONS] == null
+    return if (isNew && materialYouDefault) config.copy(style = config.style.withMaterialYouBackground()) else config
 }
 
 private suspend fun saveWorldClockConfig(

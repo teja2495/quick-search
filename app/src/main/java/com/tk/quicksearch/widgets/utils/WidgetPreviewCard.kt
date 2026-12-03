@@ -20,8 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -452,11 +450,16 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
     val customBackgroundColor = state.backgroundColor?.let(::Color)
     val deviceThemeBackgroundColor =
         if (state.useDeviceThemeBackground && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (isSystemInDarkTheme) {
-                dynamicDarkColorScheme(context).primary
-            } else {
-                dynamicLightColorScheme(context).primary
-            }
+            // Matches res/color*-v31/quick_search_widget_device_primary: Material surface tones.
+            Color(
+                context.getColor(
+                    if (isSystemInDarkTheme) {
+                        android.R.color.system_neutral2_800
+                    } else {
+                        android.R.color.system_neutral2_100
+                    },
+                ),
+            )
         } else {
             null
         }

@@ -47,7 +47,6 @@ import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetToggleSect
 @Composable
 fun WidgetConfigScreen(
     state: WidgetPreferences,
-    showDeviceThemeOption: Boolean = false,
     isLoaded: Boolean,
     isSaveEnabled: Boolean = isLoaded,
     showNotificationAccessBanner: Boolean = false,
@@ -200,7 +199,6 @@ fun WidgetConfigScreen(
                 } else {
                     WidgetThemeSection(
                         state = constrainedState,
-                        showDeviceThemeOption = showDeviceThemeOption,
                         onStateChange = onConstrainedStateChange,
                     )
                 }
