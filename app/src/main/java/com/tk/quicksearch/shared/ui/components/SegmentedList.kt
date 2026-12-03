@@ -299,6 +299,8 @@ fun SegmentedToggleTile(
     index: Int,
     count: Int,
     enabled: Boolean = true,
+    /** Extra content under the title, such as an alias pill. */
+    supportingContent: (@Composable () -> Unit)? = null,
     expandedContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val view = LocalView.current
@@ -331,6 +333,7 @@ fun SegmentedToggleTile(
                 trailing = {
                     AppSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
                 },
+                supportingContent = supportingContent,
             )
             if (expandedContent != null) {
                 AnimatedVisibility(

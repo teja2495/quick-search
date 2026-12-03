@@ -4,6 +4,7 @@ import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -86,6 +87,11 @@ class AliasHandler(
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
         val SEARCH_SECTION_ALIAS_IDS = SearchSectionRegistry.searchSectionAliasIds
+
+        // File types the Files alias filter chips offer; each alias opens Files with that chip selected.
+        val FILE_TYPE_ALIAS_IDS: Map<FileType, String> =
+            listOf(FileType.DOCUMENTS, FileType.PICTURES, FileType.VIDEOS, FileType.AUDIO, FileType.APKS)
+                .associateWith { "file_type_${it.name.lowercase()}" }
     }
 
     // Written from IO (startup load, setAlias) and read on Main per keystroke. Each map is
@@ -168,7 +174,7 @@ class AliasHandler(
         loadCustomToolAliases()
         loadTaskerIntentAliases()
 
-        SEARCH_SECTION_ALIAS_IDS.forEach { sectionAliasId ->
+        (SEARCH_SECTION_ALIAS_IDS + FILE_TYPE_ALIAS_IDS.values).forEach { sectionAliasId ->
             val aliasCode = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
             aliasCodes =
                 aliasCodes.toMutableMap().apply {
@@ -281,7 +287,8 @@ class AliasHandler(
             val normalizedCode = normalizeShortcutCodeInput(code)
             val engineTarget = (target as? SearchTarget.Engine)?.engine
                 ?: SearchEngine.values().firstOrNull { it.name == targetId }
-            val isSearchSectionAlias = targetId in SEARCH_SECTION_ALIAS_IDS
+            val isSearchSectionAlias =
+                targetId in SEARCH_SECTION_ALIAS_IDS || targetId in FILE_TYPE_ALIAS_IDS.values
 
             if (normalizedCode.isEmpty()) {
                 if (engineTarget != null) {
@@ -514,6 +521,12 @@ class AliasHandler(
                 codes = codes,
                 enabled = enabled,
             )
+        }
+        FILE_TYPE_ALIAS_IDS.forEach { (fileType, aliasId) ->
+            if (enabled[aliasId] != true) return@forEach
+            splitAliasCodes(codes[aliasId].orEmpty()).forEach {
+                aliases[it] = AliasTarget.Section(SearchSection.FILES, fileType)
+            }
         }
     }
 

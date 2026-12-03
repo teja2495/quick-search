@@ -112,6 +112,8 @@ internal fun ColumnScope.SettingsNestedDetailBody(
                 },
                 folderWhitelistPatterns = state.folderWhitelistPatterns,
                 onSetFolderWhitelistPatterns = callbacks.onSetFolderWhitelistPatterns,
+                aliasCodes = state.shortcutCodes,
+                onSetAlias = callbacks.onSetSearchSectionAlias,
                 folderBlacklistPatterns = state.folderBlacklistPatterns,
                 onSetFolderBlacklistPatterns = callbacks.onSetFolderBlacklistPatterns,
                 excludedExtensions = state.excludedFileExtensions,

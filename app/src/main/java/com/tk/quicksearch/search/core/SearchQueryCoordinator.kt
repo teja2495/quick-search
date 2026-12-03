@@ -37,6 +37,7 @@ internal class SearchQueryCoordinator(
     private val loadAppShortcuts: () -> Unit,
     private val refreshRecentItems: () -> Unit,
     private val refreshAliasRecentItems: (SearchSection?) -> Unit,
+    private val setAliasFileTypeFilter: (com.tk.quicksearch.search.models.FileType?) -> Unit,
 ) {
     private val appSearchRunner =
         LatestSearchJobRunner<List<com.tk.quicksearch.search.models.AppInfo>>(
@@ -219,11 +220,8 @@ internal class SearchQueryCoordinator(
                 }
 
                 is AliasTarget.Section -> {
-                    setDetectedAliasMode(
-                        shortcutTarget = null,
-                        section = aliasTarget.section,
-                        toolMode = null,
-                    )
+                    setDetectedAliasMode(shortcutTarget = null, section = aliasTarget.section, toolMode = null)
+                    aliasTarget.fileType?.let(setAliasFileTypeFilter)
                 }
 
                 is AliasTarget.Feature -> {

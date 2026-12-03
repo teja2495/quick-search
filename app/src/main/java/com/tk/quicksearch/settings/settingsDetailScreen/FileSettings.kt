@@ -21,12 +21,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.settings.shared.*
+import com.tk.quicksearch.searchEngines.AliasHandler
+import com.tk.quicksearch.settings.searchEngineSettings.AliasCodeDisplay
+import com.tk.quicksearch.settings.searchEngineSettings.AliasDisplayType
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -37,6 +41,17 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
+
+// The pill keeps a 48dp touch target around its 32dp chip; let the invisible insets overlap the
+// row's padding so the visible chip sits right under the title without extra height.
+private val AliasPillTouchInset = (DesignTokens.MinTouchTarget - DesignTokens.ButtonHeightExtraSmall) / 2
+
+private fun Modifier.trimAliasPillTouchInsets(): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val inset = AliasPillTouchInset.roundToPx()
+        layout(placeable.width, (placeable.height - inset * 2).coerceAtLeast(0)) { placeable.place(0, -inset) }
+    }
 
 private val multiSlashRegex = "/+".toRegex()
 
@@ -130,6 +145,8 @@ fun FileTypesSection(
     onSetFolderBlacklistPatterns: (Set<String>) -> Unit,
     excludedExtensions: Set<String>,
     onRemoveExcludedExtension: (String) -> Unit,
+    aliasCodes: Map<String, String>,
+    onSetAlias: (aliasId: String, code: String) -> Unit,
     showTitle: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
@@ -168,13 +185,32 @@ fun FileTypesSection(
             count = count,
         )
         orderedFileTypes.forEachIndexed { index, fileType ->
+            val name = getFileTypeDisplayName(fileType)
+            val aliasId = AliasHandler.FILE_TYPE_ALIAS_IDS[fileType]
             SegmentedToggleTile(
-                title = getFileTypeDisplayName(fileType),
+                title = name,
                 checked = fileType in enabledFileTypes,
                 onCheckedChange = { onToggleFileType(fileType, it) },
                 icon = getFileTypeIcon(fileType),
                 index = index + 1,
                 count = count,
+                supportingContent =
+                    aliasId?.let {
+                        {
+                            AliasCodeDisplay(
+                                shortcutCode = aliasCodes[aliasId].orEmpty(),
+                                isEnabled = true,
+                                onCodeChange = { code -> onSetAlias(aliasId, code) },
+                                engineName = name,
+                                existingShortcuts = aliasCodes,
+                                currentShortcutId = aliasId,
+                                validateCode = { input -> input.isNotBlank() },
+                                conflictErrorMessage = stringResource(R.string.dialog_edit_alias_error_prefix),
+                                aliasDisplayType = AliasDisplayType.SEARCH_TYPE,
+                                modifier = Modifier.trimAliasPillTouchInsets(),
+                            )
+                        }
+                    },
             )
         }
         SegmentedToggleTile(
