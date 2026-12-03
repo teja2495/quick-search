@@ -5,6 +5,7 @@ import android.util.Log
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
 import com.tk.quicksearch.tools.aiSearch.LegacyPersonalContext
+import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
 
 /** Provider selection and built-in provider settings, keyed by stable provider ID. */
 class LlmPreferences(
@@ -102,5 +103,23 @@ class LlmPreferences(
         if (definition.supportsThinkingRequest) {
             prefs.edit().putBoolean(definition.thinkingPreference, value).apply()
         }
+    }
+
+    /** Models last checked in the multi-model picker, in the order they were saved. */
+    fun getMultiModelSelections(): List<LlmModelSelection> =
+        prefs.getString(KEY_MULTI_MODEL_SELECTIONS, null)
+            ?.lineSequence()
+            ?.mapNotNull(LlmModelSelection::decode)
+            ?.distinct()
+            ?.toList()
+            .orEmpty()
+
+    fun setMultiModelSelections(selections: List<LlmModelSelection>) {
+        val encoded = selections.distinct().joinToString("\n") { it.encode() }
+        prefs.edit().putString(KEY_MULTI_MODEL_SELECTIONS, encoded.takeIf { it.isNotEmpty() }).apply()
+    }
+
+    private companion object {
+        const val KEY_MULTI_MODEL_SELECTIONS = "ai_search_multi_model_selections"
     }
 }

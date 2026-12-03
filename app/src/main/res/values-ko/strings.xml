@@ -236,6 +236,8 @@
     <string name="dialog_edit_amazon_domain_message">거주 국가에 맞는 Amazon 도메인으로 변경하세요.</string>
     <string name="dialog_edit_amazon_domain_title">Amazon 도메인 편집</string>
     <string name="dialog_gemini_model_picker_title">모델 선택</string>
+    <string name="ai_search_multi_model_action">여러 모델로 검색</string>
+    <string name="ai_search_multi_model_search">검색</string>
     <string name="dialog_nickname_message">‘%1$s’의 별명을 입력하세요. 여러 개는 쉼표로 구분합니다. 입력한 별명으로 이 항목을 검색할 수 있습니다.</string>
     <string name="dialog_ok">계속</string>
     <string name="dialog_okay">확인</string>

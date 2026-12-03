@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.searchEngines.getDisplayName
 import com.tk.quicksearch.searchEngines.shared.IconRenderStyle
 import com.tk.quicksearch.searchEngines.shared.SearchTargetIcon
@@ -55,6 +57,7 @@ fun SearchEngineIconItem(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
+    val longPress = searchTargetLongPress(engine, onSearchEngineLongPress)
     val compactVisualIconSize = (iconSize - 2.dp).coerceAtLeast(18.dp)
     val isLightMode = !LocalAppIsDarkTheme.current
     val iconShadowModifier = if (isLightMode) {
@@ -76,7 +79,7 @@ fun SearchEngineIconItem(
     AppPlainTooltip(
         text = engine.getDisplayName(),
         modifier = modifier,
-        preserveLongPress = onSearchEngineLongPress != null,
+        preserveLongPress = longPress != null,
     ) {
         Box(
             modifier =
@@ -136,8 +139,8 @@ fun SearchEngineIconItem(
                             hapticConfirm(view)()
                             onSearchEngineClick(query(), engine)
                         },
-                        onLongClickLabel = stringResource(R.string.customize_search_engines),
-                        onLongClick = onSearchEngineLongPress,
+                        onLongClickLabel = searchTargetLongPressLabel(engine),
+                        onLongClick = longPress,
                     ),
             contentAlignment = Alignment.Center,
         ) {

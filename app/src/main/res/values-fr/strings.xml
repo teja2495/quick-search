@@ -240,6 +240,8 @@
 <string name="dialog_edit_amazon_domain_message">Mettez à jour le domaine Amazon pour votre pays.</string>
 <string name="dialog_edit_amazon_domain_title">Modifier le domaine Amazon</string>
 <string name="dialog_gemini_model_picker_title">Sélectionner le modèle</string>
+<string name="ai_search_multi_model_action">Rechercher avec plusieurs modèles</string>
+<string name="ai_search_multi_model_search">Rechercher</string>
 <string name="dialog_nickname_message">Saisissez un ou plusieurs surnoms pour « %1$s », séparés par des virgules. Vous pourrez le rechercher en utilisant n\'importe lequel d\'entre eux.</string>
 <string name="dialog_ok">Continuer</string>
 <string name="dialog_okay">D\'accord</string>

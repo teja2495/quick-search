@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.searchEngines.getDisplayName
@@ -142,6 +144,7 @@ private fun EvenlySpacedEngineItem(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
+    val longPress = searchTargetLongPress(engine, onSearchEngineLongPress)
     val highlightBackgroundColor = AppColors.InlineEngineHighlightBackground
     val highlightBorderColor = AppColors.InlineEngineHighlightBorder
     Row(
@@ -181,8 +184,8 @@ private fun EvenlySpacedEngineItem(
                         hapticConfirm(view)()
                         onSearchEngineClick(query(), engine)
                     },
-                    onLongClickLabel = stringResource(R.string.customize_search_engines),
-                    onLongClick = onSearchEngineLongPress,
+                    onLongClickLabel = searchTargetLongPressLabel(engine),
+                    onLongClick = longPress,
                 ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,

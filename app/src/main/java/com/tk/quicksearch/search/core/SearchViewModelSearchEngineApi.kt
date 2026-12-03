@@ -1,7 +1,10 @@
 package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
+import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 internal interface SearchViewModelSearchEngineApi {
     val searchEngineApiDelegate: SearchViewModelSearchEngineApiDelegate
@@ -35,6 +38,12 @@ internal interface SearchViewModelSearchEngineApi {
 
 
     fun requestAiSearch(query: String) = searchEngineApiDelegate.requestAiSearch(query)
+
+    /** Reads the models last checked in the multi-model picker. Call off Main. */
+    fun getMultiModelSelections(): List<LlmModelSelection> = searchEngineApiDelegate.getMultiModelSelections()
+
+    fun requestMultiModelAiSearch(query: String, selections: List<LlmModelSelection>) =
+        searchEngineApiDelegate.requestMultiModelAiSearch(query, selections)
 
     fun getEnabledSearchTargets(): List<SearchTarget> = searchEngineApiDelegate.getEnabledSearchTargets()
 
@@ -121,6 +130,15 @@ class SearchViewModelSearchEngineApiDelegate internal constructor(
     }
 
     fun requestAiSearch(query: String) = aiSearchHandler().requestAiSearch(query)
+
+    fun getMultiModelSelections(): List<LlmModelSelection> = userPreferences.getMultiModelSelections()
+
+    /** Remembers [selections] for next time, then asks all of them [query] at once. */
+    fun requestMultiModelAiSearch(query: String, selections: List<LlmModelSelection>) {
+        if (selections.isEmpty()) return
+        scope.launch(Dispatchers.IO) { userPreferences.setMultiModelSelections(selections) }
+        aiSearchHandler().requestMultiModelAiSearch(query, selections)
+    }
 
     fun getEnabledSearchTargets(): List<SearchTarget> = searchEngineManager().getEnabledSearchTargets()
 

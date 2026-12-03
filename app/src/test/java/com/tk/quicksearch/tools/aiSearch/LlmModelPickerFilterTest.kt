@@ -49,7 +49,7 @@ class LlmModelPickerFilterTest {
     }
 
     @Test
-    fun geminiKeepsLatestOfHydrogenCarbonArgonNeon() {
+    fun geminiKeepsLatestOfHydrogenCarbonNeonButNotArgon() {
         val catalog =
             models(
                 "gemini-flash-latest",
@@ -67,7 +67,6 @@ class LlmModelPickerFilterTest {
                 "gemini-flash-latest",
                 "gemini-3.5-hydrogen",
                 "gemini-3-carbon-preview",
-                "gemini-3.1-argon",
                 "gemini-3.1-neon-preview",
             ),
             GeminiModelCatalog.pickerModels(catalog).ids(),

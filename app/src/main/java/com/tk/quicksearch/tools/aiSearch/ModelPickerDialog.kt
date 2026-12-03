@@ -58,48 +58,19 @@ fun ModelPickerDialog(
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
     val pickerOptions =
         remember(models, modelsByProvider, configuredProviderIds, selectedProviderId) {
-            val configured = configuredProviderIds.takeIf { it.isNotEmpty() } ?: setOf(selectedProviderId)
-            configured
-                .flatMap { providerId ->
-                    val providerModels =
-                        modelsByProvider[providerId]
-                            ?: if (providerId == selectedProviderId) models else emptyList()
-                    providerModels.map { model ->
-                        LlmModelPickerOption(providerId = providerId, model = model)
-                    }
-                }
-                .distinctBy { it.providerId.storageValue + ":" + it.model.id }
-                .sortedWith(
-                    compareBy<LlmModelPickerOption> { providerSortOrder(it.providerId) }
-                        .thenBy { it.model.displayName.lowercase() },
-                )
+            buildModelPickerOptions(selectedProviderId, models, modelsByProvider, configuredProviderIds)
         }
     // Without a query, show only each provider's latest models (plus the selection); search covers all.
     val featuredOptions =
         remember(pickerOptions, selectedProviderId, selectedModelId) {
-            val featuredIds =
-                pickerOptions
-                    .groupBy { it.providerId }
-                    .flatMap { (providerId, options) ->
-                        featuredModels(providerId, options.map { it.model }).map { providerId to it.id }
-                    }.toSet()
-            pickerOptions.filter { option ->
-                (option.providerId to option.model.id) in featuredIds ||
-                    (option.providerId == selectedProviderId && option.model.id == selectedModelId)
+            featuredModelPickerOptions(pickerOptions) { option ->
+                option.providerId == selectedProviderId && option.model.id == selectedModelId
             }
         }
     val hasHiddenModels = featuredOptions.size < pickerOptions.size
     val filteredOptions =
         remember(pickerOptions, featuredOptions, searchQuery) {
-            val query = searchQuery.text.trim().lowercase()
-            if (query.isEmpty()) {
-                featuredOptions
-            } else {
-                pickerOptions.filter { option ->
-                    modelSearchText(option.model).contains(query) ||
-                        providerSearchName(option.providerId).lowercase().contains(query)
-                }
-            }
+            filterModelPickerOptions(pickerOptions, featuredOptions, searchQuery.text)
         }
     val showProviderLabels = configuredProviderIds.size > 1
 
@@ -191,6 +162,58 @@ fun ModelPickerDialog(
                 }
             }
         }
+    }
+}
+
+/** Every model of the configured providers, sorted by provider, then name. */
+internal fun buildModelPickerOptions(
+    selectedProviderId: AiSearchLlmProviderId,
+    models: List<LlmTextModel>,
+    modelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>>,
+    configuredProviderIds: Set<AiSearchLlmProviderId>,
+): List<LlmModelPickerOption> {
+    val configured = configuredProviderIds.takeIf { it.isNotEmpty() } ?: setOf(selectedProviderId)
+    return configured
+        .flatMap { providerId ->
+            val providerModels =
+                modelsByProvider[providerId]
+                    ?: if (providerId == selectedProviderId) models else emptyList()
+            providerModels.map { model ->
+                LlmModelPickerOption(providerId = providerId, model = model)
+            }
+        }
+        .distinctBy { it.providerId.storageValue + ":" + it.model.id }
+        .sortedWith(
+            compareBy<LlmModelPickerOption> { providerSortOrder(it.providerId) }
+                .thenBy { it.model.displayName.lowercase() },
+        )
+}
+
+/** Each provider's latest models, plus any option [keep] accepts (such as the selection). */
+internal fun featuredModelPickerOptions(
+    options: List<LlmModelPickerOption>,
+    keep: (LlmModelPickerOption) -> Boolean,
+): List<LlmModelPickerOption> {
+    val featuredIds =
+        options
+            .groupBy { it.providerId }
+            .flatMap { (providerId, providerOptions) ->
+                featuredModels(providerId, providerOptions.map { it.model }).map { providerId to it.id }
+            }.toSet()
+    return options.filter { option -> (option.providerId to option.model.id) in featuredIds || keep(option) }
+}
+
+/** [featured] with no query; otherwise every option whose model or provider matches [query]. */
+internal fun filterModelPickerOptions(
+    options: List<LlmModelPickerOption>,
+    featured: List<LlmModelPickerOption>,
+    query: String,
+): List<LlmModelPickerOption> {
+    val normalized = query.trim().lowercase()
+    if (normalized.isEmpty()) return featured
+    return options.filter { option ->
+        modelSearchText(option.model).contains(normalized) ||
+            providerSearchName(option.providerId).lowercase().contains(normalized)
     }
 }
 

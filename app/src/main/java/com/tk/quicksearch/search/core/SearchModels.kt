@@ -10,6 +10,7 @@ import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.models.ContactInfo
+import com.tk.quicksearch.tools.aiSearch.AiModelAnswerPage
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.models.ReminderInfo
@@ -225,6 +226,8 @@ data class AiSearchState(
         val isQuickSearchHelp: Boolean = false,
         /** False for setup errors (missing key or model) where retrying the request can't help. */
         val canRetry: Boolean = true,
+        /** One page per model when the question was sent to several models at once; empty otherwise. */
+        val modelPages: List<AiModelAnswerPage> = emptyList(),
 )
 
 data class CurrencyConverterState(

@@ -240,6 +240,8 @@
 <string name="dialog_edit_amazon_domain_message">Обновите домен Amazon для вашей страны.</string>
 <string name="dialog_edit_amazon_domain_title">Изменить домен Amazon</string>
 <string name="dialog_gemini_model_picker_title">Выберите модель</string>
+<string name="ai_search_multi_model_action">Искать с помощью нескольких моделей</string>
+<string name="ai_search_multi_model_search">Искать</string>
     <string name="dialog_nickname_message">Введите один или несколько псевдонимов для «%1$s», разделяя их запятыми. Вы сможете искать его по любому из них.</string>
 <string name="dialog_ok">Продолжить</string>
 <string name="dialog_okay">Окей</string>

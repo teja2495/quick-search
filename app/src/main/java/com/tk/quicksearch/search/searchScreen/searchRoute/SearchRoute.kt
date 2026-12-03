@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
+import com.tk.quicksearch.searchEngines.shared.LocalAiSearchMultiModelLauncher
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -360,6 +361,7 @@ fun SearchRoute(
     }
 
     val openPopupTracker = rememberSearchSurfacePopupTracker()
+    val multiModelPicker = rememberMultiModelPickerState()
     Box(modifier = containerModifier) {
         CompositionLocalProvider(
             LocalHomeHorizontalSwipeHandler provides handleHomeHorizontalSwipe,
@@ -373,6 +375,7 @@ fun SearchRoute(
             LocalShowUndoSnackbar provides undoActions.showUndoSnackbarWithIcon,
             LocalUndoSnackbarAnchor provides undoActions.snackbarAnchor,
             LocalOpenPopupTracker provides openPopupTracker,
+            LocalAiSearchMultiModelLauncher provides multiModelPicker.open.takeIf { uiState.query.isNotBlank() },
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
             SearchScreenComposable(
@@ -772,6 +775,8 @@ fun SearchRoute(
                 com.tk.quicksearch.search.core.intentHelpers.FileIntents.shareFile(context, file)
             },
             appSettingActions = settingActions,
-        ) }
+        )
+            MultiModelPickerHost(multiModelPicker, viewModel, uiState)
+        }
     }
 }

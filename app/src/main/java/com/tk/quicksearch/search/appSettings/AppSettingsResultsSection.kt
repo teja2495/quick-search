@@ -343,6 +343,8 @@ internal fun AppSettingResultRow(
                 NotificationBadgeStyleInlineChoice()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.CIRCULAR_APP_ICONS) {
                 AppIconCornerInlineSlider()
+            } else if (checked && setting.id == BooleanSettings.COMPACT_PINNED_CONTACTS.setting.searchId) {
+                CompactPinnedContactLabelsInlineCheckbox()
             }
         }
 

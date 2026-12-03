@@ -56,6 +56,8 @@ internal fun GeminiResultCard(
         copyText: String? = null,
         toolAttribution: ToolAttribution? = null,
         footerText: String? = null,
+        /** Pinned to the bottom of the card, just above the footer, however short the content. */
+        aboveFooter: (@Composable () -> Unit)? = null,
         content: @Composable () -> Unit,
 ) {
     ColumnWithContent(
@@ -70,6 +72,7 @@ internal fun GeminiResultCard(
             copyText = copyText,
             toolAttribution = toolAttribution,
             footerText = footerText,
+            aboveFooter = aboveFooter,
     )
 }
 
@@ -92,6 +95,7 @@ private fun ColumnWithContent(
         copyText: String?,
         toolAttribution: ToolAttribution?,
         footerText: String?,
+        aboveFooter: (@Composable () -> Unit)?,
 ) {
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current
@@ -124,6 +128,9 @@ private fun ColumnWithContent(
         if (toolAttribution != null || showAttribution || footerLabel != null || copyAnswer != null) {
             // Pins the footer to the card's bottom edge when the answer is shorter than the minimum height.
             Spacer(modifier = Modifier.weight(1f))
+            aboveFooter?.let { pinned ->
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { pinned() }
+            }
             InformationCardFooter(
                     source = {
                         if (toolAttribution != null) {

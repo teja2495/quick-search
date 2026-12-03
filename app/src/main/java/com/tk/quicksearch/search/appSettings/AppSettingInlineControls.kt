@@ -94,6 +94,8 @@ data class AppSettingInlineControls(
     val onAppSuggestionTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit = { _, _ -> },
     val showAllAppsButton: Boolean = false,
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
+    val compactPinnedContactLabels: Boolean = true,
+    val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
 )
 
 val LocalAppSettingInlineControls = compositionLocalOf { AppSettingInlineControls() }
@@ -308,6 +310,18 @@ internal fun AppIconCornerInlineSlider() {
     AppIconCornerSlider(
         onSetAppIconCornerPercent = controls.onAppIconCornerPercentChange,
         modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Show Labels, nested under the Compact Pinned Contacts row while it's on. */
+@Composable
+internal fun CompactPinnedContactLabelsInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    SettingsNestedCheckbox(
+        label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
+        checked = controls.compactPinnedContactLabels,
+        onCheckedChange = controls.onCompactPinnedContactLabelsChange,
+        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
     )
 }
 

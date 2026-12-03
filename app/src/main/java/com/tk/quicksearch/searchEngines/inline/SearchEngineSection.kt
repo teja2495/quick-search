@@ -54,6 +54,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.searchEngines.compact.SearchEngineCard
 import com.tk.quicksearch.searchEngines.extendToScreenEdges
@@ -290,6 +292,7 @@ private fun SearchEngineContent(
 ) {
     val view = LocalView.current
     val singleEngine = enabledEngines.singleOrNull()
+    val singleEngineLongPress = searchTargetLongPress(singleEngine, onSearchEngineLongPress)
     Row(
         modifier =
             Modifier
@@ -302,8 +305,8 @@ private fun SearchEngineContent(
                                 hapticConfirm(view)()
                                 onSearchEngineClick(query, singleEngine)
                             },
-                            onLongClickLabel = stringResource(R.string.customize_search_engines),
-                            onLongClick = onSearchEngineLongPress,
+                            onLongClickLabel = searchTargetLongPressLabel(singleEngine),
+                            onLongClick = singleEngineLongPress,
                         )
                     } else {
                         Modifier

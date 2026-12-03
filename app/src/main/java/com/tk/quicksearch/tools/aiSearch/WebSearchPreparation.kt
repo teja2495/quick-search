@@ -53,6 +53,7 @@ fun modelSupportsGrounding(
  * unchanged and the model's own web search is used when it is available and turned on.
  *
  * @param onTavilyFailure invoked when the Tavily call fails, so callers can surface a toast.
+ * @param tavilySearch runs the Tavily lookup; requests for the same question can share one.
  */
 suspend fun prepareWebSearch(
     userPreferences: UserAppPreferences,
@@ -61,6 +62,7 @@ suspend fun prepareWebSearch(
     nativeSearchSupported: Boolean,
     nativeSearchRequested: Boolean,
     onTavilyFailure: () -> Unit = {},
+    tavilySearch: (suspend () -> Result<List<TavilySearchResult>>)? = null,
 ): PreparedWebSearch {
     val (mode, tavilyApiKey) =
         withContext(Dispatchers.IO) {
@@ -76,8 +78,7 @@ suspend fun prepareWebSearch(
     if (!plan.useTavily || tavilyApiKey == null) {
         return PreparedWebSearch(prompt = prompt, useNativeSearch = plan.useNativeSearch)
     }
-    return TavilyClient(tavilyApiKey)
-        .search(searchQuery)
+    return (tavilySearch?.invoke() ?: TavilyClient(tavilyApiKey).search(searchQuery))
         .fold(
             onSuccess = { results ->
                 PreparedWebSearch(

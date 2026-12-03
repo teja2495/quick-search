@@ -4,6 +4,7 @@ import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
 import com.tk.quicksearch.settings.shared.applySettingsCommand
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.appSettings.AiModelInlineState
 import com.tk.quicksearch.search.appSettings.AppSettingInlineControls
 import com.tk.quicksearch.search.core.SearchUiState
@@ -76,5 +77,12 @@ internal fun appSettingInlineControls(
         showAllAppsButton = uiState.isAppSettingToggleEnabled(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON),
         onShowAllAppsButtonChange = { enabled ->
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
+        },
+        compactPinnedContactLabels =
+            uiState.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting),
+        onCompactPinnedContactLabelsChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting, enabled),
+            )
         },
     )

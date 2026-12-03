@@ -241,6 +241,8 @@
     <string name="dialog_edit_amazon_domain_message">قم بتحديث نطاق Amazon لبلدك.</string>
     <string name="dialog_edit_amazon_domain_title">تعديل نطاق Amazon</string>
     <string name="dialog_gemini_model_picker_title">اختر النموذج</string>
+    <string name="ai_search_multi_model_action">البحث باستخدام عدة نماذج</string>
+    <string name="ai_search_multi_model_search">ابحث</string>
     <string name="dialog_nickname_message">أدخل لقباً واحداً أو أكثر لـ "%1$s"، مفصولة بفواصل. ستتمكن من البحث عنه باستخدام أي منها.</string>
     <string name="dialog_ok">متابعة</string>
     <string name="dialog_okay">موافق</string>

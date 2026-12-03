@@ -241,6 +241,8 @@
     <string name="dialog_edit_amazon_domain_message">Zaktualizuj domenę Amazon dla swojego kraju.</string>
     <string name="dialog_edit_amazon_domain_title">Edytuj domenę Amazon</string>
     <string name="dialog_gemini_model_picker_title">Wybierz model</string>
+    <string name="ai_search_multi_model_action">Szukaj za pomocą wielu modeli</string>
+    <string name="ai_search_multi_model_search">Szukaj</string>
     <string name="dialog_nickname_message">Wpisz jeden lub więcej pseudonimów dla "%1$s", oddzielając je przecinkami. Będzie można wyszukiwać tę pozycję za pomocą dowolnego z nich.</string>
     <string name="dialog_ok">Dalej</string>
     <string name="dialog_okay">OK</string>

@@ -16,6 +16,7 @@ import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInpu
 import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
+import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
 import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
@@ -165,6 +166,11 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
             llmPreferences.setModel(providerId, modelId)
         }
     }
+
+    fun getMultiModelSelections(): List<LlmModelSelection> = llmPreferences.getMultiModelSelections()
+
+    fun setMultiModelSelections(selections: List<LlmModelSelection>) =
+        llmPreferences.setMultiModelSelections(selections)
 
     fun isLlmGroundingEnabled(providerId: AiSearchLlmProviderId): Boolean =
         if (providerId.isCustom) {

@@ -51,6 +51,15 @@ fun AiSearchResult(
         onEmailClick: (String) -> Unit = {},
 ) {
     if (aiSearchState.status == AiSearchStatus.Idle) return
+    if (aiSearchState.modelPages.isNotEmpty()) {
+        MultiModelAiSearchResult(
+            aiSearchState = aiSearchState,
+            showWallpaperBackground = showWallpaperBackground,
+            onPhoneNumberClick = onPhoneNumberClick,
+            onEmailClick = onEmailClick,
+        )
+        return
+    }
 
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current

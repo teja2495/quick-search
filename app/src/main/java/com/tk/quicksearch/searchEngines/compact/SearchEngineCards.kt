@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchTarget
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.searchEngines.getDisplayName
 import com.tk.quicksearch.searchEngines.getId
@@ -137,6 +139,7 @@ fun SearchEngineCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
+    val longPress = searchTargetLongPress(target, onLongClick)
     val targetName = target.getDisplayName()
     val actionLabelResId =
         if (isLikelyWebUrl(query)) {
@@ -160,8 +163,8 @@ fun SearchEngineCard(
                         hapticConfirm(view)()
                         onClick()
                     },
-                    onLongClickLabel = stringResource(R.string.customize_search_engines),
-                    onLongClick = onLongClick,
+                    onLongClickLabel = searchTargetLongPressLabel(target),
+                    onLongClick = longPress,
                 ),
         showWallpaperBackground = showWallpaperBackground,
         styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
@@ -226,6 +229,7 @@ private fun SearchTargetCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
+    val longPress = searchTargetLongPress(target, onLongClick)
     SearchResultCard(
         modifier =
             modifier
@@ -242,8 +246,8 @@ private fun SearchTargetCard(
                         hapticConfirm(view)()
                         onClick()
                     },
-                    onLongClickLabel = stringResource(R.string.customize_search_engines),
-                    onLongClick = onLongClick,
+                    onLongClickLabel = searchTargetLongPressLabel(target),
+                    onLongClick = longPress,
                 ),
         showWallpaperBackground = showWallpaperBackground,
         styleOverrides = SearchResultCardStyleOverrides(showBorder = false),

@@ -300,6 +300,29 @@ class AiSearchHandler(
         requestAiSearchInternal(query = query, isFollowUp = false)
     }
 
+    /** Sends [query] to every model in [selections] at once; each answer becomes a page of the card. */
+    fun requestMultiModelAiSearch(
+        query: String,
+        selections: List<LlmModelSelection>,
+    ) {
+        val trimmedQuery = query.trim()
+        if (trimmedQuery.isBlank()) {
+            showToastCallback(R.string.direct_search_enter_query)
+            return
+        }
+        if (selections.isEmpty()) return
+        clearAiSearchState()
+        aiSearchJob =
+            scope.launchMultiModelAiSearch(
+                context = context,
+                userPreferences = userPreferences,
+                state = _aiSearchState,
+                query = trimmedQuery,
+                selections = selections.take(MAX_MULTI_MODEL_SELECTIONS),
+                showToast = showToastCallback,
+            )
+    }
+
     /** Answers a `@help` question from the bundled feature docs, without web search. */
     fun requestQuickSearchHelp(query: String) {
         if (QuickSearchHelp.stripAlias(query).isEmpty()) {
