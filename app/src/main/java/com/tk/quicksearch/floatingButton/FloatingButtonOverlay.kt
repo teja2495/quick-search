@@ -52,6 +52,7 @@ class FloatingButtonOverlay(
     private var previewVisible = false
     private var appVisible = false
     private var screenReceiverRegistered = false
+    private val lockState = FloatingButtonLockState()
 
     // Held as a field: SharedPreferences keeps listeners only weakly.
     private val preferenceListener =
@@ -65,7 +66,10 @@ class FloatingButtonOverlay(
             override fun onReceive(
                 context: Context,
                 intent: Intent,
-            ) = refresh()
+            ) {
+                lockState.onScreenAction(intent.action)
+                refresh()
+            }
         }
 
     fun attach() {
@@ -138,13 +142,17 @@ class FloatingButtonOverlay(
             )
         } else {
             runCatching { service.unregisterReceiver(screenStateReceiver) }
+            lockState.reset()
         }
     }
 
     private fun isScreenLockedOrOff(): Boolean {
         val powerManager = service.getSystemService(PowerManager::class.java)
         val keyguardManager = service.getSystemService(KeyguardManager::class.java)
-        return powerManager?.isInteractive == false || keyguardManager?.isKeyguardLocked == true
+        return lockState.isLocked(
+            interactive = powerManager?.isInteractive != false,
+            keyguardLocked = keyguardManager?.isKeyguardLocked == true,
+        )
     }
 
     private fun touchSizePx(config: FloatingButtonConfig): Int =
