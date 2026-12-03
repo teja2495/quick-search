@@ -535,6 +535,17 @@ fun SearchResultsSettingsSection(
                     ),
                 )
             },
+            aliasSuffixEnabled = state.isAliasSuffixEnabled,
+            onAliasSuffixToggle = { enabled ->
+                callbacks.onApplySettingsCommand(
+                    SettingsCommand.Toggle(
+                        key = com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX,
+                        enabled = enabled,
+                    ),
+                )
+            },
+            aliasTriggerAfterSpaceEnabled = state.isAliasTriggerAfterSpaceEnabled,
+            onAliasTriggerAfterSpaceToggle = callbacks.onToggleAliasTriggerAfterSpaceEnabled,
             expanded = searchOptionsExpanded,
             onExpandedChange = { expanded ->
                 searchOptionsExpanded = expanded

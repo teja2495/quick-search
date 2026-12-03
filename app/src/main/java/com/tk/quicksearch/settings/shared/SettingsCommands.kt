@@ -128,7 +128,7 @@ internal fun SearchViewModel.applySettingsCommand(command: SettingsCommand) {
                 AppSettingsToggleKey.SEARCH_ENGINE_COMPACT_MODE ->
                     setSearchEngineCompactMode(command.enabled)
                 AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX ->
-                    setSearchEngineAliasSuffixEnabled(command.enabled)
+                    setAliasSuffixEnabled(command.enabled)
                 AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE ->
                     setAliasTriggerAfterSpaceEnabled(command.enabled)
                 AppSettingsToggleKey.APP_SUGGESTIONS -> setAppSuggestionsEnabled(command.enabled)
@@ -255,7 +255,7 @@ internal fun SearchUiState.isAppSettingToggleEnabled(toggleKey: AppSettingsToggl
         AppSettingsToggleKey.MIC_ICON -> searchBarStyle.showMicIcon
         AppSettingsToggleKey.APP_LABELS -> showAppLabels
         AppSettingsToggleKey.SEARCH_ENGINE_COMPACT_MODE -> isSearchEngineCompactMode
-        AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX -> isSearchEngineAliasSuffixEnabled
+        AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX -> isAliasSuffixEnabled
         AppSettingsToggleKey.ALIAS_TRIGGER_AFTER_SPACE -> isAliasTriggerAfterSpaceEnabled
         AppSettingsToggleKey.APP_SUGGESTIONS -> appSuggestionsEnabled
         AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON -> showAllAppsButton

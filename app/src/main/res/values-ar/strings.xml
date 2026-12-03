@@ -813,7 +813,7 @@
     <string name="settings_search_options_card_desc">اقتراحات التطبيقات، سجل البحث، إلخ.</string>
     <string name="settings_more_options_apps_card_desc">نقاط الإشعارات، قفل التطبيقات، إلخ.</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
-    <string name="settings_search_engine_options_card_desc">الاختصار بعد الاستعلام، فتح النتائج في، إلخ.</string>
+    <string name="settings_search_engine_options_card_desc">اختر مكان فتح نتائج البحث</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
     <string name="settings_cache_cleared_toast">تم مسح ذاكرة التخزين المؤقت. إعادة إنشاء فهرس التطبيق\u2026</string>
@@ -1094,7 +1094,10 @@
     <string name="settings_gemini_api_key_saving">جارٍ الحفظ…</string>
     <string name="settings_model_picker_search_hint">ابحث عن النماذج</string>
     <string name="settings_model_picker_more_models_hint">يتم عرض أحدث النماذج. ابحث للعثور على غيرها.</string>
-    <string name="settings_search_engine_alias_suffix_desc">تفعيل محرك البحث أيضاً عند إضافة الاسم المستعار في نهاية عبارة البحث.</string>
+    <string name="settings_search_engine_alias_suffix_desc">تفعيل الأسماء المستعارة أيضاً عند كتابتها في نهاية عبارة البحث</string>
+    <string name="settings_alias_suffix_space_required">يلزم وجود مسافة بعد الاسم المستعار</string>
+    <string name="dialog_alias_info_search_type_start_or_end">اكتب هذا الاسم المستعار في بداية البحث أو نهايته لتشغيل البحث في %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">اكتب هذا الاسم المستعار في بداية البحث أو نهايته للدخول في وضع %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">الاسم المستعار بعد عبارة البحث</string>
     <string name="settings_search_engine_options_title">خيارات محرك البحث</string>
     <string name="settings_search_options_title">خيارات البحث</string>

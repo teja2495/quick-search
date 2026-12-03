@@ -8,24 +8,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.ui.text.SpanStyle
-import com.tk.quicksearch.search.core.SearchTarget
-import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
 import java.util.Locale
 
 @Composable
 internal fun rememberAliasHighlightOutputTransformation(
-    enabledTargets: List<SearchTarget>,
     shortcutCodes: Map<String, String>,
     shortcutEnabled: Map<String, Boolean>,
     triggerWords: Collection<String>,
-    isSearchEngineAliasSuffixEnabled: Boolean,
+    isAliasSuffixEnabled: Boolean,
     highlightColor: Color,
 ): OutputTransformation {
-    val searchTargetIds =
-        remember(enabledTargets) {
-            enabledTargets.mapTo(mutableSetOf()) { it.getId() }
-        }
     val activeAliases =
         remember(shortcutCodes, shortcutEnabled, triggerWords) {
             buildSet {
@@ -40,23 +33,23 @@ internal fun rememberAliasHighlightOutputTransformation(
                     .forEach(::add)
             }.toList().sortedByDescending { it.length }
         }
-    val activeSearchTargetAliases =
-        remember(shortcutCodes, shortcutEnabled, searchTargetIds) {
+    // Every alias can also end the query; trigger words only work at the start.
+    val activeSuffixAliases =
+        remember(shortcutCodes, shortcutEnabled) {
             shortcutCodes.entries
                 .asSequence()
-                .filter { (id, _) -> id in searchTargetIds }
                 .filter { (id, code) -> code.isNotBlank() && (shortcutEnabled[id] != false) }
                 .flatMap { (_, code) -> splitAliasCodes(code) }
                 .toSet()
                 .toList()
                 .sortedByDescending { it.length }
         }
-    return remember(activeAliases, activeSearchTargetAliases, isSearchEngineAliasSuffixEnabled, highlightColor) {
+    return remember(activeAliases, activeSuffixAliases, isAliasSuffixEnabled, highlightColor) {
         AliasHighlightOutputTransformation(
             prefixAliases = activeAliases,
-            suffixAliases = activeSearchTargetAliases,
+            suffixAliases = activeSuffixAliases,
             highlightColor = highlightColor,
-            highlightSuffixAlias = isSearchEngineAliasSuffixEnabled,
+            highlightSuffixAlias = isAliasSuffixEnabled,
         )
     }
 }

@@ -94,7 +94,7 @@ class AppSettingsSearchHandler(
             userPreferences.isUnifiedPinnedItemsEnabled()
         }
         val hideAliasTriggerAfterSpace by lazy(LazyThreadSafetyMode.NONE) {
-            !userPreferences.isSearchEngineAliasSuffixEnabled()
+            !userPreferences.isAliasSuffixEnabled()
         }
         val hideTopMatchesOptions by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.isTopMatchesEnabled() }
         val hideAppSuggestionTabs by lazy(LazyThreadSafetyMode.NONE) {

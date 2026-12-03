@@ -59,7 +59,7 @@ fun AddEditAliasDialog(
     currentShortcutId: String? = null,
     onSave: (String) -> Unit,
     aliasInfoType: AliasInfoType = AliasInfoType.SEARCH_ENGINE,
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
+    isAliasSuffixEnabled: Boolean = true,
     aliasTargetName: String = "",
     dialogTitle: String? = null,
     validateCode: (String) -> Boolean = ::isValidGeneralAliasCode,
@@ -109,12 +109,16 @@ fun AddEditAliasDialog(
         infoText ?: when (aliasInfoType) {
             AliasInfoType.SEARCH_TYPE ->
                 stringResource(
-                    R.string.dialog_alias_info_search_type,
+                    if (isAliasSuffixEnabled) {
+                        R.string.dialog_alias_info_search_type_start_or_end
+                    } else {
+                        R.string.dialog_alias_info_search_type
+                    },
                     aliasTargetName,
                 )
             AliasInfoType.SEARCH_ENGINE ->
                 stringResource(
-                    if (isSearchEngineAliasSuffixEnabled) {
+                    if (isAliasSuffixEnabled) {
                         R.string.dialog_alias_info_search_engine
                     } else {
                         R.string.dialog_alias_info_search_engine_start_only
@@ -123,7 +127,11 @@ fun AddEditAliasDialog(
                 )
             AliasInfoType.TOOL ->
                 stringResource(
-                    R.string.dialog_alias_info_tool,
+                    if (isAliasSuffixEnabled) {
+                        R.string.dialog_alias_info_tool_start_or_end
+                    } else {
+                        R.string.dialog_alias_info_tool
+                    },
                     aliasTargetName,
                 )
         }

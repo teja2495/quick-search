@@ -767,7 +767,7 @@
     <string name="settings_search_options_card_desc">Saran aplikasi, riwayat pencarian, dll.</string>
     <string name="settings_more_options_apps_card_desc">Titik notifikasi, kunci aplikasi, dll.</string>
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
-    <string name="settings_search_engine_options_card_desc">Alias setelah kueri, buka hasil di, dll.</string>
+    <string name="settings_search_engine_options_card_desc">Pilih tempat hasil pencarian dibuka</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
     <string name="settings_cache_cleared_toast">Cache dihapus. Membuat ulang indeks aplikasi…</string>
@@ -1038,7 +1038,10 @@
     <string name="settings_gemini_api_key_saving">Menyimpan...</string>
     <string name="settings_model_picker_search_hint">Cari model</string>
     <string name="settings_model_picker_more_models_hint">Menampilkan model terbaru. Cari untuk menemukan model lainnya.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Juga picu mesin pencari saat Anda menambahkan alias di akhir kueri.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Juga picu alias saat Anda mengetiknya di akhir kueri</string>
+    <string name="settings_alias_suffix_space_required">Spasi wajib setelah alias</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Ketik alias ini di awal atau akhir kueri untuk memicu pencarian %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Ketik alias ini di awal atau akhir kueri untuk masuk ke mode %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias Setelah Kueri</string>
     <string name="settings_search_engine_options_title">Opsi Mesin Pencari</string>
     <string name="settings_search_options_title">Opsi Pencarian</string>

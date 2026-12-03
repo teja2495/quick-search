@@ -763,7 +763,7 @@
 <string name="settings_search_options_card_desc">Uygulama önerileri, arama geçmişi vb.</string>
 <string name="settings_more_options_apps_card_desc">Bildirim noktaları, uygulama kilidi vb.</string>
 <string name="settings_more_options_search_card_desc">Arama ipuçları, klavyeyi açma vb.</string>
-<string name="settings_search_engine_options_card_desc">Sorgudan sonra takma ad, sonuçları açma yeri vb.</string>
+<string name="settings_search_engine_options_card_desc">Arama sonuçlarının nerede açılacağını seç</string>
 <string name="settings_calendar_options_card_desc">Etkinlikleri şununla aç, geçmiş etkinlikler vb.</string>
 <string name="settings_compact_layout_desc">Ekrana daha fazla içerik sığması için Ana ekran ve Aramada kartsız düzen</string>
 <string name="settings_cache_cleared_toast">Önbellek temizlendi. Uygulama dizini yeniden oluşturuluyor\u2026</string>
@@ -1036,7 +1036,10 @@
 <string name="settings_gemini_api_key_saving">Kaydediliyor...</string>
 <string name="settings_model_picker_search_hint">Modelleri ara</string>
 <string name="settings_model_picker_more_models_hint">En yeni modeller gösteriliyor. Diğerlerini bulmak için arayın.</string>
-<string name="settings_search_engine_alias_suffix_desc">Sorgunun sonuna bir kısaltma eklediğinde de arama motorunu tetikle.</string>
+<string name="settings_search_engine_alias_suffix_desc">Kısaltmaları sorgunun sonuna yazdığında da tetikle</string>
+<string name="settings_alias_suffix_space_required">Kısaltmadan sonra boşluk gerekli</string>
+<string name="dialog_alias_info_search_type_start_or_end">%1$s aramasını tetiklemek için bu kısaltmayı sorgunuzun başına veya sonuna yazın.</string>
+<string name="dialog_alias_info_tool_start_or_end">%1$s moduna geçmek için bu kısaltmayı sorgunuzun başına veya sonuna yazın.</string>
 <string name="settings_search_engine_alias_suffix_title">Sorgudan sonra kısaltma</string>
 <string name="settings_search_engine_options_title">Arama Motoru Seçenekleri</string>
 <string name="settings_search_options_title">Arama Seçenekleri</string>

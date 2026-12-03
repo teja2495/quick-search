@@ -47,11 +47,11 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setSearchEngineCompactRowCount(rowCount: Int) =
             searchEnginePreferences.setSearchEngineCompactRowCount(rowCount)
 
-    fun isSearchEngineAliasSuffixEnabled(): Boolean =
-            searchEnginePreferences.isSearchEngineAliasSuffixEnabled()
+    fun isAliasSuffixEnabled(): Boolean =
+            searchEnginePreferences.isAliasSuffixEnabled()
 
-    fun setSearchEngineAliasSuffixEnabled(enabled: Boolean) =
-            searchEnginePreferences.setSearchEngineAliasSuffixEnabled(enabled)
+    fun setAliasSuffixEnabled(enabled: Boolean) =
+            searchEnginePreferences.setAliasSuffixEnabled(enabled)
 
     fun isAliasTriggerAfterSpaceEnabled(): Boolean =
             searchEnginePreferences.isAliasTriggerAfterSpaceEnabled()

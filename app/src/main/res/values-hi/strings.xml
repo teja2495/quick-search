@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">ऐप सुझाव, सर्च इतिहास आदि</string>
     <string name="settings_more_options_apps_card_desc">नोटिफ़िकेशन डॉट, ऐप लॉक आदि</string>
     <string name="settings_more_options_search_card_desc">सर्च संकेत, कीबोर्ड खोलना आदि</string>
-    <string name="settings_search_engine_options_card_desc">क्वेरी के बाद उपनाम, परिणाम कहाँ खोलें आदि</string>
+    <string name="settings_search_engine_options_card_desc">चुनें कि खोज परिणाम कहाँ खुलें</string>
     <string name="settings_calendar_options_card_desc">इवेंट किससे खोलें, पिछले इवेंट आदि</string>
     <string name="settings_compact_layout_desc">होम और खोज में बिना कार्ड वाला लेआउट, ताकि स्क्रीन पर ज़्यादा सामग्री आ सके</string>
     <string name="settings_cache_cleared_toast">कैश साफ हो गया। ऐप इंडेक्स फिर से बनाया जा रहा है\u2026</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">सहेजा जा रहा है...</string>
     <string name="settings_model_picker_search_hint">मॉडल खोजें</string>
     <string name="settings_model_picker_more_models_hint">नवीनतम मॉडल दिखाए जा रहे हैं। अन्य मॉडल खोजने के लिए सर्च करें।</string>
-    <string name="settings_search_engine_alias_suffix_desc">क्वेरी के अंत में उपनाम जोड़ने पर भी सर्च इंजन ट्रिगर करें।</string>
+    <string name="settings_search_engine_alias_suffix_desc">क्वेरी के अंत में उपनाम लिखने पर भी उन्हें ट्रिगर करें</string>
+    <string name="settings_alias_suffix_space_required">उपनाम के बाद स्पेस ज़रूरी</string>
+    <string name="dialog_alias_info_search_type_start_or_end">%1$s खोज ट्रिगर करने के लिए अपनी क्वेरी की शुरुआत या अंत में यह उपनाम लिखें।</string>
+    <string name="dialog_alias_info_tool_start_or_end">%1$s मोड में जाने के लिए अपनी क्वेरी की शुरुआत या अंत में यह उपनाम लिखें।</string>
     <string name="settings_search_engine_alias_suffix_title">क्वेरी के बाद उपनाम</string>
     <string name="settings_search_engine_options_title">सर्च इंजन विकल्प</string>
     <string name="settings_search_options_title">खोज विकल्प</string>

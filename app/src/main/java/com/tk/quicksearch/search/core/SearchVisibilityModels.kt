@@ -248,7 +248,7 @@ data class SearchUiState(
         val disabledSearchTargetIds: Set<String> = emptySet(),
         val isSearchEngineCompactMode: Boolean = false,
         val searchEngineCompactRowCount: Int = 1,
-        val isSearchEngineAliasSuffixEnabled: Boolean = true,
+        val isAliasSuffixEnabled: Boolean = true,
         val isAliasTriggerAfterSpaceEnabled: Boolean = true,
         val amazonDomain: String? = null,
         // Dialog state (transient, not part of query hot-path)
@@ -550,7 +550,7 @@ fun SearchUiState(
                 disabledSearchTargetIds = features.disabledSearchTargetIds,
                 isSearchEngineCompactMode = features.isSearchEngineCompactMode,
                 searchEngineCompactRowCount = features.searchEngineCompactRowCount,
-                isSearchEngineAliasSuffixEnabled = features.isSearchEngineAliasSuffixEnabled,
+                isAliasSuffixEnabled = features.isAliasSuffixEnabled,
                 isAliasTriggerAfterSpaceEnabled = features.isAliasTriggerAfterSpaceEnabled,
                 amazonDomain = features.amazonDomain,
                 shortcutsEnabled = features.shortcutsEnabled,

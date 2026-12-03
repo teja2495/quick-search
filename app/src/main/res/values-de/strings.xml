@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">App-Vorschläge, Suchverlauf usw.</string>
     <string name="settings_more_options_apps_card_desc">Benachrichtigungspunkte, App-Sperre usw.</string>
     <string name="settings_more_options_search_card_desc">Suchhinweise, Tastatur öffnen usw.</string>
-    <string name="settings_search_engine_options_card_desc">Alias nach Anfrage, Ergebnisse öffnen in usw.</string>
+    <string name="settings_search_engine_options_card_desc">Wähle, wo Suchergebnisse geöffnet werden</string>
     <string name="settings_calendar_options_card_desc">Termine öffnen mit, vergangene Termine usw.</string>
     <string name="settings_compact_layout_desc">Kartenloses Layout auf Startseite und in der Suche, damit mehr Inhalt auf den Bildschirm passt</string>
     <string name="settings_cache_cleared_toast">Cache geleert. App-Index wird neu aufgebaut…</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">Wird gespeichert...</string>
     <string name="settings_model_picker_search_hint">Modelle durchsuchen</string>
     <string name="settings_model_picker_more_models_hint">Es werden die neuesten Modelle angezeigt. Suche nach weiteren.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Löst die Suchmaschine auch aus, wenn du am Ende der Suchanfrage einen Alias hinzufügst.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Löst Aliase auch aus, wenn du sie am Ende deiner Suchanfrage eingibst</string>
+    <string name="settings_alias_suffix_space_required">Leerzeichen nach Alias erforderlich</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Gib diesen Alias am Anfang oder Ende deiner Suchanfrage ein, um die %1$s-Suche auszulösen.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Gib diesen Alias am Anfang oder Ende deiner Suchanfrage ein, um den %1$s-Modus zu aktivieren.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias nach Anfrage</string>
     <string name="settings_search_engine_options_title">Suchmaschinenoptionen</string>
     <string name="settings_search_options_title">Suchoptionen</string>

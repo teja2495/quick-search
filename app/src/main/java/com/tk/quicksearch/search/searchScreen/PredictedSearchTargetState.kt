@@ -88,12 +88,12 @@ internal fun rememberPredictedSearchTargetState(
     val suffixAliasMatchIgnoringTrailingSpace =
             remember(
                     state.query,
-                    state.isSearchEngineAliasSuffixEnabled,
+                    state.isAliasSuffixEnabled,
                     enabledTargets,
                     state.shortcutCodes,
                     state.shortcutEnabled,
             ) {
-                if (!state.isSearchEngineAliasSuffixEnabled) {
+                if (!state.isAliasSuffixEnabled) {
                     null
                 } else {
                     detectSuffixSearchTargetAlias(

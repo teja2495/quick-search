@@ -188,8 +188,8 @@ internal interface SearchViewModelPreferencesApi {
     fun setAmoledThemeEnabled(enabled: Boolean) = preferencesApiDelegate.setAmoledThemeEnabled(enabled)
     fun setSearchChromeBlurEnabled(enabled: Boolean) = preferencesApiDelegate.setSearchChromeBlurEnabled(enabled)
 
-    fun setSearchEngineAliasSuffixEnabled(enabled: Boolean) =
-        preferencesApiDelegate.setSearchEngineAliasSuffixEnabled(enabled)
+    fun setAliasSuffixEnabled(enabled: Boolean) =
+        preferencesApiDelegate.setAliasSuffixEnabled(enabled)
 
     fun setAliasTriggerAfterSpaceEnabled(enabled: Boolean) =
         preferencesApiDelegate.setAliasTriggerAfterSpaceEnabled(enabled)
@@ -478,8 +478,8 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
     fun setAmoledThemeEnabled(enabled: Boolean) = preferencesDelegate.setAmoledThemeEnabled(enabled)
     fun setSearchChromeBlurEnabled(enabled: Boolean) = preferencesDelegate.setSearchChromeBlurEnabled(enabled)
 
-    fun setSearchEngineAliasSuffixEnabled(enabled: Boolean) =
-        preferencesDelegate.setSearchEngineAliasSuffixEnabled(enabled)
+    fun setAliasSuffixEnabled(enabled: Boolean) =
+        preferencesDelegate.setAliasSuffixEnabled(enabled)
 
     fun setAliasTriggerAfterSpaceEnabled(enabled: Boolean) =
         preferencesDelegate.setAliasTriggerAfterSpaceEnabled(enabled)

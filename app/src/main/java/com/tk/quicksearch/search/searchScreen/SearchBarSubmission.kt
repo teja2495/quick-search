@@ -198,7 +198,7 @@ internal fun submitSearchBarAction(
                         onSearchTargetClick(trimmedQuery, state.detectedShortcutTarget)
                     } else {
                         val shouldResolveSuffixAliasOnDone =
-                                state.isSearchEngineAliasSuffixEnabled &&
+                                state.isAliasSuffixEnabled &&
                                         state.isAliasTriggerAfterSpaceEnabled &&
                                         state.query.lastOrNull()?.isWhitespace() == false
                         if (shouldResolveSuffixAliasOnDone) {

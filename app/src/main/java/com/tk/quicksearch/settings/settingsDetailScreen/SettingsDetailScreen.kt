@@ -225,18 +225,6 @@ internal fun SettingsDetailLevel1Screen(
                             showTitle = false,
                             disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                             onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
-                            isSearchEngineAliasSuffixEnabled = state.isSearchEngineAliasSuffixEnabled,
-                            onToggleSearchEngineAliasSuffixEnabled = { enabled ->
-                                callbacks.onApplySettingsCommand(
-                                    SettingsCommand.Toggle(
-                                        key = com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX,
-                                        enabled = enabled,
-                                    ),
-                                )
-                            },
-                            isAliasTriggerAfterSpaceEnabled = state.isAliasTriggerAfterSpaceEnabled,
-                            onToggleAliasTriggerAfterSpaceEnabled =
-                                callbacks.onToggleAliasTriggerAfterSpaceEnabled,
                             showAiSearchAtTop = true,
                             openResultsInAppBrowser =
                                 com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting

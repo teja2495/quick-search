@@ -207,27 +207,8 @@ internal class SearchQueryCoordinator(
         newQuery: String,
     ): AliasQueryResolution {
         if (QuickSearchHelp.questionOrNull(newQuery) != null) return AliasQueryResolution.None
-        val leadingAliasMatch = aliasHandler.detectAliasAtStart(newQuery)
-        if (leadingAliasMatch != null) {
-            val (queryWithoutAlias, aliasTarget) = leadingAliasMatch
-            when (aliasTarget) {
-                is AliasTarget.Search -> {
-                    setDetectedAliasMode(
-                        shortcutTarget = aliasTarget.target,
-                        section = null,
-                        toolMode = null,
-                    )
-                }
-
-                is AliasTarget.Section -> {
-                    setDetectedAliasMode(shortcutTarget = null, section = aliasTarget.section, toolMode = null)
-                    aliasTarget.fileType?.let(setAliasFileTypeFilter)
-                }
-
-                is AliasTarget.Feature -> {
-                    applyFeatureAliasMode(aliasTarget.featureId)
-                }
-            }
+        aliasHandler.detectAliasAtStart(newQuery)?.let { (queryWithoutAlias, aliasTarget) ->
+            applyAliasTarget(aliasTarget)
             return AliasQueryResolution.ReprocessQuery(queryWithoutAlias)
         }
 
@@ -245,13 +226,29 @@ internal class SearchQueryCoordinator(
             return AliasQueryResolution.None
         }
 
-        val trailingSearchEngineAlias =
-            aliasHandler.detectSearchEngineAliasAtEnd(newQuery) ?: return AliasQueryResolution.None
-        val (queryWithoutAlias, target) = trailingSearchEngineAlias
-        return AliasQueryResolution.ExecuteSearchTarget(
-            queryWithoutAlias = queryWithoutAlias,
-            target = target,
-        )
+        val (queryWithoutAlias, aliasTarget) =
+            aliasHandler.detectAliasAtEnd(newQuery) ?: return AliasQueryResolution.None
+        // A search engine alias after the query runs the search right away; others enter their mode.
+        if (aliasTarget is AliasTarget.Search) {
+            return AliasQueryResolution.ExecuteSearchTarget(queryWithoutAlias, aliasTarget.target)
+        }
+        applyAliasTarget(aliasTarget)
+        return AliasQueryResolution.ReprocessQuery(queryWithoutAlias)
+    }
+
+    private fun applyAliasTarget(aliasTarget: AliasTarget) {
+        when (aliasTarget) {
+            is AliasTarget.Search -> {
+                setDetectedAliasMode(shortcutTarget = aliasTarget.target, section = null, toolMode = null)
+            }
+
+            is AliasTarget.Section -> {
+                setDetectedAliasMode(shortcutTarget = null, section = aliasTarget.section, toolMode = null)
+                aliasTarget.fileType?.let(setAliasFileTypeFilter)
+            }
+
+            is AliasTarget.Feature -> applyFeatureAliasMode(aliasTarget.featureId)
+        }
     }
 
     private fun applyFeatureAliasMode(featureId: String) {

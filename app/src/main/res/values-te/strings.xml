@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">యాప్ సూచనలు, సెర్చ్ చరిత్ర మొదలైనవి</string>
     <string name="settings_more_options_apps_card_desc">నోటిఫికేషన్ చుక్కలు, యాప్ లాక్ మొదలైనవి</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
-    <string name="settings_search_engine_options_card_desc">క్వెరీ తర్వాత అలియాస్, ఫలితాలు ఎక్కడ తెరవాలి మొదలైనవి</string>
+    <string name="settings_search_engine_options_card_desc">శోధన ఫలితాలు ఎక్కడ తెరవాలో ఎంచుకోండి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
     <string name="settings_cache_cleared_toast">కాష్ క్లియర్ చేయబడింది. యాప్ ఇండెక్స్ పునర్నిర్మించబడుతోంది\u2026</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">సేవ్ చేస్తోంది...</string>
     <string name="settings_model_picker_search_hint">మోడల్‌లను శోధించండి</string>
     <string name="settings_model_picker_more_models_hint">తాజా మోడళ్లు చూపబడుతున్నాయి. ఇతరవాటి కోసం వెతకండి.</string>
-    <string name="settings_search_engine_alias_suffix_desc">ప్రశ్న ముగింపులో మీరు అలియాస్‌ను జోడించినప్పుడు కూడా శోధన ఇంజిన్‌ను ట్రిగ్గర్ చేయండి.</string>
+    <string name="settings_search_engine_alias_suffix_desc">మీ ప్రశ్న ముగింపులో అలియాస్‌లను టైప్ చేసినప్పుడు కూడా వాటిని ట్రిగ్గర్ చేయండి</string>
+    <string name="settings_alias_suffix_space_required">అలియాస్ తర్వాత స్పేస్ అవసరం</string>
+    <string name="dialog_alias_info_search_type_start_or_end">%1$s శోధనను ప్రారంభించడానికి మీ ప్రశ్న ప్రారంభంలో లేదా ముగింపులో ఈ అలియాస్ టైప్ చేయండి.</string>
+    <string name="dialog_alias_info_tool_start_or_end">%1$s మోడ్‌లోకి ప్రవేశించడానికి మీ ప్రశ్న ప్రారంభంలో లేదా ముగింపులో ఈ అలియాస్ టైప్ చేయండి.</string>
     <string name="settings_search_engine_alias_suffix_title">ప్రశ్న తర్వాత అలియాస్</string>
     <string name="settings_search_engine_options_title">శోధన ఇంజిన్ ఎంపికలు</string>
     <string name="settings_search_options_title">శోధన ఎంపికలు</string>

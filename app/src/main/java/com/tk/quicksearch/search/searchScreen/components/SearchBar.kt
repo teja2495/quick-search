@@ -141,7 +141,7 @@ internal fun PersistentSearchBar(
     shortcutCodes: Map<String, String> = emptyMap(),
     shortcutEnabled: Map<String, Boolean> = emptyMap(),
     triggerWords: Collection<String> = emptyList(),
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
+    isAliasSuffixEnabled: Boolean = true,
     onSearchAction: () -> Boolean,
     onMoveTopResultSelectionUp: (() -> Boolean)? = null,
     onMoveTopResultSelectionDown: (() -> Boolean)? = null,
@@ -220,11 +220,10 @@ internal fun PersistentSearchBar(
         )
     val aliasOutputTransformation =
         rememberAliasHighlightOutputTransformation(
-            enabledTargets = enabledTargets,
             shortcutCodes = shortcutCodes,
             shortcutEnabled = shortcutEnabled,
             triggerWords = triggerWords,
-            isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled && !isAliasDetected,
+            isAliasSuffixEnabled = isAliasSuffixEnabled && !isAliasDetected,
             highlightColor = AppColors.LinkColor.readableOn(contrastBackground),
         )
     val leadingIconState =

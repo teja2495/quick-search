@@ -105,7 +105,7 @@ internal object SearchStateExtractor {
             disabledSearchTargetIds = s.disabledSearchTargetIds,
             isSearchEngineCompactMode = s.isSearchEngineCompactMode,
             searchEngineCompactRowCount = s.searchEngineCompactRowCount,
-            isSearchEngineAliasSuffixEnabled = s.isSearchEngineAliasSuffixEnabled,
+            isAliasSuffixEnabled = s.isAliasSuffixEnabled,
             isAliasTriggerAfterSpaceEnabled = s.isAliasTriggerAfterSpaceEnabled,
             amazonDomain = s.amazonDomain,
             shortcutsEnabled = s.shortcutsEnabled,

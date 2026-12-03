@@ -4,7 +4,6 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,20 +20,15 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
 import com.tk.quicksearch.settings.shared.SettingsCardItem
-import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
-import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
-import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
-import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.searchEngines.isInAppBrowserPackage
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -57,10 +51,6 @@ fun SearchEngines(
     amazonDomain: String? = null,
     onSetAmazonDomain: ((String?) -> Unit)? = null,
     onOpenAiSearchConfigure: (() -> Unit)? = null,
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
-    onToggleSearchEngineAliasSuffixEnabled: ((Boolean) -> Unit)? = null,
-    isAliasTriggerAfterSpaceEnabled: Boolean = true,
-    onToggleAliasTriggerAfterSpaceEnabled: ((Boolean) -> Unit)? = null,
     showTitle: Boolean = true,
     aiSearchAvailable: Boolean = false,
     showAddSearchEngineButton: Boolean = true,
@@ -117,14 +107,10 @@ fun SearchEngines(
         }
     }
 
-    if (showAiSearchAtTop && onToggleSearchEngineAliasSuffixEnabled != null) {
+    if (showAiSearchAtTop && onSetOpenResultsInAppBrowser != null) {
         SearchEngineOptionsCard(
             expanded = optionsExpanded,
             onExpandedChange = { onOptionsExpandedChange?.invoke(it) },
-            aliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
-            onToggleAliasSuffix = onToggleSearchEngineAliasSuffixEnabled,
-            triggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
-            onToggleTriggerAfterSpace = onToggleAliasTriggerAfterSpaceEnabled,
             openResultsInAppBrowser = openResultsInAppBrowser,
             onSetOpenResultsInAppBrowser = onSetOpenResultsInAppBrowser,
             modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
@@ -161,7 +147,6 @@ fun SearchEngines(
         shortcutCodes = shortcutCodes,
         setAliasCode = setAliasCode,
         shortcutEnabled = shortcutEnabled,
-        isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
         amazonDomain = amazonDomain,
         onSetAmazonDomain = onSetAmazonDomain,
         showAddSearchEngineButton = showAddSearchEngineButton,
@@ -176,63 +161,33 @@ fun SearchEngines(
             onSetupKey = { onOpenAiSearchConfigure?.invoke() },
         )
     }
-
-    if (!showAiSearchAtTop && onToggleSearchEngineAliasSuffixEnabled != null) {
-        Spacer(modifier = Modifier.height(DesignTokens.SpacingLarge))
-        SearchEngineAliasSuffixTile(
-            enabled = isSearchEngineAliasSuffixEnabled,
-            onToggle = onToggleSearchEngineAliasSuffixEnabled,
-            triggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
-            onToggleTriggerAfterSpace = onToggleAliasTriggerAfterSpaceEnabled,
-            index = 0,
-            count = 1,
-            modifier = Modifier.padding(bottom = DesignTokens.SpacingMedium),
-        )
-    }
 }
 
-/** Collapsible group: Alias after Query and Open search results in. */
+/** Collapsible group: Open search results in. */
 @Composable
 private fun SearchEngineOptionsCard(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
-    aliasSuffixEnabled: Boolean,
-    onToggleAliasSuffix: (Boolean) -> Unit,
-    triggerAfterSpaceEnabled: Boolean,
-    onToggleTriggerAfterSpace: ((Boolean) -> Unit)?,
     openResultsInAppBrowser: Boolean,
-    onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)?,
+    onSetOpenResultsInAppBrowser: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val showOpenIn = onSetOpenResultsInAppBrowser != null
-    val tileCount = 2 + (if (showOpenIn) 1 else 0)
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_search_engine_options_title),
         icon = MaterialSymbols.Tune,
         description = stringResource(R.string.settings_search_engine_options_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
-        tileCount = tileCount,
+        tileCount = 2,
         modifier = modifier,
         firstTileContent = null,
         remainingTiles = {
-            var index = 1
-            SearchEngineAliasSuffixTile(
-                enabled = aliasSuffixEnabled,
-                onToggle = onToggleAliasSuffix,
-                triggerAfterSpaceEnabled = triggerAfterSpaceEnabled,
-                onToggleTriggerAfterSpace = onToggleTriggerAfterSpace,
-                index = index++,
-                count = tileCount,
+            OpenSearchResultsInTile(
+                inAppBrowser = openResultsInAppBrowser,
+                onSelect = onSetOpenResultsInAppBrowser,
+                index = 1,
+                count = 2,
             )
-            if (onSetOpenResultsInAppBrowser != null) {
-                OpenSearchResultsInTile(
-                    inAppBrowser = openResultsInAppBrowser,
-                    onSelect = onSetOpenResultsInAppBrowser,
-                    index = index,
-                    count = tileCount,
-                )
-            }
         },
     )
 }
@@ -260,44 +215,6 @@ private fun OpenSearchResultsInTile(
                 selected = inAppBrowser,
                 onSelect = onSelect,
             )
-        }
-    }
-}
-
-@Composable
-private fun SearchEngineAliasSuffixTile(
-    enabled: Boolean,
-    onToggle: (Boolean) -> Unit,
-    triggerAfterSpaceEnabled: Boolean,
-    onToggleTriggerAfterSpace: ((Boolean) -> Unit)?,
-    index: Int,
-    count: Int,
-    modifier: Modifier = Modifier,
-) {
-    // One tile: the switch row, with its trigger-after-space option nested below while it is on.
-    SegmentedTile(index = index, count = count, modifier = modifier) {
-        Column {
-            SettingsToggleRow(
-                title = stringResource(R.string.settings_search_engine_alias_suffix_title),
-                subtitle = stringResource(R.string.settings_search_engine_alias_suffix_desc),
-                checked = enabled,
-                onCheckedChange = onToggle,
-                showDivider = false,
-            )
-            SettingsRevealVisibility(visible = enabled && onToggleTriggerAfterSpace != null) {
-                SettingsNestedCheckbox(
-                    label = stringResource(R.string.alias_trigger_after_space),
-                    checked = triggerAfterSpaceEnabled,
-                    onCheckedChange = { onToggleTriggerAfterSpace?.invoke(it) },
-                    modifier =
-                        Modifier
-                            .padding(
-                                start = SegmentedTileToggleHorizontalPadding,
-                                end = SegmentedTileToggleHorizontalPadding,
-                                bottom = SegmentedTileContentPadding,
-                            ),
-                )
-            }
         }
     }
 }

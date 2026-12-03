@@ -532,7 +532,7 @@ internal fun SearchScreenContent(
                 shortcutCodes = state.shortcutCodes,
                 shortcutEnabled = state.shortcutEnabled,
                 triggerWords = triggerWords,
-                isSearchEngineAliasSuffixEnabled = state.isSearchEngineAliasSuffixEnabled,
+                isAliasSuffixEnabled = state.isAliasSuffixEnabled,
                 shouldUseNumberKeyboard = numberPad?.isRequested ?: (manuallySwitchedToNumberKeyboard || isCalculatorMode),
                 detectedShortcutTarget = state.detectedShortcutTarget,
                 detectedAliasSearchSection = state.detectedAliasSearchSection,

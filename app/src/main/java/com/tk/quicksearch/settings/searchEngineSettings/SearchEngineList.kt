@@ -85,7 +85,6 @@ fun SearchEngineListCard(
     shortcutCodes: Map<String, String>,
     setAliasCode: ((SearchTarget, String) -> Unit)?,
     shortcutEnabled: Map<String, Boolean>,
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
     amazonDomain: String? = null,
     onSetAmazonDomain: ((String?) -> Unit)? = null,
     showAddSearchEngineButton: Boolean = true,
@@ -252,7 +251,6 @@ fun SearchEngineListCard(
                                             null
                                         },
                                     existingShortcuts = shortcutCodes,
-                                    isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
                                     isDragging = isDragging,
                                 )
                             }
@@ -322,7 +320,6 @@ fun SearchEngineListCard(
                                         null
                                     },
                                 existingShortcuts = shortcutCodes,
-                                isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
                             )
                         }
                     }
@@ -366,7 +363,6 @@ private fun SearchEngineRowContent(
     onMoveToBottom: (() -> Unit)? = null,
     onCustomEngineClick: (() -> Unit)? = null,
     existingShortcuts: Map<String, String> = emptyMap(),
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
     isDragging: Boolean = false,
 ) {
     val view = LocalView.current
@@ -476,7 +472,6 @@ private fun SearchEngineRowContent(
                                 !hasExactAliasConflict(input, existing)
                             }
                         },
-                    isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
                 )
             }
             if (engineInfo == SearchEngine.AMAZON && onSetAmazonDomain != null) {

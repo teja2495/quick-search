@@ -106,7 +106,6 @@ class AliasHandler(
     @Volatile private var taskerInstalled = false
 
     @Volatile private var cachedPrefixAliases: CachedAliasMap<AliasTarget>? = null
-    @Volatile private var cachedSuffixAliases: CachedAliasMap<SearchTarget>? = null
 
     /**
      * Alias lookup tables keyed on every input they are built from. The inputs are immutable
@@ -406,50 +405,22 @@ class AliasHandler(
         return aliases
     }
 
-    fun detectSearchEngineAliasAtEnd(query: String): Pair<String, SearchTarget>? {
+    /** Detects any alias typed as the last word of the query (Alias after Query). */
+    fun detectAliasAtEnd(query: String): Pair<String, AliasTarget>? {
         if (query.isBlank()) return null
-        if (!userPreferences.isSearchEngineAliasSuffixEnabled()) return null
+        if (!userPreferences.isAliasSuffixEnabled()) return null
         val requireTrailingSpace = userPreferences.isAliasTriggerAfterSpaceEnabled()
         // The parser needs this trailing space too; skip building the table without it.
         if (requireTrailingSpace && !query.last().isWhitespace()) return null
         ensureInitialized()
 
+        // Trailing aliases use the same table as leading ones, so every alias works at either end.
         val match = AliasParser.detectSuffixAlias(
             query,
-            trailingAliases(),
+            leadingAliases(),
             requireTrailingSpace = requireTrailingSpace,
         ) ?: return null
         return Pair(match.queryWithoutAlias, match.target)
-    }
-
-    private fun trailingAliases(): Map<String, SearchTarget> {
-        val targetsSnapshot = searchTargetsProvider()
-        val codes = aliasCodes
-        val enabled = aliasEnabled
-        val hasLlmApiKey = aiSearchHandler.hasLlmApiKeyCached()
-        val tasker = taskerInstalled
-        cachedSuffixAliases?.let { cached ->
-            if (cached.matches(targetsSnapshot, codes, enabled, hasLlmApiKey, tasker)) return cached.aliases
-        }
-        val aliases = mutableMapOf<String, SearchTarget>()
-        val targets =
-            targetsSnapshot.ifEmpty {
-                SearchEngine.values().map { SearchTarget.Engine(it) }
-            }
-        for (target in targets) {
-            if (target is SearchTarget.Engine &&
-                target.engine == SearchEngine.DIRECT_SEARCH &&
-                !aiSearchHandler.hasLlmApiKeyCached()
-            ) {
-                continue
-            }
-            if (target !is SearchTarget.Engine && target !is SearchTarget.Browser && target !is SearchTarget.Custom) continue
-            if (!isAliasEnabled(target)) continue
-
-            splitAliasCodes(getAlias(target)).forEach { aliases[it] = target }
-        }
-        cachedSuffixAliases = CachedAliasMap(targetsSnapshot, codes, enabled, hasLlmApiKey, tasker, aliases)
-        return aliases
     }
 
     private fun collectLeadingSearchTargetAliases(

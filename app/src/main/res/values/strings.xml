@@ -793,7 +793,7 @@
     <string name="settings_search_options_card_desc">App suggestions, search history, etc.</string>
     <string name="settings_more_options_apps_card_desc">Notification dots, app lock, etc.</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
-    <string name="settings_search_engine_options_card_desc">Alias after query, open results in, etc.</string>
+    <string name="settings_search_engine_options_card_desc">Choose where search results open</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
     <string name="settings_cache_cleared_toast">Cache cleared. Rebuilding app index\u2026</string>
@@ -1082,7 +1082,10 @@
     <string name="settings_gemini_guide_url" translatable="false">https://medium.com/@tejakarlapudi.apps/setting-up-gemini-api-key-in-quick-search-25ee92aa4311</string>
     <string name="settings_model_picker_search_hint">Search models</string>
     <string name="settings_model_picker_more_models_hint">Showing the latest models. Search to find others.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Also trigger search engine when you add an alias at the end of the query.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Also trigger aliases when you type them at the end of your query</string>
+    <string name="settings_alias_suffix_space_required">Space required after Alias</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Type this alias at the start or end of your query to trigger the %1$s search.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Type this alias at the start or end of your query to enter into %1$s mode.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias after Query</string>
     <string name="settings_search_engine_options_title">Search Engine Options</string>
     <string name="settings_search_options_title">Search Options</string>

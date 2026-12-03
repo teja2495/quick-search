@@ -788,7 +788,7 @@
 <string name="settings_search_options_card_desc">Подсказки приложений, история поиска и т. д.</string>
 <string name="settings_more_options_apps_card_desc">Точки уведомлений, блокировка приложений и т. д.</string>
 <string name="settings_more_options_search_card_desc">Подсказки поиска, открытие клавиатуры и т. д.</string>
-<string name="settings_search_engine_options_card_desc">Псевдоним после запроса, где открывать результаты и т. д.</string>
+<string name="settings_search_engine_options_card_desc">Выберите, где открывать результаты поиска</string>
 <string name="settings_calendar_options_card_desc">Чем открывать события, прошедшие события и т. д.</string>
 <string name="settings_compact_layout_desc">Макет без карточек на главном экране и в поиске, чтобы на экране помещалось больше контента</string>
 <string name="settings_cache_cleared_toast">Кэш очищен. Перестройка индекса приложений\u2026</string>
@@ -1065,7 +1065,10 @@
 <string name="settings_gemini_api_key_saving">Сохранение...</string>
 <string name="settings_model_picker_search_hint">Поиск моделей</string>
 <string name="settings_model_picker_more_models_hint">Показаны новейшие модели. Используйте поиск, чтобы найти другие.</string>
-<string name="settings_search_engine_alias_suffix_desc">Также активировать поисковую систему, если добавить алиас в конце запроса.</string>
+<string name="settings_search_engine_alias_suffix_desc">Также срабатывать на алиасы, введённые в конце запроса</string>
+<string name="settings_alias_suffix_space_required">Требовать пробел после алиаса</string>
+<string name="dialog_alias_info_search_type_start_or_end">Введите этот алиас в начале или в конце запроса, чтобы запустить поиск по категории «%1$s».</string>
+<string name="dialog_alias_info_tool_start_or_end">Введите этот алиас в начале или в конце запроса, чтобы переключиться в режим «%1$s».</string>
 <string name="settings_search_engine_alias_suffix_title">Алиас после запроса</string>
 <string name="settings_search_engine_options_title">Параметры поисковых систем</string>
 <string name="settings_search_options_title">Параметры поиска</string>

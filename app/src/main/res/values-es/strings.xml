@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">Sugerencias de apps, historial de búsqueda, etc.</string>
     <string name="settings_more_options_apps_card_desc">Puntos de notificación, bloqueo de apps, etc.</string>
     <string name="settings_more_options_search_card_desc">Sugerencias de búsqueda, abrir teclado, etc.</string>
-    <string name="settings_search_engine_options_card_desc">Alias tras la búsqueda, abrir resultados en, etc.</string>
+    <string name="settings_search_engine_options_card_desc">Elige dónde se abren los resultados de búsqueda</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos con, eventos pasados, etc.</string>
     <string name="settings_compact_layout_desc">Diseño sin tarjetas en Inicio y Búsqueda para que quepa más contenido en la pantalla</string>
     <string name="settings_cache_cleared_toast">Caché borrada. Reconstruyendo el índice de la app\u2026</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">Guardando...</string>
     <string name="settings_model_picker_search_hint">Buscar modelos</string>
     <string name="settings_model_picker_more_models_hint">Se muestran los modelos más recientes. Busca para encontrar otros.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Activa también el motor de búsqueda al añadir un alias al final de la consulta.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Activa también los alias cuando los escribes al final de tu búsqueda</string>
+    <string name="settings_alias_suffix_space_required">Requerir espacio tras el alias</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Escribe este alias al principio o al final de tu búsqueda para activar la búsqueda de %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Escribe este alias al principio o al final de tu búsqueda para entrar en el modo %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias tras la consulta</string>
     <string name="settings_search_engine_options_title">Opciones del motor de búsqueda</string>
     <string name="settings_search_options_title">Opciones de búsqueda</string>

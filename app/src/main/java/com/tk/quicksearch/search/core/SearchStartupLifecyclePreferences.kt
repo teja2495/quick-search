@@ -67,7 +67,7 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
                         disabledSearchTargetIds = searchEngineManager.disabledSearchTargetIds,
                         isSearchEngineCompactMode = searchEngineManager.isSearchEngineCompactMode,
                         searchEngineCompactRowCount = searchEngineManager.searchEngineCompactRowCount,
-                        isSearchEngineAliasSuffixEnabled = userPreferences.isSearchEngineAliasSuffixEnabled(),
+                        isAliasSuffixEnabled = userPreferences.isAliasSuffixEnabled(),
                         isAliasTriggerAfterSpaceEnabled = userPreferences.isAliasTriggerAfterSpaceEnabled(),
                         shortcutsEnabled = shortcutsState.shortcutsEnabled,
                         shortcutCodes = shortcutsState.shortcutCodes,

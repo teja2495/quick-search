@@ -237,8 +237,8 @@ internal object SearchViewModelInitialStateFactory {
                     !isLowRamDevice && startupPreferencesReader.isFuzzySearchEnabled(),
                 fuzzySearchAvailable = !isLowRamDevice,
                 secondaryRankingSignal = startupPreferencesReader.getSecondaryRankingSignal(),
-                isSearchEngineAliasSuffixEnabled =
-                    startupPreferencesReader.isSearchEngineAliasSuffixEnabled(),
+                isAliasSuffixEnabled =
+                    startupPreferencesReader.isAliasSuffixEnabled(),
                 isAliasTriggerAfterSpaceEnabled =
                     startupPreferencesReader.isAliasTriggerAfterSpaceEnabled(),
                 showTodayEvents = startupPreferencesReader.getShowTodayEvents(),

@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">Προτάσεις εφαρμογών, ιστορικό αναζήτησης κ.λπ.</string>
     <string name="settings_more_options_apps_card_desc">Κουκκίδες ειδοποιήσεων, κλείδωμα εφαρμογών κ.λπ.</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
-    <string name="settings_search_engine_options_card_desc">Συντόμευση μετά το ερώτημα, άνοιγμα αποτελεσμάτων κ.λπ.</string>
+    <string name="settings_search_engine_options_card_desc">Επιλέξτε πού ανοίγουν τα αποτελέσματα αναζήτησης</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
     <string name="settings_cache_cleared_toast">Η προσωρινή μνήμη εκκαθαρίστηκε. Ανακατασκευή ευρετηρίου εφαρμογών\u2026</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">Αποθήκευση...</string>
     <string name="settings_model_picker_search_hint">Αναζήτηση μοντέλων</string>
     <string name="settings_model_picker_more_models_hint">Εμφανίζονται τα πιο πρόσφατα μοντέλα. Κάντε αναζήτηση για άλλα.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί επίσης τη μηχανή αναζήτησης όταν προσθέτετε μια συντομογραφία στο τέλος του ερωτήματος.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Ενεργοποιεί τις συντομογραφίες και όταν τις πληκτρολογείτε στο τέλος του ερωτήματός σας</string>
+    <string name="settings_alias_suffix_space_required">Απαιτείται διάστημα μετά τη συντομογραφία</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή ή στο τέλος του ερωτήματός σας για να ενεργοποιήσετε την αναζήτηση %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή ή στο τέλος του ερωτήματός σας για να εισέλθετε στη λειτουργία %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Συντομογραφία μετά το ερώτημα</string>
     <string name="settings_search_engine_options_title">Επιλογές μηχανής αναζήτησης</string>
     <string name="settings_search_options_title">Επιλογές αναζήτησης</string>

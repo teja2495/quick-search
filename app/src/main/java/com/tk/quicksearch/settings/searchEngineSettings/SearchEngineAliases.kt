@@ -53,7 +53,6 @@ internal fun AliasCodeDisplay(
     allowClearAction: Boolean = true,
     allowEmptyAlias: Boolean = true,
     aliasDisplayType: AliasDisplayType = AliasDisplayType.SEARCH_ENGINE,
-    isSearchEngineAliasSuffixEnabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -63,10 +62,10 @@ internal fun AliasCodeDisplay(
 
     if (showDialog && onCodeChange != null && allowAliasDialog) {
         // Read only while the dialog is open: settings lists compose one row per engine and tool.
+        val userPreferences = remember(context) { UserAppPreferences(context) }
         val existingTriggerWords =
-            remember(context) {
-                UserAppPreferences(context).getAllTriggerWordsById().values.toList()
-            }
+            remember(userPreferences) { userPreferences.getAllTriggerWordsById().values.toList() }
+        val isAliasSuffixEnabled = remember(userPreferences) { userPreferences.isAliasSuffixEnabled() }
         AddEditAliasDialog(
             currentCode = shortcutCode,
             existingShortcuts = existingShortcuts,
@@ -78,7 +77,7 @@ internal fun AliasCodeDisplay(
                     AliasDisplayType.SEARCH_ENGINE -> AliasInfoType.SEARCH_ENGINE
                     AliasDisplayType.TOOL -> AliasInfoType.TOOL
                 },
-            isSearchEngineAliasSuffixEnabled = isSearchEngineAliasSuffixEnabled,
+            isAliasSuffixEnabled = isAliasSuffixEnabled,
             aliasTargetName = engineName,
             dialogTitle =
                 if (shortcutCode.isBlank()) {

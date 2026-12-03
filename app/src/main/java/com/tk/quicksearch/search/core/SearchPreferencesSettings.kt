@@ -23,10 +23,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal fun SearchPreferencesDelegate.setSearchEngineAliasSuffixEnabled(enabled: Boolean) {
+internal fun SearchPreferencesDelegate.setAliasSuffixEnabled(enabled: Boolean) {
         scope.launch(Dispatchers.IO) {
-            userPreferences.setSearchEngineAliasSuffixEnabled(enabled)
-            updateFeatureState { it.copy(isSearchEngineAliasSuffixEnabled = enabled) }
+            userPreferences.setAliasSuffixEnabled(enabled)
+            updateFeatureState { it.copy(isAliasSuffixEnabled = enabled) }
             rerunSecondarySearchIfNeeded()
         }
     }

@@ -96,7 +96,7 @@ internal fun buildSettingsScreenCallbacks(
         onToggleSection = handlers.onToggleSection,
         onToggleSearchEngineCompactMode = viewModel::setSearchEngineCompactMode,
         onSetSearchEngineCompactRowCount = viewModel::setSearchEngineCompactRowCount,
-        onToggleSearchEngineAliasSuffixEnabled = viewModel::setSearchEngineAliasSuffixEnabled,
+        onToggleAliasSuffixEnabled = viewModel::setAliasSuffixEnabled,
         onToggleAliasTriggerAfterSpaceEnabled = viewModel::setAliasTriggerAfterSpaceEnabled,
         onSetAmazonDomain = viewModel::setAmazonDomain,
         onSetCurrencyConverterAlias = { code ->

@@ -764,7 +764,7 @@
     <string name="settings_search_options_card_desc">Sugestões de apps, histórico de pesquisa etc.</string>
     <string name="settings_more_options_apps_card_desc">Pontos de notificação, bloqueio de apps etc.</string>
     <string name="settings_more_options_search_card_desc">Dicas de pesquisa, abrir teclado etc.</string>
-    <string name="settings_search_engine_options_card_desc">Alias após a pesquisa, abrir resultados em etc.</string>
+    <string name="settings_search_engine_options_card_desc">Escolha onde os resultados da pesquisa abrem</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos com, eventos passados etc.</string>
     <string name="settings_compact_layout_desc">Layout sem cartões no Início e na Pesquisa para caber mais conteúdo na tela</string>
     <string name="settings_cache_cleared_toast">Cache limpo. Reconstruindo o índice de apps\u2026</string>
@@ -1037,7 +1037,10 @@
     <string name="settings_gemini_api_key_saving">Salvando...</string>
     <string name="settings_model_picker_search_hint">Pesquisar modelos</string>
     <string name="settings_model_picker_more_models_hint">Mostrando os modelos mais recentes. Pesquise para encontrar outros.</string>
-    <string name="settings_search_engine_alias_suffix_desc">Também ativa o mecanismo de busca quando você adiciona um alias no final da busca.</string>
+    <string name="settings_search_engine_alias_suffix_desc">Também ativa os aliases quando você os digita no final da busca</string>
+    <string name="settings_alias_suffix_space_required">Exigir espaço após o alias</string>
+    <string name="dialog_alias_info_search_type_start_or_end">Digite este alias no início ou no final da sua busca para ativar a pesquisa de %1$s.</string>
+    <string name="dialog_alias_info_tool_start_or_end">Digite este alias no início ou no final da sua busca para entrar no modo %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias após a busca</string>
     <string name="settings_search_engine_options_title">Opções do mecanismo de busca</string>
     <string name="settings_search_options_title">Opções de pesquisa</string>

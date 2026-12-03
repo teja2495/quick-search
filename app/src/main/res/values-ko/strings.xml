@@ -755,7 +755,7 @@
     <string name="settings_search_options_card_desc">앱 추천, 검색 기록 등</string>
     <string name="settings_more_options_apps_card_desc">알림 점, 앱 잠금 등</string>
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
-    <string name="settings_search_engine_options_card_desc">검색어 뒤에 별칭 입력, 결과를 열 앱 등</string>
+    <string name="settings_search_engine_options_card_desc">검색 결과를 열 위치 선택</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
     <string name="settings_cache_cleared_toast">캐시를 지웠습니다. 앱 색인을 다시 만드는 중…</string>
@@ -1033,7 +1033,10 @@
     <string name="settings_gemini_api_key_saving">저장 중…</string>
     <string name="settings_model_picker_search_hint">모델 검색</string>
     <string name="settings_model_picker_more_models_hint">최신 모델을 표시하고 있습니다. 다른 모델을 찾으려면 검색하세요.</string>
-    <string name="settings_search_engine_alias_suffix_desc">검색어 뒤에 별칭을 입력해도 해당 검색 엔진이 실행됩니다.</string>
+    <string name="settings_search_engine_alias_suffix_desc">검색어 뒤에 별칭을 입력해도 별칭이 실행됩니다</string>
+    <string name="settings_alias_suffix_space_required">별칭 뒤에 공백 필요</string>
+    <string name="dialog_alias_info_search_type_start_or_end">검색어 앞이나 뒤에 이 별칭을 입력하면 %1$s 검색이 시작됩니다.</string>
+    <string name="dialog_alias_info_tool_start_or_end">검색어 앞이나 뒤에 이 별칭을 입력하면 %1$s 모드로 전환됩니다.</string>
     <string name="settings_search_engine_alias_suffix_title">검색어 뒤에 별칭 입력</string>
     <string name="settings_search_engine_options_title">검색 엔진 옵션</string>
     <string name="settings_search_options_title">검색 옵션</string>

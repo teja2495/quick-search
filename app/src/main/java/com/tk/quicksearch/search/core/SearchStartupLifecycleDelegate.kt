@@ -524,7 +524,7 @@ internal class SearchStartupLifecycleDelegate(
                     disabledSections = sectionManager.disabledSections,
                     isSearchEngineCompactMode = searchEngineManager.isSearchEngineCompactMode,
                     searchEngineCompactRowCount = searchEngineManager.searchEngineCompactRowCount,
-                    isSearchEngineAliasSuffixEnabled = userPreferences.isSearchEngineAliasSuffixEnabled(),
+                    isAliasSuffixEnabled = userPreferences.isAliasSuffixEnabled(),
                     isAliasTriggerAfterSpaceEnabled = userPreferences.isAliasTriggerAfterSpaceEnabled(),
                     webSuggestionsEnabled = webSuggestionHandler.isEnabled,
                     currencyConverterEnabled = userPreferences.isCurrencyConverterEnabled(),
