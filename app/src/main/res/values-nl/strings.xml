@@ -885,6 +885,9 @@
     <string name="settings_pinned_sections_order_dialog_info">Houd ingedrukt en sleep om de volgorde van vastgezette secties op het startscherm te wijzigen.</string>
     <string name="settings_compact_pinned_contacts_title">Compacte vastgezette contacten</string>
     <string name="settings_compact_pinned_contacts_desc">Vastgezette contacten in een rasterweergave tonen</string>
+    <string name="settings_compact_pinned_contact_labels_title">Labels van vastgezette contacten</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Namen onder contacten tonen in het compacte raster met vastgezette contacten</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Labels tonen</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Vastgemaakte app-snelkoppelingen in app-raster</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Toon vastgemaakte app-snelkoppelingen samen met apps in het app-raster.</string>
     <string name="settings_more_options_desc">Diverse aanpassingsopties</string>

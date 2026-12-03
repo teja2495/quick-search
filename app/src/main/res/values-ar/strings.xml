@@ -901,6 +901,9 @@
     <string name="settings_pinned_sections_order_dialog_info">اضغط مطولًا واسحب لتغيير ترتيب الأقسام المثبتة في الشاشة الرئيسية.</string>
     <string name="settings_compact_pinned_contacts_title">جهات الاتصال المثبتة المضغوطة</string>
     <string name="settings_compact_pinned_contacts_desc">عرض جهات الاتصال المثبتة في شبكة</string>
+    <string name="settings_compact_pinned_contact_labels_title">تسميات جهات الاتصال المثبتة</string>
+    <string name="settings_compact_pinned_contact_labels_desc">عرض الأسماء أسفل جهات الاتصال في شبكة جهات الاتصال المثبتة المضغوطة</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">إظهار التسميات</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">اختصارات التطبيقات المثبتة في شبكة التطبيقات</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">عرض اختصارات التطبيقات المثبتة في شبكة التطبيقات مع التطبيقات.</string>
     <string name="settings_more_options_desc">خيارات تخصيص إضافية</string>

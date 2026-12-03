@@ -855,6 +855,9 @@
     <string name="settings_pinned_sections_order_dialog_info">Tahan dan seret untuk mengubah urutan bagian yang disematkan di beranda.</string>
     <string name="settings_compact_pinned_contacts_title">Kontak Tersemat Ringkas</string>
     <string name="settings_compact_pinned_contacts_desc">Tampilkan kontak tersemat dalam tampilan kisi</string>
+    <string name="settings_compact_pinned_contact_labels_title">Label Kontak Tersemat</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Tampilkan nama di bawah kontak dalam kisi kontak tersemat ringkas</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Tampilkan Label</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Pintasan Aplikasi Tersemat di Kisi Aplikasi</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Tampilkan pintasan aplikasi yang disematkan di kisi aplikasi bersama aplikasi.</string>
     <string name="settings_more_options_desc">Opsi penyesuaian lainnya</string>

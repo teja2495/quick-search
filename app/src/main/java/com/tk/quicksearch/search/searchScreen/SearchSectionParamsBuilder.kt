@@ -375,7 +375,7 @@ internal fun buildSectionParams(
             state.secondaryContactButton, derivedState.pinnedContactIds, state.showContactActionHint,
             derivedState.isSearching, state.showWallpaperBackground, onContactClick, onShowContactMethods,
             onCallContact, onSmsContact, onContactMethodClick, onPinContact, onUnpinContact,
-            onMovePinnedContact, onReorderPinnedContacts, state.phoneAppGridColumns, state.booleanSettings,
+            onMovePinnedContact, onReorderPinnedContacts, state.booleanSettings,
             onExcludeContact, getPrimaryContactCardAction,
             getSecondaryContactCardAction, onPrimaryActionLongPress, onSecondaryActionLongPress,
             onCustomAction, onContactActionHintDismissed, onOpenAppSettings, getContactNickname,
@@ -406,8 +406,8 @@ internal fun buildSectionParams(
                 },
                 onMovePinned = onMovePinnedContact,
                 onReorderPinned = onReorderPinnedContacts,
-                pinnedGridPhoneColumns = state.phoneAppGridColumns,
                 compactPinnedGrid = state.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACTS.setting),
+                compactPinnedGridLabels = state.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting),
                 onExclude = onExcludeContact,
                 onNicknameClick = { contact ->
                     onUpdateNicknameDialogState(

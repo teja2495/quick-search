@@ -852,6 +852,9 @@
     <string name="settings_pinned_sections_order_dialog_info">Toque e segure e arraste para alterar a ordem das seções fixadas na tela inicial.</string>
     <string name="settings_compact_pinned_contacts_title">Contatos fixados compactos</string>
     <string name="settings_compact_pinned_contacts_desc">Mostrar contatos fixados em grade</string>
+    <string name="settings_compact_pinned_contact_labels_title">Rótulos dos contatos fixados</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Mostrar nomes abaixo dos contatos na grade compacta de contatos fixados</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Mostrar rótulos</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Atalhos de apps fixados na grade de apps</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Mostrar atalhos de apps fixados na grade de apps junto com os apps.</string>
     <string name="settings_more_options_desc">Opções diversas de personalização</string>

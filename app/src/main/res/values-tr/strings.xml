@@ -851,6 +851,9 @@
     <string name="settings_pinned_sections_order_dialog_info">Ana ekrandaki sabitlenmiş bölümlerin sırasını değiştirmek için basılı tutup sürükleyin.</string>
     <string name="settings_compact_pinned_contacts_title">Kompakt Sabitlenmiş Kişiler</string>
     <string name="settings_compact_pinned_contacts_desc">Sabitlenmiş kişileri ızgara görünümünde göster</string>
+    <string name="settings_compact_pinned_contact_labels_title">Sabitlenmiş Kişi Etiketleri</string>
+    <string name="settings_compact_pinned_contact_labels_desc">Kompakt sabitlenmiş kişiler ızgarasında kişilerin altında adları göster</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">Etiketleri Göster</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Uygulama Izgarasında Sabitlenmiş Uygulama Kısayolları</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Sabitlenmiş uygulama kısayollarını uygulamalarla birlikte uygulama ızgarasında göster.</string>
 <string name="settings_more_options_desc">Çeşitli özelleştirme seçenekleri</string>

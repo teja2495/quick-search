@@ -305,11 +305,10 @@ data class ContactsSectionParams(
     val onMovePinned: (ContactInfo, Boolean) -> Unit = { _, _ -> },
     /** Saves the order of the Home pinned contacts grid after a drag. */
     val onReorderPinned: (List<ContactInfo>) -> Unit = {},
-    /** Columns of the Home pinned contacts grid on phones, matching the app grid. */
-    val pinnedGridPhoneColumns: Int =
-        com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
     /** Shows Home pinned contacts as a grid of tiles instead of full rows. */
     val compactPinnedGrid: Boolean = true,
+    /** Shows names under the tiles of the Home pinned contacts grid. */
+    val compactPinnedGridLabels: Boolean = true,
     val onExclude: (ContactInfo) -> Unit,
     val onNicknameClick: (ContactInfo) -> Unit,
     val onTriggerClick: (ContactInfo) -> Unit,

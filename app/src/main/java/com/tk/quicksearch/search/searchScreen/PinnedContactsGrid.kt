@@ -28,6 +28,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -42,7 +44,6 @@ import com.tk.quicksearch.search.apps.AppGridRowSpacing
 import com.tk.quicksearch.search.apps.AppGridWidthRoundingSlack
 import com.tk.quicksearch.search.apps.DraggedPinnedAppAlpha
 import com.tk.quicksearch.search.apps.DraggedPinnedAppScale
-import com.tk.quicksearch.search.apps.RegularAppIconSize
 import com.tk.quicksearch.search.apps.animatePinnedGridPlacement
 import com.tk.quicksearch.search.apps.rememberPinnedGridDragModifier
 import com.tk.quicksearch.search.common.AddToHomeHandler
@@ -56,9 +57,12 @@ import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.shared.util.getAppGridColumns
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import kotlin.math.floor
+
+private const val PinnedContactsMaxColumns = 4
+
+private val PinnedContactAvatarSize = DesignTokens.IconSizeXLarge - DesignTokens.SpacingMedium
 
 /** The pinned contact being dragged, offset from its current slot in physical pixels. */
 private data class PinnedContactDragState(
@@ -89,7 +93,8 @@ internal fun PinnedContactsGrid(
         displayedContacts = contacts
     }
     var itemHeightPx by remember { mutableFloatStateOf(0f) }
-    val columns = getAppGridColumns(contactsParams.pinnedGridPhoneColumns).coerceAtLeast(1)
+    // At most four per row; fewer contacts split the row evenly.
+    val columns = displayedContacts.size.coerceIn(1, PinnedContactsMaxColumns)
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall)) {
@@ -101,7 +106,7 @@ internal fun PinnedContactsGrid(
                 ((maxWidth - horizontalSpacing * (columns - 1)) / columns - AppGridWidthRoundingSlack)
                     .coerceAtLeast(0.dp)
             }
-        val avatarSize = min(RegularAppIconSize, itemWidth - DesignTokens.SpacingSmall).coerceAtLeast(0.dp)
+        val avatarSize = min(PinnedContactAvatarSize, itemWidth - DesignTokens.SpacingSmall).coerceAtLeast(0.dp)
         val density = LocalDensity.current
         val itemWidthPx = with(density) { itemWidth.toPx() }
         val cellWidthPx = itemWidthPx + with(density) { horizontalSpacing.toPx() }
@@ -276,6 +281,14 @@ private fun PinnedContactTile(
                 Modifier
                     .fillMaxWidth()
                     .then(dragModifier)
+                    // Without a visible name, the tile still announces whose it is.
+                    .then(
+                        if (contactsParams.compactPinnedGridLabels) {
+                            Modifier
+                        } else {
+                            Modifier.semantics { contentDescription = contact.displayName }
+                        },
+                    )
                     .padding(bottom = DesignTokens.SpacingSmall),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -285,16 +298,18 @@ private fun PinnedContactTile(
                 modifier = Modifier.size(avatarSize),
                 textStyle = MaterialTheme.typography.titleMedium,
             )
-            Spacer(modifier = Modifier.height(DesignTokens.SpacingXSmall))
-            Text(
-                text = contact.displayName,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            if (contactsParams.compactPinnedGridLabels) {
+                Spacer(modifier = Modifier.height(DesignTokens.SpacingXSmall))
+                Text(
+                    text = contact.displayName,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
 
         val notificationAction =
@@ -348,10 +363,13 @@ internal fun PinnedContactsGridCard(
             contacts = contactsParams.contacts,
             contactsParams = contactsParams,
             modifier =
+                // With the grid's own top inset and the tiles' bottom inset, this leaves an even
+                // 12dp above and below the tiles.
                 Modifier.padding(
                     start = DesignTokens.SpacingMedium,
                     end = DesignTokens.SpacingMedium,
-                    bottom = DesignTokens.SpacingSmall,
+                    top = DesignTokens.SpacingXSmall,
+                    bottom = DesignTokens.SpacingXSmall,
                 ),
             showPinnedItemMenu = false,
         )

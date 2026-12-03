@@ -858,6 +858,9 @@
     <string name="settings_pinned_sections_order_dialog_info">長押ししてドラッグすると、ホームの固定セクションの順序を変更できます。</string>
     <string name="settings_compact_pinned_contacts_title">ピン留めした連絡先をコンパクト表示</string>
     <string name="settings_compact_pinned_contacts_desc">ピン留めした連絡先をグリッド表示する</string>
+    <string name="settings_compact_pinned_contact_labels_title">ピン留めした連絡先のラベル</string>
+    <string name="settings_compact_pinned_contact_labels_desc">コンパクト表示のグリッドで連絡先の下に名前を表示する</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">ラベルを表示</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">固定したアプリショートカットをアプリグリッドに表示</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">固定したアプリショートカットをアプリと一緒にアプリグリッドに表示します。</string>
     <string name="settings_more_options_desc">その他のカスタマイズオプション</string>

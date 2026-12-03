@@ -843,6 +843,9 @@
     <string name="settings_pinned_sections_order_dialog_info">길게 누른 채 끌어서 홈의 고정 섹션 순서를 바꾸세요.</string>
     <string name="settings_compact_pinned_contacts_title">고정된 연락처 간단히 보기</string>
     <string name="settings_compact_pinned_contacts_desc">고정된 연락처를 그리드로 표시</string>
+    <string name="settings_compact_pinned_contact_labels_title">고정된 연락처 라벨</string>
+    <string name="settings_compact_pinned_contact_labels_desc">간단히 보기 그리드에서 연락처 아래에 이름 표시</string>
+    <string name="settings_compact_pinned_contact_labels_checkbox_label">라벨 표시</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">고정된 앱 바로가기를 앱 그리드에 표시</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">고정된 앱 바로가기를 앱과 함께 그리드에 표시합니다.</string>
     <string name="settings_more_options_desc">기타 맞춤설정 옵션</string>
