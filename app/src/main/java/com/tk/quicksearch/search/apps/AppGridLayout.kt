@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
@@ -34,6 +35,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -167,6 +169,9 @@ internal fun AppGrid(
         }
     }
     val density = LocalDensity.current
+    // Drag offsets are on-screen pixels, while cell math runs from the grid's start edge, which is
+    // the right edge in RTL.
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     BoxWithConstraints(
             modifier =
@@ -188,6 +193,7 @@ internal fun AppGrid(
         val rowSpacingPx = with(LocalDensity.current) { AppGridRowSpacing.toPx() }
         val reorderRestSlopPx = with(LocalDensity.current) { MergeableReorderRestSlop.toPx() }
         val rowItemWidthPx = with(LocalDensity.current) { rowItemWidth.toPx() }
+        val gridWidthPx = with(LocalDensity.current) { maxWidth.toPx() }
         val scrollContainerHeight =
                 scrollableRowCount?.takeIf { it > 0 }?.let { visibleRows ->
                     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
@@ -254,15 +260,22 @@ internal fun AppGrid(
                     appsInPersistedGridOrder(reorderedVisualApps, columns, oneHandedMode)
         }
 
-        // The dragged item's center, in grid coordinates.
+        // The dragged item's center, in grid coordinates measured from the start edge.
         fun dragCenter(state: PinnedAppDragState): Offset {
             val itemHeightPx = measuredItemHeightPx.takeIf { it > 0f } ?: rowItemWidthPx
             val startColumn = state.startIndex % columns
             val startRow = state.startIndex / columns
             return Offset(
-                    startColumn * (rowItemWidthPx + spacingPx) + rowItemWidthPx / 2f + state.offsetX,
+                    startColumn * (rowItemWidthPx + spacingPx) + rowItemWidthPx / 2f +
+                            screenToGridDeltaX(state.offsetX, isRtl),
                     startRow * (itemHeightPx + rowSpacingPx) + itemHeightPx / 2f + state.offsetY,
             )
+        }
+
+        // The dragged item's center in the grid's local (left-to-right) layout coordinates.
+        fun dragCenterInLayout(state: PinnedAppDragState): Offset {
+            val center = dragCenter(state)
+            return Offset(gridToLayoutX(center.x, gridWidthPx, isRtl), center.y)
         }
 
         // The cell under the dragged item's center, and how far the center is from that cell's
@@ -311,7 +324,7 @@ internal fun AppGrid(
             dragState =
                     state.copy(
                             startIndex = targetIndex,
-                            offsetX = state.offsetX - layoutShiftX,
+                            offsetX = state.offsetX - screenToGridDeltaX(layoutShiftX, isRtl),
                             offsetY = state.offsetY - layoutShiftY,
                     )
         }
@@ -409,7 +422,7 @@ internal fun AppGrid(
                 val rootCenter =
                         gridCoordinatesHolder[0]
                                 ?.takeIf { it.isAttached }
-                                ?.localToRoot(dragCenter(updatedState))
+                                ?.localToRoot(dragCenterInLayout(updatedState))
                 val isOver = rootCenter != null && dropTarget.contains(rootCenter)
                 if (isOver != isOverDropTarget) {
                     isOverDropTarget = isOver

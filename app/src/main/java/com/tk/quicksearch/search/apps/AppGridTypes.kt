@@ -132,6 +132,23 @@ internal class AppGridDropTarget(
         val onDrop: (AppGridEntry) -> Unit,
 )
 
+/**
+ * Converts a horizontal distance between screen pixels (positive is rightward) and grid pixels
+ * (positive is toward the end edge, so leftward in RTL). The conversion is its own inverse.
+ */
+internal fun screenToGridDeltaX(deltaX: Float, isRtl: Boolean): Float = if (isRtl) -deltaX else deltaX
+
+/**
+ * Converts [gridX], measured from the grid's start edge, to the grid's left-to-right layout
+ * coordinates, where RTL grids start at the right edge of [gridWidth].
+ */
+internal fun gridToLayoutX(gridX: Float, gridWidth: Float, isRtl: Boolean): Float =
+        if (isRtl) gridWidth - gridX else gridX
+
+/**
+ * A dragged pinned item. [offsetX] and [offsetY] are its on-screen translation in pixels, so
+ * [offsetX] is not mirrored in RTL.
+ */
 internal data class PinnedAppDragState(
         val key: String,
         val startIndex: Int,

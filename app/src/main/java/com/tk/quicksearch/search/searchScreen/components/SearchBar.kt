@@ -85,6 +85,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.tk.quicksearch.searchEngines.SearchEngine
@@ -657,8 +659,15 @@ internal fun PersistentSearchBar(
                         )
                     }
                 },
+                // Typed text takes its direction and alignment from its first strong character, so
+                // English stays left-aligned in an RTL locale and Arabic right-aligned in an LTR one.
+                // An empty field falls back to the layout direction, matching the placeholder.
                 textStyle =
-                    MaterialTheme.typography.titleMedium.copy(color = iconAndTextColor),
+                    MaterialTheme.typography.titleMedium.copy(
+                        color = iconAndTextColor,
+                        textAlign = TextAlign.Start,
+                        textDirection = TextDirection.Content,
+                    ),
                 lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = SearchFieldMaxLines),
                 leadingIcon = {
                     Box {
