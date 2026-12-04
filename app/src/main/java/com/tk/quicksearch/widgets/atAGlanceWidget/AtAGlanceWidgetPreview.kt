@@ -123,8 +123,10 @@ private fun PreviewRow(
         modifier = Modifier.fillMaxWidth().padding(vertical = AtAGlanceWidgetDimens.ROW_VERTICAL_PADDING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PreviewIcon(row.icon, colors)
-        Spacer(modifier = Modifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        row.icon?.let { icon ->
+            PreviewIcon(icon, colors)
+            Spacer(modifier = Modifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = row.title,

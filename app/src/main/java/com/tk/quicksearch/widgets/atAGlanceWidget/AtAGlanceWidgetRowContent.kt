@@ -104,10 +104,16 @@ internal fun AtAGlanceWidgetRowContent(
                 },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RowIcon(context, row.icon, colors)
-        Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        row.icon?.let { icon ->
+            RowIcon(context, icon, colors)
+            Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+        }
         Column(modifier = GlanceModifier.defaultWeight()) {
             RowText(context, row, colors, textScale)
+        }
+        row.eta?.let { eta ->
+            Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
+            EtaBlock(eta, colors, textScale)
         }
         row.pill?.let { pill ->
             Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.ICON_TEXT_SPACING))
@@ -150,16 +156,22 @@ private fun RowText(
 ) {
     val isCritical = row.titleStyle == AtAGlanceWidgetTitleStyle.CRITICAL
     row.headline?.let { headline ->
-        Text(
-            text = headline,
-            style =
-                TextStyle(
-                    color = colors.title,
-                    fontSize = AtAGlanceWidgetDimens.HEADLINE_FONT_SIZE * textScale,
-                    fontWeight = FontWeight.Medium,
-                ),
-            maxLines = 1,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            row.headlineIcon?.let { icon ->
+                RowIcon(context, icon, colors)
+                Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.BUTTON_SPACING))
+            }
+            Text(
+                text = headline,
+                style =
+                    TextStyle(
+                        color = colors.title,
+                        fontSize = AtAGlanceWidgetDimens.HEADLINE_FONT_SIZE * textScale,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                maxLines = 1,
+            )
+        }
     }
     Text(
         text = row.title,
@@ -246,6 +258,41 @@ private fun RowText(
                 if (index > 0) Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.BUTTON_SPACING))
                 RowButton(context, row, chip, colors, textScale)
             }
+        }
+    }
+}
+
+/** Home's navigation arrival block: a hairline, then "ETA", the arrival time and the time left, right aligned. */
+@Composable
+private fun EtaBlock(
+    eta: AtAGlanceWidgetEta,
+    colors: AtAGlanceWidgetRowColors,
+    textScale: Float,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = GlanceModifier.width(1.dp).fillMaxHeight().background(colors.progressTrack)) {}
+        Spacer(modifier = GlanceModifier.width(AtAGlanceWidgetDimens.ETA_DIVIDER_SPACING))
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = eta.label,
+                style = TextStyle(color = colors.subtitle, fontSize = AtAGlanceWidgetDimens.FOOTER_FONT_SIZE * textScale),
+                maxLines = 1,
+            )
+            Text(
+                text = eta.arrival,
+                style =
+                    TextStyle(
+                        color = colors.title,
+                        fontSize = AtAGlanceWidgetDimens.LARGE_TITLE_FONT_SIZE * textScale,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                maxLines = 1,
+            )
+            Text(
+                text = eta.timeLeft,
+                style = TextStyle(color = colors.title, fontSize = AtAGlanceWidgetDimens.SUBTITLE_FONT_SIZE * textScale),
+                maxLines = 1,
+            )
         }
     }
 }

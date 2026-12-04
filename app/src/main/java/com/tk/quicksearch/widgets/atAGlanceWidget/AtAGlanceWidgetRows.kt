@@ -18,6 +18,7 @@ import com.tk.quicksearch.search.data.ContactBirthday
 import com.tk.quicksearch.search.data.ContactBirthdaysRepository
 import com.tk.quicksearch.search.glance.GlanceNotificationsStore
 import com.tk.quicksearch.search.glance.asEtaText
+import com.tk.quicksearch.search.glance.parseNavigationEta
 import com.tk.quicksearch.search.glance.parseNavigationInstruction
 import com.tk.quicksearch.search.glance.MissedCallNotification
 import com.tk.quicksearch.search.glance.OtpNotifications
@@ -215,8 +216,10 @@ internal class AtAGlanceWidgetRowLoader(
         packageName: String,
         title: String,
         subtitle: String?,
-        icon: AtAGlanceWidgetIcon = AtAGlanceWidgetIcon.App(packageName),
+        icon: AtAGlanceWidgetIcon? = AtAGlanceWidgetIcon.App(packageName),
         headline: String? = null,
+        headlineIcon: AtAGlanceWidgetIcon? = null,
+        eta: AtAGlanceWidgetEta? = null,
         dismiss: AtAGlanceWidgetDismissType? = null,
         titleStyle: AtAGlanceWidgetTitleStyle = AtAGlanceWidgetTitleStyle.BODY,
         titleMaxLines: Int = Int.MAX_VALUE,
@@ -231,8 +234,10 @@ internal class AtAGlanceWidgetRowLoader(
         key = "$prefix-$key",
         icon = icon,
         headline = headline,
+        headlineIcon = headlineIcon,
         title = title,
         subtitle = subtitle,
+        eta = eta,
         tap = AtAGlanceWidgetTap(AtAGlanceWidgetTapType.NOTIFICATION, key = key, packageName = packageName),
         dismiss = dismiss,
         titleStyle = titleStyle,
@@ -525,23 +530,37 @@ internal class AtAGlanceWidgetRowLoader(
             // A Live Update without a bar, such as a ride's "Driver 3 min away", shows its short text instead.
             val fraction =
                 notification.progress.toFloat().div(notification.progressMax).takeIf { notification.progressMax > 0 }
+            val headline = notification.shortCriticalText.takeIf { notification.isNavigation }
+            val arrivalText = (notification.subText ?: notification.text).takeIf { notification.isNavigation }
+            val eta = arrivalText?.let(::parseNavigationEta)
+            // Navigation leads with the turn beside the distance to it, as on home.
+            val maneuver =
+                navigation?.icon?.let { AtAGlanceWidgetIcon.Vector(it) } ?: AtAGlanceWidgetIcon.App(notification.packageName)
             notificationRow(
                 prefix = "progress",
                 key = notification.key,
                 packageName = notification.packageName,
-                // Navigation leads with the turn and the distance to it, as on home.
+                // Without a distance the turn keeps its tile before the text.
                 icon =
-                    navigation?.icon?.let { AtAGlanceWidgetIcon.Maneuver(it, notification.packageName) }
-                        ?: AtAGlanceWidgetIcon.App(notification.packageName),
-                headline = notification.shortCriticalText.takeIf { notification.isNavigation },
-                title = navigation?.title ?: notification.title ?: appLabel,
-                titleMaxLines = if (notification.isNavigation) 1 else Int.MAX_VALUE,
+                    if (headline != null) {
+                        null
+                    } else {
+                        navigation?.icon?.let { AtAGlanceWidgetIcon.Maneuver(it, notification.packageName) }
+                            ?: AtAGlanceWidgetIcon.App(notification.packageName)
+                    },
+                headline = headline,
+                headlineIcon = maneuver.takeIf { headline != null },
+                title = navigation?.action ?: notification.title ?: appLabel,
+                titleMaxLines = if (notification.isNavigation) 2 else Int.MAX_VALUE,
                 subtitle =
                     if (notification.isNavigation) {
-                        (notification.subText ?: notification.text)?.asEtaText()
+                        listOfNotNull(navigation?.toward, arrivalText?.takeIf { eta == null }?.asEtaText())
+                            .joinToString(" · ")
+                            .ifEmpty { null }
                     } else {
                         notification.text ?: notification.subText
                     } ?: appLabel.takeIf { notification.title != null },
+                eta = eta?.let { AtAGlanceWidgetEta(string(R.string.glance_navigation_eta), it.arrival, it.timeLeft) },
                 // Navigation's distance is the headline; its bar is the trip, not a percentage.
                 pill =
                     if (notification.isNavigation) {
@@ -549,7 +568,7 @@ internal class AtAGlanceWidgetRowLoader(
                     } else {
                         fraction?.let { percentFormat.format(it.toDouble()) } ?: notification.shortCriticalText
                     },
-                progress = fraction?.takeIf { it >= MIN_VISIBLE_PROGRESS },
+                progress = fraction?.takeIf { it >= MIN_VISIBLE_PROGRESS && !notification.isNavigation },
             )
         } +
             finished.map { notification ->

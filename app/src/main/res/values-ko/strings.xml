@@ -71,6 +71,7 @@
     <string name="action_app_shortcuts_settings">앱 바로가기 설정</string>
     <string name="action_files_settings">파일 설정</string>
     <string name="action_at_a_glance_settings">한눈에 보기 설정</string>
+    <string name="glance_navigation_eta">도착</string>
     <string name="action_contacts_settings">연락처 설정</string>
     <string name="action_lock_app">잠그기</string>
     <string name="action_unlock_app">잠금 해제</string>

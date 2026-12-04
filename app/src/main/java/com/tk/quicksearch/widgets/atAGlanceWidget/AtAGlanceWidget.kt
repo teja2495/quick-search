@@ -90,6 +90,9 @@ internal object AtAGlanceWidgetDimens {
     val MANEUVER_BADGE_SIZE = 16.dp
     val MANEUVER_BADGE_OVERHANG = 4.dp
 
+    /** Between a navigation's arrival block and its divider, as home's 16dp. */
+    val ETA_DIVIDER_SPACING = 16.dp
+
     // Home's bodyMedium, bodySmall, bodyLarge, headlineSmall, labelMedium and labelSmall.
     val TITLE_FONT_SIZE = 14.sp
     val SUBTITLE_FONT_SIZE = 12.sp

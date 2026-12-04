@@ -141,7 +141,8 @@ internal fun glanceNeutralPillColors() =
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun GlanceStatusRow(
-    icon: @Composable () -> Unit,
+    /** Null leaves out the leading icon column, as when [headlineLeading] carries it instead. */
+    icon: (@Composable () -> Unit)?,
     title: String,
     /** Null leaves the row without a tap target; long press still opens its menu. */
     onClick: (() -> Unit)?,
@@ -152,6 +153,8 @@ internal fun GlanceStatusRow(
     menuItems: (@Composable ColumnScope.(closeMenu: () -> Unit) -> Unit)? = null,
     /** Large text above the title, such as the distance to a navigation's next turn. */
     headline: String? = null,
+    /** Shown right before [headline] on its line, such as a navigation turn arrow. */
+    headlineLeading: (@Composable () -> Unit)? = null,
     titleStyle: TextStyle = MaterialTheme.typography.bodyLarge,
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     titleMaxLines: Int = GlanceTextMaxLines,
@@ -169,6 +172,8 @@ internal fun GlanceStatusRow(
     /** A small control right after the title text, such as a notification's expand chevron. */
     titleTrailing: (@Composable () -> Unit)? = null,
     iconSize: Dp = DesignTokens.IconSize,
+    /** Content after the text and inside the row's tap target, such as a navigation's arrival time. */
+    endContent: (@Composable () -> Unit)? = null,
     /**
      * Content below the whole row and outside its tap target, lined up with the text, such as a
      * notification's buttons and reply field.
@@ -229,20 +234,35 @@ internal fun GlanceStatusRow(
                 horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
+                if (icon != null) {
+                    Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) { icon() }
+                }
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
                 ) {
                     if (headline != null) {
-                        Text(
-                            text = headline,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Medium,
-                            color = titleColor,
-                            maxLines = GlanceTextMaxLines,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        val headlineText: @Composable () -> Unit = {
+                            Text(
+                                text = headline,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Medium,
+                                color = titleColor,
+                                maxLines = GlanceTextMaxLines,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        if (headlineLeading == null) {
+                            headlineText()
+                        } else {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                headlineLeading()
+                                headlineText()
+                            }
+                        }
                     }
                     val titleText: @Composable (Modifier) -> Unit = { textModifier ->
                         Text(
@@ -285,6 +305,7 @@ internal fun GlanceStatusRow(
                     }
                     belowText?.invoke()
                 }
+                endContent?.invoke()
                 if (pillText != null) {
                     Box(
                         modifier =
@@ -363,7 +384,9 @@ internal fun GlanceStatusRow(
             Box(
                 modifier =
                     Modifier.fillMaxWidth().padding(
-                        start = DesignTokens.GlanceRowHorizontalPadding + iconSize + DesignTokens.SpacingMedium,
+                        start =
+                            DesignTokens.GlanceRowHorizontalPadding +
+                                if (icon != null) iconSize + DesignTokens.SpacingMedium else 0.dp,
                         end = DesignTokens.GlanceRowHorizontalPadding,
                         bottom = verticalPadding,
                     ),

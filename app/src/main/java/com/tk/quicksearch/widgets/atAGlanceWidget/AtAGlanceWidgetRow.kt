@@ -45,6 +45,13 @@ internal sealed interface AtAGlanceWidgetIcon {
     ) : AtAGlanceWidgetIcon
 }
 
+/** A navigation's arrival under an "ETA" [label], with the time left until it, drawn right of the text as on home. */
+internal data class AtAGlanceWidgetEta(
+    val label: String,
+    val arrival: String,
+    val timeLeft: String,
+)
+
 /** Home's title styles: bodyMedium, bodySmall (a code's source), bodyLarge (a timer's time), and red SemiBold. */
 internal enum class AtAGlanceWidgetTitleStyle {
     BODY,
@@ -182,9 +189,12 @@ internal data class AtAGlanceWidgetTap(
 internal data class AtAGlanceWidgetRow(
     /** Stable across refreshes, so the launcher keeps the scroll position. */
     val key: String,
-    val icon: AtAGlanceWidgetIcon,
+    /** Null leaves out the leading icon, as when [headlineIcon] carries it instead. */
+    val icon: AtAGlanceWidgetIcon?,
     /** Large text above the title, like the distance to a navigation's next turn. */
     val headline: String? = null,
+    /** Drawn right before [headline] on its line, like a navigation's turn arrow. */
+    val headlineIcon: AtAGlanceWidgetIcon? = null,
     val title: String,
     val subtitle: String? = null,
     val tap: AtAGlanceWidgetTap,
@@ -202,6 +212,8 @@ internal data class AtAGlanceWidgetRow(
     val code: String? = null,
     /** Small text below the rest, like an app notification's app and age. */
     val footer: String? = null,
+    /** A navigation's arrival, right of the text. */
+    val eta: AtAGlanceWidgetEta? = null,
     /** Draws a progress bar below the text, from 0 to 1. */
     val progress: Float? = null,
     /** Buttons below the text, like a missed call's app chips. */
