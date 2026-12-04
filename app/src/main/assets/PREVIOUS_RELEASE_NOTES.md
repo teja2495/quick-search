@@ -1,3 +1,14 @@
+### Version 5.2
+
+- Weather results got an updated design, and they no longer need an API key. Try "Weather in Chicago"
+- World Clock tool no longer needs an API key
+- Updated design for voice search
+- Choose whether search engines open in the in-app browser or your default browser
+- Auto-Backup: Automatically backup your settings to a folder on your device
+- Updated All Apps drawer with sorting & batch-uninstall options
+- Option to enable full app names in results
+- Organized settings and fixed a few bugs
+
 ### Version 5.1
 
 - Design Overhaul: Updated to Material 3 Expressive design

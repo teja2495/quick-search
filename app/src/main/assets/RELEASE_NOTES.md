@@ -1,8 +1,7 @@
-- Weather results got an updated design, and they no longer need an API key. Try "Weather in Chicago"
-- World Clock tool no longer needs an API key
-- Updated design for voice search
-- Choose whether search engines open in the in-app browser or your default browser
-- Auto-Backup: Automatically back up your settings to a folder on your device
-- Updated All Apps drawer with sorting & batch-uninstall options
-- Option to enable full app names in results
-- Organized settings and fixed a few bugs
+- Overlay Mode redesign
+- Long press the AI search button to get answers from multiple AI models at the same time
+- Option to show multiple pinned contacts in one row (in Appearance settings)
+- Option to make search aliases work at the end of a query
+- Aliases for individual file types (in Files settings)
+- Option to hide the Open Keyboard button
+- Support for Korean

@@ -2,7 +2,7 @@
 
 This document highlights all the available features. It also includes details about hidden or non-obvious features that you might miss. Sections from **Overlay Mode** onward follow the order of the Settings screen (Tools settings are covered in the **Tools** section above).
 
-**Version**: 5.2 (Updated November 29, 2026)
+**Version**: 5.3 (Updated December 4, 2026)
 
 ### Search
 
@@ -30,7 +30,7 @@ This document highlights all the available features. It also includes details ab
 - **In-App Browser** - Open links inside Quick Search instead of an external browser. Search engine results open in the matching app when one handles the link, otherwise in the in-app browser; to use your default browser instead, set **Open search results in** to **Default Browser** in Search Engine settings.
 - **Supported Search Engines** (31 total): AI Search, Google, ChatGPT, Gemini, Perplexity, Grok, Google Maps, Waze, Google Drive, Google Photos, Google Play, Google Translate, Kagi, Kagi Assistant, Muse, YouTube, YouTube Music, Spotify, Reddit, Amazon, X (Twitter), Facebook Marketplace, Bing, DuckDuckGo, Brave, Startpage, You.com, AI Mode, Claude, Wikipedia, F-Droid. Waze, Kagi Assistant, and Muse require their apps to be installed.
 - **YouTube Searches in LibreTube or NewPipe** - The YouTube search engine opens YouTube links, so it can open in LibreTube, NewPipe, or another YouTube client. In Android's App Info for that client, open Set as default, turn on Open supported links, and check every link. Then do the opposite for the YouTube app: turn off Open supported links.
-- **AI Search** - Get AI answers directly in Quick Search once an AI provider is set up, and ask follow-up questions to continue the conversation.
+- **AI Search** - Get AI answers directly in Quick Search once an AI provider is set up, and ask follow-up questions to continue the conversation. Long-press the AI Search button and choose **Search with Multiple Models** to get answers from several models at the same time.
 - **Web Search Suggestions** - Suggestions appear as you type. Turn them off or change how many appear in Search Results settings.
 
 ---
@@ -76,7 +76,7 @@ This document highlights all the available features. It also includes details ab
 
 Type an alias before your query to tell Quick Search what you want to do.
 
-- **Search Section Aliases** - Search only one section, such as apps, app shortcuts, contacts, files, or device settings. For contacts and files, this also runs a deeper search.
+- **Search Section Aliases** - Search only one section, such as apps, app shortcuts, contacts, files, or device settings. For contacts and files, this also runs a deeper search. Section and tool aliases also work at the end of a query, so you can switch sections without retyping.
 - **Search Engine Aliases** - Search a specific engine by typing its alias (e.g. `ggl` for Google). Aliases also work at the end of a query; press space to trigger them.
 - **Multiple Aliases** - Give the same section, search engine, or tool more than one alias.
 - **Tool Aliases** - Set aliases to switch the search bar into a tool's mode, such as calculator, date & time calculator, currency converter, dictionary, or weather (`wtr` by default).
@@ -198,7 +198,7 @@ Available when Quick Search is set as your launcher.
 
 ### Overlay Mode
 
-- **Overlay Mode** - Show the search bar over whatever app you're using, so you can search without leaving it.
+- **Overlay Mode** - Show the search bar over whatever app you're using, so you can search without leaving it. The overlay fits its content and blurs the app behind it.
 
 ---
 
@@ -223,6 +223,7 @@ Available when Quick Search is set as your launcher.
 - **Pinned Sections Order** - Reorder pinned sections on Home.
 - **Pinned App Shortcuts in App Grid** - Show pinned app shortcuts in the app grid alongside apps.
 - **Unified Pinned Items** - Show all pinned items in one list on Home instead of separate sections. Off by default.
+- **Compact Pinned Contacts** - Show pinned contacts in a grid, several per row like pinned apps, and drag them to reorder. Turn on **Show Labels** to show names below them.
 - **Apps Per Row** - Choose how many apps appear per row in results and suggestions.
 - **App Icon Size** - Adjust the size of app icons in results and suggestions.
 - **App Labels** - Show or hide app names under icons.
@@ -280,7 +281,7 @@ The following pages open from Search Results settings.
 #### Files & Folders
 
 - **Show Folders** - Choose whether folders appear in search results.
-- **File Types** - Choose which file types are searchable (documents, pictures, videos, audio, APKs, other).
+- **File Types** - Choose which file types are searchable (documents, pictures, videos, audio, APKs, other). Set an alias for any file type to search only that type.
 - **Excluded Extensions** - See and remove excluded file extensions.
 - **System & Hidden Files** - Show or hide system and hidden files.
 - **Folder Filters** - Choose folders to include or exclude from file search.
@@ -358,6 +359,7 @@ An optional Home section that shows useful information when it matters.
 - **Top Result Indicator** - Show or hide the marker on the result that Enter will open.
 - **Open Top Result with Keyboard** - Enter opens the top result by default. Turn this off to make Enter search your default search engine instead.
 - **Open Keyboard** - Turn off to stop the keyboard opening automatically, useful if you mainly use pinned items.
+- **Open Keyboard Button** - Turn off to hide the **Open Keyboard** and mic buttons that appear when the keyboard is closed.
 - **Clear Query** - Your last query is cleared when you reopen the app. Turn this off to keep it.
 - **Auto-Close App** - Close Quick Search automatically after you open something.
 - **Show in Recents** - Show Quick Search in your device's recent apps.
@@ -399,14 +401,14 @@ See the status of each permission and grant it from here.
 
 ### Language
 
-- **App Language** - Use a different language in Quick Search than on your device. Available in Arabic, Chinese (Simplified), Dutch, English, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Polish, Portuguese (Brazil), Russian, Spanish, Telugu, and Turkish.
+- **App Language** - Use a different language in Quick Search than on your device. Available in Arabic, Chinese (Simplified), Dutch, English, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Telugu, and Turkish.
 
 ---
 
 ### Other Options
 
 - **Backup & Restore Settings** - Export or import your settings, e.g. when switching phones. Settings are also backed up automatically through Android's backup system.
-- **Auto-Backup** - In **Export Data**, tap **Schedule Auto-Backup** to back up the items checked there to a folder you pick, daily, every 3 days, or weekly. Choose how many backups to keep (1, 3, or 5); older ones are deleted after each backup.
+- **Auto-Backup** - In **Export Data**, tap **Schedule Auto-Backup** to backup the items checked there to a folder you pick, daily, every 3 days, or weekly. Choose how many backups to keep (1, 3, or 5); older ones are deleted after each backup.
 - **Send Feedback** - Send feedback, bug reports, and feature requests to [tejakarlapudi.apps@gmail.com](mailto:tejakarlapudi.apps@gmail.com).
 - **Rate Quick Search** - Leave a rating for the app.
 - **Development** - View the source code on GitHub.
