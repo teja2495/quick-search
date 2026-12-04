@@ -243,9 +243,17 @@ class WidgetsPanelPreferences(
     fun setLayoutLocked(locked: Boolean) = setBooleanPref(KEY_LAYOUT_LOCKED, locked)
 
     fun getWidgets(): List<PanelWidgetInfo> {
-        val widgets = readWidgets()
-        if (prefs.getBoolean(KEY_QUICK_NOTE_IN_WIDGETS, false)) return widgets
-        return migrateQuickNote(widgets)
+        val stored = readWidgets()
+        val widgets = if (prefs.getBoolean(KEY_QUICK_NOTE_IN_WIDGETS, false)) stored else migrateQuickNote(stored)
+        WidgetStackPageMemory
+            .loadIfNeeded({ prefs.getString(KEY_VIEWED_STACK_PAGES, null) }, widgets)
+            ?.let(::setViewedStackPages)
+        return widgets
+    }
+
+    /** See [WidgetStackPageMemory]. */
+    fun setViewedStackPages(value: String) {
+        prefs.edit().putString(KEY_VIEWED_STACK_PAGES, value).apply()
     }
 
     /**
@@ -472,6 +480,7 @@ class WidgetsPanelPreferences(
     private companion object {
         const val KEY_LAYOUT_LOCKED = "widgets_panel_layout_locked"
         const val KEY_WIDGETS_PANEL_ITEMS = "widgets_panel_items"
+        const val KEY_VIEWED_STACK_PAGES = "widgets_panel_viewed_stack_pages"
         const val FIELD_IS_IN_PANEL = "isInPanel"
         const val FIELD_APP_WIDGET_ID = "appWidgetId"
         const val FIELD_PROVIDER_PACKAGE = "providerPackage"

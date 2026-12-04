@@ -447,8 +447,9 @@ internal fun HomePinnedWidgetItem(
         }
     if (pageInfos.isEmpty()) return
     val isStack = pageInfos.size > 1
-    val stackState = rememberWidgetStackState()
-    SyncWidgetStackPages(pageCount = pageInfos.size, state = stackState)
+    val shownPageIds = remember(pageInfos) { pageInfos.map { it.first } }
+    val stackState = rememberWidgetStackState(onHome = true, shownPageIds = shownPageIds)
+    SyncWidgetStackPages(onHome = true, pageIds = pageIds, shownPageIds = shownPageIds, state = stackState)
     // Edit actions act on the page in view.
     val currentPageId = pageInfos.getOrNull(stackState.settledPage)?.first ?: pageInfos.first().first
     val currentPageInfo = pageInfos.firstOrNull { it.first == currentPageId }?.second
@@ -526,7 +527,7 @@ internal fun HomePinnedWidgetItem(
             // A single widget goes through the stack layout too, so its hosted view keeps its
             // place when a second page turns it into a stack.
             WidgetStackPager(
-                pageIds = pageInfos.map { it.first },
+                pageIds = shownPageIds,
                 state = stackState,
                 userScrollEnabled = !isEditing,
             ) { pageId ->

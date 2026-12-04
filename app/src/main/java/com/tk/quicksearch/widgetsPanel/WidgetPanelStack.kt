@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -305,33 +306,76 @@ internal class WidgetStackState(initialPage: Int) {
     }
 }
 
+/** Opens on the page of [shownPageIds] last viewed (see [WidgetStackPageMemory]). */
 @Composable
-internal fun rememberWidgetStackState(): WidgetStackState =
-    rememberSaveable(saver = WidgetStackState.Saver) { WidgetStackState(0) }
+internal fun rememberWidgetStackState(
+    onHome: Boolean,
+    shownPageIds: List<Int>,
+): WidgetStackState =
+    rememberSaveable(saver = WidgetStackState.Saver) {
+        val viewed = WidgetStackPageMemory.viewedPage(onHome, shownPageIds)
+        WidgetStackState(shownPageIds.indexOf(viewed).coerceAtLeast(0))
+    }
 
 /**
- * Keeps [state] on a real page as pages come and go, and slides to a page just added. Call it
- * where the widget is composed even before it becomes a stack, so the slide also plays when the
- * second page turns it into one.
+ * Keeps [state] on the last viewed page as pages come and go, and slides to a page just added to
+ * the stack's record ([pageIds]). [shownPageIds] are the pages actually shown, which can briefly
+ * lack one whose provider is unavailable; such a page coming back is not "added", so the stack
+ * stays where it was. Call it where the widget is composed even before it becomes a stack, so the
+ * slide also plays when the second page turns it into one.
  */
 @Composable
 internal fun SyncWidgetStackPages(
-    pageCount: Int,
+    onHome: Boolean,
+    pageIds: List<Int>,
+    shownPageIds: List<Int>,
     state: WidgetStackState,
 ) {
+    val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     // Saved so a page added from a bind or configure screen that recreated the activity still
     // counts as added.
-    var lastPageCount by rememberSaveable { mutableIntStateOf(pageCount) }
-    LaunchedEffect(pageCount) {
+    var lastPageIds by rememberSaveable { mutableStateOf(pageIds.toIntArray()) }
+    LaunchedEffect(pageIds, shownPageIds) {
+        val added = pageIds.filterNot { it in lastPageIds }
+        lastPageIds = pageIds.toIntArray()
+        val newPage = added.lastOrNull { it in shownPageIds }
+        val viewed = WidgetStackPageMemory.viewedPage(onHome, pageIds)
         when {
-            pageCount > lastPageCount -> {
-                state.animateToPage(scope, pageCount - 1)
+            newPage != null -> {
+                WidgetStackPageMemory.setViewedPage(context, onHome, pageIds, newPage)
+                state.animateToPage(scope, shownPageIds.indexOf(newPage))
                 state.revealIndicator()
             }
-            state.settledPage > pageCount - 1 -> state.snapToPage((pageCount - 1).coerceAtLeast(0))
+            viewed != null && viewed in shownPageIds -> {
+                val index = shownPageIds.indexOf(viewed)
+                if (index != state.settledPage) state.snapToPage(index)
+            }
+            else -> {
+                if (state.settledPage > shownPageIds.lastIndex) {
+                    state.snapToPage(shownPageIds.lastIndex.coerceAtLeast(0))
+                }
+                // The viewed page was removed: the page now in view takes its place.
+                if (viewed == null && pageIds.size > 1) {
+                    shownPageIds.getOrNull(state.settledPage)?.let {
+                        WidgetStackPageMemory.setViewedPage(context, onHome, pageIds, it)
+                    }
+                }
+            }
         }
-        lastPageCount = pageCount
+    }
+    // Remember the page the user settles on. A viewed page that is only briefly not shown is kept.
+    val currentPageIds by rememberUpdatedState(pageIds)
+    val currentShownPageIds by rememberUpdatedState(shownPageIds)
+    LaunchedEffect(state, onHome) {
+        snapshotFlow { state.settledPage }
+            .collect { page ->
+                if (currentPageIds.size < 2) return@collect
+                val viewed = WidgetStackPageMemory.viewedPage(onHome, currentPageIds)
+                if (viewed != null && viewed !in currentShownPageIds) return@collect
+                val pageId = currentShownPageIds.getOrNull(page) ?: return@collect
+                WidgetStackPageMemory.setViewedPage(context, onHome, currentPageIds, pageId)
+            }
     }
 }
 

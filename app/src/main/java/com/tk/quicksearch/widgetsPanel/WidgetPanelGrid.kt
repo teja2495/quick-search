@@ -551,8 +551,9 @@ private fun BoxScope.WidgetPanelGridItem(
         }
     if (pageInfos.isEmpty()) return
     val isStack = pageInfos.size > 1
-    val stackState = rememberWidgetStackState()
-    SyncWidgetStackPages(pageCount = pageInfos.size, state = stackState)
+    val shownPageIds = remember(pageInfos) { pageInfos.map { it.first } }
+    val stackState = rememberWidgetStackState(onHome = false, shownPageIds = shownPageIds)
+    SyncWidgetStackPages(onHome = false, pageIds = pageIds, shownPageIds = shownPageIds, state = stackState)
     LaunchedEffect(stackIndicatorRevealKey) {
         if (stackIndicatorRevealKey > 0) stackState.revealIndicator()
     }
@@ -614,7 +615,7 @@ private fun BoxScope.WidgetPanelGridItem(
         // A single widget goes through the stack layout too, so its hosted view keeps its place
         // (and its loaded content) when a second page turns it into a stack.
         WidgetStackPager(
-            pageIds = pageInfos.map { it.first },
+            pageIds = shownPageIds,
             state = stackState,
             userScrollEnabled = !isEditing,
             pageContent = pageContent,
