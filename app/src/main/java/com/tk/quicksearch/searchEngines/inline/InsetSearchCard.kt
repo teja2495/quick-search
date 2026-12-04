@@ -126,6 +126,8 @@ data class InsetCardStyle(
     val containerColor: Color,
     val borderWidth: Dp,
     val borderColor: Color,
+    /** The accent halo around the card; off on the theme background (no wallpaper). */
+    val showGlow: Boolean = true,
 ) {
     /** Squares off the bottom corners as the card goes full bleed against the keyboard. */
     fun shape(fullBleedFraction: Float): RoundedCornerShape {
@@ -156,6 +158,7 @@ internal fun rememberInsetCardStyle(
             cardStyle.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground)),
         borderWidth = cardStyle.borderWidth(),
         borderColor = cardStyle.borderColor(AppColors.Accent),
+        showGlow = showWallpaperBackground,
     )
 }
 
@@ -280,7 +283,8 @@ internal fun InsetSearchCard(
                     // The overlay's cards bring their own finish instead of the accent glow.
                     // The shine goes over the card's own fill, which would otherwise cover it.
                     if (isOverlayCard) Modifier.overlayCardHighlight(shape)
-                    else Modifier.insetCardGlow(style.borderColor, shape),
+                    else if (style.showGlow) Modifier.insetCardGlow(style.borderColor, shape)
+                    else Modifier,
                 ).insetCardBackdrop(true, shape),
         color = insetCardBackground(true, style.containerColor),
         shape = shape,
