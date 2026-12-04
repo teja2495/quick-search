@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">ఫాంట్ పరిమాణం, సిస్టమ్ ఫాంట్, టెక్స్ట్ రంగు మొదలైనవి</string>
     <string name="settings_theme_card_desc">డార్క్ మోడ్, యాక్సెంట్ రంగు, Material You మొదలైనవి</string>
     <string name="settings_background_card_desc">వాల్‌పేపర్, అనుకూల చిత్రం, బ్లర్ మొదలైనవి</string>
+    <string name="settings_background_overlay_unavailable">ఓవర్‌లే మోడ్ ఎల్లప్పుడూ మీ థీమ్‌నే బ్యాక్‌గ్రౌండ్‌గా ఉపయోగిస్తుంది</string>
     <string name="settings_search_bar_card_desc">రంగులు, అంచు, మూలలు మొదలైనవి</string>
     <string name="settings_result_cards_card_desc">మూలల వక్రత, పారదర్శకత, బ్లర్ మొదలైనవి</string>
     <string name="settings_layout_card_desc">సెర్చ్ ఇంజిన్ శైలి, కాంపాక్ట్ లేఅవుట్ మొదలైనవి</string>

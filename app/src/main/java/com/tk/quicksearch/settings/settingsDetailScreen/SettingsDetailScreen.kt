@@ -309,6 +309,7 @@ internal fun SettingsDetailLevel1Screen(
                                 )
                             },
                             bottomSearchBarEnabled = state.bottomSearchBarEnabled,
+                            overlayModeEnabled = state.overlayModeEnabled,
                             onToggleBottomSearchBar = { enabled ->
                                 callbacks.onApplySettingsCommand(
                                     SettingsCommand.Toggle(

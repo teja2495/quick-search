@@ -67,14 +67,14 @@ internal fun rememberSearchBarGeometry(
     // clear anyway. With the keyboard open nothing reserves that space, so the card spreads to the
     // screen edges and down onto the keyboard. Keyed on the IME animation target so the card starts
     // moving together with the keyboard in both directions instead of after it settles. The overlay
-    // has no gesture handle to clear, so its card always spans the overlay's full width. The in-app
-    // number pad stands in for the keyboard, so the card meets it the same way.
+    // docks the card above the keyboard the same way. Its number pad stands in for the keyboard
+    // (as the in-app one does here), so the card meets it the same way.
     @OptIn(ExperimentalLayoutApi::class)
     val isImeOpeningOrOpen = WindowInsets.imeAnimationTarget.getBottom(density) > 0
     val insetEngineStripFullBleedFractionState =
             animateFloatAsState(
                     targetValue =
-                            if (useInsetEngineStrip && (isOverlayPresentation || isImeOpeningOrOpen || isNumberPadVisible)) {
+                            if (useInsetEngineStrip && (isImeOpeningOrOpen || isNumberPadVisible)) {
                                 1f
                             } else {
                                 0f
@@ -108,14 +108,19 @@ internal fun rememberSearchBarGeometry(
                 }
             } else if (showBottomSearchBar) {
                 Modifier.padding(
+                        // In the overlay the results card's own gap above the bar matches the top bar's.
                         top =
-                                if (state.oneHandedMode) {
+                                if (state.oneHandedMode && !isOverlayPresentation) {
                                     DesignTokens.SpacingXSmall
                                 } else {
                                     0.dp
                                 },
-                        bottom = DesignTokens.SpacingMedium,
+                        // The overlay keeps the same gap above the keyboard as above the bar.
+                        bottom = if (isOverlayPresentation) DesignTokens.SpacingSmall else DesignTokens.SpacingMedium,
                 )
+            } else if (isOverlayPresentation) {
+                // The overlay's results card keeps its own gap below the bar (OverlaySplitLayout).
+                Modifier.zIndex(1f)
             } else {
                 // The results extend up beneath the top bar; keep the bar above them for touches.
                 Modifier.zIndex(1f).padding(

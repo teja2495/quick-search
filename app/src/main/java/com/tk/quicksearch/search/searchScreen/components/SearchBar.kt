@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.InterceptPlatformTextInput
 import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
 import kotlinx.coroutines.awaitCancellation
 import androidx.compose.ui.Modifier
+import com.tk.quicksearch.overlay.overlayCardHighlight
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
@@ -204,6 +205,8 @@ internal fun PersistentSearchBar(
         .readableOn(contrastBackground)
     val accentIconColor = accentColor.readableOn(contrastBackground, minimumContrast = 3f)
     val isDarkTheme = LocalAppIsDarkTheme.current
+    // In the overlay the bar is one of its floating cards, which bring their own finish.
+    val isOverlayCard = com.tk.quicksearch.overlay.LocalOverlayCards.current
     val lightWallpaperSearchBar = !isDarkTheme && showWallpaperBackground
     val searchBarIconColor = AppColors.getSearchBarSecondaryIconTint(showWallpaperBackground).readableOn(contrastBackground, 3f)
     val isAliasDetected =
@@ -475,12 +478,12 @@ internal fun PersistentSearchBar(
             modifier
                 .fillMaxWidth()
                 .welcomeMorphTarget(cornerRadius, searchBarBackground)
-                .then(if (transparentBackground) Modifier else Modifier.insetCardGlow(restingBorderColor, barShape))
+                .then(if (transparentBackground || isOverlayCard) Modifier else Modifier.insetCardGlow(restingBorderColor, barShape))
                 .searchBarListeningGlow(listeningGlow, cornerRadius, accentColor)
                 .graphicsLayer {
                     // The inset strip already paints the card behind a transparent bar, so an
                     // accent-tinted shadow would only wash colour across the bar's interior.
-                    if (!isDarkTheme && !transparentBackground) {
+                    if (!isDarkTheme && !transparentBackground && !isOverlayCard) {
                         val elevationDp =
                             if (lightWallpaperSearchBar) {
                                 DesignTokens.ElevationLevel5
@@ -561,6 +564,9 @@ internal fun PersistentSearchBar(
                         )
                     },
                 ).clip(barShape)
+                // The overlay cards' top-edge shine, over the bar's own fill. A transparent bar sits inside
+                // the compact engine card, which has its own shine; on the bar it would read as an outline.
+                .then(if (isOverlayCard && !transparentBackground) Modifier.overlayCardHighlight(barShape) else Modifier)
                 .insetCardBackdrop(!transparentBackground && !opaqueBackground, barShape, anywhere = true)
                 .background(insetCardBackground(!opaqueBackground, searchBarBackground, anywhere = true)),
     ) {

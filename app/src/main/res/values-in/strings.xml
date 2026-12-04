@@ -759,6 +759,7 @@
     <string name="settings_font_card_desc">Ukuran font, font sistem, warna teks, dll.</string>
     <string name="settings_theme_card_desc">Mode gelap, warna aksen, Material You, dll.</string>
     <string name="settings_background_card_desc">Wallpaper, gambar kustom, blur, dll.</string>
+    <string name="settings_background_overlay_unavailable">Mode Overlay selalu menggunakan tema Anda sebagai latar belakang</string>
     <string name="settings_search_bar_card_desc">Warna, bingkai, sudut, dll.</string>
     <string name="settings_result_cards_card_desc">Radius sudut, transparansi, blur, dll.</string>
     <string name="settings_layout_card_desc">Gaya mesin pencari, tata letak ringkas, dll.</string>

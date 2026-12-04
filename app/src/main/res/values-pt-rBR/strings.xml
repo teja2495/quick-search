@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">Tamanho da fonte, fonte do sistema, cor do texto etc.</string>
     <string name="settings_theme_card_desc">Modo escuro, cor de destaque, Material You etc.</string>
     <string name="settings_background_card_desc">Papel de parede, imagem própria, desfoque etc.</string>
+    <string name="settings_background_overlay_unavailable">O modo sobreposição sempre usa seu tema como plano de fundo</string>
     <string name="settings_search_bar_card_desc">Cores, borda, cantos etc.</string>
     <string name="settings_result_cards_card_desc">Raio dos cantos, transparência, desfoque etc.</string>
     <string name="settings_layout_card_desc">Estilo dos buscadores, layout compacto etc.</string>

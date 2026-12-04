@@ -55,6 +55,7 @@ fun AppearanceSettingsSection(
         oneHandedMode: Boolean,
         onToggleOneHandedMode: (Boolean) -> Unit,
         bottomSearchBarEnabled: Boolean,
+        overlayModeEnabled: Boolean,
         onToggleBottomSearchBar: (Boolean) -> Unit,
         compactLayoutEnabled: Boolean,
         onToggleCompactLayout: (Boolean) -> Unit,
@@ -239,7 +240,7 @@ fun AppearanceSettingsSection(
                     },
             )
         }
-        card(expanded = backgroundCardExpanded) {
+        card(expanded = backgroundCardExpanded && !overlayModeEnabled) {
             WallpaperCard(
                     wallpaperBackgroundAlpha = wallpaperBackgroundAlpha,
                     wallpaperBlurRadius = wallpaperBlurRadius,
@@ -262,6 +263,7 @@ fun AppearanceSettingsSection(
                         backgroundCardExpanded = expanded
                         gesturePreferences.setAppearanceCardExpanded(CARD_BACKGROUND, expanded)
                     },
+                    overlayModeEnabled = overlayModeEnabled,
             )
         }
         card(expanded = searchBarCardExpanded) {
@@ -279,6 +281,7 @@ fun AppearanceSettingsSection(
                     searchEngineCompactRowCount = searchEngineCompactRowCount,
                     appIconShape = appIconShape,
                     iconPackPackage = selectedIconPackPackage,
+                    overlayModeEnabled = overlayModeEnabled,
                     expanded = searchBarCardExpanded,
                     onExpandedChange = { expanded ->
                         searchBarCardExpanded = expanded
@@ -290,6 +293,7 @@ fun AppearanceSettingsSection(
             ResultCardStyleCard(
                     resultCardStyle = resultCardStyle,
                     onSetResultCardStyle = onSetResultCardStyle,
+                    overlayModeEnabled = overlayModeEnabled,
                     expanded = resultCardsCardExpanded,
                     onExpandedChange = { expanded ->
                         resultCardsCardExpanded = expanded

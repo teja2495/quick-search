@@ -755,6 +755,7 @@
 <string name="settings_font_card_desc">Yazı tipi boyutu, sistem yazı tipi, metin rengi vb.</string>
 <string name="settings_theme_card_desc">Koyu mod, vurgu rengi, Material You vb.</string>
 <string name="settings_background_card_desc">Duvar kâğıdı, özel görsel, bulanıklık vb.</string>
+<string name="settings_background_overlay_unavailable">Katman modu arka plan olarak her zaman temanızı kullanır</string>
 <string name="settings_search_bar_card_desc">Renkler, kenarlık, köşeler vb.</string>
 <string name="settings_result_cards_card_desc">Köşe yarıçapı, saydamlık, bulanıklık vb.</string>
 <string name="settings_layout_card_desc">Arama motoru stili, kompakt düzen vb.</string>

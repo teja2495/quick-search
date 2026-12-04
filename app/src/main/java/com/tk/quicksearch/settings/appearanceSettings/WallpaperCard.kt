@@ -99,6 +99,8 @@ fun WallpaperCard(
         expanded: Boolean = true,
         onExpandedChange: (Boolean) -> Unit = {},
         modifier: Modifier = Modifier,
+        /** The overlay always uses the theme background, so the card stays shut and says so. */
+        overlayModeEnabled: Boolean = false,
 ) {
     val view = LocalView.current
     val context = LocalContext.current
@@ -174,8 +176,10 @@ fun WallpaperCard(
             title = stringResource(R.string.settings_wallpaper_card_title),
             icon = MaterialSymbols.Image,
             description = stringResource(R.string.settings_background_card_desc),
-            expanded = expanded,
+            expanded = expanded && !overlayModeEnabled,
             onExpandedChange = onExpandedChange,
+            enabled = !overlayModeEnabled,
+            onDisabledClick = { AppMessages.show(context, R.string.settings_background_overlay_unavailable) },
             tileCount = 1,
             modifier = modifier,
             firstTileContent = {

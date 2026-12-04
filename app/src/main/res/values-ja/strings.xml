@@ -762,6 +762,7 @@
     <string name="settings_font_card_desc">文字サイズ、システムフォント、文字色など</string>
     <string name="settings_theme_card_desc">ダークモード、アクセントカラー、Material You など</string>
     <string name="settings_background_card_desc">壁紙、カスタム画像、ぼかしなど</string>
+    <string name="settings_background_overlay_unavailable">オーバーレイモードでは常にテーマが背景として使われます</string>
     <string name="settings_search_bar_card_desc">色、枠線、角など</string>
     <string name="settings_result_cards_card_desc">角の丸み、透明度、ぼかしなど</string>
     <string name="settings_layout_card_desc">検索エンジンのスタイル、コンパクトレイアウトなど</string>

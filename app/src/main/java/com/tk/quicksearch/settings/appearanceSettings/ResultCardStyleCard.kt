@@ -39,6 +39,11 @@ fun ResultCardStyleCard(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    /**
+     * In overlay mode the result rows sit on the overlay's opaque card, over no wallpaper, so the
+     * transparency and blur options have nothing to change and are left out.
+     */
+    overlayModeEnabled: Boolean = false,
 ) {
     val view = LocalView.current
     // Sliders hold their value locally and persist once the drag settles.
@@ -56,7 +61,7 @@ fun ResultCardStyleCard(
         description = stringResource(R.string.settings_result_cards_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
-        tileCount = 3,
+        tileCount = if (overlayModeEnabled) 2 else 3,
         modifier = modifier,
         firstTileContent = {
             SliderSetting(
@@ -77,7 +82,7 @@ fun ResultCardStyleCard(
                 },
             )
 
-            SliderSetting(
+            if (!overlayModeEnabled) SliderSetting(
                 label = stringResource(R.string.settings_wallpaper_transparency_label),
                 value = transparency,
                 valueRange = 0f..1f,
@@ -97,7 +102,7 @@ fun ResultCardStyleCard(
             )
         },
     ) {
-        SegmentedTile(index = 1, count = 3) {
+        if (!overlayModeEnabled) SegmentedTile(index = 1, count = 3) {
             SettingsToggleRow(
                 title = stringResource(R.string.settings_search_chrome_blur_title),
                 subtitle = stringResource(R.string.settings_result_card_blur_desc),
@@ -106,7 +111,7 @@ fun ResultCardStyleCard(
                 showDivider = false,
             )
         }
-        SegmentedTile(index = 2, count = 3) {
+        SegmentedTile(index = if (overlayModeEnabled) 1 else 2, count = if (overlayModeEnabled) 2 else 3) {
             TonalButton(
                 text = stringResource(R.string.settings_launcher_icon_reset_default),
                 icon = MaterialSymbols.RestartAlt,

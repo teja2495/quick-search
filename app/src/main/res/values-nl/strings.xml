@@ -789,6 +789,7 @@
     <string name="settings_font_card_desc">Lettergrootte, systeemlettertype, tekstkleur, enz.</string>
     <string name="settings_theme_card_desc">Donkere modus, accentkleur, Material You, enz.</string>
     <string name="settings_background_card_desc">Achtergrond, eigen afbeelding, vervaging, enz.</string>
+    <string name="settings_background_overlay_unavailable">De overlay-modus gebruikt altijd je thema als achtergrond</string>
     <string name="settings_search_bar_card_desc">Kleuren, rand, hoeken, enz.</string>
     <string name="settings_result_cards_card_desc">Hoekradius, transparantie, vervaging, enz.</string>
     <string name="settings_layout_card_desc">Stijl van zoekmachines, compacte indeling, enz.</string>

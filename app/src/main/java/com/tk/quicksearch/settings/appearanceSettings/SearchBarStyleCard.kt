@@ -99,6 +99,11 @@ fun SearchBarStyleCard(
     searchEngineCompactRowCount: Int = 1,
     appIconShape: AppIconShape = AppIconShape.DEFAULT,
     iconPackPackage: String? = null,
+    /**
+     * In overlay mode the bar has no outline and always sits on the overlay's opaque card, over no
+     * wallpaper, so the border, transparency and blur options have nothing to change and are left out.
+     */
+    overlayModeEnabled: Boolean = false,
 ) {
     val view = LocalView.current
     // Sliders drive the preview locally and persist once the drag settles.
@@ -119,6 +124,10 @@ fun SearchBarStyleCard(
                 backgroundTransparency = transparency,
                 cornerRadiusDp = cornerRadiusDp,
             ).let { if (fixedShape) it.withFixedShape() else it }
+            .let { if (overlayModeEnabled) it.copy(borderWidthDp = 0f, backgroundTransparency = 0f) else it }
+    // Tiles below the first: blur (left out in overlay mode), icons, reset.
+    val tileCount = if (overlayModeEnabled) 3 else 4
+    val tileOffset = if (overlayModeEnabled) 1 else 0
 
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_search_bar_style_title),
@@ -126,7 +135,7 @@ fun SearchBarStyleCard(
         description = stringResource(R.string.settings_search_bar_card_desc),
         expanded = expanded,
         onExpandedChange = onExpandedChange,
-        tileCount = 4,
+        tileCount = tileCount,
         modifier = modifier,
         firstTileContent = {
 
@@ -164,7 +173,7 @@ fun SearchBarStyleCard(
                 },
             )
 
-            ColorChoiceRow(
+            if (!overlayModeEnabled) ColorChoiceRow(
                 label = stringResource(R.string.widget_border_color),
                 defaultLabel = stringResource(R.string.settings_search_bar_color_accent),
                 customArgb = searchBarStyle.borderColorArgb,
@@ -180,7 +189,7 @@ fun SearchBarStyleCard(
 
             // The compact engine card fixes the bar's shape (SearchBarStyle.hasFixedShape).
             if (!fixedShape) {
-                SliderSetting(
+                if (!overlayModeEnabled) SliderSetting(
                     label = stringResource(R.string.widget_slider_border),
                     value = borderWidthDp,
                     valueRange = SearchBarStyle.MIN_BORDER_WIDTH_DP..SearchBarStyle.MAX_BORDER_WIDTH_DP,
@@ -217,7 +226,7 @@ fun SearchBarStyleCard(
                 )
             }
 
-            SliderSetting(
+            if (!overlayModeEnabled) SliderSetting(
                 label = stringResource(R.string.settings_wallpaper_transparency_label),
                 value = transparency,
                 valueRange = 0f..1f,
@@ -236,7 +245,7 @@ fun SearchBarStyleCard(
             )
         },
     ) {
-      SegmentedTile(index = 1, count = 4) {
+      if (!overlayModeEnabled) SegmentedTile(index = 1, count = tileCount) {
                 SettingsToggleRow(
                     title = stringResource(R.string.settings_search_chrome_blur_title),
                     subtitle = stringResource(R.string.settings_search_chrome_blur_desc),
@@ -245,7 +254,7 @@ fun SearchBarStyleCard(
                     showDivider = false,
                 )
       }
-      SegmentedTile(index = 2, count = 4) {
+      SegmentedTile(index = 2 - tileOffset, count = tileCount) {
                 SearchBarIconsRow(
                     showMicIcon = searchBarStyle.showMicIcon,
                     onToggleMicIcon =
@@ -257,7 +266,7 @@ fun SearchBarStyleCard(
                     onToggleSettingsIcon = onToggleSettingsIcon,
                 )
       }
-      SegmentedTile(index = 3, count = 4) {
+      SegmentedTile(index = 3 - tileOffset, count = tileCount) {
             TonalButton(
                 text = stringResource(R.string.settings_launcher_icon_reset_default),
                 icon = MaterialSymbols.RestartAlt,

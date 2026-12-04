@@ -83,6 +83,28 @@ private const val AutoSizeStep = 0.25f
 /** Container opacity of the search quick actions (50% transparent). */
 private const val QuickActionTranslucentAlpha = 0.5f
 
+/** How far a dark-mode pill steps up from what it sits on, so it reads as raised. */
+private const val DARK_PILL_LIFT = 0.14f
+private const val LIGHT_PILL_SHADE = 0.06f
+
+/**
+ * The quick-action pills' fill: a raised step above the surface they sit on (the overlay's card,
+ * or the engine strip, band or wallpaper), not the theme's secondary container, which can nearly
+ * match the strip. In the overlay they step up from its row tone; elsewhere a white lift in dark
+ * mode and a light shade in light mode work over any surface behind them.
+ */
+@Composable
+private fun quickActionPillContainer(): Color {
+    val isDark = com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme.current
+    val overlayRow = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row
+    return when {
+        overlayRow != null && isDark -> androidx.compose.ui.graphics.lerp(overlayRow, Color.White, DARK_PILL_LIFT / 2)
+        overlayRow != null -> Color.White
+        isDark -> Color.White.copy(alpha = DARK_PILL_LIFT)
+        else -> Color.Black.copy(alpha = LIGHT_PILL_SHADE)
+    }
+}
+
 /**
  * Shared label size for one row of quick actions. Each label auto-shrinks on its own, so a longer
  * label would otherwise end up smaller than its neighbours; every label reports the size it settled
@@ -135,7 +157,7 @@ private fun QuickActionButton(
         interactionSource = interactionSource,
         shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall),
         color =
-            MaterialTheme.colorScheme.secondaryContainer.let { container ->
+            quickActionPillContainer().let { container ->
                 if (translucent) container.copy(alpha = container.alpha * QuickActionTranslucentAlpha) else container
             },
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,

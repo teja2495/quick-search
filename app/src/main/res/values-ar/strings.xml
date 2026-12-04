@@ -805,6 +805,7 @@
     <string name="settings_font_card_desc">حجم الخط، خط النظام، لون النص، إلخ.</string>
     <string name="settings_theme_card_desc">الوضع الداكن، لون التمييز، Material You، إلخ.</string>
     <string name="settings_background_card_desc">الخلفية، صورة مخصصة، التمويه، إلخ.</string>
+    <string name="settings_background_overlay_unavailable">يستخدم وضع التراكب دائمًا السمة كخلفية له</string>
     <string name="settings_search_bar_card_desc">الألوان، الحدود، الزوايا، إلخ.</string>
     <string name="settings_result_cards_card_desc">نصف قطر الزوايا، الشفافية، التمويه، إلخ.</string>
     <string name="settings_layout_card_desc">نمط محركات البحث، التخطيط المضغوط، إلخ.</string>

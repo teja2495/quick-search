@@ -337,8 +337,9 @@ fun SearchScreen(
         onConsumeContactActionRequest = onConsumeContactActionRequest,
     )
 
+    val wrapsContent = isOverlayPresentation && LocalPinnedGlanceOnly.current
     val screenModifier =
-        if (isOverlayPresentation) {
+        if (wrapsContent) {
             modifier.fillMaxWidth()
         } else {
             modifier.fillMaxSize()
@@ -390,8 +391,10 @@ fun SearchScreen(
         ) {
         SearchScreenContent(
             modifier =
-                if (isOverlayPresentation) {
+                if (wrapsContent) {
                     Modifier.fillMaxWidth()
+                } else if (isOverlayPresentation) {
+                    Modifier.fillMaxSize()
                 } else {
                     Modifier.fillMaxSize().welcomeContentReveal()
                 },

@@ -756,6 +756,7 @@
 <string name="settings_font_card_desc">Taille de police, police système, couleur du texte, etc.</string>
 <string name="settings_theme_card_desc">Mode sombre, couleur d’accent, Material You, etc.</string>
 <string name="settings_background_card_desc">Fond d’écran, image personnalisée, flou, etc.</string>
+<string name="settings_background_overlay_unavailable">Le mode superposition utilise toujours votre thème comme arrière-plan</string>
 <string name="settings_search_bar_card_desc">Couleurs, bordure, coins, etc.</string>
 <string name="settings_result_cards_card_desc">Arrondi des coins, transparence, flou, etc.</string>
 <string name="settings_layout_card_desc">Style des moteurs, disposition compacte, etc.</string>

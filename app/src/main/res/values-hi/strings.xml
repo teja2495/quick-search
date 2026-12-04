@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">फ़ॉन्ट आकार, सिस्टम फ़ॉन्ट, टेक्स्ट का रंग आदि</string>
     <string name="settings_theme_card_desc">डार्क मोड, एक्सेंट रंग, Material You आदि</string>
     <string name="settings_background_card_desc">वॉलपेपर, कस्टम इमेज, ब्लर आदि</string>
+    <string name="settings_background_overlay_unavailable">ओवरले मोड हमेशा आपकी थीम को बैकग्राउंड के रूप में इस्तेमाल करता है</string>
     <string name="settings_search_bar_card_desc">रंग, बॉर्डर, कोने आदि</string>
     <string name="settings_result_cards_card_desc">कोनों की गोलाई, पारदर्शिता, ब्लर आदि</string>
     <string name="settings_layout_card_desc">सर्च इंजन स्टाइल, कॉम्पैक्ट लेआउट आदि</string>

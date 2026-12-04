@@ -1,5 +1,7 @@
 package com.tk.quicksearch.searchEngines.inline
 
+import com.tk.quicksearch.overlay.overlayCard
+import com.tk.quicksearch.overlay.overlayCardHighlight
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -22,6 +24,7 @@ import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.layout.layout
@@ -194,7 +197,28 @@ private fun insetCardGlowAlphaAt(distance: Float): Float {
     return AppColors.TintFaintAlpha * remaining * remaining
 }
 
-/** Hairline between the search bar and the engine row (or AI follow-up input). */
+/**
+ * Draws the same eased halo as [insetCardGlow] outside [outlinePath], for surfaces that are drawn
+ * by a shared layer rather than by their own node (the overlay's floating cards). [strength]
+ * scales the halo's opacity; [extent] is how far it spills past the edge.
+ */
+internal fun DrawScope.drawCardGlow(
+    outlinePath: Path,
+    color: Color,
+    extent: Dp = InsetCardGlowExtent,
+    strength: Float = 1f,
+) {
+    val extentPx = extent.toPx()
+    val glowColor = color.copy(alpha = 1f)
+    clipPath(outlinePath, ClipOp.Difference) {
+        for (step in 1..InsetCardGlowSteps) {
+            val inner = (step - 1).toFloat() / InsetCardGlowSteps
+            val outer = step.toFloat() / InsetCardGlowSteps
+            val alpha = (insetCardGlowAlphaAt(inner) - insetCardGlowAlphaAt(outer)) * strength
+            drawPath(path = outlinePath, color = glowColor, alpha = alpha.coerceIn(0f, 1f), style = Stroke(width = 2f * extentPx * outer))
+        }
+    }
+}
 
 /**
  * A soft halo in the border color outside [shape] that separates the card (or the standalone search bar) from
@@ -241,6 +265,7 @@ internal fun InsetSearchCard(
     // Read here, not by the caller, so the full-bleed animation only recomposes this card.
     val fullBleedFraction = fullBleedFraction()
     val shape = style.shape(fullBleedFraction)
+    val isOverlayCard = com.tk.quicksearch.overlay.LocalOverlayCards.current
     Surface(
         modifier =
             modifier
@@ -248,11 +273,19 @@ internal fun InsetSearchCard(
                     overlap = overlap,
                     horizontalExtension =
                         InsetSearchBarGeometry.containerHorizontalExtension(fullBleedFraction),
-                ).insetCardGlow(style.borderColor, shape)
-                .insetCardBackdrop(true, shape),
+                ).then(
+                    // In the overlay the card is one of its floating cards, in its exact shape.
+                    Modifier.overlayCard(shape),
+                ).then(
+                    // The overlay's cards bring their own finish instead of the accent glow.
+                    // The shine goes over the card's own fill, which would otherwise cover it.
+                    if (isOverlayCard) Modifier.overlayCardHighlight(shape)
+                    else Modifier.insetCardGlow(style.borderColor, shape),
+                ).insetCardBackdrop(true, shape),
         color = insetCardBackground(true, style.containerColor),
         shape = shape,
-        border = style.border,
+        // The overlay's search bar has no outline.
+        border = if (isOverlayCard) null else style.border,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             // The bar is drawn above the card here; keep its slot clear.

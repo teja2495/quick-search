@@ -206,9 +206,10 @@ object AppColors {
         get() = current.searchBarBackground
 
     // Same fill as the compact engine strip, so the bar and strip read as one surface by default.
+    // In the overlay the bar and engine strip are cards themselves, so they take the card tone.
     @Composable
     fun getSearchBarBackground(showWallpaperBackground: Boolean): Color =
-        getSearchEngineSectionBackground(showWallpaperBackground)
+        LocalOverlaySurfaceTones.current?.card ?: getSearchEngineSectionBackground(showWallpaperBackground)
 
     val SearchBarTextAndIcon: Color
         @Composable

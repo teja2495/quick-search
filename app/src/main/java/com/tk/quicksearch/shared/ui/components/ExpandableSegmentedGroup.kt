@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -64,6 +65,9 @@ import com.tk.quicksearch.shared.util.hapticToggle
  * Inside an [ExpandableCardStack], a collapsed card joins its collapsed neighbours as one
  * connected list (small corners and gap between them); expanding it detaches it with large
  * corners and the section spacing, both on the default spatial spring.
+ *
+ * With [enabled] off the header shows at the disabled content alpha and tapping it calls
+ * [onDisabledClick] (to say why) instead of expanding; the caller keeps [expanded] false.
  */
 @Composable
 fun ExpandableSegmentedGroup(
@@ -74,6 +78,8 @@ fun ExpandableSegmentedGroup(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     description: String? = null,
+    enabled: Boolean = true,
+    onDisabledClick: () -> Unit = {},
     firstTileContent: (@Composable ColumnScope.() -> Unit)?,
     remainingTiles: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -122,10 +128,15 @@ fun ExpandableSegmentedGroup(
                     icon = icon,
                     description = description,
                     expanded = expanded,
+                    enabled = enabled,
                     interactionSource = interactionSource,
                     onClick = {
-                        hapticToggle(view)()
-                        onExpandedChange(!expanded)
+                        if (enabled) {
+                            hapticToggle(view)()
+                            onExpandedChange(!expanded)
+                        } else {
+                            onDisabledClick()
+                        }
                     },
                 )
             }
@@ -163,6 +174,7 @@ private fun ExpandableGroupHeader(
     icon: ImageVector?,
     description: String?,
     expanded: Boolean,
+    enabled: Boolean,
     interactionSource: MutableInteractionSource,
     onClick: () -> Unit,
 ) {
@@ -171,7 +183,8 @@ private fun ExpandableGroupHeader(
         animationSpec = AppMotion.defaultSpatial(),
         label = "expandableGroupChevron",
     )
-    val actionLabel = stringResource(if (expanded) R.string.desc_collapse else R.string.desc_expand)
+    val actionLabel =
+        if (enabled) stringResource(if (expanded) R.string.desc_collapse else R.string.desc_expand) else null
     val startPadding by animateDpAsState(
         targetValue =
             if (icon != null && !expanded) DesignTokens.SpacingLarge else SegmentedTileToggleHorizontalPadding,
@@ -190,7 +203,8 @@ private fun ExpandableGroupHeader(
                     onClickLabel = actionLabel,
                     onClick = onClick,
                 ).padding(start = startPadding, end = DesignTokens.SpacingLarge)
-                .padding(vertical = DesignTokens.SpacingMedium),
+                .padding(vertical = DesignTokens.SpacingMedium)
+                .graphicsLayer { alpha = if (enabled) 1f else AppColors.DisabledContentAlpha },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {

@@ -744,6 +744,7 @@
     <string name="settings_font_card_desc">字体大小、系统字体、文字颜色等</string>
     <string name="settings_theme_card_desc">深色模式、强调色、Material You 等</string>
     <string name="settings_background_card_desc">壁纸、自定义图片、模糊等</string>
+    <string name="settings_background_overlay_unavailable">悬浮窗模式始终使用主题作为背景</string>
     <string name="settings_search_bar_card_desc">颜色、边框、圆角等</string>
     <string name="settings_result_cards_card_desc">圆角半径、透明度、模糊等</string>
     <string name="settings_layout_card_desc">搜索引擎样式、紧凑布局等</string>

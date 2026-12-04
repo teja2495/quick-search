@@ -755,6 +755,7 @@
     <string name="settings_font_card_desc">Dimensione carattere, carattere di sistema, colore del testo, ecc.</string>
     <string name="settings_theme_card_desc">Modalità scura, colore principale, Material You, ecc.</string>
     <string name="settings_background_card_desc">Sfondo, immagine personalizzata, sfocatura, ecc.</string>
+    <string name="settings_background_overlay_unavailable">La modalità sovrapposizione usa sempre il tuo tema come sfondo</string>
     <string name="settings_search_bar_card_desc">Colori, bordo, angoli, ecc.</string>
     <string name="settings_result_cards_card_desc">Raggio degli angoli, trasparenza, sfocatura, ecc.</string>
     <string name="settings_layout_card_desc">Stile motori di ricerca, layout compatto, ecc.</string>

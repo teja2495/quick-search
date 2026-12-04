@@ -4,8 +4,9 @@ import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.searchScreen.LocalPinnedGlanceOnly
+import com.tk.quicksearch.search.searchScreen.LocalOverlayCardWidth
+import com.tk.quicksearch.search.searchScreen.forOverlayBackground
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -15,7 +16,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
@@ -54,6 +56,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.Dp
@@ -61,13 +64,15 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.tk.quicksearch.app.navigation.SettingsNavigationMemory
 import com.tk.quicksearch.search.core.BackgroundSource
+import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
+import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
+import com.tk.quicksearch.shared.ui.theme.rememberOverlaySurfaceTones
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.shared.ui.components.AppUndoSnackbarHost
 import com.tk.quicksearch.shared.ui.components.LocalUndoSnackbarAnchor
 import com.tk.quicksearch.shared.ui.components.UndoSnackbarAnchor
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
-import com.tk.quicksearch.search.searchScreen.SearchScreenBackground
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
@@ -84,17 +89,19 @@ private const val OVERLAY_WIDTH_PERCENT = 0.95f
 private const val OVERLAY_TABLET_PORTRAIT_WIDTH_PERCENT = 0.85f
 private const val OVERLAY_TABLET_WIDTH_PERCENT = 0.65f
 private const val OVERLAY_MAX_HEIGHT_PERCENT = 0.95f
-private const val OVERLAY_FALLBACK_GRADIENT_ALPHA = 0.98f
+private const val OVERLAY_SCRIM_ALPHA = 0.5f
+private const val OVERLAY_SCRIM_ALPHA_BLURRED = 0.32f
 private const val OVERLAY_CONTENT_RESIZE_ANIMATION_MS = AppMotion.DurationExit
 private const val OVERLAY_ENTER_ANIMATION_MS = AppMotion.DurationLarge
 private const val OVERLAY_EXIT_ANIMATION_MS = AppMotion.DurationStandard
 private const val OVERLAY_ENTER_START_DELAY_MS = 32
 private const val OVERLAY_ENTER_START_SCALE = 0.9f
-private val OVERLAY_BORDER_WIDTH = DesignTokens.BorderWidth
+// The split overlay spans the screen, so it scales less; its cards still settle into place.
+private const val OVERLAY_SPLIT_ENTER_START_SCALE = 0.96f
 private val OVERLAY_OPERATOR_ROW_ESTIMATED_HEIGHT = 248.dp // The number pad: four 52dp key rows plus gaps.
 private val OVERLAY_TOP_OFFSET = 16.dp
 private val OVERLAY_BUBBLE_TOP_GAP = 2.dp
-private val OVERLAY_ENTER_START_OFFSET = 56.dp
+private val OVERLAY_ENTER_START_OFFSET = 32.dp
 // Keyboard space reservation: the overlay defers showing the keyboard (to avoid typing
 // jank), which means the live IME inset is 0 on the first frame and the surface would
 // otherwise paint full-height and then visibly retract when the keyboard slides in. We
@@ -111,6 +118,7 @@ fun OverlayRoot(
         animationToken: Long = 0L,
         pinnedGlanceOnly: Boolean = false,
         pinnedGlanceAnchorX: Int? = null,
+        behindBlurActive: Boolean = false,
         onCloseRequested: () -> Unit,
         modifier: Modifier = Modifier,
         reservedKeyboardHeightProvider: (Boolean) -> Dp = { 0.dp },
@@ -190,7 +198,7 @@ fun OverlayRoot(
                                                 indication = null,
                                         ) { handleClose() },
                 ) {
-                        val uiState by viewModel.uiState.collectAsState()
+                        val uiState = viewModel.uiState.collectAsState().value.forOverlayBackground()
                         val density = LocalDensity.current
                         val layoutDirection = LocalLayoutDirection.current
                         val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
@@ -295,80 +303,6 @@ fun OverlayRoot(
                         val targetOverlayWidth =
                                 (availableWidth * overlayWidthPercent).coerceAtLeast(0.dp)
                         val overlayWidth = targetOverlayWidth
-                        val fallbackAlpha = OVERLAY_FALLBACK_GRADIENT_ALPHA
-                        val overlayBorderColor =
-                                AppColors.SearchChromeOutlineBorder
-
-                        val overlayWallpaperBitmap by
-                                produceState<ImageBitmap?>(
-                                        null,
-                                        uiState.backgroundSource,
-                                        wallpaperChangeVersion,
-                                        uiState.wallpaperAvailable,
-                                        uiState.wallpaperBlurRadius,
-                                ) {
-                                        value =
-                                                if (
-                                                        uiState.backgroundSource ==
-                                                                        BackgroundSource
-                                                                                .SYSTEM_WALLPAPER
-                                                ) {
-                                                        val bitmap =
-                                                                WallpaperUtils.getWallpaperBitmap(
-                                                                        context,
-                                                                        WallpaperUtils.wallpaperDivisorForBlur(
-                                                                                uiState.wallpaperBlurRadius,
-                                                                        ),
-                                                                )
-                                                        if (bitmap != null &&
-                                                                !uiState.wallpaperAvailable
-                                                        ) {
-                                                                viewModel.setWallpaperAvailable(true)
-                                                        }
-                                                        bitmap?.asImageBitmap()
-                                                } else {
-                                                        null
-                                                }
-                                }
-                        val overlayCustomBitmap by
-                                produceState<ImageBitmap?>(
-                                        initialValue = null,
-                                        key1 = uiState.backgroundSource,
-                                        key2 = uiState.customImageUri,
-                                        key3 = WallpaperUtils.wallpaperDivisorForBlur(uiState.wallpaperBlurRadius),
-                                ) {
-                                        value =
-                                                if (
-                                                        uiState.backgroundSource ==
-                                                                BackgroundSource.CUSTOM_IMAGE
-                                                ) {
-                                                        WallpaperUtils.getOverlayCustomImageBitmap(
-                                                                context,
-                                                                uiState.customImageUri,
-                                                                WallpaperUtils.wallpaperDivisorForBlur(
-                                                                        uiState.wallpaperBlurRadius,
-                                                                ),
-                                                        )
-                                                } else {
-                                                        null
-                                                }
-                                }
-                        val overlayImageBitmap =
-                                when (uiState.backgroundSource) {
-                                        BackgroundSource.SYSTEM_WALLPAPER ->
-                                                overlayWallpaperBitmap
-                                        BackgroundSource.CUSTOM_IMAGE -> overlayCustomBitmap
-                                        BackgroundSource.THEME -> null
-                                }
-                        val useImageBackground =
-                                WallpaperUtils.shouldUseImageBackground(
-                                        backgroundSource = uiState.backgroundSource,
-                                        hasImageBitmap = overlayImageBitmap != null,
-                                        wallpaperAvailable = uiState.wallpaperAvailable,
-                                )
-                        val useMonoThemeFallback =
-                                uiState.backgroundSource != BackgroundSource.THEME &&
-                                        !useImageBackground
 
                         val overlayEntryProgress by animateFloatAsState(
                                 targetValue = if (canPlayEnterAnimation && isVisible) 1f else 0f,
@@ -385,6 +319,18 @@ fun OverlayRoot(
                                 label = "overlayEntryProgress",
                         )
 
+                        // The full overlay dims the app behind it (lighter when that app is also blurred)
+                        // so the floating cards don't compete with it. It fades with the overlay.
+                        if (!pinnedGlanceOnly) {
+                                val scrimAlpha = if (behindBlurActive) OVERLAY_SCRIM_ALPHA_BLURRED else OVERLAY_SCRIM_ALPHA
+                                Box(
+                                        modifier =
+                                                Modifier.fillMaxSize()
+                                                        .graphicsLayer { alpha = overlayEntryProgress }
+                                                        .background(Color.Black.copy(alpha = scrimAlpha)),
+                                )
+                        }
+
                         // Pinned & At a Glance mode wraps its content and hangs just below the status
                         // bar as a bubble pointing at the notch the user tapped.
                         var glanceContentHeightPx by remember { mutableIntStateOf(-1) }
@@ -393,65 +339,166 @@ fun OverlayRoot(
                                 pinnedGlanceAnchorX?.let { anchor ->
                                         anchor - with(density) { cardLeft.toPx() }
                                 }
-                        val cardShape =
-                                if (pinnedGlanceOnly) {
-                                        remember(bubbleArrowCenterX) { OverlayBubbleShape(bubbleArrowCenterX) }
-                                } else {
-                                        AppShapes.extraLarge
-                                }
-                        Box(
-                                modifier =
-                                        Modifier.align(Alignment.TopCenter)
-                                                .padding(
-                                                        start = leftSafePadding,
-                                                        end = rightSafePadding,
-                                                        top =
-                                                                if (pinnedGlanceOnly) {
-                                                                        topSafePadding + OVERLAY_BUBBLE_TOP_GAP
-                                                                } else {
-                                                                        overlayTopPadding
-                                                                },
-                                                        bottom = if (pinnedGlanceOnly) bottomSafePadding else 0.dp,
-                                                )
-                                                .fillMaxSize(),
-                                contentAlignment = Alignment.TopCenter,
-                        ) {
-                                val slideOffsetPx = with(density) { OVERLAY_ENTER_START_OFFSET.toPx() }
+                        // The cards sit on the overlay's own surface tones, not the Home gradient: a colourful
+                        // gradient behind result rows leaves too little contrast between card and row.
+                        val overlaySurfaceTones = rememberOverlaySurfaceTones(uiState, LocalAppIsDarkTheme.current)
+                        val overlayBackground: @Composable (Modifier) -> Unit = { backgroundModifier ->
+                                Box(modifier = backgroundModifier.background(overlaySurfaceTones.card))
+                        }
+                        val overlaySearchRoute: @Composable (Modifier) -> Unit = { routeModifier ->
+                                SearchRoute(
+                                        modifier = routeModifier,
+                                        viewModel = viewModel,
+                                        isOverlayPresentation = true,
+                                        overlaySnackbarHostState = overlaySnackbarHostState,
+                                        onOverlayNumberPadChanged = { pad ->
+                        overlayNumberPad = pad
+                        if (pad != null) lastOverlayNumberPad = pad
+                                        },
+                                        onWelcomeAnimationCompleted = {
+                            viewModel.onSearchBarWelcomeAnimationCompleted()
+                                        },
+                                        onOverlayDismissRequest = { handleClose() },
+                                        onSettingsClick = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType =
+                                            SettingsNavigationMemory
+                                                    .getLastOpenedSettingsDetail(),
+                            )
+                            handleClose()
+                                        },
+                                        onOpenNotesDetail = {
+                            val destination =
+                                    if (it != null) {
+                                            SettingsDetailType
+                                                    .NOTE_EDITOR
+                                    } else {
+                                            SettingsDetailType.NOTES
+                                    }
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType = destination,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenNotificationHistory = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType =
+                                            SettingsDetailType
+                                                    .NOTIFICATION_HISTORY,
+                            )
+                            handleClose()
+                                        },                                                onOpenWidgetsPanelFromSwipe = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openWidgetsPanel = true,
+                            )
+                            handleClose()
+                                        },
+                                        onSearchEngineLongPress = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType =
+                                            SettingsDetailType
+                                                    .SEARCH_ENGINES,
+                            )
+                            handleClose()
+                                        },
+                                        onCustomizeSearchEnginesClick = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType =
+                                            SettingsDetailType
+                                                    .SEARCH_ENGINES,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenAiSearchConfigure = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType =
+                                            SettingsDetailType
+                                                    .GEMINI_API_CONFIG,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenToolsSettings = {
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType = SettingsDetailType.TOOLS,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenCustomToolSettings = { toolId ->
+                            CustomToolNavigationMemory.setPendingToolId(toolId)
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType = SettingsDetailType.CUSTOM_TOOL_EDITOR,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenReleaseNotesPage = { page ->
+                            OverlayModeController.openMainActivity(
+                                    context,
+                                    openSettings = true,
+                                    settingsDetailType = page,
+                            )
+                            handleClose()
+                                        },
+                                        onOpenAppSettingDestination = { destination ->
+                            handleOverlayAppSettingDestination(
+                                    context = context,
+                                    destination = destination,
+                                    viewModel = viewModel,
+                                    autoCloseOverlay = uiState.autoCloseOverlay,
+                                    onCloseRequested = handleClose,
+                            )
+                                        },
+                                )
+                        }
+                        if (pinnedGlanceOnly) {
+                                val cardShape = remember(bubbleArrowCenterX) { OverlayBubbleShape(bubbleArrowCenterX) }
                                 Box(
                                         modifier =
-                                                Modifier.width(overlayWidth)
-                                                        .heightIn(
-                                                                min =
-                                                                        if (pinnedGlanceOnly) {
-                                                                                PinnedGlanceMinHeight.coerceAtMost(maxOverlayHeight)
-                                                                        } else {
-                                                                                0.dp
-                                                                        },
-                                                                max = maxOverlayHeight,
+                                                Modifier.align(Alignment.TopCenter)
+                                                        .padding(
+                                                                start = leftSafePadding,
+                                                                end = rightSafePadding,
+                                                                top = topSafePadding + OVERLAY_BUBBLE_TOP_GAP,
+                                                                bottom = bottomSafePadding,
                                                         )
-                                                        .then(
-                                                                if (pinnedGlanceOnly) {
-                                                                        Modifier.animateContentSize(
-                                                                                tween(
-                                                                                        durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS,
-                                                                                        easing = AppMotion.EmphasizedDecelerateEasing,
-                                                                                ),
-                                                                        )
-                                                                } else {
-                                                                        Modifier
-                                                                },
-                                                        )
-                                                        .graphicsLayer {
-                                                                alpha = overlayEntryProgress
-                                                                val scale =
-                                                                        OVERLAY_ENTER_START_SCALE +
-                                                                                ((1f -
-                                                                                                OVERLAY_ENTER_START_SCALE) *
-                                                                                        overlayEntryProgress)
-                                                                scaleX = scale
-                                                                scaleY = scale
-                                                                if (pinnedGlanceOnly) {
-                                                                        // Grow out of the arrow tip instead of sliding up.
+                                                        .fillMaxSize(),
+                                        contentAlignment = Alignment.TopCenter,
+                                ) {
+                                        Box(
+                                                modifier =
+                                                        Modifier.width(overlayWidth)
+                                                                .heightIn(
+                                                                        min = PinnedGlanceMinHeight.coerceAtMost(maxOverlayHeight),
+                                                                        max = maxOverlayHeight,
+                                                                )
+                                                                .animateContentSize(
+                                                                        tween(
+                                                                                durationMillis = OVERLAY_CONTENT_RESIZE_ANIMATION_MS,
+                                                                                easing = AppMotion.EmphasizedDecelerateEasing,
+                                                                        ),
+                                                                )
+                                                                .graphicsLayer {
+                                                                        alpha = overlayEntryProgress
+                                                                        val scale = OVERLAY_ENTER_START_SCALE + (1f - OVERLAY_ENTER_START_SCALE) * overlayEntryProgress
+                                                                        scaleX = scale
+                                                                        scaleY = scale
+                                                                        // Grow out of the arrow tip.
                                                                         transformOrigin =
                                                                                 TransformOrigin(
                                                                                         bubbleArrowCenterX
@@ -460,195 +507,61 @@ fun OverlayRoot(
                                                                                                 ?: 0.5f,
                                                                                         0f,
                                                                                 )
-                                                                } else {
-                                                                        translationY =
-                                                                                slideOffsetPx *
-                                                                                        (1f -
-                                                                                                overlayEntryProgress)
                                                                 }
-                                                        }
-                                                        .clip(cardShape)
-                                                        .border(
-                                                                width = OVERLAY_BORDER_WIDTH,
-                                                                color = overlayBorderColor,
-                                                                shape = cardShape,
-                                                        )
-                                                        // Swallows taps on the card's empty space so they don't
-                                                        // reach the dismiss-on-scrim handler; it has no action,
-                                                        // so it shows no ripple.
-                                                        .clickable(
-                                                                interactionSource =
-                                                                        remember {
-                                                                                MutableInteractionSource()
-                                                                        },
-                                                                indication = null,
-                                                        ) {},
-                                ) {
-                                        SearchScreenBackground(
-                                                showWallpaperBackground =
-                                                        useImageBackground,
-                                                wallpaperBitmap = overlayImageBitmap,
-                                                wallpaperBackgroundAlpha =
-                                                        uiState.wallpaperBackgroundAlpha,
-                                                wallpaperBlurRadius = uiState.wallpaperBlurRadius,
-                                                backgroundTransitionDurationMillis =
-                                                        AppMotion.DurationMedium + 220,
-                                                animateBlurRadius = false,
-                                                fallbackBackgroundAlpha = fallbackAlpha,
-                                                useGradientFallback =
-                                                        !uiState.deviceThemeEnabled &&
-                                                                (uiState.backgroundSource ==
-                                                                        BackgroundSource.THEME ||
-                                                                        useMonoThemeFallback),
-                                                appTheme =
-                                                        if (useMonoThemeFallback) {
-                                                                AppTheme.MONOCHROME
-                                                        } else {
-                                                                uiState.appTheme
-                                                        },
-                                                overlayThemeIntensity =
-                                                        uiState.overlayThemeIntensity,
-                                                amoledThemeEnabled = uiState.amoledThemeEnabled,
-                                                publishFrostedCards = true,
-                                                // matchParentSize lets the card take its size from the content.
-                                                modifier =
-                                                        if (pinnedGlanceOnly) Modifier.matchParentSize() else Modifier.fillMaxSize(),
-                                        )
-                                        if (pinnedGlanceOnly) PinnedGlanceEmptyMessage(glanceContentHeightPx)
-
-                                        // The overlay's content padding is wider than the search screen's, so the
-                                        // full-bleed engine card has to reach further to meet the overlay's edges.
-                                        CompositionLocalProvider(
-                                                LocalInsetFullBleedHorizontalExtension provides DesignTokens.SpacingXLarge,
-                                                LocalPinnedGlanceOnly provides pinnedGlanceOnly,
-                                                LocalUndoSnackbarAnchor provides overlaySnackbarAnchor,
+                                                                .overlayCardFinish(cardShape)
+                                                                .clip(cardShape)
+                                                                // Swallows taps on the card's empty space so they don't
+                                                                // reach the dismiss-on-scrim handler; it has no action,
+                                                                // so it shows no ripple.
+                                                                .clickable(
+                                                                        interactionSource = remember { MutableInteractionSource() },
+                                                                        indication = null,
+                                                                ) {},
                                         ) {
-                                            SearchRoute(
-                                                    modifier =
-                                                            if (pinnedGlanceOnly) {
-                                                                    Modifier.fillMaxWidth()
-                                                                            .padding(top = OverlayBubbleArrowHeight)
-                                                                            .onSizeChanged { glanceContentHeightPx = it.height }
-                                                            } else {
-                                                                    Modifier.fillMaxSize()
-                                                            },
-                                                    viewModel = viewModel,
-                                                    isOverlayPresentation = true,
-                                                    overlaySnackbarHostState = overlaySnackbarHostState,
-                                                    onOverlayNumberPadChanged = { pad ->
-                                                        overlayNumberPad = pad
-                                                        if (pad != null) lastOverlayNumberPad = pad
-                                                    },
-                                                    onWelcomeAnimationCompleted = {
-                                                            viewModel.onSearchBarWelcomeAnimationCompleted()
-                                                    },
-                                                    onOverlayDismissRequest = { handleClose() },
-                                                    onSettingsClick = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsNavigationMemory
-                                                                                    .getLastOpenedSettingsDetail(),
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenNotesDetail = {
-                                                            val destination =
-                                                                    if (it != null) {
-                                                                            SettingsDetailType
-                                                                                    .NOTE_EDITOR
-                                                                    } else {
-                                                                            SettingsDetailType.NOTES
-                                                                    }
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType = destination,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenNotificationHistory = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsDetailType
-                                                                                    .NOTIFICATION_HISTORY,
-                                                            )
-                                                            handleClose()
-                                                    },                                                onOpenWidgetsPanelFromSwipe = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openWidgetsPanel = true,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onSearchEngineLongPress = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsDetailType
-                                                                                    .SEARCH_ENGINES,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onCustomizeSearchEnginesClick = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsDetailType
-                                                                                    .SEARCH_ENGINES,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenAiSearchConfigure = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType =
-                                                                            SettingsDetailType
-                                                                                    .GEMINI_API_CONFIG,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenToolsSettings = {
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType = SettingsDetailType.TOOLS,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenCustomToolSettings = { toolId ->
-                                                            CustomToolNavigationMemory.setPendingToolId(toolId)
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType = SettingsDetailType.CUSTOM_TOOL_EDITOR,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenReleaseNotesPage = { page ->
-                                                            OverlayModeController.openMainActivity(
-                                                                    context,
-                                                                    openSettings = true,
-                                                                    settingsDetailType = page,
-                                                            )
-                                                            handleClose()
-                                                    },
-                                                    onOpenAppSettingDestination = { destination ->
-                                                            handleOverlayAppSettingDestination(
-                                                                    context = context,
-                                                                    destination = destination,
-                                                                    viewModel = viewModel,
-                                                                    autoCloseOverlay = uiState.autoCloseOverlay,
-                                                                    onCloseRequested = handleClose,
-                                                            )
-                                                    },
-                                            )
+                                                overlayBackground(Modifier.matchParentSize())
+                                                PinnedGlanceEmptyMessage(glanceContentHeightPx)
+
+                                                // The popup's content padding is wider than the search screen's, so the
+                                                // full-bleed engine card has to reach further to meet its edges.
+                                                CompositionLocalProvider(
+                                                        LocalInsetFullBleedHorizontalExtension provides DesignTokens.SpacingXLarge,
+                                                        LocalPinnedGlanceOnly provides true,
+                                                        LocalOverlaySurfaceTones provides overlaySurfaceTones,
+                                                        LocalUndoSnackbarAnchor provides overlaySnackbarAnchor,
+                                                ) {
+                                                        overlaySearchRoute(
+                                                                Modifier.fillMaxWidth()
+                                                                        .padding(top = OverlayBubbleArrowHeight)
+                                                                        .onSizeChanged { glanceContentHeightPx = it.height },
+                                                        )
+                                                }
+                                        }
+                                }
+                        } else {
+                                val splitBottomPadding = bottomSafePadding + targetOperatorRowReservedHeight
+                                Box(
+                                        modifier =
+                                                Modifier.fillMaxSize().padding(
+                                                        start = leftSafePadding,
+                                                        end = rightSafePadding,
+                                                        top = overlayTopPadding,
+                                                        bottom = splitBottomPadding,
+                                                ).graphicsLayer {
+                                                        alpha = overlayEntryProgress
+                                                        val scale = OVERLAY_SPLIT_ENTER_START_SCALE + (1f - OVERLAY_SPLIT_ENTER_START_SCALE) * overlayEntryProgress
+                                                        scaleX = scale
+                                                        scaleY = scale
+                                                        transformOrigin = TransformOrigin(0.5f, 0f)
+                                                        translationY = OVERLAY_ENTER_START_OFFSET.toPx() * (1f - overlayEntryProgress)
+                                                },
+                                ) {
+                                        CompositionLocalProvider(
+                                                LocalUndoSnackbarAnchor provides overlaySnackbarAnchor,
+                                                LocalOverlayCards provides true,
+                                                LocalOverlayCardWidth provides overlayWidth,
+                                                LocalOverlaySurfaceTones provides overlaySurfaceTones,
+                                        ) {
+                                                overlaySearchRoute(Modifier.fillMaxSize())
                                         }
                                 }
                         }

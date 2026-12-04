@@ -747,6 +747,7 @@
     <string name="settings_font_card_desc">글자 크기, 시스템 글꼴, 글자 색상 등</string>
     <string name="settings_theme_card_desc">다크 모드, 강조 색상, Material You 등</string>
     <string name="settings_background_card_desc">배경화면, 맞춤 이미지, 흐림 효과 등</string>
+    <string name="settings_background_overlay_unavailable">오버레이 모드는 항상 테마를 배경으로 사용합니다</string>
     <string name="settings_search_bar_card_desc">색상, 테두리, 모서리 등</string>
     <string name="settings_result_cards_card_desc">모서리 둥글기, 투명도, 흐림 효과 등</string>
     <string name="settings_layout_card_desc">검색 엔진 스타일, 간결한 레이아웃 등</string>

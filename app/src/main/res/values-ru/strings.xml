@@ -780,6 +780,7 @@
 <string name="settings_font_card_desc">Размер шрифта, системный шрифт, цвет текста и т. д.</string>
 <string name="settings_theme_card_desc">Тёмная тема, акцентный цвет, Material You и т. д.</string>
 <string name="settings_background_card_desc">Обои, своё изображение, размытие и т. д.</string>
+<string name="settings_background_overlay_unavailable">В режиме оверлея фоном всегда служит тема оформления</string>
 <string name="settings_search_bar_card_desc">Цвета, рамка, углы и т. д.</string>
 <string name="settings_result_cards_card_desc">Скругление углов, прозрачность, размытие и т. д.</string>
 <string name="settings_layout_card_desc">Стиль поисковиков, компактный макет и т. д.</string>

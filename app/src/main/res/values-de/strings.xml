@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">Schriftgröße, Systemschrift, Textfarbe usw.</string>
     <string name="settings_theme_card_desc">Dunkelmodus, Akzentfarbe, Material You usw.</string>
     <string name="settings_background_card_desc">Hintergrundbild, eigenes Bild, Unschärfe usw.</string>
+    <string name="settings_background_overlay_unavailable">Der Overlay-Modus verwendet immer dein Design als Hintergrund</string>
     <string name="settings_search_bar_card_desc">Farben, Rahmen, Ecken usw.</string>
     <string name="settings_result_cards_card_desc">Eckenradius, Transparenz, Unschärfe usw.</string>
     <string name="settings_layout_card_desc">Suchmaschinenstil, kompaktes Layout usw.</string>

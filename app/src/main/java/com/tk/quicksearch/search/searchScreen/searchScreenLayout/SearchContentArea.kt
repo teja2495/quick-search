@@ -217,9 +217,9 @@ internal fun SearchContentArea(
                     && !showWeather
     val expandedSectionBottomInset = 80.dp
     val aliasExpandedSectionBottomInset = 12.dp
-    // Result cards need breathing room so they do not touch the bar/engine strip.
-    val resultCardBottomGap =
-        if (alignResultsToBottom && hasQuery) DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall else 0.dp
+    // Result cards need breathing room so they do not touch the bar/engine strip. The overlay's results
+    // sit in their own card, already padded evenly top and bottom.
+    val resultCardBottomGap = if (alignResultsToBottom && hasQuery && !isOverlayPresentation) DesignTokens.SpacingSmall else 0.dp
     val expandedCardExtraReduction = 20.dp
     // Compute "no results" state once - shared by both places that need it.
     val shouldShowNoResults = computeShouldShowNoResults(state)
@@ -236,7 +236,7 @@ internal fun SearchContentArea(
     val edgeFadeHeight = if (isDarkMode) 32.dp else 16.dp
     val edgeFadeMinAlpha = if (isDarkMode) 0f else 0.4f
     val overlayThemeTints = overlayThemeTints(state, isDarkMode)
-    val overlayCardColor = overlayThemeTints.cardColor
+    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: overlayThemeTints.cardColor
     val overlayDividerTint = overlayThemeTints.dividerTint
     val overlayActionTint = overlayThemeTints.actionTint
     // Derived: the scroll range changes on every frame of the keyboard slide; only its sign matters here.
@@ -385,9 +385,10 @@ internal fun SearchContentArea(
 
             val heightModifier =
                 if (isOverlayPresentation) {
+                    // Bottom-aligned results need no filler: the overlay's results card already
+                    // sits right above the bottom search bar and grows upward.
                     val shouldFillOverlayHeight =
-                        alignResultsToBottom ||
-                                renderingState.expandedSection != ExpandedSection.NONE ||
+                        renderingState.expandedSection != ExpandedSection.NONE ||
                                 isSearchHistoryExpanded ||
                                 showRetryButton
                     if (shouldFillOverlayHeight) {
@@ -540,15 +541,17 @@ internal fun SearchContentArea(
                                         ).padding(top = topOverlayInset, bottom = bottomOverlayInset).padding(
                                             bottom =
                                                 if (
-                                                    renderingState.expandedSection != ExpandedSection.NONE ||
-                                                    isSearchHistoryExpanded
+                                                    !isOverlayPresentation && (renderingState.expandedSection != ExpandedSection.NONE ||
+                                                        isSearchHistoryExpanded)
                                                 ) {
                                                     if (isSectionAliasMode) {
                                                         aliasExpandedSectionBottomInset
                                                     } else {
                                                         expandedSectionBottomInset
                                                     }
-                                                } else if (alignResultsToBottom) {
+                                                } else if (alignResultsToBottom && !isOverlayPresentation) {
+                                                    // The overlay's card pads its content the same 12dp top
+                                                    // and bottom in every state (the last branch).
                                                     // The app grid reads fine tucked against the search
                                                     // bar; ContentLayout adds resultCardBottomGap under a card.
                                                     DesignTokens.SpacingXSmall

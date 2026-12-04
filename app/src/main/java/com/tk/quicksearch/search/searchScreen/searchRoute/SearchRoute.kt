@@ -7,6 +7,7 @@ import com.tk.quicksearch.shared.ui.components.rememberSearchSurfacePopupTracker
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.appSettings.AppSettingsTarget
 import com.tk.quicksearch.search.searchScreen.LocalPinnedGlanceOnly
+import com.tk.quicksearch.search.searchScreen.forOverlayBackground
 import com.tk.quicksearch.search.searchScreen.forPinnedGlanceOnly
 import android.Manifest
 import android.app.Activity
@@ -123,7 +124,9 @@ fun SearchRoute(
         searchScreenSnapshot = null
     }
     val pinnedGlanceOnly = LocalPinnedGlanceOnly.current
-    val searchScreenState = (searchScreenSnapshot ?: uiState).let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
+    val searchScreenState = (searchScreenSnapshot ?: uiState)
+        .let { if (isOverlayPresentation) it.forOverlayBackground() else it }
+        .let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
     val context = LocalContext.current
     val startVoiceInput = rememberVoiceInputStarter(viewModel::onQueryChange)
 
@@ -317,8 +320,9 @@ fun SearchRoute(
         }
     }
 
+    // Only the overlay's pinned glance popup wraps its content; the split overlay fills its region.
     val containerModifier =
-        if (isOverlayPresentation) {
+        if (isOverlayPresentation && pinnedGlanceOnly) {
             modifier.fillMaxWidth()
         } else {
             modifier.fillMaxSize()
@@ -380,7 +384,7 @@ fun SearchRoute(
         ) {
             SearchScreenComposable(
                 modifier =
-                    if (isOverlayPresentation) {
+                    if (isOverlayPresentation && pinnedGlanceOnly) {
                         Modifier.fillMaxWidth().then(swipeNavigationModifier)
                     } else {
                         Modifier.fillMaxSize().then(swipeNavigationModifier)

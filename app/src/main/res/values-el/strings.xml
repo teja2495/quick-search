@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">Μέγεθος γραμματοσειράς, γραμματοσειρά συστήματος, χρώμα κειμένου κ.λπ.</string>
     <string name="settings_theme_card_desc">Σκοτεινή λειτουργία, χρώμα έμφασης, Material You κ.λπ.</string>
     <string name="settings_background_card_desc">Ταπετσαρία, προσαρμοσμένη εικόνα, θάμπωμα κ.λπ.</string>
+    <string name="settings_background_overlay_unavailable">Η λειτουργία επικάλυψης χρησιμοποιεί πάντα το θέμα σας ως φόντο</string>
     <string name="settings_search_bar_card_desc">Χρώματα, περίγραμμα, γωνίες κ.λπ.</string>
     <string name="settings_result_cards_card_desc">Ακτίνα γωνιών, διαφάνεια, θάμπωμα κ.λπ.</string>
     <string name="settings_layout_card_desc">Στυλ μηχανών αναζήτησης, συμπαγής διάταξη κ.λπ.</string>

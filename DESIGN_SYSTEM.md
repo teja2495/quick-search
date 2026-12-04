@@ -199,8 +199,31 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
 - **Ripple-free taps.** The theme palette drawer and the theme tiles in Appearance apply the choice
   live and show the selection, so they skip the ripple. The long-press easter eggs (version
   footer, contact number copy) have no tap action to give feedback for. In the overlay, tapping the
-  scrim dismisses it (the exit animation is the feedback), and the card swallows taps on its empty
+  scrim dismisses it (the exit animation is the feedback), and each card swallows taps on its empty
   space so they don't reach the scrim.
+- **Split overlay cards.** The overlay (`OverlaySplitLayout`, `OverlayCardSurfaces.kt`) floats the
+  search bar and the results as separate cards over the app behind it, instead of one bordered
+  card. The engine strip and quick-action pills dock above the keyboard at full width, as on the
+  regular search screen; a bottom search bar floats as its own card at the results card's width,
+  like the top bar and with the same gap to the results card, except with compact engines, where it
+  stays in the compact engine card. The results card wraps its content up to the space left
+  and is left out while Home has nothing to show. Wallpaper and custom image backgrounds are for
+  Home only, so Appearance's Background card is disabled in overlay mode, and the overlay's search
+  bar never has an outline. Options with nothing to change in the overlay are hidden while overlay
+  mode is on: the search bar's border, transparency, and blur, and the result cards' transparency and
+  blur. Instead of the theme gradient, the
+  overlay uses two Material 3 surface levels (`OverlaySurfaceTones.kt`, `LocalOverlaySurfaceTones`):
+  the card tone fills the cards, search bar, and engine strip, and the row tone, one step lighter in
+  dark mode and near white in light mode, fills the result rows. Both are neutrals tinted by the
+  theme accent (none for Mono, scaled by theme intensity); Material You uses `surfaceContainer` with
+  `surfaceContainerHighest`/`Lowest`, and AMOLED black with the AMOLED card colour. A gradient behind
+  rows left too little separation between card and row. Each card paints the card tone itself
+  (`Modifier.overlayCard`), so its fill follows the results card's size animation frame by frame.
+  There is no outline or glow. The overlay blurs (Android 12+) and dims
+  the app behind it, which separates the cards. In dark mode each card gets a light-catching top
+  edge; in light mode a soft, wide black shadow (`OverlayCardSurfaces.kt`). The
+  search bar drops its accent glow and tinted shadow there. The pinned glance bubble uses the same
+  finish but no blur or dim.
 - **Background picker bento.** Appearance > Background (`BackgroundSourceTile.kt`) lays out the
   sources as a bento grid instead of equal tiles: the wallpaper preview is the large tile, Custom
   sits above a short Theme bar, and Custom takes the large slot when there is no wallpaper source.
@@ -341,7 +364,7 @@ settings and add a property in sorted order.
 | `ConnectedChoiceGroup`, `ChoiceOption`, `ChoiceTile` (`ConnectedChoiceGroup.kt`) | Connected button group (single select), Material `ToggleButton` | Single choices in settings and app-setting results. The selected option fills with `Accent` and morphs fully round. Labels use the Material type scale. Options stack vertically when they cannot fit side by side. `ChoiceTile` is a segmented tile with a `titleMedium` heading over a full-width group |
 | `SegmentedGroup`, `SegmentedTile`, `SegmentedTileRow`, `SegmentedToggleTile`, `SegmentedTileContent`, `AppSwitch`, `TonalIconBadge`, `TonalIconBadgeContainer` (`SegmentedList.kt`) | Segmented list | The default layout for settings pages, dialogs that list items, widget config screens, onboarding, and drawers. Each row is its own tile, with 28dp outer corners, 4dp inner corners, and 2dp gaps; inner corners round to 16dp while pressed. Rows lead with a 40dp `TonalIconBadge`. Inside a tile, `LocalSegmentedItemModifier` and `LocalInSegmentedTile` adjust nested rows |
 | `AnimatedSegmentedTiles`, `SettingsRevealVisibility` (`AnimatedSegmentedTiles.kt`) | Segmented list | Tiles or groups that show only while another setting allows them. Declare every tile with `tile(visible = …)` or `item(visible = …) { index, count -> … }` instead of leaving it out; the list works out positions, a tile expands and fades in or shrinks out on the default spatial spring, and neighbors morph their outer corners (`pressMorphSegmentShape`). `SettingsRevealVisibility` does the same for a whole group or a nested option inside a tile. Put the gap above a revealed group inside it, not in the parent's `spacedBy`, so it doesn't jump |
-| `ExpandableSegmentedGroup` | Expandable list | A `SegmentedGroup` that collapses to its title row (optional leading `TonalIconBadge` `icon` and a two-line `description` listing a few of its settings, ending in "etc.", both shown only while collapsed; `titleMedium` heading; chevron in a 32dp tonal circle that turns on the spatial spring). The header is always its own tile, so every expanded card has the list gap under its title; `firstTileContent` becomes the next tile |
+| `ExpandableSegmentedGroup` | Expandable list | A `SegmentedGroup` that collapses to its title row (optional leading `TonalIconBadge` `icon` and a two-line `description` listing a few of its settings, ending in "etc.", both shown only while collapsed; `titleMedium` heading; chevron in a 32dp tonal circle that turns on the spatial spring). The header is always its own tile, so every expanded card has the list gap under its title; `firstTileContent` becomes the next tile. With `enabled = false` the header shows at `DisabledContentAlpha` and a tap calls `onDisabledClick` (show why with `AppMessages`) instead of expanding |
 | `ExpandableCardStack` | Connected list (Expressive) | A run of `ExpandableSegmentedGroup` cards, each added with `card(expanded)`. Collapsed neighbours join as one list (`SegmentedListGap`, small inner corners); an expanded card detaches with outer corners and `SpacingLarge` around it, on the default spatial spring. Use it for any page of two or more adjacent collapsible cards |
 | `PermissionsPageContent` (`shared/permissions/`) | Segmented list | The shared checklist and icon-free permission tiles for onboarding and Settings. Each page shows its applicable rows. |
 | `SettingsToggleRow`, `SettingsNavigationToggleRow`, `SettingsSegmentNavigationRow`, `SettingsIconBadge`, `BooleanSettingTile`, `SettingsNestedCheckbox`, `SettingsRemoveButton` (`settings/shared/`) | List items | Settings toggle, navigation, and sub-option rows. `BooleanSettingTile` binds a registered boolean preference to the same command that searchable Settings uses. Several `SettingsNestedCheckbox` rows stack into one connected group with `shape = AppShapes.segment(index, count, outer = CornerLarge)` and a `SegmentedListGap` between them (App Suggestions tabs) |
@@ -384,7 +407,7 @@ settings and add a property in sorted order.
 | `ExpandButton`, `CollapseButton` | A section's More and Collapse actions: chevron and `labelLarge` in `primary` |
 | `SectionActionPill` | The Collapse button's frosted pill, reused by other section actions that should match it; `compact` gives a 36dp size with a 16dp icon (All Apps) |
 | `InformationCard`, `InformationCardFooter` | Tool and AI answer cards. The footer is the Material card action area: source at the start, outlined 20dp `IconButton`s with tooltips at the end |
-| `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping |
+| `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping. Their fill is a raised step above what they sit on, not `secondaryContainer`, which can match the engine strip: a white lift in dark mode, a light shade in light mode, and in the overlay a step above its row tone (white in light mode) |
 | `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
 | `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions. `GlanceStatusRow`'s `footer` sits below the row and outside its tap target, lined up with the text, for controls that need their own semantics (a text field). `titleTrailing` puts a small control right after the title text, centered on its first line, such as the app notification row's expand chevron, so the top corner keeps only the dismiss ✕. Its buttons use `glanceCompactSlot`, which lays them out at their visual size so their 48dp touch targets overflow instead of making the title line or row taller |

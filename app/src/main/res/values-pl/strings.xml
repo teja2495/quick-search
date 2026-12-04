@@ -788,6 +788,7 @@
     <string name="settings_font_card_desc">Rozmiar czcionki, czcionka systemowa, kolor tekstu itp.</string>
     <string name="settings_theme_card_desc">Tryb ciemny, kolor akcentu, Material You itp.</string>
     <string name="settings_background_card_desc">Tapeta, własny obraz, rozmycie itp.</string>
+    <string name="settings_background_overlay_unavailable">Tryb nakładki zawsze używa motywu jako tła</string>
     <string name="settings_search_bar_card_desc">Kolory, obramowanie, narożniki itp.</string>
     <string name="settings_result_cards_card_desc">Zaokrąglenie narożników, przezroczystość, rozmycie itp.</string>
     <string name="settings_layout_card_desc">Styl wyszukiwarek, układ kompaktowy itp.</string>

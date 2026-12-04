@@ -785,6 +785,7 @@
     <string name="settings_font_card_desc">Font size, system font, text color, etc.</string>
     <string name="settings_theme_card_desc">Dark mode, accent color, Material You, etc.</string>
     <string name="settings_background_card_desc">Wallpaper, custom image, blur, etc.</string>
+    <string name="settings_background_overlay_unavailable">Overlay mode always uses your theme as its background</string>
     <string name="settings_search_bar_card_desc">Colors, border, corners, etc.</string>
     <string name="settings_result_cards_card_desc">Corner radius, transparency, blur, etc.</string>
     <string name="settings_layout_card_desc">Search engine style, compact layout, etc.</string>

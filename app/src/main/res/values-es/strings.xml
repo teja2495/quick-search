@@ -756,6 +756,7 @@
     <string name="settings_font_card_desc">Tamaño de fuente, fuente del sistema, color del texto, etc.</string>
     <string name="settings_theme_card_desc">Modo oscuro, color de énfasis, Material You, etc.</string>
     <string name="settings_background_card_desc">Fondo de pantalla, imagen propia, desenfoque, etc.</string>
+    <string name="settings_background_overlay_unavailable">El modo superpuesto siempre usa tu tema como fondo</string>
     <string name="settings_search_bar_card_desc">Colores, borde, esquinas, etc.</string>
     <string name="settings_result_cards_card_desc">Radio de las esquinas, transparencia, desenfoque, etc.</string>
     <string name="settings_layout_card_desc">Estilo de buscadores, diseño compacto, etc.</string>

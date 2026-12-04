@@ -1,6 +1,8 @@
 package com.tk.quicksearch.search.searchScreen
 
 import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.onboarding.ReportWelcomeBarPlacement
 import com.tk.quicksearch.onboarding.welcomeMorphHoldsKeyboard
@@ -313,7 +315,7 @@ internal fun SearchScreenContent(
     val surfaceColors = rememberSearchSurfaceColors(state)
     val amoledSurfacesActive = surfaceColors.amoledSurfacesActive
     val searchColorTheme = surfaceColors.searchColorTheme
-    val overlayCardColor = surfaceColors.overlayCardColor
+    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
     val overlayActionTint = surfaceColors.overlayActionTint
     val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
@@ -451,34 +453,17 @@ internal fun SearchScreenContent(
     // Bottom-anchored Home rides on the keyboard as one block, so slide it on a layer.
     val slideWithIme = !isOverlayPresentation && showBottomSearchBar && state.oneHandedMode &&
             state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded
+    // The overlay's split layout (OverlaySplitLayout) lays out its own cards; this is its pinned glance popup.
     val contentModifier =
             if (isOverlayPresentation) {
-                modifier.fillMaxWidth()
-                        .padding(
-                                start = DesignTokens.SpacingXLarge,
-                                top = DesignTokens.Spacing28,
-                                end = DesignTokens.SpacingXLarge,
-                        )
+                modifier.fillMaxWidth().padding(start = DesignTokens.SpacingXLarge, top = DesignTokens.Spacing28, end = DesignTokens.SpacingXLarge)
             } else {
-                modifier.fillMaxSize()
-                        .safeDrawingPaddingWithImeSlide(enabled = slideWithIme)
-                        .padding(
-                                start = DesignTokens.SpacingLarge,
-                                top = DesignTokens.SpacingSmall,
-                                end = DesignTokens.SpacingLarge,
-                        )
+                modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(enabled = slideWithIme)
+                        .padding(start = DesignTokens.SpacingLarge, top = DesignTokens.SpacingSmall, end = DesignTokens.SpacingLarge)
             }
 
     val searchEnginesModifier =
-            if (
-                    isOverlayPresentation ||
-                            showInlineNumberPad ||
-                            showBottomSearchBar
-            ) {
-                Modifier
-            } else {
-                Modifier.imePadding()
-            }
+            if (isOverlayPresentation || showInlineNumberPad || showBottomSearchBar) Modifier else Modifier.imePadding()
 
     LaunchedEffect(isOverlayPresentation, isNumberPadVisible) {
         if (isOverlayPresentation) onOverlayNumberPadChanged?.invoke(numberPad?.takeIf { isNumberPadVisible })
@@ -510,13 +495,16 @@ internal fun SearchScreenContent(
         expandedSection = expandedSection,
         isSearchHistoryExpanded = isSearchHistoryExpanded,
         isOverlayPresentation = isOverlayPresentation,
-        isNumberPadVisible = showInlineNumberPad,
+        // The overlay draws its number pad itself, under the bottom chrome.
+        isNumberPadVisible = showInlineNumberPad || (isOverlayPresentation && isNumberPadVisible),
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
     val insetEngineStripOverlap = searchBarGeometry.insetEngineStripOverlap
     val insetEngineStripFullBleedFraction = searchBarGeometry.insetEngineStripFullBleedFraction
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
 
+    // The overlay's search bar floats as its own card; inside the compact engine card it rides in that one.
+    val overlayBarCardModifier = Modifier.overlayCard(RoundedCornerShape(barStyle.cornerRadius()), enabled = !useInsetEngineStrip)
     val searchFieldContent: @Composable () -> Unit = {
         PersistentSearchBar(
                 query = state.query,
@@ -559,9 +547,11 @@ internal fun SearchScreenContent(
                 forceRestingOutline = showBottomSearchBar,
                 transparentBackground = useInsetEngineStrip,
                 cornerRadius = barStyle.cornerRadius(),
-                // Inside the compact engine card the card carries the outline, not the bar.
-                searchBarStyle = if (useInsetEngineStrip) barStyle.copy(borderWidthDp = 0f) else barStyle,
-                modifier = searchFieldModifier,
+                // Inside the compact engine card the card carries the outline, not the bar. The overlay's bar
+                // never has one: its cards are set apart by the blur and dim behind them instead.
+                searchBarStyle =
+                    if (useInsetEngineStrip || isOverlayPresentation) barStyle.copy(borderWidthDp = 0f) else barStyle,
+                modifier = searchFieldModifier.then(overlayBarCardModifier),
                 onMoveTopResultSelectionUp = { moveSelectedTopMatch(-1) },
                 onMoveTopResultSelectionDown = { moveSelectedTopMatch(1) },
                 onSearchAction = {
@@ -634,36 +624,16 @@ internal fun SearchScreenContent(
         LocalSearchColorTheme provides searchColorTheme,
         LocalAmoledThemeActive provides amoledSurfacesActive,
         LocalSearchResultQuery provides state.query.trim(),
-        LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop,
+        // The split overlay's results stay inside their own card instead of reaching under the bars.
+        LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { isOverlayPresentation && showSearchField },
         LocalSearchChromeBlurEnabled provides state.searchChromeBlurEnabled,
         LocalOverlayResultCardColor provides overlayCardColor,
         com.tk.quicksearch.tools.calculator.LocalCalculatorResultQueryHandler provides onQueryChanged,
     ) {
-    Column(modifier = contentModifier, verticalArrangement = Arrangement.Top) {
-        // Above the results, which extend up behind it and would otherwise take its taps.
-        if (showSearchField && !showBottomSearchBar) Box(Modifier.fillMaxWidth().zIndex(1f).then(bottomBarSwipeModifier)) { searchFieldContent() }
-        if (!showSearchField) PinnedGlanceFocusTarget(searchFocusRequester)
-
-        if (showSearchField && !showBottomSearchBar && !state.oneHandedMode) {
-            Spacer(modifier = Modifier.padding(top = DesignTokens.SpacingXSmall))
-        }
-
+    val contentArea: @Composable (Modifier) -> Unit = { areaModifier ->
         HomeTextContrastTheme(enabled = !isOverlayPresentation && !LocalSearchCardLayoutEnabled.current) {
         SearchContentArea(
-                modifier =
-                        run {
-                            val base =
-                                    if (isOverlayPresentation) {
-                                        Modifier.fillMaxWidth().let { if (showSearchField) it.weight(1f) else it }
-                                    } else {
-                                        Modifier.weight(1f)
-                                    }
-                            if (showSearchField && showBottomSearchBar) {
-                                base.padding(top = DesignTokens.SpacingXSmall)
-                            } else {
-                                base
-                            }
-                        }.insetCardBackdropSource(searchBarGeometry.insetCardBackdrop),
+                modifier = LocalInsetCardBackdrop.current?.let { areaModifier.insetCardBackdropSource(it) } ?: areaModifier,
                 state = state,
                 renderingState = renderingState,
                 contactsParams = contactsParams,
@@ -735,9 +705,11 @@ internal fun SearchScreenContent(
                 isImeSliding = slideWithIme,
         )
         }
+    }
 
-        // Pinned above the keyboard, outside the scrollable content. Pinned glance mode has none.
-        // Undo snackbars lift above it so they never cover the bottom search bar or engine strip.
+    // Pinned above the keyboard, outside the scrollable content. Pinned glance mode has none.
+    // Undo snackbars lift above it so they never cover the bottom search bar or engine strip.
+    val bottomChrome: @Composable () -> Unit = {
         if (showSearchField) Column(Modifier.fillMaxWidth().undoSnackbarAvoidArea()) { SearchScreenBottomChrome(
             state = state,
             expandedSection = expandedSection,
@@ -794,5 +766,29 @@ internal fun SearchScreenContent(
             },
         ) }
     }
-    } 
+
+    if (isOverlayPresentation && showSearchField) {
+        OverlaySplitLayout(
+            barAtBottom = showBottomSearchBar,
+            bottomChromeHasOwnCard = useInsetEngineStrip,
+            contentMayBeEmpty = state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
+            searchBar =
+                if (showBottomSearchBar) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },
+            content = contentArea,
+            bottomChrome = bottomChrome,
+            modifier = modifier,
+        )
+    } else Column(modifier = contentModifier, verticalArrangement = Arrangement.Top) {
+        // Above the results, which extend up behind it and would otherwise take its taps.
+        if (showSearchField && !showBottomSearchBar) Box(Modifier.fillMaxWidth().zIndex(1f).then(bottomBarSwipeModifier)) { searchFieldContent() }
+        if (!showSearchField) PinnedGlanceFocusTarget(searchFocusRequester)
+        if (showSearchField && !showBottomSearchBar && !state.oneHandedMode) {
+            Spacer(modifier = Modifier.padding(top = DesignTokens.SpacingXSmall))
+        }
+        // The overlay's pinned glance popup wraps its content; everywhere else the results fill the rest.
+        val base = if (isOverlayPresentation) Modifier.fillMaxWidth() else Modifier.weight(1f)
+        contentArea(if (showSearchField && showBottomSearchBar) base.padding(top = DesignTokens.SpacingXSmall) else base)
+        bottomChrome()
+    }
+    }
 }
