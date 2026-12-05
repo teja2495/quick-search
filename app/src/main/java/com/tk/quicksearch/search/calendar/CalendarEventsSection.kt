@@ -55,12 +55,17 @@ import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlighte
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
+import com.tk.quicksearch.shared.ui.components.AppIconButton
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.delay
 import com.tk.quicksearch.shared.util.hapticConfirm
 
 private const val ROW_MIN_HEIGHT_DP = 52
+
+/** Matches the done check on reminder rows in At a Glance. */
+private val GlanceDoneButtonSize = 28.dp
 
 private data class CalendarMenuItem(
     val textResId: Int,
@@ -388,6 +393,25 @@ internal fun CalendarEventRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+
+        if (showDoneOnlyMenu) {
+            // Today's events on Home are At a Glance rows, so they get the same check as reminders.
+            AppIconButton(
+                onClick = {
+                    hapticConfirm(rowView)()
+                    onArchive(event)
+                },
+                modifier = Modifier.size(GlanceDoneButtonSize),
+                tooltip = stringResource(R.string.action_mark_as_done),
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.Check,
+                    contentDescription = stringResource(R.string.action_mark_as_done),
+                    tint = AppColors.Accent,
+                    modifier = Modifier.size(DesignTokens.IconSizeSmall),
                 )
             }
         }
