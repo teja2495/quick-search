@@ -512,17 +512,14 @@ private fun NavigationContent(
                     RootDestination.WidgetsPanel -> {
                         val navigateToSearch: () -> Unit = {
                             rootAnimationDirectionOverride = SwipeAnimationDirection.LEFT
-                            if (returnToOverlay) {
-                                onFinishActivity()
-                            } else {
-                                onDestinationChange(RootDestination.Search)
-                            }
+                            if (returnToOverlay) onFinishActivity() else onDestinationChange(RootDestination.Search)
                         }
                         WidgetsPanelScreen(
                             onNavigateToSearch = navigateToSearch,
                             uiState = uiState,
                             appWidgetHost = widgetsPanelHost,
                             folderActions = com.tk.quicksearch.widgetsPanel.rememberWidgetPanelFolderActions(viewModel),
+                            onDoubleTap = com.tk.quicksearch.widgetsPanel.rememberWidgetPanelDoubleTap(viewModel, onFinishActivity, navigateToSearch),
                         )
                     }
 

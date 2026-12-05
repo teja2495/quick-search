@@ -162,6 +162,8 @@ internal fun WidgetsPanelScreen(
     appWidgetHost: WidgetPanelHost,
     modifier: Modifier = Modifier,
     folderActions: WidgetPanelFolderActions? = null,
+    /** The Home double-tap action, or null when none is set. */
+    onDoubleTap: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
@@ -421,8 +423,10 @@ internal fun WidgetsPanelScreen(
         }
 
     val panelTapModifier =
-        Modifier.pointerInput(editingWidgetId, focusManager) {
+        Modifier.pointerInput(editingWidgetId, focusManager, onDoubleTap) {
             detectTapGestures(
+                // Not while editing, so a tap that leaves edit mode isn't held back.
+                onDoubleTap = onDoubleTap?.takeIf { editingWidgetId == null }?.let { action -> { action() } },
                 onTap = {
                     focusManager.clearFocus(force = true)
                     editingWidgetId = null
