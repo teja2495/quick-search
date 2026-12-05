@@ -86,5 +86,13 @@ class CalendarPreferences(
             .apply()
     }
 
+    /** Ends the At a Glance hide on [occurrenceKey], so the event shows again (Undo after Done). */
+    fun unhideGlanceEvent(occurrenceKey: String) {
+        val entries = getGlanceHiddenEvents() - occurrenceKey
+        prefs.edit()
+            .putStringSet(BasePreferences.KEY_GLANCE_HIDDEN_CALENDAR_EVENTS, entries.map { (key, until) -> "$key=$until" }.toSet())
+            .apply()
+    }
+
     /** Calendar events created inside Quick Search before reminders replaced them; read only to migrate them. */
 }

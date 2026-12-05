@@ -1482,6 +1482,7 @@ www.google.com/search?q={{query}}</string>
     <string name="home_otp_from">%1$sから</string>
     <string name="home_copied">コピーしました</string>
     <string name="home_reminder_marked_done">リマインダーを完了にしました</string>
+    <string name="home_event_marked_done">予定を完了にしました</string>
     <string name="home_reminder_set">リマインダーを%1$sに設定しました</string>
     <string name="home_reminder_set_today">今日</string>
     <string name="home_reminder_set_tomorrow">明日</string>

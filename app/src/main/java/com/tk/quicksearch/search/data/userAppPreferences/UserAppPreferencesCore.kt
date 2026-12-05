@@ -13,6 +13,7 @@ import com.tk.quicksearch.search.data.CalendarRepository
 import com.tk.quicksearch.search.glance.TodayGlanceEvents
 import com.tk.quicksearch.search.glance.loadTodayGlanceEvents
 import com.tk.quicksearch.search.glance.markTodayGlanceEventDone
+import com.tk.quicksearch.search.glance.undoTodayGlanceEventDone
 import com.tk.quicksearch.search.data.preferences.*
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.noted.NotedEndAlias
@@ -388,6 +389,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
         calendarPreferences.setDefaultCalendarPackage(packageName)
 
     fun markTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) = markTodayGlanceEventDone(calendarPreferences, event)
+
+    fun undoTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) = undoTodayGlanceEventDone(calendarPreferences, event)
 
     internal fun getTodayGlanceEvents(repository: CalendarRepository): TodayGlanceEvents =
         loadTodayGlanceEvents(repository, calendarPreferences)

@@ -315,6 +315,9 @@ internal interface SearchViewModelPreferencesApi {
 
     fun markTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) =
         preferencesApiDelegate.markTodayCalendarEventDone(event)
+
+    fun undoTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) =
+        preferencesApiDelegate.undoTodayCalendarEventDone(event)
 }
 
 class SearchViewModelPreferencesApiDelegate internal constructor(
@@ -420,6 +423,9 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
 
     fun markTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) =
         preferencesDelegate.markTodayCalendarEventDone(event)
+
+    fun undoTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) =
+        preferencesDelegate.undoTodayCalendarEventDone(event)
 
 
     fun setWallpaperBackgroundAlpha(alpha: Float) =

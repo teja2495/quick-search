@@ -1475,6 +1475,7 @@
     <string name="home_otp_from">보낸 곳: %1$s</string>
     <string name="home_copied">복사했습니다.</string>
     <string name="home_reminder_marked_done">리마인더를 완료로 표시했습니다.</string>
+    <string name="home_event_marked_done">일정을 완료로 표시했습니다.</string>
     <string name="home_reminder_set">%1$s에 리마인더를 설정했습니다.</string>
     <string name="home_reminder_set_today">오늘</string>
     <string name="home_reminder_set_tomorrow">내일</string>

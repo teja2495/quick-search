@@ -1,6 +1,5 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import android.text.format.DateFormat
@@ -10,15 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -39,18 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -84,14 +68,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.tk.quicksearch.shared.ui.components.AppTextButton
 
 private val UpcomingReminderDismissSize = 28.dp
 private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
 private const val REMINDER_NOW_WINDOW_MILLIS = 60L * 1000L
 private const val GLANCE_TICK_MILLIS = 60L * 1000L
 private const val GLANCE_TICK_SLACK_MILLIS = 50L
-private const val DONE_UNDO_WINDOW_MILLIS = 4_000L
 
 /**
  * Reminders for the home At a Glance card, as [ReminderRepository.getHomeCardReminders] picks them.
@@ -474,36 +456,7 @@ internal fun UpcomingReminderRow(
             }
         }
         if (isPendingDone) {
-            // Counts down the undo window; the row is removed when the ring runs out.
-            val remaining = remember { Animatable(1f) }
-            LaunchedEffect(Unit) {
-                remaining.animateTo(
-                    targetValue = 0f,
-                    animationSpec = tween(DONE_UNDO_WINDOW_MILLIS.toInt(), easing = LinearEasing),
-                )
-            }
-            val trackColor = MaterialTheme.colorScheme.outlineVariant
-            val progressColor = AppColors.Accent
-            AppTextButton(
-                onClick = onUndoDone,
-                contentPadding = PaddingValues(horizontal = DesignTokens.SpacingMedium),
-                modifier =
-                    Modifier
-                        // Overrides TextButton's 40dp default minimum height so the pill stays compact.
-                        .defaultMinSize(minWidth = 1.dp, minHeight = 1.dp)
-                        .minimumInteractiveComponentSize()
-                        .height(UndoPillHeight)
-                        .drawWithContent {
-                            drawContent()
-                            drawUndoCountdownRing(remaining.value, trackColor, progressColor)
-                        },
-            ) {
-                Text(
-                    text = stringResource(R.string.action_undo),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = AppColors.Accent,
-                )
-            }
+            GlanceUndoDonePill(onUndo = onUndoDone)
         } else {
             AppIconButton(
                 onClick = onDone,
@@ -528,29 +481,6 @@ private fun DismissForNowMenuItem(onClick: () -> Unit) {
         icon = MaterialSymbols.Close,
         onClick = onClick,
     )
-}
-
-private val UndoCountdownStroke = 2.dp
-private val UndoPillHeight = 24.dp
-
-/** A pill outline around the Undo button: a faint track, and an accent arc for the [remaining] fraction. */
-private fun DrawScope.drawUndoCountdownRing(remaining: Float, trackColor: Color, progressColor: Color) {
-    val strokePx = UndoCountdownStroke.toPx()
-    val inset = strokePx / 2f
-    val width = size.width - strokePx
-    val height = size.height - strokePx
-    val radius = height / 2f
-    val outline =
-        Path().apply {
-            addRoundRect(RoundRect(inset, inset, inset + width, inset + height, CornerRadius(radius, radius)))
-        }
-    val stroke = Stroke(width = strokePx, cap = StrokeCap.Round)
-    drawPath(outline, color = trackColor, style = stroke)
-    if (remaining <= 0f) return
-    val measure = PathMeasure().apply { setPath(outline, forceClosed = true) }
-    val arc = Path()
-    measure.getSegment(0f, measure.length * remaining, arc, startWithMoveTo = true)
-    drawPath(arc, color = progressColor, style = stroke)
 }
 
 /** A Noted task as a reminder row: tapping opens it in Noted, and the check completes it there. */

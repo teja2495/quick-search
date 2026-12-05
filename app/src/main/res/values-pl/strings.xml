@@ -1517,6 +1517,7 @@ www.google.com/search?q={{query}}</string>
     <string name="home_otp_from">Od %1$s</string>
     <string name="home_copied">Skopiowano</string>
     <string name="home_reminder_marked_done">Przypomnienie oznaczone jako wykonane</string>
+    <string name="home_event_marked_done">Wydarzenie oznaczone jako wykonane</string>
     <string name="home_reminder_set">Przypomnienie ustawione na %1$s</string>
     <string name="home_reminder_set_today">dzisiaj</string>
     <string name="home_reminder_set_tomorrow">jutro</string>

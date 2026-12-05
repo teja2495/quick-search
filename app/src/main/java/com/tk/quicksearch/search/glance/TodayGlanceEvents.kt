@@ -70,6 +70,14 @@ internal fun markTodayGlanceEventDone(
     preferences.hideGlanceEvent(event.occurrenceKey, maxOf(until, nowMillis + 1), nowMillis)
 }
 
+/** Undo for [markTodayGlanceEventDone]: the event shows again on Home and in the widget. */
+internal fun undoTodayGlanceEventDone(
+    preferences: CalendarPreferences,
+    event: CalendarEventInfo,
+) {
+    preferences.unhideGlanceEvent(event.occurrenceKey)
+}
+
 /**
  * The widget's close button on today's event [eventId]. A timed event dismissed more than 30 minutes
  * before it starts comes back when it starts; later, or for an all-day event, it is done.

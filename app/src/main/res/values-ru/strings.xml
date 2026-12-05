@@ -1525,6 +1525,7 @@
     <string name="home_otp_from">От %1$s</string>
     <string name="home_copied">Скопировано</string>
     <string name="home_reminder_marked_done">Напоминание отмечено как выполненное</string>
+    <string name="home_event_marked_done">Событие отмечено как выполненное</string>
     <string name="home_reminder_set">Напоминание установлено на %1$s</string>
     <string name="home_reminder_set_today">сегодня</string>
     <string name="home_reminder_set_tomorrow">завтра</string>

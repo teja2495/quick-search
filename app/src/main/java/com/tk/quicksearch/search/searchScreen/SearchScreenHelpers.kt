@@ -419,6 +419,7 @@ data class CalendarSectionParams(
     val onInclude: (CalendarEventInfo) -> Unit,
     val onNicknameClick: (CalendarEventInfo) -> Unit,
     val onArchiveTodayEvent: (CalendarEventInfo) -> Unit,
+    val onUndoArchiveTodayEvent: (CalendarEventInfo) -> Unit,
     val getEventNickname: (Long) -> String?,
     val showAllResults: Boolean,
     val showExpandControls: Boolean,

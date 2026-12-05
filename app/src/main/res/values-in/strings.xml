@@ -1474,6 +1474,7 @@
     <string name="home_otp_from">Dari %1$s</string>
     <string name="home_copied">Disalin</string>
     <string name="home_reminder_marked_done">Pengingat ditandai selesai</string>
+    <string name="home_event_marked_done">Acara ditandai selesai</string>
     <string name="home_reminder_set">Pengingat disetel untuk %1$s</string>
     <string name="home_reminder_set_today">hari ini</string>
     <string name="home_reminder_set_tomorrow">besok</string>

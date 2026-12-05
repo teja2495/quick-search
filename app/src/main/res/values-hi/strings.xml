@@ -1480,6 +1480,7 @@
     <string name="home_otp_from">%1$s से</string>
     <string name="home_copied">कॉपी किया गया</string>
     <string name="home_reminder_marked_done">रिमाइंडर पूरा हुआ के रूप में चिह्नित</string>
+    <string name="home_event_marked_done">इवेंट पूरा हुआ के रूप में चिह्नित</string>
     <string name="home_reminder_set">रिमाइंडर %1$s के लिए सेट किया गया</string>
     <string name="home_reminder_set_today">आज</string>
     <string name="home_reminder_set_tomorrow">कल</string>

@@ -437,6 +437,20 @@ internal class SearchPreferencesDelegate(
         }
     }
 
+    /** Undo for [markTodayCalendarEventDone]: puts the event back in today's events. */
+    fun undoTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) {
+        scope.launch(Dispatchers.IO) {
+            userPreferences.undoTodayCalendarEventDone(event)
+            updateResultsState { state ->
+                if (state.todayCalendarEvents.any { it.eventId == event.eventId }) {
+                    state
+                } else {
+                    state.copy(todayCalendarEvents = (state.todayCalendarEvents + event).sortedBy { it.startMillis })
+                }
+            }
+        }
+    }
+
     fun setWallpaperBackgroundAlpha(alpha: Float) {
         scope.launch(Dispatchers.IO) {
             val sanitizedAlpha = alpha.coerceIn(0f, 1f)

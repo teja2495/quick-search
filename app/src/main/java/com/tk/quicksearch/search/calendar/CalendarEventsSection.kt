@@ -31,10 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.GlanceUndoDonePill
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberOpenAtAGlanceSettings
 import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
@@ -88,6 +90,7 @@ fun CalendarEventsSection(
     onInclude: (CalendarEventInfo) -> Unit,
     onNicknameClick: (CalendarEventInfo) -> Unit,
     onArchiveTodayEvent: (CalendarEventInfo) -> Unit,
+    onUndoArchiveTodayEvent: (CalendarEventInfo) -> Unit = {},
     getEventNickname: (Long) -> String?,
     showAllResults: Boolean,
     showExpandControls: Boolean,
@@ -123,6 +126,9 @@ fun CalendarEventsSection(
         )
         return
     }
+    val pendingDone = rememberPendingDoneCalendarEvents(events, onArchiveTodayEvent, onUndoArchiveTodayEvent)
+    @Suppress("NAME_SHADOWING")
+    val events = pendingDone.events
     if (events.isEmpty()) return
 
     val effectiveCollapsedEvents = remember(collapsedEvents, events) {
@@ -265,8 +271,10 @@ fun CalendarEventsSection(
                                         isPredicted = showPredictedOnRow,
                                         isHomescreenTodayEvent =
                                             isHomeScreenMode && !isPinned && !cardState.displayAsExpanded,
-                                        onArchive = onArchiveTodayEvent,
+                                        onArchive = pendingDone.markDone,
                                         showDoneOnlyMenu = isHomeScreenMode && !isPinned,
+                                        isPendingDone = event.eventId in pendingDone.pendingDoneIds,
+                                        onUndoDone = { pendingDone.undoDone(event) },
                                         showPinnedItemMenu = showPinnedItemMenu,
                                     )
                                 }
@@ -327,6 +335,9 @@ internal fun CalendarEventRow(
     // Home At a Glance events offer only Done, whether the card is collapsed or expanded.
     showDoneOnlyMenu: Boolean = isHomescreenTodayEvent,
     showPinnedItemMenu: Boolean = false,
+    /** Just marked done on Home: the row stays for a few seconds with an Undo button, like reminders. */
+    isPendingDone: Boolean = false,
+    onUndoDone: () -> Unit = {},
 ) {
     var showMenu by remember { mutableStateOf(false) }
     val rowView = androidx.compose.ui.platform.LocalView.current
@@ -337,6 +348,7 @@ internal fun CalendarEventRow(
                 .topPredictedRowContainer(isTopPredicted = isPredicted)
                 .combinedClickable(
                     role = Role.Button,
+                    enabled = !isPendingDone,
                     onClick = {
                         hapticConfirm(rowView)()
                         onClick(event)
@@ -368,12 +380,15 @@ internal fun CalendarEventRow(
             Text(
                 text = rememberQueryHighlightedText(event.title),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = if (isPendingDone) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                textDecoration = if (isPendingDone) TextDecoration.LineThrough else null,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (isHomescreenTodayEvent) {
+                text = if (isPendingDone) {
+                    stringResource(R.string.home_event_marked_done)
+                } else if (isHomescreenTodayEvent) {
                     calendarHomeScheduleLabel(event)
                 } else {
                     listOfNotNull(
@@ -386,7 +401,7 @@ internal fun CalendarEventRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (!isHomescreenTodayEvent) {
+            if (!isHomescreenTodayEvent && !isPendingDone) {
                 Text(
                     text = calendarRelativeDateLabel(event),
                     style = MaterialTheme.typography.bodyMedium,
@@ -397,13 +412,12 @@ internal fun CalendarEventRow(
             }
         }
 
-        if (showDoneOnlyMenu) {
+        if (showDoneOnlyMenu && isPendingDone) {
+            GlanceUndoDonePill(onUndo = onUndoDone)
+        } else if (showDoneOnlyMenu) {
             // Today's events on Home are At a Glance rows, so they get the same check as reminders.
             AppIconButton(
-                onClick = {
-                    hapticConfirm(rowView)()
-                    onArchive(event)
-                },
+                onClick = { onArchive(event) },
                 modifier = Modifier.size(GlanceDoneButtonSize),
                 tooltip = stringResource(R.string.action_mark_as_done),
             ) {

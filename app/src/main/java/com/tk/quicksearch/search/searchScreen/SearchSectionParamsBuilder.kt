@@ -85,6 +85,7 @@ internal fun buildSectionParams(
     onExcludeCalendarEvent: (CalendarEventInfo) -> Unit,
     onIncludeCalendarEvent: (CalendarEventInfo) -> Unit,
     onArchiveTodayCalendarEvent: (CalendarEventInfo) -> Unit,
+    onUndoArchiveTodayCalendarEvent: (CalendarEventInfo) -> Unit,
     onNoteClick: (NoteInfo) -> Unit,
     onPinNote: (NoteInfo) -> Unit,
     onUnpinNote: (NoteInfo) -> Unit,
@@ -611,7 +612,7 @@ internal fun buildSectionParams(
             state.calendarEvents, state.hasCalendarPermission, state.pinnedCalendarEvents,
             state.excludedCalendarEvents, derivedState.isSearching, state.showWallpaperBackground,
             onCalendarEventClick, onPinCalendarEvent, onUnpinCalendarEvent, onMovePinnedCalendarEvent,
-            onExcludeCalendarEvent, onIncludeCalendarEvent, onArchiveTodayCalendarEvent,
+            onExcludeCalendarEvent, onIncludeCalendarEvent, onArchiveTodayCalendarEvent, onUndoArchiveTodayCalendarEvent,
             onOpenCalendarPermissionSettings, getCalendarEventNickname, onUpdateNicknameDialogState,
             onUpdateExpandedSection, expandedSection,
         ) {
@@ -634,6 +635,7 @@ internal fun buildSectionParams(
                 onExclude = onExcludeCalendarEvent,
                 onInclude = onIncludeCalendarEvent,
                 onArchiveTodayEvent = onArchiveTodayCalendarEvent,
+                onUndoArchiveTodayEvent = onUndoArchiveTodayCalendarEvent,
                 onNicknameClick = { event ->
                     onUpdateNicknameDialogState(
                         NicknameDialogState.CalendarEvent(

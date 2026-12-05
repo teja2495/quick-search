@@ -1479,6 +1479,7 @@
     <string name="home_otp_from">Gönderen: %1$s</string>
     <string name="home_copied">Kopyalandı</string>
     <string name="home_reminder_marked_done">Anımsatıcı tamamlandı olarak işaretlendi</string>
+    <string name="home_event_marked_done">Etkinlik tamamlandı olarak işaretlendi</string>
     <string name="home_reminder_set">Anımsatıcı ayarlandı: %1$s</string>
     <string name="home_reminder_set_today">bugün</string>
     <string name="home_reminder_set_tomorrow">yarın</string>

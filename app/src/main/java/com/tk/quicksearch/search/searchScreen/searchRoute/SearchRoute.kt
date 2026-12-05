@@ -491,6 +491,7 @@ fun SearchRoute(
             onExcludeCalendarEvent = onExcludeCalendarEventWithUndo,
             onIncludeCalendarEvent = viewModel::removeExcludedCalendarEvent,
             onArchiveTodayCalendarEvent = viewModel::markTodayCalendarEventDone,
+            onUndoArchiveTodayCalendarEvent = viewModel::undoTodayCalendarEventDone,
             onNoteClick = { note ->
                 viewModel.trackRecentNoteTap(note)
                 NotesNavigationMemory.setPendingNoteId(note.noteId)

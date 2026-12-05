@@ -1545,6 +1545,7 @@
     <string name="home_otp_from">From %1$s</string>
     <string name="home_copied">Copied</string>
     <string name="home_reminder_marked_done">Reminder marked as done</string>
+    <string name="home_event_marked_done">Event marked as done</string>
     <string name="home_reminder_set">Reminder set for %1$s</string>
     <string name="noted_reminder_set" translatable="false">Noted reminder created for %1$s</string>
     <string name="home_reminder_set_today">today</string>
