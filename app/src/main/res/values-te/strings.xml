@@ -1057,7 +1057,7 @@
     <string name="settings_search_engine_display_title">శోధన ఇంజిన్ల శైలి</string>
     <string name="settings_search_engines_desc">శోధన ఇంజిన్‌లను నిర్వహించండి మరియు క్రమాన్ని మార్చండి</string>
     <string name="settings_search_engines_more_search_engines">మరిన్ని శోధన ఇంజిన్‌లు</string>
-    <string name="settings_search_engines_default_hint">సెర్చ్ ఇంజిన్‌ను డిఫాల్ట్‌గా చేయడానికి దాన్ని పైకి లాగండి. ఫలితాలు లేనప్పుడు Enter నొక్కితే దానితో వెతుకుతుంది.</string>
+    <string name="settings_search_engines_default_hint">ఫలితాలు లేనప్పుడు Enter నొక్కితే ఈ జాబితాలో పైన ఉన్న సెర్చ్ ఇంజిన్‌తో వెతుకుతుంది.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

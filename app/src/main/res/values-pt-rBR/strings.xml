@@ -1057,7 +1057,7 @@
     <string name="settings_search_engine_display_title">Estilo dos mecanismos de busca</string>
     <string name="settings_search_engines_desc">Gerenciar e reordenar mecanismos de busca</string>
     <string name="settings_search_engines_more_search_engines">Mais mecanismos de busca</string>
-    <string name="settings_search_engines_default_hint">Arraste um mecanismo de pesquisa para o topo para torná-lo o padrão. Quando não houver resultados, pressionar Enter pesquisa com ele.</string>
+    <string name="settings_search_engines_default_hint">Quando não houver resultados, pressionar Enter pesquisa com o primeiro mecanismo de pesquisa desta lista.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

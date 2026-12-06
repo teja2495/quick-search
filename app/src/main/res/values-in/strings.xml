@@ -1058,7 +1058,7 @@
     <string name="settings_search_engine_display_title">Gaya Mesin Pencari</string>
     <string name="settings_search_engines_desc">Kelola dan susun ulang mesin pencari</string>
     <string name="settings_search_engines_more_search_engines">Mesin Pencari Lainnya</string>
-    <string name="settings_search_engines_default_hint">Seret mesin telusur ke paling atas untuk menjadikannya default. Saat tidak ada hasil, menekan Enter akan menelusuri dengannya.</string>
+    <string name="settings_search_engines_default_hint">Saat tidak ada hasil, menekan Enter akan menelusuri dengan mesin telusur teratas di daftar ini.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

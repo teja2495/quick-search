@@ -1102,7 +1102,7 @@
     <string name="settings_search_engine_display_title">Search Engines Style</string>
     <string name="settings_search_engines_desc">Manage and reorder search engines</string>
     <string name="settings_search_engines_more_search_engines">More Search Engines</string>
-    <string name="settings_search_engines_default_hint">Drag a search engine to the top to make it your default. When there are no results, pressing Enter searches with it.</string>
+    <string name="settings_search_engines_default_hint">When there are no results, pressing Enter searches with the top search engine in this list.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

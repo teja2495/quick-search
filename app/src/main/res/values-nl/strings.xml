@@ -1095,7 +1095,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">Zoekmachinestijl</string>
     <string name="settings_search_engines_desc">Zoekmachines beheren en herschikken</string>
     <string name="settings_search_engines_more_search_engines">Meer zoekmachines</string>
-    <string name="settings_search_engines_default_hint">Sleep een zoekmachine naar boven om deze als standaard in te stellen. Als er geen resultaten zijn, zoek je met Enter via deze zoekmachine.</string>
+    <string name="settings_search_engines_default_hint">Als er geen resultaten zijn, zoek je met Enter via de bovenste zoekmachine in deze lijst.</string>
 
     
     <!-- ============================================================================

@@ -1057,7 +1057,7 @@
     <string name="settings_search_engine_display_title">सर्च इंजन शैली</string>
     <string name="settings_search_engines_desc">सर्च इंजनों को प्रबंधित करें और उनका क्रम बदलें</string>
     <string name="settings_search_engines_more_search_engines">और सर्च इंजन</string>
-    <string name="settings_search_engines_default_hint">किसी सर्च इंजन को डिफ़ॉल्ट बनाने के लिए उसे सबसे ऊपर खींचें। कोई परिणाम न होने पर Enter दबाने से उसी से खोज होगी।</string>
+    <string name="settings_search_engines_default_hint">कोई परिणाम न होने पर Enter दबाने से इस सूची के सबसे ऊपर वाले सर्च इंजन से खोज होगी।</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

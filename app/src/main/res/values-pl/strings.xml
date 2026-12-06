@@ -1096,7 +1096,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">Styl wyszukiwarek</string>
     <string name="settings_search_engines_desc">Zarządzaj wyszukiwarkami i zmieniaj ich kolejność</string>
     <string name="settings_search_engines_more_search_engines">Więcej wyszukiwarek</string>
-    <string name="settings_search_engines_default_hint">Przeciągnij wyszukiwarkę na górę, aby ustawić ją jako domyślną. Gdy nie ma wyników, naciśnięcie Enter wyszukuje za jej pomocą.</string>
+    <string name="settings_search_engines_default_hint">Gdy nie ma wyników, naciśnięcie Enter wyszukuje za pomocą pierwszej wyszukiwarki na tej liście.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

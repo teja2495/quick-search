@@ -1064,7 +1064,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engine_display_title">検索エンジンの表示形式</string>
     <string name="settings_search_engines_desc">検索エンジンの管理と並べ替え</string>
     <string name="settings_search_engines_more_search_engines">その他の検索エンジン</string>
-    <string name="settings_search_engines_default_hint">検索エンジンを一番上にドラッグすると、デフォルトになります。結果がないときに Enter を押すと、その検索エンジンで検索します。</string>
+    <string name="settings_search_engines_default_hint">結果がないときに Enter を押すと、このリストの一番上の検索エンジンで検索します。</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

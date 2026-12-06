@@ -1053,7 +1053,7 @@
     <string name="settings_search_engine_display_title">검색 엔진 스타일</string>
     <string name="settings_search_engines_desc">검색 엔진 관리 및 순서 변경</string>
     <string name="settings_search_engines_more_search_engines">검색 엔진 더보기</string>
-    <string name="settings_search_engines_default_hint">검색 엔진을 맨 위로 드래그하면 기본값이 됩니다. 결과가 없을 때 Enter를 누르면 해당 검색 엔진으로 검색합니다.</string>
+    <string name="settings_search_engines_default_hint">결과가 없을 때 Enter를 누르면 이 목록의 맨 위 검색 엔진으로 검색합니다.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

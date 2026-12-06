@@ -1057,7 +1057,7 @@
     <string name="settings_search_engine_display_title">Suchmaschinen-Stil</string>
     <string name="settings_search_engines_desc">Suchmaschinen verwalten und neu anordnen</string>
     <string name="settings_search_engines_more_search_engines">Weitere Suchmaschinen</string>
-    <string name="settings_search_engines_default_hint">Ziehe eine Suchmaschine nach oben, um sie als Standard festzulegen. Wenn es keine Ergebnisse gibt, sucht die Eingabetaste damit.</string>
+    <string name="settings_search_engines_default_hint">Wenn es keine Ergebnisse gibt, sucht die Eingabetaste mit der obersten Suchmaschine in dieser Liste.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

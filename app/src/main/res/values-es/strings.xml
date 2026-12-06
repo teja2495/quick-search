@@ -1057,7 +1057,7 @@
     <string name="settings_search_engine_display_title">Estilo de motores de búsqueda</string>
     <string name="settings_search_engines_desc">Gestiona y reordena los motores de búsqueda</string>
     <string name="settings_search_engines_more_search_engines">Más motores de búsqueda</string>
-    <string name="settings_search_engines_default_hint">Arrastra un buscador arriba del todo para que sea el predeterminado. Si no hay resultados, al pulsar Intro se busca con él.</string>
+    <string name="settings_search_engines_default_hint">Si no hay resultados, al pulsar Intro se busca con el primer buscador de esta lista.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

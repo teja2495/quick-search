@@ -1057,7 +1057,7 @@
 <string name="settings_search_engine_display_title">Style des moteurs de recherche</string>
 <string name="settings_search_engines_desc">Gérer et réorganiser les moteurs de recherche</string>
 <string name="settings_search_engines_more_search_engines">Plus de moteurs de recherche</string>
-<string name="settings_search_engines_default_hint">Faites glisser un moteur de recherche en haut pour en faire votre moteur par défaut. S’il n’y a aucun résultat, appuyer sur Entrée lance la recherche avec celui-ci.</string>
+<string name="settings_search_engines_default_hint">S’il n’y a aucun résultat, appuyer sur Entrée lance la recherche avec le premier moteur de cette liste.</string>
 
 <!-- ============================================================================
      Settings - Backup, Feedback &amp; About
