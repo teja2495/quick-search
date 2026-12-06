@@ -332,6 +332,12 @@ internal object FileIntents {
             ?.firstOrNull { it.uuid?.equals(volumeName, ignoreCase = true) == true }
     }.getOrNull()
 
+    /** Absolute filesystem path of [deviceFile], or null when its volume can't be resolved. */
+    fun absolutePath(
+        context: Context,
+        deviceFile: DeviceFile,
+    ): String? = buildFolderPath(context, deviceFile)
+
     private fun buildFolderPath(
         context: Context,
         deviceFile: DeviceFile,

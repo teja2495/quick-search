@@ -88,6 +88,7 @@ private const val FILE_ICON_SIZE = 24
 private const val CUSTOM_FILE_ICON_SIZE = 20
 private const val THUMBNAIL_SIZE_DP = 60
 private const val THUMBNAIL_LOAD_SIZE_PX = 160
+private const val APK_ICON_SIZE_DP = FILE_ICON_SIZE
 internal const val THUMBNAIL_CACHE_MAX_SIZE = 60
 internal const val THUMBNAIL_FAILURE_RETRY_DELAY_MS = 30_000L
 private const val THUMBNAIL_FADE_IN_DURATION_MS = AppMotion.DurationQuick
@@ -500,21 +501,26 @@ internal fun FileResultThumbnailOrIcon(
     val fileType = FileTypeUtils.getFileType(deviceFile)
     val customIconSpec = if (iconOverride == null) customFileIconSpec(deviceFile) else null
     val customIcon = customIconSpec?.let { ImageVector.vectorResource(it.drawableRes) }
+    val isApk = !deviceFile.isDirectory && fileType == FileType.APKS
     val showThumbnail =
             !deviceFile.isDirectory &&
-                    (fileType == FileType.PICTURES || fileType == FileType.VIDEOS)
+                    (fileType == FileType.PICTURES || fileType == FileType.VIDEOS || isApk)
     val uriString = deviceFile.uri.toString()
     val cachedThumbnail = remember(uriString) { FileThumbnailCache.get(uriString) }
     var thumbnailBitmap by
             remember(uriString) { mutableStateOf<ImageBitmap?>(cachedThumbnail) }
     val canShowThumbnail =
-            showThumbnail && iconOverride == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+            showThumbnail && iconOverride == null &&
+                    (isApk || Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
 
     if (canShowThumbnail) {
         LaunchedEffect(uriString) {
             if (thumbnailBitmap != null) return@LaunchedEffect
             val imageBitmap =
                     FileThumbnailCache.getOrLoad(uriString) {
+                        if (isApk) {
+                            return@getOrLoad ApkIconLoader.load(context, deviceFile, THUMBNAIL_LOAD_SIZE_PX)
+                        }
                         try {
                             context.contentResolver
                                     .loadThumbnail(
@@ -545,7 +551,7 @@ internal fun FileResultThumbnailOrIcon(
             }
         }
         Box(
-                modifier = modifier.size(THUMBNAIL_SIZE_DP.dp),
+                modifier = modifier.size(if (isApk) APK_ICON_SIZE_DP.dp else THUMBNAIL_SIZE_DP.dp),
                 contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -563,14 +569,19 @@ internal fun FileResultThumbnailOrIcon(
                                     ),
             )
             thumbnailBitmap?.let { bitmap ->
+                // App icons already carry their own shape, so draw them whole and unclipped.
                 Image(
                         bitmap = bitmap,
                         contentDescription = null,
                         modifier =
-                                Modifier.size(THUMBNAIL_SIZE_DP.dp)
-                                        .clip(AppShapes.card)
-                                        .alpha(thumbnailAlpha.value),
-                        contentScale = ContentScale.Crop,
+                                if (isApk) {
+                                    Modifier.size(APK_ICON_SIZE_DP.dp).alpha(thumbnailAlpha.value)
+                                } else {
+                                    Modifier.size(THUMBNAIL_SIZE_DP.dp)
+                                            .clip(AppShapes.card)
+                                            .alpha(thumbnailAlpha.value)
+                                },
+                        contentScale = if (isApk) ContentScale.Fit else ContentScale.Crop,
                 )
             }
         }
