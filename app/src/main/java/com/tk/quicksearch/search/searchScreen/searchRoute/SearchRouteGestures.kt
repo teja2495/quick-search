@@ -324,7 +324,6 @@ internal fun rememberRouteGestures(
         )
     val pageSwipeController = LocalPageSwipeController.current
     val latestHomeSwipe by rememberUpdatedState(handleHomeHorizontalSwipe)
-    val hasQuery by rememberUpdatedState(uiState.query.isNotBlank())
     // No page or two-finger swipes while a Home widget is in edit mode. Checked when the gesture
     // runs rather than by swapping modifiers, so entering edit mode never disturbs the touch that
     // long-pressed the widget and is now dragging it.
@@ -335,14 +334,14 @@ internal fun rememberRouteGestures(
                 thresholdPx = SWIPE_NAVIGATION_THRESHOLD_PX,
                 targetFor = { direction ->
                     when {
-                        homeWidgetEditGuard.blocksHomeGestures || hasQuery -> null
+                        homeWidgetEditGuard.blocksHomeGestures -> null
                         direction > 0 ->
                             RootDestination.WidgetsPanel.takeIf { rightSwipeAction() == SwipeGestureAction.WIDGETS_PANEL }
                         else -> RootDestination.Settings.takeIf { swipeActions[1] == SwipeGestureAction.SETTINGS }
                     }
                 },
                 onSwipe = { direction ->
-                    if (!homeWidgetEditGuard.blocksHomeGestures && !hasQuery) latestHomeSwipe(
+                    if (!homeWidgetEditGuard.blocksHomeGestures) latestHomeSwipe(
                         if (direction > 0) HomeHorizontalSwipe.RIGHT else HomeHorizontalSwipe.LEFT,
                     )
                 },

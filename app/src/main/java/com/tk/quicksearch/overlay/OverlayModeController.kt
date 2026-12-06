@@ -18,6 +18,7 @@ object OverlayModeController {
     const val EXTRA_ANIMATION_TOKEN = "overlay_animation_token"
     const val EXTRA_INITIAL_QUERY = "overlay_initial_query"
     const val EXTRA_RETURN_TO_OVERLAY = "overlay_return_to_overlay"
+    const val EXTRA_OVERLAY_RETURN_QUERY = "overlay_return_query"
     const val EXTRA_PINNED_GLANCE_ONLY = "overlay_pinned_glance_only"
     const val EXTRA_ANCHOR_X = "overlay_anchor_x"
 
@@ -69,6 +70,8 @@ object OverlayModeController {
         openWidgetsPanel: Boolean = false,
         // Leaving Settings or the Widgets panel goes back to the overlay the user came from.
         returnToOverlay: Boolean = true,
+        // Query the overlay had when it was left, typed back in when the user returns to it.
+        overlayReturnQuery: String? = null,
     ) {
         val intent =
             Intent(context, MainActivity::class.java).apply {
@@ -82,6 +85,7 @@ object OverlayModeController {
                 putExtra(EXTRA_OPEN_SETTINGS, openSettings)
                 putExtra(EXTRA_OPEN_WIDGETS_PANEL, openWidgetsPanel)
                 putExtra(EXTRA_RETURN_TO_OVERLAY, returnToOverlay)
+                overlayReturnQuery?.takeIf { it.isNotBlank() }?.let { putExtra(EXTRA_OVERLAY_RETURN_QUERY, it) }
                 settingsDetailType?.let { putExtra(EXTRA_OPEN_SETTINGS_DETAIL, it.name) }
                 noteId?.let { putExtra(EXTRA_OPEN_NOTE_ID, it) }
                 initialQuery?.takeIf { it.isNotBlank() }?.let { putExtra("query", it) }

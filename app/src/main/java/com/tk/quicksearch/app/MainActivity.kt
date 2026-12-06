@@ -129,6 +129,7 @@ open class MainActivity : FragmentActivity() {
     private val navigationRequest = mutableStateOf<NavigationRequest?>(null)
     // True when the overlay handed off to this activity, so leaving goes back to the overlay.
     private val returnToOverlay = mutableStateOf(false)
+    private var overlayReturnQuery: String? = null
     private val launchCover = LaunchTransitionCover(enabled = this !is HomeActivity)
     private var pendingSearchTargetShortcut: Pair<String, SearchTarget>? = null
     private var pendingContactActionPickerRequest: PendingContactActionPickerRequest? = null
@@ -323,6 +324,7 @@ open class MainActivity : FragmentActivity() {
     private fun updateReturnToOverlay(intent: Intent?) {
         returnToOverlay.value =
             intent?.getBooleanExtra(OverlayModeController.EXTRA_RETURN_TO_OVERLAY, false) ?: false
+        overlayReturnQuery = intent?.getStringExtra(OverlayModeController.EXTRA_OVERLAY_RETURN_QUERY)
     }
 
     private fun launchOverlayIfNeeded(intent: Intent?): Boolean {
@@ -491,7 +493,7 @@ open class MainActivity : FragmentActivity() {
                         returnToOverlay = returnToOverlay.value,
                         onFinishActivity = {
                             if (returnToOverlay.value) {
-                                OverlayModeController.startOverlay(this@MainActivity)
+                                OverlayModeController.startOverlay(this@MainActivity, initialQuery = overlayReturnQuery)
                             }
                             finish()
                         },

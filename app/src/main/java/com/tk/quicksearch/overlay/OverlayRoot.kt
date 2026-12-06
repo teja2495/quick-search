@@ -366,6 +366,7 @@ fun OverlayRoot(
                                     settingsDetailType =
                                             SettingsNavigationMemory
                                                     .getLastOpenedSettingsDetail(),
+                                    overlayReturnQuery = viewModel.uiState.value.query,
                             )
                             handleClose()
                                         },
@@ -397,6 +398,7 @@ fun OverlayRoot(
                             OverlayModeController.openMainActivity(
                                     context,
                                     openWidgetsPanel = true,
+                                    overlayReturnQuery = viewModel.uiState.value.query,
                             )
                             handleClose()
                                         },
