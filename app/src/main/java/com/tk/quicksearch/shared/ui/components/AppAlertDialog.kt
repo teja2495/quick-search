@@ -1,5 +1,6 @@
 package com.tk.quicksearch.shared.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.MaterialTheme
@@ -10,6 +11,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
+import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 
 /** Alert with standard actions. The confirm callback controls when to dismiss the alert. */
 @Composable
@@ -61,7 +64,8 @@ fun AppAlertDialog(
     title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    containerColor: Color =
+        if (LocalAmoledThemeActive.current) AppColors.DialogBackground else MaterialTheme.colorScheme.surfaceContainerHigh,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     titleContentColor: Color = AlertDialogDefaults.titleContentColor,
     textContentColor: Color = AlertDialogDefaults.textContentColor,
@@ -78,7 +82,7 @@ fun AppAlertDialog(
             DialogWindowIgnoresHostKeyboardEffect(hostKeyboardOpen)
             confirmButton()
         },
-        modifier = modifier,
+        modifier = AppColors.DialogBorder?.let { modifier.border(it, shape) } ?: modifier,
         dismissButton = dismissButton,
         icon = icon,
         title = title,

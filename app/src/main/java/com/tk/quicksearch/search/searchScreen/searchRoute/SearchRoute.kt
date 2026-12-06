@@ -30,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
+import com.tk.quicksearch.search.searchScreen.rememberSearchSurfaceColors
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.searchEngines.shared.LocalAiSearchMultiModelLauncher
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -734,7 +736,10 @@ fun SearchRoute(
         }
 
         // The route's own dialogs count as popups over Home too.
-        CompositionLocalProvider(LocalOpenPopupTracker provides openPopupTracker) { SearchRouteOverlays(
+        CompositionLocalProvider(
+            LocalOpenPopupTracker provides openPopupTracker,
+            LocalAmoledThemeActive provides rememberSearchSurfaceColors(uiState).amoledSurfacesActive,
+        ) { SearchRouteOverlays(
             viewModel = viewModel,
             uiState = uiState,
             showPermissionSettingsDialog = showPermissionSettingsDialog,

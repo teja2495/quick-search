@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
@@ -506,114 +507,116 @@ fun SearchScreen(
     }
     } // CompositionLocalProvider(LocalImageBackgroundIsDark)
 
-    // Dialogs
-    GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams)
-    SearchScreenDialogLogic(
-        state = state,
-        nicknameDialogState = stateResult.nicknameDialogState,
-        triggerDialogState = stateResult.triggerDialogState,
-        contactActionPickerDialogState = stateResult.contactActionPickerDialogState,
-        onPhoneNumberSelected = onPhoneNumberSelected,
-        onDismissPhoneNumberSelection = onDismissPhoneNumberSelection,
-        onDirectDialChoiceSelected = onDirectDialChoiceSelected,
-        onDismissDirectDialChoice = onDismissDirectDialChoice,
-        onContactMethodClick = onContactMethodClick,
-        getContactActionTrigger = getContactActionTrigger,
-        onContactActionTriggerClick = { contact, action, actionDisplayName ->
-            stateResult.setTriggerDialogState(
-                com.tk.quicksearch.search.searchScreen.dialogs.TriggerDialogState.ContactAction(
-                    contact = contact,
-                    action = action,
-                    currentTrigger = getContactActionTrigger(contact.contactId, action),
-                    itemName = "${contact.displayName} - $actionDisplayName",
-                ),
-            )
-        },
-        onDismissContactMethods = onDismissContactMethods,
-        onReleaseNotesAcknowledged = onReleaseNotesAcknowledged,
-        onReleaseNotesOpenPage = onReleaseNotesOpenPage,
-        onAccessibilityPermissionDisclaimerDismissed =
-            onAccessibilityPermissionDisclaimerDismissed,
-        onDismissNicknameDialog = { stateResult.setNicknameDialogState(null) },
-        onDismissTriggerDialog = { stateResult.setTriggerDialogState(null) },
-        onSaveAppNickname = { app, nickname ->
-            onSaveAppNickname(app, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveAppShortcutNickname = { shortcut, nickname ->
-            onSaveAppShortcutNickname(shortcut, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveContactNickname = { contact, nickname ->
-            onSaveContactNickname(contact, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveFileNickname = { file, nickname ->
-            onSaveFileNickname(file, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveCalendarEventNickname = { event, nickname ->
-            onSaveCalendarEventNickname(event, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveSettingNickname = { setting, nickname ->
-            onSaveSettingNickname(setting, nickname)
-            stateResult.setNicknameDialogState(null)
-        },
-        onSaveAppTrigger = { app, trigger ->
-            onSaveAppTrigger(app, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveAppShortcutTrigger = { shortcut, trigger ->
-            onSaveAppShortcutTrigger(shortcut, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveContactTrigger = { contact, trigger ->
-            onSaveContactTrigger(contact, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveContactActionTrigger = { contact, action, trigger ->
-            onSaveContactActionTrigger(contact, action, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveFileTrigger = { file, trigger ->
-            onSaveFileTrigger(file, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveSettingTrigger = { setting, trigger ->
-            onSaveSettingTrigger(setting, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        onSaveNoteTrigger = { note, trigger ->
-            onSaveNoteTrigger(note, trigger)
-            stateResult.setTriggerDialogState(null)
-        },
-        getAllTriggerWordsById = getAllTriggerWordsById,
-        getAllAliasWordsById = getAllAliasWordsById,
-        getLastShownPhoneNumber = getLastShownPhoneNumber,
-        setLastShownPhoneNumber = setLastShownPhoneNumber,
-        onSetPersonalContext = onSetPersonalContext,
-        onSetActiveLlmModel = onSetActiveLlmModel,
-        onSetActiveLlmGroundingEnabled = onSetActiveLlmGroundingEnabled,
-        onRefreshAvailableLlmModels = onRefreshAvailableLlmModels,
-        showPersonalContextDialog = stateResult.showPersonalContextDialog,
-        setShowPersonalContextDialog = stateResult.setShowPersonalContextDialog,
-        showLlmModelDialog = stateResult.showLlmModelDialog,
-        setShowLlmModelDialog = stateResult.setShowLlmModelDialog,
-        personalContextInput = stateResult.personalContextInput,
-        setPersonalContextInput = stateResult.setPersonalContextInput,
-        getPrimaryContactCardAction = getPrimaryContactCardAction,
-        getSecondaryContactCardAction = getSecondaryContactCardAction,
-        onSavePrimaryContactCardAction = onSavePrimaryContactCardAction,
-        onSaveSecondaryContactCardAction = onSaveSecondaryContactCardAction,
-        onDismissContactActionPicker = { stateResult.setContactActionPickerDialogState(null) },
-        shortcutToEdit = stateResult.shortcutToEdit,
-        onDismissShortcutToEdit = { stateResult.setShortcutToEdit(null) },
-        onUpdateCustomAppShortcut = onUpdateCustomAppShortcut,
-        onDeleteCustomAppShortcut = onDeleteCustomAppShortcut,
-        shortcutIconEdit = stateResult.shortcutIconEdit,
-        onDismissShortcutIconEdit = { stateResult.setShortcutIconEdit(null) },
-        onSetAppShortcutIconOverride = onSetAppShortcutIconOverride,
-        getAppShortcutIconOverride = getAppShortcutIconOverride,
-    )
+    // Dialogs (outside SearchScreenContent, so they need the AMOLED flag themselves)
+    CompositionLocalProvider(LocalAmoledThemeActive provides rememberSearchSurfaceColors(state).amoledSurfacesActive) {
+        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams)
+        SearchScreenDialogLogic(
+            state = state,
+            nicknameDialogState = stateResult.nicknameDialogState,
+            triggerDialogState = stateResult.triggerDialogState,
+            contactActionPickerDialogState = stateResult.contactActionPickerDialogState,
+            onPhoneNumberSelected = onPhoneNumberSelected,
+            onDismissPhoneNumberSelection = onDismissPhoneNumberSelection,
+            onDirectDialChoiceSelected = onDirectDialChoiceSelected,
+            onDismissDirectDialChoice = onDismissDirectDialChoice,
+            onContactMethodClick = onContactMethodClick,
+            getContactActionTrigger = getContactActionTrigger,
+            onContactActionTriggerClick = { contact, action, actionDisplayName ->
+                stateResult.setTriggerDialogState(
+                    com.tk.quicksearch.search.searchScreen.dialogs.TriggerDialogState.ContactAction(
+                        contact = contact,
+                        action = action,
+                        currentTrigger = getContactActionTrigger(contact.contactId, action),
+                        itemName = "${contact.displayName} - $actionDisplayName",
+                    ),
+                )
+            },
+            onDismissContactMethods = onDismissContactMethods,
+            onReleaseNotesAcknowledged = onReleaseNotesAcknowledged,
+            onReleaseNotesOpenPage = onReleaseNotesOpenPage,
+            onAccessibilityPermissionDisclaimerDismissed =
+                onAccessibilityPermissionDisclaimerDismissed,
+            onDismissNicknameDialog = { stateResult.setNicknameDialogState(null) },
+            onDismissTriggerDialog = { stateResult.setTriggerDialogState(null) },
+            onSaveAppNickname = { app, nickname ->
+                onSaveAppNickname(app, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveAppShortcutNickname = { shortcut, nickname ->
+                onSaveAppShortcutNickname(shortcut, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveContactNickname = { contact, nickname ->
+                onSaveContactNickname(contact, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveFileNickname = { file, nickname ->
+                onSaveFileNickname(file, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveCalendarEventNickname = { event, nickname ->
+                onSaveCalendarEventNickname(event, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveSettingNickname = { setting, nickname ->
+                onSaveSettingNickname(setting, nickname)
+                stateResult.setNicknameDialogState(null)
+            },
+            onSaveAppTrigger = { app, trigger ->
+                onSaveAppTrigger(app, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveAppShortcutTrigger = { shortcut, trigger ->
+                onSaveAppShortcutTrigger(shortcut, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveContactTrigger = { contact, trigger ->
+                onSaveContactTrigger(contact, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveContactActionTrigger = { contact, action, trigger ->
+                onSaveContactActionTrigger(contact, action, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveFileTrigger = { file, trigger ->
+                onSaveFileTrigger(file, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveSettingTrigger = { setting, trigger ->
+                onSaveSettingTrigger(setting, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            onSaveNoteTrigger = { note, trigger ->
+                onSaveNoteTrigger(note, trigger)
+                stateResult.setTriggerDialogState(null)
+            },
+            getAllTriggerWordsById = getAllTriggerWordsById,
+            getAllAliasWordsById = getAllAliasWordsById,
+            getLastShownPhoneNumber = getLastShownPhoneNumber,
+            setLastShownPhoneNumber = setLastShownPhoneNumber,
+            onSetPersonalContext = onSetPersonalContext,
+            onSetActiveLlmModel = onSetActiveLlmModel,
+            onSetActiveLlmGroundingEnabled = onSetActiveLlmGroundingEnabled,
+            onRefreshAvailableLlmModels = onRefreshAvailableLlmModels,
+            showPersonalContextDialog = stateResult.showPersonalContextDialog,
+            setShowPersonalContextDialog = stateResult.setShowPersonalContextDialog,
+            showLlmModelDialog = stateResult.showLlmModelDialog,
+            setShowLlmModelDialog = stateResult.setShowLlmModelDialog,
+            personalContextInput = stateResult.personalContextInput,
+            setPersonalContextInput = stateResult.setPersonalContextInput,
+            getPrimaryContactCardAction = getPrimaryContactCardAction,
+            getSecondaryContactCardAction = getSecondaryContactCardAction,
+            onSavePrimaryContactCardAction = onSavePrimaryContactCardAction,
+            onSaveSecondaryContactCardAction = onSaveSecondaryContactCardAction,
+            onDismissContactActionPicker = { stateResult.setContactActionPickerDialogState(null) },
+            shortcutToEdit = stateResult.shortcutToEdit,
+            onDismissShortcutToEdit = { stateResult.setShortcutToEdit(null) },
+            onUpdateCustomAppShortcut = onUpdateCustomAppShortcut,
+            onDeleteCustomAppShortcut = onDeleteCustomAppShortcut,
+            shortcutIconEdit = stateResult.shortcutIconEdit,
+            onDismissShortcutIconEdit = { stateResult.setShortcutIconEdit(null) },
+            onSetAppShortcutIconOverride = onSetAppShortcutIconOverride,
+            getAppShortcutIconOverride = getAppShortcutIconOverride,
+        )
+    }
 }

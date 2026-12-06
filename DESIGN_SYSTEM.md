@@ -89,6 +89,9 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   from a hue and chroma by `generateBundle`. AMOLED black applies to any theme in dark mode: on the
   search and Home surfaces only when the background is the theme gradient, and always on settings
   pages.
+  Under AMOLED, dialogs and drawers (`AppColors.DialogBackground`) are black too, and the shared
+  wrappers (`AppDialogSurface`, `AppAlertDialog`, `AppBottomPopup`, `AppBottomSheet`) add a
+  hairline `AppColors.DialogBorder` (`AmoledSurfaceOutline`) so they stay distinct from the screen.
 - **Mode** (`AppThemeMode`): light, dark, or system.
 - **Background** (`BackgroundSource`): `THEME` gradient, `SYSTEM_WALLPAPER`, or `CUSTOM_IMAGE`.
 - **Accent** (`AccentColorMode`): `NONE`, `FROM_WALLPAPER`, or `CUSTOM`. Device dynamic colors

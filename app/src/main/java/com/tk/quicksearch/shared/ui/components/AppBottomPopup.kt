@@ -168,6 +168,7 @@ fun AppBottomPopup(
                 shape = AppShapes.extraLarge,
                 color = containerColor,
                 contentColor = MaterialTheme.colorScheme.onSurface,
+                border = AppColors.DialogBorder,
             ) {
                 Box {
                     Column(

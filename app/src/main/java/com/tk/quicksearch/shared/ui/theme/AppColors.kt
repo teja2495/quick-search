@@ -1,5 +1,6 @@
 package com.tk.quicksearch.shared.ui.theme
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -237,6 +238,18 @@ object AppColors {
 
     /** Solid charcoal for elevated cards on AMOLED true-black backgrounds. */
     val AmoledCardBackground: Color = Color(0xFF161616)
+
+    /** Hairline that separates a true-black dialog or drawer from the true-black screen behind it. */
+    val AmoledSurfaceOutline: Color = Color.White.copy(alpha = 0.18f)
+
+    /** Outline for dialogs and drawers; only AMOLED needs one, since their fill matches the screen. */
+    val DialogBorder: BorderStroke?
+        @Composable
+        get() = if (LocalAmoledThemeActive.current) {
+            BorderStroke(DesignTokens.BorderWidth, AmoledSurfaceOutline)
+        } else {
+            null
+        }
 
     val OverlayMedium: Color
         @Composable
@@ -537,7 +550,9 @@ object AppColors {
 
     @Composable
     fun getDialogContainerColor(): Color =
-        if (LocalDeviceDynamicColorsActive.current) {
+        if (LocalAmoledThemeActive.current) {
+            Color.Black
+        } else if (LocalDeviceDynamicColorsActive.current) {
             MaterialTheme.colorScheme.surfaceContainerHigh
         } else {
             current.dialogBackground

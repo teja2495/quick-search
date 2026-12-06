@@ -25,6 +25,7 @@ fun AppDialogSurface(
             modifier = modifier,
             shape = AppShapes.extraLarge,
             color = AppColors.DialogBackground,
+            border = AppColors.DialogBorder,
             content = content,
         )
     }
