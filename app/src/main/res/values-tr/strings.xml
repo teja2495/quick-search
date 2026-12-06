@@ -1056,6 +1056,7 @@
 <string name="settings_search_engine_display_title">Arama motoru stili</string>
 <string name="settings_search_engines_desc">Arama motorlarını yönet ve yeniden sırala</string>
 <string name="settings_search_engines_more_search_engines">Daha fazla arama motoru</string>
+<string name="settings_search_engines_default_hint">Varsayılan yapmak için bir arama motorunu en üste sürükleyin. Sonuç olmadığında Enter tuşuna basmak onunla arama yapar.</string>
 
 <!-- ============================================================================
      Settings - Backup, Feedback &amp; About

@@ -1057,6 +1057,7 @@
     <string name="settings_search_engine_display_title">Στυλ μηχανών αναζήτησης</string>
     <string name="settings_search_engines_desc">Διαχείριση και αναδιάταξη μηχανών αναζήτησης</string>
     <string name="settings_search_engines_more_search_engines">Περισσότερες μηχανές αναζήτησης</string>
+    <string name="settings_search_engines_default_hint">Σύρετε μια μηχανή αναζήτησης στην κορυφή για να γίνει η προεπιλογή σας. Όταν δεν υπάρχουν αποτελέσματα, το πάτημα του Enter κάνει αναζήτηση με αυτήν.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

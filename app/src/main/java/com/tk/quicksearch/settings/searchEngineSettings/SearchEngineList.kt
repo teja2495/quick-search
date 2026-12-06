@@ -91,6 +91,7 @@ fun SearchEngineListCard(
     onAddCustomSearchEngine: ((String, String, String, String?) -> Unit)? = null,
     onUpdateCustomSearchEngine: ((String, String, String, String?, String?) -> Unit)? = null,
     onDeleteCustomSearchEngine: ((String) -> Unit)? = null,
+    showDefaultEngineHint: Boolean = true,
 ) {
     val availableBrowsers = remember(searchEngineOrder) {
         searchEngineOrder.filterIsInstance<SearchTarget.Browser>().map { it.app }
@@ -141,6 +142,23 @@ fun SearchEngineListCard(
 
         if (enabledEngines.isNotEmpty()) {
             val view = LocalView.current
+            // The hint, when shown, is the group's first segment and engines follow it.
+            val firstEngineSegment = if (showDefaultEngineHint) 1 else 0
+            val segmentCount = enabledEngines.size + firstEngineSegment
+
+            if (showDefaultEngineHint) SegmentedTile(
+                index = 0,
+                count = segmentCount,
+                pressMorph = false,
+                modifier = Modifier.padding(bottom = DesignTokens.SegmentedListGap),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_search_engines_default_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(SegmentedTileContentPadding),
+                )
+            }
 
             ReorderableColumn(
                 list = enabledEngines,
@@ -166,8 +184,8 @@ fun SearchEngineListCard(
                     ReorderableItem {
                         // A dragged tile lifts out of the list: fully round, accent-tinted.
                         SegmentedTile(
-                            index = if (isDragging) 0 else index,
-                            count = if (isDragging) 1 else enabledEngines.size,
+                            index = if (isDragging) 0 else index + firstEngineSegment,
+                            count = if (isDragging) 1 else segmentCount,
                             containerColor =
                                 if (isDragging) {
                                     AppColors.AccentTintStrong

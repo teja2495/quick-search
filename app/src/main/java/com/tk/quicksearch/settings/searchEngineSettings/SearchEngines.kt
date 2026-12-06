@@ -58,6 +58,7 @@ fun SearchEngines(
     onUpdateCustomSearchEngine: ((String, String, String, String?, String?) -> Unit)? = null,
     onDeleteCustomSearchEngine: ((String) -> Unit)? = null,
     showAiSearchAtTop: Boolean = false,
+    showDefaultEngineHint: Boolean = true,
     openResultsInAppBrowser: Boolean = true,
     onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)? = null,
     optionsExpanded: Boolean = true,
@@ -153,6 +154,7 @@ fun SearchEngines(
         onAddCustomSearchEngine = onAddCustomSearchEngine,
         onUpdateCustomSearchEngine = onUpdateCustomSearchEngine,
         onDeleteCustomSearchEngine = onDeleteCustomSearchEngine,
+        showDefaultEngineHint = showDefaultEngineHint,
     )
 
     if (showApiKeyRequiredDialog) {

@@ -1056,6 +1056,7 @@
     <string name="settings_search_engine_display_title">Stile motori di ricerca</string>
     <string name="settings_search_engines_desc">Gestisci e riordina i motori di ricerca</string>
     <string name="settings_search_engines_more_search_engines">Altri motori di ricerca</string>
+    <string name="settings_search_engines_default_hint">Trascina un motore di ricerca in cima per renderlo predefinito. Quando non ci sono risultati, premendo Invio la ricerca viene fatta con quello.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

@@ -1085,6 +1085,7 @@
 <string name="settings_search_engine_display_title">Стиль поисковых систем</string>
 <string name="settings_search_engines_desc">Управление и изменение порядка поисковых систем</string>
 <string name="settings_search_engines_more_search_engines">Дополнительные поисковые системы</string>
+<string name="settings_search_engines_default_hint">Перетащите поисковую систему наверх, чтобы сделать её основной. Если результатов нет, нажатие Enter запускает поиск в ней.</string>
 
 <!-- ============================================================================
      Settings - Backup, Feedback &amp; About

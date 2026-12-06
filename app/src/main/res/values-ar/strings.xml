@@ -1114,6 +1114,7 @@
     <string name="settings_search_engine_display_title">مظهر محركات البحث</string>
     <string name="settings_search_engines_desc">إدارة وإعادة ترتيب محركات البحث</string>
     <string name="settings_search_engines_more_search_engines">المزيد من محركات البحث</string>
+    <string name="settings_search_engines_default_hint">اسحب محرك بحث إلى الأعلى ليصبح المحرك الافتراضي. عند عدم وجود نتائج، يؤدي الضغط على Enter إلى البحث باستخدامه.</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

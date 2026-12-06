@@ -137,12 +137,12 @@ private fun InAppBrowserDrawer(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // The drawer closes from its handle, the close button, or a pull down while the page is at its
-    // top. Back steps through the page's history instead, and a tap outside does nothing.
+    // The drawer closes from its handle, the close button, the back gesture, or a pull down while
+    // the page is at its top. Back first steps through the page's history, and a tap outside does
+    // nothing.
     AppBottomSheet(
         onDismissRequest = onDismiss,
         dismissOnClickOutside = false,
-        dismissOnBackPress = false,
         onFullyExpanded = { sheetSettled = true },
     ) { dismiss ->
         val context = LocalContext.current

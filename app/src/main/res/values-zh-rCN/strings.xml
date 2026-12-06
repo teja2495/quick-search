@@ -1043,6 +1043,7 @@
     <string name="settings_search_engine_display_title">搜索引擎样式</string>
     <string name="settings_search_engines_desc">管理搜索引擎并重新调整其顺序</string>
     <string name="settings_search_engines_more_search_engines">更多搜索引擎</string>
+    <string name="settings_search_engines_default_hint">将搜索引擎拖到顶部即可设为默认。没有结果时，按 Enter 键会使用它进行搜索。</string>
 
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About

@@ -226,6 +226,10 @@ internal fun SettingsDetailLevel1Screen(
                             disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                             onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
                             showAiSearchAtTop = true,
+                            showDefaultEngineHint =
+                                uiState.isAppSettingToggleEnabled(
+                                    com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD,
+                                ),
                             openResultsInAppBrowser =
                                 com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting
                                     .valueIn(state.booleanSettings),
