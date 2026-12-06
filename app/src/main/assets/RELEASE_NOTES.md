@@ -1,4 +1,5 @@
 - Overlay Mode redesign
+- The In-App browser to open search engines now opens in a drawer so that you can quickly close it.
 - Long press the AI search button to get answers from multiple AI models at the same time
 - Option to show multiple pinned contacts in one row (in Appearance settings)
 - Option to make search aliases work at the end of a query
