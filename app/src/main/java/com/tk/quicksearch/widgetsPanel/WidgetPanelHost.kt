@@ -283,7 +283,18 @@ internal class WidgetPanelHost(
 
     /** Listens without taking updates from a surface that is showing its widgets now. */
     private fun listenInBackground() {
-        if (this in activeHosts) return
+        if (this in activeHosts) {
+            // The panel took updates while its page was open. If a surface showing widgets (Home)
+            // queued behind it, hand updates back now; otherwise that surface's widgets (such as a
+            // clock that updates every second) stay frozen until the app is restarted.
+            if (activeHosts.lastOrNull() !== this) return
+            val waiting = activeHosts.getOrNull(activeHosts.size - 2) ?: return
+            if (waiting.viewsById.isEmpty()) return
+            activeHosts.remove(this)
+            activeHosts.add(0, this)
+            waiting.startListening()
+            return
+        }
         activeHosts.add(0, this)
         if (activeHosts.size == 1) startListening()
     }
