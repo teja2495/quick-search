@@ -49,15 +49,17 @@ fun Modifier.overlayCard(
     enabled: Boolean = true,
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
-    val fill = LocalOverlaySurfaceTones.current?.card ?: return this
+    val tones = LocalOverlaySurfaceTones.current ?: return this
+    val fill = tones.card
     val isDark = LocalAppIsDarkTheme.current
+    val showHighlight = isDark && tones.showTopEdgeHighlight
     return this
         .drawWithCache {
             val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             onDrawBehind {
                 if (!isDark) drawCardShadow(outline)
                 drawPath(outline, fill)
-                if (isDark) clipPath(outline) { drawCardHighlight(outline) }
+                if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
             }
         }
         // No semantics or ripple: the card's blank space has no action of its own.
@@ -69,6 +71,11 @@ private fun DrawScope.drawCardShadow(outline: Path) {
         drawCardGlow(outline, Color.Black, LightCardShadowExtent, LIGHT_CARD_SHADOW_STRENGTH)
     }
 }
+
+/** Dark mode only, and not on AMOLED's pure black cards. */
+@Composable
+private fun showOverlayCardHighlight(): Boolean =
+    LocalAppIsDarkTheme.current && LocalOverlaySurfaceTones.current?.showTopEdgeHighlight != false
 
 /** The light-catching top edge, drawn inside [outline] (the caller clips to it). */
 private fun DrawScope.drawCardHighlight(outline: Path) {
@@ -92,7 +99,7 @@ private fun DrawScope.drawCardHighlight(outline: Path) {
  */
 @Composable
 internal fun Modifier.overlayCardHighlight(shape: Shape): Modifier {
-    if (!LocalAppIsDarkTheme.current) return this
+    if (!showOverlayCardHighlight()) return this
     return drawWithCache {
         val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
         onDrawWithContent {
@@ -106,12 +113,13 @@ internal fun Modifier.overlayCardHighlight(shape: Shape): Modifier {
 @Composable
 internal fun Modifier.overlayCardFinish(shape: Shape): Modifier {
     val isDark = LocalAppIsDarkTheme.current
+    val showHighlight = showOverlayCardHighlight()
     return drawWithCache {
         val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
         onDrawWithContent {
             if (!isDark) drawCardShadow(outline)
             drawContent()
-            if (isDark) clipPath(outline) { drawCardHighlight(outline) }
+            if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
         }
     }
 }
