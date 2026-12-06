@@ -2,8 +2,6 @@ package com.tk.quicksearch.shared.ui.components
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +39,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -109,13 +108,16 @@ fun AppBottomSheet(
                 .only(WindowInsetsSides.Bottom + WindowInsetsSides.Top)
         }
 
-    // On AMOLED the black sheet needs an outline to stand apart from the black screen behind it. The
-    // sheet's own frame can be taller than the visible drawer, so the outline is drawn as a
+    // On AMOLED the black sheet needs an edge glow to stand apart from the black screen behind it.
+    // The sheet's own frame can be taller than the visible drawer, so the glow is drawn by a
     // background behind the content instead.
     val usesDialogBackground = background == null
-    val amoledBorder = AppColors.DialogBorder?.takeIf { usesDialogBackground }
     val sheetBackground: (@Composable () -> Unit)? =
-        background ?: amoledBorder?.let { border -> { OutlinedSheetBackground(border) } }
+        background ?: if (LocalAmoledThemeActive.current) {
+            { GlowingSheetBackground() }
+        } else {
+            null
+        }
 
     ReportOpenPopupEffect()
     ModalBottomSheet(
@@ -176,21 +178,21 @@ fun AppBottomSheet(
     )
 }
 
-/** Dialog-colored sheet fill with [border] along its top and sides; the bottom edge is pushed off-screen. */
+/** Dialog-colored sheet fill with the edge glow along its top and sides; the bottom edge is pushed off-screen. */
 @Composable
-private fun OutlinedSheetBackground(border: BorderStroke) {
+private fun GlowingSheetBackground() {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .clipToBounds()
             .layout { measurable, constraints ->
-                val extra = border.width.roundToPx()
+                val extra = DesignTokens.SpacingMedium.roundToPx()
                 val height = constraints.maxHeight + extra
                 val placeable = measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
                 layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
             }
             .background(AppColors.DialogBackground, AppShapes.drawerSheet)
-            .border(border, AppShapes.drawerSheet),
+            .dialogEdgeGlow(AppShapes.drawerSheet),
     )
 }
 

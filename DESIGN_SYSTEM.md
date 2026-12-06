@@ -90,8 +90,10 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   search and Home surfaces only when the background is the theme gradient, and always on settings
   pages.
   Under AMOLED, dialogs and drawers (`AppColors.DialogBackground`) are black too, and the shared
-  wrappers (`AppDialogSurface`, `AppAlertDialog`, `AppBottomPopup`, `AppBottomSheet`) add a
-  hairline `AppColors.DialogBorder` (`AmoledSurfaceOutline`) so they stay distinct from the screen.
+  wrappers (`AppDialogSurface`, `AppAlertDialog`, `AppBottomPopup`, `AppBottomSheet`) add a soft
+  accent glow just inside their edge (`Modifier.dialogEdgeGlow`) so they stay distinct from the
+  screen. It is drawn inside because dialog windows and sheets clip anything past their bounds;
+  drawers leave it off their bottom edge.
 - **Mode** (`AppThemeMode`): light, dark, or system.
 - **Background** (`BackgroundSource`): `THEME` gradient, `SYSTEM_WALLPAPER`, or `CUSTOM_IMAGE`.
 - **Accent** (`AccentColorMode`): `NONE`, `FROM_WALLPAPER`, or `CUSTOM`. Device dynamic colors

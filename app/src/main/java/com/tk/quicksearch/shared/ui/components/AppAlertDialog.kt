@@ -1,6 +1,5 @@
 package com.tk.quicksearch.shared.ui.components
 
-import androidx.compose.foundation.border
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.MaterialTheme
@@ -82,7 +81,7 @@ fun AppAlertDialog(
             DialogWindowIgnoresHostKeyboardEffect(hostKeyboardOpen)
             confirmButton()
         },
-        modifier = AppColors.DialogBorder?.let { modifier.border(it, shape) } ?: modifier,
+        modifier = modifier.dialogEdgeGlow(shape),
         dismissButton = dismissButton,
         icon = icon,
         title = title,
