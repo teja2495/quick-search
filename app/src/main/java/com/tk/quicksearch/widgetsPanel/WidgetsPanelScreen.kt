@@ -14,6 +14,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.scrollBy
 import com.tk.quicksearch.app.navigation.LocalPageSwipeController
+import com.tk.quicksearch.app.navigation.LocalRootPageActive
 import com.tk.quicksearch.app.navigation.LocalRootPageSettled
 import com.tk.quicksearch.app.navigation.RootDestination
 import com.tk.quicksearch.app.navigation.detectPageSwipe
@@ -172,6 +173,8 @@ internal fun WidgetsPanelScreen(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val pageSettled = LocalRootPageSettled.current
+    // False while the panel is kept composed off screen behind Home (PageSwipeController.composedPages).
+    val pageActive = LocalRootPageActive.current
     val appWidgetManager = remember(appContext) { AppWidgetManager.getInstance(appContext) }
     val preferences = remember(appContext) { WidgetsPanelPreferences(appContext) }
     val sharedWallpaper = LocalSharedPageWallpaper.current
@@ -216,7 +219,8 @@ internal fun WidgetsPanelScreen(
     var scrollViewportHeightPx by remember { mutableIntStateOf(0) }
     // Pages keep their height while the keyboard shrinks the viewport, so the layout doesn't reflow.
     val imeInsets = WindowInsets.ime
-    val imeBottomPx = imeInsets.getBottom(density)
+    // Not read off screen, where Home's keyboard would recompose the panel every animation frame.
+    val imeBottomPx = if (pageActive) imeInsets.getBottom(density) else 0
     // What imePadding takes from the viewport (the navigation bar inset is already consumed above it).
     val imeShrinkInsets = imeInsets.exclude(WindowInsets.navigationBars)
     // The picker's search keyboard must not shrink the pages: a widget added from it would be
@@ -314,6 +318,18 @@ internal fun WidgetsPanelScreen(
         }
     }
 
+    // Off screen the panel stays composed so the next swipe to it is not a cold start. Drop what
+    // leaving used to dispose, and pause widget updates.
+    LaunchedEffect(pageActive) {
+        appWidgetHost.setSuspended(!pageActive || !showHostedWidgets)
+        if (pageActive) return@LaunchedEffect
+        if (isQuickNoteFocused) focusManager.clearFocus(force = true)
+        editingWidgetId = null
+        showPicker = false
+        reorderStackOwnerId = null
+        stackTarget = null
+    }
+
     // Flash stacks' page indicators each time the panel comes into view, so stacks are noticeable.
     val resumeKey = rememberResumeRefreshKey()
     var stackIndicatorRevealKey by remember { mutableIntStateOf(0) }
@@ -397,7 +413,7 @@ internal fun WidgetsPanelScreen(
         enabled = editingWidgetId == null && !showPicker && reorderStackOwnerId == null,
         onBack = onNavigateToSearch,
     )
-    BackHandler(enabled = editingWidgetId != null || showPicker || reorderStackOwnerId != null) {
+    BackHandler(enabled = pageActive && (editingWidgetId != null || showPicker || reorderStackOwnerId != null)) {
         if (reorderStackOwnerId != null) {
             reorderStackOwnerId = null
         } else if (showPicker) {

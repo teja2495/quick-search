@@ -516,7 +516,7 @@ private fun NavigationContent(
                         }
                         WidgetsPanelScreen(
                             onNavigateToSearch = navigateToSearch,
-                            uiState = uiState,
+                            uiState = rememberLatestWhileActive(uiState),
                             appWidgetHost = widgetsPanelHost,
                             folderActions = com.tk.quicksearch.widgetsPanel.rememberWidgetPanelFolderActions(viewModel),
                             onDoubleTap = com.tk.quicksearch.widgetsPanel.rememberWidgetPanelDoubleTap(viewModel, onFinishActivity, navigateToSearch),

@@ -74,17 +74,36 @@ class PageSwipeController internal constructor(
     internal var onPrepare: (RootDestination) -> Unit = {}
     internal var onSettled: (RootDestination) -> Unit = {}
 
-    /** Pages that must be composed: the settled one plus any page sliding in. */
+    /**
+     * Pages kept composed off screen after they were shown, so switching back to them is not a
+     * cold start. Building the Widgets panel on every swipe from Home froze the slide's first frames.
+     */
+    private var retained by mutableStateOf(emptySet<RootDestination>())
+
+    /** Pages that must be composed: the settled one, any page sliding in, and retained pages. */
     internal val composedPages: List<RootDestination>
-        get() = listOfNotNull(settled, target).sortedBy { it.ordinal }
+        get() = (listOfNotNull(settled, target) + retained).distinct().sortedBy { it.ordinal }
+
+    /** Whether [page] is on screen or sliding in, rather than only kept composed off screen. */
+    internal fun isActive(page: RootDestination): Boolean = page == settled || page == target
 
     /** Horizontal offset of [page] as a fraction of the width. Read only in draw/layout lambdas. */
     internal fun offsetFraction(page: RootDestination): Float =
         when (page) {
             target -> direction * (1f - progress)
             settled -> -direction * progress
-            else -> 0f
+            else -> 1f
         }
+
+    /** Keeps the Widgets panel warm while Home and the panel are in use; Settings releases it. */
+    private fun updateRetained() {
+        retained =
+            when (settled) {
+                RootDestination.Settings -> emptySet()
+                RootDestination.WidgetsPanel -> retained + RootDestination.WidgetsPanel
+                RootDestination.Search -> retained
+            }
+    }
 
     /** How much of [page] is on screen (0..1). Read only in draw/layout lambdas. */
     internal fun visibilityOf(page: RootDestination): Float {
@@ -121,6 +140,7 @@ class PageSwipeController internal constructor(
             if (progress >= 0.5f) settled = inFlight
             target = null
             progressState.floatValue = 0f
+            updateRetained()
         }
         if (destination == settled) return
         direction = directionOverride ?: if (destination.ordinal > settled.ordinal) 1 else -1
@@ -185,6 +205,7 @@ class PageSwipeController internal constructor(
                 if (toTarget) settled = page
                 target = null
                 progressState.floatValue = 0f
+                updateRetained()
                 onSettled(settled)
             }
     }
@@ -226,6 +247,18 @@ internal fun rememberPageSwipeController(
 /** False while a root page is sliding or only being previewed by a gesture. */
 internal val LocalRootPageSettled = compositionLocalOf { true }
 
+/** False while a root page is only kept composed off screen (see [PageSwipeController.composedPages]). */
+internal val LocalRootPageActive = compositionLocalOf { true }
+
+/** [value] while this root page is active; the last active value while it is kept off screen. */
+@Composable
+internal fun <T> rememberLatestWhileActive(value: T): T {
+    val holder = remember { arrayOfNulls<Any?>(1).also { it[0] = value } }
+    if (LocalRootPageActive.current) holder[0] = value
+    @Suppress("UNCHECKED_CAST")
+    return holder[0] as T
+}
+
 /** Lays out the composed root pages side by side, offset by the controller's progress. */
 @Composable
 internal fun PageSwipeHost(
@@ -249,12 +282,17 @@ internal fun PageSwipeHost(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .graphicsLayer { translationX = controller.offsetFraction(page) * size.width }
-                            .then(background),
+                            .graphicsLayer {
+                                // A retained page sits off screen, undrawn, so it takes no touches.
+                                val active = controller.isActive(page)
+                                translationX = (if (active) controller.offsetFraction(page) else 1f) * size.width
+                                alpha = if (active) 1f else 0f
+                            }.then(background),
                 ) {
                     CompositionLocalProvider(
                         LocalRootPageSettled provides
                             (page == destination && page == controller.settled && controller.target == null),
+                        LocalRootPageActive provides controller.isActive(page),
                     ) {
                         content(page)
                     }
@@ -277,11 +315,12 @@ internal fun PageBackHandler(
 ) {
     val controller = LocalPageSwipeController.current
     val latestOnBack by rememberUpdatedState(onBack)
+    val pageActive = LocalRootPageActive.current
     if (controller == null) {
-        BackHandler(enabled = enabled) { latestOnBack() }
+        BackHandler(enabled = enabled && pageActive) { latestOnBack() }
         return
     }
-    PredictiveBackHandler(enabled = enabled) { events ->
+    PredictiveBackHandler(enabled = enabled && pageActive) { events ->
         val fingerDirection = if (target.ordinal > controller.settled.ordinal) -1 else 1
         val live = controller.beginDrag(target, fingerDirection)
         try {
