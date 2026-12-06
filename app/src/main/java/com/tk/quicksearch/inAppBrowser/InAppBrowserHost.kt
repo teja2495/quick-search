@@ -28,12 +28,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -54,7 +56,9 @@ import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Fraction of the screen height the browser drawer takes up. */
 private const val BrowserDrawerHeightFraction = 0.95f
@@ -106,6 +110,16 @@ private fun InAppBrowserDrawer(
     // Building a WebView (the first one in a process loads Chromium) and starting the page load
     // block the main thread, so wait until the sheet has finished sliding up.
     var sheetSettled by remember { mutableStateOf(false) }
+
+    // Read the ad blocker's list and allowed sites while the sheet slides up.
+    val appContext = LocalContext.current.applicationContext
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { InAppBrowserAdBlocker.ensureLoaded(appContext) }
+    }
+    val adAllowedSites by InAppBrowserAdBlocker.allowedSites.collectAsState()
+    val pageHost = remember(pageUrl) { InAppBrowserAdBlocker.hostOf(pageUrl) }
+    val adsBlocked = pageHost?.let { InAppBrowserAdBlocker.isBlockingOn(it, adAllowedSites) }
+    val scope = rememberCoroutineScope()
 
     // Pause JavaScript and media while the screen behind is paused, as a browser does.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -187,6 +201,15 @@ private fun InAppBrowserDrawer(
                             pageUrl = pageUrl,
                             onDismiss = { showMenu = false },
                             onOpenInBrowser = { if (openExternally(context, pageUrl)) dismiss() },
+                            adsBlocked = adsBlocked,
+                            onToggleAds = {
+                                val host = pageHost ?: return@BrowserPageMenu
+                                val allow = adsBlocked == true
+                                scope.launch {
+                                    InAppBrowserAdBlocker.setAdsAllowed(appContext, host, allowed = allow)
+                                    webView?.reload()
+                                }
+                            },
                         )
                     }
                     // Close is the drawer's main way out, so it sits in a soft accent circle.
@@ -259,13 +282,18 @@ private fun InAppBrowserDrawer(
     }
 }
 
-/** The ⋮ menu: Open in browser, Copy link, and Share. */
+/**
+ * The ⋮ menu: Open in browser, Copy link, Share, and Unblock ads (Block ads once unblocked) for
+ * the page's site. [adsBlocked] is null when the page has no site, which hides the ads item.
+ */
 @Composable
 private fun BrowserPageMenu(
     expanded: Boolean,
     pageUrl: String,
     onDismiss: () -> Unit,
     onOpenInBrowser: () -> Unit,
+    adsBlocked: Boolean?,
+    onToggleAds: () -> Unit,
 ) {
     val context = LocalContext.current
     AppDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
@@ -293,6 +321,19 @@ private fun BrowserPageMenu(
                 shareLink(context, pageUrl)
             },
         )
+        if (adsBlocked != null) {
+            AppDropdownMenuItem(
+                text =
+                    stringResource(
+                        if (adsBlocked) R.string.in_app_browser_unblock_ads else R.string.in_app_browser_block_ads,
+                    ),
+                icon = if (adsBlocked) MaterialSymbols.VerifiedUser else MaterialSymbols.Block,
+                onClick = {
+                    onDismiss()
+                    onToggleAds()
+                },
+            )
+        }
     }
 }
 

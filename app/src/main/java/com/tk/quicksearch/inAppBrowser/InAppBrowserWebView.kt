@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.ui.geometry.Offset
@@ -32,7 +33,13 @@ internal fun createBrowserWebView(
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
 ): WebView =
     WebView(context).apply {
-        setOnTouchListener(PullDownToCloseTouchListener(sheetScrollDispatcher, ViewConfiguration.get(context).scaledTouchSlop))
+        setOnTouchListener(
+            PullDownToCloseTouchListener(
+                dispatcher = sheetScrollDispatcher,
+                touchSlop = ViewConfiguration.get(context).scaledTouchSlop,
+                minFlickPullPx = MinFlickPullDp * context.resources.displayMetrics.density,
+            ),
+        )
         settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -42,8 +49,31 @@ internal fun createBrowserWebView(
             displayZoomControls = false
             setSupportZoom(true)
         }
+        val appContext = context.applicationContext
         webViewClient =
             object : WebViewClient() {
+                // Host of the page in the main frame. Written on the main thread and on WebView's
+                // network thread, read on the network thread.
+                @Volatile
+                private var pageHost: String? = InAppBrowserAdBlocker.hostOf(url)
+
+                override fun shouldInterceptRequest(
+                    view: WebView,
+                    request: WebResourceRequest,
+                ): WebResourceResponse? {
+                    val requestHost = request.url.host?.lowercase(Locale.ROOT) ?: return null
+                    if (request.isForMainFrame) {
+                        // Pages the user opens are never blocked; they set the site for the rest.
+                        pageHost = requestHost
+                        return null
+                    }
+                    return if (InAppBrowserAdBlocker.shouldBlock(appContext, requestHost, pageHost)) {
+                        InAppBrowserAdBlocker.emptyResponse()
+                    } else {
+                        null
+                    }
+                }
+
                 override fun shouldOverrideUrlLoading(
                     view: WebView,
                     request: WebResourceRequest,
@@ -60,6 +90,7 @@ internal fun createBrowserWebView(
                     url: String,
                     favicon: Bitmap?,
                 ) {
+                    InAppBrowserAdBlocker.hostOf(url)?.let { pageHost = it }
                     onPageChanged(url, view.canGoBack())
                 }
 
@@ -86,6 +117,13 @@ internal fun createBrowserWebView(
     }
 
 /**
+ * How far the drawer must already have been pulled before a flick can close it. A quick swipe down
+ * at the top of a page (often meant as a scroll) moves the drawer less than this and springs back.
+ * Past it, a flick closes the drawer, and a slow pull closes it past the sheet's own 56dp threshold.
+ */
+private const val MinFlickPullDp = 24f
+
+/**
  * Keeps the page's touches away from the drawer so the page scrolls, except for one gesture: a
  * pull down that starts while the page is at its top. That pull moves the drawer instead, through
  * the sheet's nested scrolling, so the drawer follows the finger and on release either closes or
@@ -94,7 +132,9 @@ internal fun createBrowserWebView(
 private class PullDownToCloseTouchListener(
     private val dispatcher: NestedScrollDispatcher,
     private val touchSlop: Int,
+    private val minFlickPullPx: Float,
 ) : View.OnTouchListener {
+    private var pullStartY = 0f
     private var downY = 0f
     private var lastY = 0f
     private var canPullSheet = false
@@ -116,7 +156,7 @@ private class PullDownToCloseTouchListener(
                 canPullSheet = !view.canScrollVertically(-1)
                 pullingSheet = false
                 velocityTracker?.recycle()
-                velocityTracker = VelocityTracker.obtain().also { it.addMovement(event) }
+                velocityTracker = VelocityTracker.obtain().also { it.addScreenMovement(event) }
             }
 
             MotionEvent.ACTION_POINTER_DOWN -> {
@@ -125,12 +165,13 @@ private class PullDownToCloseTouchListener(
             }
 
             MotionEvent.ACTION_MOVE -> {
-                velocityTracker?.addMovement(event)
+                velocityTracker?.addScreenMovement(event)
                 if (!pullingSheet && canPullSheet) {
                     val distance = event.rawY - downY
                     if (distance > touchSlop) {
                         pullingSheet = true
                         lastY = downY + touchSlop
+                        pullStartY = lastY
                         // The page has seen the start of this gesture; end it there.
                         val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
                         view.onTouchEvent(cancel)
@@ -153,9 +194,10 @@ private class PullDownToCloseTouchListener(
                 velocityTracker = null
                 if (pullingSheet) {
                     pullingSheet = false
+                    val pulled = event.rawY - pullStartY
                     val velocityY =
-                        if (event.actionMasked == MotionEvent.ACTION_UP && tracker != null) {
-                            tracker.addMovement(event)
+                        if (event.actionMasked == MotionEvent.ACTION_UP && tracker != null && pulled >= minFlickPullPx) {
+                            tracker.addScreenMovement(event)
                             tracker.computeCurrentVelocity(1000)
                             tracker.yVelocity
                         } else {
@@ -174,6 +216,17 @@ private class PullDownToCloseTouchListener(
         }
         return false
     }
+}
+
+/**
+ * Tracks the finger in screen coordinates. The page moves down with the drawer while it's pulled,
+ * so in the page's own coordinates the finger barely moves and every flick would read as still.
+ */
+private fun VelocityTracker.addScreenMovement(event: MotionEvent) {
+    val screenEvent = MotionEvent.obtain(event)
+    screenEvent.setLocation(event.rawX, event.rawY)
+    addMovement(screenEvent)
+    screenEvent.recycle()
 }
 
 private fun Uri.isWebUrl(): Boolean {

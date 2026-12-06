@@ -1360,6 +1360,8 @@
     <string name="browser_in_app_name">In-App Browser</string>
     <string name="in_app_browser_open_in_browser">Άνοιγμα στο πρόγραμμα περιήγησης</string>
     <string name="in_app_browser_copy_link">Αντιγραφή συνδέσμου</string>
+    <string name="in_app_browser_unblock_ads">Άρση αποκλεισμού διαφημίσεων</string>
+    <string name="in_app_browser_block_ads">Αποκλεισμός διαφημίσεων</string>
     <string name="open_with_engine">Άνοιγμα με %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_brave">Brave Search</string>

@@ -1362,6 +1362,8 @@
     <string name="browser_in_app_name">Browser Dalam Aplikasi</string>
     <string name="in_app_browser_open_in_browser">Buka di browser</string>
     <string name="in_app_browser_copy_link">Salin link</string>
+    <string name="in_app_browser_unblock_ads">Buka blokir iklan</string>
+    <string name="in_app_browser_block_ads">Blokir iklan</string>
     <string name="open_with_engine">Buka dengan %1$s</string>
     <string name="search_engine_ai_mode">Mode AI</string>
     <string name="search_engine_brave">Brave Search</string>

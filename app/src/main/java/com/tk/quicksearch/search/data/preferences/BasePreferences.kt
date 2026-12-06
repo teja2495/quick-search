@@ -515,6 +515,9 @@ abstract class BasePreferences(
         // Amazon domain preferences keys
         const val KEY_AMAZON_DOMAIN = "amazon_domain"
         const val KEY_AMAZON_DOMAIN_REGION_DETECTED = "amazon_domain_region_detected"
+
+        // In-App Browser: sites where the ad blocker is turned off
+        const val KEY_IN_APP_BROWSER_AD_ALLOWED_SITES = "in_app_browser_ad_allowed_sites"
         const val KEY_AI_SEARCH_LLM_PROVIDER = "direct_search_llm_provider"
         const val KEY_CUSTOM_LLM_PROVIDERS = "custom_llm_providers"
 
