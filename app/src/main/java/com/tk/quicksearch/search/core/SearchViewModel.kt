@@ -490,6 +490,7 @@ class SearchViewModel(
     fun handleOnStop() {
         startupLifecycleDelegate.handleOnStop()
     }
+    fun handleInAppBrowserClosed() = startupLifecycleDelegate.handleInAppBrowserClosed()
     private fun initializeServices() {
         handlers.initializeServices(
             getPrimaryContactButton = { handlers.messagingHandler.primaryContactButton },

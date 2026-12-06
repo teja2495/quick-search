@@ -1357,6 +1357,8 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">Browser integrato (In-App)</string>
+    <string name="in_app_browser_open_in_browser">Apri nel browser</string>
+    <string name="in_app_browser_copy_link">Copia link</string>
     <string name="open_with_engine">Apri con %1$s</string>
     <string name="search_engine_ai_mode">Modalità AI</string>
     <string name="search_engine_brave">Brave Search</string>

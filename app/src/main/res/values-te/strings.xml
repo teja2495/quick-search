@@ -1358,6 +1358,8 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave బ్రౌజర్</string>
     <string name="browser_in_app_name">ఇన్-యాప్ బ్రౌజర్</string>
+    <string name="in_app_browser_open_in_browser">బ్రౌజర్‌లో తెరువు</string>
+    <string name="in_app_browser_copy_link">లింక్‌ను కాపీ చేయి</string>
     <string name="open_with_engine">%1$sతో తెరువు</string>
     <string name="search_engine_ai_mode">AI మోడ్</string>
     <string name="search_engine_brave">Brave శోధన</string>

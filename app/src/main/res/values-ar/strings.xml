@@ -1419,6 +1419,8 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-App Browser</string>
+    <string name="in_app_browser_open_in_browser">فتح في المتصفح</string>
+    <string name="in_app_browser_copy_link">نسخ الرابط</string>
     <string name="open_with_engine">فتح باستخدام %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_brave">Brave Search</string>

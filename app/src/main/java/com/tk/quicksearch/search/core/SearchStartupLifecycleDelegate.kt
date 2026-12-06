@@ -220,6 +220,19 @@ internal class SearchStartupLifecycleDelegate(
         }
     }
 
+    /**
+     * A search opened in the In-App Browser drawer leaves this screen running, so [handleOnStop]
+     * never runs. When the drawer closes, keep the query and select it, as returning from another
+     * app does.
+     */
+    fun handleInAppBrowserClosed() {
+        if (!stateAccess.pendingNavigationClear) return
+        stateAccess.pendingNavigationClear = false
+        if (resultsStateProvider().query.isNotEmpty()) {
+            updateConfigState { it.copy(selectRetainedQuery = true) }
+        }
+    }
+
     fun handleOnResume() {
         val startupComplete = stateAccess.isStartupComplete
         refreshPermissionSnapshotForVisiblePage()

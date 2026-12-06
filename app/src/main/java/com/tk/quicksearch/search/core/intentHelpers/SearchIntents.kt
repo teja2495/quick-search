@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.browser.customtabs.CustomTabsIntent
 import com.tk.quicksearch.R
+import com.tk.quicksearch.inAppBrowser.InAppBrowserRequests
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.data.preferences.BasePreferences
 import com.tk.quicksearch.searchEngines.SearchEngine
@@ -261,6 +262,9 @@ internal object SearchIntents {
         url: String,
         onShowToast: ((Int, String?) -> Unit)?,
     ) {
+        // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen.
+        if (InAppBrowserRequests.open(url)) return
+
         try {
             val customTabsIntent = CustomTabsIntent.Builder().build().apply {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -411,6 +411,7 @@ open class MainActivity : FragmentActivity() {
                 deviceThemeEnabled = uiState.deviceThemeEnabled,
             ) {
                 com.tk.quicksearch.reminders.ReminderEditorHost()
+                com.tk.quicksearch.inAppBrowser.InAppBrowserHost()
                 Box(
                     modifier =
                         Modifier

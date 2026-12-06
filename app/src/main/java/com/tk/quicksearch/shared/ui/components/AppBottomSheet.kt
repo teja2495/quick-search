@@ -48,6 +48,8 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
  * @param swipeToDismissEnabled When false, the sheet can't be dragged at all and the drag handle
  *   is hidden; it can still be closed with the back gesture or the `dismiss` passed to [content].
  * @param dismissOnClickOutside Whether tapping the scrim closes the sheet.
+ * @param dismissOnBackPress Whether the back gesture closes the sheet. When false, a `BackHandler`
+ *   in [content] can still use back for its own navigation.
  * @param onFullyExpanded Called once the open animation has settled.
  * @param onDismissStarted Called as soon as the sheet starts closing (back gesture, `dismiss`,
  *   scrim tap or swipe), before the close animation finishes and [onDismissRequest] is called.
@@ -67,6 +69,7 @@ fun AppBottomSheet(
     onDismissRequest: () -> Unit,
     swipeToDismissEnabled: Boolean = true,
     dismissOnClickOutside: Boolean = true,
+    dismissOnBackPress: Boolean = true,
     onFullyExpanded: (() -> Unit)? = null,
     onDismissStarted: (() -> Unit)? = null,
     scrimColor: Color = BottomSheetDefaults.ScrimColor,
@@ -127,7 +130,7 @@ fun AppBottomSheet(
         scrimColor = scrimColor,
         properties =
             ModalBottomSheetProperties(
-                shouldDismissOnBackPress = true,
+                shouldDismissOnBackPress = dismissOnBackPress,
                 shouldDismissOnClickOutside = dismissOnClickOutside,
             ),
         shape = AppShapes.drawerSheet,

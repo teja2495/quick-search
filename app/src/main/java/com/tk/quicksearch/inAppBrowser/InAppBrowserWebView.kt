@@ -1,0 +1,244 @@
+package com.tk.quicksearch.inAppBrowser
+
+import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
+import android.view.MotionEvent
+import android.view.VelocityTracker
+import android.view.View
+import android.view.ViewConfiguration
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.unit.Velocity
+import kotlinx.coroutines.launch
+import java.util.Locale
+
+@SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
+internal fun createBrowserWebView(
+    context: Context,
+    url: String,
+    sheetScrollDispatcher: NestedScrollDispatcher,
+    onProgress: (Int) -> Unit,
+    onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
+): WebView =
+    WebView(context).apply {
+        setOnTouchListener(PullDownToCloseTouchListener(sheetScrollDispatcher, ViewConfiguration.get(context).scaledTouchSlop))
+        settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            loadWithOverviewMode = true
+            useWideViewPort = true
+            builtInZoomControls = true
+            displayZoomControls = false
+            setSupportZoom(true)
+        }
+        webViewClient =
+            object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(
+                    view: WebView,
+                    request: WebResourceRequest,
+                ): Boolean {
+                    val target = request.url
+                    if (target.isWebUrl()) return false
+                    // tel:, mailto:, market:, intent: and app links go to the app that handles them.
+                    openNonWebLink(view, target)
+                    return true
+                }
+
+                override fun onPageStarted(
+                    view: WebView,
+                    url: String,
+                    favicon: Bitmap?,
+                ) {
+                    onPageChanged(url, view.canGoBack())
+                }
+
+                override fun doUpdateVisitedHistory(
+                    view: WebView,
+                    url: String,
+                    isReload: Boolean,
+                ) {
+                    onPageChanged(url, view.canGoBack())
+                }
+            }
+        webChromeClient =
+            object : WebChromeClient() {
+                override fun onProgressChanged(
+                    view: WebView,
+                    newProgress: Int,
+                ) {
+                    onProgress(newProgress)
+                }
+            }
+        // The drawer can't save files; let a browser handle downloads.
+        setDownloadListener { downloadUrl, _, _, _, _ -> openExternally(context, downloadUrl) }
+        loadUrl(url)
+    }
+
+/**
+ * Keeps the page's touches away from the drawer so the page scrolls, except for one gesture: a
+ * pull down that starts while the page is at its top. That pull moves the drawer instead, through
+ * the sheet's nested scrolling, so the drawer follows the finger and on release either closes or
+ * springs back, exactly as when dragged by its handle.
+ */
+private class PullDownToCloseTouchListener(
+    private val dispatcher: NestedScrollDispatcher,
+    private val touchSlop: Int,
+) : View.OnTouchListener {
+    private var downY = 0f
+    private var lastY = 0f
+    private var canPullSheet = false
+    private var pullingSheet = false
+    private var velocityTracker: VelocityTracker? = null
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouch(
+        view: View,
+        event: MotionEvent,
+    ): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                // Without this the drawer takes vertical drags and the page can't scroll. The
+                // Compose interop layer resets it when the gesture ends.
+                view.parent?.requestDisallowInterceptTouchEvent(true)
+                downY = event.rawY
+                lastY = event.rawY
+                canPullSheet = !view.canScrollVertically(-1)
+                pullingSheet = false
+                velocityTracker?.recycle()
+                velocityTracker = VelocityTracker.obtain().also { it.addMovement(event) }
+            }
+
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                // A second finger means zooming, never pulling the drawer.
+                if (!pullingSheet) canPullSheet = false
+            }
+
+            MotionEvent.ACTION_MOVE -> {
+                velocityTracker?.addMovement(event)
+                if (!pullingSheet && canPullSheet) {
+                    val distance = event.rawY - downY
+                    if (distance > touchSlop) {
+                        pullingSheet = true
+                        lastY = downY + touchSlop
+                        // The page has seen the start of this gesture; end it there.
+                        val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+                        view.onTouchEvent(cancel)
+                        cancel.recycle()
+                    } else if (distance < -touchSlop) {
+                        canPullSheet = false
+                    }
+                }
+                if (pullingSheet) {
+                    val delta = Offset(0f, event.rawY - lastY)
+                    lastY = event.rawY
+                    val consumed = dispatcher.dispatchPreScroll(delta, NestedScrollSource.UserInput)
+                    dispatcher.dispatchPostScroll(Offset.Zero, delta - consumed, NestedScrollSource.UserInput)
+                    return true
+                }
+            }
+
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                val tracker = velocityTracker
+                velocityTracker = null
+                if (pullingSheet) {
+                    pullingSheet = false
+                    val velocityY =
+                        if (event.actionMasked == MotionEvent.ACTION_UP && tracker != null) {
+                            tracker.addMovement(event)
+                            tracker.computeCurrentVelocity(1000)
+                            tracker.yVelocity
+                        } else {
+                            0f
+                        }
+                    tracker?.recycle()
+                    val velocity = Velocity(0f, velocityY)
+                    dispatcher.coroutineScope.launch {
+                        val consumed = dispatcher.dispatchPreFling(velocity)
+                        dispatcher.dispatchPostFling(consumed, velocity - consumed)
+                    }
+                    return true
+                }
+                tracker?.recycle()
+            }
+        }
+        return false
+    }
+}
+
+private fun Uri.isWebUrl(): Boolean {
+    val scheme = scheme?.lowercase(Locale.ROOT)
+    return scheme == "http" || scheme == "https"
+}
+
+private fun openNonWebLink(
+    view: WebView,
+    uri: Uri,
+) {
+    val context = view.context
+    if (uri.scheme.equals("intent", ignoreCase = true)) {
+        val intent = runCatching { Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME) }.getOrNull() ?: return
+        // Never let a page target a specific component.
+        intent.component = null
+        intent.selector = null
+        intent.addCategory(Intent.CATEGORY_BROWSABLE)
+        if (startSafely(context, intent)) return
+        intent.getStringExtra("browser_fallback_url")
+            ?.let(Uri::parse)
+            ?.takeIf { it.isWebUrl() }
+            ?.let { view.loadUrl(it.toString()) }
+        return
+    }
+    startSafely(context, Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
+}
+
+internal fun openExternally(
+    context: Context,
+    url: String,
+): Boolean =
+    startSafely(
+        context,
+        Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE),
+    )
+
+internal fun copyLink(
+    context: Context,
+    url: String,
+) {
+    val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
+    clipboard.setPrimaryClip(ClipData.newRawUri(null, Uri.parse(url)))
+}
+
+internal fun shareLink(
+    context: Context,
+    url: String,
+) {
+    val send =
+        Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, url)
+    startSafely(context, Intent.createChooser(send, null))
+}
+
+private fun startSafely(
+    context: Context,
+    intent: Intent,
+): Boolean =
+    try {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    } catch (_: SecurityException) {
+        false
+    }

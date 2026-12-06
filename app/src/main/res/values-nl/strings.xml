@@ -1408,6 +1408,8 @@ www.google.com/search?q={{query}}</string>
 
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-app browser</string>
+    <string name="in_app_browser_open_in_browser">Openen in browser</string>
+    <string name="in_app_browser_copy_link">Link kopiëren</string>
     <string name="open_with_engine">Openen met %1$s</string>
     <string name="search_engine_ai_mode">AI-modus</string>
     <string name="search_engine_brave">Brave</string>

@@ -1358,6 +1358,8 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave ब्राउज़र</string>
     <string name="browser_in_app_name">इन-ऐप ब्राउज़र</string>
+    <string name="in_app_browser_open_in_browser">ब्राउज़र में खोलें</string>
+    <string name="in_app_browser_copy_link">लिंक कॉपी करें</string>
     <string name="open_with_engine">%1$s के साथ खोलें</string>
     <string name="search_engine_ai_mode">AI मोड</string>
     <string name="search_engine_brave">Brave Search</string>

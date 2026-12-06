@@ -1407,6 +1407,8 @@
          ============================================================================ -->
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-App Browser</string>
+    <string name="in_app_browser_open_in_browser">Open in browser</string>
+    <string name="in_app_browser_copy_link">Copy link</string>
     <string name="open_with_engine">Open with %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_amazon" translatable="false">Amazon</string>

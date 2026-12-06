@@ -1357,6 +1357,8 @@
      ============================================================================ -->
 <string name="browser_brave_name">Brave Browser</string>
 <string name="browser_in_app_name">Uygulama içi tarayıcı</string>
+<string name="in_app_browser_open_in_browser">Tarayıcıda aç</string>
+<string name="in_app_browser_copy_link">Bağlantıyı kopyala</string>
 <string name="open_with_engine">%1$s ile aç</string>
 <string name="search_engine_ai_mode">AI modu</string>
 <string name="search_engine_brave">Brave Search</string>

@@ -1388,6 +1388,8 @@
      ============================================================================ -->
 <string name="browser_brave_name">Браузер Brave</string>
 <string name="browser_in_app_name">Встроенный браузер</string>
+<string name="in_app_browser_open_in_browser">Открыть в браузере</string>
+<string name="in_app_browser_copy_link">Копировать ссылку</string>
 <string name="open_with_engine">Открыть с помощью %1$s</string>
 <string name="search_engine_ai_mode">Режим ИИ</string>
 <string name="search_engine_brave">Brave Search</string>

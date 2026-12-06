@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.inAppBrowser.InAppBrowserRequests
 import com.tk.quicksearch.search.data.preferences.HomeGesture
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import android.app.Activity
@@ -357,11 +358,23 @@ internal fun rememberRouteGestures(
     LaunchedEffect(shouldAutoCloseSearchSurface, isOverlayPresentation) {
         viewModel.externalNavigationEvent.collect {
             if (!shouldAutoCloseSearchSurface) return@collect
+            // A page opened in the In-App Browser drawer is shown on this screen, so Quick Search
+            // stays open, both while the drawer is up and after it closes.
+            if (InAppBrowserRequests.request.value != null) return@collect
             if (isOverlayPresentation) {
                 onOverlayDismissRequest?.invoke()
             } else {
                 onCloseAppRequest?.invoke()
             }
+        }
+    }
+
+    // Closing the In-App Browser drawer brings back the search's query, selected.
+    LaunchedEffect(viewModel) {
+        var drawerWasOpen = false
+        InAppBrowserRequests.request.collect { request ->
+            if (drawerWasOpen && request == null) viewModel.handleInAppBrowserClosed()
+            drawerWasOpen = request != null
         }
     }
 
