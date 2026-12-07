@@ -1417,6 +1417,7 @@ www.google.com/search?q={{query}}</string>
     <string name="in_app_browser_copy_link">Link kopiëren</string>
     <string name="in_app_browser_unblock_ads">Advertenties toestaan</string>
     <string name="in_app_browser_block_ads">Advertenties blokkeren</string>
+    <string name="in_app_browser_desktop_mode">Desktopmodus</string>
     <string name="open_with_engine">Openen met %1$s</string>
     <string name="search_engine_ai_mode">AI-modus</string>
     <string name="search_engine_brave">Brave</string>

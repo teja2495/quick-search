@@ -1366,6 +1366,7 @@
     <string name="in_app_browser_copy_link">Copia link</string>
     <string name="in_app_browser_unblock_ads">Sblocca annunci</string>
     <string name="in_app_browser_block_ads">Blocca annunci</string>
+    <string name="in_app_browser_desktop_mode">Modalità desktop</string>
     <string name="open_with_engine">Apri con %1$s</string>
     <string name="search_engine_ai_mode">Modalità AI</string>
     <string name="search_engine_brave">Brave Search</string>

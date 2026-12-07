@@ -1366,6 +1366,7 @@
 <string name="in_app_browser_copy_link">Bağlantıyı kopyala</string>
 <string name="in_app_browser_unblock_ads">Reklam engelini kaldır</string>
 <string name="in_app_browser_block_ads">Reklamları engelle</string>
+<string name="in_app_browser_desktop_mode">Masaüstü Modu</string>
 <string name="open_with_engine">%1$s ile aç</string>
 <string name="search_engine_ai_mode">AI modu</string>
 <string name="search_engine_brave">Brave Search</string>

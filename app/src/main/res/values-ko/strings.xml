@@ -1364,6 +1364,7 @@
     <string name="in_app_browser_copy_link">링크 복사</string>
     <string name="in_app_browser_unblock_ads">광고 차단 해제</string>
     <string name="in_app_browser_block_ads">광고 차단</string>
+    <string name="in_app_browser_desktop_mode">데스크톱 모드</string>
     <string name="open_with_engine">%1$s에서 열기</string>
     <string name="search_engine_ai_mode">AI 모드</string>
     <string name="search_engine_brave">Brave 검색</string>

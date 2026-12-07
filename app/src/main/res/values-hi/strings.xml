@@ -1367,6 +1367,7 @@
     <string name="in_app_browser_copy_link">लिंक कॉपी करें</string>
     <string name="in_app_browser_unblock_ads">विज्ञापन अनब्लॉक करें</string>
     <string name="in_app_browser_block_ads">विज्ञापन ब्लॉक करें</string>
+    <string name="in_app_browser_desktop_mode">डेस्कटॉप मोड</string>
     <string name="open_with_engine">%1$s के साथ खोलें</string>
     <string name="search_engine_ai_mode">AI मोड</string>
     <string name="search_engine_brave">Brave Search</string>

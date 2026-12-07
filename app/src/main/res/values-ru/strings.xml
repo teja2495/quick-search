@@ -1397,6 +1397,7 @@
 <string name="in_app_browser_copy_link">Копировать ссылку</string>
 <string name="in_app_browser_unblock_ads">Разблокировать рекламу</string>
 <string name="in_app_browser_block_ads">Блокировать рекламу</string>
+<string name="in_app_browser_desktop_mode">Режим ПК</string>
 <string name="open_with_engine">Открыть с помощью %1$s</string>
 <string name="search_engine_ai_mode">Режим ИИ</string>
 <string name="search_engine_brave">Brave Search</string>

@@ -15,6 +15,7 @@ import android.view.ViewConfiguration
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.ui.geometry.Offset
@@ -29,6 +30,7 @@ internal fun createBrowserWebView(
     context: Context,
     url: String,
     sheetScrollDispatcher: NestedScrollDispatcher,
+    desktopMode: Boolean,
     onProgress: (Int) -> Unit,
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
 ): WebView =
@@ -48,6 +50,7 @@ internal fun createBrowserWebView(
             builtInZoomControls = true
             displayZoomControls = false
             setSupportZoom(true)
+            if (desktopMode) userAgentString = desktopUserAgent(userAgentString)
         }
         val appContext = context.applicationContext
         webViewClient =
@@ -222,6 +225,30 @@ private class PullDownToCloseTouchListener(
  * Tracks the finger in screen coordinates. The page moves down with the drawer while it's pulled,
  * so in the page's own coordinates the finger barely moves and every flick would read as still.
  */
+/**
+ * Switches between desktop and mobile sites and reloads the page. A null user agent restores
+ * WebView's default mobile one.
+ */
+internal fun WebView.setDesktopMode(enabled: Boolean) {
+    settings.userAgentString = if (enabled) desktopUserAgent(WebSettings.getDefaultUserAgent(context)) else null
+    reload()
+}
+
+/** Tablets, laptops and desktop-mode displays (smallest width >= 600dp) default to desktop sites. */
+internal fun Context.isLargeScreen(): Boolean = resources.configuration.smallestScreenWidthDp >= 600
+
+/**
+ * WebView always sends a "Mobile" Android user agent, so sites serve their phone layout even on
+ * large screens. Mirrors Chrome's "Desktop site" user agent, keeping WebView's Chrome version.
+ */
+private fun desktopUserAgent(defaultUserAgent: String): String {
+    val chromeVersion = ChromeVersionRegex.find(defaultUserAgent)?.groupValues?.get(1) ?: return defaultUserAgent
+    return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) " +
+        "Chrome/$chromeVersion Safari/537.36"
+}
+
+private val ChromeVersionRegex = Regex("""Chrome/([\d.]+)""")
+
 private fun VelocityTracker.addScreenMovement(event: MotionEvent) {
     val screenEvent = MotionEvent.obtain(event)
     screenEvent.setLocation(event.rawX, event.rawY)

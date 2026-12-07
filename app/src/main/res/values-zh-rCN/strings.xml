@@ -1352,6 +1352,7 @@
     <string name="in_app_browser_copy_link">复制链接</string>
     <string name="in_app_browser_unblock_ads">取消拦截广告</string>
     <string name="in_app_browser_block_ads">拦截广告</string>
+    <string name="in_app_browser_desktop_mode">桌面模式</string>
     <string name="open_with_engine">使用 %1$s 打开</string>
     <string name="search_engine_ai_mode">AI 模式</string>
     <string name="search_engine_brave">Brave 搜索</string>

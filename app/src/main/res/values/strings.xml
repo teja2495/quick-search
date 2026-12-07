@@ -1416,6 +1416,7 @@
     <string name="in_app_browser_copy_link">Copy Link</string>
     <string name="in_app_browser_unblock_ads">Unblock Ads</string>
     <string name="in_app_browser_block_ads">Block Ads</string>
+    <string name="in_app_browser_desktop_mode">Desktop Mode</string>
     <string name="open_with_engine">Open with %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_amazon" translatable="false">Amazon</string>

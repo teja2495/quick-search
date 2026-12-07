@@ -21,6 +21,12 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -183,6 +189,34 @@ fun AppDropdownMenuItem(
         supportingText = supportingText?.let { label -> { Text(text = label) } },
         enabled = enabled,
         colors = colors,
+    )
+}
+
+/** On/off row for [AppDropdownMenu]: a leading icon, the label, and a trailing checkbox, with checkbox semantics. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun AppCheckboxDropdownMenuItem(
+    text: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+) {
+    DropdownMenuItem(
+        text = { Text(text = text) },
+        onClick = { onCheckedChange(!checked) },
+        shape = MenuDefaults.standaloneItemShape,
+        modifier =
+            modifier
+                .heightIn(min = DesignTokens.MinTouchTarget)
+                .semantics {
+                    role = Role.Checkbox
+                    toggleableState = ToggleableState(checked)
+                },
+        leadingIcon = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
+        trailingContent = { Checkbox(checked = checked, onCheckedChange = null, enabled = enabled) },
+        enabled = enabled,
     )
 }
 

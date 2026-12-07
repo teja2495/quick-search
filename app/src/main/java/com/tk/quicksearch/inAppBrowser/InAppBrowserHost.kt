@@ -1,6 +1,7 @@
 package com.tk.quicksearch.inAppBrowser
 
 import android.net.Uri
+import android.view.ContextThemeWrapper
 import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.activity.compose.BackHandler
@@ -48,6 +49,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
+import com.tk.quicksearch.shared.ui.components.AppCheckboxDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppDrawerHeader
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
@@ -56,6 +58,7 @@ import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -107,6 +110,9 @@ private fun InAppBrowserDrawer(
     var canGoBack by remember { mutableStateOf(false) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var showMenu by remember { mutableStateOf(false) }
+    val defaultDesktopMode = LocalContext.current.isLargeScreen()
+    var desktopMode by remember { mutableStateOf(defaultDesktopMode) }
+    val isDarkTheme = LocalAppIsDarkTheme.current
     // Building a WebView (the first one in a process loads Chromium) and starting the page load
     // block the main thread, so wait until the sheet has finished sliding up.
     var sheetSettled by remember { mutableStateOf(false) }
@@ -210,6 +216,12 @@ private fun InAppBrowserDrawer(
                                     webView?.reload()
                                 }
                             },
+                            // Only tablets and laptops offer the toggle; phones always get mobile sites.
+                            desktopMode = desktopMode.takeIf { defaultDesktopMode },
+                            onToggleDesktopMode = {
+                                desktopMode = !desktopMode
+                                webView?.setDesktopMode(desktopMode)
+                            },
                         )
                     }
                     // Close is the drawer's main way out, so it sits in a soft accent circle.
@@ -259,9 +271,20 @@ private fun InAppBrowserDrawer(
                         .nestedScroll(noOpConnection, sheetScrollDispatcher),
                 factory = { viewContext ->
                     createBrowserWebView(
-                        context = viewContext,
+                        // WebView reports prefers-color-scheme from its context's theme, and the
+                        // activity theme is always dark, so match the app's light/dark choice.
+                        context =
+                            ContextThemeWrapper(
+                                viewContext,
+                                if (isDarkTheme) {
+                                    androidx.appcompat.R.style.Theme_AppCompat_NoActionBar
+                                } else {
+                                    androidx.appcompat.R.style.Theme_AppCompat_Light_NoActionBar
+                                },
+                            ),
                         url = url,
                         sheetScrollDispatcher = sheetScrollDispatcher,
+                        desktopMode = desktopMode,
                         onProgress = { progress = it },
                         onPageChanged = { newUrl, back ->
                             pageUrl = newUrl
@@ -283,8 +306,9 @@ private fun InAppBrowserDrawer(
 }
 
 /**
- * The ⋮ menu: Open in browser, Copy link, Share, and Unblock ads (Block ads once unblocked) for
- * the page's site. [adsBlocked] is null when the page has no site, which hides the ads item.
+ * The ⋮ menu: Open in browser, Copy link, Share, Unblock ads (Block ads once unblocked) for the
+ * page's site, and a Desktop mode checkbox. [adsBlocked] is null when the page has no site, which
+ * hides the ads item; [desktopMode] is null on phones, which hides the desktop mode item.
  */
 @Composable
 private fun BrowserPageMenu(
@@ -294,6 +318,8 @@ private fun BrowserPageMenu(
     onOpenInBrowser: () -> Unit,
     adsBlocked: Boolean?,
     onToggleAds: () -> Unit,
+    desktopMode: Boolean?,
+    onToggleDesktopMode: () -> Unit,
 ) {
     val context = LocalContext.current
     AppDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
@@ -331,6 +357,17 @@ private fun BrowserPageMenu(
                 onClick = {
                     onDismiss()
                     onToggleAds()
+                },
+            )
+        }
+        if (desktopMode != null) {
+            AppCheckboxDropdownMenuItem(
+                text = stringResource(R.string.in_app_browser_desktop_mode),
+                icon = MaterialSymbols.Computer,
+                checked = desktopMode,
+                onCheckedChange = {
+                    onDismiss()
+                    onToggleDesktopMode()
                 },
             )
         }
