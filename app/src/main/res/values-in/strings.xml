@@ -1025,6 +1025,9 @@
     <string name="settings_select_model">Pilih model</string>
     <string name="ai_error_selected_model_unavailable">Model yang dipilih tidak tersedia. Pilih model lain di setelan.</string>
     <string name="settings_direct_search_personal_context">Konteks Pribadi</string>
+    <string name="settings_voice_typing_model_title">Pengetikan suara</string>
+    <string name="settings_voice_typing_use_ai_title">Gunakan model AI</string>
+    <string name="settings_voice_typing_model_desc">Kirim suara Anda ke model AI yang dipilih, bukan ke pengenalan suara perangkat</string>
     <string name="settings_direct_search_personal_context_hint">Tambahkan konteks apa pun yang ingin digunakan AI saat menghasilkan jawaban.</string>
     <string name="settings_direct_search_personal_context_unsupported">Konteks pribadi tidak tersedia untuk model ini.</string>
     <string name="settings_direct_search_setup_nav_desc">Tambahkan kunci API untuk mengaktifkan pencarian bertenaga AI</string>

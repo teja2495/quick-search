@@ -1024,6 +1024,9 @@
     <string name="settings_select_model">మోడల్‌ను ఎంచుకోండి</string>
     <string name="ai_error_selected_model_unavailable">ఎంచుకున్న మోడల్ అందుబాటులో లేదు. సెట్టింగ్‌లలో మరొక మోడల్‌ను ఎంచుకోండి.</string>
     <string name="settings_direct_search_personal_context">వ్యక్తిగత సందర్భం (Personal Context)</string>
+    <string name="settings_voice_typing_model_title">వాయిస్ టైపింగ్</string>
+    <string name="settings_voice_typing_use_ai_title">AI మోడల్ ఉపయోగించండి</string>
+    <string name="settings_voice_typing_model_desc">పరికరంలోని స్పీచ్ రికగ్నిషన్‌కు బదులుగా మీ వాయిస్‌ను ఎంచుకున్న AI మోడల్‌కు పంపండి</string>
     <string name="settings_direct_search_personal_context_hint">సమాధానాలను రూపొందించేటప్పుడు AI ఉపయోగించాలనుకునే ఏదైనా సందర్భాన్ని జోడించండి.</string>
     <string name="settings_direct_search_personal_context_unsupported">ఈ మోడల్‌కు వ్యక్తిగత సందర్భం (Personal Context) అందుబాటులో లేదు.</string>
     <string name="settings_direct_search_setup_nav_desc">AI-ఆధారిత శోధనను ప్రారంభించడానికి API కీని జోడించండి</string>

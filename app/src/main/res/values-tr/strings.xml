@@ -1023,6 +1023,9 @@
 <string name="settings_select_model">Model seç</string>
 <string name="ai_error_selected_model_unavailable">Seçilen model kullanılamıyor. Lütfen ayarlardan başka bir model seçin.</string>
 <string name="settings_direct_search_personal_context">Kişisel bağlam</string>
+<string name="settings_voice_typing_model_title">Sesle yazma</string>
+<string name="settings_voice_typing_use_ai_title">Yapay zeka modeli kullan</string>
+<string name="settings_voice_typing_model_desc">Sesinizi cihazın konuşma tanıma özelliği yerine seçilen yapay zeka modeline gönderin</string>
 <string name="settings_direct_search_personal_context_hint">Cevaplar oluşturulurken AI\'ın kullanmasını istediğin bilgileri ek.</string>
 <string name="settings_direct_search_personal_context_unsupported">Kişisel bağlam bu model için desteklenmiyor.</string>
 <string name="settings_direct_search_setup_nav_desc">AI destekli aramayı etkinleştirmek için bir API anahtarı ek</string>

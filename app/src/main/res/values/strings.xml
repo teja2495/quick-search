@@ -1061,6 +1061,9 @@
     <string name="settings_ai_model_with_provider" translatable="false">%1$s · %2$s</string>
     <string name="ai_error_selected_model_unavailable">Selected model isn\'t available. Please choose another model in settings.</string>
     <string name="settings_direct_search_personal_context">Personal Context</string>
+    <string name="settings_voice_typing_model_title">Voice Typing</string>
+    <string name="settings_voice_typing_use_ai_title">Use AI Model</string>
+    <string name="settings_voice_typing_model_desc">Send your voice to the selected AI model instead of the device’s speech recognition</string>
     <string name="settings_direct_search_personal_context_hint">Add any context you want AI to use when generating answers.</string>
     <string name="settings_direct_search_personal_context_unsupported">Personal context is not available for this model.</string>
     <string name="settings_direct_search_setup_nav_desc">Add an API key to enable AI-powered search</string>

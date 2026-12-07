@@ -72,7 +72,7 @@ class VoiceSearchHandler(
 
     private fun startVoiceInput() {
         when {
-            !VoiceRecognition.isSupported(context) -> startFallbackVoiceInput()
+            !VoiceRecognition.isInAppInputAvailable(context) -> startFallbackVoiceInput()
             VoiceRecognition.hasPermission(context) -> startInAppVoiceInput()
             !VoiceSearchPreferences.wasExternalLaunchMicPermissionAsked(context) -> {
                 VoiceSearchPreferences.markExternalLaunchMicPermissionAsked(context)

@@ -2,16 +2,16 @@ package com.tk.quicksearch.tools.aiSearch
 
 /** Shared Meta Model API configuration defaults. */
 object MetaModelCatalog {
-    const val DEFAULT_MODEL_ID = "muse-spark-1.2"
+    const val DEFAULT_MODEL_ID = "muse-spark-1.3"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     val FALLBACK_TEXT_MODELS: List<LlmTextModel> =
         listOf(
+            LlmTextModel(id = "muse-spark-1.3", displayName = "Muse Spark 1.3"),
             LlmTextModel(id = "muse-spark-1.2", displayName = "Muse Spark 1.2"),
-            LlmTextModel(id = "muse-spark-1.1", displayName = "Muse Spark 1.1"),
             LlmTextModel(
-                id = "muse-spark-1.2-contributor",
-                displayName = "Muse Spark 1.2 Contributor",
+                id = "muse-spark-1.3-contributor",
+                displayName = "Muse Spark 1.3 Contributor",
             ),
         )
 

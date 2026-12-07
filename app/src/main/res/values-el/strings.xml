@@ -1024,6 +1024,9 @@
     <string name="settings_select_model">Επιλογή μοντέλου</string>
     <string name="ai_error_selected_model_unavailable">Το επιλεγμένο μοντέλο δεν είναι διαθέσιμο. Επιλέξτε άλλο μοντέλο στις ρυθμίσεις.</string>
     <string name="settings_direct_search_personal_context">Προσωπικό πλαίσιο</string>
+    <string name="settings_voice_typing_model_title">Φωνητική πληκτρολόγηση</string>
+    <string name="settings_voice_typing_use_ai_title">Χρήση μοντέλου AI</string>
+    <string name="settings_voice_typing_model_desc">Στείλτε τη φωνή σας στο επιλεγμένο μοντέλο AI αντί για την αναγνώριση ομιλίας της συσκευής</string>
     <string name="settings_direct_search_personal_context_hint">Προσθέστε οποιοδήποτε πλαίσιο θέλετε να χρησιμοποιεί η AI κατά τη δημιουργία απαντήσεων.</string>
     <string name="settings_direct_search_personal_context_unsupported">Το προσωπικό πλαίσιο δεν είναι διαθέσιμο για αυτό το μοντέλο.</string>
     <string name="settings_direct_search_setup_nav_desc">Προσθέστε ένα κλειδί API για να ενεργοποιήσετε την αναζήτηση με υποστήριξη AI</string>

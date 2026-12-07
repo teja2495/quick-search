@@ -18,6 +18,9 @@ object GroqModelCatalog {
             "llama3-70b-8192" to "openai/gpt-oss-120b",
             "llama3-8b-8192" to "openai/gpt-oss-20b",
             "mixtral-8x7b-32768" to "openai/gpt-oss-120b",
+            "qwen/qwen3-32b" to "openai/gpt-oss-120b",
+            "qwen/qwen3.6-27b" to "qwen/qwen3.8-27b",
+            "meta-llama/llama-4-scout-17b-16e-instruct" to "openai/gpt-oss-120b",
         )
 
     /**
@@ -28,7 +31,7 @@ object GroqModelCatalog {
         listOf(
             LlmTextModel(id = "openai/gpt-oss-120b", displayName = "GPT-OSS 120B", supportsGrounding = false),
             LlmTextModel(id = "openai/gpt-oss-20b", displayName = "GPT-OSS 20B", supportsGrounding = false),
-            LlmTextModel(id = "qwen/qwen3.6-27b", displayName = "Qwen 3.6 27B", supportsGrounding = false),
+            LlmTextModel(id = "qwen/qwen3.8-27b", displayName = "Qwen 3.8 27B", supportsGrounding = false),
         )
 
     fun replaceRetiredModel(modelId: String): String =
@@ -42,7 +45,7 @@ object GroqModelCatalog {
         ) {
             return false
         }
-        // Newer Groq ids are namespaced, e.g. "openai/gpt-oss-120b" or "qwen/qwen3.6-27b".
+        // Newer Groq ids are namespaced, e.g. "openai/gpt-oss-120b" or "qwen/qwen3.8-27b".
         val name = lower.substringAfterLast('/')
         return name.startsWith("llama") || name.startsWith("mixtral") ||
             name.startsWith("gemma") || name.startsWith("qwen") ||

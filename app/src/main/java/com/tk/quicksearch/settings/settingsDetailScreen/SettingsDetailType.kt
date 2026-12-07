@@ -192,6 +192,9 @@ enum class SettingsDetailType(
                 listOf(
                     "ai provider",
                     "personal context",
+                    "voice typing",
+                    "speech to text",
+                    "transcription",
                     "gemini",
                     "openai",
                     "groq",

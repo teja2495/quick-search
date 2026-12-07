@@ -1052,6 +1052,9 @@
 <string name="settings_select_model">Выберите модель</string>
 <string name="ai_error_selected_model_unavailable">Выбранная модель недоступна. Выберите другую модель в настройках.</string>
 <string name="settings_direct_search_personal_context">Персональный контекст</string>
+<string name="settings_voice_typing_model_title">Голосовой ввод</string>
+<string name="settings_voice_typing_use_ai_title">Использовать модель ИИ</string>
+<string name="settings_voice_typing_model_desc">Отправлять голос выбранной модели ИИ вместо распознавания речи на устройстве</string>
 <string name="settings_direct_search_personal_context_hint">Добавьте любой контекст, который ИИ должен учитывать при создании ответов.</string>
 <string name="settings_direct_search_personal_context_unsupported">Персональный контекст не поддерживается для этой модели.</string>
 <string name="settings_direct_search_setup_nav_desc">Добавьте API-ключ для активации поиска на базе ИИ</string>

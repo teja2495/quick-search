@@ -33,11 +33,19 @@ object VoiceRecognition {
         ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
 
+    /**
+     * Whether voice search can listen in the search bar once the microphone is granted: with the
+     * device's speech recognition, or with AI voice typing, which records audio itself.
+     */
+    fun isInAppInputAvailable(context: Context): Boolean =
+        isSupported(context) || VoiceSearchPreferences.isAiTranscriptionEnabled(context)
+
     /** True when voice search can run in the search bar right now. */
-    fun canUseInAppInput(context: Context): Boolean = isSupported(context) && hasPermission(context)
+    fun canUseInAppInput(context: Context): Boolean = isInAppInputAvailable(context) && hasPermission(context)
 
     /** Whether turning on the mic icon should ask for the microphone. */
-    fun shouldRequestPermission(context: Context): Boolean = isSupported(context) && !hasPermission(context)
+    fun shouldRequestPermission(context: Context): Boolean =
+        isInAppInputAvailable(context) && !hasPermission(context)
 
     fun fallbackIntent(context: Context): Intent =
         Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -56,6 +64,17 @@ object VoiceRecognition {
         if (Locale.forLanguageTag(languageTag).language == Locale.ENGLISH.language) return
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
+    }
+
+    /**
+     * The ISO-639-1 language for AI voice typing, or null to let the model detect it. Follows
+     * [putLanguage]: English when the user keeps voice search in English, else the app language.
+     */
+    fun speechLanguageCode(context: Context): String? {
+        if (VoiceSearchPreferences.usesEnglish(context)) return Locale.ENGLISH.language
+        val tag = speechLanguageTag(context) ?: return null
+        // Java still maps Indonesian to the old code "in"; the APIs expect "id".
+        return Locale.forLanguageTag(tag).language.takeIf { it.length == 2 }?.let { if (it == "in") "id" else it }
     }
 
     /**

@@ -5,7 +5,7 @@ object OpenAiModelCatalog {
     private val gptMajorVersionRegex = Regex("^gpt-(\\d+)", RegexOption.IGNORE_CASE)
     private val datedSnapshotSuffixRegex = Regex("-\\d{4}-\\d{2}-\\d{2}$")
 
-    const val DEFAULT_MODEL_ID = "gpt-5-mini"
+    const val DEFAULT_MODEL_ID = "gpt-6-luna"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     /**
@@ -16,8 +16,9 @@ object OpenAiModelCatalog {
      */
     val FALLBACK_TEXT_MODELS: List<LlmTextModel> =
         listOf(
-            LlmTextModel(id = "gpt-5", displayName = "GPT-5", supportsGrounding = false),
-            LlmTextModel(id = "gpt-5-mini", displayName = "GPT-5 Mini", supportsGrounding = false),
+            LlmTextModel(id = "gpt-6.2-astra", displayName = "GPT-6.2 Astra", supportsGrounding = false),
+            LlmTextModel(id = "gpt-6.2-sol", displayName = "GPT-6.2 Sol", supportsGrounding = false),
+            LlmTextModel(id = "gpt-6-luna", displayName = "GPT-6 Luna", supportsGrounding = false),
         )
 
     fun displayNameFor(modelId: String): String =

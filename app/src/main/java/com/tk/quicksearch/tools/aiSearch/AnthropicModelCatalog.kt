@@ -2,7 +2,7 @@ package com.tk.quicksearch.tools.aiSearch
 
 /** Shared Anthropic (Claude) model configuration defaults. */
 object AnthropicModelCatalog {
-    const val DEFAULT_MODEL_ID = "claude-haiku-4-5-20251001"
+    const val DEFAULT_MODEL_ID = "claude-haiku-5-5"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     /**
@@ -11,13 +11,10 @@ object AnthropicModelCatalog {
      */
     val FALLBACK_TEXT_MODELS: List<LlmTextModel> =
         listOf(
-            LlmTextModel(id = "claude-opus-4-6", displayName = "Claude Opus 4.6", supportsGrounding = true),
-            LlmTextModel(id = "claude-sonnet-4-6", displayName = "Claude Sonnet 4.6", supportsGrounding = true),
-            LlmTextModel(id = "claude-haiku-4-5-20251001", displayName = "Claude Haiku 4.5", supportsGrounding = true),
-            LlmTextModel(id = "claude-opus-4-5", displayName = "Claude Opus 4.5", supportsGrounding = true),
-            LlmTextModel(id = "claude-sonnet-4-5", displayName = "Claude Sonnet 4.5", supportsGrounding = true),
-            LlmTextModel(id = "claude-3-7-sonnet-20250219", displayName = "Claude 3.7 Sonnet", supportsGrounding = true),
-            LlmTextModel(id = "claude-3-5-haiku-20241022", displayName = "Claude 3.5 Haiku", supportsGrounding = true),
+            LlmTextModel(id = "claude-fable-5-2", displayName = "Claude Fable 5.2", supportsGrounding = true),
+            LlmTextModel(id = "claude-opus-5-5", displayName = "Claude Opus 5.5", supportsGrounding = true),
+            LlmTextModel(id = "claude-sonnet-5-5", displayName = "Claude Sonnet 5.5", supportsGrounding = true),
+            LlmTextModel(id = "claude-haiku-5-5", displayName = "Claude Haiku 5.5", supportsGrounding = true),
         )
 
     private val familyModelRegex = Regex("^claude-(opus|sonnet|haiku|fable)-(\\d+(?:-\\d+)*)$")
