@@ -4,7 +4,6 @@ import android.content.Context
 
 object OpenCodeAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.OPENCODE
-    override val defaultModelId: String = OpenCodeModelCatalog.FALLBACK_TEXT_MODELS.first().id
     override val fallbackTextModels: List<LlmTextModel> = OpenCodeModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

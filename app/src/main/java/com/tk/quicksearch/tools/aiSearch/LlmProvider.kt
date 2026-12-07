@@ -100,8 +100,11 @@ data class AiSearchLlmProviderId(
 /** Provider abstraction for AI search style LLM requests. */
 interface AiSearchLlmProvider {
     val id: AiSearchLlmProviderId
-    val defaultModelId: String
     val fallbackTextModels: List<LlmTextModel>
+
+    /** Model used when nothing is selected: the provider's preferred pick from its fallback list. */
+    val defaultModelId: String
+        get() = LlmDefaultModels.pick(id, fallbackTextModels)
 
     suspend fun fetchAvailableTextModels(
         apiKey: String,

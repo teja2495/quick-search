@@ -98,7 +98,7 @@ class GroqClient(
     suspend fun fetchAnswer(
         query: String,
         personalContext: String? = null,
-        modelId: String = GroqModelCatalog.DEFAULT_MODEL_ID,
+        modelId: String,
         thinkingEnabled: Boolean = false,
         useSystemInstruction: Boolean = true,
         systemInstruction: String? = null,
@@ -234,7 +234,7 @@ class GroqClient(
 
         val root = JSONObject()
         val normalizedModel =
-            GroqModelCatalog.replaceRetiredModel(modelId.trim().ifBlank { GroqModelCatalog.DEFAULT_MODEL_ID })
+            GroqModelCatalog.replaceRetiredModel(modelId.trim().ifBlank { GroqAiSearchLlmProvider.defaultModelId })
         root.put("model", normalizedModel)
         root.put("messages", messages)
         root.put("temperature", 0.2)

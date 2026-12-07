@@ -107,7 +107,7 @@ class OpenAiClient(
     suspend fun fetchAnswer(
         query: String,
         personalContext: String? = null,
-        modelId: String = OpenAiModelCatalog.DEFAULT_MODEL_ID,
+        modelId: String,
         useGroundingWithGoogleSearch: Boolean = OpenAiModelCatalog.DEFAULT_GROUNDING_ENABLED,
         useSystemInstruction: Boolean = true,
         systemInstruction: String? = null,
@@ -238,7 +238,7 @@ class OpenAiClient(
         messages.put(JSONObject().put("role", "user").put("content", query))
 
         val root = JSONObject()
-        root.put("model", modelId.trim().ifBlank { OpenAiModelCatalog.DEFAULT_MODEL_ID })
+        root.put("model", modelId.trim().ifBlank { OpenAiAiSearchLlmProvider.defaultModelId })
         root.put("messages", messages)
 
         if (useGrounding) {

@@ -2,7 +2,6 @@ package com.tk.quicksearch.tools.aiSearch
 
 /** Shared Meta Model API configuration defaults. */
 object MetaModelCatalog {
-    const val DEFAULT_MODEL_ID = "muse-spark-1.3"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     val FALLBACK_TEXT_MODELS: List<LlmTextModel> =

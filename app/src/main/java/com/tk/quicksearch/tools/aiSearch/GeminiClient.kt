@@ -151,7 +151,7 @@ class GeminiClient(
     suspend fun fetchAnswer(
         query: String,
         personalContext: String? = null,
-        modelId: String = GeminiModelCatalog.DEFAULT_MODEL_ID,
+        modelId: String,
         useGroundingWithGoogleSearch: Boolean = GeminiModelCatalog.DEFAULT_GROUNDING_ENABLED,
         thinkingEnabled: Boolean = false,
         useSystemInstruction: Boolean = true,
@@ -222,7 +222,7 @@ class GeminiClient(
     ): Result<String> {
         var connection: HttpURLConnection? = null
         return try {
-            val endpointModelId = modelId.trim().ifBlank { GeminiModelCatalog.DEFAULT_MODEL_ID }
+            val endpointModelId = modelId.trim().ifBlank { GeminiAiSearchLlmProvider.defaultModelId }
             val url = URL("$BASE_API_URL/models/$endpointModelId:generateContent?key=$apiKey")
             connection =
                 (url.openConnection() as HttpURLConnection).trackCancellation().apply {

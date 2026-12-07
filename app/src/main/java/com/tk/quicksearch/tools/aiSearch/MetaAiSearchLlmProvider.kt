@@ -4,7 +4,6 @@ import android.content.Context
 
 object MetaAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.META
-    override val defaultModelId: String = MetaModelCatalog.DEFAULT_MODEL_ID
     override val fallbackTextModels: List<LlmTextModel> = MetaModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

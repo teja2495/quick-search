@@ -93,7 +93,7 @@ class MetaClient(
     suspend fun fetchAnswer(
         query: String,
         personalContext: String? = null,
-        modelId: String = MetaModelCatalog.DEFAULT_MODEL_ID,
+        modelId: String,
         useGrounding: Boolean = MetaModelCatalog.DEFAULT_GROUNDING_ENABLED,
         thinkingEnabled: Boolean = false,
         useSystemInstruction: Boolean = true,
@@ -202,7 +202,7 @@ class MetaClient(
         responseMimeType: String,
     ): String =
         JSONObject().apply {
-            put("model", modelId.trim().ifBlank { MetaModelCatalog.DEFAULT_MODEL_ID })
+            put("model", modelId.trim().ifBlank { MetaAiSearchLlmProvider.defaultModelId })
             if (history.isEmpty()) {
                 put("input", query)
             } else {

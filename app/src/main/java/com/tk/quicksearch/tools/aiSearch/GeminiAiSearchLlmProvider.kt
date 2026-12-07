@@ -4,7 +4,6 @@ import android.content.Context
 
 object GeminiAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI
-    override val defaultModelId: String = GeminiModelCatalog.DEFAULT_MODEL_ID
     override val fallbackTextModels: List<LlmTextModel> = GeminiModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

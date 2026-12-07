@@ -103,7 +103,7 @@ class AnthropicClient(
     suspend fun fetchAnswer(
         query: String,
         personalContext: String? = null,
-        modelId: String = AnthropicModelCatalog.DEFAULT_MODEL_ID,
+        modelId: String,
         useGroundingWithGoogleSearch: Boolean = AnthropicModelCatalog.DEFAULT_GROUNDING_ENABLED,
         thinkingEnabled: Boolean = false,
         useSystemInstruction: Boolean = true,
@@ -222,7 +222,7 @@ class AnthropicClient(
             systemInstruction?.trim()?.takeIf { it.isNotBlank() } ?: SYSTEM_PROMPT
 
         val root = JSONObject()
-        root.put("model", modelId.trim().ifBlank { AnthropicModelCatalog.DEFAULT_MODEL_ID })
+        root.put("model", modelId.trim().ifBlank { AnthropicAiSearchLlmProvider.defaultModelId })
         root.put("max_tokens", MAX_TOKENS)
 
         val systemContent = buildString {

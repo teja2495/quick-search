@@ -4,7 +4,6 @@ import android.content.Context
 
 object GroqAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.GROQ
-    override val defaultModelId: String = GroqModelCatalog.DEFAULT_MODEL_ID
     override val fallbackTextModels: List<LlmTextModel> = GroqModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

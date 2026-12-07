@@ -4,7 +4,6 @@ import android.content.Context
 
 object AnthropicAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.ANTHROPIC
-    override val defaultModelId: String = AnthropicModelCatalog.DEFAULT_MODEL_ID
     override val fallbackTextModels: List<LlmTextModel> = AnthropicModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

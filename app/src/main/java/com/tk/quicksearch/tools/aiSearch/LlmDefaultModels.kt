@@ -6,7 +6,9 @@ package com.tk.quicksearch.tools.aiSearch
  * model when the preferred family is missing.
  */
 object LlmDefaultModels {
-    private const val GEMINI_DEFAULT_MODEL_ID = "gemini-flash-latest"
+    private const val GEMINI_FLASH_LATEST_ID = "gemini-flash-latest"
+    private val geminiHydrogenRegex =
+        Regex("^gemini-(\\d+(?:\\.\\d+)*)-hydrogen(?:-preview)?$", RegexOption.IGNORE_CASE)
     private val metaMuseSparkRegex = Regex("^muse-spark-(\\d+(?:\\.\\d+)*)$", RegexOption.IGNORE_CASE)
     private val anthropicSonnetRegex = Regex("^claude-sonnet-(\\d+(?:-\\d+)*)$", RegexOption.IGNORE_CASE)
     private val openAiLunaRegex = Regex("^gpt-(\\d+(?:\\.\\d+)*)-luna$", RegexOption.IGNORE_CASE)
@@ -19,8 +21,10 @@ object LlmDefaultModels {
         AiSearchLlmProviderRegistry.definition(providerId)?.preferredModel?.invoke(models)
             ?: models.firstOrNull()?.id.orEmpty()
 
+    /** Latest Gemini Hydrogen (stable over preview of the same version), else Flash Latest. */
     internal fun gemini(models: List<LlmTextModel>): String? =
-        models.firstOrNull { it.id == GEMINI_DEFAULT_MODEL_ID }?.id
+        latestVersion(models) { id -> geminiHydrogenRegex.find(id)?.groupValues?.get(1)?.split('.') }
+            ?: models.firstOrNull { it.id == GEMINI_FLASH_LATEST_ID }?.id
 
     internal fun meta(models: List<LlmTextModel>): String? =
         latestVersion(models) { id -> metaMuseSparkRegex.find(id)?.groupValues?.get(1)?.split('.') }

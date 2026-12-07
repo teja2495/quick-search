@@ -2,7 +2,6 @@ package com.tk.quicksearch.tools.aiSearch
 
 /** Shared Gemini model configuration defaults. */
 object GeminiModelCatalog {
-        const val DEFAULT_MODEL_ID = "gemini-flash-latest"
         const val DEFAULT_GROUNDING_ENABLED = true
 
         /**
@@ -12,7 +11,11 @@ object GeminiModelCatalog {
         val FALLBACK_TEXT_MODELS: List<LlmTextModel> =
                 listOf(
                                 LlmTextModel(
-                                        id = DEFAULT_MODEL_ID,
+                                        id = "gemini-4-hydrogen",
+                                        displayName = "Gemini 4 Hydrogen",
+                                ),
+                                LlmTextModel(
+                                        id = "gemini-flash-latest",
                                         displayName = "Gemini Flash Latest",
                                 ),
                                 LlmTextModel(

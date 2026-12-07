@@ -5,7 +5,6 @@ object OpenAiModelCatalog {
     private val gptMajorVersionRegex = Regex("^gpt-(\\d+)", RegexOption.IGNORE_CASE)
     private val datedSnapshotSuffixRegex = Regex("-\\d{4}-\\d{2}-\\d{2}$")
 
-    const val DEFAULT_MODEL_ID = "gpt-6-luna"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     /**

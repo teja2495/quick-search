@@ -4,7 +4,6 @@ import android.content.Context
 
 object OpenAiAiSearchLlmProvider : AiSearchLlmProvider {
     override val id: AiSearchLlmProviderId = AiSearchLlmProviderId.OPENAI
-    override val defaultModelId: String = OpenAiModelCatalog.DEFAULT_MODEL_ID
     override val fallbackTextModels: List<LlmTextModel> = OpenAiModelCatalog.FALLBACK_TEXT_MODELS
 
     override suspend fun fetchAvailableTextModels(

@@ -2,7 +2,6 @@ package com.tk.quicksearch.tools.aiSearch
 
 /** Shared Anthropic (Claude) model configuration defaults. */
 object AnthropicModelCatalog {
-    const val DEFAULT_MODEL_ID = "claude-haiku-5-5"
     const val DEFAULT_GROUNDING_ENABLED = true
 
     /**
