@@ -1081,9 +1081,6 @@
     <string name="settings_select_model">اختيار نموذج</string>
     <string name="ai_error_selected_model_unavailable">النموذج المحدد غير متاح. يُرجى اختيار نموذج آخر من الإعدادات.</string>
     <string name="settings_direct_search_personal_context">السياق الشخصي</string>
-    <string name="settings_voice_typing_model_title">الكتابة الصوتية</string>
-    <string name="settings_voice_typing_use_ai_title">استخدام نموذج ذكاء اصطناعي</string>
-    <string name="settings_voice_typing_model_desc">أرسل صوتك إلى نموذج الذكاء الاصطناعي المحدد بدلاً من التعرّف على الكلام في الجهاز</string>
     <string name="settings_direct_search_personal_context_hint">أضف أي سياق تريد من الذكاء الاصطناعي (AI) استخدامه عند صياغة الإجابات.</string>
     <string name="settings_direct_search_personal_context_unsupported">السياق الشخصي غير مدعوم في هذا النموذج.</string>
     <string name="settings_direct_search_setup_nav_desc">أضف مفتاح API لتفعيل البحث المدعوم بـ AI</string>

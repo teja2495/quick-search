@@ -70,7 +70,7 @@ internal fun PermissionsPageContent(
             showAccessibilityPermission = !isOnboarding,
             // Voice search in the search bar needs a speech recognition service; without one the
             // system voice screen is used, which needs no permission.
-            showMicrophonePermission = !isOnboarding && VoiceRecognition.isInAppInputAvailable(context),
+            showMicrophonePermission = !isOnboarding && VoiceRecognition.isSupported(context),
             segmented = true,
             showItemIcons = false,
             cardContainer = { cardModifier, content ->

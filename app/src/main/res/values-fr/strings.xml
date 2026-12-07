@@ -1024,9 +1024,6 @@
 <string name="settings_select_model">Sélectionner un modèle</string>
 <string name="ai_error_selected_model_unavailable">Le modèle sélectionné n’est pas disponible. Choisissez un autre modèle dans les paramètres.</string>
 <string name="settings_direct_search_personal_context">Contexte personnel</string>
-<string name="settings_voice_typing_model_title">Saisie vocale</string>
-<string name="settings_voice_typing_use_ai_title">Utiliser un modèle d’IA</string>
-<string name="settings_voice_typing_model_desc">Envoyez votre voix au modèle d’IA choisi au lieu de la reconnaissance vocale de l’appareil</string>
 <string name="settings_direct_search_personal_context_hint">Ajoutez tout contexte que vous souhaitez que l\'AI utilise pour générer ses réponses.</string>
 <string name="settings_direct_search_personal_context_unsupported">Le contexte personnel n\'est pas disponible pour ce modèle.</string>
 <string name="settings_direct_search_setup_nav_desc">Ajoutez une clé API pour activer la recherche par AI</string>

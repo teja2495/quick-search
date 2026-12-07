@@ -1024,9 +1024,6 @@
     <string name="settings_select_model">Modell auswählen</string>
     <string name="ai_error_selected_model_unavailable">Das ausgewählte Modell ist nicht verfügbar. Bitte wähle in den Einstellungen ein anderes Modell aus.</string>
     <string name="settings_direct_search_personal_context">Persönlicher Kontext</string>
-    <string name="settings_voice_typing_model_title">Spracheingabe</string>
-    <string name="settings_voice_typing_use_ai_title">KI-Modell verwenden</string>
-    <string name="settings_voice_typing_model_desc">Sende deine Stimme an das ausgewählte KI-Modell statt an die Spracherkennung des Geräts</string>
     <string name="settings_direct_search_personal_context_hint">Füge hier Kontext hinzu, den die KI beim Generieren von Antworten berücksichtigen soll.</string>
     <string name="settings_direct_search_personal_context_unsupported">Persönlicher Kontext ist für dieses Modell nicht verfügbar.</string>
     <string name="settings_direct_search_setup_nav_desc">API-Schlüssel hinzufügen, um KI-gestützte Suche zu aktivieren</string>

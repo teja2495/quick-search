@@ -51,8 +51,6 @@ fun ModelPickerDialog(
     onProviderModelSelected: (AiSearchLlmProviderId, String) -> Unit = { _, modelId ->
         onModelSelected(modelId)
     },
-    /** False lists every model up front, for short lists the latest-models cut would hide. */
-    featureLatestModels: Boolean = true,
 ) {
     val listState = rememberLazyListState()
     val selectedModel = models.firstOrNull { it.id == selectedModelId }
@@ -64,8 +62,7 @@ fun ModelPickerDialog(
         }
     // Without a query, show only each provider's latest models (plus the selection); search covers all.
     val featuredOptions =
-        remember(pickerOptions, selectedProviderId, selectedModelId, featureLatestModels) {
-            if (!featureLatestModels) return@remember pickerOptions
+        remember(pickerOptions, selectedProviderId, selectedModelId) {
             featuredModelPickerOptions(pickerOptions) { option ->
                 option.providerId == selectedProviderId && option.model.id == selectedModelId
             }

@@ -157,12 +157,6 @@ fun AiProviderSettingsSection(
                         )
                 }
 
-                VoiceTypingModelCard(
-                        configuredProviderIds = apiKeyLast4ByProvider.keys,
-                        textModelsByProvider = availableLlmModelsByProvider,
-                        modifier = Modifier.fillMaxWidth(),
-                )
-
                 if (aiSearchLlmProviderId.isCustom) {
                         val savedPayload = customAdvancedPayloadByProvider[aiSearchLlmProviderId]
                         AdvancedPayloadSettingsSection(

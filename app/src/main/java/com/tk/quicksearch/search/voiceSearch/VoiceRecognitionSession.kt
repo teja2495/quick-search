@@ -6,29 +6,15 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import com.tk.quicksearch.R
-import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognition.putLanguage
-import com.tk.quicksearch.shared.ui.components.AppMessages
-import com.tk.quicksearch.tools.aiSearch.VoiceTranscriptionClient
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The one in-app voice input for the process. [SpeechRecognizer] allows a single session at a time,
  * and MainActivity and OverlayActivity can both be alive, so each session belongs to an owner (the
  * activity that started it), which cancels it when it stops. Main thread only.
- *
- * When AI voice typing is on (Settings › AI provider › Voice Typing), the session records the
- * speech itself and sends it to the chosen model instead of the device recognizer.
  */
 object VoiceRecognitionSession {
     private val _isListening = MutableStateFlow(false)
@@ -44,10 +30,6 @@ object VoiceRecognitionSession {
     private var recognizer: SpeechRecognizer? = null
     private var owner: Any? = null
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private var aiJob: Job? = null
-    private var aiStopRequested: AtomicBoolean? = null
-
     /**
      * Starts listening, sending the text heard so far to [onText] as the user speaks and once more
      * when they finish. [onUnavailable] runs instead when the recognizer can't start or fails before
@@ -62,23 +44,6 @@ object VoiceRecognitionSession {
     ): Boolean {
         cancel()
         val appContext = context.applicationContext
-        if (VoiceSearchPreferences.isAiTranscriptionEnabled(appContext)) {
-            startAi(appContext, owner, onText, onUnavailable)
-            return true
-        }
-        return startDevice(appContext, owner, onText, onUnavailable)
-    }
-
-    private fun startDevice(
-        appContext: Context,
-        owner: Any,
-        onText: (String) -> Unit,
-        onUnavailable: () -> Unit,
-    ): Boolean {
-        if (!VoiceRecognition.isSupported(appContext)) {
-            onUnavailable()
-            return false
-        }
         val speechRecognizer =
             runCatching { SpeechRecognizer.createSpeechRecognizer(appContext) }.getOrNull()
                 ?: run {
@@ -105,67 +70,8 @@ object VoiceRecognitionSession {
             }.isSuccess
     }
 
-    /**
-     * Records with the microphone until the user stops talking or taps stop, then sends the audio
-     * to the chosen model. Listening stays on while the text is on its way, so a tap on the mic
-     * can't start a second session meanwhile. Falls back to the device recognizer when the AI
-     * setup is incomplete (for example, its API key was removed).
-     */
-    private fun startAi(
-        appContext: Context,
-        owner: Any,
-        onText: (String) -> Unit,
-        onUnavailable: () -> Unit,
-    ) {
-        val stopRequested = AtomicBoolean(false)
-        this.owner = owner
-        aiStopRequested = stopRequested
-        _level.value = 0f
-        _isListening.value = true
-        val job =
-            scope.launch {
-                val config = withContext(Dispatchers.IO) { AiVoiceTranscriptionConfig.load(appContext) }
-                if (config == null) {
-                    release()
-                    startDevice(appContext, owner, onText, onUnavailable)
-                    return@launch
-                }
-                val recording = AiVoiceRecorder.record(stopRequested) { _level.value = it }
-                val wav =
-                    when (recording) {
-                        is AiVoiceRecorder.Result.Audio -> recording.wav
-                        AiVoiceRecorder.Result.NoSpeech -> {
-                            release()
-                            return@launch
-                        }
-                        AiVoiceRecorder.Result.Unavailable -> {
-                            release()
-                            onUnavailable()
-                            return@launch
-                        }
-                    }
-                val result =
-                    VoiceTranscriptionClient.transcribe(
-                        providerId = config.providerId,
-                        modelId = config.modelId,
-                        apiKey = config.apiKey,
-                        wavAudio = wav,
-                        languageCode = VoiceRecognition.speechLanguageCode(appContext),
-                    )
-                release()
-                result
-                    .onSuccess { text -> text.takeIf(String::isNotBlank)?.let(onText) }
-                    .onFailure { AppMessages.show(appContext, R.string.voice_input_not_available) }
-            }
-        aiJob = job
-    }
-
     /** Stops listening and keeps what was heard; the final text still arrives. */
     fun stop() {
-        aiStopRequested?.let {
-            it.set(true)
-            return
-        }
         val current = recognizer ?: return
         runCatching { current.stopListening() }.onFailure { release() }
     }
@@ -180,11 +86,6 @@ object VoiceRecognitionSession {
     private fun release() {
         recognizer?.let { runCatching { it.destroy() } }
         recognizer = null
-        // Cancels a running AI recording or upload; a no-op when called from inside that job's
-        // own last step, since nothing suspends after it.
-        aiJob?.cancel()
-        aiJob = null
-        aiStopRequested = null
         owner = null
         _isListening.value = false
         _level.value = 0f

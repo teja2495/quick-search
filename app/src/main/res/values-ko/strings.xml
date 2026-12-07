@@ -1013,9 +1013,6 @@
     <string name="settings_select_model">모델 선택</string>
     <string name="ai_error_selected_model_unavailable">선택한 모델을 사용할 수 없습니다. 설정에서 다른 모델을 선택하세요.</string>
     <string name="settings_direct_search_personal_context">개인화 정보</string>
-    <string name="settings_voice_typing_model_title">음성 입력</string>
-    <string name="settings_voice_typing_use_ai_title">AI 모델 사용</string>
-    <string name="settings_voice_typing_model_desc">기기 음성 인식 대신 선택한 AI 모델로 음성을 보냅니다</string>
     <string name="settings_direct_search_personal_context_hint">AI가 답변을 생성할 때 참고할 정보를 입력하세요.</string>
     <string name="settings_direct_search_personal_context_unsupported">이 모델에서는 개인화 정보를 사용할 수 없습니다.</string>
     <string name="settings_direct_search_setup_nav_desc">AI 검색을 사용하려면 API 키를 추가하세요.</string>

@@ -1010,9 +1010,6 @@
     <string name="settings_select_model">选择模型</string>
     <string name="ai_error_selected_model_unavailable">所选模型不可用。请在设置中选择其他模型。</string>
     <string name="settings_direct_search_personal_context">个人背景信息</string>
-    <string name="settings_voice_typing_model_title">语音输入</string>
-    <string name="settings_voice_typing_use_ai_title">使用 AI 模型</string>
-    <string name="settings_voice_typing_model_desc">将语音发送给所选 AI 模型，而不是使用设备的语音识别</string>
     <string name="settings_direct_search_personal_context_hint">添加您希望 AI 在生成回答时参考的背景信息。</string>
     <string name="settings_direct_search_personal_context_unsupported">该模型不支持个人背景信息功能。</string>
     <string name="settings_direct_search_setup_nav_desc">添加 API 密钥以解锁开启 AI 搜索</string>
