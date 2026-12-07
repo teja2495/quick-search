@@ -4,7 +4,6 @@ import android.content.Context
 import com.tk.quicksearch.search.core.CustomSearchEngine
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.data.assets.ManagedAssetStore
-import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -19,6 +18,15 @@ class SearchEnginePreferences(
         const val ONE_ROW = 1
         const val TWO_ROWS = 2
         private val customEnginesLock = Any()
+
+        /**
+         * A blank stored `browserPackage` is "Default browser" (a null package). Versions 4.0 to 5.3
+         * read blank as the in-app browser, which reset engines set to "Default browser" on reload;
+         * those engines kept the blank value until another save, so they come back here.
+         */
+        internal fun decodeCustomEngineBrowserPackage(stored: String): String? = stored.ifBlank { null }
+
+        internal fun encodeCustomEngineBrowserPackage(browserPackage: String?): String = browserPackage.orEmpty()
     }
 
     // ============================================================================
@@ -109,9 +117,7 @@ class SearchEnginePreferences(
                                 urlTemplate = urlTemplate,
                                 faviconBase64 = inlineFavicon ?: assetStore.getBase64(faviconAssetId(id)),
                                 browserPackage =
-                                    item.optString("browserPackage").ifBlank {
-                                        IN_APP_BROWSER_PACKAGE
-                                    },
+                                    decodeCustomEngineBrowserPackage(item.optString("browserPackage")),
                             ),
                         )
                     }
@@ -215,7 +221,7 @@ class SearchEnginePreferences(
                     put("name", engine.name)
                     put("urlTemplate", engine.urlTemplate)
                     put("faviconBase64", inlineFavicon)
-                    put("browserPackage", engine.browserPackage ?: "")
+                    put("browserPackage", encodeCustomEngineBrowserPackage(engine.browserPackage))
                 }
             array.put(item)
         }
