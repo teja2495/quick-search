@@ -67,6 +67,27 @@ object IntentHelpers {
         SearchIntents.openSearchUrl(context, query, searchEngine, amazonDomain, onShowToast)
     }
 
+    /** Long press on a search engine: the opposite of [openSearchUrl] when there is one. */
+    fun openSearchUrlAlternate(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        amazonDomain: String? = null,
+        onShowToast: ((Int, String?) -> Unit)? = null,
+    ) {
+        SearchIntents.openSearchUrlAlternate(context, query, searchEngine, amazonDomain, onShowToast)
+    }
+
+    fun openCustomSearchUrlAlternate(
+        context: Application,
+        query: String,
+        urlTemplate: String,
+        browserPackage: String? = null,
+        onShowToast: ((Int, String?) -> Unit)? = null,
+    ) {
+        SearchIntents.openCustomSearchUrlAlternate(context, query, urlTemplate, browserPackage, onShowToast)
+    }
+
     fun openBrowserSearch(
         context: Application,
         query: String,

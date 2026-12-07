@@ -730,6 +730,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">सर्च इंजन कस्टमाइज़ करें</string>
+    <string name="search_engine_open_alternate_action">इसके बजाय ऐप या इन-ऐप ब्राउज़र में खोलें</string>
     <string name="settings_app_theme_aurora">ऑरोरा</string>
     <string name="settings_app_theme_forest">फॉरेस्ट</string>
     <string name="settings_app_theme_monochrome">डिफ़ॉल्ट</string>
@@ -766,7 +767,6 @@
     <string name="settings_search_options_card_desc">ऐप सुझाव, सर्च इतिहास आदि</string>
     <string name="settings_more_options_apps_card_desc">नोटिफ़िकेशन डॉट, ऐप लॉक आदि</string>
     <string name="settings_more_options_search_card_desc">सर्च संकेत, कीबोर्ड खोलना आदि</string>
-    <string name="settings_search_engine_options_card_desc">चुनें कि खोज परिणाम कहाँ खुलें</string>
     <string name="settings_calendar_options_card_desc">इवेंट किससे खोलें, पिछले इवेंट आदि</string>
     <string name="settings_compact_layout_desc">होम और खोज में बिना कार्ड वाला लेआउट, ताकि स्क्रीन पर ज़्यादा सामग्री आ सके</string>
     <string name="settings_cache_cleared_toast">कैश साफ हो गया। ऐप इंडेक्स फिर से बनाया जा रहा है\u2026</string>
@@ -1044,10 +1044,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">%1$s खोज ट्रिगर करने के लिए अपनी क्वेरी की शुरुआत या अंत में यह उपनाम लिखें।</string>
     <string name="dialog_alias_info_tool_start_or_end">%1$s मोड में जाने के लिए अपनी क्वेरी की शुरुआत या अंत में यह उपनाम लिखें।</string>
     <string name="settings_search_engine_alias_suffix_title">क्वेरी के बाद उपनाम</string>
-    <string name="settings_search_engine_options_title">सर्च इंजन विकल्प</string>
     <string name="settings_search_options_title">खोज विकल्प</string>
-    <string name="settings_open_search_results_in_title">खोज परिणाम यहां खोलें</string>
     <string name="settings_search_results_in_app_browser_toggle">खोज परिणाम इन-ऐप ब्राउज़र में खोलें</string>
+    <string name="settings_open_search_results_use_app_title">परिणाम सर्च इंजन ऐप में खोलें</string>
+    <string name="settings_open_search_results_use_app_when_installed">इंस्टॉल होने पर</string>
+    <string name="settings_open_search_results_use_app_never">कभी नहीं</string>
+    <string name="settings_open_search_results_otherwise_title">वरना इसमें खोलें</string>
+    <string name="settings_open_search_results_open_in_title">परिणाम इसमें खोलें</string>
+    <string name="settings_search_results_use_app_toggle">खोज परिणाम इंजन के ऐप में खोलें</string>
     <string name="settings_search_engine_browser_default">डिफ़ॉल्ट ब्राउज़र</string>
     <string name="settings_search_engine_browser_label">इसमें खोलें</string>
     <string name="settings_search_engine_display_compact_desc">कीबोर्ड के ऊपर क्षैतिज सूची के रूप में हमेशा दिखे</string>

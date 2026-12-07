@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -26,7 +28,6 @@ import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
-import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.getId
@@ -59,10 +60,8 @@ fun SearchEngines(
     onDeleteCustomSearchEngine: ((String) -> Unit)? = null,
     showAiSearchAtTop: Boolean = false,
     showDefaultEngineHint: Boolean = true,
-    openResultsInAppBrowser: Boolean = true,
-    onSetOpenResultsInAppBrowser: ((Boolean) -> Unit)? = null,
-    optionsExpanded: Boolean = true,
-    onOptionsExpandedChange: ((Boolean) -> Unit)? = null,
+    openResultsOptions: OpenSearchResultsOptions = OpenSearchResultsOptions(),
+    onSetOpenResultsOptions: ((OpenSearchResultsOptions) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val hasEnabledEngines =
@@ -108,12 +107,10 @@ fun SearchEngines(
         }
     }
 
-    if (showAiSearchAtTop && onSetOpenResultsInAppBrowser != null) {
+    if (showAiSearchAtTop && onSetOpenResultsOptions != null) {
         SearchEngineOptionsCard(
-            expanded = optionsExpanded,
-            onExpandedChange = { onOptionsExpandedChange?.invoke(it) },
-            openResultsInAppBrowser = openResultsInAppBrowser,
-            onSetOpenResultsInAppBrowser = onSetOpenResultsInAppBrowser,
+            openResultsOptions = openResultsOptions,
+            onSetOpenResultsOptions = onSetOpenResultsOptions,
             modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
         )
     }
@@ -165,46 +162,82 @@ fun SearchEngines(
     }
 }
 
-/** Collapsible group: Open search results in. */
-@Composable
-private fun SearchEngineOptionsCard(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    openResultsInAppBrowser: Boolean,
-    onSetOpenResultsInAppBrowser: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
+/**
+ * Where search engine results open: the engine's app when installed (or never), and which browser
+ * otherwise. App-only engines always open their app.
+ */
+data class OpenSearchResultsOptions(
+    val useApp: Boolean = true,
+    val inAppBrowser: Boolean = true,
+)
+
+fun openSearchResultsOptions(booleanSettings: Map<String, Boolean>): OpenSearchResultsOptions =
+    OpenSearchResultsOptions(
+        useApp = BooleanSettings.SEARCH_RESULTS_USE_APP.setting.valueIn(booleanSettings),
+        inAppBrowser = BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting.valueIn(booleanSettings),
+    )
+
+fun setOpenSearchResultsOptions(
+    options: OpenSearchResultsOptions,
+    applySettingsCommand: (SettingsCommand) -> Unit,
 ) {
-    ExpandableSegmentedGroup(
-        title = stringResource(R.string.settings_search_engine_options_title),
-        icon = MaterialSymbols.Tune,
-        description = stringResource(R.string.settings_search_engine_options_card_desc),
-        expanded = expanded,
-        onExpandedChange = onExpandedChange,
-        tileCount = 2,
-        modifier = modifier,
-        firstTileContent = null,
-        remainingTiles = {
-            OpenSearchResultsInTile(
-                inAppBrowser = openResultsInAppBrowser,
-                onSelect = onSetOpenResultsInAppBrowser,
-                index = 1,
-                count = 2,
-            )
-        },
+    applySettingsCommand(SettingsCommand.SetBoolean(BooleanSettings.SEARCH_RESULTS_USE_APP.setting, options.useApp))
+    applySettingsCommand(
+        SettingsCommand.SetBoolean(BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting, options.inAppBrowser),
     )
 }
 
+/** Where search results open. Always shown, not collapsible, with no section title. */
+@Composable
+private fun SearchEngineOptionsCard(
+    openResultsOptions: OpenSearchResultsOptions,
+    onSetOpenResultsOptions: (OpenSearchResultsOptions) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SegmentedGroup(modifier = modifier) {
+        OpenSearchResultsInTile(
+            options = openResultsOptions,
+            onChange = onSetOpenResultsOptions,
+            index = 0,
+            count = 1,
+        )
+    }
+}
+
+/** Two choices: open results in the engine's app, and which browser otherwise. */
 @Composable
 private fun OpenSearchResultsInTile(
-    inAppBrowser: Boolean,
-    onSelect: (Boolean) -> Unit,
+    options: OpenSearchResultsOptions,
+    onChange: (OpenSearchResultsOptions) -> Unit,
     index: Int,
     count: Int,
 ) {
     SegmentedTile(index = index, count = count) {
         SegmentedTileContent {
             Text(
-                text = stringResource(R.string.settings_open_search_results_in_title),
+                text = stringResource(R.string.settings_open_search_results_use_app_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            ConnectedChoiceGroup(
+                options =
+                    listOf(
+                        ChoiceOption(true, stringResource(R.string.settings_open_search_results_use_app_when_installed)),
+                        ChoiceOption(false, stringResource(R.string.settings_open_search_results_use_app_never)),
+                    ),
+                selected = options.useApp,
+                onSelect = { onChange(options.copy(useApp = it)) },
+            )
+            Text(
+                // The browser is a fallback only while the app is used when installed.
+                text =
+                    stringResource(
+                        if (options.useApp) {
+                            R.string.settings_open_search_results_otherwise_title
+                        } else {
+                            R.string.settings_open_search_results_open_in_title
+                        },
+                    ),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -214,8 +247,8 @@ private fun OpenSearchResultsInTile(
                         ChoiceOption(true, stringResource(R.string.browser_in_app_name)),
                         ChoiceOption(false, stringResource(R.string.settings_search_engine_browser_default)),
                     ),
-                selected = inAppBrowser,
-                onSelect = onSelect,
+                selected = options.inAppBrowser,
+                onSelect = { onChange(options.copy(inAppBrowser = it)) },
             )
         }
     }

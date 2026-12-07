@@ -763,6 +763,7 @@
          ============================================================================ -->
 
     <string name="customize_search_engines">Zoekmachines aanpassen</string>
+    <string name="search_engine_open_alternate_action">In plaats daarvan openen in app of in-app browser</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Bos</string>
     <string name="settings_app_theme_monochrome">Standaard</string>
@@ -799,7 +800,6 @@
     <string name="settings_search_options_card_desc">App-suggesties, zoekgeschiedenis, enz.</string>
     <string name="settings_more_options_apps_card_desc">Meldingsstippen, app-vergrendeling, enz.</string>
     <string name="settings_more_options_search_card_desc">Zoektips, toetsenbord openen, enz.</string>
-    <string name="settings_search_engine_options_card_desc">Kies waar zoekresultaten worden geopend</string>
     <string name="settings_calendar_options_card_desc">Afspraken openen met, eerdere afspraken, enz.</string>
     <string name="settings_compact_layout_desc">Indeling zonder kaarten in Start en Zoeken zodat er meer inhoud op het scherm past</string>
     <string name="settings_cache_cleared_toast">Cache gewist. App-index wordt opnieuw opgebouwd…</string>
@@ -1082,10 +1082,14 @@ www.google.com/search?q={{query}}</string>
     <string name="dialog_alias_info_search_type_start_or_end">Typ deze alias aan het begin of einde van je zoekopdracht om het zoeken naar %1$s te starten.</string>
     <string name="dialog_alias_info_tool_start_or_end">Typ deze alias aan het begin of einde van je zoekopdracht om de %1$s-modus te openen.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias na zoekopdracht</string>
-    <string name="settings_search_engine_options_title">Zoekmachineopties</string>
     <string name="settings_search_options_title">Zoekopties</string>
-    <string name="settings_open_search_results_in_title">Zoekresultaten openen in</string>
     <string name="settings_search_results_in_app_browser_toggle">Zoekresultaten openen in in-app browser</string>
+    <string name="settings_open_search_results_use_app_title">Resultaten openen in de app van de zoekmachine</string>
+    <string name="settings_open_search_results_use_app_when_installed">Indien geïnstalleerd</string>
+    <string name="settings_open_search_results_use_app_never">Nooit</string>
+    <string name="settings_open_search_results_otherwise_title">Anders openen in</string>
+    <string name="settings_open_search_results_open_in_title">Resultaten openen in</string>
+    <string name="settings_search_results_use_app_toggle">Zoekresultaten openen in de app van de zoekmachine</string>
     <string name="settings_search_engine_browser_default">Standaardbrowser</string>
     <string name="settings_search_engine_browser_label">Openen in</string>
     <string name="settings_search_engine_display_compact_desc">Altijd zichtbaar boven het toetsenbord als een horizontale lijst</string>

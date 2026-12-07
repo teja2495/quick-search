@@ -754,6 +754,7 @@
      Settings - Main Navigation &amp; Appearance
      ============================================================================ -->
 <string name="customize_search_engines">Настройка поисковых систем</string>
+<string name="search_engine_open_alternate_action">Открыть в приложении или во встроенном браузере</string>
 <string name="settings_app_theme_aurora">Аврора</string>
 <string name="settings_app_theme_forest">Лес</string>
 <string name="settings_app_theme_monochrome">По умолчанию</string>
@@ -790,7 +791,6 @@
 <string name="settings_search_options_card_desc">Подсказки приложений, история поиска и т. д.</string>
 <string name="settings_more_options_apps_card_desc">Точки уведомлений, блокировка приложений и т. д.</string>
 <string name="settings_more_options_search_card_desc">Подсказки поиска, открытие клавиатуры и т. д.</string>
-<string name="settings_search_engine_options_card_desc">Выберите, где открывать результаты поиска</string>
 <string name="settings_calendar_options_card_desc">Чем открывать события, прошедшие события и т. д.</string>
 <string name="settings_compact_layout_desc">Макет без карточек на главном экране и в поиске, чтобы на экране помещалось больше контента</string>
 <string name="settings_cache_cleared_toast">Кэш очищен. Перестройка индекса приложений\u2026</string>
@@ -1072,10 +1072,14 @@
 <string name="dialog_alias_info_search_type_start_or_end">Введите этот алиас в начале или в конце запроса, чтобы запустить поиск по категории «%1$s».</string>
 <string name="dialog_alias_info_tool_start_or_end">Введите этот алиас в начале или в конце запроса, чтобы переключиться в режим «%1$s».</string>
 <string name="settings_search_engine_alias_suffix_title">Алиас после запроса</string>
-<string name="settings_search_engine_options_title">Параметры поисковых систем</string>
 <string name="settings_search_options_title">Параметры поиска</string>
-<string name="settings_open_search_results_in_title">Открывать результаты поиска в</string>
 <string name="settings_search_results_in_app_browser_toggle">Открывать результаты поиска во встроенном браузере</string>
+<string name="settings_open_search_results_use_app_title">Открывать результаты в приложении поисковика</string>
+<string name="settings_open_search_results_use_app_when_installed">Если установлено</string>
+<string name="settings_open_search_results_use_app_never">Никогда</string>
+<string name="settings_open_search_results_otherwise_title">Иначе открывать в</string>
+<string name="settings_open_search_results_open_in_title">Открывать результаты в</string>
+<string name="settings_search_results_use_app_toggle">Открывать результаты поиска в приложении поисковика</string>
 <string name="settings_search_engine_browser_default">Браузер по умолчанию</string>
 <string name="settings_search_engine_browser_label">Открыть в</string>
 <string name="settings_search_engine_display_compact_desc">Всегда отображаются над клавиатурой в виде горизонтального списка</string>

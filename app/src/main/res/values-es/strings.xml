@@ -730,6 +730,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">Personalizar motores de búsqueda</string>
+    <string name="search_engine_open_alternate_action">Abrir en la app o en el navegador integrado</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Bosque</string>
     <string name="settings_app_theme_monochrome">Predeterminado</string>
@@ -766,7 +767,6 @@
     <string name="settings_search_options_card_desc">Sugerencias de apps, historial de búsqueda, etc.</string>
     <string name="settings_more_options_apps_card_desc">Puntos de notificación, bloqueo de apps, etc.</string>
     <string name="settings_more_options_search_card_desc">Sugerencias de búsqueda, abrir teclado, etc.</string>
-    <string name="settings_search_engine_options_card_desc">Elige dónde se abren los resultados de búsqueda</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos con, eventos pasados, etc.</string>
     <string name="settings_compact_layout_desc">Diseño sin tarjetas en Inicio y Búsqueda para que quepa más contenido en la pantalla</string>
     <string name="settings_cache_cleared_toast">Caché borrada. Reconstruyendo el índice de la app\u2026</string>
@@ -1044,10 +1044,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">Escribe este alias al principio o al final de tu búsqueda para activar la búsqueda de %1$s.</string>
     <string name="dialog_alias_info_tool_start_or_end">Escribe este alias al principio o al final de tu búsqueda para entrar en el modo %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias tras la consulta</string>
-    <string name="settings_search_engine_options_title">Opciones del motor de búsqueda</string>
     <string name="settings_search_options_title">Opciones de búsqueda</string>
-    <string name="settings_open_search_results_in_title">Abrir resultados de búsqueda en</string>
     <string name="settings_search_results_in_app_browser_toggle">Abrir resultados de búsqueda en el navegador integrado</string>
+    <string name="settings_open_search_results_use_app_title">Abrir resultados en la app del buscador</string>
+    <string name="settings_open_search_results_use_app_when_installed">Si está instalada</string>
+    <string name="settings_open_search_results_use_app_never">Nunca</string>
+    <string name="settings_open_search_results_otherwise_title">Si no, abrir en</string>
+    <string name="settings_open_search_results_open_in_title">Abrir resultados en</string>
+    <string name="settings_search_results_use_app_toggle">Abrir resultados de búsqueda en la app del motor</string>
     <string name="settings_search_engine_browser_default">Navegador predeterminado</string>
     <string name="settings_search_engine_browser_label">Abrir en</string>
     <string name="settings_search_engine_display_compact_desc">Siempre visible sobre el teclado en forma de lista horizontal</string>

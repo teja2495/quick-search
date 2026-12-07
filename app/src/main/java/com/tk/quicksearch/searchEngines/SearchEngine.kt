@@ -22,6 +22,8 @@ enum class SearchEngine(
     val installOnly: Boolean = false,
     val defaultDisabledOnFirstRun: Boolean = false,
     val defaultDisableIfAppMissing: Boolean = false,
+    /** Opens its app when installed even with "Use the engine's app" set to Never, like [installOnly] engines. */
+    val alwaysOpensApp: Boolean = false,
     val iconColorPolicy: SearchEngineIconColorPolicy = SearchEngineIconColorPolicy.NONE,
     internal val nativeLaunch: ((Application, String) -> Unit)? = null,
 ) {
@@ -185,6 +187,7 @@ enum class SearchEngine(
         homeUrl = "https://photos.google.com/",
         appPackages = listOf(PackageConstants.GOOGLE_PHOTOS_PACKAGE_NAME),
         defaultDisabledOnFirstRun = true,
+        alwaysOpensApp = true,
         nativeLaunch = SearchEngineIntents::openGooglePhotos,
     ),
     AI_MODE(

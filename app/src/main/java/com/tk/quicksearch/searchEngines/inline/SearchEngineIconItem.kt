@@ -57,7 +57,7 @@ fun SearchEngineIconItem(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(engine, onSearchEngineLongPress)
+    val longPress = searchTargetLongPress(engine, query, onSearchEngineLongPress)
     val compactVisualIconSize = (iconSize - 2.dp).coerceAtLeast(18.dp)
     val isLightMode = !LocalAppIsDarkTheme.current
     val iconShadowModifier = if (isLightMode) {

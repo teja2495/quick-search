@@ -106,17 +106,6 @@ fun SettingsDetailRoute(
             remember {
                 mutableStateOf(userPreferences.isAssistantLaunchVoiceModeEnabled())
             }
-    var aiSearchSetupExpanded by
-            remember(detailType) {
-                mutableStateOf(
-                        if (detailType == SettingsDetailType.SEARCH_ENGINES) {
-                            // Search Engine Options card; remembers its collapse state.
-                            userPreferences.isAiSearchSetupExpanded()
-                        } else {
-                            true
-                        },
-                )
-            }
     var disabledSearchEnginesExpanded by
             remember(detailType) {
                 mutableStateOf(
@@ -343,13 +332,6 @@ fun SettingsDetailRoute(
                             ),
             )
 
-    val onToggleAiSearchSetupExpanded = {
-        val newExpanded = !aiSearchSetupExpanded
-        aiSearchSetupExpanded = newExpanded
-        if (detailType == SettingsDetailType.SEARCH_ENGINES) {
-            userPreferences.setAiSearchSetupExpanded(newExpanded)
-        }
-    }
     val onToggleDisabledSearchEnginesExpanded = {
         val newExpanded = !disabledSearchEnginesExpanded
         disabledSearchEnginesExpanded = newExpanded
@@ -409,8 +391,6 @@ fun SettingsDetailRoute(
                 hasUsagePermission = uiState.hasUsagePermission,
                 isDefaultAssistant = isDefaultAssistant,
                 assistantLaunchVoiceModeEnabled = assistantLaunchVoiceModeEnabled,
-                aiSearchSetupExpanded = aiSearchSetupExpanded,
-                onToggleAiSearchSetupExpanded = onToggleAiSearchSetupExpanded,
                 disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                 onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
                 onNavigateToDetail = onNavigateToDetail,

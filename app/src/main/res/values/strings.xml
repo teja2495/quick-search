@@ -759,6 +759,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">Customize Search Engines</string>
+    <string name="search_engine_open_alternate_action">Open in app or In-App Browser instead</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Forest</string>
     <string name="settings_app_theme_monochrome">Default</string>
@@ -795,7 +796,6 @@
     <string name="settings_search_options_card_desc">App suggestions, search history, etc.</string>
     <string name="settings_more_options_apps_card_desc">Notification dots, app lock, etc.</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
-    <string name="settings_search_engine_options_card_desc">Choose where search results open</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
     <string name="settings_cache_cleared_toast">Cache cleared. Rebuilding app index\u2026</string>
@@ -1089,10 +1089,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">Type this alias at the start or end of your query to trigger the %1$s search.</string>
     <string name="dialog_alias_info_tool_start_or_end">Type this alias at the start or end of your query to enter into %1$s mode.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias after Query</string>
-    <string name="settings_search_engine_options_title">Search Engine Options</string>
     <string name="settings_search_options_title">Search Options</string>
-    <string name="settings_open_search_results_in_title">Open search results in</string>
     <string name="settings_search_results_in_app_browser_toggle">Open Search Results in In-App Browser</string>
+    <string name="settings_open_search_results_use_app_title">Open results in search engine app</string>
+    <string name="settings_open_search_results_use_app_when_installed">When installed</string>
+    <string name="settings_open_search_results_use_app_never">Never</string>
+    <string name="settings_open_search_results_otherwise_title">Otherwise open in</string>
+    <string name="settings_open_search_results_open_in_title">Open results in</string>
+    <string name="settings_search_results_use_app_toggle">Open Search Results in the Engine\'s App</string>
     <string name="settings_search_engine_browser_default">Default Browser</string>
     <string name="settings_search_engine_browser_label">Open in</string>
     <string name="settings_search_engine_display_compact_desc">Always visible above the keyboard as a horizontal list</string>

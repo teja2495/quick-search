@@ -144,7 +144,7 @@ private fun EvenlySpacedEngineItem(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(engine, onSearchEngineLongPress)
+    val longPress = searchTargetLongPress(engine, query, onSearchEngineLongPress)
     val highlightBackgroundColor = AppColors.InlineEngineHighlightBackground
     val highlightBorderColor = AppColors.InlineEngineHighlightBorder
     Row(

@@ -730,6 +730,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">Προσαρμογή μηχανών αναζήτησης</string>
+    <string name="search_engine_open_alternate_action">Άνοιγμα στην εφαρμογή ή στο ενσωματωμένο πρόγραμμα περιήγησης</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Forest</string>
     <string name="settings_app_theme_monochrome">Προεπιλογή</string>
@@ -766,7 +767,6 @@
     <string name="settings_search_options_card_desc">Προτάσεις εφαρμογών, ιστορικό αναζήτησης κ.λπ.</string>
     <string name="settings_more_options_apps_card_desc">Κουκκίδες ειδοποιήσεων, κλείδωμα εφαρμογών κ.λπ.</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
-    <string name="settings_search_engine_options_card_desc">Επιλέξτε πού ανοίγουν τα αποτελέσματα αναζήτησης</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
     <string name="settings_cache_cleared_toast">Η προσωρινή μνήμη εκκαθαρίστηκε. Ανακατασκευή ευρετηρίου εφαρμογών\u2026</string>
@@ -1044,10 +1044,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή ή στο τέλος του ερωτήματός σας για να ενεργοποιήσετε την αναζήτηση %1$s.</string>
     <string name="dialog_alias_info_tool_start_or_end">Πληκτρολογήστε αυτή τη συντομογραφία στην αρχή ή στο τέλος του ερωτήματός σας για να εισέλθετε στη λειτουργία %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Συντομογραφία μετά το ερώτημα</string>
-    <string name="settings_search_engine_options_title">Επιλογές μηχανής αναζήτησης</string>
     <string name="settings_search_options_title">Επιλογές αναζήτησης</string>
-    <string name="settings_open_search_results_in_title">Άνοιγμα αποτελεσμάτων αναζήτησης σε</string>
     <string name="settings_search_results_in_app_browser_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στο ενσωματωμένο πρόγραμμα περιήγησης</string>
+    <string name="settings_open_search_results_use_app_title">Άνοιγμα αποτελεσμάτων στην εφαρμογή της μηχανής αναζήτησης</string>
+    <string name="settings_open_search_results_use_app_when_installed">Όταν είναι εγκατεστημένη</string>
+    <string name="settings_open_search_results_use_app_never">Ποτέ</string>
+    <string name="settings_open_search_results_otherwise_title">Διαφορετικά άνοιγμα σε</string>
+    <string name="settings_open_search_results_open_in_title">Άνοιγμα αποτελεσμάτων σε</string>
+    <string name="settings_search_results_use_app_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στην εφαρμογή της μηχανής</string>
     <string name="settings_search_engine_browser_default">Προεπιλεγμένο πρόγραμμα περιήγησης</string>
     <string name="settings_search_engine_browser_label">Άνοιγμα σε</string>
     <string name="settings_search_engine_display_compact_desc">Πάντα ορατό πάνω από το πληκτρολόγιο ως οριζόντια λίστα</string>

@@ -292,7 +292,7 @@ private fun SearchEngineContent(
 ) {
     val view = LocalView.current
     val singleEngine = enabledEngines.singleOrNull()
-    val singleEngineLongPress = searchTargetLongPress(singleEngine, onSearchEngineLongPress)
+    val singleEngineLongPress = searchTargetLongPress(singleEngine, { query }, onSearchEngineLongPress)
     Row(
         modifier =
             Modifier

@@ -729,6 +729,7 @@
      Settings - Main Navigation &amp; Appearance
      ============================================================================ -->
 <string name="customize_search_engines">Arama motorlarını özelleştir</string>
+<string name="search_engine_open_alternate_action">Bunun yerine uygulamada veya uygulama içi tarayıcıda aç</string>
 <string name="settings_app_theme_aurora">Aurora</string>
 <string name="settings_app_theme_forest">Orman</string>
 <string name="settings_app_theme_monochrome">Varsayılan</string>
@@ -765,7 +766,6 @@
 <string name="settings_search_options_card_desc">Uygulama önerileri, arama geçmişi vb.</string>
 <string name="settings_more_options_apps_card_desc">Bildirim noktaları, uygulama kilidi vb.</string>
 <string name="settings_more_options_search_card_desc">Arama ipuçları, klavyeyi açma vb.</string>
-<string name="settings_search_engine_options_card_desc">Arama sonuçlarının nerede açılacağını seç</string>
 <string name="settings_calendar_options_card_desc">Etkinlikleri şununla aç, geçmiş etkinlikler vb.</string>
 <string name="settings_compact_layout_desc">Ekrana daha fazla içerik sığması için Ana ekran ve Aramada kartsız düzen</string>
 <string name="settings_cache_cleared_toast">Önbellek temizlendi. Uygulama dizini yeniden oluşturuluyor\u2026</string>
@@ -1043,10 +1043,14 @@
 <string name="dialog_alias_info_search_type_start_or_end">%1$s aramasını tetiklemek için bu kısaltmayı sorgunuzun başına veya sonuna yazın.</string>
 <string name="dialog_alias_info_tool_start_or_end">%1$s moduna geçmek için bu kısaltmayı sorgunuzun başına veya sonuna yazın.</string>
 <string name="settings_search_engine_alias_suffix_title">Sorgudan sonra kısaltma</string>
-<string name="settings_search_engine_options_title">Arama Motoru Seçenekleri</string>
 <string name="settings_search_options_title">Arama Seçenekleri</string>
-<string name="settings_open_search_results_in_title">Arama sonuçlarını şurada aç</string>
 <string name="settings_search_results_in_app_browser_toggle">Arama sonuçlarını uygulama içi tarayıcıda aç</string>
+<string name="settings_open_search_results_use_app_title">Sonuçları arama motoru uygulamasında aç</string>
+<string name="settings_open_search_results_use_app_when_installed">Yüklüyse</string>
+<string name="settings_open_search_results_use_app_never">Asla</string>
+<string name="settings_open_search_results_otherwise_title">Aksi halde şurada aç</string>
+<string name="settings_open_search_results_open_in_title">Sonuçları şurada aç</string>
+<string name="settings_search_results_use_app_toggle">Arama sonuçlarını motorun uygulamasında aç</string>
 <string name="settings_search_engine_browser_default">Varsayılan tarayıcı</string>
 <string name="settings_search_engine_browser_label">Şurada aç:</string>
 <string name="settings_search_engine_display_compact_desc">Klavyenin üzerinde yatay bir liste olarak her zaman görünür</string>

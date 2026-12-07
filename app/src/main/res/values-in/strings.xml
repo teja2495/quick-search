@@ -733,6 +733,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">Sesuaikan Mesin Pencari</string>
+    <string name="search_engine_open_alternate_action">Buka di aplikasi atau Browser Dalam Aplikasi</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Forest</string>
     <string name="settings_app_theme_monochrome">Default</string>
@@ -769,7 +770,6 @@
     <string name="settings_search_options_card_desc">Saran aplikasi, riwayat pencarian, dll.</string>
     <string name="settings_more_options_apps_card_desc">Titik notifikasi, kunci aplikasi, dll.</string>
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
-    <string name="settings_search_engine_options_card_desc">Pilih tempat hasil pencarian dibuka</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
     <string name="settings_cache_cleared_toast">Cache dihapus. Membuat ulang indeks aplikasi…</string>
@@ -1045,10 +1045,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">Ketik alias ini di awal atau akhir kueri untuk memicu pencarian %1$s.</string>
     <string name="dialog_alias_info_tool_start_or_end">Ketik alias ini di awal atau akhir kueri untuk masuk ke mode %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">Alias Setelah Kueri</string>
-    <string name="settings_search_engine_options_title">Opsi Mesin Pencari</string>
     <string name="settings_search_options_title">Opsi Pencarian</string>
-    <string name="settings_open_search_results_in_title">Buka hasil pencarian di</string>
     <string name="settings_search_results_in_app_browser_toggle">Buka hasil pencarian di Browser Dalam Aplikasi</string>
+    <string name="settings_open_search_results_use_app_title">Buka hasil di aplikasi mesin pencari</string>
+    <string name="settings_open_search_results_use_app_when_installed">Jika terpasang</string>
+    <string name="settings_open_search_results_use_app_never">Tidak pernah</string>
+    <string name="settings_open_search_results_otherwise_title">Jika tidak, buka di</string>
+    <string name="settings_open_search_results_open_in_title">Buka hasil di</string>
+    <string name="settings_search_results_use_app_toggle">Buka hasil pencarian di aplikasi mesin</string>
     <string name="settings_search_engine_browser_default">Browser Default</string>
     <string name="settings_search_engine_browser_label">Buka di</string>
     <string name="settings_search_engine_display_compact_desc">Selalu terlihat di atas keyboard sebagai daftar horizontal</string>

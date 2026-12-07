@@ -51,6 +51,15 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("search engine", "browser", "default browser", "custom tab", "open links"),
         ),
     ),
+    SEARCH_RESULTS_USE_APP(
+        BooleanSetting(
+            preferenceKey = "search_results_use_app",
+            defaultValue = true,
+            searchId = "app_toggle_search_results_use_app",
+            titleRes = R.string.settings_search_results_use_app_toggle,
+            keywords = listOf("search engine", "app", "app links", "browser", "open links"),
+        ),
+    ),
     OPEN_KEYBOARD_BUTTON(
         BooleanSetting(
             preferenceKey = "open_keyboard_button_enabled",

@@ -17,11 +17,16 @@ import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
 import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
 import com.tk.quicksearch.searchEngines.buildSearchUrl
 import com.tk.quicksearch.searchEngines.getDisplayNameResId
+import com.tk.quicksearch.searchEngines.resolveDefaultBrowserPackage
 import java.util.Locale
 
 /** Search and URL opening intents. */
 internal object SearchIntents {
-    /** Opens a search URL with the specified search engine. */
+    /**
+     * Opens a search with [searchEngine]: in the engine's app when "Use the engine's app" allows it and
+     * the app is installed, otherwise in the selected browser (In-App or default). Install-only engines
+     * (Spotify, Waze, …) and [SearchEngine.alwaysOpensApp] engines use their app either way.
+     */
     fun openSearchUrl(
         context: Application,
         query: String,
@@ -29,17 +34,18 @@ internal object SearchIntents {
         amazonDomain: String? = null,
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
-        searchEngine.nativeLaunch?.let { handler ->
-            handler(context, query)
+        val allowApp = allowsApp(context, searchEngine)
+        val nativeLaunch = searchEngine.nativeLaunch
+        if (allowApp && nativeLaunch != null && isEngineAppInstalled(context, searchEngine)) {
+            nativeLaunch(context, query)
             return
         }
 
         val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
 
-        if (isWebUrl(searchUrl) && prefersInAppBrowser(context)) {
-            // Prefer the engine's own app when it handles this link; otherwise stay in an in-app browser tab.
-            if (tryOpenInNativeApp(context, searchUrl)) return
-            openUrlInCustomTabsOrFallback(context, searchUrl, onShowToast)
+        if (isWebUrl(searchUrl)) {
+            if (allowApp && tryOpenInNativeApp(context, searchUrl)) return
+            openInSelectedBrowser(context, searchUrl, onShowToast)
             return
         }
 
@@ -54,6 +60,61 @@ internal object SearchIntents {
                 context.getString(searchEngine.getDisplayNameResId()),
             )
         }
+    }
+
+    /**
+     * Long press on a search engine: the opposite of [openSearchUrl]. A tap that opens the engine's app
+     * opens the selected browser instead, and a tap that opens a browser opens the engine's app instead.
+     * With no app to open, does what a tap does.
+     */
+    fun openSearchUrlAlternate(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        amazonDomain: String? = null,
+        onShowToast: ((Int, String?) -> Unit)? = null,
+    ) {
+        val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
+        if (!isWebUrl(searchUrl)) {
+            openSearchUrl(context, query, searchEngine, amazonDomain, onShowToast)
+            return
+        }
+        val nativeLaunch = searchEngine.nativeLaunch?.takeIf { isEngineAppInstalled(context, searchEngine) }
+        val tapOpensApp =
+            allowsApp(context, searchEngine) && (nativeLaunch != null || hasNativeAppForUrl(context, searchUrl))
+        if (tapOpensApp) {
+            openInSelectedBrowser(context, searchUrl, onShowToast)
+            return
+        }
+        if (nativeLaunch != null) {
+            nativeLaunch(context, query)
+            return
+        }
+        if (tryOpenInNativeApp(context, searchUrl)) return
+        openInSelectedBrowser(context, searchUrl, onShowToast)
+    }
+
+    /** Long press on a custom search engine; see [openSearchUrlAlternate]. */
+    fun openCustomSearchUrlAlternate(
+        context: Application,
+        query: String,
+        urlTemplate: String,
+        browserPackage: String? = null,
+        onShowToast: ((Int, String?) -> Unit)? = null,
+    ) {
+        val rawUrl = buildCustomSearchUrl(query, urlTemplate)
+        val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
+        if (!isWebUrl(url)) {
+            openCustomSearchUrl(context, query, urlTemplate, browserPackage, onShowToast)
+            return
+        }
+        val tapOpensApp = browserPackage.isNullOrBlank() && useApps(context) && hasNativeAppForUrl(context, url)
+        if (tapOpensApp) {
+            openInSelectedBrowser(context, url, onShowToast)
+            return
+        }
+        if (tryOpenInNativeApp(context, url)) return
+        openCustomSearchUrl(context, query, urlTemplate, browserPackage, onShowToast)
     }
 
     fun openBrowserSearch(
@@ -170,9 +231,9 @@ internal object SearchIntents {
             return
         }
         val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
-        if (isWebUrl(url) && prefersInAppBrowser(context)) {
-            if (tryOpenInNativeApp(context, url)) return
-            openUrlInCustomTabsOrFallback(context, url, onShowToast)
+        if (isWebUrl(url)) {
+            if (useApps(context) && tryOpenInNativeApp(context, url)) return
+            openInSelectedBrowser(context, url, onShowToast)
             return
         }
         val intent =
@@ -196,9 +257,62 @@ internal object SearchIntents {
         }
     }
 
-    /** "Open search results in": In-App Browser (default) or the default browser. */
-    private fun prefersInAppBrowser(context: Application): Boolean {
-        val setting = BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting
+    /** "Use the engine's app": When installed (default) or Never. */
+    private fun useApps(context: Application): Boolean =
+        readBooleanSetting(context, BooleanSettings.SEARCH_RESULTS_USE_APP)
+
+    private fun allowsApp(
+        context: Application,
+        searchEngine: SearchEngine,
+    ): Boolean = searchEngine.installOnly || searchEngine.alwaysOpensApp || useApps(context)
+
+    /** "Browser": In-App (default) or the default browser. */
+    private fun prefersInAppBrowser(context: Application): Boolean =
+        readBooleanSetting(context, BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER)
+
+    private fun isEngineAppInstalled(
+        context: Application,
+        searchEngine: SearchEngine,
+    ): Boolean = searchEngine.appPackages.any { isAppInstalled(context, it) }
+
+    /**
+     * Opens [url] in the browser picked under "Browser". The default browser is targeted directly, so a
+     * link an app claims (YouTube, Reddit) still opens in the browser.
+     */
+    private fun openInSelectedBrowser(
+        context: Application,
+        url: String,
+        onShowToast: ((Int, String?) -> Unit)?,
+    ) {
+        if (prefersInAppBrowser(context)) {
+            openUrlInCustomTabsOrFallback(context, url, onShowToast)
+            return
+        }
+        // "android" is the system chooser: no default browser is set.
+        val browserPackage = resolveDefaultBrowserPackage(context)?.takeUnless { it == "android" }
+        if (browserPackage != null) {
+            val browserIntent =
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    setPackage(browserPackage)
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            if (tryStartIntent(context, browserIntent)) return
+        }
+        val fallback =
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addCategory(Intent.CATEGORY_BROWSABLE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        if (tryStartIntent(context, fallback)) return
+        onShowToast?.invoke(R.string.common_error_unable_to_open, inferDisplayLabelFromUrl(url))
+    }
+
+    private fun readBooleanSetting(
+        context: Application,
+        definition: BooleanSettings,
+    ): Boolean {
+        val setting = definition.setting
         return context
             .getSharedPreferences(BasePreferences.PREFS_NAME, Context.MODE_PRIVATE)
             .getBoolean(setting.preferenceKey, setting.defaultValue)
@@ -207,6 +321,30 @@ internal object SearchIntents {
     private fun isWebUrl(url: String): Boolean {
         val scheme = Uri.parse(url).scheme?.lowercase(Locale.ROOT)
         return scheme == "http" || scheme == "https"
+    }
+
+    private fun isAppInstalled(
+        context: Application,
+        packageName: String,
+    ): Boolean = context.packageManager.getLaunchIntentForPackage(packageName) != null
+
+    /** Whether a non-browser app (an app deep link) handles [url], without opening it. */
+    private fun hasNativeAppForUrl(
+        context: Application,
+        url: String,
+    ): Boolean {
+        val packageManager = context.packageManager
+        return runCatching {
+            val browserPackages =
+                packageManager
+                    .queryIntentActivities(
+                        Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE),
+                        0,
+                    ).mapTo(HashSet()) { it.activityInfo.packageName }
+            packageManager
+                .queryIntentActivities(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE), 0)
+                .any { it.activityInfo.packageName !in browserPackages }
+        }.getOrDefault(false)
     }
 
     /**

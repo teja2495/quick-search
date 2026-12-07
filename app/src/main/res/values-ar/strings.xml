@@ -779,6 +779,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">تخصيص محركات البحث</string>
+    <string name="search_engine_open_alternate_action">الفتح في التطبيق أو المتصفح المدمج بدلاً من ذلك</string>
     <string name="settings_app_theme_aurora">Aurora</string>
     <string name="settings_app_theme_forest">Forest</string>
     <string name="settings_app_theme_monochrome">الافتراضي</string>
@@ -815,7 +816,6 @@
     <string name="settings_search_options_card_desc">اقتراحات التطبيقات، سجل البحث، إلخ.</string>
     <string name="settings_more_options_apps_card_desc">نقاط الإشعارات، قفل التطبيقات، إلخ.</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
-    <string name="settings_search_engine_options_card_desc">اختر مكان فتح نتائج البحث</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
     <string name="settings_cache_cleared_toast">تم مسح ذاكرة التخزين المؤقت. إعادة إنشاء فهرس التطبيق\u2026</string>
@@ -1101,10 +1101,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">اكتب هذا الاسم المستعار في بداية البحث أو نهايته لتشغيل البحث في %1$s.</string>
     <string name="dialog_alias_info_tool_start_or_end">اكتب هذا الاسم المستعار في بداية البحث أو نهايته للدخول في وضع %1$s.</string>
     <string name="settings_search_engine_alias_suffix_title">الاسم المستعار بعد عبارة البحث</string>
-    <string name="settings_search_engine_options_title">خيارات محرك البحث</string>
     <string name="settings_search_options_title">خيارات البحث</string>
-    <string name="settings_open_search_results_in_title">فتح نتائج البحث في</string>
     <string name="settings_search_results_in_app_browser_toggle">فتح نتائج البحث في المتصفح المدمج</string>
+    <string name="settings_open_search_results_use_app_title">فتح النتائج في تطبيق محرك البحث</string>
+    <string name="settings_open_search_results_use_app_when_installed">عند التثبيت</string>
+    <string name="settings_open_search_results_use_app_never">أبدًا</string>
+    <string name="settings_open_search_results_otherwise_title">وإلا فافتح في</string>
+    <string name="settings_open_search_results_open_in_title">فتح النتائج في</string>
+    <string name="settings_search_results_use_app_toggle">فتح نتائج البحث في تطبيق المحرك</string>
     <string name="settings_search_engine_browser_default">المتصفح الافتراضي</string>
     <string name="settings_search_engine_browser_label">الفتح بواسطة</string>
     <string name="settings_search_engine_display_compact_desc">تظهر دائماً كقائمة أفقية فوق لوحة المفاتيح مباشرةً</string>

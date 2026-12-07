@@ -730,6 +730,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">శోధన ఇంజిన్‌లను అనుకూలీకరించండి</string>
+    <string name="search_engine_open_alternate_action">బదులుగా యాప్‌లో లేదా ఇన్-యాప్ బ్రౌజర్‌లో తెరవండి</string>
     <string name="settings_app_theme_aurora">అరోరా</string>
     <string name="settings_app_theme_forest">ఫారెస్ట్</string>
     <string name="settings_app_theme_monochrome">డిఫాల్ట్</string>
@@ -766,7 +767,6 @@
     <string name="settings_search_options_card_desc">యాప్ సూచనలు, సెర్చ్ చరిత్ర మొదలైనవి</string>
     <string name="settings_more_options_apps_card_desc">నోటిఫికేషన్ చుక్కలు, యాప్ లాక్ మొదలైనవి</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
-    <string name="settings_search_engine_options_card_desc">శోధన ఫలితాలు ఎక్కడ తెరవాలో ఎంచుకోండి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
     <string name="settings_cache_cleared_toast">కాష్ క్లియర్ చేయబడింది. యాప్ ఇండెక్స్ పునర్నిర్మించబడుతోంది\u2026</string>
@@ -1044,10 +1044,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">%1$s శోధనను ప్రారంభించడానికి మీ ప్రశ్న ప్రారంభంలో లేదా ముగింపులో ఈ అలియాస్ టైప్ చేయండి.</string>
     <string name="dialog_alias_info_tool_start_or_end">%1$s మోడ్‌లోకి ప్రవేశించడానికి మీ ప్రశ్న ప్రారంభంలో లేదా ముగింపులో ఈ అలియాస్ టైప్ చేయండి.</string>
     <string name="settings_search_engine_alias_suffix_title">ప్రశ్న తర్వాత అలియాస్</string>
-    <string name="settings_search_engine_options_title">శోధన ఇంజిన్ ఎంపికలు</string>
     <string name="settings_search_options_title">శోధన ఎంపికలు</string>
-    <string name="settings_open_search_results_in_title">శోధన ఫలితాలను దీనిలో తెరవండి</string>
     <string name="settings_search_results_in_app_browser_toggle">శోధన ఫలితాలను ఇన్-యాప్ బ్రౌజర్‌లో తెరవండి</string>
+    <string name="settings_open_search_results_use_app_title">ఫలితాలను సెర్చ్ ఇంజిన్ యాప్‌లో తెరవండి</string>
+    <string name="settings_open_search_results_use_app_when_installed">ఇన్‌స్టాల్ అయితే</string>
+    <string name="settings_open_search_results_use_app_never">ఎప్పుడూ వద్దు</string>
+    <string name="settings_open_search_results_otherwise_title">లేకపోతే ఇందులో తెరవండి</string>
+    <string name="settings_open_search_results_open_in_title">ఫలితాలను ఇందులో తెరవండి</string>
+    <string name="settings_search_results_use_app_toggle">శోధన ఫలితాలను ఇంజిన్ యాప్‌లో తెరవండి</string>
     <string name="settings_search_engine_browser_default">డిఫాల్ట్ బ్రౌజర్</string>
     <string name="settings_search_engine_browser_label">ఇందులో తెరువు</string>
     <string name="settings_search_engine_display_compact_desc">కీబోర్డ్ పైన ఎల్లప్పుడూ క్షితిజ సమాంతర (Horizontal) జాబితాగా కనిపిస్తుంది</string>

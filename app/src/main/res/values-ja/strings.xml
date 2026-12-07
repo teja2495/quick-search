@@ -736,6 +736,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">検索エンジンのカスタマイズ</string>
+    <string name="search_engine_open_alternate_action">アプリまたはアプリ内ブラウザで開く</string>
     <string name="settings_app_theme_aurora">オーロラ</string>
     <string name="settings_app_theme_forest">フォレスト</string>
     <string name="settings_app_theme_monochrome">デフォルト</string>
@@ -772,7 +773,6 @@
     <string name="settings_search_options_card_desc">アプリの候補、検索履歴など</string>
     <string name="settings_more_options_apps_card_desc">通知ドット、アプリロックなど</string>
     <string name="settings_more_options_search_card_desc">検索ヒント、キーボードを開くなど</string>
-    <string name="settings_search_engine_options_card_desc">検索結果を開く場所を選択</string>
     <string name="settings_calendar_options_card_desc">予定を開くアプリ、過去の予定など</string>
     <string name="settings_compact_layout_desc">ホームと検索をカードなしのレイアウトにして、画面により多くの内容を表示します</string>
     <string name="settings_cache_cleared_toast">キャッシュを消去しました。アプリインデックスを再構築中…</string>
@@ -1051,10 +1051,14 @@ www.google.com/search?q={{query}}</string>
     <string name="dialog_alias_info_search_type_start_or_end">検索キーワードの先頭または末尾にこのエイリアスを入力すると、%1$sの検索を起動できます。</string>
     <string name="dialog_alias_info_tool_start_or_end">検索キーワードの先頭または末尾にこのエイリアスを入力すると、%1$sモードに入ります。</string>
     <string name="settings_search_engine_alias_suffix_title">クエリの後にエイリアス</string>
-    <string name="settings_search_engine_options_title">検索エンジンのオプション</string>
     <string name="settings_search_options_title">検索オプション</string>
-    <string name="settings_open_search_results_in_title">検索結果を開く場所</string>
     <string name="settings_search_results_in_app_browser_toggle">検索結果をアプリ内ブラウザで開く</string>
+    <string name="settings_open_search_results_use_app_title">結果を検索エンジンのアプリで開く</string>
+    <string name="settings_open_search_results_use_app_when_installed">インストール時</string>
+    <string name="settings_open_search_results_use_app_never">使用しない</string>
+    <string name="settings_open_search_results_otherwise_title">それ以外の場合に開く場所</string>
+    <string name="settings_open_search_results_open_in_title">結果を開く場所</string>
+    <string name="settings_search_results_use_app_toggle">検索結果を検索エンジンのアプリで開く</string>
     <string name="settings_search_engine_browser_default">デフォルトのブラウザ</string>
     <string name="settings_search_engine_browser_label">開くアプリ</string>
     <string name="settings_search_engine_display_compact_desc">キーボードの上に水平リストとして常に表示</string>

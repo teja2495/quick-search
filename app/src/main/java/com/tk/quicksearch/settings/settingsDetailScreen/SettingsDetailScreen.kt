@@ -57,6 +57,8 @@ import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicenseEntry
 import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicensesList
 import com.tk.quicksearch.settings.aboutSettings.downloadAndShareFeatures
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngines
+import com.tk.quicksearch.settings.searchEngineSettings.openSearchResultsOptions
+import com.tk.quicksearch.settings.searchEngineSettings.setOpenSearchResultsOptions
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenCallbacks
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.SettingsScreenBackground
@@ -80,8 +82,6 @@ internal fun SettingsDetailLevel1Screen(
     hasUsagePermission: Boolean,
     isDefaultAssistant: Boolean,
     assistantLaunchVoiceModeEnabled: Boolean,
-    aiSearchSetupExpanded: Boolean = true,
-    onToggleAiSearchSetupExpanded: (() -> Unit)? = null,
     disabledSearchEnginesExpanded: Boolean = true,
     onToggleDisabledSearchEnginesExpanded: (() -> Unit)? = null,
     onNavigateToDetail: (SettingsDetailType) -> Unit = {},
@@ -230,18 +230,9 @@ internal fun SettingsDetailLevel1Screen(
                                 uiState.isAppSettingToggleEnabled(
                                     com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD,
                                 ),
-                            openResultsInAppBrowser =
-                                com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting
-                                    .valueIn(state.booleanSettings),
-                            optionsExpanded = aiSearchSetupExpanded,
-                            onOptionsExpandedChange = { onToggleAiSearchSetupExpanded?.invoke() },
-                            onSetOpenResultsInAppBrowser = { inAppBrowser ->
-                                callbacks.onApplySettingsCommand(
-                                    SettingsCommand.SetBoolean(
-                                        com.tk.quicksearch.search.appSettings.BooleanSettings.SEARCH_RESULTS_IN_APP_BROWSER.setting,
-                                        inAppBrowser,
-                                    ),
-                                )
+                            openResultsOptions = openSearchResultsOptions(state.booleanSettings),
+                            onSetOpenResultsOptions = { options ->
+                                setOpenSearchResultsOptions(options, callbacks.onApplySettingsCommand)
                             },
                         )
                     }

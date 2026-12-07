@@ -99,6 +99,7 @@ fun NoResultsSearchEngineCards(
                     }
                 SearchTargetCard(
                     target = engine,
+                    query = { currentQuery.value },
                     actionLabelResId = actionLabelResId,
                     onClick = onEngineClick,
                     onLongClick = onSearchEngineLongPress,
@@ -139,7 +140,7 @@ fun SearchEngineCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(target, onLongClick)
+    val longPress = searchTargetLongPress(target, { query }, onLongClick)
     val targetName = target.getDisplayName()
     val actionLabelResId =
         if (isLikelyWebUrl(query)) {
@@ -219,6 +220,7 @@ fun SearchEngineCard(
 @Composable
 private fun SearchTargetCard(
     target: SearchTarget,
+    query: () -> String,
     actionLabelResId: Int,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
@@ -229,7 +231,7 @@ private fun SearchTargetCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(target, onLongClick)
+    val longPress = searchTargetLongPress(target, query, onLongClick)
     SearchResultCard(
         modifier =
             modifier

@@ -58,6 +58,12 @@ internal interface SearchViewModelNavigationApi {
         addToSearchHistory: Boolean = true,
     ) = navigationApiDelegate.openSearchTarget(query, target, addToSearchHistory)
 
+    /** Long press on a search engine: opens it the opposite way (app ↔ In-App Browser). */
+    fun openSearchTargetAlternate(
+        query: String,
+        target: SearchTarget,
+    ) = navigationApiDelegate.openSearchTarget(query, target, addToSearchHistory = true, alternate = true)
+
     fun searchIconPacks() = navigationApiDelegate.searchIconPacks()
 
     fun openFile(deviceFile: DeviceFile) = navigationApiDelegate.openFile(deviceFile)
@@ -139,8 +145,8 @@ class SearchViewModelNavigationApiDelegate internal constructor(
         navigationHandler().openSearchUrl(query, searchEngine, addToSearchHistory)
     }
 
-    fun openSearchTarget(query: String, target: SearchTarget, addToSearchHistory: Boolean) {
-        navigationHandler().openSearchTarget(query, target, addToSearchHistory)
+    fun openSearchTarget(query: String, target: SearchTarget, addToSearchHistory: Boolean, alternate: Boolean = false) {
+        navigationHandler().openSearchTarget(query, target, addToSearchHistory, alternate)
     }
 
     fun searchIconPacks() = navigationHandler().searchIconPacks()

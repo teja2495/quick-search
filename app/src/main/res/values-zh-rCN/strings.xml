@@ -718,6 +718,7 @@
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
     <string name="customize_search_engines">自定义搜索引擎</string>
+    <string name="search_engine_open_alternate_action">改为在应用或内置浏览器中打开</string>
     <string name="settings_app_theme_aurora">极光</string>
     <string name="settings_app_theme_forest">森林</string>
     <string name="settings_app_theme_monochrome">默认</string>
@@ -754,7 +755,6 @@
     <string name="settings_search_options_card_desc">应用建议、搜索历史等</string>
     <string name="settings_more_options_apps_card_desc">通知圆点、应用锁等</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
-    <string name="settings_search_engine_options_card_desc">选择搜索结果的打开方式</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>
     <string name="settings_cache_cleared_toast">缓存已清除。正在重新构建应用索引\u2026</string>
@@ -1030,10 +1030,14 @@
     <string name="dialog_alias_info_search_type_start_or_end">在查询内容的开头或末尾输入此别名，即可触发 %1$s 搜索。</string>
     <string name="dialog_alias_info_tool_start_or_end">在查询内容的开头或末尾输入此别名，即可进入 %1$s 模式。</string>
     <string name="settings_search_engine_alias_suffix_title">查询后别名</string>
-    <string name="settings_search_engine_options_title">搜索引擎选项</string>
     <string name="settings_search_options_title">搜索选项</string>
-    <string name="settings_open_search_results_in_title">搜索结果打开方式</string>
     <string name="settings_search_results_in_app_browser_toggle">在内置浏览器中打开搜索结果</string>
+    <string name="settings_open_search_results_use_app_title">在搜索引擎应用中打开结果</string>
+    <string name="settings_open_search_results_use_app_when_installed">已安装时</string>
+    <string name="settings_open_search_results_use_app_never">从不</string>
+    <string name="settings_open_search_results_otherwise_title">否则在以下位置打开</string>
+    <string name="settings_open_search_results_open_in_title">在以下位置打开结果</string>
+    <string name="settings_search_results_use_app_toggle">在搜索引擎的应用中打开搜索结果</string>
     <string name="settings_search_engine_browser_default">系统默认浏览器</string>
     <string name="settings_search_engine_browser_label">打开于</string>
     <string name="settings_search_engine_display_compact_desc">始终在键盘上方以水平列表的形式可见展示</string>

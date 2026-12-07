@@ -730,6 +730,7 @@
      Settings - Main Navigation &amp; Appearance
      ============================================================================ -->
 <string name="customize_search_engines">Personnaliser les moteurs de recherche</string>
+<string name="search_engine_open_alternate_action">Ouvrir plutôt dans l’app ou le navigateur intégré</string>
 <string name="settings_app_theme_aurora">Aurore</string>
 <string name="settings_app_theme_forest">Forêt</string>
 <string name="settings_app_theme_monochrome">Par défaut</string>
@@ -766,7 +767,6 @@
 <string name="settings_search_options_card_desc">Suggestions d’applis, historique de recherche, etc.</string>
 <string name="settings_more_options_apps_card_desc">Pastilles de notification, verrouillage d’applis, etc.</string>
 <string name="settings_more_options_search_card_desc">Astuces de recherche, ouvrir le clavier, etc.</string>
-<string name="settings_search_engine_options_card_desc">Choisissez où ouvrir les résultats de recherche</string>
 <string name="settings_calendar_options_card_desc">Ouvrir les événements avec, événements passés, etc.</string>
 <string name="settings_compact_layout_desc">Mise en page sans cartes dans l\'accueil et la recherche pour afficher plus de contenu à l\'écran</string>
 <string name="settings_cache_cleared_toast">Cache effacé. Reconstitution de l\'index de l\'application\u2026</string>
@@ -1044,10 +1044,14 @@
 <string name="dialog_alias_info_search_type_start_or_end">Saisissez cet alias au début ou à la fin de votre recherche pour déclencher la recherche %1$s.</string>
 <string name="dialog_alias_info_tool_start_or_end">Saisissez cet alias au début ou à la fin de votre recherche pour passer en mode %1$s.</string>
 <string name="settings_search_engine_alias_suffix_title">Alias après la recherche</string>
-<string name="settings_search_engine_options_title">Options du moteur de recherche</string>
 <string name="settings_search_options_title">Options de recherche</string>
-<string name="settings_open_search_results_in_title">Ouvrir les résultats de recherche dans</string>
 <string name="settings_search_results_in_app_browser_toggle">Ouvrir les résultats de recherche dans le navigateur intégré</string>
+<string name="settings_open_search_results_use_app_title">Ouvrir les résultats dans l’app du moteur de recherche</string>
+<string name="settings_open_search_results_use_app_when_installed">Si installée</string>
+<string name="settings_open_search_results_use_app_never">Jamais</string>
+<string name="settings_open_search_results_otherwise_title">Sinon, ouvrir dans</string>
+<string name="settings_open_search_results_open_in_title">Ouvrir les résultats dans</string>
+<string name="settings_search_results_use_app_toggle">Ouvrir les résultats de recherche dans l’app du moteur</string>
 <string name="settings_search_engine_browser_default">Navigateur par défaut</string>
 <string name="settings_search_engine_browser_label">Ouvrir dans</string>
 <string name="settings_search_engine_display_compact_desc">Toujours visible au-dessus du clavier sous forme de liste horizontale</string>
