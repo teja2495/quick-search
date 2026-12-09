@@ -7,7 +7,6 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
@@ -24,8 +23,8 @@ internal class SearchStartupCoordinator(
     private val onKeyboardWindowEndBlock: () -> Unit = {},
 ) {
     private companion object {
-        const val KeyboardStartupMaxWaitMs = 350L
-        const val KeyboardStartupSettleMs = 32L
+        /** Cap on waiting for the keyboard to reach full height, so a slow IME can't stall startup. */
+        const val KeyboardStartupMaxWaitMs = 600L
     }
 
     private val startupKeyboardVisible = CompletableDeferred<Unit>()
@@ -53,14 +52,7 @@ internal class SearchStartupCoordinator(
             }
             kotlinx.coroutines.yield()
             if (shouldReserveKeyboardStartupWindow()) {
-                val keyboardBecameVisible =
-                    withTimeoutOrNull(KeyboardStartupMaxWaitMs) {
-                        startupKeyboardVisible.await()
-                        true
-                    } ?: false
-                if (keyboardBecameVisible) {
-                    delay(KeyboardStartupSettleMs)
-                }
+                withTimeoutOrNull(KeyboardStartupMaxWaitMs) { startupKeyboardVisible.await() }
             }
 
             AppSearchPerformanceLogger.log {

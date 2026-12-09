@@ -27,6 +27,7 @@ object StartupTrace {
     private val launchSpans =
         mapOf(
             "QS.Home.KeyboardVisible" to "QS.Launch.ToKeyboardVisible",
+            "QS.Home.KeyboardSettled" to "QS.Launch.ToKeyboardSettled",
             "QS.Home.SearchFieldFocused" to "QS.Launch.ToSearchFieldFocused",
             "QS.Home.AppGridComposed" to "QS.Launch.ToAppGridComposed",
         )

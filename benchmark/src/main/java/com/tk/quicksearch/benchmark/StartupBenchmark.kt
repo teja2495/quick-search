@@ -104,6 +104,7 @@ class StartupBenchmark {
                     TraceSectionMetric("QS.Startup.Phase3.DeferredInit"),
                     TraceSectionMetric("QS.Launch.ToSearchFieldFocused"),
                     TraceSectionMetric("QS.Launch.ToKeyboardVisible"),
+                    TraceSectionMetric("QS.Launch.ToKeyboardSettled"),
                     TraceSectionMetric("QS.Launch.ToAppGridComposed"),
                 ),
             iterations = ITERATIONS,

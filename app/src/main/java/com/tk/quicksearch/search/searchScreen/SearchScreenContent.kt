@@ -223,8 +223,14 @@ internal fun SearchScreenContent(
     val isImeTargetVisible by rememberImeTargetVisible()
     val isImeOpening by rememberImeOpening()
     LaunchedEffect(isImeVisible) {
-        if (isImeVisible) {
-            StartupTrace.mark("QS.Home.KeyboardVisible")
+        if (isImeVisible) StartupTrace.mark("QS.Home.KeyboardVisible")
+    }
+    // Startup holds Home content and heavy phases until the keyboard reaches full height, so that
+    // work doesn't compete with the slide for frames.
+    val isImeSettled by remember { derivedStateOf { isImeVisible && !isImeOpening } }
+    LaunchedEffect(isImeSettled) {
+        if (isImeSettled) {
+            StartupTrace.mark("QS.Home.KeyboardSettled")
             onStartupKeyboardVisible()
         }
     }
