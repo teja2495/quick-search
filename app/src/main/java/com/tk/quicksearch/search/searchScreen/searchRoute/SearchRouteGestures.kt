@@ -369,7 +369,7 @@ internal fun rememberRouteGestures(
         }
     }
 
-    // Closing the In-App Browser drawer brings back the search's query, selected.
+    // Closing the In-App Browser drawer handles the query as leaving for another app does.
     LaunchedEffect(viewModel) {
         var drawerWasOpen = false
         InAppBrowserRequests.request.collect { request ->
