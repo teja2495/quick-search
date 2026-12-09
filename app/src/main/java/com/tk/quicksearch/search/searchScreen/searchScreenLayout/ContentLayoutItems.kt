@@ -2,11 +2,17 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceCollapsibleSection
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.itemCount
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceCard
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceItems
-import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceTitle
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.NowPlayingCard
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.NowPlayingGlance
 import com.tk.quicksearch.searchEngines.*
@@ -40,6 +46,7 @@ internal fun NonSectionLayoutItem(
     onDeferredSearchHistoryRendered: () -> Unit,
     renderSearchHistoryBlock: @Composable () -> Unit,
     hideHomeSectionTitleRows: Boolean,
+    userPreferences: UserAppPreferences,
     nowPlaying: NowPlayingGlance?,
     effectiveShowWallpaperBackground: Boolean,
     hasStandaloneTodayCalendarSection: Boolean,
@@ -88,54 +95,67 @@ internal fun NonSectionLayoutItem(
                         onDeferredSearchHistoryRendered()
                     }
                     // Media gets its own card on the search-bar side of the other At a Glance
-                    // rows, and carries the section title whenever it comes first.
-                    val showGlanceTitle = !hideHomeSectionTitleRows
-                    val mediaCardFirst = nowPlaying != null && !isReversed
-                    val hasOtherGlanceCard = hasStandaloneTodayCalendarSection || atAGlanceItems.isNotEmpty()
-                    if (mediaCardFirst) {
-                        // Alone, media owns the title so closing it removes the section in one motion.
-                        if (showGlanceTitle && hasOtherGlanceCard) AtAGlanceTitle(effectiveShowWallpaperBackground)
-                        NowPlayingCard(
-                            glance = nowPlaying,
-                            showWallpaperBackground = effectiveShowWallpaperBackground,
-                            showTitle = showGlanceTitle && !hasOtherGlanceCard,
-                        )
-                    }
-                    if (hasStandaloneTodayCalendarSection && regularSectionParams.calendarParams != null) {
-                        HomeLoadingAnimatedContent(
-                            animationKey = HOME_TODAY_CALENDAR_ANIMATION_KEY,
-                            enabled = true,
-                            appearedKeys = appearedHomeContentKeys,
-                        ) {
-                            renderSection(
-                                section = SearchSection.CALENDAR,
-                                params = regularSectionParams,
-                                sectionContext = sectionContextForRecentHistoryExpansion.copy(
-                                    shouldRenderCalendar = false,
-                                    calendarEventsList = emptyList(),
-                                    atAGlanceContent = atAGlanceContent,
-                                    atAGlanceContentFirst = !isReversed,
-                                    hideHomeSectionTitleRows = !showGlanceTitle || mediaCardFirst,
-                                ),
+                    // rows. The section title is the collapsible header around all the cards
+                    // (when section titles are shown), so the cards themselves show none.
+                    val glanceCards: @Composable () -> Unit = {
+                        if (nowPlaying != null && !isReversed) {
+                            NowPlayingCard(glance = nowPlaying, showWallpaperBackground = effectiveShowWallpaperBackground)
+                        }
+                        if (hasStandaloneTodayCalendarSection && regularSectionParams.calendarParams != null) {
+                            HomeLoadingAnimatedContent(
+                                animationKey = HOME_TODAY_CALENDAR_ANIMATION_KEY,
+                                enabled = true,
+                                appearedKeys = appearedHomeContentKeys,
+                            ) {
+                                renderSection(
+                                    section = SearchSection.CALENDAR,
+                                    params = regularSectionParams,
+                                    sectionContext = sectionContextForRecentHistoryExpansion.copy(
+                                        shouldRenderCalendar = false,
+                                        calendarEventsList = emptyList(),
+                                        atAGlanceContent = atAGlanceContent,
+                                        atAGlanceContentFirst = !isReversed,
+                                        hideHomeSectionTitleRows = true,
+                                    ),
+                                )
+                            }
+                        } else {
+                            // Today's events (even ones that have all ended) can load after the other
+                            // rows; the card is already on screen by then, so moving it into the
+                            // calendar host must not restart its first-appearance fade.
+                            if (atAGlanceItems.isNotEmpty()) appearedHomeContentKeys.add(HOME_TODAY_CALENDAR_ANIMATION_KEY)
+                            AtAGlanceCard(
+                                items = atAGlanceItems,
+                                showWallpaperBackground = effectiveShowWallpaperBackground,
                             )
                         }
-                    } else {
-                        // Today's events (even ones that have all ended) can load after the other
-                        // rows; the card is already on screen by then, so moving it into the
-                        // calendar host must not restart its first-appearance fade.
-                        if (atAGlanceItems.isNotEmpty()) appearedHomeContentKeys.add(HOME_TODAY_CALENDAR_ANIMATION_KEY)
-                        AtAGlanceCard(
-                            items = atAGlanceItems,
-                            showWallpaperBackground = effectiveShowWallpaperBackground,
-                            showTitle = showGlanceTitle && !mediaCardFirst,
-                        )
+                        if (nowPlaying != null && isReversed) {
+                            NowPlayingCard(glance = nowPlaying, showWallpaperBackground = effectiveShowWallpaperBackground)
+                        }
                     }
-                    if (nowPlaying != null && isReversed) {
-                        NowPlayingCard(
-                            glance = nowPlaying,
+                    if (!hideHomeSectionTitleRows) {
+                        var isGlanceExpanded by rememberSaveable {
+                            mutableStateOf(userPreferences.isAtAGlanceExpanded())
+                        }
+                        val nowMillis = System.currentTimeMillis()
+                        val todayEventCount =
+                            sectionContextForRecentHistoryExpansion.todayCalendarEventsList.count { event ->
+                                event.allDay || event.endMillis >= nowMillis
+                            }
+                        AtAGlanceCollapsibleSection(
+                            itemCount =
+                                atAGlanceItems.itemCount + todayEventCount + (if (nowPlaying != null) 1 else 0),
+                            isExpanded = isGlanceExpanded,
+                            onToggle = {
+                                isGlanceExpanded = !isGlanceExpanded
+                                userPreferences.setAtAGlanceExpanded(isGlanceExpanded)
+                            },
                             showWallpaperBackground = effectiveShowWallpaperBackground,
-                            showTitle = showGlanceTitle && !hasOtherGlanceCard,
-                        )
+                        ) {
+                            glanceCards()
+                        }
+                    } else {
+                        glanceCards()
                     }
                     onAtAGlanceRendered()
                     if (!isReversed && shouldDeferSearchHistoryUntilAtAGlance && !deferredSearchHistoryRendered) {

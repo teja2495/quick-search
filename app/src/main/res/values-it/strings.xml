@@ -898,6 +898,7 @@
     <string name="settings_tools_info_examples_header">Ecco alcuni esempi di cose che puoi chiedere nella barra di ricerca</string>
     <string name="settings_tools_title">Strumenti</string>
     <string name="settings_at_a_glance_title">In breve</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Informazioni personalizzate</string>
     <string name="custom_info_edit_title">Modifica dettagli</string>
     <string name="custom_info_prompt">Prompt</string>

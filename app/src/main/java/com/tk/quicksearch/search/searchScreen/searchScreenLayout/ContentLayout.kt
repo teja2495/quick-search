@@ -675,6 +675,7 @@ internal fun ContentLayout(
             onDeferredSearchHistoryRendered = { deferredSearchHistoryRendered = true },
             renderSearchHistoryBlock = { renderSearchHistoryBlock() },
             hideHomeSectionTitleRows = hideHomeSectionTitleRows,
+            userPreferences = userPreferences,
             nowPlaying = nowPlaying,
             effectiveShowWallpaperBackground = effectiveShowWallpaperBackground,
             hasStandaloneTodayCalendarSection = hasStandaloneTodayCalendarSection,

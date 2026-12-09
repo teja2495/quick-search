@@ -923,6 +923,7 @@
 <string name="settings_tools_info_examples_header">Вот несколько примеров того, что можно ввести в поисковой строке</string>
 <string name="settings_tools_title">Инструменты</string>
 <string name="settings_at_a_glance_title">Кратко</string>
+<string name="home_section_title_with_count">%1$s (%2$d)</string>
 <string name="custom_info_title">Своя информация</string>
 <string name="custom_info_edit_title">Изменить данные</string>
 <string name="custom_info_prompt">Запрос</string>

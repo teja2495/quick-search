@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeSectionTitle
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeCollapsibleSection
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberHomeAppearedContentKeys
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.HomeRowExitTransition
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.rememberAnimatedKeyedRows
@@ -97,6 +98,11 @@ private val GlanceRowEnterTransition =
 
 private const val AT_A_GLANCE_CARD_APPEARED_KEY = "at-a-glance-card"
 private const val AT_A_GLANCE_ROW_APPEARED_KEY_PREFIX = "at-a-glance-row-"
+private const val APP_NOTIFICATIONS_MORE_KEY = "app-notifications-more"
+
+/** Rows that count toward the At a Glance header's item count; the "show more" row is not an item. */
+internal val AtAGlanceItems.itemCount: Int
+    get() = live.count { it.key != APP_NOTIFICATIONS_MORE_KEY }
 
 /**
  * Keeps [live]'s last rows around while the card collapses after its last row goes. While
@@ -215,7 +221,7 @@ internal fun rememberAtAGlanceItems(
                 } +
                     listOfNotNull(
                         glance.takeIf { it.hiddenCount > 0 }?.let {
-                            AtAGlanceItem(key = "app-notifications-more") { ShowMoreAppNotificationsRow(it) }
+                            AtAGlanceItem(key = APP_NOTIFICATIONS_MORE_KEY) { ShowMoreAppNotificationsRow(it) }
                         },
                     )
             }.orEmpty(),
@@ -351,6 +357,46 @@ internal fun AtAGlanceTitle(showWallpaperBackground: Boolean) {
 }
 
 /**
+ * At a Glance with a collapsible header, like the pinned sections; collapsed, it shows the item count. The
+ * header leaves with the last item, keeping the count it last showed while it animates out.
+ */
+@Composable
+internal fun AtAGlanceCollapsibleSection(
+    itemCount: Int,
+    isExpanded: Boolean,
+    onToggle: () -> Unit,
+    showWallpaperBackground: Boolean,
+    content: @Composable () -> Unit,
+) {
+    var shownCount by remember { mutableStateOf(itemCount) }
+    if (itemCount > 0) shownCount = itemCount
+    AnimatedVisibility(
+        visible = itemCount > 0,
+        enter = GlanceEnterTransition,
+        exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+    ) {
+        HomeCollapsibleSection(
+            title =
+                if (isExpanded) {
+                    stringResource(R.string.settings_at_a_glance_title)
+                } else {
+                    stringResource(
+                        R.string.home_section_title_with_count,
+                        stringResource(R.string.settings_at_a_glance_title),
+                        shownCount,
+                    )
+                },
+            isExpanded = isExpanded,
+            onToggle = onToggle,
+            showWallpaperBackground = showWallpaperBackground,
+        ) {
+            // Matches the spacing of the home column the cards would otherwise sit in.
+            Column(verticalArrangement = Arrangement.spacedBy(HomeSectionContentSpacing)) { content() }
+        }
+    }
+}
+
+/**
  * Card chrome for At a Glance rows outside the calendar card, with the same inset the calendar card
  * gives its event rows so the rows look the same wherever they are hosted.
  */
@@ -390,14 +436,13 @@ internal fun AtAGlanceCardShell(
 }
 
 /**
- * The At a Glance card when there are no today's events to host the rows, with its title. The card
+ * The At a Glance card when there are no today's events to host the rows. The card
  * fades in when rows appear and collapses away once the last one is dismissed.
  */
 @Composable
 internal fun AtAGlanceCard(
     items: AtAGlanceItems,
     showWallpaperBackground: Boolean,
-    showTitle: Boolean,
 ) {
     if (items.isEmpty()) return
     AnimatedVisibility(
@@ -405,27 +450,20 @@ internal fun AtAGlanceCard(
         enter = GlanceEnterTransition,
         exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
     ) {
-        // Matches the spacing of the home column the title and card sit in.
-        Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium)) {
-            if (showTitle) AtAGlanceTitle(showWallpaperBackground)
-            AtAGlanceCardShell(showWallpaperBackground = showWallpaperBackground, segmented = true) {
-                AtAGlanceRows(items = items, showWallpaperBackground = showWallpaperBackground)
-            }
+        AtAGlanceCardShell(showWallpaperBackground = showWallpaperBackground, segmented = true) {
+            AtAGlanceRows(items = items, showWallpaperBackground = showWallpaperBackground)
         }
     }
 }
 
 /**
- * Media controls sit in their own card under the At a Glance title, apart from the other rows.
- * Closing it collapses the card first and records the dismissal once that animation ends. When
- * media is the only At a Glance item, pass [showTitle] so the title collapses with the card and
- * the whole section leaves in one motion.
+ * Media controls sit in their own card under the At a Glance header, apart from the other rows.
+ * Closing it collapses the card first and records the dismissal once that animation ends.
  */
 @Composable
 internal fun NowPlayingCard(
     glance: NowPlayingGlance,
     showWallpaperBackground: Boolean,
-    showTitle: Boolean = false,
 ) {
     val visibility = remember { MutableTransitionState(true) }
     val currentDismiss by rememberUpdatedState(glance.dismiss)
@@ -445,9 +483,7 @@ internal fun NowPlayingCard(
         visibleState = visibility,
         exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
     ) {
-        // Matches the spacing of the home column the title and card sit in.
-        Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium)) {
-            if (showTitle) AtAGlanceTitle(showWallpaperBackground)
+        Column {
             AtAGlanceCardShell(
                 showWallpaperBackground = showWallpaperBackground,
                 contentTint = rememberAlbumArtTint(

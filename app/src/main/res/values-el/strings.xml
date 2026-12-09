@@ -899,6 +899,7 @@
     <string name="settings_tools_info_examples_header">Ακολουθούν μερικά παραδείγματα για το τι μπορείτε να ζητήσετε στη γραμμή αναζήτησης</string>
     <string name="settings_tools_title">Εργαλεία</string>
     <string name="settings_at_a_glance_title">Με μια ματιά</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Προσαρμοσμένες πληροφορίες</string>
     <string name="custom_info_edit_title">Επεξεργασία λεπτομερειών</string>
     <string name="custom_info_prompt">Προτροπή</string>

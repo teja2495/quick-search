@@ -195,6 +195,13 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
         setBooleanPref(UiPreferences.KEY_UNIFIED_PINNED_ITEMS_EXPANDED, expanded)
     }
 
+    fun isAtAGlanceExpanded(): Boolean =
+            getBooleanPref(UiPreferences.KEY_AT_A_GLANCE_EXPANDED, true)
+
+    fun setAtAGlanceExpanded(expanded: Boolean) {
+        setBooleanPref(UiPreferences.KEY_AT_A_GLANCE_EXPANDED, expanded)
+    }
+
     fun isInstantStartupSurfaceEnabled(): Boolean =
             getBooleanPref(UiPreferences.KEY_INSTANT_STARTUP_SURFACE_ENABLED, true)
 

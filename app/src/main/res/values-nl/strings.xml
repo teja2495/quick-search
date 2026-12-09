@@ -932,6 +932,7 @@
     <string name="settings_tools_info_examples_header">Hier zijn enkele voorbeelden van wat je in de zoekbalk kunt vragen</string>
     <string name="settings_tools_title">Hulpmiddelen</string>
     <string name="settings_at_a_glance_title">In één oogopslag</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Aangepaste info</string>
     <string name="custom_info_edit_title">Details bewerken</string>
     <string name="custom_info_prompt">Prompt</string>

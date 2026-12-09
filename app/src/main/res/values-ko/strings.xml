@@ -890,6 +890,7 @@
     <string name="settings_tools_info_examples_header">검색창에 입력할 수 있는 예시입니다.</string>
     <string name="settings_tools_title">도구</string>
     <string name="settings_at_a_glance_title">한눈에 보기</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">맞춤 정보</string>
     <string name="custom_info_edit_title">세부정보 편집</string>
     <string name="custom_info_prompt">프롬프트</string>

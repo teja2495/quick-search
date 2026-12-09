@@ -902,6 +902,7 @@
     <string name="settings_tools_info_examples_header">Berikut beberapa contoh yang dapat Anda tanyakan di bilah pencarian</string>
     <string name="settings_tools_title">Alat</string>
     <string name="settings_at_a_glance_title">Sekilas</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Info Kustom</string>
     <string name="custom_info_edit_title">Edit Detail</string>
     <string name="custom_info_prompt">Prompt</string>

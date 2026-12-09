@@ -899,6 +899,7 @@
     <string name="settings_tools_info_examples_header">यहां कुछ उदाहरण हैं जिन्हें आप सर्च बार में पूछ सकते हैं</string>
     <string name="settings_tools_title">टूल्स</string>
     <string name="settings_at_a_glance_title">एक नज़र में</string>
+    <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">कस्टम जानकारी</string>
     <string name="custom_info_edit_title">विवरण संपादित करें</string>
     <string name="custom_info_prompt">प्रॉम्प्ट</string>

@@ -898,6 +898,7 @@
 <string name="settings_tools_info_examples_header">Arama çubuğunda sorabileceğin şeylere dair some örnekler</string>
 <string name="settings_tools_title">Araçlar</string>
 <string name="settings_at_a_glance_title">Bir Bakışta</string>
+<string name="home_section_title_with_count">%1$s (%2$d)</string>
 <string name="custom_info_title">Özel Bilgi</string>
 <string name="custom_info_edit_title">Ayrıntıları Düzenle</string>
 <string name="custom_info_prompt">İstem</string>

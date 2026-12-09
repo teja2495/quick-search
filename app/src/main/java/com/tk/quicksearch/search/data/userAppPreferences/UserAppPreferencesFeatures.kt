@@ -549,6 +549,10 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setUnifiedPinnedItemsExpanded(expanded: Boolean) =
             uiPreferences.setUnifiedPinnedItemsExpanded(expanded)
 
+    fun isAtAGlanceExpanded(): Boolean = uiPreferences.isAtAGlanceExpanded()
+
+    fun setAtAGlanceExpanded(expanded: Boolean) = uiPreferences.setAtAGlanceExpanded(expanded)
+
     fun isInstantStartupSurfaceEnabled(): Boolean = uiPreferences.isInstantStartupSurfaceEnabled()
 
     fun setInstantStartupSurfaceEnabled(enabled: Boolean) =

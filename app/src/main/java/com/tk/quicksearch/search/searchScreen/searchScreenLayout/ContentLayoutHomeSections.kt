@@ -7,6 +7,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -238,6 +239,58 @@ internal fun HomeSectionCollapsibleContent(
         Box(modifier = Modifier.padding(top = headerGap)) {
             content()
         }
+    }
+}
+
+/**
+ * A home section that collapses to its header: tapping the header toggles [isExpanded]. In the card
+ * layout a collapsed header sits in a card of its own, like the pinned sections.
+ */
+@Composable
+internal fun HomeCollapsibleSection(
+    title: String,
+    isExpanded: Boolean,
+    onToggle: () -> Unit,
+    showWallpaperBackground: Boolean,
+    content: @Composable () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val compactHeader = !LocalSearchCardLayoutEnabled.current
+    val headerContent: @Composable (Modifier) -> Unit = { modifier ->
+        HomeSectionHeaderRow(
+            title = title,
+            leadingIcon = null,
+            isExpanded = isExpanded,
+            showWallpaperBackground = showWallpaperBackground,
+            modifier = modifier.clickable(
+                role = Role.Button,
+                interactionSource = interactionSource,
+                indication = ripple(),
+                onClick = onToggle,
+            ),
+        )
+    }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        if (isExpanded || compactHeader) {
+            headerContent(Modifier)
+        } else {
+            SearchResultCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = DesignTokens.ListItemMinHeight),
+                showWallpaperBackground = showWallpaperBackground,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = DesignTokens.ListItemMinHeight),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    headerContent(Modifier.padding(horizontal = collapsedPinnedHeaderInset()))
+                }
+            }
+        }
+        HomeSectionCollapsibleContent(visible = isExpanded, content = content)
     }
 }
 

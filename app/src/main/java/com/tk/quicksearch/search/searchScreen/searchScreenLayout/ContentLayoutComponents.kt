@@ -1,6 +1,5 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
-import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -9,15 +8,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ripple
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,7 +45,6 @@ import com.tk.quicksearch.search.searchScreen.SettingsSectionParams
 import com.tk.quicksearch.search.searchScreen.NotesSectionParams
 import com.tk.quicksearch.search.searchScreen.RemindersSectionParams
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
-import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.R
 
 /**
@@ -172,54 +165,17 @@ internal fun UnifiedPinnedItemsBlock(
     var isExpanded by rememberSaveable {
         mutableStateOf(userPreferences.isUnifiedPinnedItemsExpanded())
     }
-    val interactionSource = remember { MutableInteractionSource() }
-    val toggleExpanded = {
-        val newExpanded = !isExpanded
-        isExpanded = newExpanded
-        userPreferences.setUnifiedPinnedItemsExpanded(newExpanded)
-    }
-
-    val compactHeader = !LocalSearchCardLayoutEnabled.current
-    val headerContent: @Composable (Modifier) -> Unit = { modifier ->
-        HomeSectionHeaderRow(
-            title = stringResource(R.string.app_suggestions_tab_pinned),
-            leadingIcon = null,
-            isExpanded = isExpanded,
-            showWallpaperBackground = showWallpaperBackground,
-            modifier = modifier.clickable(
-                role = Role.Button,
-                interactionSource = interactionSource,
-                indication = ripple(),
-                onClick = toggleExpanded,
-            ),
-        )
-    }
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        if (isExpanded || compactHeader) {
-            headerContent(Modifier)
-        } else {
-            SearchResultCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = DesignTokens.ListItemMinHeight),
-                showWallpaperBackground = showWallpaperBackground,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = DesignTokens.ListItemMinHeight),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    headerContent(
-                        Modifier.padding(horizontal = collapsedPinnedHeaderInset()),
-                    )
-                }
-            }
-        }
-
-        HomeSectionCollapsibleContent(visible = isExpanded, content = content)
-    }
+    HomeCollapsibleSection(
+        title = stringResource(R.string.app_suggestions_tab_pinned),
+        isExpanded = isExpanded,
+        onToggle = {
+            val newExpanded = !isExpanded
+            isExpanded = newExpanded
+            userPreferences.setUnifiedPinnedItemsExpanded(newExpanded)
+        },
+        showWallpaperBackground = showWallpaperBackground,
+        content = content,
+    )
 }
 
 // A selected file type chip keeps the list (and its chips) up even when nothing matches.
