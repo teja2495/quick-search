@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
 import com.tk.quicksearch.shared.ui.theme.AppColors
-import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 
 /** Alert with standard actions. The confirm callback controls when to dismiss the alert. */
 @Composable
@@ -64,7 +64,7 @@ fun AppAlertDialog(
     text: (@Composable () -> Unit)? = null,
     shape: Shape = AlertDialogDefaults.shape,
     containerColor: Color =
-        if (LocalAmoledThemeActive.current) AppColors.DialogBackground else MaterialTheme.colorScheme.surfaceContainerHigh,
+        if (LocalAmoledPopupsActive.current) AppColors.DialogBackground else MaterialTheme.colorScheme.surfaceContainerHigh,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     titleContentColor: Color = AlertDialogDefaults.titleContentColor,
     textContentColor: Color = AlertDialogDefaults.textContentColor,

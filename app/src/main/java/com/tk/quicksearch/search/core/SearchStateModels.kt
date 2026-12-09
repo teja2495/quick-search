@@ -49,6 +49,7 @@ data class SearchResultsState(
         val allApps: List<AppInfo> = emptyList(),
         val suggestionExcludedApps: List<AppInfo> = emptyList(),
         val resultExcludedApps: List<AppInfo> = emptyList(),
+        val allAppsExcludedApps: List<AppInfo> = emptyList(),
         val indexedAppCount: Int = 0,
         val cacheLastUpdatedMillis: Long = 0L,
         // App shortcut results

@@ -56,6 +56,10 @@ internal interface SearchViewModelManagementApi {
 
     fun unhideAppFromResults(appInfo: AppInfo) = managementApiDelegate.unhideAppFromResults(appInfo)
 
+    fun hideAppFromAllApps(appInfo: AppInfo) = managementApiDelegate.hideAppFromAllApps(appInfo)
+
+    fun unhideAppFromAllApps(appInfo: AppInfo) = managementApiDelegate.unhideAppFromAllApps(appInfo)
+
     fun clearAllHiddenApps() = managementApiDelegate.clearAllHiddenApps()
 
     fun pinApp(appInfo: AppInfo) = managementApiDelegate.pinApp(appInfo)

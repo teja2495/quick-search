@@ -39,7 +39,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.AppColors
-import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -116,7 +116,7 @@ fun AppBottomSheet(
     // background behind the content instead.
     val usesDialogBackground = background == null
     val sheetBackground: (@Composable () -> Unit)? =
-        background ?: if (LocalAmoledThemeActive.current) {
+        background ?: if (LocalAmoledPopupsActive.current) {
             { GlowingSheetBackground() }
         } else {
             null

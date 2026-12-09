@@ -43,6 +43,7 @@ internal data class RouteUndoActions(
     val popupUndoSnackbar: @Composable BoxScope.() -> Unit,
     val showUndoSnackbarWithIcon: (String, androidx.compose.ui.graphics.vector.ImageVector?, () -> Unit) -> Unit,
     val onHideAppWithUndo: (AppInfo) -> Unit,
+    val onHideAppFromAllAppsWithUndo: (AppInfo) -> Unit,
     val onExcludeContactWithUndo: (ContactInfo) -> Unit,
     val onExcludeFileWithUndo: (DeviceFile) -> Unit,
     val onExcludeFileExtensionWithUndo: (DeviceFile) -> Unit,
@@ -121,6 +122,13 @@ internal fun rememberRouteUndoActions(
             } else {
                 viewModel.unhideAppFromSuggestions(app)
             }
+        }
+    }
+
+    val onHideAppFromAllAppsWithUndo: (AppInfo) -> Unit = @Suppress("LocalContextGetResourceValueCall") { app ->
+        viewModel.hideAppFromAllApps(app)
+        showUndoSnackbar(context.getString(R.string.toast_excluded_from_all_apps, app.appName)) {
+            viewModel.unhideAppFromAllApps(app)
         }
     }
 
@@ -243,6 +251,7 @@ internal fun rememberRouteUndoActions(
         popupUndoSnackbar = popupUndoSnackbar,
         showUndoSnackbarWithIcon = showUndoSnackbarWithIcon,
         onHideAppWithUndo = onHideAppWithUndo,
+        onHideAppFromAllAppsWithUndo = onHideAppFromAllAppsWithUndo,
         onExcludeContactWithUndo = onExcludeContactWithUndo,
         onExcludeFileWithUndo = onExcludeFileWithUndo,
         onExcludeFileExtensionWithUndo = onExcludeFileExtensionWithUndo,

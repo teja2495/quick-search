@@ -44,6 +44,17 @@ internal fun List<AppInfo>.sortedForAllApps(): List<AppInfo> =
             .thenBy { it.userHandleId ?: Int.MIN_VALUE },
     )
 
+/** The drawer's apps: drops those hidden from All Apps, and non-launchable ones unless [includeNonLaunchable]. */
+internal fun List<AppInfo>.withoutAllAppsHidden(
+    allAppsHiddenApps: List<AppInfo>,
+    includeNonLaunchable: Boolean,
+): List<AppInfo> {
+    val hiddenKeys = allAppsHiddenApps.mapTo(HashSet()) { it.launchCountKey() }
+    return filter { app ->
+        (includeNonLaunchable || app.hasLaunchIntent) && app.launchCountKey() !in hiddenKeys
+    }
+}
+
 internal fun List<StaticShortcut>.enabledByPackage(
     disabledShortcutIds: Set<String>,
 ): Map<String, List<StaticShortcut>> =
@@ -51,9 +62,15 @@ internal fun List<StaticShortcut>.enabledByPackage(
         .filterNot { shortcut -> isShortcutDisabled(shortcut, disabledShortcutIds) }
         .groupBy { it.packageName }
 
-/** Shows the All Apps drawer while [LocalAllAppsDrawerController] is open. */
+/**
+ * Shows the All Apps drawer while [LocalAllAppsDrawerController] is open. [onHideApp] hides an app
+ * from the drawer only, separately from suggestions and results.
+ */
 @Composable
-internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
+internal fun GestureAllAppsDrawer(
+    params: AppsSectionParams?,
+    onHideApp: (AppInfo) -> Unit,
+) {
     val controller = LocalAllAppsDrawerController.current
     if (!controller.isOpen || params == null) return
     AppFolderAwareAllAppsDrawer(
@@ -73,7 +90,7 @@ internal fun GestureAllAppsDrawer(params: AppsSectionParams?) {
         onAppShortcutClick = params.onAppShortcutClick,
         onAppInfoClick = params.onAppInfoClick,
         onUninstallClick = params.onUninstallClick,
-        onHideApp = params.onHideApp,
+        onHideApp = onHideApp,
         onDisableAppShortcut = params.onDisableAppShortcut,
         onPinApp = params.onPinApp,
         onUnpinApp = params.onUnpinApp,

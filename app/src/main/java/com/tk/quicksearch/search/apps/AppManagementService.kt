@@ -50,10 +50,26 @@ class AppManagementService(
         }
     }
 
+    /** Hides [appInfo] from the All Apps drawer only; suggestions and results are unaffected. */
+    fun hideAppFromAllApps(appInfo: AppInfo) {
+        scope.launch {
+            userPreferences.hidePackageInAllApps(appInfo.launchCountKey())
+            onStateChanged()
+        }
+    }
+
+    fun unhideAppFromAllApps(appInfo: AppInfo) {
+        scope.launch {
+            userPreferences.unhidePackageInAllApps(appInfo.launchCountKey())
+            onStateChanged()
+        }
+    }
+
     fun clearAllHiddenApps() {
         scope.launch {
             userPreferences.clearAllHiddenAppsInSuggestions()
             userPreferences.clearAllHiddenAppsInResults()
+            userPreferences.clearAllHiddenAppsInAllApps()
             onStateChanged()
         }
     }

@@ -537,7 +537,7 @@ object AppColors {
 
     @Composable
     fun getDialogContainerColor(): Color =
-        if (LocalAmoledThemeActive.current) {
+        if (LocalAmoledPopupsActive.current) {
             Color.Black
         } else if (LocalDeviceDynamicColorsActive.current) {
             MaterialTheme.colorScheme.surfaceContainerHigh

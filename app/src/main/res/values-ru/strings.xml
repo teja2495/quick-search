@@ -261,6 +261,7 @@
 <string name="permission_settings_dialog_title">Требуется разрешение «%1$s»</string>
 <string name="toast_excluded_from_results">Элемент «%1$s» скрыт из результатов</string>
 <string name="toast_excluded_from_suggestions">Элемент «%1$s» скрыт из подсказок</string>
+<string name="toast_excluded_from_all_apps">Элемент «%1$s» скрыт из всех приложений</string>
 
 <!-- ============================================================================
      Accessibility
@@ -1419,6 +1420,7 @@
 <string name="excluded_item_type_app_results">Приложение (в результатах)</string>
 <string name="excluded_item_type_app_shortcut">Ярлык приложения</string>
 <string name="excluded_item_type_app_suggestions">Приложение (в подсказках)</string>
+<string name="excluded_item_type_app_all_apps">Приложение (во всех приложениях)</string>
 <string name="excluded_item_type_setting">Настройка</string>
 <string name="excluded_item_type_search_result">Результат поиска</string>
 <string name="permission_required_title">Требуется разрешение</string>

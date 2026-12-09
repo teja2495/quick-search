@@ -18,6 +18,7 @@ internal fun SearchUiState.toSettingsScreenState(): SettingsScreenState {
     return SettingsScreenState(
         suggestionExcludedApps = searchResults.suggestionExcludedApps,
         resultExcludedApps = searchResults.resultExcludedApps,
+        allAppsExcludedApps = searchResults.allAppsExcludedApps,
         excludedContacts = searchResults.excludedContacts,
         excludedFiles = searchResults.excludedFiles,
         excludedSettings = searchResults.excludedSettings,
@@ -132,6 +133,7 @@ internal fun SearchUiState.toSettingsScreenState(): SettingsScreenState {
 private data class SearchResultsMapperState(
     val suggestionExcludedApps: List<com.tk.quicksearch.search.models.AppInfo>,
     val resultExcludedApps: List<com.tk.quicksearch.search.models.AppInfo>,
+    val allAppsExcludedApps: List<com.tk.quicksearch.search.models.AppInfo>,
     val excludedContacts: List<com.tk.quicksearch.search.models.ContactInfo>,
     val excludedFiles: List<com.tk.quicksearch.search.models.DeviceFile>,
     val excludedSettings: List<com.tk.quicksearch.search.deviceSettings.DeviceSetting>,
@@ -158,6 +160,7 @@ private fun SearchUiState.toSearchResultsSettingsState() =
     SearchResultsMapperState(
         suggestionExcludedApps = suggestionExcludedApps,
         resultExcludedApps = resultExcludedApps,
+        allAppsExcludedApps = allAppsExcludedApps,
         excludedContacts = excludedContacts,
         excludedFiles = excludedFiles,
         excludedSettings = excludedSettings,

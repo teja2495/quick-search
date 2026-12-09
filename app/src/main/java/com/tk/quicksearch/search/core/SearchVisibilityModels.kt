@@ -201,6 +201,7 @@ data class SearchUiState(
         val excludedOtherItemIds: Set<String> = emptySet(),
         val suggestionExcludedApps: List<AppInfo> = emptyList(),
         val resultExcludedApps: List<AppInfo> = emptyList(),
+        val allAppsExcludedApps: List<AppInfo> = emptyList(),
         val indexedAppCount: Int = 0,
         val cacheLastUpdatedMillis: Long = 0L,
         // App shortcut results
@@ -466,6 +467,7 @@ fun SearchUiState(
                 allApps = results.allApps,
                 suggestionExcludedApps = results.suggestionExcludedApps,
                 resultExcludedApps = results.resultExcludedApps,
+                allAppsExcludedApps = results.allAppsExcludedApps,
                 indexedAppCount = results.indexedAppCount,
                 cacheLastUpdatedMillis = results.cacheLastUpdatedMillis,
                 appShortcutResults = results.appShortcutResults,

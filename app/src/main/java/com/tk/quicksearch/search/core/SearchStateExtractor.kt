@@ -15,6 +15,7 @@ internal object SearchStateExtractor {
             allApps = s.allApps,
             suggestionExcludedApps = s.suggestionExcludedApps,
             resultExcludedApps = s.resultExcludedApps,
+            allAppsExcludedApps = s.allAppsExcludedApps,
             indexedAppCount = s.indexedAppCount,
             cacheLastUpdatedMillis = s.cacheLastUpdatedMillis,
             appShortcutResults = s.appShortcutResults,

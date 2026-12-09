@@ -137,6 +137,7 @@ internal fun SettingsNestedDetailScreen(
     val hasExcludedItems =
         state.suggestionExcludedApps.isNotEmpty() ||
             state.resultExcludedApps.isNotEmpty() ||
+            state.allAppsExcludedApps.isNotEmpty() ||
             state.excludedContacts.isNotEmpty() ||
             state.excludedFiles.isNotEmpty() ||
             state.excludedFileExtensions.isNotEmpty() ||

@@ -260,6 +260,7 @@
     <string name="permission_settings_dialog_title">Autorizzazione %1$s richiesta</string>
     <string name="toast_excluded_from_results">%1$s nascosto dai risultati</string>
     <string name="toast_excluded_from_suggestions">%1$s nascosto dai suggerimenti</string>
+    <string name="toast_excluded_from_all_apps">%1$s nascosto da Tutte le app</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1388,6 +1389,7 @@
     <string name="excluded_item_type_app_results">App (Risultati)</string>
     <string name="excluded_item_type_app_shortcut">Scorciatoia app</string>
     <string name="excluded_item_type_app_suggestions">App (Suggerimenti)</string>
+    <string name="excluded_item_type_app_all_apps">App (Tutte le app)</string>
     <string name="excluded_item_type_setting">Impostazione</string>
     <string name="excluded_item_type_search_result">Risultato di ricerca</string>
     <string name="permission_required_title">Autorizzazione richiesta</string>

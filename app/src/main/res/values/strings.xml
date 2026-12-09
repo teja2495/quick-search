@@ -268,6 +268,7 @@
     <string name="permission_settings_dialog_title">%1$s Permission Required</string>
     <string name="toast_excluded_from_results">%1$s hidden from results</string>
     <string name="toast_excluded_from_suggestions">%1$s hidden from suggestions</string>
+    <string name="toast_excluded_from_all_apps">%1$s hidden from All Apps</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1462,6 +1463,7 @@
     <string name="excluded_item_type_app_results">App (Results)</string>
     <string name="excluded_item_type_app_shortcut">App Shortcut</string>
     <string name="excluded_item_type_app_suggestions">App (Suggestions)</string>
+    <string name="excluded_item_type_app_all_apps">App (All Apps)</string>
     <string name="excluded_item_type_setting">Setting</string>
     <string name="excluded_item_type_search_result">Search Result</string>
     <string name="permission_required_title">Permission required</string>

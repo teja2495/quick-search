@@ -403,6 +403,7 @@ abstract class BasePreferences(
         // App preferences keys
         const val KEY_HIDDEN_SUGGESTIONS = "hidden_packages_suggestions"
         const val KEY_HIDDEN_RESULTS = "hidden_packages_results"
+        const val KEY_HIDDEN_ALL_APPS = "hidden_packages_all_apps"
         const val KEY_PINNED = "pinned_packages"
         const val KEY_PINNED_APP_ORDER = "pinned_app_order"
         const val KEY_APP_ICON_OVERRIDE_PREFIX = "app_icon_override_"

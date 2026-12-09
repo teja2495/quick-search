@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">Izin %1$s Diperlukan</string>
     <string name="toast_excluded_from_results">%1$s disembunyikan dari hasil</string>
     <string name="toast_excluded_from_suggestions">%1$s disembunyikan dari saran</string>
+    <string name="toast_excluded_from_all_apps">%1$s disembunyikan dari Semua Aplikasi</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1393,6 +1394,7 @@
     <string name="excluded_item_type_app_results">Aplikasi (Hasil)</string>
     <string name="excluded_item_type_app_shortcut">Pintasan Aplikasi</string>
     <string name="excluded_item_type_app_suggestions">Aplikasi (Saran)</string>
+    <string name="excluded_item_type_app_all_apps">Aplikasi (Semua Aplikasi)</string>
     <string name="excluded_item_type_setting">Pengaturan</string>
     <string name="excluded_item_type_search_result">Hasil Penelusuran</string>
     <string name="permission_required_title">Izin diperlukan</string>

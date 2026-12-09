@@ -127,6 +127,8 @@ class SearchViewModelManagementApiDelegate internal constructor(
     fun unhideAppFromSuggestions(appInfo: AppInfo) = appManager().unhideAppFromSuggestions(appInfo)
 
     fun unhideAppFromResults(appInfo: AppInfo) = appManager().unhideAppFromResults(appInfo)
+    fun hideAppFromAllApps(appInfo: AppInfo) = appManager().hideAppFromAllApps(appInfo)
+    fun unhideAppFromAllApps(appInfo: AppInfo) = appManager().unhideAppFromAllApps(appInfo)
 
     fun clearAllHiddenApps() = appManager().clearAllHiddenApps()
 

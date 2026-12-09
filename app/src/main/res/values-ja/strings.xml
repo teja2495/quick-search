@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">%1$s の権限が必要です</string>
     <string name="toast_excluded_from_results">%1$s を検索結果から非表示にしました</string>
     <string name="toast_excluded_from_suggestions">%1$s を候補から非表示にしました</string>
+    <string name="toast_excluded_from_all_apps">%1$s をすべてのアプリから非表示にしました</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1399,6 +1400,7 @@ www.google.com/search?q={{query}}</string>
     <string name="excluded_item_type_app_results">アプリ（検索結果）</string>
     <string name="excluded_item_type_app_shortcut">アプリのショートカット</string>
     <string name="excluded_item_type_app_suggestions">アプリ（候補）</string>
+    <string name="excluded_item_type_app_all_apps">アプリ（すべてのアプリ）</string>
     <string name="excluded_item_type_setting">設定</string>
     <string name="excluded_item_type_search_result">検索結果</string>
     <string name="permission_required_title">権限が必要です</string>

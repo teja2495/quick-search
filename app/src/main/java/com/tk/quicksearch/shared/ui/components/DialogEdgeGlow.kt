@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 
 /** How far the glow reaches in from the edge. */
 private val DialogEdgeGlowExtent = DesignTokens.SpacingMedium
@@ -34,7 +34,7 @@ private fun dialogEdgeGlowAlphaAt(distance: Float): Float {
  */
 @Composable
 fun Modifier.dialogEdgeGlow(shape: Shape): Modifier {
-    if (!LocalAmoledThemeActive.current) return this
+    if (!LocalAmoledPopupsActive.current) return this
     // Only the hue is taken; the rings set their own opacity.
     val glowColor = AppColors.Accent.copy(alpha = 1f)
     return this.then(dialogEdgeGlowModifier(glowColor, shape))

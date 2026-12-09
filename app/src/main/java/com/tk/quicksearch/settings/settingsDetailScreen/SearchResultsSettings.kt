@@ -357,6 +357,7 @@ fun SearchResultsSettingsSection(
     val hasExcludedItems =
         state.suggestionExcludedApps.isNotEmpty() ||
             state.resultExcludedApps.isNotEmpty() ||
+            state.allAppsExcludedApps.isNotEmpty() ||
             state.excludedContacts.isNotEmpty() ||
             state.excludedFiles.isNotEmpty() ||
             state.excludedSettings.isNotEmpty() ||

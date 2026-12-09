@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">需要 %1$s 权限</string>
     <string name="toast_excluded_from_results">%1$s 已从结果中隐藏</string>
     <string name="toast_excluded_from_suggestions">%1$s 已从建议中隐藏</string>
+    <string name="toast_excluded_from_all_apps">%1$s 已从所有应用中隐藏</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1374,6 +1375,7 @@
     <string name="excluded_item_type_app_results">应用 (搜索结果)</string>
     <string name="excluded_item_type_app_shortcut">应用快捷方式</string>
     <string name="excluded_item_type_app_suggestions">应用 (桌面建议)</string>
+    <string name="excluded_item_type_app_all_apps">应用 (所有应用)</string>
     <string name="excluded_item_type_setting">设置项</string>
     <string name="excluded_item_type_search_result">搜索结果</string>
     <string name="permission_required_title">需要相关权限</string>

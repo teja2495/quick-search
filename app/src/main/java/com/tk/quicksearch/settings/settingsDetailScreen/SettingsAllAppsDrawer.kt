@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.tk.quicksearch.search.apps.AppFolderAwareAllAppsDrawer
+import com.tk.quicksearch.search.apps.withoutAllAppsHidden
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import com.tk.quicksearch.search.apps.speedBump.SpeedBump
 import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLaunchWatcher
@@ -32,8 +33,8 @@ internal fun SettingsAllAppsDrawer(
     var triggerApp by remember { mutableStateOf<AppInfo?>(null) }
     var speedBumpApp by remember { mutableStateOf<AppInfo?>(null) }
     val drawerApps =
-        remember(uiState.allApps, uiState.includeNonLaunchableAppsInSearch) {
-            uiState.allApps.filter { app -> uiState.includeNonLaunchableAppsInSearch || app.hasLaunchIntent }
+        remember(uiState.allApps, uiState.allAppsExcludedApps, uiState.includeNonLaunchableAppsInSearch) {
+            uiState.allApps.withoutAllAppsHidden(uiState.allAppsExcludedApps, uiState.includeNonLaunchableAppsInSearch)
         }
     val pinnedPackageNames =
         remember(uiState.pinnedApps) { uiState.pinnedApps.map { it.launchCountKey() }.toSet() }
@@ -65,7 +66,7 @@ internal fun SettingsAllAppsDrawer(
         onUninstallClick = { app ->
             runAfterUnlock(app.packageName, app.appName) { viewModel.requestUninstall(app) }
         },
-        onHideApp = viewModel::hideApp,
+        onHideApp = viewModel::hideAppFromAllApps,
         onDisableAppShortcut = { shortcut -> viewModel.setAppShortcutEnabled(shortcut, false) },
         onPinApp = viewModel::pinApp,
         onUnpinApp = viewModel::unpinApp,

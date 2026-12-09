@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
+import com.tk.quicksearch.search.apps.withoutAllAppsHidden
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutDisplayName
@@ -478,8 +479,8 @@ internal fun buildSectionParams(
             }
         }
     val allAppsDrawerApps =
-        remember(state.allApps, state.includeNonLaunchableAppsInSearch) {
-            state.allApps.filter { app -> state.includeNonLaunchableAppsInSearch || app.hasLaunchIntent }
+        remember(state.allApps, state.allAppsExcludedApps, state.includeNonLaunchableAppsInSearch) {
+            state.allApps.withoutAllAppsHidden(state.allAppsExcludedApps, state.includeNonLaunchableAppsInSearch)
         }
     // Kept out of appsParams so rebuilding it (any of its many keys changing) does not hand every
     // app tile new callbacks, which recomposes the whole grid.

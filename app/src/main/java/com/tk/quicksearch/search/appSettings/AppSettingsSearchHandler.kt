@@ -142,6 +142,7 @@ class AppSettingsSearchHandler(
     private fun hasExcludedItems(): Boolean =
         userPreferences.getSuggestionHiddenPackages().isNotEmpty() ||
             userPreferences.getResultHiddenPackages().isNotEmpty() ||
+            userPreferences.getAllAppsHiddenPackages().isNotEmpty() ||
             userPreferences.getExcludedContactIds().isNotEmpty() ||
             userPreferences.getExcludedFileUris().isNotEmpty() ||
             userPreferences.getExcludedFileExtensions().isNotEmpty() ||

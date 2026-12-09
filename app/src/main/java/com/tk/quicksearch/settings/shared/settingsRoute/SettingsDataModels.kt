@@ -36,6 +36,7 @@ import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 data class SettingsScreenState(
     val suggestionExcludedApps: List<AppInfo>,
     val resultExcludedApps: List<AppInfo>,
+    val allAppsExcludedApps: List<AppInfo>,
     val excludedContacts: List<ContactInfo>,
     val excludedFiles: List<DeviceFile>,
     val excludedSettings: List<DeviceSetting>,
@@ -151,6 +152,7 @@ data class SettingsScreenState(
             SearchResultsSettingsState(
                 suggestionExcludedApps = suggestionExcludedApps,
                 resultExcludedApps = resultExcludedApps,
+                allAppsExcludedApps = allAppsExcludedApps,
                 excludedContacts = excludedContacts,
                 excludedFiles = excludedFiles,
                 excludedSettings = excludedSettings,
@@ -286,6 +288,7 @@ data class SettingsScreenCallbacks(
     val onBack: () -> Unit,
     val onRemoveSuggestionExcludedApp: (AppInfo) -> Unit,
     val onRemoveResultExcludedApp: (AppInfo) -> Unit,
+    val onRemoveAllAppsExcludedApp: (AppInfo) -> Unit,
     val onRemoveExcludedContact: (ContactInfo) -> Unit,
     val onRemoveExcludedFile: (DeviceFile) -> Unit,
     val onRemoveExcludedSetting: (DeviceSetting) -> Unit,
@@ -413,6 +416,7 @@ data class SettingsScreenCallbacks(
                 onClearAllExclusions = onClearAllExclusions,
                 onRemoveSuggestionExcludedApp = onRemoveSuggestionExcludedApp,
                 onRemoveResultExcludedApp = onRemoveResultExcludedApp,
+                onRemoveAllAppsExcludedApp = onRemoveAllAppsExcludedApp,
                 onRemoveExcludedContact = onRemoveExcludedContact,
                 onRemoveExcludedFile = onRemoveExcludedFile,
                 onRemoveExcludedSetting = onRemoveExcludedSetting,
@@ -506,6 +510,7 @@ data class SettingsScreenCallbacks(
 data class SearchResultsSettingsState(
     val suggestionExcludedApps: List<AppInfo>,
     val resultExcludedApps: List<AppInfo>,
+    val allAppsExcludedApps: List<AppInfo>,
     val excludedContacts: List<ContactInfo>,
     val excludedFiles: List<DeviceFile>,
     val excludedSettings: List<DeviceSetting>,
@@ -630,6 +635,7 @@ data class SearchResultsSettingsCallbacks(
     val onClearAllExclusions: () -> Unit,
     val onRemoveSuggestionExcludedApp: (AppInfo) -> Unit,
     val onRemoveResultExcludedApp: (AppInfo) -> Unit,
+    val onRemoveAllAppsExcludedApp: (AppInfo) -> Unit,
     val onRemoveExcludedContact: (ContactInfo) -> Unit,
     val onRemoveExcludedFile: (DeviceFile) -> Unit,
     val onRemoveExcludedSetting: (DeviceSetting) -> Unit,

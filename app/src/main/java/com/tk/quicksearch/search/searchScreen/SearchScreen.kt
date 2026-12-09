@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
@@ -62,6 +63,7 @@ fun SearchScreen(
     onAppInfoClick: (AppInfo) -> Unit,
     onUninstallClick: (AppInfo) -> Unit,
     onHideApp: (AppInfo) -> Unit,
+    onHideAppFromAllApps: (AppInfo) -> Unit,
     onPinApp: (AppInfo) -> Unit,
     onUnpinApp: (AppInfo) -> Unit,
     onReorderPinnedApps: (List<AppInfo>) -> Unit,
@@ -508,8 +510,12 @@ fun SearchScreen(
     } // CompositionLocalProvider(LocalImageBackgroundIsDark)
 
     // Dialogs (outside SearchScreenContent, so they need the AMOLED flag themselves)
-    CompositionLocalProvider(LocalAmoledThemeActive provides rememberSearchSurfaceColors(state).amoledSurfacesActive) {
-        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams)
+    val dialogSurfaceColors = rememberSearchSurfaceColors(state)
+    CompositionLocalProvider(
+        LocalAmoledThemeActive provides dialogSurfaceColors.amoledSurfacesActive,
+        LocalAmoledPopupsActive provides dialogSurfaceColors.amoledPopupsActive,
+    ) {
+        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams, onHideApp = onHideAppFromAllApps)
         SearchScreenDialogLogic(
             state = state,
             nicknameDialogState = stateResult.nicknameDialogState,

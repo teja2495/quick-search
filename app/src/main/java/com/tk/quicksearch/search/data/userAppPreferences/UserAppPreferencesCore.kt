@@ -121,6 +121,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getResultHiddenPackages(): Set<String> = appPreferences.getResultHiddenPackages()
 
+    fun getAllAppsHiddenPackages(): Set<String> = appPreferences.getAllAppsHiddenPackages()
+
     fun getPinnedPackages(): Set<String> = appPreferences.getPinnedPackages()
 
     fun getPinnedPackageOrder(): List<String> = appPreferences.getPinnedPackageOrder()
@@ -139,6 +141,12 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun unhidePackageInResults(packageName: String): Set<String> =
             appPreferences.unhidePackageInResults(packageName)
+
+    fun hidePackageInAllApps(packageName: String): Set<String> =
+            appPreferences.hidePackageInAllApps(packageName)
+
+    fun unhidePackageInAllApps(packageName: String): Set<String> =
+            appPreferences.unhidePackageInAllApps(packageName)
 
     fun pinPackage(packageName: String): Set<String> = appPreferences.pinPackage(packageName)
 
@@ -165,6 +173,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
             appPreferences.clearAllHiddenAppsInSuggestions()
 
     fun clearAllHiddenAppsInResults(): Set<String> = appPreferences.clearAllHiddenAppsInResults()
+
+    fun clearAllHiddenAppsInAllApps(): Set<String> = appPreferences.clearAllHiddenAppsInAllApps()
 
     fun getAppLaunchCount(packageName: String): Int = appPreferences.getAppLaunchCount(packageName)
 

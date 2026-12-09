@@ -193,3 +193,9 @@ val LocalSearchColorTheme = staticCompositionLocalOf<SearchColorTheme?> { null }
 
 /** True when AMOLED true-black theme surfaces are active (dark Mono + AMOLED toggle). */
 val LocalAmoledThemeActive = staticCompositionLocalOf { false }
+
+/**
+ * True when dialogs, drawers, and popups are true black: the AMOLED toggle is on in dark mode,
+ * whatever the background (theme, wallpaper, or custom image).
+ */
+val LocalAmoledPopupsActive = staticCompositionLocalOf { false }

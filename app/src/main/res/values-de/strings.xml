@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">Berechtigung %1$s erforderlich</string>
     <string name="toast_excluded_from_results">%1$s aus den Ergebnissen ausgeblendet</string>
     <string name="toast_excluded_from_suggestions">%1$s aus den Vorschlägen ausgeblendet</string>
+    <string name="toast_excluded_from_all_apps">%1$s aus „Alle Apps“ ausgeblendet</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1389,6 +1390,7 @@
     <string name="excluded_item_type_app_results">App (Ergebnisse)</string>
     <string name="excluded_item_type_app_shortcut">App-Verknüpfung</string>
     <string name="excluded_item_type_app_suggestions">App (Vorschläge)</string>
+    <string name="excluded_item_type_app_all_apps">App (Alle Apps)</string>
     <string name="excluded_item_type_setting">Einstellung</string>
     <string name="excluded_item_type_search_result">Suchergebnis</string>
     <string name="permission_required_title">Berechtigung erforderlich</string>

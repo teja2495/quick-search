@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">%1$s अनुमति आवश्यक</string>
     <string name="toast_excluded_from_results">%1$s को परिणामों से छिपाया गया</string>
     <string name="toast_excluded_from_suggestions">%1$s को सुझावों से छिपाया गया</string>
+    <string name="toast_excluded_from_all_apps">%1$s को सभी ऐप्स से छिपाया गया</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1389,6 +1390,7 @@
     <string name="excluded_item_type_app_results">ऐप (परिणाम)</string>
     <string name="excluded_item_type_app_shortcut">ऐप शॉर्टकट</string>
     <string name="excluded_item_type_app_suggestions">ऐप (सुझाव)</string>
+    <string name="excluded_item_type_app_all_apps">ऐप (सभी ऐप्स)</string>
     <string name="excluded_item_type_setting">सेटिंग</string>
     <string name="excluded_item_type_search_result">खोज परिणाम</string>
     <string name="permission_required_title">अनुमति आवश्यक</string>

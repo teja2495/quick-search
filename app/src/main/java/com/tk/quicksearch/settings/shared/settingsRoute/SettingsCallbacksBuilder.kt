@@ -44,6 +44,7 @@ internal fun buildSettingsScreenCallbacks(
         onBack = handlers.onBack,
         onRemoveSuggestionExcludedApp = viewModel::unhideAppFromSuggestions,
         onRemoveResultExcludedApp = viewModel::unhideAppFromResults,
+        onRemoveAllAppsExcludedApp = viewModel::unhideAppFromAllApps,
         onRemoveExcludedContact = viewModel::removeExcludedContact,
         onRemoveExcludedFile = viewModel::removeExcludedFile,
         onRemoveExcludedSetting = viewModel::removeExcludedSetting,

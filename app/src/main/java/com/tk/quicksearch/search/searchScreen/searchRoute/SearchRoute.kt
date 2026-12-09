@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.rememberSearchSurfaceColors
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import com.tk.quicksearch.searchEngines.shared.LocalAiSearchMultiModelLauncher
 import com.tk.quicksearch.searchEngines.shared.LocalSearchTargetAlternateOpen
 import androidx.compose.runtime.DisposableEffect
@@ -430,6 +431,7 @@ fun SearchRoute(
                 }
             },
             onHideApp = onHideAppWithUndo,
+            onHideAppFromAllApps = undoActions.onHideAppFromAllAppsWithUndo,
             onPinApp = viewModel::pinApp,
             onUnpinApp = viewModel::unpinApp,
             onReorderPinnedApps = viewModel::reorderPinnedApps,
@@ -740,9 +742,11 @@ fun SearchRoute(
         }
 
         // The route's own dialogs count as popups over Home too.
+        val routeSurfaceColors = rememberSearchSurfaceColors(uiState)
         CompositionLocalProvider(
             LocalOpenPopupTracker provides openPopupTracker,
-            LocalAmoledThemeActive provides rememberSearchSurfaceColors(uiState).amoledSurfacesActive,
+            LocalAmoledThemeActive provides routeSurfaceColors.amoledSurfacesActive,
+            LocalAmoledPopupsActive provides routeSurfaceColors.amoledPopupsActive,
         ) { SearchRouteOverlays(
             viewModel = viewModel,
             uiState = uiState,

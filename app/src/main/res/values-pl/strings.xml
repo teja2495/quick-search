@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">Wymagane uprawnienie: %1$s</string>
     <string name="toast_excluded_from_results">%1$s ukryto w wynikach</string>
     <string name="toast_excluded_from_suggestions">%1$s ukryto w sugestiach</string>
+    <string name="toast_excluded_from_all_apps">%1$s ukryto we Wszystkich aplikacjach</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1434,6 +1435,7 @@ www.google.com/search?q={{query}}</string>
     <string name="excluded_item_type_app_results">Aplikacja (Wyniki)</string>
     <string name="excluded_item_type_app_shortcut">Skrót aplikacji</string>
     <string name="excluded_item_type_app_suggestions">Aplikacja (Sugestie)</string>
+    <string name="excluded_item_type_app_all_apps">Aplikacja (Wszystkie aplikacje)</string>
     <string name="excluded_item_type_setting">Ustawienie</string>
     <string name="excluded_item_type_search_result">Wynik wyszukiwania</string>
     <string name="permission_required_title">Wymagane uprawnienie</string>

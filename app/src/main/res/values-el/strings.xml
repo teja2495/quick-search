@@ -261,6 +261,7 @@
     <string name="permission_settings_dialog_title">Απαιτείται άδεια %1$s</string>
     <string name="toast_excluded_from_results">Το %1$s αποκρύφτηκε από τα αποτελέσματα</string>
     <string name="toast_excluded_from_suggestions">Το %1$s αποκρύφτηκε από τις προτάσεις</string>
+    <string name="toast_excluded_from_all_apps">Το %1$s αποκρύφτηκε από την ενότητα «Όλες οι εφαρμογές»</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1389,6 +1390,7 @@
     <string name="excluded_item_type_app_results">Εφαρμογή (Αποτελέσματα)</string>
     <string name="excluded_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="excluded_item_type_app_suggestions">Εφαρμογή (Προτάσεις)</string>
+    <string name="excluded_item_type_app_all_apps">Εφαρμογή (Όλες οι εφαρμογές)</string>
     <string name="excluded_item_type_setting">Ρύθμιση</string>
     <string name="excluded_item_type_search_result">Αποτέλεσμα αναζήτησης</string>
     <string name="permission_required_title">Απαιτείται άδεια</string>

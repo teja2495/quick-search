@@ -262,6 +262,7 @@
     <string name="permission_settings_dialog_title">مطلوب إذن %1$s</string>
     <string name="toast_excluded_from_results">تم إخفاء %1$s من النتائج</string>
     <string name="toast_excluded_from_suggestions">تم إخفاء %1$s من الاقتراحات</string>
+    <string name="toast_excluded_from_all_apps">تم إخفاء %1$s من جميع التطبيقات</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1450,6 +1451,7 @@
     <string name="excluded_item_type_app_results">التطبيقات (النتائج)</string>
     <string name="excluded_item_type_app_shortcut">اختصارات التطبيقات</string>
     <string name="excluded_item_type_app_suggestions">التطبيقات (الاقتراحات)</string>
+    <string name="excluded_item_type_app_all_apps">التطبيقات (جميع التطبيقات)</string>
     <string name="excluded_item_type_setting">الإعدادات</string>
     <string name="excluded_item_type_search_result">نتيجة بحث</string>
     <string name="permission_required_title">مطلوب إذن</string>

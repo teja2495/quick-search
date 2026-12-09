@@ -257,6 +257,7 @@
     <string name="permission_settings_dialog_title">%1$s 권한 필요</string>
     <string name="toast_excluded_from_results">%1$s 숨김 (검색 결과)</string>
     <string name="toast_excluded_from_suggestions">%1$s 숨김 (추천)</string>
+    <string name="toast_excluded_from_all_apps">%1$s 숨김 (모든 앱)</string>
 
     <!-- ============================================================================
          Accessibility
@@ -1388,6 +1389,7 @@
     <string name="excluded_item_type_app_results">앱(검색 결과)</string>
     <string name="excluded_item_type_app_shortcut">앱 바로가기</string>
     <string name="excluded_item_type_app_suggestions">앱(추천)</string>
+    <string name="excluded_item_type_app_all_apps">앱(모든 앱)</string>
     <string name="excluded_item_type_setting">설정</string>
     <string name="excluded_item_type_search_result">검색 결과</string>
     <string name="permission_required_title">권한 필요</string>

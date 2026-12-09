@@ -265,6 +265,7 @@
     <string name="permission_settings_dialog_title">Machtiging %1$s vereist</string>
     <string name="toast_excluded_from_results">%1$s verborgen in resultaten</string>
     <string name="toast_excluded_from_suggestions">%1$s verborgen in suggesties</string>
+    <string name="toast_excluded_from_all_apps">%1$s verborgen in Alle apps</string>
 
     
     <!-- ============================================================================
@@ -1443,6 +1444,7 @@ www.google.com/search?q={{query}}</string>
     <string name="excluded_item_type_app_results">App (Resultaten)</string>
     <string name="excluded_item_type_app_shortcut">App-snelkoppeling</string>
     <string name="excluded_item_type_app_suggestions">App (Suggesties)</string>
+    <string name="excluded_item_type_app_all_apps">App (Alle apps)</string>
     <string name="excluded_item_type_setting">Instelling</string>
     <string name="excluded_item_type_search_result">Zoekresultaat</string>
     <string name="permission_required_title">Machtiging vereist</string>

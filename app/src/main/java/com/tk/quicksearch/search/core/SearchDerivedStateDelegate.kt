@@ -117,6 +117,7 @@ internal class SearchDerivedStateDelegate(
 
         val suggestionHiddenPackages = userPreferences.getSuggestionHiddenPackages()
         val resultHiddenPackages = userPreferences.getResultHiddenPackages()
+        val allAppsHiddenPackages = userPreferences.getAllAppsHiddenPackages()
         val pinnedPackages = userPreferences.getPinnedPackages()
         val pinnedOrder by lazy(LazyThreadSafetyMode.NONE) { appSearchManager.readPinnedOrder() }
         val visibleAppList = appSearchManager.availableApps(suggestionHiddenPackages)
@@ -219,6 +220,10 @@ internal class SearchDerivedStateDelegate(
             apps.filter { !it.isArchived && resultHiddenPackages.contains(it.launchCountKey()) }.sortedBy {
                 it.appName.lowercase(Locale.getDefault())
             }
+        val allAppsHiddenAppList =
+            apps.filter { !it.isArchived && allAppsHiddenPackages.contains(it.launchCountKey()) }.sortedBy {
+                it.appName.lowercase(Locale.getDefault())
+            }
 
         updateResultsState { state ->
             state.copy(
@@ -231,6 +236,7 @@ internal class SearchDerivedStateDelegate(
                 pinnedApps = pinnedAppsForSuggestions,
                 suggestionExcludedApps = suggestionHiddenAppList,
                 resultExcludedApps = resultHiddenAppList,
+                allAppsExcludedApps = allAppsHiddenAppList,
                 indexedAppCount = visibleAppList.size,
                 cacheLastUpdatedMillis = lastUpdated ?: state.cacheLastUpdatedMillis,
                 nicknameUpdateVersion =

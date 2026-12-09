@@ -89,7 +89,8 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   from a hue and chroma by `generateBundle`. AMOLED black applies to any theme in dark mode: on the
   search and Home surfaces only when the background is the theme gradient, and always on settings
   pages.
-  Under AMOLED, dialogs and drawers (`AppColors.DialogBackground`) are black too, and the shared
+  Under AMOLED, dialogs, drawers, and popups (`AppColors.DialogBackground`) are black too, whatever
+  the background (theme, wallpaper, or custom image; `LocalAmoledPopupsActive`), and the shared
   wrappers (`AppDialogSurface`, `AppAlertDialog`, `AppBottomPopup`, `AppBottomSheet`) add a soft
   accent glow just inside their edge (`Modifier.dialogEdgeGlow`) so they stay distinct from the
   screen. It is drawn inside because dialog windows and sheets clip anything past their bounds;
@@ -102,7 +103,7 @@ feature, screen, or component starts from the Material 3 guideline for that patt
 
 It exposes composition locals in `AppColorPalette.kt` (`LocalAppIsDarkTheme`, `LocalAppTheme`,
 `LocalIsSystemWallpaperActive`, `LocalImageBackgroundIsDark`, `LocalDeviceDynamicColorsActive`,
-`LocalAmoledThemeActive`, `LocalSearchColorTheme`). Prefer an existing `AppColors` token over
+`LocalAmoledThemeActive`, `LocalAmoledPopupsActive`, `LocalSearchColorTheme`). Prefer an existing `AppColors` token over
 branching on these directly.
 
 `HomeTextContrastTheme` (also in `Theme.kt`) wraps the search content area in Compact Layout (not

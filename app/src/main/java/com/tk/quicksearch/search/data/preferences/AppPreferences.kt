@@ -21,6 +21,8 @@ class AppPreferences(
 
     fun getResultHiddenPackages(): Set<String> = getStringSet(BasePreferences.KEY_HIDDEN_RESULTS)
 
+    fun getAllAppsHiddenPackages(): Set<String> = getStringSet(BasePreferences.KEY_HIDDEN_ALL_APPS)
+
     fun getPinnedPackages(): Set<String> = getPinnedStringItems(BasePreferences.KEY_PINNED)
 
     fun getPinnedPackageOrder(): List<String> {
@@ -64,6 +66,16 @@ class AppPreferences(
 
     fun unhidePackageInResults(packageName: String): Set<String> =
         updateStringSet(BasePreferences.KEY_HIDDEN_RESULTS) {
+            it.remove(packageName)
+        }
+
+    fun hidePackageInAllApps(packageName: String): Set<String> =
+        updateStringSet(BasePreferences.KEY_HIDDEN_ALL_APPS) {
+            it.add(packageName)
+        }
+
+    fun unhidePackageInAllApps(packageName: String): Set<String> =
+        updateStringSet(BasePreferences.KEY_HIDDEN_ALL_APPS) {
             it.remove(packageName)
         }
 
@@ -141,6 +153,8 @@ class AppPreferences(
     fun clearAllHiddenAppsInSuggestions(): Set<String> = clearStringSet(BasePreferences.KEY_HIDDEN_SUGGESTIONS)
 
     fun clearAllHiddenAppsInResults(): Set<String> = clearStringSet(BasePreferences.KEY_HIDDEN_RESULTS)
+
+    fun clearAllHiddenAppsInAllApps(): Set<String> = clearStringSet(BasePreferences.KEY_HIDDEN_ALL_APPS)
 
     fun getAppLaunchCount(packageName: String): Int = getAppLaunchCount(packageName, null)
 

@@ -16,6 +16,13 @@ import com.tk.quicksearch.shared.ui.theme.ThemeColorRegistry
 internal const val NEUTRAL_APP_THEME_INTENSITY = 0.5f
 private const val MAX_APP_THEME_TONE_SHIFT = 0.38f
 
+/** Dialogs, drawers, and popups follow AMOLED black regardless of the background source. */
+internal fun isAmoledPopupTheme(
+    amoledThemeEnabled: Boolean,
+    isDarkMode: Boolean,
+    deviceThemeEnabled: Boolean = false,
+): Boolean = amoledThemeEnabled && isDarkMode && !deviceThemeEnabled
+
 internal fun isAmoledSurfaceTheme(
     amoledThemeEnabled: Boolean,
     theme: AppTheme,

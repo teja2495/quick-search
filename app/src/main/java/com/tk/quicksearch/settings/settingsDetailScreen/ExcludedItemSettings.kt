@@ -52,11 +52,13 @@ private val SECTION_SPACER_HEIGHT = 4.dp
 fun ExcludedItemScreen(
     suggestionExcludedApps: List<AppInfo>,
     resultExcludedApps: List<AppInfo>,
+    allAppsExcludedApps: List<AppInfo>,
     excludedContacts: List<ContactInfo>,
     excludedFiles: List<DeviceFile>,
     excludedFileExtensions: Set<String>,
     onRemoveSuggestionExcludedApp: (AppInfo) -> Unit,
     onRemoveResultExcludedApp: (AppInfo) -> Unit,
+    onRemoveAllAppsExcludedApp: (AppInfo) -> Unit,
     onRemoveExcludedContact: (ContactInfo) -> Unit,
     onRemoveExcludedFile: (DeviceFile) -> Unit,
     onRemoveExcludedFileExtension: (String) -> Unit,
@@ -75,6 +77,7 @@ fun ExcludedItemScreen(
         remember(
             suggestionExcludedApps,
             resultExcludedApps,
+            allAppsExcludedApps,
             excludedContacts,
             excludedFiles,
             excludedFileExtensions,
@@ -86,6 +89,7 @@ fun ExcludedItemScreen(
             (
                 suggestionExcludedApps.map { ExcludedItem.SuggestionApp(it) } +
                     resultExcludedApps.map { ExcludedItem.ResultApp(it) } +
+                    allAppsExcludedApps.map { ExcludedItem.AllAppsApp(it) } +
                     excludedContacts.map { ExcludedItem.Contact(it) } +
                     excludedFiles.map { ExcludedItem.File(it) } +
                     excludedFileExtensions.map { ExcludedItem.FileExtension(it) } +
@@ -139,6 +143,10 @@ fun ExcludedItemScreen(
 
                         is ExcludedItem.ResultApp -> {
                             onRemoveResultExcludedApp(item.appInfo)
+                        }
+
+                        is ExcludedItem.AllAppsApp -> {
+                            onRemoveAllAppsExcludedApp(item.appInfo)
                         }
 
                         is ExcludedItem.Contact -> {
@@ -287,6 +295,10 @@ private fun ExcludedItemIcon(
         is ExcludedItem.ResultApp -> {
             AppIconPlaceholder(appInfo = item.appInfo, iconPackPackage = iconPackPackage)
         }
+
+        is ExcludedItem.AllAppsApp -> {
+            AppIconPlaceholder(appInfo = item.appInfo, iconPackPackage = iconPackPackage)
+        }
     }
 }
 
@@ -389,6 +401,13 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = appInfo.appName
         override val typeLabelRes: Int = R.string.excluded_item_type_app_results
+    }
+
+    data class AllAppsApp(
+        val appInfo: AppInfo,
+    ) : ExcludedItem() {
+        override val displayName: String = appInfo.appName
+        override val typeLabelRes: Int = R.string.excluded_item_type_app_all_apps
     }
 
     data class Contact(

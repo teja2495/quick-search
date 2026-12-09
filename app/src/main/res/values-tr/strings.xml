@@ -260,6 +260,7 @@
 <string name="permission_settings_dialog_title">%1$s İzni Gerekli</string>
 <string name="toast_excluded_from_results">%1$s - sonuçlardan gizlendi</string>
 <string name="toast_excluded_from_suggestions">%1$s - önerilerden gizlendi</string>
+<string name="toast_excluded_from_all_apps">%1$s - Tüm uygulamalardan gizlendi</string>
 
 <!-- ============================================================================
      Accessibility
@@ -1388,6 +1389,7 @@
 <string name="excluded_item_type_app_results">Uygulama (Sonuçlar)</string>
 <string name="excluded_item_type_app_shortcut">Uygulama kısayolu</string>
 <string name="excluded_item_type_app_suggestions">Uygulama (Öneriler)</string>
+<string name="excluded_item_type_app_all_apps">Uygulama (Tüm uygulamalar)</string>
 <string name="excluded_item_type_setting">Ayar</string>
 <string name="excluded_item_type_search_result">Arama Sonucu</string>
 <string name="permission_required_title">İzin gerekli</string>

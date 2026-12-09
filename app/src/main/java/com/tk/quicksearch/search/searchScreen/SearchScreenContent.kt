@@ -319,7 +319,6 @@ internal fun SearchScreenContent(
                 state.searchBarStyle
             }
     val surfaceColors = rememberSearchSurfaceColors(state)
-    val amoledSurfacesActive = surfaceColors.amoledSurfacesActive
     val searchColorTheme = surfaceColors.searchColorTheme
     val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
@@ -628,7 +627,8 @@ internal fun SearchScreenContent(
 
     CompositionLocalProvider(
         LocalSearchColorTheme provides searchColorTheme,
-        LocalAmoledThemeActive provides amoledSurfacesActive,
+        LocalAmoledThemeActive provides surfaceColors.amoledSurfacesActive,
+        com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive provides surfaceColors.amoledPopupsActive,
         LocalSearchResultQuery provides state.query.trim(),
         // The split overlay's results stay inside their own card instead of reaching under the bars.
         LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { isOverlayPresentation && showSearchField },
