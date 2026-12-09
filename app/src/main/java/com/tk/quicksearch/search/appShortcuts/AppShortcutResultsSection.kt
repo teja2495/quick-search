@@ -329,20 +329,27 @@ internal fun AppShortcutRow(
 ) {
         val context = androidx.compose.ui.platform.LocalContext.current
         val customizationRemover = LocalItemCustomizationRemover.current
-        val addToHomeHandler =
-                remember(context) { com.tk.quicksearch.search.common.AddToHomeHandler(context) }
         var showOptions by remember { mutableStateOf(false) }
         val view = LocalView.current
         val displayName = shortcutDisplayName(shortcut)
         val iconSizePx = with(LocalDensity.current) { ICON_SIZE.dp.roundToPx() }
-        val iconBitmap = rememberShortcutIcon(shortcut = shortcut, iconSizePx = iconSizePx)
-        val appIconResult =
-                rememberAppIcon(
-                        packageName = shortcut.packageName,
-                        iconPackPackage = iconPackPackage
-                )
+        val iconBitmap =
+                if (icon == null) {
+                        rememberShortcutIcon(shortcut = shortcut, iconSizePx = iconSizePx)
+                } else {
+                        null
+                }
+        val displayIcon =
+                iconBitmap
+                        ?: if (icon == null) {
+                                rememberAppIcon(
+                                        packageName = shortcut.packageName,
+                                        iconPackPackage = iconPackPackage,
+                                ).bitmap
+                        } else {
+                                null
+                        }
         val hasEmbeddedOrOverrideIcon = !shortcut.iconBase64.isNullOrBlank()
-        val displayIcon = iconBitmap ?: appIconResult.bitmap
         // Icons load off the main thread. Keep the row at full height while they do and leave only
         // the icon slot empty; skipping the row collapsed its card to a sliver for a frame or two.
         val iconPending = displayIcon == null && icon == null && !hasEmbeddedOrOverrideIcon
@@ -439,7 +446,10 @@ internal fun AppShortcutRow(
                                 onRemoveTrigger = customizationRemover?.let { remover -> { remover.removeAppShortcutTrigger(shortcut) } },
                                 onEditCustomShortcut = onEditCustomShortcut,
                                 onEditShortcutIcon = onEditShortcutIcon,
-                                onAddToHome = { addToHomeHandler.addAppShortcutToHome(shortcut) },
+                                onAddToHome = {
+                                        com.tk.quicksearch.search.common.AddToHomeHandler(context)
+                                                .addAppShortcutToHome(shortcut)
+                                },
                                 iconPackPackage = iconPackPackage,
                                 showPinnedItemMenu = showPinnedItemMenu,
                         )
@@ -534,23 +544,25 @@ private fun AppShortcutDropdownMenu(
         iconPackPackage: String?,
         showPinnedItemMenu: Boolean = false,
 ) {
+        // Every result row composes its menu while closed; skip menu state, preferences,
+        // icons, and menu item list allocation until the menu has actually been opened.
+        var hasOpened by remember { mutableStateOf(expanded) }
+        LaunchedEffect(expanded) { if (expanded) hasOpened = true }
+        val isActive = expanded || hasOpened
+        if (!isActive) return
+
         val context = LocalContext.current
         val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
         val displayName = shortcutDisplayName(shortcut)
         val density = LocalDensity.current
         val iconSizePx = remember(density) { with(density) { 40.dp.roundToPx().coerceAtLeast(1) } }
-        // Every result row composes its menu while closed; only load its icons and state once
-        // it has been opened (and keep them for the close animation).
-        var hasOpened by remember { mutableStateOf(expanded) }
-        LaunchedEffect(expanded) { if (expanded) hasOpened = true }
-        val isActive = expanded || hasOpened
-        val iconBitmap = if (isActive) rememberShortcutIcon(shortcut = shortcut, iconSizePx = iconSizePx) else null
+        val iconBitmap = rememberShortcutIcon(shortcut = shortcut, iconSizePx = iconSizePx)
         val headerIcon =
-                iconBitmap ?: if (isActive) {
-                        rememberAppIcon(packageName = shortcut.packageName, iconPackPackage = iconPackPackage).bitmap
-                } else {
-                        null
-                }
+                iconBitmap
+                        ?: rememberAppIcon(
+                                packageName = shortcut.packageName,
+                                iconPackPackage = iconPackPackage,
+                        ).bitmap
         val isUserCreated = isUserCreatedShortcut(shortcut)
         val notificationAction = CustomWidgetButtonAction.AppShortcut(
                 packageName = shortcut.packageName,

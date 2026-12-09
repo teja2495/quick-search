@@ -150,6 +150,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val warmSearchableAppsSnapshot: (List<AppInfo>) -> Unit,
     internal val refreshSettingsState: () -> Unit,
     internal val refreshAppShortcutsState: () -> Unit,
+    internal val refreshAppShortcutsStateFromBackground: suspend () -> Unit,
     internal val refreshDerivedState: (Long?, Boolean?) -> Unit,
     internal val refreshPostStartupState: () -> Unit,
     internal val saveStartupSurfaceSnapshotAsync: (Boolean, Boolean) -> Unit,
@@ -456,7 +457,7 @@ internal class SearchStartupLifecycleDelegate(
             // persisted cache as soon as deferred initialization begins so they do not wait for
             // the long-idle system refresh below.
             if (appShortcutSearchHandler.loadCachedShortcutsOnly()) {
-                withContext(Dispatchers.Main) { refreshAppShortcutsState() }
+                refreshAppShortcutsStateFromBackground()
                 StartupTrace.mark("QS.Home.ShortcutsCacheAvailable")
             }
 
@@ -671,26 +672,11 @@ internal class SearchStartupLifecycleDelegate(
                         availableLlmModelsByProvider = state.availableLlmModelsByProvider,
                     )
                 }
-                val pinnedAppShortcutsState = appShortcutSearchHandler.getPinnedAndExcludedOnly()
-                val iconOverrides = userPreferences.getAllAppShortcutIconOverrides()
-                updateUiState { state ->
-                    state.copy(
-                        allAppShortcuts =
-                            applyAppShortcutIconOverrides(
-                                appShortcutSearchHandler.getAvailableShortcuts(),
-                                iconOverrides,
-                            ),
-                        disabledAppShortcutIds = userPreferences.getDisabledAppShortcutIds(),
-                        pinnedAppShortcuts =
-                            applyAppShortcutIconOverrides(pinnedAppShortcutsState.pinned, iconOverrides),
-                        excludedAppShortcuts =
-                            applyAppShortcutIconOverrides(pinnedAppShortcutsState.excluded, iconOverrides),
-                    )
-                }
-
                 // App settings build themselves lazily on the first matching query. Device
                 // settings do the same on their IO search path. Refresh app shortcuts only in
-                // the long-idle tier; their bounded cache was already loaded above.
+                // the long-idle tier; their bounded cache was already loaded above, and
+                // loadAppShortcuts() refreshes from the system and publishes all shortcut state
+                // off the main thread.
                 loadAppShortcuts()
 
                 // The persisted package is applied to initial state before first render. Keep the

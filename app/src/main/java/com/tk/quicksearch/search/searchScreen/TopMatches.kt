@@ -14,6 +14,7 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.appSettings.AppSettingResult
+import com.tk.quicksearch.search.appShortcuts.AppShortcutCombinedFieldsCache
 import com.tk.quicksearch.search.appShortcuts.AppShortcutSearchPolicy
 import com.tk.quicksearch.search.apps.AppNameAbbreviation
 import com.tk.quicksearch.search.apps.AppSearchInitials
@@ -42,8 +43,12 @@ import com.tk.quicksearch.search.searchScreen.components.predictedSubmitHighligh
 import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
+import com.tk.quicksearch.search.utils.CachedSearchMatcher
+import com.tk.quicksearch.search.utils.DefaultSearchMatcher
+import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.shared.util.hapticConfirm
 
 internal const val APP_ROW_MIN_HEIGHT = 52
@@ -226,6 +231,9 @@ internal fun rememberTopMatches(
     filterStaleCandidates: Boolean = false,
 ): List<TopMatchItem> {
     val inputs = topMatchInputs(renderingState, context, params)
+    val textCache = remember { SearchTextCache() }
+    val matcher = remember(textCache) { CachedSearchMatcher(textCache) }
+    val shortcutCombinedFieldsCache = remember { AppShortcutCombinedFieldsCache() }
     return remember(
         query,
         inputs,
@@ -237,6 +245,8 @@ internal fun rememberTopMatches(
         filterStaleCandidates,
     ) {
         if (query.isBlank() || limit <= 0) {
+            textCache.clear()
+            shortcutCombinedFieldsCache.clear()
             emptyList()
         } else {
             buildTopMatches(
@@ -248,6 +258,8 @@ internal fun rememberTopMatches(
                 secondaryRankingSignal = secondaryRankingSignal,
                 otherSearchItemIds = otherSearchItemIds,
                 filterStaleCandidates = filterStaleCandidates,
+                matcher = matcher,
+                shortcutCombinedFieldsCache = shortcutCombinedFieldsCache,
             )
         }
     }
@@ -262,6 +274,8 @@ private fun buildTopMatches(
     secondaryRankingSignal: SecondaryRankingSignal,
     otherSearchItemIds: List<OtherSearchItemId>,
     filterStaleCandidates: Boolean,
+    matcher: SearchMatcher = DefaultSearchMatcher,
+    shortcutCombinedFieldsCache: AppShortcutCombinedFieldsCache? = null,
 ): List<TopMatchItem> {
     val sectionOrder =
         topMatchesSectionOrder.mapIndexed { index, section -> section to index }.toMap()
@@ -317,6 +331,8 @@ private fun buildTopMatches(
                     shortcut = shortcut,
                     nickname = inputs.getShortcutNickname?.invoke(id),
                     query = queryContext,
+                    matcher = matcher,
+                    combinedFieldsCache = shortcutCombinedFieldsCache,
                 ),
                 sectionOrder = order(SearchSection.APP_SHORTCUTS),
                 secondaryScore = secondaryScore(
@@ -491,13 +507,25 @@ internal fun appShortcutTopMatchPriority(
     shortcut: StaticShortcut,
     nickname: String?,
     query: SearchQueryContext,
-): Int =
-    AppShortcutSearchPolicy.matchPriority(
-        displayName = shortcutDisplayName(shortcut),
+    matcher: SearchMatcher = DefaultSearchMatcher,
+    combinedFieldsCache: AppShortcutCombinedFieldsCache? = null,
+): Int {
+    val displayName = shortcutDisplayName(shortcut)
+    return AppShortcutSearchPolicy.matchPriority(
+        displayName = displayName,
         appLabel = shortcut.appLabel,
         nickname = nickname,
         query = query,
+        matcher = matcher,
+        combinedFields =
+            combinedFieldsCache?.get(
+                shortcutKey = shortcutKey(shortcut),
+                displayName = displayName,
+                appLabel = shortcut.appLabel,
+                nickname = nickname,
+            ),
     )
+}
 
 internal fun filterTopMatchesForActiveQuery(
     matches: List<TopMatchItem>,

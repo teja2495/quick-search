@@ -10,7 +10,6 @@ import android.os.Process
 import android.os.UserHandle
 import android.util.Log
 import com.tk.quicksearch.search.apps.privateSpace.PrivateSpaceProfile
-import java.util.Locale
 
 /**
  * Loads launchable static (manifest) shortcuts using the official [LauncherApps] API.
@@ -87,16 +86,58 @@ fun loadShortcutsViaLauncherApps(
         }
 
     val labelCache = mutableMapOf<String, String>()
-    val userSerialCache = mutableMapOf<android.os.UserHandle, Long>()
+    val userSerialCache = mutableMapOf<UserHandle, Long>()
+    val userHandleBySerial = mutableMapOf<Long, UserHandle>()
+    val shortcutInfoEntries = mutableMapOf<LauncherShortcutInfoKey, ShortcutInfo>()
     val results = mutableListOf<StaticShortcut>()
     val convertFailReasons = mutableMapOf<String, Int>()
     var rawTotal = 0
     var droppedDisabled = 0
     var droppedConversion = 0
     var droppedInactiveActivity = 0
-    val launchableActivityCache = mutableMapOf<Pair<String, UserHandle>, Set<android.content.ComponentName>>()
+    val userManager = context.getSystemService(Context.USER_SERVICE) as? android.os.UserManager
 
     for (userHandle in profiles) {
+        val userSerial =
+            userSerialCache.getOrPut(userHandle) {
+                kotlin.runCatching {
+                    userManager?.getSerialNumberForUser(userHandle) ?: -1L
+                }.getOrDefault(-1L)
+            }
+        if (userSerial >= 0L) {
+            userHandleBySerial[userSerial] = userHandle
+        }
+
+        // Fetch all launchable activities for this profile in a single Binder IPC instead of
+        // calling getActivityList(packageName, userHandle) once per package.
+        val launchableByPackage = HashMap<String, MutableSet<android.content.ComponentName>>()
+        val activitiesResult =
+            kotlin.runCatching { launcherApps.getActivityList(null, userHandle) }.getOrNull()
+        val hasBulkLaunchableActivities = activitiesResult != null
+        if (activitiesResult != null) {
+            for (activityInfo in activitiesResult) {
+                val pkg = activityInfo.applicationInfo.packageName
+                launchableByPackage
+                    .getOrPut(pkg) { mutableSetOf() }
+                    .add(activityInfo.componentName)
+                if (pkg !in labelCache) {
+                    val label =
+                        kotlin.runCatching {
+                            packageManager.getApplicationLabel(activityInfo.applicationInfo)?.toString()
+                        }.getOrNull()
+                    if (!label.isNullOrBlank()) {
+                        labelCache[pkg] = label
+                    }
+                }
+            }
+        }
+        val fallbackLaunchableCache =
+            if (hasBulkLaunchableActivities) {
+                null
+            } else {
+                mutableMapOf<Pair<String, UserHandle>, Set<android.content.ComponentName>>()
+            }
+
         val fetchResult =
             kotlin.runCatching { launcherApps.getShortcuts(query, userHandle) }
         val error = fetchResult.exceptionOrNull()
@@ -111,30 +152,41 @@ fun loadShortcutsViaLauncherApps(
                 droppedDisabled++
                 continue
             }
-            if (!isAttachedToLaunchableActivity(launcherApps, info, launchableActivityCache)) {
+            val isLaunchable =
+                if (hasBulkLaunchableActivities) {
+                    val activity = info.activity
+                    if (activity == null) {
+                        true
+                    } else {
+                        val launchable = launchableByPackage[info.`package`]
+                        launchable.isNullOrEmpty() || activity in launchable
+                    }
+                } else {
+                    isAttachedToLaunchableActivity(launcherApps, info, fallbackLaunchableCache!!)
+                }
+            if (!isLaunchable) {
                 droppedInactiveActivity++
                 continue
             }
-            val failureReason = StringBuilder()
             val converted =
                 convertShortcutInfo(
                     context = context,
                     packageManager = packageManager,
-                    launcherApps = launcherApps,
                     info = info,
+                    userSerial = userSerial,
                     labelCache = labelCache,
-                    userSerialCache = userSerialCache,
-                    failureReason = failureReason,
+                    convertFailReasons = convertFailReasons,
                 )
             if (converted == null) {
                 droppedConversion++
-                val reason = failureReason.toString().ifBlank { "unknown" }
-                convertFailReasons[reason] = (convertFailReasons[reason] ?: 0) + 1
                 continue
             }
+            shortcutInfoEntries[LauncherShortcutInfoKey(converted.packageName, converted.id, userSerial)] = info
             results.add(converted)
         }
     }
+
+    LauncherAppsShortcutInfoCache.replaceAll(shortcutInfoEntries, userHandleBySerial)
 
     val beforeFilter = results.size
     val filtered = filterShortcuts(results, packageManager, context)
@@ -146,15 +198,11 @@ fun loadShortcutsViaLauncherApps(
     if (convertFailReasons.isNotEmpty()) {
         Log.d(TAG, "convertFail breakdown: $convertFailReasons")
     }
-    val locale = Locale.getDefault()
-    return filtered.sortedWith(
-        compareBy<StaticShortcut> { it.appLabel.lowercase(locale) }
-            .thenBy { shortcutDisplayName(it).lowercase(locale) }
-            .thenBy { it.id },
-    )
+    return filtered
 }
 
 /**
+ * Fallback used only when bulk `getActivityList(null, userHandle)` fails.
  * Apps like YouTube declare the same manifest shortcuts on several activity aliases (alternate
  * app icons), of which only one is enabled as a launcher entry at a time. The system still
  * publishes shortcuts for every alias, so keep only shortcuts attached to an activity that is
@@ -180,23 +228,22 @@ private fun isAttachedToLaunchableActivity(
 private fun convertShortcutInfo(
     context: Context,
     packageManager: PackageManager,
-    launcherApps: LauncherApps,
     info: ShortcutInfo,
+    userSerial: Long,
     labelCache: MutableMap<String, String>,
-    userSerialCache: MutableMap<android.os.UserHandle, Long>,
-    failureReason: StringBuilder = StringBuilder(),
+    convertFailReasons: MutableMap<String, Int>,
 ): StaticShortcut? {
     val packageName = info.`package`
     val id = info.id.trim()
     if (packageName.isBlank() || id.isBlank()) {
-        failureReason.append("blank_pkg_or_id")
+        convertFailReasons["blank_pkg_or_id"] = (convertFailReasons["blank_pkg_or_id"] ?: 0) + 1
         return null
     }
     // Note: we deliberately skip the legacy `isValidShortcutId` check here because real
     // LauncherApps shortcut IDs can be purely numeric (e.g. chat row IDs) or contain `@`
     // (e.g. WhatsApp JIDs). The legacy check was tailored to XML-parsed IDs.
     if (id.startsWith("@")) {
-        failureReason.append("id_starts_with_at")
+        convertFailReasons["id_starts_with_at"] = (convertFailReasons["id_starts_with_at"] ?: 0) + 1
         return null
     }
 
@@ -211,14 +258,6 @@ private fun convertShortcutInfo(
     // Always route through LauncherApps.startShortcut, regardless of whether the
     // publisher-visible intent happens to be available. This is the only reliable launch
     // path for shortcuts whose target activity is non-exported (most dynamic shortcuts).
-    val userSerial =
-        userSerialCache.getOrPut(info.userHandle) {
-            kotlin.runCatching {
-                val um = context.getSystemService(Context.USER_SERVICE) as android.os.UserManager
-                um.getSerialNumberForUser(info.userHandle)
-            }.getOrDefault(-1L)
-        }
-
     val sentinelIntent =
         Intent(ACTION_LAUNCHER_APPS_SHORTCUT).apply {
             `package` = context.packageName

@@ -217,34 +217,27 @@ internal fun buildSectionParams(
             )
         }
 
-    val appShortcutParams =
+    val excludedAppShortcutIds =
+        remember(state.excludedAppShortcuts) {
+            state.excludedAppShortcuts.mapTo(HashSet(state.excludedAppShortcuts.size * 2)) { shortcutKey(it) }
+        }
+
+    // Decoupled from state.appShortcutResults so AppGridView does not recompose when shortcut search results update.
+    val pinnedGridShortcutActions =
         remember(
-            state.appShortcutResults, derivedState.pinnedAppShortcutIds, state.excludedAppShortcuts,
-            derivedState.isSearching, state.selectedIconPackPackage, state.showWallpaperBackground,
-            onAppShortcutClick, onPinAppShortcut, onUnpinAppShortcut, onMovePinnedAppShortcut,
+            derivedState.pinnedAppShortcutIds, onPinAppShortcut, onUnpinAppShortcut,
             onDisableAppShortcut, onDisableAllAppShortcutsForApp, onAppShortcutAppInfoClick,
             onEditCustomAppShortcut, onEditAppShortcutIcon, getAppShortcutNickname,
             onUpdateNicknameDialogState, onUpdateTriggerDialogState, getAppShortcutTrigger,
-            onUnavailableShortcutTrigger, onUpdateExpandedSection, expandedSection,
         ) {
-            AppShortcutsSectionParams(
-                shortcuts = state.appShortcutResults,
-                isExpanded = expandedSection == ExpandedSection.APP_SHORTCUTS,
-                pinnedShortcutIds = derivedState.pinnedAppShortcutIds,
-                excludedShortcutIds =
-                    state.excludedAppShortcuts.map { shortcutKey(it) }.toSet(),
-                onShortcutClick = onAppShortcutClick,
+            com.tk.quicksearch.search.apps.AppGridShortcutActions(
                 onTogglePin = { shortcut ->
-                    if (derivedState.pinnedAppShortcutIds.contains(
-                            shortcutKey(shortcut),
-                        )
-                    ) {
+                    if (derivedState.pinnedAppShortcutIds.contains(shortcutKey(shortcut))) {
                         onUnpinAppShortcut(shortcut)
                     } else {
                         onPinAppShortcut(shortcut)
                     }
                 },
-                onMovePinned = onMovePinnedAppShortcut,
                 onDisable = onDisableAppShortcut,
                 onDisableAllForApp = onDisableAllAppShortcutsForApp,
                 onAppInfoClick = onAppShortcutAppInfoClick,
@@ -252,12 +245,8 @@ internal fun buildSectionParams(
                     onUpdateNicknameDialogState(
                         NicknameDialogState.AppShortcut(
                             shortcut = shortcut,
-                            currentNickname =
-                                getAppShortcutNickname(
-                                    shortcutKey(shortcut),
-                                ),
-                            itemName =
-                                shortcutDisplayName(shortcut),
+                            currentNickname = getAppShortcutNickname(shortcutKey(shortcut)),
+                            itemName = shortcutDisplayName(shortcut),
                         ),
                     )
                 },
@@ -272,8 +261,35 @@ internal fun buildSectionParams(
                 },
                 onEditCustomShortcut = onEditCustomAppShortcut,
                 onEditShortcutIcon = onEditAppShortcutIcon,
-                getShortcutNickname = getAppShortcutNickname,
-                getShortcutTrigger = getAppShortcutTrigger,
+                getNickname = getAppShortcutNickname,
+                getTrigger = getAppShortcutTrigger,
+            )
+        }
+
+    val appShortcutParams =
+        remember(
+            state.appShortcutResults, derivedState.pinnedAppShortcutIds, excludedAppShortcutIds,
+            derivedState.isSearching, state.selectedIconPackPackage, state.showWallpaperBackground,
+            onAppShortcutClick, onMovePinnedAppShortcut, onUnavailableShortcutTrigger,
+            onUpdateExpandedSection, expandedSection, pinnedGridShortcutActions,
+        ) {
+            AppShortcutsSectionParams(
+                shortcuts = state.appShortcutResults,
+                isExpanded = expandedSection == ExpandedSection.APP_SHORTCUTS,
+                pinnedShortcutIds = derivedState.pinnedAppShortcutIds,
+                excludedShortcutIds = excludedAppShortcutIds,
+                onShortcutClick = onAppShortcutClick,
+                onTogglePin = pinnedGridShortcutActions.onTogglePin,
+                onMovePinned = onMovePinnedAppShortcut,
+                onDisable = pinnedGridShortcutActions.onDisable,
+                onDisableAllForApp = pinnedGridShortcutActions.onDisableAllForApp,
+                onAppInfoClick = pinnedGridShortcutActions.onAppInfoClick,
+                onNicknameClick = pinnedGridShortcutActions.onNicknameClick,
+                onTriggerClick = pinnedGridShortcutActions.onTriggerClick,
+                onEditCustomShortcut = pinnedGridShortcutActions.onEditCustomShortcut,
+                onEditShortcutIcon = pinnedGridShortcutActions.onEditShortcutIcon,
+                getShortcutNickname = pinnedGridShortcutActions.getNickname,
+                getShortcutTrigger = pinnedGridShortcutActions.getTrigger,
                 onUnavailableShortcutTrigger = onUnavailableShortcutTrigger,
                 showAllResults = false,
                 showExpandControls = derivedState.isSearching,
@@ -525,7 +541,7 @@ internal fun buildSectionParams(
             onOpenInSplitScreen, onAppInfoClick, onUninstallClick, onHideApp, onPinApp, onUnpinApp,
             onReorderPinnedApps, onReorderPinnedAppGrid, appFolderActions, onSuggestionTabSelected,
             onUpdateClick, onUpdateNotNowClick, getAppNickname, onUpdateNicknameDialogState,
-            onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, allAppsDrawerApps, appShortcutParams,
+            onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, allAppsDrawerApps, pinnedGridShortcutActions,
         ) {
             AppsSectionParams(
                 apps = derivedState.displayApps,
@@ -592,19 +608,7 @@ internal fun buildSectionParams(
                 onReorderPinnedAppGrid = onReorderPinnedAppGrid,
                 appFolders = state.appFolders,
                 appFolderActions = appFolderActions,
-                pinnedGridShortcutActions =
-                    com.tk.quicksearch.search.apps.AppGridShortcutActions(
-                        onTogglePin = appShortcutParams.onTogglePin,
-                        onDisable = appShortcutParams.onDisable,
-                        onDisableAllForApp = appShortcutParams.onDisableAllForApp,
-                        onAppInfoClick = appShortcutParams.onAppInfoClick,
-                        onNicknameClick = appShortcutParams.onNicknameClick,
-                        onTriggerClick = appShortcutParams.onTriggerClick,
-                        onEditCustomShortcut = appShortcutParams.onEditCustomShortcut,
-                        onEditShortcutIcon = appShortcutParams.onEditShortcutIcon,
-                        getNickname = appShortcutParams.getShortcutNickname,
-                        getTrigger = appShortcutParams.getShortcutTrigger,
-                    ),
+                pinnedGridShortcutActions = pinnedGridShortcutActions,
             )
         }
 

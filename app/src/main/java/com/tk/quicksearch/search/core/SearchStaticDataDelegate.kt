@@ -77,11 +77,18 @@ internal class SearchStaticDataDelegate(
                 Dispatchers.IO,
                 start = CoroutineStart.LAZY,
             ) {
-                val loadedCached = appShortcutSearchHandler.loadCachedShortcutsOnly()
-                if (loadedCached) {
-                    refreshAppShortcutsStateFromBackground()
-                    StartupTrace.mark("QS.Home.ShortcutsCacheAvailable")
-                }
+                val hadCached = appShortcutSearchHandler.hasLoadedShortcuts()
+                val loadedCached =
+                    if (hadCached) {
+                        true
+                    } else {
+                        appShortcutSearchHandler.loadCachedShortcutsOnly().also { loaded ->
+                            if (loaded) {
+                                refreshAppShortcutsStateFromBackground()
+                                StartupTrace.mark("QS.Home.ShortcutsCacheAvailable")
+                            }
+                        }
+                    }
 
                 val loadedFresh = appShortcutSearchHandler.refreshShortcutsFromSystem()
                 if (loadedFresh || !loadedCached) {
@@ -191,8 +198,8 @@ internal class SearchStaticDataDelegate(
     }
 
     /** Builds the shortcut state on the calling (background) thread and publishes it on Main. */
-    private suspend fun refreshAppShortcutsStateFromBackground() {
-        val snapshot = computeAppShortcutsState(updateResults = true)
+    suspend fun refreshAppShortcutsStateFromBackground(updateResults: Boolean = true) {
+        val snapshot = computeAppShortcutsState(updateResults = updateResults)
         withContext(Dispatchers.Main) { publishAppShortcutsState(snapshot) }
     }
 
@@ -320,8 +327,9 @@ internal class SearchStaticDataDelegate(
     ) {
         scope.launch(Dispatchers.IO) {
             userPreferences.setAppShortcutEnabled(shortcutKey(shortcut), enabled)
+            val snapshot = computeAppShortcutsState(updateResults = true)
             withContext(Dispatchers.Main) {
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
             }
         }
@@ -334,8 +342,9 @@ internal class SearchStaticDataDelegate(
         if (shortcutIds.isEmpty()) return
         scope.launch(Dispatchers.IO) {
             userPreferences.setAppShortcutsEnabled(shortcutIds, enabled)
+            val snapshot = computeAppShortcutsState(updateResults = true)
             withContext(Dispatchers.Main) {
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
             }
         }
@@ -347,8 +356,9 @@ internal class SearchStaticDataDelegate(
     ) {
         scope.launch(Dispatchers.IO) {
             userPreferences.setAllAppShortcutsEnabled(packageName, enabled)
+            val snapshot = computeAppShortcutsState(updateResults = true)
             withContext(Dispatchers.Main) {
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
             }
         }
@@ -361,8 +371,9 @@ internal class SearchStaticDataDelegate(
         if (isUserCreatedShortcut(shortcut)) return
         scope.launch(Dispatchers.IO) {
             userPreferences.setAppShortcutIconOverride(shortcutKey(shortcut), iconBase64)
+            val snapshot = computeAppShortcutsState(updateResults = true)
             withContext(Dispatchers.Main) {
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
             }
         }
@@ -386,8 +397,9 @@ internal class SearchStaticDataDelegate(
                 )
             if (addedShortcut != null) {
                 appShortcutSearchHandler.loadCachedShortcutsOnly()
+                val snapshot = computeAppShortcutsState(updateResults = true)
                 withContext(Dispatchers.Main) {
-                    refreshAppShortcutsState()
+                    publishAppShortcutsState(snapshot)
                     onShortcutAdded?.invoke(addedShortcut)
                     if (showDefaultToast) {
                         showToastRes(R.string.settings_app_shortcuts_add_success)
@@ -423,8 +435,9 @@ internal class SearchStaticDataDelegate(
                 )
             if (addedShortcut != null) {
                 appShortcutSearchHandler.loadCachedShortcutsOnly()
+                val snapshot = computeAppShortcutsState(updateResults = true)
                 withContext(Dispatchers.Main) {
-                    refreshAppShortcutsState()
+                    publishAppShortcutsState(snapshot)
                     onShortcutAdded?.invoke(addedShortcut)
                     if (showDefaultToast) {
                         showToastRes(R.string.settings_app_shortcuts_add_success)
@@ -458,8 +471,9 @@ internal class SearchStaticDataDelegate(
                 )
             if (addedShortcut != null) {
                 appShortcutSearchHandler.loadCachedShortcutsOnly()
+                val snapshot = computeAppShortcutsState(updateResults = true)
                 withContext(Dispatchers.Main) {
-                    refreshAppShortcutsState()
+                    publishAppShortcutsState(snapshot)
                     onShortcutAdded?.invoke(addedShortcut)
                     if (showDefaultToast) {
                         showToastRes(R.string.settings_app_shortcuts_add_success)
@@ -495,8 +509,9 @@ internal class SearchStaticDataDelegate(
                 )
             if (addedShortcut != null) {
                 appShortcutSearchHandler.loadCachedShortcutsOnly()
+                val snapshot = computeAppShortcutsState(updateResults = true)
                 withContext(Dispatchers.Main) {
-                    refreshAppShortcutsState()
+                    publishAppShortcutsState(snapshot)
                     onShortcutAdded?.invoke(addedShortcut)
                     if (showDefaultToast) {
                         showToastRes(R.string.settings_app_shortcuts_add_success)
@@ -525,8 +540,9 @@ internal class SearchStaticDataDelegate(
             userPreferences.setAppShortcutNickname(id, null)
             userPreferences.setAppShortcutIconOverride(id, null)
             appShortcutSearchHandler.loadCachedShortcutsOnly()
+            val snapshot = computeAppShortcutsState(updateResults = true)
             withContext(Dispatchers.Main) {
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
                 showToastRes(R.string.settings_app_shortcuts_delete_success)
             }
@@ -548,15 +564,19 @@ internal class SearchStaticDataDelegate(
                     shortcutValue = shortcutValue,
                     iconBase64 = iconBase64,
                 )
-            if (updated) {
-                appShortcutSearchHandler.loadCachedShortcutsOnly()
-            }
+            val snapshot =
+                if (updated) {
+                    appShortcutSearchHandler.loadCachedShortcutsOnly()
+                    computeAppShortcutsState(updateResults = true)
+                } else {
+                    null
+                }
             withContext(Dispatchers.Main) {
-                if (!updated) {
+                if (snapshot == null) {
                     showToastRes(R.string.settings_app_shortcuts_update_failed)
                     return@withContext
                 }
-                refreshAppShortcutsState()
+                publishAppShortcutsState(snapshot)
                 refreshRecentItems()
                 showToastRes(R.string.settings_app_shortcuts_update_success)
             }

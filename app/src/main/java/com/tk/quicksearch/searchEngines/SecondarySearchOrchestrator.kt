@@ -77,7 +77,6 @@ class SecondarySearchOrchestrator(
     companion object {
         private const val SECONDARY_SEARCH_DEBOUNCE_MS = 150L
         private const val NOTES_SEARCH_DEBOUNCE_MS = 50L
-        private const val PARTIAL_RESULTS_FRAME_COALESCE_MS = 16L
         private const val WEB_SUGGESTIONS_AFTER_LOCAL_RESULTS_DELAY_MS = 32L
 
         private val SECTION_SEARCH_DELAY_MILLIS =
@@ -305,6 +304,8 @@ class SecondarySearchOrchestrator(
 
         searchJob =
             scope.launch(workerDispatcher) {
+                val pendingLock = Any()
+                val pending = ArrayList<Pair<UnifiedSectionSearchResult, RecentResultRankingUtils.RecencyIndex>>(4)
                 val unifiedResults =
                     unifiedSearchHandler.performSearch(
                         query = trimmedQuery,
@@ -315,21 +316,25 @@ class SecondarySearchOrchestrator(
                         aliasSection = null,
                         sectionSearchDelayMillis = SECTION_SEARCH_DELAY_MILLIS,
                         onSectionResult = { result, recencyIndex ->
-                            // Nearby completions land in the same frame while a slow provider can
-                            // never keep an already-ready section waiting.
-                            delay(PARTIAL_RESULTS_FRAME_COALESCE_MS)
+                            synchronized(pendingLock) { pending.add(result to recencyIndex) }
                             withContext(mainDispatcher) {
                                 if (currentVersion != queryVersion.get()) return@withContext
-                                val shouldSearch =
-                                    sectionSearchConfig[result.section]?.shouldSearch == true
-                                updateNoResultTracking(
-                                    section = result.section,
-                                    shouldSearch = shouldSearch,
-                                    query = trimmedQuery,
-                                    hadResults = result.hasResults(),
-                                )
+                                val batch = synchronized(pendingLock) {
+                                    if (pending.isEmpty()) return@withContext
+                                    pending.toList().also { pending.clear() }
+                                }
+                                batch.forEach { (item, _) ->
+                                    updateNoResultTracking(
+                                        section = item.section,
+                                        shouldSearch = sectionSearchConfig[item.section]?.shouldSearch == true,
+                                        query = trimmedQuery,
+                                        hadResults = item.hasResults(),
+                                    )
+                                }
                                 uiStateUpdater { state ->
-                                    state.withSecondarySectionResult(result, recencyIndex)
+                                    batch.fold(state) { acc, (item, recency) ->
+                                        acc.withSecondarySectionResult(item, recency)
+                                    }
                                 }
                             }
                         },
@@ -505,7 +510,6 @@ class SecondarySearchOrchestrator(
                         sectionSearchDelayMillis = SECTION_SEARCH_DELAY_MILLIS,
                         onSectionResult = { result, recencyIndex ->
                             if (result.section != section) return@performSearch
-                            delay(PARTIAL_RESULTS_FRAME_COALESCE_MS)
                             withContext(mainDispatcher) {
                                 if (currentVersion != queryVersion.get()) return@withContext
                                 updateNoResultTracking(
@@ -727,22 +731,11 @@ class SecondarySearchOrchestrator(
     }
 
     private fun supportsFuzzySecondarySearch(section: SearchSection): Boolean =
-        when (section) {
-            SearchSection.CONTACTS,
-            SearchSection.FILES,
-            SearchSection.SETTINGS,
-            SearchSection.APP_SETTINGS,
-            SearchSection.APP_SHORTCUTS,
-            -> true
-
-            SearchSection.APPS,
-            SearchSection.CALENDAR,
-            SearchSection.REMINDERS,
-            SearchSection.BOOKMARKS,
-            SearchSection.NOTES,
-            SearchSection.NOTED,
-            -> false
-        }
+        section == SearchSection.CONTACTS ||
+            section == SearchSection.FILES ||
+            section == SearchSection.SETTINGS ||
+            section == SearchSection.APP_SETTINGS ||
+            section == SearchSection.APP_SHORTCUTS
 
     private fun SearchUiState.withSecondarySectionResult(
         result: UnifiedSectionSearchResult,

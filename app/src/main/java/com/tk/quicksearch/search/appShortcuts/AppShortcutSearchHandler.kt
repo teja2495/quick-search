@@ -30,35 +30,69 @@ class AppShortcutSearchHandler(
     private val isLowRamDevice: Boolean = false,
     private val isDefaultHomeApp: () -> Boolean = { false },
 ) {
+    private class CatalogSnapshot(
+        val shortcuts: List<StaticShortcut>,
+        val prepared: Array<PreparedAppShortcutData>,
+        val localeTag: String,
+    ) {
+        companion object {
+            val EMPTY = CatalogSnapshot(emptyList(), emptyArray(), "")
+        }
+    }
+
     // Written on IO, read on Main and Default.
     @Volatile
-    private var availableShortcuts: List<StaticShortcut> = emptyList()
+    private var catalogSnapshot: CatalogSnapshot = CatalogSnapshot.EMPTY
 
     @Volatile
     private var hasRefreshedFromSystem = false
     private val searchTextCache = SearchTextCache()
     private val searchMatcher = CachedSearchMatcher(searchTextCache)
     private val combinedFieldsCache = AppShortcutCombinedFieldsCache()
+    private val catalogLock = Any()
 
-    fun getAvailableShortcuts(): List<StaticShortcut> = mergeIconOverrides(availableShortcuts)
+    private val currentShortcuts: List<StaticShortcut>
+        get() = catalogSnapshot.shortcuts
+
+    fun getAvailableShortcuts(): List<StaticShortcut> = mergeIconOverrides(currentShortcuts)
 
     /**
      * True when a load is still worth starting: nothing is in memory and no system refresh has
      * finished yet. Cheap enough for every keystroke, unlike [getAvailableShortcuts].
      */
-    fun needsInitialLoad(): Boolean = availableShortcuts.isEmpty() && !hasRefreshedFromSystem
+    fun needsInitialLoad(): Boolean = currentShortcuts.isEmpty() && !hasRefreshedFromSystem
+
+    /** True once shortcuts have been loaded into memory from cache or system. */
+    fun hasLoadedShortcuts(): Boolean = currentShortcuts.isNotEmpty()
 
     /** Keys of the shortcuts from the last system refresh, or null until one has finished. */
     fun refreshedShortcutKeysOrNull(): Set<String>? =
-        if (hasRefreshedFromSystem) availableShortcuts.mapTo(HashSet()) { shortcutKey(it) } else null
+        if (hasRefreshedFromSystem) {
+            val prepared = catalogSnapshot.prepared
+            HashSet<String>(prepared.size * 2).apply {
+                for (entry in prepared) add(entry.key)
+            }
+        } else {
+            null
+        }
 
     fun removeUnavailablePackage(packageName: String): Boolean {
         repository.markPackageUnavailable(packageName)
-        val updated = removeSystemShortcutsForPackage(availableShortcuts, packageName)
-        if (updated == availableShortcuts) return false
-        availableShortcuts = updated
-        clearSearchCaches()
-        return true
+        synchronized(catalogLock) {
+            val current = catalogSnapshot
+            val updated = removeSystemShortcutsForPackage(current.shortcuts, packageName)
+            if (updated.size == current.shortcuts.size) return false
+            val updatedPrepared =
+                if (current.prepared.size == current.shortcuts.size) {
+                    current.prepared
+                        .filterNot { it.shortcut.packageName == packageName && !isUserCreatedShortcut(it.shortcut) }
+                        .toTypedArray()
+                } else {
+                    PreparedAppShortcutData.buildAlignedCatalog(updated, searchTextCache)
+                }
+            catalogSnapshot = CatalogSnapshot(updated, updatedPrepared, current.localeTag)
+            return true
+        }
     }
 
     fun markPackageAvailable(packageName: String) {
@@ -67,15 +101,13 @@ class AppShortcutSearchHandler(
 
     suspend fun loadCachedShortcutsOnly(): Boolean {
         val cached = repository.loadCachedShortcuts() ?: return false
-        availableShortcuts = normalizeShortcuts(cached)
-        clearSearchCaches()
+        updateCatalog(normalizeShortcuts(cached))
         return true
     }
 
     suspend fun refreshShortcutsFromSystem(): Boolean {
         val loaded = runCatching { repository.loadStaticShortcuts() }.getOrNull() ?: return false
-        availableShortcuts = normalizeShortcuts(loaded)
-        clearSearchCaches()
+        updateCatalog(normalizeShortcuts(loaded))
         hasRefreshedFromSystem = true
         return true
     }
@@ -83,43 +115,45 @@ class AppShortcutSearchHandler(
     suspend fun getShortcutsByKeys(keys: Set<String>): Map<String, StaticShortcut> {
         if (keys.isEmpty()) return emptyMap()
         // Only the cache here: a full system scan belongs to the guarded startup/refresh load.
-        if (availableShortcuts.isEmpty()) {
+        if (currentShortcuts.isEmpty()) {
             loadCachedShortcutsOnly()
         }
         val disabledIds = userPreferences.getDisabledAppShortcutIds()
-        val raw =
-            availableShortcuts
-                .filter { keys.contains(shortcutKey(it)) && !isShortcutDisabled(it, disabledIds) }
-                .associateBy { shortcutKey(it) }
+        val snapshot = catalogSnapshot
+        val raw = LinkedHashMap<String, StaticShortcut>(minOf(keys.size, snapshot.shortcuts.size))
+        for (entry in snapshot.prepared) {
+            if (keys.contains(entry.key) &&
+                !disabledIds.contains(entry.key) &&
+                !disabledIds.contains(entry.allAppKey)
+            ) {
+                raw[entry.key] = entry.shortcut
+            }
+        }
         return mergeIconOverridesByKey(raw)
     }
 
     suspend fun getPinnedAndExcludedOnly(): AppShortcutSearchResults {
-        val cached = repository.loadCachedShortcuts()
-        if (cached != null) {
-            availableShortcuts = normalizeShortcuts(cached)
-            clearSearchCaches()
+        if (currentShortcuts.isEmpty()) {
+            val cached = repository.loadCachedShortcuts()
+            if (cached != null) {
+                updateCatalog(normalizeShortcuts(cached))
+            }
         }
 
         val pinnedIds = userPreferences.getPinnedAppShortcutIds()
         val excludedIds = userPreferences.getExcludedAppShortcutIds()
         val disabledIds = userPreferences.getDisabledAppShortcutIds()
+        val snapshot = catalogSnapshot
 
         val pinned =
-            availableShortcuts
-                .filter {
-                    pinnedIds.contains(shortcutKey(it)) &&
-                        !excludedIds.contains(shortcutKey(it)) &&
-                        !isShortcutDisabled(it, disabledIds)
-                }.sortedByPinnedOrder(
-                    order = userPreferences.getPinnedAppShortcutOrder(),
-                    fallbackSelector = { shortcutDisplayName(it).lowercase(Locale.getDefault()) },
-                ) { shortcutKey(it) }
+            buildPinnedList(
+                snapshot = snapshot,
+                pinnedIds = pinnedIds,
+                excludedIds = excludedIds,
+                disabledIds = disabledIds,
+            )
 
-        val excluded =
-            availableShortcuts.filter { excludedIds.contains(shortcutKey(it)) }.sortedBy {
-                shortcutDisplayName(it).lowercase(Locale.getDefault())
-            }
+        val excluded = buildExcludedList(snapshot = snapshot, excludedIds = excludedIds)
 
         return AppShortcutSearchResults(
             mergeIconOverrides(pinned),
@@ -135,31 +169,28 @@ class AppShortcutSearchHandler(
         val pinnedIds = userPreferences.getPinnedAppShortcutIds()
         val excludedIds = userPreferences.getExcludedAppShortcutIds()
         val disabledIds = userPreferences.getDisabledAppShortcutIds()
+        val snapshot = catalogSnapshot
 
         val pinned =
-            availableShortcuts
-                .filter {
-                    pinnedIds.contains(shortcutKey(it)) &&
-                        !excludedIds.contains(shortcutKey(it)) &&
-                        !isShortcutDisabled(it, disabledIds)
-                }.sortedByPinnedOrder(
-                    order = userPreferences.getPinnedAppShortcutOrder(),
-                    fallbackSelector = { shortcutDisplayName(it).lowercase(Locale.getDefault()) },
-                ) { shortcutKey(it) }
+            buildPinnedList(
+                snapshot = snapshot,
+                pinnedIds = pinnedIds,
+                excludedIds = excludedIds,
+                disabledIds = disabledIds,
+            )
 
-        val excluded =
-            availableShortcuts.filter { excludedIds.contains(shortcutKey(it)) }.sortedBy {
-                shortcutDisplayName(it).lowercase(Locale.getDefault())
-            }
+        val excluded = buildExcludedList(snapshot = snapshot, excludedIds = excludedIds)
 
         val results =
             if (query.isNotBlank() && isSectionEnabled) {
+                val recencyIndex = userPreferences.getRecentResultRecencyIndex()
                 searchShortcutsInternal(
+                    snapshot = snapshot,
                     queryContext = SearchQueryContext.fromRawQuery(query),
                     excludedIds = excludedIds,
                     disabledIds = disabledIds,
-                    recentShortcutScores = getRecentShortcutScores(),
-                    shortcutOpenCounts = getShortcutOpenCounts(),
+                    recentShortcutScores = recencyIndex.appShortcutScores,
+                    shortcutOpenCounts = recencyIndex.appShortcutOpenCounts,
                     secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
                 )
             } else {
@@ -181,8 +212,10 @@ class AppShortcutSearchHandler(
             userPreferences.getSecondaryRankingSignal(),
         enableFuzzyMatching: Boolean = false,
         resultLimit: Int = APP_SHORTCUT_RESULT_LIMIT,
+        ensureActive: () -> Unit = {},
     ): List<StaticShortcut> =
         searchShortcutsInternal(
+            snapshot = catalogSnapshot,
             queryContext = queryContext,
             excludedIds = userPreferences.getExcludedAppShortcutIds(),
             disabledIds = userPreferences.getDisabledAppShortcutIds(),
@@ -191,9 +224,11 @@ class AppShortcutSearchHandler(
             secondaryRankingSignal = secondaryRankingSignal,
             enableFuzzyMatching = enableFuzzyMatching,
             resultLimit = resultLimit,
+            ensureActive = ensureActive,
         )
 
     private fun searchShortcutsInternal(
+        snapshot: CatalogSnapshot,
         queryContext: SearchQueryContext,
         excludedIds: Set<String>,
         disabledIds: Set<String>,
@@ -202,10 +237,11 @@ class AppShortcutSearchHandler(
         secondaryRankingSignal: com.tk.quicksearch.search.models.SecondaryRankingSignal,
         enableFuzzyMatching: Boolean = false,
         resultLimit: Int = APP_SHORTCUT_RESULT_LIMIT,
+        ensureActive: () -> Unit = {},
     ): List<StaticShortcut> =
         mergeIconOverrides(
             AppShortcutSearchAlgorithm.search(
-                fullList = availableShortcuts,
+                fullList = snapshot.shortcuts,
                 queryContext = queryContext,
                 excludedIds = excludedIds,
                 disabledIds = disabledIds,
@@ -219,22 +255,123 @@ class AppShortcutSearchHandler(
                 matcher = searchMatcher,
                 textCache = searchTextCache,
                 combinedFieldsCache = combinedFieldsCache,
+                alignedPreparedData = snapshot.prepared,
+                ensureActive = ensureActive,
             ),
         )
 
-    private fun clearSearchCaches() {
-        searchTextCache.clear()
-        combinedFieldsCache.clear()
+    private fun updateCatalog(normalized: List<StaticShortcut>) {
+        val locale = Locale.getDefault()
+        val localeTag = locale.toLanguageTag()
+        synchronized(catalogLock) {
+            val previous = catalogSnapshot
+            if (previous.localeTag == localeTag && hasSameSearchCatalog(previous.shortcuts, normalized)) {
+                val refreshedPrepared =
+                    Array(normalized.size) { index ->
+                        previous.prepared[index].withUpdatedShortcut(normalized[index])
+                    }
+                catalogSnapshot = CatalogSnapshot(normalized, refreshedPrepared, localeTag)
+                return
+            }
+            searchTextCache.clear()
+            combinedFieldsCache.clear()
+            val prepared = PreparedAppShortcutData.buildAlignedCatalog(normalized, searchTextCache, locale)
+            catalogSnapshot = CatalogSnapshot(normalized, prepared, localeTag)
+        }
+    }
+
+    private fun hasSameSearchCatalog(
+        previous: List<StaticShortcut>,
+        updated: List<StaticShortcut>,
+    ): Boolean {
+        if (previous.size != updated.size) return false
+        for (index in previous.indices) {
+            val a = previous[index]
+            val b = updated[index]
+            if (a.packageName != b.packageName ||
+                a.id != b.id ||
+                a.appLabel != b.appLabel ||
+                a.shortLabel != b.shortLabel ||
+                a.longLabel != b.longLabel ||
+                a.enabled != b.enabled
+            ) {
+                return false
+            }
+        }
+        return true
+    }
+
+    private fun buildPinnedList(
+        snapshot: CatalogSnapshot,
+        pinnedIds: Set<String>,
+        excludedIds: Set<String>,
+        disabledIds: Set<String>,
+    ): List<StaticShortcut> {
+        if (pinnedIds.isEmpty() || snapshot.prepared.isEmpty()) return emptyList()
+        val pinnedEntries = ArrayList<PreparedAppShortcutData>(minOf(pinnedIds.size, snapshot.prepared.size))
+        for (entry in snapshot.prepared) {
+            if (pinnedIds.contains(entry.key) &&
+                !excludedIds.contains(entry.key) &&
+                !disabledIds.contains(entry.key) &&
+                !disabledIds.contains(entry.allAppKey)
+            ) {
+                pinnedEntries.add(entry)
+            }
+        }
+        if (pinnedEntries.size <= 1) return pinnedEntries.map { it.shortcut }
+        val order = userPreferences.getPinnedAppShortcutOrder()
+        val orderIndex =
+            if (order.isEmpty()) {
+                emptyMap()
+            } else {
+                HashMap<String, Int>(order.size * 2).apply {
+                    order.forEachIndexed { index, id -> put(id, index) }
+                }
+            }
+        pinnedEntries.sortWith(
+            compareBy<PreparedAppShortcutData> { orderIndex[it.key] ?: Int.MAX_VALUE }
+                .thenBy { it.alphabeticalKey },
+        )
+        return pinnedEntries.map { it.shortcut }
+    }
+
+    private fun buildExcludedList(
+        snapshot: CatalogSnapshot,
+        excludedIds: Set<String>,
+    ): List<StaticShortcut> {
+        if (excludedIds.isEmpty() || snapshot.prepared.isEmpty()) return emptyList()
+        val excludedEntries = ArrayList<PreparedAppShortcutData>(minOf(excludedIds.size, snapshot.prepared.size))
+        for (entry in snapshot.prepared) {
+            if (excludedIds.contains(entry.key)) {
+                excludedEntries.add(entry)
+            }
+        }
+        if (excludedEntries.size > 1) {
+            excludedEntries.sortBy { it.alphabeticalKey }
+        }
+        return excludedEntries.map { it.shortcut }
     }
 
     private fun mergeIconOverrides(shortcuts: List<StaticShortcut>): List<StaticShortcut> {
+        if (shortcuts.isEmpty()) return shortcuts
         val overrides = userPreferences.getAllAppShortcutIconOverrides()
         if (overrides.isEmpty()) return shortcuts
-        return shortcuts.map { shortcut ->
-            val key = shortcutKey(shortcut)
-            val overrideIcon = overrides[key] ?: return@map shortcut
-            if (isUserCreatedShortcut(shortcut)) shortcut else shortcut.copy(iconBase64 = overrideIcon)
+        var copied: ArrayList<StaticShortcut>? = null
+        for (index in shortcuts.indices) {
+            val shortcut = shortcuts[index]
+            val overrideIcon =
+                if (isUserCreatedShortcut(shortcut)) null else overrides[shortcutKey(shortcut)]
+            if (overrideIcon != null) {
+                if (copied == null) {
+                    copied = ArrayList(shortcuts.size)
+                    for (j in 0 until index) copied.add(shortcuts[j])
+                }
+                copied.add(shortcut.copy(iconBase64 = overrideIcon))
+            } else {
+                copied?.add(shortcut)
+            }
         }
+        return copied ?: shortcuts
     }
 
     private fun mergeIconOverridesByKey(map: Map<String, StaticShortcut>): Map<String, StaticShortcut> {
@@ -262,16 +399,4 @@ class AppShortcutSearchHandler(
                     !isUserCreatedShortcut(it)
             }.distinctBy { shortcutKey(it) }
     }
-}
-
-private fun <T, K> List<T>.sortedByPinnedOrder(
-    order: List<K>,
-    fallbackSelector: (T) -> String,
-    keySelector: (T) -> K,
-): List<T> {
-    val orderIndex = order.withIndex().associate { it.value to it.index }
-    return sortedWith(
-        compareBy<T> { orderIndex[keySelector(it)] ?: Int.MAX_VALUE }
-            .thenBy(fallbackSelector),
-    )
 }

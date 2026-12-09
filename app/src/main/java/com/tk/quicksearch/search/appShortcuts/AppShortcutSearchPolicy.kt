@@ -4,7 +4,9 @@ import com.tk.quicksearch.search.utils.DefaultSearchMatcher
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextCache
+import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.search.utils.SearchTokenCoveragePolicy
 
 /**
@@ -50,15 +52,120 @@ object AppShortcutSearchPolicy {
         matcher: SearchMatcher = DefaultSearchMatcher,
         combinedFields: Array<String>? = null,
     ): Int {
-        val displayNamePriority = matcher.match(displayName, query, nickname)
+        var best = matcher.match(displayName, query, nickname)
+        if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+
         val appLabelPriority = matcher.match(appLabel, query)
+        if (appLabelPriority < best) {
+            best = appLabelPriority
+            if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+        }
+
         val combinedPriority =
             matcher.matchAny(
                 query,
                 *(combinedFields ?: buildCombinedFields(displayName, appLabel, nickname)),
             )
-        return minOf(displayNamePriority, appLabelPriority, combinedPriority)
+        return minOf(best, combinedPriority)
     }
+
+    internal fun matchPriority(
+        prepared: PreparedAppShortcutData,
+        nickname: String?,
+        query: SearchQueryContext,
+        textCache: SearchTextCache? = null,
+    ): Int {
+        var best =
+            if (nickname.isNullOrBlank()) {
+                SearchRankingUtils.calculateMatchPriority(prepared.preparedDisplayName, query)
+            } else {
+                matchPreparedDisplayNameWithNickname(prepared, nickname, query, textCache)
+            }
+        if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+
+        val appLabelPriority = SearchRankingUtils.calculateMatchPriority(prepared.preparedAppLabel, query)
+        if (appLabelPriority < best) {
+            best = appLabelPriority
+            if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+        }
+
+        val nameAppPriority = SearchRankingUtils.calculateMatchPriority(prepared.preparedNameApp, query)
+        if (nameAppPriority < best) {
+            best = nameAppPriority
+            if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+        }
+
+        val appNamePriority = SearchRankingUtils.calculateMatchPriority(prepared.preparedAppName, query)
+        if (appNamePriority < best) {
+            best = appNamePriority
+            if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+        }
+
+        if (!nickname.isNullOrBlank()) {
+            val aliases = NicknameUtils.split(nickname)
+            val appLabel = prepared.shortcut.appLabel
+            for (alias in aliases) {
+                val p1 =
+                    SearchRankingUtils.calculateMatchPriority(
+                        prepareText("$alias $appLabel", textCache),
+                        query,
+                    )
+                if (p1 < best) {
+                    best = p1
+                    if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+                }
+                val p2 =
+                    SearchRankingUtils.calculateMatchPriority(
+                        prepareText("$appLabel $alias", textCache),
+                        query,
+                    )
+                if (p2 < best) {
+                    best = p2
+                    if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+                }
+            }
+        }
+
+        return best
+    }
+
+    private fun matchPreparedDisplayNameWithNickname(
+        prepared: PreparedAppShortcutData,
+        nickname: String,
+        query: SearchQueryContext,
+        textCache: SearchTextCache?,
+    ): Int {
+        if (!NicknameUtils.hasMultiple(nickname)) {
+            return SearchRankingUtils.calculateMatchPriorityWithNickname(
+                primaryText = prepared.preparedDisplayName,
+                nickname = prepareText(nickname, textCache),
+                query = query,
+            )
+        }
+        var best = SearchRankingUtils.PRIORITY_NO_MATCH
+        val aliases = NicknameUtils.split(nickname)
+        if (aliases.isEmpty()) {
+            return SearchRankingUtils.calculateMatchPriority(prepared.preparedDisplayName, query)
+        }
+        for (alias in aliases) {
+            val priority =
+                SearchRankingUtils.calculateMatchPriorityWithNickname(
+                    primaryText = prepared.preparedDisplayName,
+                    nickname = prepareText(alias, textCache),
+                    query = query,
+                )
+            if (priority < best) {
+                best = priority
+                if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+            }
+        }
+        return best
+    }
+
+    private fun prepareText(
+        text: String,
+        textCache: SearchTextCache?,
+    ) = textCache?.prepare(text) ?: SearchTextNormalizer.prepareForSearch(text)
 
     internal fun buildCombinedFields(
         displayName: String,
@@ -80,6 +187,7 @@ object AppShortcutSearchPolicy {
         fuzzyMaxEditDistance: Int,
         textCache: SearchTextCache? = null,
     ): Boolean {
+        if (query.tokens.size <= 1) return true
         val supportingText = listOfNotNull(appLabel, NicknameUtils.searchText(nickname)).joinToString(" ")
         if (textCache != null) {
             return SearchTokenCoveragePolicy.areAllTokensCovered(
@@ -94,6 +202,32 @@ object AppShortcutSearchPolicy {
             query = query,
             primaryText = displayName,
             supportingText = supportingText,
+            fuzzyMinScore = fuzzyMinScore,
+            fuzzyMaxEditDistance = fuzzyMaxEditDistance,
+        )
+    }
+
+    internal fun areAllQueryTokensCovered(
+        query: SearchQueryContext,
+        prepared: PreparedAppShortcutData,
+        nickname: String?,
+        fuzzyMinScore: Int,
+        fuzzyMaxEditDistance: Int,
+        textCache: SearchTextCache? = null,
+    ): Boolean {
+        if (query.tokens.size <= 1) return true
+        val nicknameSearchText = NicknameUtils.searchText(nickname)
+        val preparedSupporting =
+            if (nicknameSearchText == null) {
+                prepared.preparedAppLabel.takeIf { prepared.shortcut.appLabel.isNotBlank() }
+            } else {
+                val supportingText = "${prepared.shortcut.appLabel} $nicknameSearchText"
+                supportingText.takeIf { it.isNotBlank() }?.let { prepareText(it, textCache) }
+            }
+        return SearchTokenCoveragePolicy.areAllTokensCovered(
+            query = query,
+            primaryText = prepared.preparedDisplayName,
+            supportingText = preparedSupporting,
             fuzzyMinScore = fuzzyMinScore,
             fuzzyMaxEditDistance = fuzzyMaxEditDistance,
         )

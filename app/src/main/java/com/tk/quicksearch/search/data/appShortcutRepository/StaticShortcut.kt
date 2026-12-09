@@ -145,42 +145,89 @@ internal fun isValidShortcutId(id: String): Boolean {
     return true
 }
 
+private data class CachedHardcodedShortcut(
+    val shortcut: StaticShortcut,
+    val localeKey: String,
+)
+
+private val hardcodedShortcutCache = java.util.concurrent.ConcurrentHashMap<String, CachedHardcodedShortcut>()
+
+internal fun clearHardcodedShortcutCache(packageName: String? = null) {
+    if (packageName == null) {
+        hardcodedShortcutCache.clear()
+    } else {
+        hardcodedShortcutCache.keys.removeIf { it.startsWith("$packageName:") }
+    }
+}
+
 internal fun loadHardcodedShortcuts(
     existingStaticShortcuts: List<StaticShortcut>,
     context: Context,
     packageManager: PackageManager,
 ): List<StaticShortcut> {
     val locale = java.util.Locale.getDefault()
+    val localeKey = locale.toLanguageTag()
     val existingByPackageAndLabel =
-        existingStaticShortcuts
-            .asSequence()
-            .map { shortcut ->
-                shortcut.packageName to shortcutDisplayName(shortcut).trim().lowercase(locale)
-            }.toSet()
+        HashSet<Pair<String, String>>(existingStaticShortcuts.size * 2).apply {
+            for (shortcut in existingStaticShortcuts) {
+                add(shortcut.packageName to shortcutDisplayName(shortcut).trim().lowercase(locale))
+            }
+        }
+
+    // Filter out definitions already covered by existing shortcuts BEFORE checking PackageManager
+    // or rasterizing/encoding icons.
+    val candidateDefinitions =
+        HARDCODED_SHORTCUT_DEFINITIONS.filter { definition ->
+            val shortLabel = context.getString(definition.shortLabelResId)
+            val longLabel = context.getString(definition.longLabelResId)
+            val displayName =
+                shortLabel.takeIf { it.isNotBlank() }
+                    ?: longLabel.takeIf { it.isNotBlank() }
+                    ?: definition.id
+            (definition.packageName to displayName.trim().lowercase(locale)) !in existingByPackageAndLabel
+        }
+    if (candidateDefinitions.isEmpty()) return emptyList()
+
+    val resolvedShortcuts = ArrayList<StaticShortcut>(candidateDefinitions.size)
+    val uncachedDefinitions = mutableListOf<HardcodedShortcutDefinition>()
+
+    for (definition in candidateDefinitions) {
+        val cacheKey = "${definition.packageName}:${definition.id}"
+        val cached = hardcodedShortcutCache[cacheKey]
+        if (cached != null && cached.localeKey == localeKey && isAppInstalled(definition.packageName, packageManager)) {
+            resolvedShortcuts.add(cached.shortcut)
+        } else {
+            uncachedDefinitions.add(definition)
+        }
+    }
+
+    if (uncachedDefinitions.isEmpty()) return resolvedShortcuts
+
     val definitions =
-        HARDCODED_SHORTCUT_DEFINITIONS
-        .asSequence()
-        .map { definition ->
-            definition.copy(
-                targetClassName =
-                    definition.targetClassName?.let { targetClass ->
-                        resolveClassName(
-                            definition.packageName,
-                            targetClass,
-                        )
-                    },
-                shortcutSourceClassName =
-                    definition.shortcutSourceClassName?.let { sourceClass ->
-                        resolveClassName(
-                            definition.packageName,
-                            sourceClass,
-                        )
-                    },
-            )
-        }.filter { definition ->
-            isAppInstalled(definition.packageName, packageManager)
-        }.toList()
-    if (definitions.isEmpty()) return emptyList()
+        uncachedDefinitions
+            .asSequence()
+            .map { definition ->
+                definition.copy(
+                    targetClassName =
+                        definition.targetClassName?.let { targetClass ->
+                            resolveClassName(
+                                definition.packageName,
+                                targetClass,
+                            )
+                        },
+                    shortcutSourceClassName =
+                        definition.shortcutSourceClassName?.let { sourceClass ->
+                            resolveClassName(
+                                definition.packageName,
+                                sourceClass,
+                            )
+                        },
+                )
+            }.filter { definition ->
+                isAppInstalled(definition.packageName, packageManager)
+            }.toList()
+    if (definitions.isEmpty()) return resolvedShortcuts
+
     // Only the source activities these definitions name need an icon.
     val sourceIconByComponent =
         loadShortcutSourceIconBase64ByComponent(
@@ -191,25 +238,26 @@ internal fun loadHardcodedShortcuts(
                 },
         )
 
-    return definitions
-        .asSequence()
-        .map { definition ->
-            val sourceComponentKey =
-                definition.shortcutSourceClassName?.let { sourceClassName ->
-                    "${definition.packageName}/$sourceClassName"
-                }
-            val iconBase64 =
-                sourceComponentKey?.let { sourceIconByComponent[it] }
-                    ?: loadAppIconBase64(context, definition.packageName)
+    for (definition in definitions) {
+        val sourceComponentKey =
+            definition.shortcutSourceClassName?.let { sourceClassName ->
+                "${definition.packageName}/$sourceClassName"
+            }
+        val iconBase64 =
+            sourceComponentKey?.let { sourceIconByComponent[it] }
+                ?: loadAppIconBase64(context, definition.packageName)
+        val shortcut =
             definition.toStaticShortcut(
                 context = context,
                 appLabel = resolveAppLabel(context, definition.packageName, packageManager),
                 iconBase64 = iconBase64,
             )
-        }.filterNot { shortcut ->
-            (shortcut.packageName to shortcutDisplayName(shortcut).trim().lowercase(locale)) in
-                existingByPackageAndLabel
-        }.toList()
+        hardcodedShortcutCache["${definition.packageName}:${definition.id}"] =
+            CachedHardcodedShortcut(shortcut = shortcut, localeKey = localeKey)
+        resolvedShortcuts.add(shortcut)
+    }
+
+    return resolvedShortcuts
 }
 
 private fun isAppInstalled(packageName: String, packageManager: PackageManager): Boolean =

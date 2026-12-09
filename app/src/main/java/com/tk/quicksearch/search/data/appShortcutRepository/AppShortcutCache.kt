@@ -173,10 +173,16 @@ internal class AppShortcutCache(
                     val targetClass = component?.className
                     val data = intent.dataString
                     val action = intent.action
+                    // LauncherApps sentinel intents are fully described by action + targetPackage
+                    // + extras, so skip redundant Intent.toUri serialization.
                     val intentUri =
-                        runCatching { intent.toUri(Intent.URI_INTENT_SCHEME) }
-                            .getOrNull()
-                            ?.takeIf { it.isNotBlank() }
+                        if (action == ACTION_LAUNCHER_APPS_SHORTCUT) {
+                            null
+                        } else {
+                            runCatching { intent.toUri(Intent.URI_INTENT_SCHEME) }
+                                .getOrNull()
+                                ?.takeIf { it.isNotBlank() }
+                        }
                     val extras = intent.extras?.toExtrasJsonArray()
                     put(
                         JSONObject().apply {
@@ -200,16 +206,28 @@ internal class AppShortcutCache(
             }
 
         private fun JSONArray.toIntentList(defaultPackage: String): List<Intent> {
-            val intents = mutableListOf<Intent>()
+            val intents = ArrayList<Intent>(length())
             for (index in 0 until length()) {
                 val jsonObject = getJSONObject(index)
-                val intentUri = jsonObject.getNullableString(FIELD_INTENT_URI)
                 val action = jsonObject.getNullableString(FIELD_ACTION)
                 val targetPackage =
                     jsonObject.getNullableString(FIELD_TARGET_PACKAGE) ?: defaultPackage
+                val extrasJson = jsonObject.optJSONArray(FIELD_EXTRAS)
+
+                if (action == ACTION_LAUNCHER_APPS_SHORTCUT) {
+                    intents.add(
+                        Intent(ACTION_LAUNCHER_APPS_SHORTCUT).apply {
+                            `package` = targetPackage
+                            extrasJson?.applyExtras(this)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        },
+                    )
+                    continue
+                }
+
+                val intentUri = jsonObject.getNullableString(FIELD_INTENT_URI)
                 val targetClass = jsonObject.getNullableString(FIELD_TARGET_CLASS)
                 val data = jsonObject.getNullableString(FIELD_DATA)
-                val extrasJson = jsonObject.optJSONArray(FIELD_EXTRAS)
 
                 intents.add(
                     (

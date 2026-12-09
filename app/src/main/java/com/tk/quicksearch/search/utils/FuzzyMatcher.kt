@@ -14,6 +14,19 @@ object FuzzyMatcher {
         val score: Int,
     )
 
+    class PreparedText internal constructor(
+        internal val trimmed: String,
+        internal val tokens: Tokens,
+    )
+
+    fun prepareText(text: String): PreparedText {
+        val trimmed = text.trim()
+        return PreparedText(
+            trimmed = trimmed,
+            tokens = if (trimmed.isEmpty()) EMPTY_TOKENS else tokenizeUnique(trimmed),
+        )
+    }
+
     /**
      * Computes a token-aware fuzzy score from 0..100.
      */
@@ -66,14 +79,72 @@ object FuzzyMatcher {
         return maxOf(bestScore, secondaryScore)
     }
 
+    /**
+     * Computes the best score using pre-tokenized [PreparedText] inputs, avoiding repeated
+     * tokenization inside tight candidate loops.
+     */
+    fun score(
+        query: PreparedText,
+        primaryTarget: PreparedText,
+        secondaryTarget: PreparedText? = null,
+        maxEditDistance: Int? = null,
+    ): Int {
+        val trimmedQuery = query.trimmed
+        if (trimmedQuery.isEmpty()) return 0
+        val trimmedPrimary = primaryTarget.trimmed
+        val bestScore =
+            when {
+                trimmedPrimary.isEmpty() -> 0
+                trimmedQuery == trimmedPrimary -> 100
+                else ->
+                    scorePrepared(
+                        trimmedQuery = trimmedQuery,
+                        queryTokens = query.tokens,
+                        trimmedTarget = trimmedPrimary,
+                        targetTokens = primaryTarget.tokens,
+                        maxEditDistance = maxEditDistance,
+                    )
+            }
+        if (bestScore == 100 || secondaryTarget == null) return bestScore
+        val trimmedSecondary = secondaryTarget.trimmed
+        val secondaryScore =
+            when {
+                trimmedSecondary.isEmpty() -> 0
+                trimmedQuery == trimmedSecondary -> 100
+                else ->
+                    scorePrepared(
+                        trimmedQuery = trimmedQuery,
+                        queryTokens = query.tokens,
+                        trimmedTarget = trimmedSecondary,
+                        targetTokens = secondaryTarget.tokens,
+                        maxEditDistance = maxEditDistance,
+                    )
+            }
+        return maxOf(bestScore, secondaryScore)
+    }
+
     /** Scores already-trimmed, non-empty, unequal texts, tokenizing each side only once. */
     private fun scoreTrimmed(
         trimmedQuery: String,
         queryTokens: Tokens,
         trimmedTarget: String,
         maxEditDistance: Int?,
+    ): Int =
+        scorePrepared(
+            trimmedQuery = trimmedQuery,
+            queryTokens = queryTokens,
+            trimmedTarget = trimmedTarget,
+            targetTokens = tokenizeUnique(trimmedTarget),
+            maxEditDistance = maxEditDistance,
+        )
+
+    private fun scorePrepared(
+        trimmedQuery: String,
+        queryTokens: Tokens,
+        trimmedTarget: String,
+        targetTokens: Tokens,
+        maxEditDistance: Int?,
     ): Int {
-        val targetTokens = tokenizeUnique(trimmedTarget)
         if (maxEditDistance != null &&
             !hasTokenWithinEditDistance(
                 queryTokens = queryTokens.ordered,
@@ -150,10 +221,12 @@ object FuzzyMatcher {
         }.coerceAtLeast(0)
     }
 
-    private data class Tokens(
+    internal data class Tokens(
         val ordered: List<String>,
         val tokenSet: Set<String>,
     )
+
+    private val EMPTY_TOKENS = Tokens(emptyList(), emptySet())
 
     private fun tokenSetRatio(
         query: String,

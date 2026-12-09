@@ -54,10 +54,13 @@ class AppShortcutRepository private constructor(
     fun clearCache() {
         shortcutCache.clearCache()
         inMemoryShortcuts = null
+        clearHardcodedShortcutCache()
     }
 
     fun markPackageUnavailable(packageName: String) {
         if (packageName.isBlank()) return
+        clearHardcodedShortcutCache(packageName)
+        LauncherAppsShortcutInfoCache.removePackage(packageName)
         synchronized(shortcutStateLock) {
             unavailablePackages.add(packageName)
             inMemoryShortcuts =
@@ -69,6 +72,7 @@ class AppShortcutRepository private constructor(
 
     fun markPackageAvailable(packageName: String) {
         if (packageName.isBlank()) return
+        clearHardcodedShortcutCache(packageName)
         synchronized(shortcutStateLock) {
             unavailablePackages.remove(packageName)
         }
@@ -103,6 +107,8 @@ class AppShortcutRepository private constructor(
                     customShortcuts = customShortcuts,
                     context = context,
                     packageManager = packageManager,
+                    // Both loaders already ran filterShortcuts before returning.
+                    staticShortcutsValidated = true,
                 )
             storeInMemory(merged)
         }
@@ -144,6 +150,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = customShortcuts,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             shortcut
         }
@@ -162,6 +169,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = updated,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             true
         }
@@ -213,6 +221,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = updated,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             true
         }
@@ -366,6 +375,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = customShortcuts,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             shortcut
         }
@@ -420,6 +430,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = customShortcuts,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             validShortcut
         }
@@ -487,6 +498,7 @@ class AppShortcutRepository private constructor(
                     customShortcuts = customShortcuts,
                     context = context,
                     packageManager = packageManager,
+                    staticShortcutsValidated = true,
                 )
             validShortcut
         }

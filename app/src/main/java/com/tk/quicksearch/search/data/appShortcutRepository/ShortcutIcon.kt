@@ -5,6 +5,7 @@ import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.UserHandle
 import android.util.Base64
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -28,9 +29,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 @Composable
@@ -75,17 +79,26 @@ internal fun rememberShortcutIcon(
     // reused by a different shortcut (e.g. after one is disabled) must still reload.
     val iconState =
         produceState(initialValue = cachedIcon, key1 = cacheKey) {
-            value = cachedIcon
+            if (cachedIcon != null) {
+                value = cachedIcon
+                return@produceState
+            }
+            if (ShortcutIconMemoryCache.isRecentFailure(cacheKey)) {
+                value = null
+                return@produceState
+            }
+            value = null
             value =
                 withContext(Dispatchers.IO) {
                     loadShortcutIconBitmap(
                         context = context,
                         shortcut = shortcut,
                         iconSizePx = iconSizePx,
+                        cacheKey = cacheKey,
                     )
                 }
         }
-    return iconState.value
+    return cachedIcon ?: iconState.value
 }
 
 /** Blocking variant of [rememberShortcutIcon] for non-Compose surfaces such as notifications. */
@@ -95,12 +108,42 @@ fun loadShortcutIconAndroidBitmap(
     iconSizePx: Int,
 ): Bitmap? = loadShortcutIconBitmap(context, shortcut, iconSizePx)?.asAndroidBitmap()
 
+/**
+ * Warms [ShortcutIconMemoryCache] for the top visible [shortcuts] on [Dispatchers.IO] without
+ * blocking search result delivery. Respects coroutine cancellation between items.
+ */
+suspend fun prefetchShortcutIcons(
+    context: Context,
+    shortcuts: List<StaticShortcut>,
+    iconSizePx: Int,
+) {
+    if (shortcuts.isEmpty() || iconSizePx <= 0) return
+    val appContext = context.applicationContext
+    withContext(Dispatchers.IO) {
+        for (shortcut in shortcuts) {
+            currentCoroutineContext().ensureActive()
+            val cacheKey = shortcutIconCacheKey(shortcut, iconSizePx)
+            if (ShortcutIconMemoryCache.get(cacheKey) != null ||
+                ShortcutIconMemoryCache.isRecentFailure(cacheKey)
+            ) {
+                continue
+            }
+            loadShortcutIconBitmap(
+                context = appContext,
+                shortcut = shortcut,
+                iconSizePx = iconSizePx,
+                cacheKey = cacheKey,
+            )
+        }
+    }
+}
+
 private fun loadShortcutIconBitmap(
     context: Context,
     shortcut: StaticShortcut,
     iconSizePx: Int,
+    cacheKey: String = shortcutIconCacheKey(shortcut, iconSizePx),
 ): ImageBitmap? {
-    val cacheKey = shortcutIconCacheKey(shortcut, iconSizePx)
     ShortcutIconMemoryCache.get(cacheKey)?.let { return it }
     if (ShortcutIconMemoryCache.isRecentFailure(cacheKey)) return null
     return loadShortcutIconBitmapUncached(context, shortcut, iconSizePx, cacheKey)
@@ -154,29 +197,53 @@ private fun loadShortcutIconBitmapUncached(
 
 internal fun Bitmap.isFullyTransparent(): Boolean {
     if (!hasAlpha()) return false
-    val pixels = IntArray(width * height)
-    getPixels(pixels, 0, width, 0, 0, width, height)
-    return pixels.all { pixel -> pixel ushr 24 == 0 }
+    val w = width
+    val h = height
+    if (w <= 0 || h <= 0) return true
+    // Fast-path: check center and four quadrant sample pixels before allocating a full pixel array.
+    val midX = w ushr 1
+    val midY = h ushr 1
+    if (getPixel(midX, midY) ushr 24 != 0) return false
+    val qx1 = w ushr 2
+    val qy1 = h ushr 2
+    val qx3 = (w * 3) ushr 2
+    val qy3 = (h * 3) ushr 2
+    if (getPixel(qx1, qy1) ushr 24 != 0 ||
+        getPixel(qx3, qy1) ushr 24 != 0 ||
+        getPixel(qx1, qy3) ushr 24 != 0 ||
+        getPixel(qx3, qy3) ushr 24 != 0
+    ) {
+        return false
+    }
+    val pixels = IntArray(w * h)
+    getPixels(pixels, 0, w, 0, 0, w, h)
+    for (pixel in pixels) {
+        if (pixel ushr 24 != 0) return false
+    }
+    return true
 }
 
 private fun shortcutIconCacheKey(shortcut: StaticShortcut, iconSizePx: Int): String {
     val launcherIntent = shortcut.launcherAppsIntent()
-    val launcherId =
-        launcherIntent?.let { intent ->
-            listOf(
-                intent.getStringExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_PACKAGE),
-                intent.getStringExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_ID),
-                intent.getLongExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_USER_SERIAL, -1L),
-            ).joinToString(":")
+    return buildString(64) {
+        append(shortcut.packageName)
+        append('|')
+        append(shortcut.id)
+        append('|')
+        if (launcherIntent != null) {
+            append(launcherIntent.getStringExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_PACKAGE).orEmpty())
+            append(':')
+            append(launcherIntent.getStringExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_ID).orEmpty())
+            append(':')
+            append(launcherIntent.getLongExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_USER_SERIAL, -1L))
         }
-    return listOf(
-        shortcut.packageName,
-        shortcut.id,
-        launcherId.orEmpty(),
-        shortcut.iconResId ?: 0,
-        shortcut.iconBase64?.hashCode() ?: 0,
-        iconSizePx,
-    ).joinToString("|")
+        append('|')
+        append(shortcut.iconResId ?: 0)
+        append('|')
+        append(shortcut.iconBase64?.hashCode() ?: 0)
+        append('|')
+        append(iconSizePx)
+    }
 }
 
 private fun StaticShortcut.launcherAppsIntent() =
@@ -214,6 +281,105 @@ private fun calculateInSampleSize(width: Int, height: Int, targetSize: Int): Int
     return sampleSize.coerceAtLeast(1)
 }
 
+internal data class LauncherShortcutInfoKey(
+    val packageName: String,
+    val shortcutId: String,
+    val userSerial: Long,
+)
+
+internal object LauncherAppsShortcutInfoCache {
+    @Volatile
+    private var entries: Map<LauncherShortcutInfoKey, ShortcutInfo> = emptyMap()
+    private val fallbackEntries = LruCache<LauncherShortcutInfoKey, ShortcutInfo>(256)
+    private val userHandleBySerial = ConcurrentHashMap<Long, UserHandle>()
+
+    fun replaceAll(
+        newEntries: Map<LauncherShortcutInfoKey, ShortcutInfo>,
+        userHandles: Map<Long, UserHandle>,
+    ) {
+        entries = newEntries
+        synchronized(fallbackEntries) { fallbackEntries.evictAll() }
+        userHandleBySerial.clear()
+        userHandleBySerial.putAll(userHandles)
+    }
+
+    fun get(packageName: String, shortcutId: String, userSerial: Long): ShortcutInfo? {
+        val key = LauncherShortcutInfoKey(packageName, shortcutId, userSerial)
+        entries[key]?.let { return it }
+        return synchronized(fallbackEntries) { fallbackEntries.get(key) }
+    }
+
+    fun putFallback(packageName: String, shortcutId: String, userSerial: Long, info: ShortcutInfo) {
+        val key = LauncherShortcutInfoKey(packageName, shortcutId, userSerial)
+        synchronized(fallbackEntries) { fallbackEntries.put(key, info) }
+    }
+
+    fun getUserHandle(
+        context: Context,
+        launcherApps: LauncherApps,
+        userSerial: Long,
+    ): UserHandle? {
+        if (userSerial >= 0L) {
+            userHandleBySerial[userSerial]?.let { return it }
+        }
+        val resolved =
+            runCatching {
+                val userManager =
+                    context.getSystemService(Context.USER_SERVICE) as android.os.UserManager
+                val direct =
+                    if (userSerial >= 0L) {
+                        userManager.getUserForSerialNumber(userSerial)
+                    } else {
+                        null
+                    }
+                direct
+                    ?: launcherApps.profiles.firstOrNull { profile ->
+                        userManager.getSerialNumberForUser(profile) == userSerial
+                    }
+                    ?: launcherApps.profiles.firstOrNull()
+            }.getOrNull()
+        if (resolved != null && userSerial >= 0L) {
+            userHandleBySerial[userSerial] = resolved
+        }
+        return resolved
+    }
+
+    fun removePackage(packageName: String) {
+        val current = entries
+        if (current.isNotEmpty()) {
+            entries = current.filterKeys { it.packageName != packageName }
+        }
+        synchronized(fallbackEntries) {
+            for (key in fallbackEntries.snapshot().keys) {
+                if (key.packageName == packageName) {
+                    fallbackEntries.remove(key)
+                }
+            }
+        }
+    }
+
+    fun clear() {
+        entries = emptyMap()
+        synchronized(fallbackEntries) { fallbackEntries.evictAll() }
+        userHandleBySerial.clear()
+    }
+}
+
+private fun decodeLauncherAppsShortcutDrawable(
+    launcherApps: LauncherApps,
+    info: ShortcutInfo,
+    density: Int,
+    sizePx: Int,
+): ImageBitmap? {
+    val drawable =
+        runCatching { launcherApps.getShortcutIconDrawable(info, density) }.getOrNull()
+            ?: return null
+    return runCatching { drawable.toBitmap(width = sizePx, height = sizePx) }
+        .getOrNull()
+        ?.takeUnless { it.isFullyTransparent() }
+        ?.asImageBitmap()
+}
+
 private fun loadLauncherAppsShortcutIcon(
     context: Context,
     shortcut: StaticShortcut,
@@ -231,15 +397,19 @@ private fun loadLauncherAppsShortcutIcon(
     val userSerial = launcherIntent.getLongExtra(EXTRA_LAUNCHER_APPS_SHORTCUT_USER_SERIAL, -1L)
     val launcherApps =
         context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as? LauncherApps ?: return null
+    val density = context.resources.displayMetrics.densityDpi
+    val sizePx = iconSizePx.coerceAtLeast(1)
+
+    // Fast path: reuse ShortcutInfo captured during bulk loadShortcutsViaLauncherApps (1 Binder IPC).
+    LauncherAppsShortcutInfoCache.get(packageName, shortcutId, userSerial)?.let { cachedInfo ->
+        decodeLauncherAppsShortcutDrawable(launcherApps, cachedInfo, density, sizePx)?.let { return it }
+    }
+
     if (!launcherApps.hasShortcutHostPermission()) return null
 
     val userHandle =
-        runCatching {
-            val userManager = context.getSystemService(Context.USER_SERVICE) as android.os.UserManager
-            launcherApps.profiles.firstOrNull { profile ->
-                userManager.getSerialNumberForUser(profile) == userSerial
-            } ?: launcherApps.profiles.firstOrNull()
-        }.getOrNull() ?: return null
+        LauncherAppsShortcutInfoCache.getUserHandle(context, launcherApps, userSerial)
+            ?: return null
 
     val query =
         LauncherApps.ShortcutQuery().apply {
@@ -257,15 +427,8 @@ private fun loadLauncherAppsShortcutIcon(
             .orEmpty()
             .firstOrNull { it.`package` == packageName && it.id == shortcutId && it.isEnabled }
             ?: return null
-    val density = context.resources.displayMetrics.densityDpi
-    val drawable =
-        runCatching { launcherApps.getShortcutIconDrawable(info, density) }.getOrNull()
-            ?: return null
-    val sizePx = iconSizePx.coerceAtLeast(1)
-    return runCatching { drawable.toBitmap(width = sizePx, height = sizePx) }
-        .getOrNull()
-        ?.takeUnless { it.isFullyTransparent() }
-        ?.asImageBitmap()
+    LauncherAppsShortcutInfoCache.putFallback(packageName, shortcutId, userSerial, info)
+    return decodeLauncherAppsShortcutDrawable(launcherApps, info, density, sizePx)
 }
 
 private object ShortcutIconMemoryCache {
@@ -315,4 +478,5 @@ private object ShortcutIconMemoryCache {
 
 fun clearShortcutIconMemoryCache() {
     ShortcutIconMemoryCache.clear()
+    LauncherAppsShortcutInfoCache.clear()
 }
