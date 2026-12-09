@@ -10,7 +10,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
-import android.content.pm.PackageManager.ApplicationInfoFlags
+import android.content.pm.PackageInfo
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -284,34 +284,42 @@ class AppsRepository(
         launchCounts: Map<String, Int>,
     ): List<AppInfo> {
         val startedAtElapsedMs = SystemClock.elapsedRealtime()
+        val isEnglishLocale = isCurrentLocaleEnglish()
         val usageMap = queryUsageStatsMap()
         if (usageMap.isNotEmpty()) usageRefreshTracker.markFullRefresh(startedAtElapsedMs, System.currentTimeMillis())
         val usageLoadedAtElapsedMs = SystemClock.elapsedRealtime()
         val profileApps = queryLaunchableAppsFromAllProfiles()
+        val installedPackages = queryInstalledPackages()
+        val packageTimesByName = HashMap<String, PackageTimes>(installedPackages.size * 2)
+        for (i in 0 until installedPackages.size) {
+            val pkg = installedPackages[i]
+            packageTimesByName[pkg.packageName] = PackageTimes(pkg.firstInstallTime, pkg.lastUpdateTime)
+        }
         val launcherAppsQueriedAtElapsedMs = SystemClock.elapsedRealtime()
         val launcherEntryApps =
             if (profileApps.isNotEmpty()) {
                 profileApps
                     .filter { includeArchivedApps || !isArchived(it.applicationInfo) }
                     .distinctBy { "${it.applicationInfo.packageName}_${UserHandleUtils.getIdentifier(it.user)}" }
-                    .map { createAppInfo(it, usageMap, launchCounts) }
+                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
             } else {
                 queryLaunchableAppsLegacy()
                     .distinctBy { it.activityInfo.packageName }
-                    .map { createAppInfo(it, usageMap, launchCounts) }
+                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
             }
         val launchableApps =
             launcherEntryApps +
                 InfoEntryApps.query(packageManager, launcherEntryApps.mapTo(HashSet()) { it.packageName })
-                    .map { createAppInfo(it, usageMap, launchCounts) }
+                    .map { createAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
         val appInfoCreatedAtElapsedMs = SystemClock.elapsedRealtime()
         val nonLaunchableApps =
             if (includeNonLaunchableApps) {
-                val launchablePackageNames = launchableApps.map { it.packageName }.toSet()
-                queryInstalledApplications()
+                val launchablePackageNames = launchableApps.mapTo(HashSet(launchableApps.size * 2)) { it.packageName }
+                installedPackages
                     .asSequence()
+                    .mapNotNull { it.applicationInfo }
                     .filter { it.packageName !in launchablePackageNames }
-                    .map { createNonLaunchableAppInfo(it, usageMap, launchCounts) }
+                    .map { createNonLaunchableAppInfo(it, usageMap, launchCounts, packageTimesByName, isEnglishLocale) }
                     .toList()
             } else {
                 emptyList()
@@ -323,7 +331,14 @@ class AppsRepository(
         // Keep removal tombstones authoritative for this reconciliation so the stale entry is
         // never written back into the cache or returned to the UI.
         val removedAppKeys = appCache.removedAppKeys()
-        val sortedApps = filterRemovedApps(apps.sortedWith(AppInfoComparator), removedAppKeys)
+        val locale = Locale.getDefault()
+        val sortedApps =
+            filterRemovedApps(
+                apps.map { it to it.appName.lowercase(locale) }
+                    .sortedWith(compareByDescending<Pair<AppInfo, String>> { it.first.launchCount }.thenBy { it.second })
+                    .map { it.first },
+                removedAppKeys,
+            )
         if (removedAppKeys.isNotEmpty() || !appCache.matchesPersistedApps(sortedApps)) {
             appCache.saveApps(sortedApps)
         }
@@ -447,15 +462,15 @@ class AppsRepository(
         }
     }
 
-    private fun queryInstalledApplications(): List<ApplicationInfo> =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.getInstalledApplications(
-                ApplicationInfoFlags.of(PackageManager.MATCH_ALL.toLong()),
-            )
-        } else {
-            @Suppress("DEPRECATION")
-            packageManager.getInstalledApplications(PackageManager.MATCH_ALL)
-        }
+    private fun queryInstalledPackages(): List<PackageInfo> =
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.getInstalledPackages(PackageManager.PackageInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getInstalledPackages(PackageManager.MATCH_ALL)
+            }
+        }.getOrDefault(emptyList())
 
     fun getCurrentPackageName(): String = context.packageName
 
@@ -484,12 +499,14 @@ class AppsRepository(
         info: LauncherActivityInfo,
         usageMap: Map<String, UsageStats>,
         launchCounts: Map<String, Int>,
+        packageTimesByName: Map<String, PackageTimes>,
+        isEnglishLocale: Boolean,
     ): AppInfo {
         val packageName = info.applicationInfo.packageName
         val userHandleId =
             runCatching {
                 val id = UserHandleUtils.getIdentifier(info.user)
-                if (id == UserHandleUtils.getIdentifier(Process.myUserHandle())) null else id
+                if (id == currentUserHandleId) null else id
             }.getOrNull()
         val launchCountKey = if (userHandleId == null) packageName else "$packageName:$userHandleId"
         val label =
@@ -504,14 +521,14 @@ class AppsRepository(
         val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
         val launchCount = resolveLaunchCount(stats, launchCounts[launchCountKey] ?: 0)
-        val packageTimes = readPackageTimes(packageName)
+        val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         // LauncherActivityInfo can still resolve the install time for a package that is only
         // installed in another profile, where the current user's lookup fails.
         val firstInstallTime = packageTimes?.firstInstallTime ?: info.firstInstallTime
         val lastUpdateTime = packageTimes?.lastUpdateTime ?: 0L
         val appInfo = info.applicationInfo
         val isSystemApp = (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
-        val activityInfo = resolveActivityInfoForAliases(info)
+        val activityInfo = resolveActivityInfoForAliases(info, isEnglishLocale)
 
         return AppInfo(
             appName = label,
@@ -526,11 +543,8 @@ class AppsRepository(
                     displayLabel = label,
                     packageName = packageName,
                     labelResourceIds = listOf(activityInfo?.labelRes ?: 0, appInfo.labelRes),
-                    nonLocalizedLabels =
-                        listOf(
-                            activityInfo?.nonLocalizedLabel,
-                            appInfo.nonLocalizedLabel,
-                        ),
+                    nonLocalizedLabels = listOf(activityInfo?.nonLocalizedLabel, appInfo.nonLocalizedLabel),
+                    isEnglishLocale = isEnglishLocale,
                 ),
             hasLaunchIntent = true,
             userHandleId = userHandleId,
@@ -545,6 +559,8 @@ class AppsRepository(
         resolveInfo: ResolveInfo,
         usageMap: Map<String, UsageStats>,
         launchCounts: Map<String, Int>,
+        packageTimesByName: Map<String, PackageTimes>,
+        isEnglishLocale: Boolean,
     ): AppInfo {
         val packageName = resolveInfo.activityInfo.packageName
         val launchCount = resolveLaunchCount(usageMap[packageName], launchCounts[packageName] ?: 0)
@@ -552,14 +568,10 @@ class AppsRepository(
         val stats = usageMap[packageName]
         val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
-        val packageTimes = readPackageTimes(packageName)
+        val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         val firstInstallTime = packageTimes?.firstInstallTime ?: 0L
         val lastUpdateTime = packageTimes?.lastUpdateTime ?: 0L
-        val isSystemApp =
-            (
-                resolveInfo.activityInfo.applicationInfo.flags
-                    and ApplicationInfo.FLAG_SYSTEM
-            ) != 0
+        val isSystemApp = (resolveInfo.activityInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
 
         return AppInfo(
             appName = label,
@@ -573,16 +585,9 @@ class AppsRepository(
                 resolveSearchAliases(
                     displayLabel = label,
                     packageName = packageName,
-                    labelResourceIds =
-                        listOf(
-                            resolveInfo.activityInfo.labelRes,
-                            resolveInfo.activityInfo.applicationInfo.labelRes,
-                        ),
-                    nonLocalizedLabels =
-                        listOf(
-                            resolveInfo.activityInfo.nonLocalizedLabel,
-                            resolveInfo.activityInfo.applicationInfo.nonLocalizedLabel,
-                        ),
+                    labelResourceIds = listOf(resolveInfo.activityInfo.labelRes, resolveInfo.activityInfo.applicationInfo.labelRes),
+                    nonLocalizedLabels = listOf(resolveInfo.activityInfo.nonLocalizedLabel, resolveInfo.activityInfo.applicationInfo.nonLocalizedLabel),
+                    isEnglishLocale = isEnglishLocale,
                 ),
             hasLaunchIntent = true,
             userHandleId = null,
@@ -595,6 +600,8 @@ class AppsRepository(
         applicationInfo: ApplicationInfo,
         usageMap: Map<String, UsageStats>,
         launchCounts: Map<String, Int>,
+        packageTimesByName: Map<String, PackageTimes>,
+        isEnglishLocale: Boolean,
     ): AppInfo {
         val packageName = applicationInfo.packageName
         val label =
@@ -609,7 +616,7 @@ class AppsRepository(
         val lastUsedTime = stats?.lastTimeUsed ?: 0L
         val totalTimeInForeground = stats?.totalTimeInForeground ?: 0L
         val launchCount = resolveLaunchCount(stats, launchCounts[packageName] ?: 0)
-        val packageTimes = readPackageTimes(packageName)
+        val packageTimes = packageTimesByName[packageName] ?: readPackageTimes(packageName)
         val firstInstallTime = packageTimes?.firstInstallTime ?: 0L
         val lastUpdateTime = packageTimes?.lastUpdateTime ?: 0L
         val isSystemApp = (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
@@ -628,6 +635,7 @@ class AppsRepository(
                     packageName = packageName,
                     labelResourceIds = listOf(applicationInfo.labelRes),
                     nonLocalizedLabels = listOf(applicationInfo.nonLocalizedLabel),
+                    isEnglishLocale = isEnglishLocale,
                 ),
             hasLaunchIntent = false,
             userHandleId = null,
@@ -677,13 +685,15 @@ class AppsRepository(
         packageName: String,
         labelResourceIds: List<Int>,
         nonLocalizedLabels: List<CharSequence?>,
+        isEnglishLocale: Boolean,
     ): List<String> {
+        if (isEnglishLocale && nonLocalizedLabels.all { it.isNullOrBlank() }) return emptyList()
         val displayKey = SearchTextNormalizer.normalizeForSearch(displayLabel)
         return buildList {
             // The visible label already comes from the current package resources. On an
             // English device, resolving the same resources again cannot add a useful alias.
             // Skipping it also avoids expensive package-resource work during catalog startup.
-            if (!isCurrentLocaleEnglish()) {
+            if (!isEnglishLocale) {
                 labelResourceIds
                     .asSequence()
                     .filter { it != 0 }
@@ -765,9 +775,12 @@ class AppsRepository(
      * already carries them; on older versions the extra lookup can only add an alias on a
      * non-English device, because an activity's non-localized label is already its display label.
      */
-    private fun resolveActivityInfoForAliases(info: LauncherActivityInfo): ActivityInfo? {
+    private fun resolveActivityInfoForAliases(
+        info: LauncherActivityInfo,
+        isEnglishLocale: Boolean,
+    ): ActivityInfo? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return info.activityInfo
-        if (isCurrentLocaleEnglish()) return null
+        if (isEnglishLocale) return null
         return runCatching {
             @Suppress("DEPRECATION")
             packageManager.getActivityInfo(info.componentName, 0)
@@ -781,12 +794,5 @@ class AppsRepository(
         private val AppLaunchCountGetter by lazy(LazyThreadSafetyMode.PUBLICATION) {
             runCatching { UsageStats::class.java.getMethod("getAppLaunchCount") }.getOrNull()
         }
-
-        /**
-         * Comparator for sorting apps by launch count (descending), then by name (ascending).
-         */
-        private val AppInfoComparator =
-            compareByDescending<AppInfo> { it.launchCount }
-                .thenBy { it.appName.lowercase(Locale.getDefault()) }
     }
 }

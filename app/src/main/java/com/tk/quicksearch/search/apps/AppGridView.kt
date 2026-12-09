@@ -383,7 +383,12 @@ fun AppGridView(
             )
         }
     }
-    val activeGridEntries = gridEntriesFor(selectedSuggestionTabItem?.type, activeApps)
+    val activeGridEntries =
+            if (selectedSuggestionTabItem == null) {
+                remember(activeApps) { activeApps.map { AppGridEntry.App(it) } }
+            } else {
+                gridEntriesFor(selectedSuggestionTabItem.type, activeApps)
+            }
     var openFolderId by remember { mutableStateOf<String?>(null) }
     val onMergePinnedEntries: ((AppGridEntry, AppGridEntry, List<AppGridEntry>) -> Unit)? =
             folderActions?.let { actions ->

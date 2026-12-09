@@ -1080,7 +1080,7 @@
     <string name="settings_tavily_mode_when_unsupported_desc">Used only when the selected model can’t search the web.</string>
     <string name="web_search_provider_tavily" translatable="false">Tavily</string>
     <string name="web_search_provider_keenable" translatable="false">Keenable</string>
-    <string name="settings_web_search_providers_desc">Setup search provider for AI models to give them access to the internet</string>
+    <string name="settings_web_search_providers_desc">Set up search provider for AI models to give them access to the internet</string>
     <string name="settings_web_search_provider_in_use">Use for web search</string>
     <string name="settings_web_search_mode_title">When to search</string>
     <string name="web_search_failed_toast">Web search failed. Answering without web results.</string>

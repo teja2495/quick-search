@@ -1,7 +1,7 @@
 package com.tk.quicksearch.search.searchScreen.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -10,7 +10,8 @@ import androidx.compose.ui.text.font.FontWeight
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.shared.ui.theme.AppColors
 
-internal val LocalSearchResultQuery = staticCompositionLocalOf { "" }
+// Non-static so typing only invalidates leaf composables that highlight text, not the whole search tree.
+internal val LocalSearchResultQuery = compositionLocalOf { "" }
 
 private val QUERY_SEPARATOR_REGEX = Regex("[^\\p{L}\\p{Nd}]+")
 
@@ -49,40 +50,52 @@ internal fun queryHighlightRanges(
     val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query.trim())
     if (mappedText.value.isEmpty() || normalizedQuery.isEmpty()) return emptyList()
 
-    val candidates =
-        buildList {
-            add(normalizedQuery)
-            addAll(normalizedQuery.split(QUERY_SEPARATOR_REGEX))
-        }.filter { it.isNotBlank() }
-            .distinct()
-            .sortedByDescending(String::length)
-
-    val ranges = mutableListOf<IntRange>()
-    candidates.forEach { candidate ->
-        var start = mappedText.value.indexOf(candidate)
+    val compactQuery = SearchTextNormalizer.compactForSearch(normalizedQuery)
+    val ranges = ArrayList<IntRange>(4)
+    if (compactQuery === normalizedQuery) {
+        // Single alphanumeric token (most keystrokes): avoid regex split/distinct/sort allocations.
+        var start = mappedText.value.indexOf(normalizedQuery)
         while (start >= 0) {
-            ranges += mappedText.originalRange(start, start + candidate.length)
-            start = mappedText.value.indexOf(candidate, startIndex = start + candidate.length)
+            ranges.add(mappedText.originalRange(start, start + normalizedQuery.length))
+            start = mappedText.value.indexOf(normalizedQuery, startIndex = start + normalizedQuery.length)
+        }
+    } else {
+        val candidates =
+            buildList {
+                add(normalizedQuery)
+                addAll(normalizedQuery.split(QUERY_SEPARATOR_REGEX))
+            }.filter { it.isNotBlank() }
+                .distinct()
+                .sortedByDescending(String::length)
+
+        candidates.forEach { candidate ->
+            var start = mappedText.value.indexOf(candidate)
+            while (start >= 0) {
+                ranges.add(mappedText.originalRange(start, start + candidate.length))
+                start = mappedText.value.indexOf(candidate, startIndex = start + candidate.length)
+            }
         }
     }
 
     if (ranges.isEmpty()) {
-        ranges += mappedText.wordInitialRanges(normalizedQuery.replace(QUERY_SEPARATOR_REGEX, ""))
+        ranges.addAll(mappedText.wordInitialRanges(compactQuery))
     }
 
     return mergeRanges(ranges)
 }
 
 private fun mergeRanges(ranges: List<IntRange>): List<IntRange> {
-    if (ranges.isEmpty()) return emptyList()
+    if (ranges.size <= 1) return ranges
     val sorted = ranges.sortedBy(IntRange::first)
-    val merged = mutableListOf(sorted.first())
-    sorted.drop(1).forEach { range ->
-        val previous = merged.last()
+    val merged = ArrayList<IntRange>(sorted.size)
+    merged.add(sorted[0])
+    for (i in 1 until sorted.size) {
+        val range = sorted[i]
+        val previous = merged[merged.lastIndex]
         if (range.first <= previous.last + 1) {
             merged[merged.lastIndex] = previous.first..maxOf(previous.last, range.last)
         } else {
-            merged += range
+            merged.add(range)
         }
     }
     return merged

@@ -48,7 +48,7 @@ internal class LatestSearchJobRunner<T>(
         val currentVersion = version.incrementAndGet()
         job =
             scope.launch(dispatcher) {
-                delay(debounceMs)
+                if (debounceMs > 0L) delay(debounceMs)
                 if (currentVersion != version.get()) return@launch
                 val result = compute()
                 if (currentVersion != version.get()) return@launch

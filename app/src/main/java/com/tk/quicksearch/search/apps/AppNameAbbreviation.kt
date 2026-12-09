@@ -17,24 +17,65 @@ object AppNameAbbreviation {
     private const val MIN_SKIPPED_LENGTH = 2
 
     /** Compact (separator-free, normalized) app name and aliases, precomputed per app. */
-    fun targetsFor(app: AppInfo): List<String> =
-        sequenceOf(app.appName)
+    fun targetsFor(app: AppInfo): List<String> {
+        val minTargetLength = MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH
+        if (app.searchAliases.isEmpty()) {
+            val compacted = compact(app.appName)
+            return if (compacted.length >= minTargetLength) listOf(compacted) else emptyList()
+        }
+        return sequenceOf(app.appName)
             .plus(app.searchAliases.asSequence())
             .map(::compact)
-            .filter { it.length >= MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH }
+            .filter { it.length >= minTargetLength }
             .distinct()
             .toList()
+    }
+
+    /** Builds abbreviation targets from already-compacted name and alias texts without re-normalizing. */
+    internal fun targetsFromCompact(
+        compactName: String,
+        preparedAliases: List<com.tk.quicksearch.search.utils.PreparedSearchText>,
+    ): List<String> {
+        val minTargetLength = MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH
+        if (preparedAliases.isEmpty()) {
+            return if (compactName.length >= minTargetLength) listOf(compactName) else emptyList()
+        }
+        val result = ArrayList<String>(1 + preparedAliases.size)
+        if (compactName.length >= minTargetLength) {
+            result.add(compactName)
+        }
+        for (i in 0 until preparedAliases.size) {
+            val aliasCompact = preparedAliases[i].compact
+            if (aliasCompact.length >= minTargetLength && aliasCompact !in result) {
+                result.add(aliasCompact)
+            }
+        }
+        return result
+    }
 
     fun matches(
         query: SearchQueryContext,
         targets: List<String>,
         nickname: String?,
+        textCache: com.tk.quicksearch.search.utils.SearchTextCache? = null,
     ): Boolean {
         if (query.tokens.size != 1) return false
         val compactQuery = query.compactQuery
         if (compactQuery.length < MIN_QUERY_LENGTH) return false
-        if (targets.any { matchesTarget(compactQuery, it) }) return true
-        return NicknameUtils.split(nickname).any { matchesTarget(compactQuery, compact(it)) }
+        for (i in 0 until targets.size) {
+            if (matchesTarget(compactQuery, targets[i])) return true
+        }
+        if (nickname.isNullOrBlank()) return false
+        if (!NicknameUtils.hasMultiple(nickname)) {
+            val compacted = textCache?.prepare(nickname)?.compact ?: compact(nickname)
+            return matchesTarget(compactQuery, compacted)
+        }
+        val aliases = NicknameUtils.split(nickname)
+        for (i in 0 until aliases.size) {
+            val compacted = textCache?.prepare(aliases[i])?.compact ?: compact(aliases[i])
+            if (matchesTarget(compactQuery, compacted)) return true
+        }
+        return false
     }
 
     private fun matchesTarget(

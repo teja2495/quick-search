@@ -149,20 +149,28 @@ class FuzzyAppSearchStrategy(
         appKey: String,
         nickname: String?,
         initials: List<String>,
+        preparedAppData: PreparedAppSearchData? = null,
         canScore: () -> Boolean,
     ): FuzzySearchStrategy.Match<AppInfo>? {
         if (!preparedQuery.policy.enabled) return null
-        val alternateNames = cachedAlternateNames(appKey, app.searchAliases, nickname, initials)
+        val alternateNames =
+            if (app.searchAliases.isEmpty() && nickname.isNullOrBlank() && initials.isEmpty()) {
+                null
+            } else {
+                cachedAlternateNames(appKey, app.searchAliases, nickname, initials)
+            }
         var subsequenceScore = -1
-        if (!isWithinTypoTolerance(preparedQuery, app.appName, alternateNames)) {
-            subsequenceScore = computeSubsequenceScore(preparedQuery, app.appName, app.searchAliases, nickname)
+        if (!isWithinTypoTolerance(preparedQuery, app.appName, alternateNames, preparedAppData)) {
+            subsequenceScore =
+                computeSubsequenceScore(preparedQuery, app.appName, app.searchAliases, nickname, preparedAppData)
             if (subsequenceScore <= 0) return null
         }
         if (!canScore()) return null
         if (subsequenceScore < 0) {
-            subsequenceScore = computeSubsequenceScore(preparedQuery, app.appName, app.searchAliases, nickname)
+            subsequenceScore =
+                computeSubsequenceScore(preparedQuery, app.appName, app.searchAliases, nickname, preparedAppData)
         }
-        return scoreEligibleCandidate(preparedQuery, app, alternateNames, subsequenceScore)
+        return scoreEligibleCandidate(preparedQuery, app, alternateNames, subsequenceScore, preparedAppData)
     }
 
     internal fun scoreEligibleCandidate(
@@ -184,10 +192,11 @@ class FuzzyAppSearchStrategy(
         app: AppInfo,
         alternateNames: String?,
         subsequenceScore: Int,
+        preparedAppData: PreparedAppSearchData? = null,
     ): FuzzySearchStrategy.Match<AppInfo>? {
         val policy = preparedQuery.policy
         if (!policy.enabled) return null
-        val score = maxOf(computeScore(preparedQuery, app.appName, alternateNames), subsequenceScore)
+        val score = maxOf(computeScore(preparedQuery, app.appName, alternateNames, preparedAppData), subsequenceScore)
         return if (score >= policy.minimumScore) {
             FuzzySearchStrategy.Match(
                 item = app,
@@ -264,25 +273,69 @@ class FuzzyAppSearchStrategy(
         searchAliases: List<String>,
         nickname: String?,
         initials: List<String>,
-    ): String? =
-        searchAliases.asSequence()
-            .plus(NicknameUtils.split(nickname).asSequence())
-            .plus(initials.asSequence())
-            .filter { it.isNotBlank() }
-            .joinToString(separator = " ")
-            .ifBlank { null }
+    ): String? {
+        val hasNickname = !nickname.isNullOrBlank()
+        if (searchAliases.isEmpty() && !hasNickname && initials.isEmpty()) return null
+        val builder = StringBuilder()
+        for (i in 0 until searchAliases.size) {
+            val alias = searchAliases[i]
+            if (alias.isNotBlank()) {
+                if (builder.isNotEmpty()) builder.append(' ')
+                builder.append(alias)
+            }
+        }
+        if (hasNickname) {
+            if (!NicknameUtils.hasMultiple(nickname)) {
+                val trimmed = nickname!!.trim()
+                if (trimmed.isNotEmpty()) {
+                    if (builder.isNotEmpty()) builder.append(' ')
+                    builder.append(trimmed)
+                }
+            } else {
+                val aliases = NicknameUtils.split(nickname)
+                for (i in 0 until aliases.size) {
+                    val alias = aliases[i]
+                    if (alias.isNotBlank()) {
+                        if (builder.isNotEmpty()) builder.append(' ')
+                        builder.append(alias)
+                    }
+                }
+            }
+        }
+        for (i in 0 until initials.size) {
+            val initial = initials[i]
+            if (initial.isNotBlank()) {
+                if (builder.isNotEmpty()) builder.append(' ')
+                builder.append(initial)
+            }
+        }
+        return if (builder.isEmpty()) null else builder.toString()
+    }
 
     private fun computeSubsequenceScore(
         preparedQuery: PreparedAppFuzzyQuery,
         appName: String,
         searchAliases: List<String>,
         nickname: String?,
+        preparedAppData: PreparedAppSearchData? = null,
     ): Int {
         val query = preparedQuery.normalizedQuery
         if (query.fuzzyTokens.size != 1) return 0
-        var bestScore = AppNameSubsequence.score(query.compact, subsequenceCache.prepare(appName))
-        for (name in searchAliases.asSequence().plus(NicknameUtils.split(nickname).asSequence())) {
-            bestScore = maxOf(bestScore, AppNameSubsequence.score(query.compact, subsequenceCache.prepare(name)))
+        val compactQuery = query.compact
+        val primaryTarget = preparedAppData?.subsequenceTarget ?: subsequenceCache.prepare(appName)
+        var bestScore = AppNameSubsequence.score(compactQuery, primaryTarget)
+        for (i in 0 until searchAliases.size) {
+            bestScore = maxOf(bestScore, AppNameSubsequence.score(compactQuery, subsequenceCache.prepare(searchAliases[i])))
+        }
+        if (!nickname.isNullOrBlank()) {
+            if (!NicknameUtils.hasMultiple(nickname)) {
+                bestScore = maxOf(bestScore, AppNameSubsequence.score(compactQuery, subsequenceCache.prepare(nickname)))
+            } else {
+                val aliases = NicknameUtils.split(nickname)
+                for (i in 0 until aliases.size) {
+                    bestScore = maxOf(bestScore, AppNameSubsequence.score(compactQuery, subsequenceCache.prepare(aliases[i])))
+                }
+            }
         }
         return bestScore
     }
@@ -291,15 +344,17 @@ class FuzzyAppSearchStrategy(
         preparedQuery: PreparedAppFuzzyQuery,
         appName: String,
         alternateNames: String?,
+        preparedAppData: PreparedAppSearchData? = null,
     ): Boolean {
         val query = preparedQuery.query
         val policy = preparedQuery.policy
         if (query.length < policy.minimumQueryLength) return true
         val queryTokens = preparedQuery.editDistanceTokens
+        val primaryTokens = preparedAppData?.editDistanceTokens ?: editDistanceTokensFor(appName)
         if (
             FuzzyMatcher.hasTokenWithinEditDistance(
                 queryTokens,
-                editDistanceTokensFor(appName),
+                primaryTokens,
                 policy.maximumEditDistance,
             )
         ) {
@@ -332,11 +387,12 @@ class FuzzyAppSearchStrategy(
         preparedQuery: PreparedAppFuzzyQuery,
         appName: String,
         alternateNames: String?,
+        preparedAppData: PreparedAppSearchData? = null,
     ): Int =
         engine.computeScore(
             query = preparedQuery.normalizedQuery,
             queryLength = preparedQuery.query.trim().length,
-            target = textCache.prepare(appName),
+            target = preparedAppData?.preparedName ?: textCache.prepare(appName),
             nickname = alternateNames?.let(textCache::prepare),
             minQueryLength = preparedQuery.policy.minimumQueryLength,
         )

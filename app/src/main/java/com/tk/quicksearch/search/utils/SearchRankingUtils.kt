@@ -14,7 +14,7 @@ package com.tk.quicksearch.search.utils
  * 7. No match
  */
 object SearchRankingUtils {
-    private const val PRIORITY_STARTS_WITH = 1
+    internal const val PRIORITY_STARTS_WITH = 1
     private const val PRIORITY_NICKNAME_STARTS_WITH = 2
     private const val PRIORITY_WORD_STARTS_WITH = 3
     const val PRIORITY_CONTAINS = 5
@@ -125,21 +125,30 @@ object SearchRankingUtils {
         }
 
         // Starts with query or primary token (single-word only)
-        if (normalizedText.startsWith(normalizedQuery) || normalizedText.startsWith(primaryToken)) {
+        val hasDistinctPrimaryToken = primaryToken != normalizedQuery
+        if (normalizedText.startsWith(normalizedQuery) ||
+            (hasDistinctPrimaryToken && normalizedText.startsWith(primaryToken))
+        ) {
             return PRIORITY_STARTS_WITH
         }
 
-        // Any word starts with query/token (single-word only)
-        if (hasWordStartingWithQuery(textWords, normalizedQuery, primaryToken, queryTokens)) {
+        // Any word starts with query/token (single-word only).
+        // When textWords is a single word identical to normalizedText, startsWith above already checked it.
+        if (!(textWords.size == 1 && textWords[0] === normalizedText) &&
+            hasWordStartingWithQuery(textWords, normalizedQuery, primaryToken, hasDistinctPrimaryToken)
+        ) {
             return PRIORITY_WORD_STARTS_WITH
         }
 
         // Contains query/token anywhere (single-word only)
-        if (hasContainingMatch(normalizedText, normalizedQuery, queryTokens)) {
+        if (normalizedText.contains(normalizedQuery)) {
             return PRIORITY_CONTAINS
         }
 
-        if (hasCompactContainingMatch(compactText, compactQuery)) {
+        // If neither text nor query had separators stripped, compact strings equal normalized strings.
+        if (!(compactText === normalizedText && compactQuery === normalizedQuery) &&
+            hasCompactContainingMatch(compactText, compactQuery)
+        ) {
             return PRIORITY_CONTAINS
         }
 
@@ -147,36 +156,24 @@ object SearchRankingUtils {
     }
 
     /**
-     * Checks if any word in the text starts with the query, primary token, or any query token.
-     *
-     * @param textWords Words from the normalized text
-     * @param normalizedQuery The full normalized query
-     * @param primaryToken The last token of multi-word queries (or full query for single-word)
-     * @param queryTokens All tokens from the query
-     * @return true if any word matches
+     * Checks if any word in the text starts with the query or primary token (single-word path).
      */
     private fun hasWordStartingWithQuery(
         textWords: List<String>,
         normalizedQuery: String,
         primaryToken: String,
-        queryTokens: List<String>,
-    ): Boolean =
-        textWords.any { word ->
-            word.startsWith(normalizedQuery) ||
-                word.startsWith(primaryToken) ||
-                (queryTokens.size > 1 && queryTokens.any { token -> word.startsWith(token) })
+        hasDistinctPrimaryToken: Boolean,
+    ): Boolean {
+        for (i in 0 until textWords.size) {
+            val word = textWords[i]
+            if (word.startsWith(normalizedQuery) ||
+                (hasDistinctPrimaryToken && word.startsWith(primaryToken))
+            ) {
+                return true
+            }
         }
-
-    private fun hasContainingMatch(
-        normalizedText: String,
-        normalizedQuery: String,
-        queryTokens: List<String>,
-    ): Boolean =
-        normalizedText.contains(normalizedQuery) ||
-            (
-                queryTokens.size > 1 &&
-                    allTokensContained(normalizedText, queryTokens)
-            )
+        return false
+    }
 
     private fun allTokensMatchWordStarts(
         textWords: List<String>,

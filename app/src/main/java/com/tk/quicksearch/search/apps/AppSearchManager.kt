@@ -29,10 +29,57 @@ class AppSearchManager(
     private val isLowRamDevice: Boolean = false,
     initialFuzzyConfig: FuzzySearchConfig = FuzzySearchConfig.DEFAULT_APP_CONFIG,
 ) {
-    private data class AppSearchLabels(
-        val displayName: String,
-        val aliases: List<String>,
+    private class CatalogDiff(
+        val appSetChanged: Boolean,
+        val usageStatsChanged: Boolean,
+        val searchLabelsChanged: Boolean,
+        val suspendedChanged: Boolean,
     )
+
+    private fun diffCatalog(
+        current: List<AppInfo>,
+        incoming: List<AppInfo>,
+    ): CatalogDiff {
+        if (current.size != incoming.size) {
+            return CatalogDiff(
+                appSetChanged = true,
+                usageStatsChanged = true,
+                searchLabelsChanged = true,
+                suspendedChanged = true,
+            )
+        }
+        val currentByKey = HashMap<String, AppInfo>(current.size * 2)
+        for (i in 0 until current.size) {
+            val app = current[i]
+            currentByKey[app.launchCountKey()] = app
+        }
+        var appSetChanged = false
+        var usageStatsChanged = false
+        var searchLabelsChanged = false
+        var suspendedChanged = false
+        for (i in 0 until incoming.size) {
+            val app = incoming[i]
+            val previous = currentByKey[app.launchCountKey()]
+            if (previous == null) {
+                appSetChanged = true
+                searchLabelsChanged = true
+                usageStatsChanged = true
+                suspendedChanged = true
+                break
+            }
+            if (previous.launchCount != app.launchCount) usageStatsChanged = true
+            if (previous.appName != app.appName || previous.searchAliases != app.searchAliases) {
+                searchLabelsChanged = true
+            }
+            if (previous.isSuspended != app.isSuspended) suspendedChanged = true
+        }
+        return CatalogDiff(
+            appSetChanged = appSetChanged,
+            usageStatsChanged = usageStatsChanged,
+            searchLabelsChanged = searchLabelsChanged,
+            suspendedChanged = suspendedChanged,
+        )
+    }
 
     private val currentPackageName = repository.getCurrentPackageName()
     private val defaultLauncherPackageName by lazy { repository.getDefaultLauncherPackageName() }
@@ -51,10 +98,17 @@ class AppSearchManager(
             catalogVersion++
         }
 
+    private class AlignedPreparedCatalog(
+        val source: List<AppInfo>,
+        val prepared: Map<String, PreparedAppSearchData>,
+        val entries: Array<PreparedAppSearchData>,
+    )
+
     private var noMatchPrefix: String? = null
     private val searchTextCache = SearchTextCache()
     private val searchMatcher = CachedSearchMatcher(searchTextCache)
     @Volatile private var preparedAppSearchData: Map<String, PreparedAppSearchData> = emptyMap()
+    @Volatile private var alignedPreparedCatalog: AlignedPreparedCatalog? = null
 
     private var fuzzySearchStrategy =
         FuzzyAppSearchStrategy(
@@ -66,11 +120,12 @@ class AppSearchManager(
 
     fun initCache(initialApps: List<AppInfo>) {
         cachedApps = initialApps
+        val version = catalogVersion
         // A query typed before the catalog loaded matched nothing; that miss says nothing about it.
         noMatchPrefix = null
         preparedAppSearchData = emptyMap()
         scope.launch(Dispatchers.Default) {
-            rebuildPreparedAppSearchData(initialApps)
+            rebuildPreparedAppSearchData(initialApps, expectedVersion = version)
         }
     }
 
@@ -113,37 +168,21 @@ class AppSearchManager(
         }
             .onSuccess { apps ->
                 val appsLoadedAtElapsedMs = SystemClock.elapsedRealtime()
-                val currentPackageSet = cachedApps.map { it.launchCountKey() }.toSet()
-                val newPackageSet = apps.map { it.launchCountKey() }.toSet()
-                val appSetChanged = currentPackageSet != newPackageSet
-                val currentUsageMap = cachedApps.associate { it.launchCountKey() to it.launchCount }
-                val newUsageMap = apps.associate { it.launchCountKey() to it.launchCount }
-                val usageStatsChanged = currentUsageMap != newUsageMap
-                val currentSearchLabels =
-                    cachedApps.associate { app ->
-                        app.launchCountKey() to AppSearchLabels(app.appName, app.searchAliases)
-                    }
-                val newSearchLabels =
-                    apps.associate { app ->
-                        app.launchCountKey() to AppSearchLabels(app.appName, app.searchAliases)
-                    }
-                val searchLabelsChanged = currentSearchLabels != newSearchLabels
-                val suspendedChanged =
-                    cachedApps.filter { it.isSuspended }.map { it.launchCountKey() }.toSet() !=
-                        apps.filter { it.isSuspended }.map { it.launchCountKey() }.toSet()
+                val diff = diffCatalog(cachedApps, apps)
 
                 val shouldPublish =
                     showToast ||
                         cachedApps.isEmpty() ||
-                        appSetChanged ||
-                        usageStatsChanged ||
-                        searchLabelsChanged ||
-                        suspendedChanged ||
+                        diff.appSetChanged ||
+                        diff.usageStatsChanged ||
+                        diff.searchLabelsChanged ||
+                        diff.suspendedChanged ||
                         forceUiUpdate
                 if (shouldPublish) {
                     cachedApps = apps
-                    if (appSetChanged || searchLabelsChanged || preparedAppSearchData.isEmpty()) {
-                        rebuildPreparedAppSearchData(apps)
+                    val version = catalogVersion
+                    if (diff.appSetChanged || diff.searchLabelsChanged || preparedAppSearchData.isEmpty()) {
+                        rebuildPreparedAppSearchData(apps, expectedVersion = version)
                     }
                     noMatchPrefix = null
                     onAppsUpdated()
@@ -310,26 +349,25 @@ class AppSearchManager(
         query: String,
         source: List<AppInfo>,
         limit: Int,
-    ): List<AppInfo> =
-        AppSearchAlgorithm.findMatches(
-            query = query,
+    ): List<AppInfo> {
+        if (query.isBlank()) return emptyList()
+        return deriveMatches(
+            queryContext = SearchQueryContext.fromRawQuery(query),
             source = source,
             limit = limit,
-            fuzzySearchStrategy = fuzzySearchStrategy,
-            appNicknames = cachedAppNicknames,
-            secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
-            matcher = searchMatcher,
-            preparedAppData = preparedAppSearchDataForQuery(),
         )
+    }
 
-    /** Query-path variant used by the debounced keystroke search. */
+    /** Query-path variant used by the keystroke search. */
     fun deriveMatches(
         queryContext: SearchQueryContext,
         source: List<AppInfo>,
         limit: Int,
         ensureActive: () -> Unit = {},
-    ): List<AppInfo> =
-        AppSearchAlgorithm.findMatches(
+    ): List<AppInfo> {
+        val prepared = preparedAppSearchDataForQuery()
+        val aligned = alignedPreparedDataFor(source, prepared)
+        return AppSearchAlgorithm.findMatchesInternal(
             queryContext = queryContext,
             source = source,
             limit = limit,
@@ -337,9 +375,29 @@ class AppSearchManager(
             appNicknames = cachedAppNicknames,
             secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
             matcher = searchMatcher,
-            preparedAppData = preparedAppSearchDataForQuery(),
+            preparedAppData = prepared,
+            alignedPreparedData = aligned,
             ensureActive = ensureActive,
         )
+    }
+
+    private fun alignedPreparedDataFor(
+        source: List<AppInfo>,
+        prepared: Map<String, PreparedAppSearchData>,
+    ): Array<PreparedAppSearchData>? {
+        if (source.isEmpty()) return null
+        val cached = alignedPreparedCatalog
+        if (cached != null && cached.source === source && cached.prepared === prepared) {
+            return cached.entries
+        }
+        val entries =
+            Array(source.size) { index ->
+                val app = source[index]
+                prepared[app.launchCountKey()] ?: PreparedAppSearchData.from(app, searchTextCache)
+            }
+        alignedPreparedCatalog = AlignedPreparedCatalog(source, prepared, entries)
+        return entries
+    }
 
     /**
      * Until the background rebuild after [initCache] lands, build the prepared data once here
@@ -350,23 +408,30 @@ class AppSearchManager(
         val current = preparedAppSearchData
         val apps = cachedApps
         if (current.isNotEmpty() || apps.isEmpty()) return current
-        val prepared = apps.associate { app -> app.launchCountKey() to PreparedAppSearchData.from(app) }
-        if (cachedApps === apps && preparedAppSearchData.isEmpty()) preparedAppSearchData = prepared
+        val version = catalogVersion
+        val prepared = buildPreparedAppSearchData(apps)
+        if (catalogVersion == version && preparedAppSearchData.isEmpty()) preparedAppSearchData = prepared
         return prepared
     }
 
-    private fun rebuildPreparedAppSearchData(apps: List<AppInfo>) {
+    private fun buildPreparedAppSearchData(apps: List<AppInfo>): Map<String, PreparedAppSearchData> {
+        val prepared = HashMap<String, PreparedAppSearchData>(apps.size * 2)
+        for (i in 0 until apps.size) {
+            val app = apps[i]
+            prepared[app.launchCountKey()] = PreparedAppSearchData.from(app, searchTextCache)
+        }
+        return prepared
+    }
+
+    private fun rebuildPreparedAppSearchData(
+        apps: List<AppInfo>,
+        expectedVersion: Long = catalogVersion,
+    ) {
+        if (catalogVersion != expectedVersion) return
         searchTextCache.clear()
         fuzzySearchStrategy.clearCaches()
-        apps.forEach { app ->
-            searchTextCache.prepare(app.appName)
-            app.searchAliases.forEach(searchTextCache::prepare)
-        }
-        val prepared = apps.associate { app -> app.launchCountKey() to PreparedAppSearchData.from(app) }
-        val preparedLabels = apps.associate { app -> app.launchCountKey() to AppSearchLabels(app.appName, app.searchAliases) }
-        val currentLabels =
-            cachedApps.associate { app -> app.launchCountKey() to AppSearchLabels(app.appName, app.searchAliases) }
-        if (preparedLabels == currentLabels) {
+        val prepared = buildPreparedAppSearchData(apps)
+        if (catalogVersion == expectedVersion) {
             preparedAppSearchData = prepared
         }
     }

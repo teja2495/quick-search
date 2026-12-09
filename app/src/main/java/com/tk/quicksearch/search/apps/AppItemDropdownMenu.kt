@@ -107,24 +107,96 @@ fun AppItemDropdownMenu(
     /** False where swiping the item can't run the app's swipe gestures, such as list rows. */
     showSwipeGestures: Boolean = true,
 ) {
+    val showIconPicker = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    // Non-null while the explainer is up; true when it followed the user first turning it on.
+    var speedBumpExplainerJustEnabled by remember { mutableStateOf<Boolean?>(null) }
+
+    if (expanded) {
+        AppItemDropdownMenuExpanded(
+            onDismiss = onDismiss,
+            isPinned = isPinned,
+            showUninstall = showUninstall,
+            hasNickname = hasNickname,
+            hasTrigger = hasTrigger,
+            shortcuts = shortcuts,
+            appInfo = appInfo,
+            iconPackPackage = iconPackPackage,
+            appIconShape = appIconShape,
+            onShortcutClick = onShortcutClick,
+            onDisableShortcut = onDisableShortcut,
+            onAppInfoClick = onAppInfoClick,
+            onHideApp = onHideApp,
+            onPinApp = onPinApp,
+            onUnpinApp = onUnpinApp,
+            onUninstallClick = onUninstallClick,
+            onNicknameClick = onNicknameClick,
+            onTriggerClick = onTriggerClick,
+            onAddToHome = onAddToHome,
+            onOpenInSplitScreen = onOpenInSplitScreen,
+            showSwipeGestures = showSwipeGestures,
+            onShowIconPicker = { showIconPicker.value = true },
+            onShowSpeedBumpExplainer = { speedBumpExplainerJustEnabled = it },
+        )
+    }
+
+    speedBumpExplainerJustEnabled?.let { justEnabled ->
+        SpeedBumpExplainerDialog(
+            justEnabledForAppName = appInfo.appName.takeIf { justEnabled },
+            onDismiss = { speedBumpExplainerJustEnabled = null },
+        )
+    }
+
+    if (showIconPicker.value) {
+        AppIconOverrideDrawer(
+            packageName = appInfo.packageName,
+            appName = appInfo.appName,
+            onDismiss = { showIconPicker.value = false },
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppItemDropdownMenuExpanded(
+    onDismiss: () -> Unit,
+    isPinned: Boolean,
+    showUninstall: Boolean,
+    hasNickname: Boolean,
+    hasTrigger: Boolean,
+    shortcuts: List<StaticShortcut>,
+    appInfo: AppInfo,
+    iconPackPackage: String?,
+    appIconShape: AppIconShape,
+    onShortcutClick: (StaticShortcut) -> Unit,
+    onDisableShortcut: (StaticShortcut) -> Unit,
+    onAppInfoClick: () -> Unit,
+    onHideApp: () -> Unit,
+    onPinApp: () -> Unit,
+    onUnpinApp: () -> Unit,
+    onUninstallClick: () -> Unit,
+    onNicknameClick: () -> Unit,
+    onTriggerClick: () -> Unit,
+    onAddToHome: () -> Unit,
+    onOpenInSplitScreen: () -> Unit,
+    showSwipeGestures: Boolean,
+    onShowIconPicker: () -> Unit,
+    onShowSpeedBumpExplainer: (Boolean) -> Unit,
+) {
     val context = LocalContext.current
     val todayUsage by produceState<TodayAppUsage?>(
         initialValue = null,
-        key1 = expanded,
-        key2 = appInfo.packageName,
+        key1 = appInfo.packageName,
     ) {
-        if (expanded) {
-            value = withContext(Dispatchers.IO) {
-                AppsRepository(context.applicationContext).getTodayAppUsage(appInfo.packageName)
-            }
+        value = withContext(Dispatchers.IO) {
+            AppsRepository(context.applicationContext).getTodayAppUsage(appInfo.packageName)
         }
     }
-    val appDetails = rememberAppDetails(appInfo, enabled = expanded)
+    val appDetails = rememberAppDetails(appInfo, enabled = true)
     // Shown on every open until dismissed; never again after that.
-    val detailsHintShownOnOpen = remember(expanded) {
+    val detailsHintShownOnOpen = remember {
         !UserAppPreferences(context).hasSeenAppMenuDetailsHint()
     }
-    var showDetailsHint by remember(expanded) { mutableStateOf(detailsHintShownOnOpen) }
+    var showDetailsHint by remember { mutableStateOf(detailsHintShownOnOpen) }
     val isCurrentApp = appInfo.packageName == context.packageName
     val isLaunchableApp = appInfo.hasLaunchIntent
     val notificationAction =
@@ -134,14 +206,13 @@ fun AppItemDropdownMenu(
             userHandleId = appInfo.userHandleId,
         )
     val isPinnedToNotifications = PinnedNotifications.isPinned(context, notificationAction)
-    val hasIconOverride = remember(appInfo.packageName, expanded) {
+    val hasIconOverride = remember(appInfo.packageName) {
         UserAppPreferences(context).getAppIconOverride(appInfo.packageName)?.useSystemDefault == false
     }
-    val showIconPicker = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    var speedBumpEnabled by remember(appInfo.packageName, expanded) {
+    var speedBumpEnabled by remember(appInfo.packageName) {
         mutableStateOf(SpeedBump.isEnabled(context, appInfo.packageName))
     }
-    var appLockEnabled by remember(appInfo.packageName, expanded) {
+    var appLockEnabled by remember(appInfo.packageName) {
         mutableStateOf(AppLock.isLocked(context, appInfo.packageName))
     }
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
@@ -150,12 +221,10 @@ fun AppItemDropdownMenu(
     val allAppsDrawer = LocalAllAppsDrawerController.current
     val authenticate = LocalAppLockAuthenticator.current
     val authenticateWithDeviceCredential = LocalAppLockCredentialAuthenticator.current
-    // Non-null while the explainer is up; true when it followed the user first turning it on.
-    var speedBumpExplainerJustEnabled by remember { mutableStateOf<Boolean?>(null) }
     val customizationRemover = LocalItemCustomizationRemover.current
     // Removing keeps the menu open, so the menu tracks it until it's next opened.
-    var triggerRemoved by remember(expanded) { mutableStateOf(false) }
-    var nicknameRemoved by remember(expanded) { mutableStateOf(false) }
+    var triggerRemoved by remember { mutableStateOf(false) }
+    var nicknameRemoved by remember { mutableStateOf(false) }
     val triggerSet = hasTrigger && !triggerRemoved
     val nicknameSet = hasNickname && !nicknameRemoved
     val removeTriggerOption = itemMenuRemoveOption(
@@ -224,11 +293,11 @@ fun AppItemDropdownMenu(
                     if (!SpeedBump.hasSeenExplainer(context)) {
                         SpeedBump.markExplainerSeen(context)
                         onDismiss()
-                        speedBumpExplainerJustEnabled = true
+                        onShowSpeedBumpExplainer(true)
                     }
                     // Otherwise the menu stays open so the new state can be seen.
                 },
-                onLongClick = { onDismiss(); speedBumpExplainerJustEnabled = false },
+                onLongClick = { onDismiss(); onShowSpeedBumpExplainer(false) },
             )
         } else {
             null
@@ -315,7 +384,7 @@ fun AppItemDropdownMenu(
             add(ItemMenuRow(
                 label = stringResource(R.string.action_change_icon),
                 icon = { Icon(imageVector = MaterialSymbols.Image, contentDescription = null, tint = if (hasIconOverride) AppColors.ItemMenuActiveIconTint else LocalContentColor.current) },
-                onClick = { onDismiss(); showIconPicker.value = true },
+                onClick = { onDismiss(); onShowIconPicker() },
             ))
         }
     }
@@ -336,7 +405,7 @@ fun AppItemDropdownMenu(
     }
 
     val (swipeUpAction, swipeDownAction) = rememberAppSwipeActions(appInfo)
-    var swipeInfoDirection by remember(appInfo.launchCountKey(), expanded) { mutableStateOf<AppSwipeDirection?>(null) }
+    var swipeInfoDirection by remember(appInfo.launchCountKey()) { mutableStateOf<AppSwipeDirection?>(null) }
     val swipeButtons = buildList {
         if (isLaunchableApp && showSwipeGestures) {
             listOf(
@@ -408,8 +477,7 @@ fun AppItemDropdownMenu(
         forceCircularMask = appIconShape == AppIconShape.CIRCLE,
     )
 
-    if (expanded) {
-        val disableShortcutLabel = stringResource(R.string.action_disable_app_shortcut)
+    val disableShortcutLabel = stringResource(R.string.action_disable_app_shortcut)
         val shortcutTiles = shortcuts.map { shortcut ->
             val displayName = shortcutDisplayName(shortcut)
             val iconBitmap = rememberShortcutIcon(shortcut, shortcutIconSizePx) ?: iconResult.bitmap
@@ -514,22 +582,6 @@ fun AppItemDropdownMenu(
                 }
             },
         )
-    }
-
-    speedBumpExplainerJustEnabled?.let { justEnabled ->
-        SpeedBumpExplainerDialog(
-            justEnabledForAppName = appInfo.appName.takeIf { justEnabled },
-            onDismiss = { speedBumpExplainerJustEnabled = null },
-        )
-    }
-
-    if (showIconPicker.value) {
-        AppIconOverrideDrawer(
-            packageName = appInfo.packageName,
-            appName = appInfo.appName,
-            onDismiss = { showIconPicker.value = false },
-        )
-    }
 }
 
 /** Small popup shown on long press of an assigned Swipe up / Swipe down button. */

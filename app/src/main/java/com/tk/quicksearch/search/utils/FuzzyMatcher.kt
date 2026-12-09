@@ -42,22 +42,28 @@ object FuzzyMatcher {
         if (trimmedQuery.isEmpty()) return 0
         // Tokenize the query at most once for both targets.
         var queryTokens: Tokens? = null
-        var bestScore = 0
-        for (target in arrayOf(primaryTarget, secondaryTarget)) {
-            if (target == null || (target !== primaryTarget && target.isBlank())) continue
-            val trimmedTarget = target.trim()
-            val targetScore =
-                when {
-                    trimmedTarget.isEmpty() -> 0
-                    trimmedQuery == trimmedTarget -> 100
-                    else -> {
-                        val tokens = queryTokens ?: tokenizeUnique(trimmedQuery).also { queryTokens = it }
-                        scoreTrimmed(trimmedQuery, tokens, trimmedTarget, maxEditDistance)
-                    }
+        val trimmedPrimary = primaryTarget.trim()
+        var bestScore =
+            when {
+                trimmedPrimary.isEmpty() -> 0
+                trimmedQuery == trimmedPrimary -> 100
+                else -> {
+                    val tokens = tokenizeUnique(trimmedQuery).also { queryTokens = it }
+                    scoreTrimmed(trimmedQuery, tokens, trimmedPrimary, maxEditDistance)
                 }
-            bestScore = maxOf(bestScore, targetScore)
-        }
-        return bestScore
+            }
+        if (bestScore == 100 || secondaryTarget.isNullOrBlank()) return bestScore
+        val trimmedSecondary = secondaryTarget.trim()
+        val secondaryScore =
+            when {
+                trimmedSecondary.isEmpty() -> 0
+                trimmedQuery == trimmedSecondary -> 100
+                else -> {
+                    val tokens = queryTokens ?: tokenizeUnique(trimmedQuery)
+                    scoreTrimmed(trimmedQuery, tokens, trimmedSecondary, maxEditDistance)
+                }
+            }
+        return maxOf(bestScore, secondaryScore)
     }
 
     /** Scores already-trimmed, non-empty, unequal texts, tokenizing each side only once. */
@@ -394,8 +400,10 @@ object FuzzyMatcher {
         }
 
         val shorterLength = shorter.length
-        var previous = IntArray(shorterLength + 1) { it }
-        var current = IntArray(shorterLength + 1)
+        val rows = requireNotNull(scratchRows.get())
+        var previous = rows.ensure(0, shorterLength + 1)
+        var current = rows.ensure(1, shorterLength + 1)
+        for (index in 0..shorterLength) previous[index] = index
 
         for (longIndex in 1..longer.length) {
             current[0] = longIndex

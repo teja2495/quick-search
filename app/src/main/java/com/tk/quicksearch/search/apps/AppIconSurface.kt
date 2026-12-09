@@ -109,38 +109,42 @@ internal fun AppIconSurface(
     val useCustomThemeDarkThemedIconColors =
             isDarkTheme && !useSystemMaterialYouTones && !useWallpaperDerivedAccent
     val themedIconBackground =
-            if (useSystemMaterialYouTones) {
-                Color(
-                        androidx.core.content.ContextCompat.getColor(
-                                context,
-                                if (isDarkTheme) {
-                                    android.R.color.system_accent2_800
-                                } else {
-                                    android.R.color.system_accent1_100
-                                },
-                        ),
-                )
-            } else if (useCustomThemeDarkThemedIconColors) {
-                colorScheme.secondaryContainer
-            } else {
-                colorScheme.primaryContainer
+            remember(context, isDarkTheme, useSystemMaterialYouTones, useCustomThemeDarkThemedIconColors, colorScheme) {
+                if (useSystemMaterialYouTones) {
+                    Color(
+                            androidx.core.content.ContextCompat.getColor(
+                                    context,
+                                    if (isDarkTheme) {
+                                        android.R.color.system_accent2_800
+                                    } else {
+                                        android.R.color.system_accent1_100
+                                    },
+                            ),
+                    )
+                } else if (useCustomThemeDarkThemedIconColors) {
+                    colorScheme.secondaryContainer
+                } else {
+                    colorScheme.primaryContainer
+                }
             }
     val themedIconForeground =
-            if (useSystemMaterialYouTones) {
-                Color(
-                        androidx.core.content.ContextCompat.getColor(
-                                context,
-                                if (isDarkTheme) {
-                                    android.R.color.system_accent1_200
-                                } else {
-                                    android.R.color.system_accent1_600
-                                },
-                        ),
-                )
-            } else if (useCustomThemeDarkThemedIconColors) {
-                colorScheme.onSecondaryContainer
-            } else {
-                colorScheme.primary
+            remember(context, isDarkTheme, useSystemMaterialYouTones, useCustomThemeDarkThemedIconColors, colorScheme) {
+                if (useSystemMaterialYouTones) {
+                    Color(
+                            androidx.core.content.ContextCompat.getColor(
+                                    context,
+                                    if (isDarkTheme) {
+                                        android.R.color.system_accent1_200
+                                    } else {
+                                        android.R.color.system_accent1_600
+                                    },
+                            ),
+                    )
+                } else if (useCustomThemeDarkThemedIconColors) {
+                    colorScheme.onSecondaryContainer
+                } else {
+                    colorScheme.primary
+                }
             }
     val themedIconContainerShape = AppShapes.full
     val appIconMaskShape = rememberAppIconMaskShape()
@@ -368,14 +372,13 @@ internal fun AppLabelText(
     )
 }
 
+private val GreyscaleColorFilter =
+        ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
 /** Draws the content with all colour saturation removed. */
 private fun Modifier.greyscale(): Modifier =
         drawWithContent {
-            val paint =
-                    Paint().apply {
-                        colorFilter =
-                                ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
-                    }
+            val paint = Paint().apply { colorFilter = GreyscaleColorFilter }
             drawIntoCanvas { canvas ->
                 canvas.saveLayer(size.toRect(), paint)
                 drawContent()

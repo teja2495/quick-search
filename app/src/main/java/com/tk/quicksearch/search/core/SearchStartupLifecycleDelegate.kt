@@ -697,6 +697,9 @@ internal class SearchStartupLifecycleDelegate(
                 // PackageManager scan out of the critical path and only validate/discover packs
                 // after the optional-startup idle window.
                 iconPackHandler.refreshIconPacks()
+                if (!com.tk.quicksearch.shared.util.isLowRamDevice(applicationProvider())) {
+                    iconPackHandler.prefetchTopCatalogAppIcons(appSearchManager.cachedApps)
+                }
                 StartupTrace.mark("QS.Startup.NonessentialRefreshComplete")
             }
 

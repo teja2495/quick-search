@@ -126,43 +126,58 @@ internal fun AppGridItem(
             }
     val indicatorAlpha by rememberPredictedSubmitIndicatorAlpha(isPredicted)
     val showTopResultIndicator = indicatorAlpha > 0f
+    val isDraggable = onPinnedDragStart != null && onPinnedDrag != null && onPinnedDragEnd != null
     var isLocalDragging by remember { mutableStateOf(false) }
     var isHeld by remember { mutableStateOf(false) }
-    val showDraggedPresentation = isDragging || isLocalDragging
-    val dragScale by animateFloatAsState(
-            targetValue =
-                    when {
-                        showDraggedPresentation && isMergeSource -> MergeSourcePinnedAppScale
-                        showDraggedPresentation -> DraggedPinnedAppScale
-                        else -> 1f
-                    },
-            animationSpec = AppMotion.dragFeedback(),
-            label = "pinnedAppDragScale",
-    )
-    val dragAlpha by animateFloatAsState(
-            targetValue =
-                    when {
-                        showDraggedPresentation && fadeMergeSource -> 0.35f
-                        showDraggedPresentation -> DraggedPinnedAppAlpha
-                        else -> 1f
-                    },
-            animationSpec = AppMotion.dragFeedback(),
-            label = "pinnedAppDragAlpha",
-    )
+    val showDraggedPresentation = isDraggable && (isDragging || isLocalDragging)
+    val dragScale =
+            if (isDraggable) {
+                animateFloatAsState(
+                        targetValue =
+                                when {
+                                    showDraggedPresentation && isMergeSource -> MergeSourcePinnedAppScale
+                                    showDraggedPresentation -> DraggedPinnedAppScale
+                                    else -> 1f
+                                },
+                        animationSpec = AppMotion.dragFeedback(),
+                        label = "pinnedAppDragScale",
+                ).value
+            } else {
+                1f
+            }
+    val dragAlpha =
+            if (isDraggable) {
+                animateFloatAsState(
+                        targetValue =
+                                when {
+                                    showDraggedPresentation && fadeMergeSource -> 0.35f
+                                    showDraggedPresentation -> DraggedPinnedAppAlpha
+                                    else -> 1f
+                                },
+                        animationSpec = AppMotion.dragFeedback(),
+                        label = "pinnedAppDragAlpha",
+                ).value
+            } else {
+                1f
+            }
     val dragModifier =
-            rememberPinnedGridDragModifier(
-                    key = appInfo.launchCountKey(),
-                    onClick = appActions.onClick,
-                    onShowOptions = { showOptions = true },
-                    onLocalDraggingChange = { isLocalDragging = it },
-                    onPinnedDragStart = onPinnedDragStart,
-                    onPinnedDrag = onPinnedDrag,
-                    onPinnedDragEnd = onPinnedDragEnd,
-                    onHoldChange = { held ->
-                        isHeld = held
-                        onHoldChange?.invoke(held)
-                    },
-            )
+            if (isDraggable) {
+                rememberPinnedGridDragModifier(
+                        key = appInfo.launchCountKey(),
+                        onClick = appActions.onClick,
+                        onShowOptions = { showOptions = true },
+                        onLocalDraggingChange = { isLocalDragging = it },
+                        onPinnedDragStart = onPinnedDragStart,
+                        onPinnedDrag = onPinnedDrag,
+                        onPinnedDragEnd = onPinnedDragEnd,
+                        onHoldChange = { held ->
+                            isHeld = held
+                            onHoldChange?.invoke(held)
+                        },
+                )
+            } else {
+                Modifier
+            }
 
     Box(
             modifier =
@@ -205,7 +220,6 @@ internal fun AppGridItem(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
         ) {
-            val isDraggable = onPinnedDragStart != null && onPinnedDrag != null && onPinnedDragEnd != null
             AppIconSurface(
                     iconBitmap = iconResult.bitmap,
                     iconIsLegacy = iconResult.isLegacy,

@@ -88,7 +88,7 @@ internal class SearchQueryCoordinator(
     fun activateSearchSectionFilter(section: SearchSection) {
         setDetectedAliasMode(shortcutTarget = null, section = section, toolMode = null)
         val currentQuery = currentResultsStateProvider().query
-        updateUiState { state ->
+        updateResultsState { state ->
             state.copy(
                 detectedShortcutTarget = null,
                 detectedAliasSearchSection = section,
@@ -150,7 +150,7 @@ internal class SearchQueryCoordinator(
 
     fun clearDetectedShortcut() {
         clearDetectedAliasMode()
-        updateUiState {
+        updateResultsState {
             it.copy(
                 detectedShortcutTarget = null,
                 detectedAliasSearchSection = null,
@@ -367,7 +367,7 @@ internal class SearchQueryCoordinator(
 
         val trimmedQuery = newQuery.trim()
         if (!force && trimmedQuery.isNotBlank() && trimmedQuery == previousQuery.trim()) {
-            updateUiState { it.copy(query = newQuery) }
+            updateResultsState { it.copy(query = newQuery) }
             when (val aliasResolution = resolveAliasQueryResolution(newQuery)) {
                 is AliasQueryResolution.ReprocessQuery -> {
                     onQueryChangeInternal(
@@ -434,7 +434,7 @@ internal class SearchQueryCoordinator(
                 appSearchManager.setNoMatchPrefix(null)
                 secondarySearchOrchestrator.resetNoResultTracking()
                 webSuggestionHandler.cancelSuggestions()
-                updateUiState {
+                updateResultsState {
                     it.copy(
                         query = newQuery,
                         searchResults = emptyList(),
@@ -481,7 +481,7 @@ internal class SearchQueryCoordinator(
             secondarySearchOrchestrator.resetNoResultTracking()
             webSuggestionHandler.cancelSuggestions()
             val lockedMode = updatedAliasState.lockedToolMode
-            updateUiState {
+            updateResultsState {
                 it.copy(
                     query = "",
                     searchResults = emptyList(),
@@ -631,7 +631,7 @@ internal class SearchQueryCoordinator(
                 (detectedTarget != null || (detectedAliasSearchSection == null && !shouldSkipAppSearchDueToAlias))
         val cachedCurrencyState =
             toolCoordinator.cachedCurrencyConversionState(trimmedQuery, showingTool)
-        updateUiState { state ->
+        updateResultsState { state ->
             state.copy(
                 query = newQuery,
                 currencyConverterState = cachedCurrencyState ?: state.currencyConverterState,
@@ -733,6 +733,7 @@ internal class SearchQueryCoordinator(
                             isAppSearchInProgress = false,
                         )
                     }
+                    handlers.iconPackHandler.prefetchSearchResultIcons(results)
                     AppSearchPerformanceLogger.logTiming(
                         event = "querySearchPublished",
                         elapsedMs = SystemClock.elapsedRealtime() - submittedAtElapsedMs,

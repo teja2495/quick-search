@@ -130,6 +130,54 @@ class IconPackService(
         }
     }
 
+    private var searchResultIconPrefetchJob: kotlinx.coroutines.Job? = null
+
+    fun prefetchSearchResultIcons(
+        searchResults: List<com.tk.quicksearch.search.models.AppInfo>,
+    ) {
+        searchResultIconPrefetchJob?.cancel()
+        if (searchResults.isEmpty()) return
+        val requests = searchResults.map { AppIconRequest(it.packageName, it.userHandleId) }
+        val iconPack = selectedIconPackPackage
+        searchResultIconPrefetchJob =
+            scope.launch(Dispatchers.IO) {
+                prefetchAppIconRequests(
+                    context = application,
+                    requests = requests,
+                    iconPackPackage = iconPack,
+                    maxCount = requests.size.coerceAtMost(15),
+                    forceCircularMask = userPreferences.getAppIconShape() == AppIconShape.CIRCLE,
+                    parallelism = 4,
+                )
+            }
+    }
+
+    fun prefetchTopCatalogAppIcons(
+        apps: List<com.tk.quicksearch.search.models.AppInfo>,
+        maxCount: Int = 30,
+    ) {
+        if (apps.isEmpty() || maxCount <= 0) return
+        val requests =
+            apps
+                .asSequence()
+                .filter { it.hasLaunchIntent && !it.isArchived }
+                .take(maxCount)
+                .map { AppIconRequest(it.packageName, it.userHandleId) }
+                .toList()
+        if (requests.isEmpty()) return
+        val iconPack = selectedIconPackPackage
+        scope.launch(Dispatchers.IO) {
+            prefetchAppIconRequests(
+                context = application,
+                requests = requests,
+                iconPackPackage = iconPack,
+                maxCount = requests.size,
+                forceCircularMask = userPreferences.getAppIconShape() == AppIconShape.CIRCLE,
+                parallelism = 2,
+            )
+        }
+    }
+
     fun prefetchVisibleAppIcons(
         pinnedApps: List<com.tk.quicksearch.search.models.AppInfo>,
         recents: List<com.tk.quicksearch.search.models.AppInfo>,

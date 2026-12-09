@@ -246,18 +246,15 @@ class SearchViewModel(
         uiStateMutationLock.withLock {
             val currentResults = _resultsState.value
             val updatedResults = updater(currentResults)
+            if (updatedResults === currentResults) return
             val nextResults =
                     if (isStartupComplete) {
-                        val visibleState =
-                                applyVisibilityStates(
-                                        SearchUiState(
-                                                results = updatedResults,
-                                                permissions = _permissionState.value,
-                                                features = _featureState.value,
-                                                config = _configState.value,
-                                        ),
-                                )
-                        SearchStateExtractor.extractResultsState(visibleState)
+                        visibilityStateResolver.applyToResults(
+                                results = updatedResults,
+                                permissions = _permissionState.value,
+                                features = _featureState.value,
+                                config = _configState.value,
+                        )
                     } else {
                         updatedResults
                     }
@@ -781,9 +778,9 @@ class SearchViewModel(
     }
     companion object {
         @Volatile private var inMemoryRetainedQuery: String = ""
-        // Keep a short debounce to collapse very fast key bursts without making the primary app
-        // result path wait as long as the independently debounced secondary providers.
-        private const val APP_SEARCH_DEBOUNCE_MS = 50L
+        // App search runs completely in-memory on Dispatchers.Default with cancellation + version
+        // guards, so dispatch immediately on every keystroke instead of sleeping before searching.
+        private const val APP_SEARCH_DEBOUNCE_MS = 0L
     }
     fun handleOptionalPermissionChange() = startupLifecycleDelegate.handleOptionalPermissionChange()
     internal fun refreshPermissionSnapshotForVisiblePage() = startupLifecycleDelegate.refreshPermissionSnapshotForVisiblePage()

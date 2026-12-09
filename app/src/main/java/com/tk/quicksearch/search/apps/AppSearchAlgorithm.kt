@@ -4,21 +4,96 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.fuzzy.FuzzySearchPerformanceLogger
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
+import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.DefaultSearchMatcher
+import com.tk.quicksearch.search.utils.PreparedSearchText
 import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchTextCache
+import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.Locale
 
 data class PreparedAppSearchData(
     val initials: List<String>,
     val abbreviationTargets: List<String> = emptyList(),
+    val preparedName: PreparedSearchText = SearchTextNormalizer.prepareNormalizedForSearch(""),
+    val preparedAliases: List<PreparedSearchText> = emptyList(),
+    val preparedInitials: List<PreparedSearchText> = emptyList(),
+    val alphabeticalKey: String = "",
+    val appKey: String = "",
+    private val rawAppName: String = "",
 ) {
+    @Volatile
+    private var cachedEditDistanceTokens: List<String>? = null
+
+    @Volatile
+    private var cachedSubsequenceTarget: AppNameSubsequence.Target? = null
+
+    internal val editDistanceTokens: List<String>
+        get() =
+            cachedEditDistanceTokens
+                ?: com.tk.quicksearch.search.utils.FuzzyMatcher
+                    .editDistanceTokens(preparedName.normalized)
+                    .also { cachedEditDistanceTokens = it }
+
+    internal val subsequenceTarget: AppNameSubsequence.Target
+        get() =
+            cachedSubsequenceTarget
+                ?: AppNameSubsequence
+                    .prepare(rawAppName)
+                    .also { cachedSubsequenceTarget = it }
+
     companion object {
-        fun from(app: AppInfo): PreparedAppSearchData =
-            PreparedAppSearchData(
-                initials = AppSearchInitials.initialsFor(app),
-                abbreviationTargets = AppNameAbbreviation.targetsFor(app),
+        fun from(
+            app: AppInfo,
+            textCache: SearchTextCache? = null,
+        ): PreparedAppSearchData {
+            val preparedName =
+                textCache?.prepare(app.appName) ?: SearchTextNormalizer.prepareForSearch(app.appName)
+            val preparedAliases =
+                if (app.searchAliases.isEmpty()) {
+                    emptyList()
+                } else {
+                    app.searchAliases.map { alias ->
+                        textCache?.prepare(alias) ?: SearchTextNormalizer.prepareForSearch(alias)
+                    }
+                }
+            val initials = AppSearchInitials.initialsFor(app)
+            val preparedInitials =
+                if (initials.isEmpty()) {
+                    emptyList()
+                } else {
+                    initials.map { initial -> prepareInitial(initial) }
+                }
+            return PreparedAppSearchData(
+                initials = initials,
+                abbreviationTargets = AppNameAbbreviation.targetsFromCompact(preparedName.compact, preparedAliases),
+                preparedName = preparedName,
+                preparedAliases = preparedAliases,
+                preparedInitials = preparedInitials,
+                alphabeticalKey = app.appName.lowercase(Locale.getDefault()),
+                appKey = app.launchCountKey(),
+                rawAppName = app.appName,
             )
+        }
+
+        private fun prepareInitial(initial: String): PreparedSearchText {
+            if (initial.isEmpty()) return SearchTextNormalizer.prepareNormalizedForSearch("")
+            for (i in 0 until initial.length) {
+                val c = initial[i]
+                if (!((c in 'a'..'z') || (c in '0'..'9'))) {
+                    return SearchTextNormalizer.prepareForSearch(initial)
+                }
+            }
+            val single = listOf(initial)
+            return PreparedSearchText(
+                normalized = initial,
+                compact = initial,
+                words = single,
+                fuzzyTokens = single,
+                acronym = initial[0].toString(),
+            )
+        }
     }
 }
 
@@ -56,6 +131,31 @@ object AppSearchAlgorithm {
         matcher: SearchMatcher = DefaultSearchMatcher,
         preparedAppData: Map<String, PreparedAppSearchData> = emptyMap(),
         ensureActive: () -> Unit = {},
+    ): List<AppInfo> =
+        findMatchesInternal(
+            queryContext = queryContext,
+            source = source,
+            limit = limit,
+            fuzzySearchStrategy = fuzzySearchStrategy,
+            appNicknames = appNicknames,
+            secondaryRankingSignal = secondaryRankingSignal,
+            matcher = matcher,
+            preparedAppData = preparedAppData,
+            alignedPreparedData = null,
+            ensureActive = ensureActive,
+        )
+
+    internal fun findMatchesInternal(
+        queryContext: SearchQueryContext,
+        source: List<AppInfo>,
+        limit: Int,
+        fuzzySearchStrategy: FuzzyAppSearchStrategy,
+        appNicknames: Map<String, String>,
+        secondaryRankingSignal: SecondaryRankingSignal,
+        matcher: SearchMatcher = DefaultSearchMatcher,
+        preparedAppData: Map<String, PreparedAppSearchData> = emptyMap(),
+        alignedPreparedData: Array<PreparedAppSearchData>? = null,
+        ensureActive: () -> Unit = {},
     ): List<AppInfo> {
         if (queryContext.normalizedQuery.isBlank()) return emptyList()
 
@@ -73,28 +173,66 @@ object AppSearchAlgorithm {
             } else {
                 0
             }
+        val usePreparedFastPath = matcher === DefaultSearchMatcher || matcher is CachedSearchMatcher
+        val textCache = (matcher as? CachedSearchMatcher)?.textCache
+        val hasNicknames = appNicknames.isNotEmpty()
+        val hasAlignedData = alignedPreparedData != null && alignedPreparedData.size == source.size
         val searchBlock = {
             val matches = ArrayList<AppMatch>()
-            // Apps with no exact match, in source order, kept for the fuzzy pass.
-            val fuzzyPending = if (canUseFuzzySearch) ArrayList<FuzzyCandidate>() else null
-            for (app in source) {
+            // Indices of apps with no exact match, in source order, kept for the fuzzy pass.
+            val fuzzyPendingIndices = if (canUseFuzzySearch) IntArray(source.size) else null
+            var fuzzyPendingCount = 0
+            val resolvedPrepared =
+                if (hasAlignedData) {
+                    alignedPreparedData
+                } else if (canUseFuzzySearch) {
+                    arrayOfNulls<PreparedAppSearchData>(source.size)
+                } else {
+                    null
+                }
+            for (i in 0 until source.size) {
+                val app = source[i]
                 // A newer keystroke cancels this search; stop instead of finishing the scan.
                 ensureActive()
-                val appKey = app.launchCountKey()
+                val appData =
+                    if (hasAlignedData) {
+                        alignedPreparedData[i]
+                    } else {
+                        val key = app.launchCountKey()
+                        (preparedAppData[key] ?: PreparedAppSearchData.from(app, textCache)).also {
+                            if (resolvedPrepared != null) {
+                                @Suppress("UNCHECKED_CAST")
+                                (resolvedPrepared as Array<PreparedAppSearchData?>)[i] = it
+                            }
+                        }
+                    }
                 // Archived apps keep their nickname, but it only matches again once they're restored.
-                val nickname = if (app.isArchived) null else appNicknames[appKey]
-                val appData = preparedAppData[appKey] ?: PreparedAppSearchData.from(app)
+                val nickname =
+                    if (!hasNicknames || app.isArchived) {
+                        null
+                    } else {
+                        appNicknames[appData.appKey.ifEmpty { app.launchCountKey() }]
+                    }
                 val priority =
-                    AppSearchPolicy.matchPriority(
-                        appName = app.appName,
-                        searchAliases = app.searchAliases,
-                        nickname = nickname,
-                        query = queryContext,
-                        initials = appData.initials,
-                        abbreviationTargets = appData.abbreviationTargets,
-                        matcher = matcher,
-                    )
-                if (AppSearchPolicy.hasMatch(priority)) {
+                    if (usePreparedFastPath) {
+                        AppSearchPolicy.matchPriority(
+                            prepared = appData,
+                            nickname = nickname,
+                            query = queryContext,
+                            textCache = textCache,
+                        )
+                    } else {
+                        AppSearchPolicy.matchPriority(
+                            appName = app.appName,
+                            searchAliases = app.searchAliases,
+                            nickname = nickname,
+                            query = queryContext,
+                            initials = appData.initials,
+                            abbreviationTargets = appData.abbreviationTargets,
+                            matcher = matcher,
+                        )
+                    }
+                if (AppSearchPolicy.hasMatch(priority, matcher)) {
                     if (
                         AppSearchPolicy.areAllQueryTokensCovered(
                             queryContext,
@@ -106,28 +244,40 @@ object AppSearchAlgorithm {
                             fuzzySearchStrategy,
                         )
                     ) {
-                        matches.add(AppMatch(app, priority, 0, false, app.appName.lowercase(Locale.getDefault())))
+                        matches.add(AppMatch(app, priority, 0, false, appData.alphabeticalKey))
                     }
-                } else {
-                    fuzzyPending?.add(FuzzyCandidate(app, appKey, nickname, appData.initials))
+                } else if (fuzzyPendingIndices != null && matches.size < limit) {
+                    fuzzyPendingIndices[fuzzyPendingCount++] = i
                 }
             }
 
             // Exact matches always sort ahead of fuzzy ones, so once they fill the limit no fuzzy
             // match can be shown and the typo checks below would be wasted work.
-            if (fuzzyPending != null && matches.size < limit) {
+            if (fuzzyPendingIndices != null && fuzzyPendingCount > 0 && matches.size < limit) {
                 var fuzzyCandidatesScored = 0
-                for (candidate in fuzzyPending) {
+                for (p in 0 until fuzzyPendingCount) {
+                    val idx = fuzzyPendingIndices[p]
+                    val app = source[idx]
                     ensureActive()
                     // Once the fuzzy budget is spent no further candidate can score.
                     if (fuzzyCandidatesScored >= fuzzyCandidateLimit) break
+                    val appData =
+                        if (hasAlignedData) {
+                            alignedPreparedData[idx]
+                        } else {
+                            @Suppress("UNCHECKED_CAST")
+                            (resolvedPrepared as Array<PreparedAppSearchData?>)[idx]!!
+                        }
+                    val appKey = appData.appKey.ifEmpty { app.launchCountKey() }
+                    val nickname = if (!hasNicknames || app.isArchived) null else appNicknames[appKey]
                     val match =
                         fuzzySearchStrategy.scoreTypoCandidate(
                             preparedQuery = preparedFuzzyQuery,
-                            app = candidate.app,
-                            appKey = candidate.appKey,
-                            nickname = candidate.nickname,
-                            initials = candidate.initials,
+                            app = app,
+                            appKey = appKey,
+                            nickname = nickname,
+                            initials = appData.initials,
+                            preparedAppData = appData,
                             canScore = {
                                 if (fuzzyCandidatesScored >= fuzzyCandidateLimit) {
                                     false
@@ -141,20 +291,20 @@ object AppSearchAlgorithm {
                         AppSearchPolicy.areAllQueryTokensCovered(
                             queryContext,
                             preparedTokenQueries,
-                            candidate.app.appName,
-                            candidate.app.searchAliases,
-                            candidate.nickname,
-                            candidate.initials,
+                            app.appName,
+                            app.searchAliases,
+                            nickname,
+                            appData.initials,
                             fuzzySearchStrategy,
                         )
                     ) {
                         matches.add(
                             AppMatch(
-                                candidate.app,
+                                app,
                                 match.priority,
                                 match.score,
                                 true,
-                                candidate.app.appName.lowercase(Locale.getDefault()),
+                                appData.alphabeticalKey,
                             ),
                         )
                     }
@@ -163,8 +313,15 @@ object AppSearchAlgorithm {
 
             // Stable sort: exact and fuzzy matches never compare equal, so collecting them in two
             // passes yields the same order as the former single interleaved pass.
-            matches.sortWith(createAppComparator(secondaryRankingSignal))
-            matches.asSequence().map { it.app }.take(limit).toList()
+            if (matches.size > 1) {
+                matches.sortWith(comparatorFor(secondaryRankingSignal))
+            }
+            val resultCount = minOf(matches.size, limit)
+            val result = ArrayList<AppInfo>(resultCount)
+            for (i in 0 until resultCount) {
+                result.add(matches[i].app)
+            }
+            result
         }
 
         if (!canUseFuzzySearch) return searchBlock()
@@ -177,13 +334,6 @@ object AppSearchAlgorithm {
         )
     }
 
-    private class FuzzyCandidate(
-        val app: AppInfo,
-        val appKey: String,
-        val nickname: String?,
-        val initials: List<String>,
-    )
-
     private data class AppMatch(
         val app: AppInfo,
         val priority: Int,
@@ -191,6 +341,17 @@ object AppSearchAlgorithm {
         val isFuzzy: Boolean,
         val alphabeticalKey: String,
     )
+
+    private val COMPARATOR_RECENCY = createAppComparator(SecondaryRankingSignal.RECENCY)
+    private val COMPARATOR_MOST_OPENED = createAppComparator(SecondaryRankingSignal.MOST_OPENED)
+    private val COMPARATOR_NONE = createAppComparator(SecondaryRankingSignal.NONE)
+
+    private fun comparatorFor(secondaryRankingSignal: SecondaryRankingSignal): Comparator<AppMatch> =
+        when (secondaryRankingSignal) {
+            SecondaryRankingSignal.RECENCY -> COMPARATOR_RECENCY
+            SecondaryRankingSignal.MOST_OPENED -> COMPARATOR_MOST_OPENED
+            SecondaryRankingSignal.NONE -> COMPARATOR_NONE
+        }
 
     private fun createAppComparator(secondaryRankingSignal: SecondaryRankingSignal): Comparator<AppMatch> {
         return Comparator { first, second ->

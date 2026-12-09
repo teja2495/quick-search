@@ -37,11 +37,25 @@ object AppNameSubsequence {
     }
 
     fun prepare(text: String): Target {
-        val source = Normalizer.normalize(text, Normalizer.Form.NFD).replace(DIACRITIC_MARKS_REGEX, "")
+        var allAscii = true
+        for (i in 0 until text.length) {
+            if (text[i] >= '\u0080') {
+                allAscii = false
+                break
+            }
+        }
+        val source =
+            if (allAscii) {
+                text
+            } else {
+                Normalizer.normalize(text, Normalizer.Form.NFD).replace(DIACRITIC_MARKS_REGEX, "")
+            }
         val chars = StringBuilder(source.length)
-        val wordStarts = ArrayList<Boolean>(source.length)
+        val wordStarts = BooleanArray(source.length)
+        var count = 0
         var previous: Char? = null
-        for (current in source) {
+        for (i in 0 until source.length) {
+            val current = source[i]
             if (!current.isLetterOrDigit()) {
                 previous = null
                 continue
@@ -50,11 +64,18 @@ object AppNameSubsequence {
                 previous == null ||
                     (previous.isLowerCase() && current.isUpperCase()) ||
                     (previous.isLetter() != current.isLetter())
-            chars.append(current.lowercaseChar().let { if (it == TURKISH_DOTLESS_I) ASCII_I else it })
-            wordStarts.add(startsWord)
+            val lowered =
+                if (current in 'A'..'Z') {
+                    (current.code + 32).toChar()
+                } else {
+                    current.lowercaseChar().let { if (it == TURKISH_DOTLESS_I) ASCII_I else it }
+                }
+            chars.append(lowered)
+            wordStarts[count++] = startsWord
             previous = current
         }
-        return Target(chars.toString(), wordStarts.toBooleanArray())
+        val trimmedWordStarts = if (count == wordStarts.size) wordStarts else wordStarts.copyOf(count)
+        return Target(chars.toString(), trimmedWordStarts)
     }
 
     /** Returns 0 when [compactQuery] isn't an in-order subsequence starting at a word. */
