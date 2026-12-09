@@ -605,6 +605,19 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                                     )
                                     .coerceIn(0f, 1f),
                     blurEnabled = prefs.getBoolean(UiPreferences.KEY_RESULT_CARD_BLUR_ENABLED, true),
+                    borderWidthDp =
+                            prefs.getFloat(
+                                            UiPreferences.KEY_RESULT_CARD_BORDER_WIDTH_DP,
+                                            com.tk.quicksearch.search.core.ResultCardStyle.DEFAULT_BORDER_WIDTH_DP,
+                                    )
+                                    .coerceIn(
+                                            com.tk.quicksearch.search.core.ResultCardStyle.MIN_BORDER_WIDTH_DP,
+                                            com.tk.quicksearch.search.core.ResultCardStyle.MAX_BORDER_WIDTH_DP,
+                                    ),
+                    borderColorArgb =
+                            UiPreferences.KEY_RESULT_CARD_BORDER_COLOR_ARGB
+                                    .takeIf { prefs.contains(it) }
+                                    ?.let { prefs.getInt(it, 0) },
             )
 
     fun setResultCardStyle(style: com.tk.quicksearch.search.core.ResultCardStyle) {
@@ -612,6 +625,11 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                 .putFloat(UiPreferences.KEY_RESULT_CARD_CORNER_RADIUS_DP, style.cornerRadiusDp)
                 .putFloat(UiPreferences.KEY_RESULT_CARD_TRANSPARENCY, style.transparency)
                 .putBoolean(UiPreferences.KEY_RESULT_CARD_BLUR_ENABLED, style.blurEnabled)
+                .putFloat(UiPreferences.KEY_RESULT_CARD_BORDER_WIDTH_DP, style.borderWidthDp)
+                .apply {
+                    style.borderColorArgb?.let { putInt(UiPreferences.KEY_RESULT_CARD_BORDER_COLOR_ARGB, it) }
+                            ?: remove(UiPreferences.KEY_RESULT_CARD_BORDER_COLOR_ARGB)
+                }
                 .apply()
     }
 

@@ -5,9 +5,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
@@ -17,8 +21,10 @@ import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.TonalButton
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
+import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetColorPickerDialog
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -26,6 +32,9 @@ private const val CardCornerRadiusStepDp = 2f
 private const val CardCornerRadiusSteps =
     ((ResultCardStyle.MAX_CORNER_RADIUS_DP - ResultCardStyle.MIN_CORNER_RADIUS_DP) / CardCornerRadiusStepDp).toInt() - 1
 private const val CardTransparencySteps = 9
+private const val CardBorderWidthStepDp = 0.5f
+private const val CardBorderWidthSteps =
+    ((ResultCardStyle.MAX_BORDER_WIDTH_DP - ResultCardStyle.MIN_BORDER_WIDTH_DP) / CardBorderWidthStepDp).toInt() - 1
 
 /**
  * Corner radius, background transparency and wallpaper blur of search result and home cards (pinned items, At a
@@ -41,7 +50,8 @@ fun ResultCardStyleCard(
     modifier: Modifier = Modifier,
     /**
      * In overlay mode the result rows sit on the overlay's opaque card, over no wallpaper, so the
-     * transparency and blur options have nothing to change and are left out.
+     * transparency and blur options have nothing to change and are left out. That card's outline
+     * (OverlayCardSurfaces) is set here instead, with its border color and width.
      */
     overlayModeEnabled: Boolean = false,
 ) {
@@ -53,7 +63,12 @@ fun ResultCardStyleCard(
     var transparency by remember(resultCardStyle.transparency) {
         mutableFloatStateOf(resultCardStyle.transparency)
     }
-    val currentStyle = resultCardStyle.copy(cornerRadiusDp = cornerRadiusDp, transparency = transparency)
+    var borderWidthDp by remember(resultCardStyle.borderWidthDp) {
+        mutableFloatStateOf(resultCardStyle.borderWidthDp)
+    }
+    var showBorderColorPicker by rememberSaveable { mutableStateOf(false) }
+    val currentStyle =
+        resultCardStyle.copy(cornerRadiusDp = cornerRadiusDp, transparency = transparency, borderWidthDp = borderWidthDp)
 
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_result_card_style_title),
@@ -81,6 +96,39 @@ fun ResultCardStyleCard(
                     onSetResultCardStyle(resultCardStyle.copy(cornerRadiusDp = cornerRadiusDp))
                 },
             )
+
+            if (overlayModeEnabled) {
+                ColorChoiceRow(
+                    label = stringResource(R.string.widget_border_color),
+                    defaultLabel = stringResource(R.string.settings_search_bar_color_accent),
+                    customArgb = resultCardStyle.borderColorArgb,
+                    onSelectDefault = {
+                        hapticToggle(view)()
+                        onSetResultCardStyle(currentStyle.copy(borderColorArgb = null))
+                    },
+                    onSelectCustom = {
+                        hapticToggle(view)()
+                        showBorderColorPicker = true
+                    },
+                )
+                SliderSetting(
+                    label = stringResource(R.string.widget_slider_border),
+                    value = borderWidthDp,
+                    valueRange = ResultCardStyle.MIN_BORDER_WIDTH_DP..ResultCardStyle.MAX_BORDER_WIDTH_DP,
+                    steps = CardBorderWidthSteps,
+                    valueText = String.format(Locale.getDefault(), "%.1f dp", borderWidthDp),
+                    onValueChange = { value ->
+                        val snapped = (value / CardBorderWidthStepDp).roundToInt() * CardBorderWidthStepDp
+                        if (snapped != borderWidthDp) {
+                            hapticToggle(view)()
+                            borderWidthDp = snapped
+                        }
+                    },
+                    onValueChangeFinished = {
+                        onSetResultCardStyle(resultCardStyle.copy(borderWidthDp = borderWidthDp))
+                    },
+                )
+            }
 
             if (!overlayModeEnabled) SliderSetting(
                 label = stringResource(R.string.settings_wallpaper_transparency_label),
@@ -120,5 +168,17 @@ fun ResultCardStyleCard(
                 modifier = Modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
             )
         }
+    }
+
+    if (showBorderColorPicker) {
+        WidgetColorPickerDialog(
+            initialColor = resultCardStyle.borderColorArgb?.let { Color(it) } ?: AppColors.Accent,
+            onDismiss = { showBorderColorPicker = false },
+            onConfirm = { color ->
+                onSetResultCardStyle(currentStyle.copy(borderColorArgb = color.toArgb()))
+                showBorderColorPicker = false
+            },
+            title = stringResource(R.string.widget_border_color),
+        )
     }
 }

@@ -51,6 +51,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.overlay.LocalOverlayCards
+import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
@@ -254,6 +256,24 @@ fun SearchEngineIconsSection(
                 modifier = modifier,
                 content = sectionContent,
             )
+        } else if (LocalOverlayCards.current) {
+            // The overlay floats the strip as a pill, as wide as its cards, with the cards' gap below
+            // it (to the bottom search bar or the keyboard). Its edge stands in for the top hairline.
+            val pillShape = AppShapes.full
+            Surface(
+                modifier =
+                    modifier
+                        .padding(bottom = DesignTokens.SpacingSmall)
+                        .overlayCard(pillShape),
+                // The pill takes the overlay cards' tone from overlayCard, as the search bar does.
+                color = Color.Transparent,
+                shape = pillShape,
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    sectionContent()
+                    LocalSearchEngineAreaFooter.current?.invoke(this)
+                }
+            }
         } else {
             Surface(
                 modifier = modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),

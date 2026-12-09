@@ -100,8 +100,9 @@ fun SearchBarStyleCard(
     appIconShape: AppIconShape = AppIconShape.DEFAULT,
     iconPackPackage: String? = null,
     /**
-     * In overlay mode the bar has no outline and always sits on the overlay's opaque card, over no
-     * wallpaper, so the border, transparency and blur options have nothing to change and are left out.
+     * In overlay mode the bar always sits on the overlay's opaque card, over no wallpaper, so the
+     * transparency and blur options have nothing to change and are left out. Its border is the
+     * overlay card outline, which the compact engine card shares, so the border options stay.
      */
     overlayModeEnabled: Boolean = false,
 ) {
@@ -117,6 +118,7 @@ fun SearchBarStyleCard(
         mutableFloatStateOf(searchBarStyle.cornerRadiusDp)
     }
     var colorPickerTarget by rememberSaveable { mutableStateOf<SearchBarColorTarget?>(null) }
+    val overlayAccentBorder = AppColors.Accent.copy(alpha = AppColors.TintStrongAlpha)
     val previewStyle =
         searchBarStyle
             .copy(
@@ -124,7 +126,18 @@ fun SearchBarStyleCard(
                 backgroundTransparency = transparency,
                 cornerRadiusDp = cornerRadiusDp,
             ).let { if (fixedShape) it.withFixedShape() else it }
-            .let { if (overlayModeEnabled) it.copy(borderWidthDp = 0f, backgroundTransparency = 0f) else it }
+            .let {
+                if (overlayModeEnabled) {
+                    // The overlay's default outline is the faint accent (OverlayCardSurfaces).
+                    it.copy(
+                        borderWidthDp = borderWidthDp,
+                        borderColorArgb = it.borderColorArgb ?: overlayAccentBorder.toArgb(),
+                        backgroundTransparency = 0f,
+                    )
+                } else {
+                    it
+                }
+            }
     // Tiles below the first: blur (left out in overlay mode), icons, reset.
     val tileCount = if (overlayModeEnabled) 3 else 4
     val tileOffset = if (overlayModeEnabled) 1 else 0
@@ -173,7 +186,7 @@ fun SearchBarStyleCard(
                 },
             )
 
-            if (!overlayModeEnabled) ColorChoiceRow(
+            ColorChoiceRow(
                 label = stringResource(R.string.widget_border_color),
                 defaultLabel = stringResource(R.string.settings_search_bar_color_accent),
                 customArgb = searchBarStyle.borderColorArgb,
@@ -187,9 +200,10 @@ fun SearchBarStyleCard(
                 },
             )
 
-            // The compact engine card fixes the bar's shape (SearchBarStyle.hasFixedShape).
-            if (!fixedShape) {
-                if (!overlayModeEnabled) SliderSetting(
+            // The compact engine card fixes the bar's shape (SearchBarStyle.hasFixedShape). In the
+            // overlay that card takes the bar's border, so its width stays adjustable there.
+            if (!fixedShape || overlayModeEnabled) {
+                SliderSetting(
                     label = stringResource(R.string.widget_slider_border),
                     value = borderWidthDp,
                     valueRange = SearchBarStyle.MIN_BORDER_WIDTH_DP..SearchBarStyle.MAX_BORDER_WIDTH_DP,
@@ -206,7 +220,8 @@ fun SearchBarStyleCard(
                         onSetSearchBarStyle(searchBarStyle.copy(borderWidthDp = borderWidthDp))
                     },
                 )
-
+            }
+            if (!fixedShape) {
                 SliderSetting(
                     label = stringResource(R.string.widget_slider_radius),
                     value = cornerRadiusDp,
@@ -275,7 +290,15 @@ fun SearchBarStyleCard(
                     if (!settingsIconEnabled) onToggleSettingsIcon(true)
                     if (!searchChromeBlurEnabled) onToggleSearchChromeBlur(true)
                 },
-                enabled = !previewStyle.isDefault || !settingsIconEnabled || !searchChromeBlurEnabled,
+                enabled =
+                    !searchBarStyle
+                        .copy(
+                            borderWidthDp = borderWidthDp,
+                            backgroundTransparency = transparency,
+                            cornerRadiusDp = cornerRadiusDp,
+                        ).isDefault ||
+                        !settingsIconEnabled ||
+                        !searchChromeBlurEnabled,
                 modifier = Modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
             )
       }
@@ -553,7 +576,7 @@ internal fun SliderSetting(
 }
 
 @Composable
-private fun ColorChoiceRow(
+internal fun ColorChoiceRow(
     label: String,
     defaultLabel: String,
     customArgb: Int?,

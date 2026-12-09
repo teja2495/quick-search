@@ -20,8 +20,6 @@ import com.tk.quicksearch.search.core.SearchUiState
 internal data class OverlaySurfaceTones(
     val card: Color,
     val row: Color,
-    /** Dark mode's light-catching top edge on the cards; off on AMOLED's pure black cards. */
-    val showTopEdgeHighlight: Boolean = true,
     /**
      * What the cards actually paint: [card] made slightly see-through so the dimmed app behind shows
      * a little. [card] itself stays opaque for contrast checks and the rows derived from it.
@@ -68,7 +66,6 @@ internal fun rememberOverlaySurfaceTones(
                 OverlaySurfaceTones(
                     card = Color.Black,
                     row = AppColors.AmoledCardBackground,
-                    showTopEdgeHighlight = false,
                     cardFill = Color.Black,
                 )
             state.deviceThemeEnabled ->

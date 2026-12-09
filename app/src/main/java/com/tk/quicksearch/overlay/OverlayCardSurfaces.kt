@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -15,7 +14,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.searchEngines.inline.drawCardGlow
+import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
@@ -24,15 +26,30 @@ import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 val LocalOverlayCards = staticCompositionLocalOf { false }
 
 /**
+ * One overlay card outline from the user's style: [width] 0 draws none, and a null [color] is the
+ * accent, kept faint.
+ */
+data class OverlayCardBorder(
+    val width: Dp = DesignTokens.BorderWidth,
+    val color: Color? = null,
+)
+
+/**
+ * The overlay cards' outlines: [chrome] for the search bar and the compact engine card or pill
+ * (SearchBarStyle), [results] for the results card and the pinned glance bubble (ResultCardStyle).
+ */
+data class OverlayCardBorders(
+    val chrome: OverlayCardBorder = OverlayCardBorder(),
+    val results: OverlayCardBorder = OverlayCardBorder(),
+)
+
+val LocalOverlayCardBorders = staticCompositionLocalOf { OverlayCardBorders() }
+
+/**
  * The cards' material. Separation from the app behind comes from the overlay's dim (and blur), so
  * the cards themselves stay quiet: their fill is the overlay's card tone (OverlaySurfaceTones), with
- * a light-catching top edge in dark mode and a soft, wide shadow in light mode, where a white edge
- * doesn't show.
+ * a faint accent outline (the user's border style) and, in light mode, a soft, wide shadow.
  */
-private const val DARK_CARD_HIGHLIGHT_ALPHA = 0.16f
-private val CardHighlightWidth = DesignTokens.BorderWidth
-/** How far down the top-edge highlight fades out. */
-private val CardHighlightFade = DesignTokens.Spacing40
 private val LightCardShadowExtent = DesignTokens.SpacingXLarge
 private val LightCardShadowOffsetY = DesignTokens.SpacingXSmall
 private const val LIGHT_CARD_SHADOW_STRENGTH = 2f
@@ -49,19 +66,23 @@ fun Modifier.overlayCard(
     shape: Shape,
     enabled: Boolean = true,
     translucent: Boolean = false,
+    border: OverlayCardBorder = LocalOverlayCardBorders.current.chrome,
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
     val tones = LocalOverlaySurfaceTones.current ?: return this
     val fill = if (translucent) tones.cardFill else tones.card
     val isDark = LocalAppIsDarkTheme.current
-    val showHighlight = isDark && tones.showTopEdgeHighlight
+    val showHighlight = border.width > 0.dp
+    val color = border.resolvedColor()
     return this
         .drawWithCache {
             val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-            onDrawBehind {
+            // The outline goes over the content, so a card's own fill never covers or doubles it.
+            onDrawWithContent {
                 if (!isDark) drawCardShadow(outline)
                 drawPath(outline, fill)
-                if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
+                drawContent()
+                if (showHighlight) clipPath(outline) { drawCardHighlight(outline, color, border.width) }
             }
         }
         // No semantics or ripple: the card's blank space has no action of its own.
@@ -74,54 +95,39 @@ private fun DrawScope.drawCardShadow(outline: Path) {
     }
 }
 
-/** Dark mode only, and not on AMOLED's pure black cards. */
 @Composable
-private fun showOverlayCardHighlight(): Boolean =
-    LocalAppIsDarkTheme.current && LocalOverlaySurfaceTones.current?.showTopEdgeHighlight != false
+private fun OverlayCardBorder.resolvedColor(): Color = color ?: AppColors.Accent.copy(alpha = AppColors.TintStrongAlpha)
 
-/** The light-catching top edge, drawn inside [outline] (the caller clips to it). */
-private fun DrawScope.drawCardHighlight(outline: Path) {
+/** The accent outline, drawn inside [outline] (the caller clips to it). */
+private fun DrawScope.drawCardHighlight(outline: Path, color: Color, width: Dp) {
     drawPath(
         path = outline,
-        brush =
-            Brush.verticalGradient(
-                0f to Color.White.copy(alpha = DARK_CARD_HIGHLIGHT_ALPHA),
-                1f to Color.Transparent,
-                startY = 0f,
-                endY = CardHighlightFade.toPx(),
-            ),
+        color = color,
         // Centred on the edge and clipped to the card, so only its inner half shows.
-        style = Stroke(width = CardHighlightWidth.toPx() * 2f),
+        style = Stroke(width = width.toPx() * 2f),
     )
-}
-
-/**
- * The cards' top-edge highlight drawn over a node's own content, for a card that paints a fill of
- * its own, which would otherwise hide it.
- */
-@Composable
-internal fun Modifier.overlayCardHighlight(shape: Shape): Modifier {
-    if (!showOverlayCardHighlight()) return this
-    return drawWithCache {
-        val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-        onDrawWithContent {
-            drawContent()
-            clipPath(outline) { drawCardHighlight(outline) }
-        }
-    }
 }
 
 /** The overlay cards' finish on a single node drawn with [shape] (the pinned glance bubble). */
 @Composable
-internal fun Modifier.overlayCardFinish(shape: Shape): Modifier {
+internal fun Modifier.overlayCardFinish(shape: Shape, border: OverlayCardBorder): Modifier {
     val isDark = LocalAppIsDarkTheme.current
-    val showHighlight = showOverlayCardHighlight()
+    val showHighlight = border.width > 0.dp
+    val color = border.resolvedColor()
     return drawWithCache {
         val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
         onDrawWithContent {
             if (!isDark) drawCardShadow(outline)
             drawContent()
-            if (showHighlight) clipPath(outline) { drawCardHighlight(outline) }
+            if (showHighlight) clipPath(outline) { drawCardHighlight(outline, color, border.width) }
         }
     }
 }
+
+/** The search bar style's outline on the overlay's chrome cards. */
+fun com.tk.quicksearch.search.core.SearchBarStyle.overlayBorder(): OverlayCardBorder =
+    OverlayCardBorder(borderWidthDp.dp, borderColorArgb?.let { Color(it) })
+
+/** The result card style's outline on the overlay's results card. */
+fun com.tk.quicksearch.search.core.ResultCardStyle.overlayBorder(): OverlayCardBorder =
+    OverlayCardBorder(borderWidthDp.dp, borderColorArgb?.let { Color(it) })

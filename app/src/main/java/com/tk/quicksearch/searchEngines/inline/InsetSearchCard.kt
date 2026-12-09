@@ -1,7 +1,6 @@
 package com.tk.quicksearch.searchEngines.inline
 
 import com.tk.quicksearch.overlay.overlayCard
-import com.tk.quicksearch.overlay.overlayCardHighlight
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -281,12 +280,11 @@ internal fun InsetSearchCard(
                     Modifier.overlayCard(shape),
                 ).then(
                     // The overlay's cards bring their own finish instead of the accent glow.
-                    // The shine goes over the card's own fill, which would otherwise cover it.
-                    if (isOverlayCard) Modifier.overlayCardHighlight(shape)
-                    else if (style.showGlow) Modifier.insetCardGlow(style.borderColor, shape)
+                    if (!isOverlayCard && style.showGlow) Modifier.insetCardGlow(style.borderColor, shape)
                     else Modifier,
                 ).insetCardBackdrop(true, shape),
-        color = insetCardBackground(true, style.containerColor),
+        // In the overlay, overlayCard paints the cards' shared tone.
+        color = if (isOverlayCard) Color.Transparent else insetCardBackground(true, style.containerColor),
         shape = shape,
         // The overlay's search bar has no outline.
         border = if (isOverlayCard) null else style.border,

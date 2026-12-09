@@ -61,7 +61,7 @@ class AppSettingsRepository(
                 titleRes = R.string.settings_result_card_style_title,
                 destination = AppSettingsTarget.Page(SettingsDetailType.APPEARANCE),
                 keywords =
-                    listOf("cards", "result cards", "corner", "rounded", "radius", "transparency", "transparent", "opacity", "blur", "blurred", "frosted", "home", "at a glance", "pinned"),
+                    listOf("cards", "result cards", "corner", "rounded", "radius", "transparency", "transparent", "opacity", "blur", "blurred", "frosted", "home", "at a glance", "pinned", "border", "outline", "thickness", "colour", "color", "overlay"),
             )
             addNavigation(
                 id = "app_settings_icon_packs",

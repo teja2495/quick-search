@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.InterceptPlatformTextInput
 import com.tk.quicksearch.search.searchScreen.numberPad.LocalSearchNumberPad
 import kotlinx.coroutines.awaitCancellation
 import androidx.compose.ui.Modifier
-import com.tk.quicksearch.overlay.overlayCardHighlight
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
@@ -564,9 +563,6 @@ internal fun PersistentSearchBar(
                         )
                     },
                 ).clip(barShape)
-                // The overlay cards' top-edge shine, over the bar's own fill. A transparent bar sits inside
-                // the compact engine card, which has its own shine; on the bar it would read as an outline.
-                .then(if (isOverlayCard && !transparentBackground) Modifier.overlayCardHighlight(barShape) else Modifier)
                 .insetCardBackdrop(!transparentBackground && !opaqueBackground, barShape, anywhere = true)
                 .background(insetCardBackground(!opaqueBackground, searchBarBackground, anywhere = true)),
     ) {

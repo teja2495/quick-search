@@ -412,6 +412,8 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_RESULT_CARD_CORNER_RADIUS_DP = "result_card_corner_radius_dp"
         const val KEY_RESULT_CARD_TRANSPARENCY = "result_card_transparency"
         const val KEY_RESULT_CARD_BLUR_ENABLED = "result_card_blur_enabled"
+        const val KEY_RESULT_CARD_BORDER_WIDTH_DP = "result_card_border_width_dp"
+        const val KEY_RESULT_CARD_BORDER_COLOR_ARGB = "result_card_border_color_argb"
         const val KEY_BACKGROUND_SOURCE = "background_source"
         const val KEY_CUSTOM_IMAGE_URI = "custom_image_uri"
         const val KEY_SELECTED_ICON_PACK = "selected_icon_pack"

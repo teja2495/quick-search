@@ -510,7 +510,7 @@ fun OverlayRoot(
                                                                                         0f,
                                                                                 )
                                                                 }
-                                                                .overlayCardFinish(cardShape)
+                                                                .overlayCardFinish(cardShape, uiState.resultCardStyle.overlayBorder())
                                                                 .clip(cardShape)
                                                                 // Swallows taps on the card's empty space so they don't
                                                                 // reach the dismiss-on-scrim handler; it has no action,
@@ -560,6 +560,11 @@ fun OverlayRoot(
                                         CompositionLocalProvider(
                                                 LocalUndoSnackbarAnchor provides overlaySnackbarAnchor,
                                                 LocalOverlayCards provides true,
+                                                LocalOverlayCardBorders provides
+                                                        OverlayCardBorders(
+                                                                chrome = uiState.searchBarStyle.overlayBorder(),
+                                                                results = uiState.resultCardStyle.overlayBorder(),
+                                                        ),
                                                 LocalOverlayCardWidth provides overlayWidth,
                                                 LocalOverlaySurfaceTones provides overlaySurfaceTones,
                                         ) {

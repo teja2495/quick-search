@@ -66,15 +66,15 @@ internal fun rememberSearchBarGeometry(
     // With the keyboard closed the card floats above the gesture handle, which the system keeps
     // clear anyway. With the keyboard open nothing reserves that space, so the card spreads to the
     // screen edges and down onto the keyboard. Keyed on the IME animation target so the card starts
-    // moving together with the keyboard in both directions instead of after it settles. The overlay
-    // docks the card above the keyboard the same way. Its number pad stands in for the keyboard
-    // (as the in-app one does here), so the card meets it the same way.
+    // moving together with the keyboard in both directions instead of after it settles. The overlay's
+    // card stays the width of its other cards, floating above the keyboard, so it never goes full bleed.
+    // The in-app number pad stands in for the keyboard, so the card meets it the same way.
     @OptIn(ExperimentalLayoutApi::class)
     val isImeOpeningOrOpen = WindowInsets.imeAnimationTarget.getBottom(density) > 0
     val insetEngineStripFullBleedFractionState =
             animateFloatAsState(
                     targetValue =
-                            if (useInsetEngineStrip && (isImeOpeningOrOpen || isNumberPadVisible)) {
+                            if (useInsetEngineStrip && !isOverlayPresentation && (isImeOpeningOrOpen || isNumberPadVisible)) {
                                 1f
                             } else {
                                 0f
