@@ -51,7 +51,7 @@
         <item >Dateien durchsuchen</item>
         <item >Kalendertermine</item>
         <item >Apps durchsuchen</item>
-        <item >App-Verknüpfungen durchsuchen</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Einstellungen durchsuchen</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>

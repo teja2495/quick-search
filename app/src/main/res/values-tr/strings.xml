@@ -50,7 +50,7 @@
     <item>Dosyalarda ara</item>
     <item>Takvim etkinlikleri</item>
     <item>Uygulamalarda ara</item>
-    <item>Uygulama kısayollarında ara</item>
+    <item>@string/section_app_shortcuts</item>
     <item>Ayarlarda ara</item>
     <!-- These examples should not be translated -->
     <item>5 USD to INR</item>

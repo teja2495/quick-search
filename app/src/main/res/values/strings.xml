@@ -57,7 +57,7 @@
         <item >Search Files</item>
         <item >Calendar Events</item>
         <item >Search Apps</item>
-        <item >Search App Shortcuts</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Search Settings</item>
         <item >5 USD to INR</item>
         <item >5 lbs in kgs</item>

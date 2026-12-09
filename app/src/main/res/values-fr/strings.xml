@@ -51,7 +51,7 @@
     <item >Rechercher des fichiers</item>
     <item >Événements de l\'agenda</item>
     <item >Rechercher des applications</item>
-    <item >Rechercher dans les raccourcis d\'app</item>
+    <item >@string/section_app_shortcuts</item>
     <item >Rechercher dans les paramètres</item>
     <!-- These examples should not be translated -->
     <item >5 USD to INR</item>

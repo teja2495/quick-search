@@ -51,7 +51,7 @@
         <item >ファイルを検索</item>
         <item >カレンダーの予定</item>
         <item >アプリを検索</item>
-        <item >アプリのショートカットを検索</item>
+        <item >@string/section_app_shortcuts</item>
         <item >設定を検索</item>
         <item >5 USD to INR</item>
         <item >5 lbs in kgs</item>

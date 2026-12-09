@@ -51,7 +51,7 @@
         <item >Szukaj plików</item>
         <item >Wydarzenia z kalendarza</item>
         <item >Szukaj aplikacji</item>
-        <item >Szukaj skrótów aplikacji</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Szukaj w ustawieniach</item>
         <item >5 USD to INR</item>
         <item >5 lbs in kgs</item>

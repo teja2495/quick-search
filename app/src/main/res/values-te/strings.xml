@@ -51,7 +51,7 @@
         <item >ఫైళ్లను శోధించండి</item>
         <item >క్యాలెండర్ ఈవెంట్‌లు</item>
         <item >యాప్‌లను శోధించండి</item>
-        <item >యాప్ షార్ట్‌కట్‌లను శోధించండి</item>
+        <item >@string/section_app_shortcuts</item>
         <item >సెట్టింగ్‌లను శోధించండి</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>

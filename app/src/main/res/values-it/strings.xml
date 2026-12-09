@@ -50,7 +50,7 @@
         <item>Cerca nei file</item>
         <item>Eventi del calendario</item>
         <item>Cerca nelle app</item>
-        <item>Cerca nelle scorciatoie dell\u2019app</item>
+        <item>@string/section_app_shortcuts</item>
         <item>Cerca nelle impostazioni</item>
         <!-- These examples should not be translated -->
         <item>5 USD to INR</item>

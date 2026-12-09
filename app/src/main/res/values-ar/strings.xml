@@ -52,7 +52,7 @@
         <item>ابحث عن الملفات</item>
         <item>أحداث التقويم</item>
         <item>ابحث عن التطبيقات</item>
-        <item>ابحث في اختصارات التطبيقات</item>
+        <item>@string/section_app_shortcuts</item>
         <item>ابحث في الإعدادات</item>
         <!-- These examples should not be translated -->
         <item>5 USD to INR</item>

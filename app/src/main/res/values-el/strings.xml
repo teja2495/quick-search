@@ -51,7 +51,7 @@
         <item >Αναζήτηση αρχείων</item>
         <item >Συμβάντα ημερολογίου</item>
         <item >Αναζήτηση εφαρμογών</item>
-        <item >Αναζήτηση συντομεύσεων εφαρμογών</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Αναζήτηση ρυθμίσεων</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>

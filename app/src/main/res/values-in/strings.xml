@@ -50,7 +50,7 @@
         <item >Cari File</item>
         <item >Acara Kalender</item>
         <item >Cari Aplikasi</item>
-        <item >Cari Pintasan Aplikasi</item>
+        <item >@string/section_app_shortcuts</item>
         <item >Cari Pengaturan</item>
         <!-- These examples should not be translated -->
         <item >5 USD to INR</item>

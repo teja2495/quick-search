@@ -46,7 +46,7 @@
         <item>파일 검색</item>
         <item>캘린더 일정</item>
         <item>앱 검색</item>
-        <item>앱 바로가기 검색</item>
+        <item>@string/section_app_shortcuts</item>
         <item>설정 검색</item>
         <item>5 USD to INR</item>
         <item>5 lbs in kgs</item>
