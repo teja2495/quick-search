@@ -21,6 +21,13 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.widgets.customButtonsWidget.WidgetActionActivity
 import com.tk.quicksearch.widgets.customButtonsWidget.rememberWidgetButtonIcon
+import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 
 object PinnedNotifications {
@@ -30,6 +37,11 @@ object PinnedNotifications {
     private const val ChannelId = "pinned_shortcuts"
     private const val NotificationId = 7_300
     private const val ItemsPerRow = 4
+    private const val LaunchReconcileDelayMs = 1_000L
+
+    // Process-wide, so a short-lived hand-off activity can't cancel the launch reconciliation.
+    private val reconcileScope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
+    private val launchReconcileJob = AtomicReference<Job?>(null)
 
     enum class PinMode {
         WITH_OTHER_ITEMS,
@@ -115,6 +127,20 @@ object PinnedNotifications {
             savePin(context, action, mode)
             show(context)
         }
+    }
+
+    /**
+     * Re-posts the pinned notifications off the main thread, after the launching surface has had
+     * time to draw its first frames. Repeated launches replace the pending reconciliation.
+     */
+    fun reconcileAfterLaunch(context: Context) {
+        val appContext = context.applicationContext
+        val job =
+            reconcileScope.launch {
+                delay(LaunchReconcileDelayMs)
+                show(appContext)
+            }
+        launchReconcileJob.getAndSet(job)?.cancel()
     }
 
     fun show(context: Context) {

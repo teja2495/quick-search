@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
+import com.tk.quicksearch.shared.util.laterResumeObserver
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import android.app.AlarmManager
@@ -32,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.tk.quicksearch.R
@@ -95,9 +95,7 @@ internal fun rememberUpcomingAlarmGlance(enabled: Boolean): UpcomingAlarmGlance?
     var read by remember { mutableStateOf<UpcomingAlarmRead?>(null) }
 
     DisposableEffect(lifecycleOwner, appContext) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) refreshKey++
-        }
+        val observer = laterResumeObserver(lifecycleOwner.lifecycle) { refreshKey++ }
         lifecycleOwner.lifecycle.addObserver(observer)
         val receiver =
             object : BroadcastReceiver() {

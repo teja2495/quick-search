@@ -19,8 +19,21 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 object NotificationDotsPermission {
+    private const val DEFERRED_REBIND_DELAY_MS = 2_000L
+
+    // Process-wide, so the rebind still happens when the grid that asked for it leaves the screen
+    // (the Home grid does as soon as the user types).
+    private val rebindScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var deferredRebindJob: Job? = null
+
     fun hasNotificationListenerAccess(context: Context): Boolean {
         // NotificationManagerCompat caches the enabled-listener list and can keep reporting access
         // after it is revoked, so ask the platform directly where that API exists.
@@ -61,6 +74,21 @@ object NotificationDotsPermission {
                 if (started) return
             }
         }
+    }
+
+    /**
+     * Calls [requestRebind] off the main thread once the launch frames are past. A call while one
+     * is already pending joins it rather than scheduling another.
+     */
+    @Synchronized
+    fun requestRebindDeferred(context: Context) {
+        if (deferredRebindJob?.isActive == true) return
+        val appContext = context.applicationContext
+        deferredRebindJob =
+            rebindScope.launch {
+                delay(DEFERRED_REBIND_DELAY_MS)
+                requestRebind(appContext)
+            }
     }
 
     fun requestRebind(context: Context) {

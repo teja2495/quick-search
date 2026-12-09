@@ -13,6 +13,7 @@ import com.tk.quicksearch.search.startup.StartupSurfaceSnapshot
 import com.tk.quicksearch.search.startup.StartupSurfaceStore
 import com.tk.quicksearch.search.utils.PermissionUtils
 import com.tk.quicksearch.searchEngines.getId
+import com.tk.quicksearch.shared.util.StartupBackgroundAppearance
 import com.tk.quicksearch.shared.util.StartupBackgroundPreview
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.shared.util.isLowRamDevice
@@ -65,6 +66,7 @@ internal object SearchViewModelInitialStateFactory {
         }
 
         val initialBackgroundSource = startupPreferencesReader.getBackgroundSource()
+        if (initialBackgroundSource != BackgroundSource.THEME) StartupBackgroundAppearance.load(appContext)
         val initialCustomImageUri = startupPreferencesReader.getCustomImageUri()
         val initialAppThemeMode = startupPreferencesReader.getAppThemeMode()
         val initialIsDarkMode =
@@ -270,16 +272,15 @@ internal object SearchViewModelInitialStateFactory {
                 showWallpaperBackground =
                     startupSnapshot?.showWallpaperBackground
                         ?: initialBackgroundSource != BackgroundSource.THEME,
+                // Appearance comes from live preferences, not the snapshot: dimming and blur are set
+                // per light/dark mode, and the snapshot holds whichever mode it was saved in.
                 wallpaperBackgroundAlpha =
-                    startupSnapshot?.wallpaperBackgroundAlpha
-                        ?: startupPreferencesReader.getWallpaperBackgroundAlpha(initialIsDarkMode),
+                    startupPreferencesReader.getWallpaperBackgroundAlpha(initialIsDarkMode),
                 wallpaperBlurRadius =
-                    startupSnapshot?.wallpaperBlurRadius
-                        ?: startupPreferencesReader.getWallpaperBlurRadius(initialIsDarkMode),
-                appTheme = startupSnapshot?.appTheme ?: startupPreferencesReader.getAppTheme(),
+                    startupPreferencesReader.getWallpaperBlurRadius(initialIsDarkMode),
+                appTheme = startupPreferencesReader.getAppTheme(),
                 overlayThemeIntensity =
-                    (startupSnapshot?.overlayThemeIntensity
-                            ?: startupPreferencesReader.getOverlayThemeIntensity())
+                    startupPreferencesReader.getOverlayThemeIntensity()
                         .coerceIn(
                             UiPreferences.MIN_OVERLAY_THEME_INTENSITY,
                             UiPreferences.MAX_OVERLAY_THEME_INTENSITY,
@@ -289,8 +290,7 @@ internal object SearchViewModelInitialStateFactory {
                 customImageUri = initialCustomImageUri,
                 startupBackgroundPreviewPath = initialPreviewPath,
                 selectedIconPackPackage = startupPreferencesReader.getSelectedIconPackPackage(),
-                oneHandedMode =
-                    startupSnapshot?.oneHandedMode ?: startupPreferencesReader.isOneHandedMode(),
+                oneHandedMode = startupPreferencesReader.isOneHandedMode(),
                 bottomSearchBarEnabled = startupPreferencesReader.isBottomSearchBarEnabled(),
                 unifiedPinnedItemsEnabled = startupPreferencesReader.isUnifiedPinnedItemsEnabled(),
                 searchHintsEnabled = startupPreferencesReader.isSearchHintsEnabled(),

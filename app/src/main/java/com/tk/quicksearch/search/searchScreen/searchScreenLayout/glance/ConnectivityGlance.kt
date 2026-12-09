@@ -69,10 +69,16 @@ internal fun rememberAirplaneModeGlance(enabled: Boolean): AirplaneModeGlance? {
             object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) = readState()
             }
-        val registered = show && registerSystemReceiver(context, receiver, Intent.ACTION_AIRPLANE_MODE_CHANGED)
-        onDispose {
-            if (registered) runCatching { context.unregisterReceiver(receiver) }
-        }
+        val unregister =
+            if (show) {
+                GlanceRegistrar.register(
+                    register = { registerSystemReceiver(context, receiver, Intent.ACTION_AIRPLANE_MODE_CHANGED) },
+                    unregister = { context.unregisterReceiver(receiver) },
+                )
+            } else {
+                null
+            }
+        onDispose { unregister?.invoke() }
     }
 
     if (!enabled || !isOn) return null
@@ -184,11 +190,19 @@ internal fun rememberWifiSignInGlance(enabled: Boolean): WifiSignInGlance? {
                     }
                 }
             }
-        val registered = callback != null && registerWifiNetworkCallback(connectivityManager, callback)
+        val unregister =
+            if (callback != null) {
+                GlanceRegistrar.register(
+                    register = { registerWifiNetworkCallback(connectivityManager, callback) },
+                    unregister = { connectivityManager.unregisterNetworkCallback(callback) },
+                )
+            } else {
+                null
+            }
         onDispose {
             disposed = true
             mainHandler.removeCallbacksAndMessages(null)
-            if (registered) runCatching { connectivityManager.unregisterNetworkCallback(callback) }
+            unregister?.invoke()
         }
     }
 

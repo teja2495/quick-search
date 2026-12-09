@@ -65,6 +65,55 @@ class BaselineProfileGenerator {
         }
     }
 
+    // The most common launches: an empty query, Home content and the keyboard opening.
+    @Test
+    fun launcherStartupEmptyQuery() {
+        baselineProfileRule.collect(
+            packageName = TARGET_PACKAGE,
+            maxIterations = MAX_PROFILE_ITERATIONS,
+            stableIterations = STABLE_PROFILE_ITERATIONS,
+            includeInStartupProfile = true,
+            filterPredicate = ::isQuickSearchProfileRule,
+        ) {
+            killProcess()
+            pressHome()
+            launchFromAppIcon()
+            Thread.sleep(HOME_SETTLE_MS)
+        }
+    }
+
+    @Test
+    fun homeStartupEmptyQuery() {
+        baselineProfileRule.collect(
+            packageName = TARGET_PACKAGE,
+            maxIterations = MAX_PROFILE_ITERATIONS,
+            stableIterations = STABLE_PROFILE_ITERATIONS,
+            includeInStartupProfile = true,
+            filterPredicate = ::isQuickSearchProfileRule,
+        ) {
+            killProcess()
+            pressHome()
+            launchAsHome()
+            Thread.sleep(HOME_SETTLE_MS)
+        }
+    }
+
+    @Test
+    fun overlayStartupEmptyQuery() {
+        baselineProfileRule.collect(
+            packageName = TARGET_PACKAGE,
+            maxIterations = MAX_PROFILE_ITERATIONS,
+            stableIterations = STABLE_PROFILE_ITERATIONS,
+            includeInStartupProfile = true,
+            filterPredicate = ::isQuickSearchProfileRule,
+        ) {
+            killProcess()
+            pressHome()
+            launchOverlay()
+            Thread.sleep(HOME_SETTLE_MS)
+        }
+    }
+
     @Test
     fun criticalSearchAndSettingsJourneys() {
         baselineProfileRule.collect(
@@ -92,6 +141,8 @@ class BaselineProfileGenerator {
     private companion object {
         const val MAX_PROFILE_ITERATIONS = 5
         const val STABLE_PROFILE_ITERATIONS = 2
+        // Lets the keyboard, app grid and startup phases finish so their code is recorded.
+        const val HOME_SETTLE_MS = 2_000L
     }
 }
 

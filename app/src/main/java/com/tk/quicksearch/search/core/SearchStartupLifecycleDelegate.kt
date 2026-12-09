@@ -169,6 +169,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val setDirectDialEnabled: (Boolean, Boolean) -> Unit,
     internal val isQueryActive: () -> Boolean,
     internal val rerunCurrentQuery: () -> Unit,
+    internal val rerunCurrentQueryResolvingAliases: () -> Unit,
     internal val startupSnapshotProvider: () -> com.tk.quicksearch.search.startup.StartupSurfaceSnapshot?,
 ) {
     internal var optionalStartupJob: Job? = null
@@ -578,6 +579,9 @@ internal class SearchStartupLifecycleDelegate(
                 state.copy(searchEnginesState = searchEnginesState)
             }
             StartupTrace.mark("QS.Home.SearchEnginesPublished")
+            // Aliases, shortcuts and search targets only exist from here on: a query typed before
+            // this point was searched, and checked for an alias, without them.
+            withContext(Dispatchers.Main) { rerunCurrentQueryResolvingAliases() }
 
             val visibleSearchTargetIconPackages =
                 searchEngineManager

@@ -64,6 +64,20 @@ class StartupBenchmark {
             compilationMode = CompilationMode.Partial(BaselineProfileMode.Require),
         ) { launchOverlay() }
 
+    @Test
+    fun homeWarm_withBaselineProfile() =
+        measureStartup(
+            startupMode = StartupMode.WARM,
+            compilationMode = CompilationMode.Partial(BaselineProfileMode.Require),
+        ) { launchAsHome() }
+
+    @Test
+    fun overlayWarm_withBaselineProfile() =
+        measureStartup(
+            startupMode = StartupMode.WARM,
+            compilationMode = CompilationMode.Partial(BaselineProfileMode.Require),
+        ) { launchOverlay() }
+
     @OptIn(ExperimentalMetricApi::class)
     private fun measureStartup(
         startupMode: StartupMode,
@@ -78,6 +92,8 @@ class StartupBenchmark {
                     StartupTimingMetric(),
                     FrameTimingMetric(),
                     TraceSectionMetric("QS.Startup.MainActivity.OnCreate"),
+                    TraceSectionMetric("QS.Startup.ViewModel.InitialState"),
+                    TraceSectionMetric("QS.Startup.ViewModel.Init"),
                     TraceSectionMetric("QS.Startup.MainActivity.SetContent"),
                     TraceSectionMetric("QS.Startup.MainActivity.SearchSurfaceFirstCompose"),
                     TraceSectionMetric("QS.Startup.OverlayActivity.OnCreate"),
@@ -86,6 +102,9 @@ class StartupBenchmark {
                     TraceSectionMetric("QS.Startup.Phase1.CachePrefs"),
                     TraceSectionMetric("QS.Startup.Phase2.HeavyInit"),
                     TraceSectionMetric("QS.Startup.Phase3.DeferredInit"),
+                    TraceSectionMetric("QS.Launch.ToSearchFieldFocused"),
+                    TraceSectionMetric("QS.Launch.ToKeyboardVisible"),
+                    TraceSectionMetric("QS.Launch.ToAppGridComposed"),
                 ),
             iterations = ITERATIONS,
             startupMode = startupMode,
@@ -94,11 +113,18 @@ class StartupBenchmark {
                 pressHome()
                 setup?.invoke(this)
             },
-            measureBlock = launch,
+            measureBlock = {
+                launch()
+                // Keep tracing until the keyboard and Home milestones have landed.
+                Thread.sleep(MILESTONE_SETTLE_MS)
+            },
         )
     }
 
     private companion object {
-        const val ITERATIONS = 8
+        val ITERATIONS =
+            androidx.test.platform.app.InstrumentationRegistry.getArguments()
+                .getString("qs.iterations")?.toIntOrNull() ?: 8
+        const val MILESTONE_SETTLE_MS = 1_500L
     }
 }

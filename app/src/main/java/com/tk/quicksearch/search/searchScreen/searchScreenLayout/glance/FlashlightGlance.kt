@@ -52,14 +52,21 @@ internal fun rememberFlashlightGlance(enabled: Boolean): FlashlightGlance? {
                     litCameraIds = litCameraIds - cameraId
                 }
             }
-        // Callbacks arrive on the main thread, where state is written.
-        val registered =
-            show &&
-                cameraManager != null &&
-                runCatching { cameraManager.registerTorchCallback(callback, Handler(Looper.getMainLooper())) }.isSuccess
-        onDispose {
-            if (registered) runCatching { cameraManager.unregisterTorchCallback(callback) }
-        }
+        // Callbacks arrive on the main thread, where state is written. Registering connects to the
+        // camera service, so it runs off the main thread; the callback reports the current state.
+        val unregister =
+            if (show && cameraManager != null) {
+                GlanceRegistrar.register(
+                    register = {
+                        cameraManager.registerTorchCallback(callback, Handler(Looper.getMainLooper()))
+                        true
+                    },
+                    unregister = { cameraManager.unregisterTorchCallback(callback) },
+                )
+            } else {
+                null
+            }
+        onDispose { unregister?.invoke() }
     }
 
     if (!enabled || cameraManager == null || litCameraIds.isEmpty()) return null

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
+import com.tk.quicksearch.shared.util.laterResumeObserver
 import androidx.compose.foundation.layout.FlowRow
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import androidx.compose.ui.semantics.Role
@@ -71,8 +72,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
 import com.tk.quicksearch.media.AppSeekAction
@@ -205,9 +204,7 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
     val pausedFromCard = NowPlayingPausedFromCard
 
     DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) refreshKey++
-        }
+        val observer = laterResumeObserver(lifecycleOwner.lifecycle) { refreshKey++ }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }

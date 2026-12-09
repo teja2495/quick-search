@@ -18,7 +18,19 @@ internal data class SearchQueryAliasState(
     val lockedWeatherAlias: Boolean,
     val lockedCustomToolId: String? = null,
     val lockedTaskerIntentId: String? = null,
-)
+) {
+    val hasLockedAlias: Boolean
+        get() =
+            lockedShortcutTarget != null ||
+                lockedAliasSearchSection != null ||
+                lockedToolMode != null ||
+                lockedCurrencyConverterAlias ||
+                lockedWorldClockAlias ||
+                lockedDictionaryAlias ||
+                lockedWeatherAlias ||
+                lockedCustomToolId != null ||
+                lockedTaskerIntentId != null
+}
 
 internal class LatestSearchJobRunner<T>(
     private val scope: CoroutineScope,

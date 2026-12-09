@@ -159,8 +159,17 @@ open class MainActivity : FragmentActivity() {
             enableEdgeToEdge(statusBarStyle, navigationBarStyle)
 
             super.onCreate(savedInstanceState)
+            // Disable activity opening animation for instant appearance
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+
+            initializePreferences()
+            PinnedNotifications.reconcileAfterLaunch(this)
+            // Hand off to the overlay before any window or surface setup it would throw away.
+            if (launchOverlayIfNeeded(intent)) {
+                return
+            }
             lockPortraitOrientationOnPhones()
-            PinnedNotifications.show(this)
             UiSurfaceMemoryManager.onSurfaceCreated()
             isActivityInstanceTracked = true
             window.setBackgroundDrawable(null)
@@ -172,18 +181,15 @@ open class MainActivity : FragmentActivity() {
                 window.setFormat(PixelFormat.TRANSLUCENT)
             }
 
-            // Disable activity opening animation for instant appearance
-            @Suppress("DEPRECATION")
-            overridePendingTransition(0, 0)
-
-            initializePreferences()
-            if (launchOverlayIfNeeded(intent)) {
-                return
-            }
             val skipOnboardingForBaselineProfile =
                 (BuildConfig.BUILD_TYPE == "nonMinifiedRelease" ||
                     BuildConfig.BUILD_TYPE == "benchmarkRelease") &&
                     intent.getBooleanExtra(EXTRA_BASELINE_PROFILE_SKIP_ONBOARDING, false)
+            if (skipOnboardingForBaselineProfile && BootstrapPreferences.isFirstLaunch(this)) {
+                // Benchmark builds only: record onboarding as done, like a returning user, so the
+                // post-draw first-launch reconciliation doesn't recreate the activity every launch.
+                userPreferences.setFirstLaunchCompleted()
+            }
             isFirstLaunchAtActivityStart =
                 !skipOnboardingForBaselineProfile && BootstrapPreferences.isFirstLaunch(this)
 
@@ -542,21 +548,7 @@ open class MainActivity : FragmentActivity() {
 
     private fun updateRecentsVisibility(showInRecents: Boolean) {
         if (this is HomeActivity) return
-        val appTask =
-            (getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager)
-                .appTasks
-                .firstOrNull { appTask ->
-                    val taskInfo = appTask.taskInfo ?: return@firstOrNull false
-                    val appTaskId =
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            taskInfo.taskId
-                        } else {
-                            @Suppress("DEPRECATION")
-                            taskInfo.id
-                        }
-                    appTaskId == taskId
-                }
-        appTask?.setExcludeFromRecents(!showInRecents)
+        applyRecentsVisibility(showInRecents)
     }
 
     private fun handleIntent(intent: Intent?) {

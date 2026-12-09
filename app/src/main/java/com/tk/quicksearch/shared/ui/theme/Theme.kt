@@ -2,6 +2,8 @@
 
 package com.tk.quicksearch.shared.ui.theme
 
+import com.tk.quicksearch.shared.util.StartupBackgroundAppearance
+import com.tk.quicksearch.shared.util.laterResumeObserver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -29,8 +31,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import me.tatarka.google.material.palettes.CorePalette
 import com.tk.quicksearch.search.core.AccentColorMode
@@ -272,12 +272,9 @@ fun QuickSearchTheme(
         if (!useWallpaperDerivedAccent || backgroundSource != BackgroundSource.SYSTEM_WALLPAPER) {
             onDispose { }
         } else {
-            val observer =
-                LifecycleEventObserver { _, event ->
-                    if (event == Lifecycle.Event.ON_RESUME) {
-                        wallpaperChangeVersion++
-                    }
-                }
+            // The accent produceState already reads the wallpaper on launch; only later resumes
+            // can follow a wallpaper change.
+            val observer = laterResumeObserver(lifecycleOwner.lifecycle) { wallpaperChangeVersion++ }
             lifecycleOwner.lifecycle.addObserver(observer)
             onDispose {
                 lifecycleOwner.lifecycle.removeObserver(observer)
@@ -285,9 +282,15 @@ fun QuickSearchTheme(
         }
     }
 
+    // Starts from the appearance saved on an earlier launch, so a cold start doesn't draw the theme
+    // accent first and switch once the image is analysed, mid keyboard animation.
+    val savedImageAppearance =
+        remember(backgroundSource, customImageUri) {
+            StartupBackgroundAppearance.peek(backgroundSource, customImageUri)
+        }
     val imageAppearance by
         produceState<ImageAppearance?>(
-            null,
+            if (useWallpaperDerivedAccent) savedImageAppearance else null,
             backgroundSource,
             customImageUri,
             accentColorMode,
@@ -299,7 +302,9 @@ fun QuickSearchTheme(
                         context = context,
                         backgroundSource = backgroundSource,
                         customImageUri = customImageUri,
-                    )
+                    ).also { appearance ->
+                        StartupBackgroundAppearance.record(context, backgroundSource, customImageUri, appearance)
+                    }
                 } else {
                     null
                 }

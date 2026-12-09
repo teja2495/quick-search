@@ -103,7 +103,8 @@ fun AppGridView(
     val context = LocalContext.current
     LaunchedEffect(notificationDotsEnabled) {
         if (notificationDotsEnabled) {
-            NotificationDotsPermission.requestRebind(context)
+            // A binder call: kept off the main thread and out of the launch frames.
+            NotificationDotsPermission.requestRebindDeferred(context)
         }
     }
     val pinnedTitle = stringResource(R.string.app_suggestions_tab_pinned)

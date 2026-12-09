@@ -56,19 +56,24 @@ internal fun rememberDoNotDisturbGlance(enabled: Boolean): DoNotDisturbGlance? {
             object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) = readFilter()
             }
-        val registered =
-            show &&
-                runCatching {
-                    ContextCompat.registerReceiver(
-                        context,
-                        receiver,
-                        IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED),
-                        ContextCompat.RECEIVER_NOT_EXPORTED,
-                    )
-                }.isSuccess
-        onDispose {
-            if (registered) runCatching { context.unregisterReceiver(receiver) }
-        }
+        val unregister =
+            if (show) {
+                GlanceRegistrar.register(
+                    register = {
+                        ContextCompat.registerReceiver(
+                            context,
+                            receiver,
+                            IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED),
+                            ContextCompat.RECEIVER_NOT_EXPORTED,
+                        )
+                        true
+                    },
+                    unregister = { context.unregisterReceiver(receiver) },
+                )
+            } else {
+                null
+            }
+        onDispose { unregister?.invoke() }
     }
 
     // A binder call; the grant only changes in Settings, so re-check it on resume.

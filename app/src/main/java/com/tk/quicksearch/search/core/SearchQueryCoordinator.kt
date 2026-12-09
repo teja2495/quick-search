@@ -67,6 +67,24 @@ internal class SearchQueryCoordinator(
         onQueryChangeInternal(query, clearShortcutWhenBlank = false, force = true)
     }
 
+    /**
+     * Like [rerunCurrentQuery], but first applies an alias the original run missed because aliases
+     * hadn't loaded yet, as if it had just been typed. A search engine alias after the query is left
+     * for the next keystroke: a background re-run must not open the browser on its own.
+     */
+    fun rerunCurrentQueryResolvingAliases() {
+        val query = currentResultsStateProvider().query
+        if (query.isBlank()) return
+        if (!aliasStateProvider().hasLockedAlias) {
+            val resolution = resolveAliasQueryResolution(query)
+            if (resolution is AliasQueryResolution.ReprocessQuery) {
+                onQueryChangeInternal(resolution.queryWithoutAlias, clearShortcutWhenBlank = false)
+                return
+            }
+        }
+        onQueryChangeInternal(query, clearShortcutWhenBlank = false, force = true)
+    }
+
     fun activateSearchSectionFilter(section: SearchSection) {
         setDetectedAliasMode(shortcutTarget = null, section = section, toolMode = null)
         val currentQuery = currentResultsStateProvider().query
@@ -212,19 +230,7 @@ internal class SearchQueryCoordinator(
             return AliasQueryResolution.ReprocessQuery(queryWithoutAlias)
         }
 
-        val aliasState = aliasStateProvider()
-        if (aliasState.lockedToolMode != null ||
-            aliasState.lockedAliasSearchSection != null ||
-            aliasState.lockedShortcutTarget != null ||
-            aliasState.lockedCurrencyConverterAlias ||
-            aliasState.lockedWorldClockAlias ||
-            aliasState.lockedDictionaryAlias ||
-            aliasState.lockedWeatherAlias ||
-            aliasState.lockedCustomToolId != null ||
-            aliasState.lockedTaskerIntentId != null
-        ) {
-            return AliasQueryResolution.None
-        }
+        if (aliasStateProvider().hasLockedAlias) return AliasQueryResolution.None
 
         val (queryWithoutAlias, aliasTarget) =
             aliasHandler.detectAliasAtEnd(newQuery) ?: return AliasQueryResolution.None
@@ -422,16 +428,7 @@ internal class SearchQueryCoordinator(
 
         if (trimmedQuery.isBlank()) {
             val aliasState = aliasStateProvider()
-            val hasLockedAliasMode =
-                aliasState.lockedShortcutTarget != null ||
-                    aliasState.lockedAliasSearchSection != null ||
-                    aliasState.lockedToolMode != null ||
-                    aliasState.lockedCurrencyConverterAlias ||
-                    aliasState.lockedWorldClockAlias ||
-                    aliasState.lockedDictionaryAlias ||
-                    aliasState.lockedWeatherAlias ||
-                    aliasState.lockedCustomToolId != null
-                    || aliasState.lockedTaskerIntentId != null
+            val hasLockedAliasMode = aliasState.hasLockedAlias
             if (clearShortcutWhenBlank && hasLockedAliasMode && newQuery.isNotEmpty()) {
                 cancelAppSearch()
                 appSearchManager.setNoMatchPrefix(null)

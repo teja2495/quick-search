@@ -58,8 +58,8 @@ fun rememberBackgroundIsDark(
     val context = LocalContext.current
     val resumeKey = rememberResumeRefreshKey()
     val isDark by
-        produceState<Boolean?>(
-            initialValue = null,
+        produceState(
+            initialValue = StartupBackgroundAppearance.peek(backgroundSource, customImageUri)?.isDark,
             backgroundSource,
             customImageUri,
             systemWallpaperShown,
@@ -69,7 +69,10 @@ fun rememberBackgroundIsDark(
                 if (backgroundSource == BackgroundSource.THEME) {
                     null
                 } else {
-                    WallpaperUtils.getBackgroundAppearance(context, backgroundSource, customImageUri)?.isDark
+                    WallpaperUtils.getBackgroundAppearance(context, backgroundSource, customImageUri)
+                        ?.also { appearance ->
+                            StartupBackgroundAppearance.record(context, backgroundSource, customImageUri, appearance)
+                        }?.isDark
                         ?: if (backgroundSource == BackgroundSource.SYSTEM_WALLPAPER && systemWallpaperShown) {
                             systemWallpaperColorsAreDark(context)
                         } else {
