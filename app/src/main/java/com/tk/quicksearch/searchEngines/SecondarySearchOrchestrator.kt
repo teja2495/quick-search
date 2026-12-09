@@ -81,7 +81,6 @@ class SecondarySearchOrchestrator(
 
         private val SECTION_SEARCH_DELAY_MILLIS =
             mapOf(
-                SearchSection.CONTACTS to SECONDARY_SEARCH_DEBOUNCE_MS,
                 SearchSection.FILES to SECONDARY_SEARCH_DEBOUNCE_MS,
                 SearchSection.CALENDAR to SECONDARY_SEARCH_DEBOUNCE_MS,
                 SearchSection.REMINDERS to NOTES_SEARCH_DEBOUNCE_MS,

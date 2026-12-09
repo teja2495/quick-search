@@ -230,6 +230,8 @@ private fun ContactsResultCard(
             scrollState = scrollState,
             enabled = isExpanded,
         )
+    val listedContactIds =
+        remember(contacts) { contacts.mapTo(HashSet(contacts.size)) { it.contactId } }
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -267,7 +269,7 @@ private fun ContactsResultCard(
             ) {
                 ContactList(
                     displayContacts = displayContacts,
-                    isStillListed = { key -> contacts.any { it.contactId.toString() == key } },
+                    isStillListed = { key -> key.toLongOrNull()?.let(listedContactIds::contains) == true },
                     overlayDividerColor = overlayDividerColor,
                     showWallpaperBackground = showWallpaperBackground,
                     primaryContactButton = primaryContactButton,
@@ -379,12 +381,18 @@ private fun ContactList(
             ) {
             Column {
             run {
+                val resolvedPrimaryButton =
+                    remember(contactInfo, primaryContactButton) {
+                        ContactButtonResolver.resolveForContact(contactInfo, primaryContactButton, isPrimary = true)
+                    }
+                val resolvedSecondaryButton =
+                    remember(contactInfo, secondaryContactButton) {
+                        ContactButtonResolver.resolveForContact(contactInfo, secondaryContactButton, isPrimary = false)
+                    }
                 ContactResultRow(
                     contactInfo = contactInfo,
-                    primaryContactButton =
-                        ContactButtonResolver.resolveForContact(contactInfo, primaryContactButton, isPrimary = true),
-                    secondaryContactButton =
-                        ContactButtonResolver.resolveForContact(contactInfo, secondaryContactButton, isPrimary = false),
+                    primaryContactButton = resolvedPrimaryButton,
+                    secondaryContactButton = resolvedSecondaryButton,
                     onContactClick = onContactClick,
                     onShowContactMethods = onShowContactMethods,
                     onCallContact = onCallContact,

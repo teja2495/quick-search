@@ -348,9 +348,10 @@ private fun buildTopMatches(
         inputs.contacts.forEachIndexed { index, contact ->
             matches += TopMatchItem.Contact(
                 contact = contact,
-                priority = priority(
-                    contact.displayName,
-                    inputs.getContactNickname(contact.contactId),
+                priority = matcher.match(
+                    primaryText = contact.displayName,
+                    query = queryContext,
+                    nickname = inputs.getContactNickname(contact.contactId),
                 ),
                 sectionOrder = order(SearchSection.CONTACTS),
                 secondaryScore = secondaryScore(

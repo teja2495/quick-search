@@ -5,6 +5,7 @@ import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.PhoneNumberUtils
 import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTokenCoveragePolicy
 
 object ContactSearchPolicy {
@@ -17,16 +18,26 @@ object ContactSearchPolicy {
         matcher: SearchMatcher = DefaultSearchMatcher,
     ): Int {
         val namePriority = matcher.match(primaryText = displayName, query = query, nickname = nickname)
-        if (!allowNumberSearch || query.normalizedQuery.none(Char::isDigit)) return namePriority
+        if (!allowNumberSearch ||
+            namePriority <= SearchRankingUtils.PRIORITY_STARTS_WITH ||
+            query.normalizedQuery.none(Char::isDigit)
+        ) {
+            return namePriority
+        }
 
         val queryDigits = PhoneNumberUtils.extractDigits(query.normalizedQuery)
         if (queryDigits.isEmpty()) return namePriority
-        val digitQuery = SearchQueryContext.fromRawQuery(queryDigits)
-        val phonePriority =
-            matcher.matchAny(
-                digitQuery,
-                *phoneNumbers.map(PhoneNumberUtils::extractDigits).toTypedArray(),
-            )
+        var phonePriority = SearchRankingUtils.PRIORITY_NO_MATCH
+        for (i in phoneNumbers.indices) {
+            val digits = PhoneNumberUtils.extractDigits(phoneNumbers[i])
+            if (digits.startsWith(queryDigits)) {
+                phonePriority = SearchRankingUtils.PRIORITY_STARTS_WITH
+                break
+            }
+            if (phonePriority > SearchRankingUtils.PRIORITY_CONTAINS && digits.contains(queryDigits)) {
+                phonePriority = SearchRankingUtils.PRIORITY_CONTAINS
+            }
+        }
         return minOf(namePriority, phonePriority)
     }
 

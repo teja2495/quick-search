@@ -136,6 +136,7 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                 val fuzzyCandidateBudget =
                         (remainingSlots * CONTACT_FUZZY_CANDIDATE_BUFFER_MULTIPLIER)
                                 .coerceAtLeast(remainingSlots)
+                val preparedFuzzyQuery = FuzzyMatcher.prepareText(queryContext.normalizedQuery)
                 val fuzzyMatches =
                         distinctContacts
                                 .asSequence()
@@ -149,9 +150,9 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                                                 nickname?.let { textCache.prepare(it).normalized }
                                         val fuzzyScore =
                                                 FuzzyMatcher.score(
-                                                        query = queryContext.normalizedQuery,
-                                                        primaryTarget = normalizedName,
-                                                        secondaryTarget = normalizedNickname,
+                                                        query = preparedFuzzyQuery,
+                                                        primaryTarget = FuzzyMatcher.prepareText(normalizedName),
+                                                        secondaryTarget = normalizedNickname?.let(FuzzyMatcher::prepareText),
                                                         maxEditDistance = fuzzyMaxEditDistance,
                                                 )
                                         if (fuzzyScore < fuzzyMinScore) {

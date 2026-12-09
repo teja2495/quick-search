@@ -614,6 +614,9 @@ open class UserAppPreferencesCore(protected val context: Context) {
             nickname: String?,
     ) = nicknamePreferences.setAppShortcutNickname(shortcutId, nickname)
 
+    fun getAllContactNicknames(): Map<Long, String> =
+            nicknamePreferences.getAllContactNicknames()
+
     fun getContactNickname(contactId: Long): String? =
             nicknamePreferences.getContactNickname(contactId)
 

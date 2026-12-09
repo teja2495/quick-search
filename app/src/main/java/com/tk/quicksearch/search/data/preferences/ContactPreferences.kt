@@ -1,6 +1,9 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import android.content.SharedPreferences
+import com.tk.quicksearch.search.contacts.models.ContactCardAction
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Preferences for contact-related settings such as pinned/excluded contacts and phone number
@@ -96,22 +99,24 @@ class ContactPreferences(
     // Custom Contact Card Actions
     // ============================================================================
 
-    fun getPrimaryContactCardAction(contactId: Long): com.tk.quicksearch.search.contacts.models.ContactCardAction? {
-        val serialized =
-            prefs.getString(
-                "${BasePreferences.KEY_CONTACT_PRIMARY_ACTION_PREFIX}$contactId",
-                null,
-            )
-        return serialized?.let {
-            com.tk.quicksearch.search.contacts.models.ContactCardAction
-                .fromSerializedString(it)
-        }
+    fun getPrimaryContactCardAction(contactId: Long): ContactCardAction? {
+        ensureActionCache(prefs)
+        val cached = primaryActionCache[contactId]
+        if (cached != null) return cached.action
+        val parsed =
+            prefs
+                .getString("${BasePreferences.KEY_CONTACT_PRIMARY_ACTION_PREFIX}$contactId", null)
+                ?.let(ContactCardAction::fromSerializedString)
+        primaryActionCache[contactId] = if (parsed != null) CachedAction(parsed) else EMPTY_ACTION
+        return parsed
     }
 
     fun setPrimaryContactCardAction(
         contactId: Long,
-        action: com.tk.quicksearch.search.contacts.models.ContactCardAction,
+        action: ContactCardAction,
     ) {
+        ensureActionCache(prefs)
+        primaryActionCache[contactId] = CachedAction(action)
         prefs
             .edit()
             .putString(
@@ -120,28 +125,78 @@ class ContactPreferences(
             ).apply()
     }
 
-    fun getSecondaryContactCardAction(contactId: Long): com.tk.quicksearch.search.contacts.models.ContactCardAction? {
-        val serialized =
-            prefs.getString(
-                "${BasePreferences.KEY_CONTACT_SECONDARY_ACTION_PREFIX}$contactId",
-                null,
-            )
-        return serialized?.let {
-            com.tk.quicksearch.search.contacts.models.ContactCardAction
-                .fromSerializedString(it)
-        }
+    fun getSecondaryContactCardAction(contactId: Long): ContactCardAction? {
+        ensureActionCache(prefs)
+        val cached = secondaryActionCache[contactId]
+        if (cached != null) return cached.action
+        val parsed =
+            prefs
+                .getString("${BasePreferences.KEY_CONTACT_SECONDARY_ACTION_PREFIX}$contactId", null)
+                ?.let(ContactCardAction::fromSerializedString)
+        secondaryActionCache[contactId] = if (parsed != null) CachedAction(parsed) else EMPTY_ACTION
+        return parsed
     }
 
     fun setSecondaryContactCardAction(
         contactId: Long,
-        action: com.tk.quicksearch.search.contacts.models.ContactCardAction,
+        action: ContactCardAction,
     ) {
+        ensureActionCache(prefs)
+        secondaryActionCache[contactId] = CachedAction(action)
         prefs
             .edit()
             .putString(
                 "${BasePreferences.KEY_CONTACT_SECONDARY_ACTION_PREFIX}$contactId",
                 action.toSerializedString(),
             ).apply()
+    }
+
+    companion object {
+        private class CachedAction(
+            val action: ContactCardAction?,
+        )
+
+        private val EMPTY_ACTION = CachedAction(null)
+        private val primaryActionCache = ConcurrentHashMap<Long, CachedAction>()
+        private val secondaryActionCache = ConcurrentHashMap<Long, CachedAction>()
+
+        @Volatile
+        private var cachedPrefs: SharedPreferences? = null
+
+        // Strong reference required because SharedPreferences holds listeners weakly.
+        private val actionChangeListener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                when {
+                    key == null -> {
+                        primaryActionCache.clear()
+                        secondaryActionCache.clear()
+                    }
+                    key.startsWith(BasePreferences.KEY_CONTACT_PRIMARY_ACTION_PREFIX) -> {
+                        key.removePrefix(BasePreferences.KEY_CONTACT_PRIMARY_ACTION_PREFIX)
+                            .toLongOrNull()
+                            ?.let(primaryActionCache::remove)
+                            ?: primaryActionCache.clear()
+                    }
+                    key.startsWith(BasePreferences.KEY_CONTACT_SECONDARY_ACTION_PREFIX) -> {
+                        key.removePrefix(BasePreferences.KEY_CONTACT_SECONDARY_ACTION_PREFIX)
+                            .toLongOrNull()
+                            ?.let(secondaryActionCache::remove)
+                            ?: secondaryActionCache.clear()
+                    }
+                }
+            }
+
+        private fun ensureActionCache(prefs: SharedPreferences) {
+            if (cachedPrefs === prefs) return
+            synchronized(this) {
+                if (cachedPrefs === prefs) return
+                cachedPrefs?.unregisterOnSharedPreferenceChangeListener(actionChangeListener)
+                primaryActionCache.clear()
+                secondaryActionCache.clear()
+                prefs.registerOnSharedPreferenceChangeListener(actionChangeListener)
+                cachedPrefs = prefs
+            }
+        }
     }
 
 }

@@ -98,8 +98,9 @@ class UnifiedSearchHandler(
         private val bookmarkRepository by lazy { BookmarkRepository(context) }
         private val notedRepository by lazy { com.tk.quicksearch.search.noted.NotedRepository(context) }
         private val resultRanker = UnifiedResultRanker(userPreferences)
-        private val contactSectionSearch =
-                ContactSectionSearch(contactRepository, userPreferences, searchOperations, resultRanker)
+        private val contactSectionSearch by lazy {
+                ContactSectionSearch(context, isLowRamDevice, contactRepository, userPreferences)
+        }
 
         override suspend fun performSearch(
                 query: String,
@@ -279,6 +280,7 @@ class UnifiedSearchHandler(
                                                                                         queryContext = queryContext,
                                                                                         excludedContactIds = excludedContactIds,
                                                                                         resultLimit = contactResultLimit,
+                                                                                        isAliasSearch = isContactsAliasSearch,
                                                                                         enableFuzzyMatching = useFuzzyContactSearch,
                                                                                         fuzzyCandidateLimit = contactFuzzyPolicy.candidateLimit,
                                                                                         fuzzyMinScore = contactFuzzyPolicy.minimumScore,

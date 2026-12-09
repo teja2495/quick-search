@@ -3,12 +3,17 @@ package com.tk.quicksearch.search.contacts.components
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.search.data.ContactsChangeTracker
+import com.tk.quicksearch.search.models.ContactInfo
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -83,6 +88,22 @@ internal object ContactImageCache {
         return icon
     }
 
+    /** Prefetches avatars for visible contacts off the main thread so rows draw on Frame 1. */
+    suspend fun prefetchPhotos(
+        context: Context,
+        contacts: List<ContactInfo>,
+        sizePx: Int,
+    ) {
+        if (sizePx <= 0 || contacts.isEmpty()) return
+        for (i in contacts.indices) {
+            currentCoroutineContext().ensureActive()
+            val uri = contacts[i].photoUri ?: continue
+            if (cachedPhoto(uri, sizePx) == null) {
+                loadPhoto(context, uri, sizePx)
+            }
+        }
+    }
+
     fun clear() {
         photos.evictAll()
         appIcons.evictAll()
@@ -95,6 +116,24 @@ internal object ContactImageCache {
     ): ImageBitmap? =
         runCatching {
             val resolver = context.contentResolver
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                val source = ImageDecoder.createSource(resolver, uri)
+                val bitmap =
+                    ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                        val srcWidth = info.size.width
+                        val srcHeight = info.size.height
+                        val shorterSide = minOf(srcWidth, srcHeight)
+                        if (shorterSide > sizePx && shorterSide > 0) {
+                            val scale = sizePx.toFloat() / shorterSide
+                            decoder.setTargetSize(
+                                max(1, (srcWidth * scale).roundToInt()),
+                                max(1, (srcHeight * scale).roundToInt()),
+                            )
+                        }
+                    }
+                return@runCatching bitmap.asImageBitmap()
+            }
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
             val sourceMin = minOf(bounds.outWidth, bounds.outHeight)

@@ -1,27 +1,147 @@
 package com.tk.quicksearch.search.data
 
-import android.content.Context
-import android.database.Cursor
-import android.database.sqlite.SQLiteException
-import android.net.Uri
+import android.os.CancellationSignal
 import android.provider.ContactsContract
 import android.util.Log
-import com.tk.quicksearch.R
-import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.ContactMethod
 import com.tk.quicksearch.search.models.ContactMethodMimeTypes
-import com.tk.quicksearch.search.utils.PermissionUtils
-import com.tk.quicksearch.search.utils.PhoneNumberUtils
-import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.shared.util.PackageConstants.WHATSAPP_BUSINESS_PACKAGE
-import java.util.Collections
-import java.util.Locale
+
+/**
+ * Fetches all contact methods for the given contacts from the Data table.
+ * Filters by supported MIME types in SQLite to skip photos, names, groups, notes, etc.
+ */
+internal fun ContactRepository.fetchContactMethods(
+    contacts: LinkedHashMap<Long, ContactRepository.MutableContact>,
+    cancellationSignal: CancellationSignal?,
+) {
+    if (contacts.isEmpty()) return
+
+    val selection =
+        "${buildInClause(ContactsContract.Data.CONTACT_ID, contacts.keys)} AND ${ContactRepository.SUPPORTED_DATA_MIMETYPE_SELECTION}"
+
+    val cursor =
+        contentResolver.query(
+            ContactsContract.Data.CONTENT_URI,
+            ContactRepository.DATA_PROJECTION,
+            selection,
+            ContactRepository.SUPPORTED_DATA_MIMETYPE_ARGS,
+            "${ContactsContract.Data.IS_SUPER_PRIMARY} DESC, ${ContactsContract.Data.IS_PRIMARY} DESC",
+            cancellationSignal,
+        ) ?: return
+
+    cursor.use { c ->
+        val dataIdIndex = c.getColumnIndexOrThrow(ContactsContract.Data._ID)
+        val contactIdIndex = c.getColumnIndexOrThrow(ContactsContract.Data.CONTACT_ID)
+        val mimeTypeIndex = c.getColumnIndexOrThrow(ContactsContract.Data.MIMETYPE)
+        val data1Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA1)
+        val data3Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA3)
+        val data4Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA4)
+        val data5Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA5)
+        val resPackageIndex = c.getColumnIndex(ContactsContract.Data.RES_PACKAGE)
+        val isPrimaryIndex = c.getColumnIndexOrThrow(ContactsContract.Data.IS_PRIMARY)
+        val isSuperPrimaryIndex = c.getColumnIndexOrThrow(ContactsContract.Data.IS_SUPER_PRIMARY)
+
+        while (c.moveToNext()) {
+            val dataId = c.getLong(dataIdIndex)
+            val contactId = c.getLong(contactIdIndex)
+            val contact = contacts[contactId] ?: continue
+
+            val mimeType = c.getString(mimeTypeIndex) ?: continue
+            val data1 = c.getString(data1Index) ?: continue
+            val isPrimary = c.getInt(isPrimaryIndex) == 1 || c.getInt(isSuperPrimaryIndex) == 1
+
+            val needsExtraColumns = mimeTypeNeedsExtraColumns(mimeType)
+            val data3 = if (needsExtraColumns) c.getString(data3Index) else null
+            val data4 = if (needsExtraColumns) c.getString(data4Index) else null
+            val data5 = if (needsExtraColumns) c.getString(data5Index) else null
+            val resPackage =
+                if (needsExtraColumns && resPackageIndex >= 0) c.getString(resPackageIndex) else null
+
+            val method =
+                parseContactMethod(
+                    mimeType = mimeType,
+                    data1 = data1,
+                    data3 = data3,
+                    data4 = data4,
+                    data5 = data5,
+                    resPackage = resPackage,
+                    dataId = dataId,
+                    isPrimary = isPrimary,
+                )
+            if (method != null) {
+                // For Phone methods, create both Phone and SMS methods for each phone number
+                if (method is ContactMethod.Phone) {
+                    val hasPhoneForThisNumber =
+                        contact.contactMethods.any {
+                            it is ContactMethod.Phone && it.data == data1
+                        }
+
+                    if (!hasPhoneForThisNumber) {
+                        contact.contactMethods.add(method)
+                        contact.contactMethods.add(ContactMethod.Sms(messageLabel, data1, dataId, isPrimary))
+                        if (isGoogleMeetInstalled) {
+                            contact.contactMethods.add(
+                                ContactMethod.GoogleMeet(
+                                    displayLabel = googleMeetLabel,
+                                    data = data1,
+                                    dataId = dataId,
+                                    isPrimary = isPrimary,
+                                ),
+                            )
+                        }
+                    }
+                } else {
+                    contact.contactMethods.add(method)
+                }
+            }
+        }
+    }
+}
+
+private fun mimeTypeNeedsExtraColumns(mimeType: String): Boolean =
+    when (mimeType) {
+        ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
+        ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE,
+        ContactMethodMimeTypes.WHATSAPP_VOICE_CALL,
+        ContactMethodMimeTypes.WHATSAPP_MESSAGE,
+        ContactMethodMimeTypes.WHATSAPP_VIDEO_CALL,
+        ContactMethodMimeTypes.WHATSAPP_BUSINESS_VOICE_CALL,
+        ContactMethodMimeTypes.WHATSAPP_BUSINESS_MESSAGE,
+        ContactMethodMimeTypes.WHATSAPP_BUSINESS_VIDEO_CALL,
+        ContactMethodMimeTypes.TELEGRAM_MESSAGE,
+        ContactMethodMimeTypes.TELEGRAM_CALL,
+        ContactMethodMimeTypes.TELEGRAM_VIDEO_CALL,
+        -> false
+        else -> true
+    }
+
+internal fun finalizeContactMethods(rawMethods: List<ContactMethod>): List<ContactMethod> {
+    if (rawMethods.isEmpty()) return emptyList()
+    // Linked contacts from different accounts can each carry the same email address;
+    // email methods come last while preserving relative order in each group.
+    val seenEmails = HashSet<String>()
+    val nonEmails = ArrayList<ContactMethod>(rawMethods.size)
+    var emails: ArrayList<ContactMethod>? = null
+    for (i in rawMethods.indices) {
+        val method = rawMethods[i]
+        if (method is ContactMethod.Email) {
+            if (seenEmails.add(method.data.trim().lowercase())) {
+                if (emails == null) emails = ArrayList(2)
+                emails.add(method)
+            }
+        } else {
+            nonEmails.add(method)
+        }
+    }
+    if (emails != null) nonEmails.addAll(emails)
+    return nonEmails
+}
 
 /** Maps one ContactsContract Data row to a [ContactMethod], or null when the row is unsupported or fails to parse. */
     internal fun ContactRepository.parseContactMethod(
         mimeType: String,
         data1: String,
-        data2: String?,
         data3: String?,
         data4: String?,
         data5: String?,
@@ -276,11 +396,9 @@ import java.util.Locale
     ): ContactMethod.CustomApp {
         val actionLabel =
             when (mimeType) {
-                ContactMethodMimeTypes.WHATSAPP_BUSINESS_VOICE_CALL ->
-                    context.getString(R.string.contacts_action_button_voice_call)
-                ContactMethodMimeTypes.WHATSAPP_BUSINESS_VIDEO_CALL ->
-                    context.getString(R.string.contacts_action_button_video_call)
-                else -> context.getString(R.string.contacts_action_button_chat)
+                ContactMethodMimeTypes.WHATSAPP_BUSINESS_VOICE_CALL -> whatsAppBusinessVoiceCallLabel
+                ContactMethodMimeTypes.WHATSAPP_BUSINESS_VIDEO_CALL -> whatsAppBusinessVideoCallLabel
+                else -> whatsAppBusinessChatLabel
             }
         return ContactMethod.CustomApp(
             displayLabel = "${resolveCustomAppDisplayLabel(WHATSAPP_BUSINESS_PACKAGE)} $actionLabel",
@@ -367,7 +485,9 @@ import java.util.Locale
     }
 
     internal fun ContactRepository.isPackageInstalled(packageName: String): Boolean =
-        runCatching {
-            context.packageManager.getPackageInfo(packageName, 0)
-            true
-        }.getOrDefault(false)
+        ContactRepository.installedPackageCache.getOrPut(packageName) {
+            runCatching {
+                context.packageManager.getPackageInfo(packageName, 0)
+                true
+            }.getOrDefault(false)
+        }

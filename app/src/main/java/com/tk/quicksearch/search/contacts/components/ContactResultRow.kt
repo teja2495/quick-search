@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -103,9 +104,8 @@ internal fun ContactResultRow(
 ) {
         val context = LocalContext.current
         val customizationRemover = LocalItemCustomizationRemover.current
-        val addToHomeHandler =
-                remember(context) { com.tk.quicksearch.search.common.AddToHomeHandler(context) }
         var showOptions by remember { mutableStateOf(false) }
+        var hasOpenedOptions by remember { mutableStateOf(false) }
         val view = LocalView.current
         val hasNumber = contactInfo.primaryNumber != null
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -208,7 +208,17 @@ internal fun ContactResultRow(
                         }
                 }
 
-                if (enableLongPress && onLongPressOverride == null) {
+                if (enableLongPress &&
+                        onLongPressOverride == null &&
+                        (showOptions || (hasOpenedOptions && showPinnedItemMenu && isPinned))
+                ) {
+                        if (showOptions && !hasOpenedOptions) {
+                                hasOpenedOptions = true
+                        }
+                        val addToHomeHandler =
+                                remember(context) {
+                                        com.tk.quicksearch.search.common.AddToHomeHandler(context)
+                                }
                         val notificationAction =
                                 CustomWidgetButtonAction.Contact(
                                         contactId = contactInfo.contactId,
@@ -254,8 +264,11 @@ internal fun ContactAvatar(
         textStyle: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge,
 ) {
         val context = LocalContext.current
-        // Decode at the drawn size; full-resolution display photos would otherwise fill the heap.
-        var photoSizePx by remember { mutableIntStateOf(0) }
+        // Start with the default avatar size in px so cached/prefetched photos render on Frame 1
+        // without flashing initials while waiting for onSizeChanged.
+        val defaultPhotoSizePx =
+                with(LocalDensity.current) { ContactUiConstants.CONTACT_AVATAR_SIZE.dp.roundToPx() }
+        var photoSizePx by remember(defaultPhotoSizePx) { mutableIntStateOf(defaultPhotoSizePx) }
         val contactPhoto by
                 produceState(
                         initialValue =

@@ -2,8 +2,6 @@ package com.tk.quicksearch.search.data
 
 import android.content.Context
 import android.database.Cursor
-import android.database.sqlite.SQLiteException
-import android.net.Uri
 import android.os.CancellationSignal
 import android.provider.ContactsContract
 import android.util.Log
@@ -11,12 +9,14 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.ContactMethod
 import com.tk.quicksearch.search.models.ContactMethodMimeTypes
+import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.utils.PermissionUtils
 import com.tk.quicksearch.search.utils.PhoneNumberUtils
+import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
-import com.tk.quicksearch.shared.util.PackageConstants.WHATSAPP_BUSINESS_PACKAGE
 import java.util.Collections
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Repository for querying and managing contact data from the device's contacts provider.
@@ -59,6 +59,10 @@ class ContactRepository(
     internal val signalMessageLabel by lazy { context.getString(R.string.contact_method_signal_message_label) }
     internal val signalVoiceCallLabel by lazy { context.getString(R.string.contact_method_signal_voice_call_label) }
     internal val signalVideoCallLabel by lazy { context.getString(R.string.contact_method_signal_video_call_label) }
+    internal val googleMeetLabel by lazy { context.getString(R.string.contact_method_google_meet_label) }
+    internal val whatsAppBusinessVoiceCallLabel by lazy { context.getString(R.string.contacts_action_button_voice_call) }
+    internal val whatsAppBusinessVideoCallLabel by lazy { context.getString(R.string.contacts_action_button_video_call) }
+    internal val whatsAppBusinessChatLabel by lazy { context.getString(R.string.contacts_action_button_chat) }
     internal val packageNameByMimeCache = Collections.synchronizedMap(mutableMapOf<String, String?>())
     internal val customAppLabelCache = Collections.synchronizedMap(mutableMapOf<String, String>())
     internal val discoveredMollyPackageName: String? by lazy {
@@ -87,14 +91,17 @@ class ContactRepository(
                 },
             )
         @Volatile private var hydratedCacheGeneration = Long.MIN_VALUE
+        @Volatile private var phoneProjectionProvidesPhotoUri = true
+        internal val installedPackageCache = ConcurrentHashMap<String, Boolean>()
 
         /** Releases the process-wide contact search caches under memory pressure. */
         fun releaseMemoryCaches() {
             hydratedContactDetailsCache.clear()
+            installedPackageCache.clear()
             ContactSearchSnapshot.release()
         }
 
-        // Common projection fields for phone number queries
+        // Common projection fields for phone number queries (PHOTO_URI avoids a second Contacts query)
         private val PHONE_PROJECTION =
             arrayOf(
                 ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
@@ -103,9 +110,13 @@ class ContactRepository(
                 ContactsContract.CommonDataKinds.Phone.NUMBER,
                 ContactsContract.CommonDataKinds.Phone.TYPE,
                 ContactsContract.CommonDataKinds.Phone.LABEL,
+                ContactsContract.CommonDataKinds.Phone.PHOTO_URI,
             )
 
-        // Projection fields for photo URI queries
+        private val SNAPSHOT_PHONE_PROJECTION =
+            PHONE_PROJECTION + ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME_ALTERNATIVE
+
+        // Projection fields for photo URI fallback queries
         private val PHOTO_PROJECTION =
             arrayOf(
                 ContactsContract.Contacts._ID,
@@ -113,19 +124,28 @@ class ContactRepository(
             )
 
         // Projection fields for contact methods (Data table)
-        private val DATA_PROJECTION =
+        internal val DATA_PROJECTION =
             arrayOf(
                 ContactsContract.Data._ID,
                 ContactsContract.Data.CONTACT_ID,
                 ContactsContract.Data.MIMETYPE,
                 ContactsContract.Data.DATA1,
-                ContactsContract.Data.DATA2,
                 ContactsContract.Data.DATA3,
                 ContactsContract.Data.DATA4,
                 ContactsContract.Data.DATA5,
                 ContactsContract.Data.RES_PACKAGE,
                 ContactsContract.Data.IS_PRIMARY,
                 ContactsContract.Data.IS_SUPER_PRIMARY,
+            )
+
+        internal val SUPPORTED_DATA_MIMETYPE_SELECTION =
+            "(${ContactsContract.Data.MIMETYPE} IN (?, ?) OR ${ContactsContract.Data.MIMETYPE} LIKE ?)"
+
+        internal val SUPPORTED_DATA_MIMETYPE_ARGS =
+            arrayOf(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
+                ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE,
+                "vnd.android.cursor.item/vnd.%",
             )
 
         // Sort by display name; TIMES_CONTACTED was removed in Android 11+ OEM builds and causes SQLiteException
@@ -175,6 +195,63 @@ class ContactRepository(
         }.onFailure { Log.w(TAG, "Contact search snapshot prewarm failed", it) }
     }
 
+    /** Whether the process-wide contact search snapshot is already loaded in memory. */
+    fun hasWarmSearchSnapshot(): Boolean = ContactSearchSnapshot.hasCachedSnapshot()
+
+    /**
+     * Checks in O(n) memory lookups whether every contact in [contacts] already has its hydrated
+     * photo and contact methods cached for the current provider generation.
+     */
+    fun areAllDetailsCached(contacts: List<ContactInfo>): Boolean {
+        if (contacts.isEmpty()) return true
+        val generation = ContactsChangeTracker.generation(contentResolver)
+        if (generation != hydratedCacheGeneration) return false
+        for (i in contacts.indices) {
+            if (!hydratedContactDetailsCache.containsKey(contacts[i].contactId)) return false
+        }
+        return true
+    }
+
+    /**
+     * Single-pass in-memory contact search and ranking over [ContactSearchSnapshot].
+     * Eliminates per-keystroke ContactsProvider IPC and redundant normalization passes.
+     */
+    fun searchAndRankFromSnapshot(
+        queryContext: SearchQueryContext,
+        excludedContactIds: Set<Long>,
+        contactNicknames: Map<Long, String>,
+        recentContactScores: Map<Long, Int>,
+        contactOpenCounts: Map<Long, Int>,
+        secondaryRankingSignal: SecondaryRankingSignal,
+        enableFuzzyMatching: Boolean,
+        fuzzyCandidateLimit: Int,
+        fuzzyMinScore: Int,
+        fuzzyMaxEditDistance: Int,
+        resultLimit: Int,
+        allowNumberSearch: Boolean,
+        ensureActive: () -> Unit = {},
+    ): List<ContactInfo> {
+        if (resultLimit <= 0 || queryContext.normalizedQuery.isBlank() || !hasPermission()) {
+            return emptyList()
+        }
+        return ContactSearchSnapshot.searchAndRank(
+            entries = contactSearchEntries(),
+            queryContext = queryContext,
+            excludedContactIds = excludedContactIds,
+            contactNicknames = contactNicknames,
+            recentContactScores = recentContactScores,
+            contactOpenCounts = contactOpenCounts,
+            secondaryRankingSignal = secondaryRankingSignal,
+            enableFuzzyMatching = enableFuzzyMatching,
+            fuzzyCandidateLimit = fuzzyCandidateLimit,
+            fuzzyMinScore = fuzzyMinScore,
+            fuzzyMaxEditDistance = fuzzyMaxEditDistance,
+            resultLimit = resultLimit,
+            allowNumberSearch = allowNumberSearch,
+            ensureActive = ensureActive,
+        )
+    }
+
     /**
      * @param contactIds Set of contact IDs to retrieve
      * @return List of contacts sorted alphabetically by display name
@@ -185,7 +262,7 @@ class ContactRepository(
         }
 
         val contacts = queryContactsByIds(contactIds)
-        hydrateContactDetails(contacts)
+        hydrateContactDetails(contacts, hasPhotoUriFromPhoneQuery = phoneProjectionProvidesPhotoUri)
 
         return contacts.values
             .map { it.toContactInfo() }
@@ -194,7 +271,7 @@ class ContactRepository(
 
     /**
      * Returns the lightweight phone-provider data for the requested contacts without hydrating
-     * photos or app-specific contact methods. Used to restore pinned contacts promptly at startup.
+     * app-specific contact methods. Reuses the in-memory snapshot when already warm and fresh.
      */
     fun getContactsByIdsMinimal(
         contactIds: Set<Long>,
@@ -203,6 +280,8 @@ class ContactRepository(
         if (contactIds.isEmpty() || !hasPermission()) {
             return emptyList()
         }
+
+        ContactSearchSnapshot.getByIdsIfFresh(contentResolver, contactIds)?.let { return it }
 
         return queryContactsByIds(contactIds, cancellationSignal)
             .values
@@ -213,7 +292,7 @@ class ContactRepository(
     /**
      * @param query Search query string
      * @param limit Maximum number of unique contacts to return
-     * @return List of contacts sorted by match priority, then alphabetically
+     * @return List of contacts matching the query from the in-memory snapshot
      */
     fun searchContacts(
         query: String,
@@ -224,24 +303,13 @@ class ContactRepository(
         if (query.isBlank() || limit <= 0 || !hasPermission()) return emptyList()
 
         val normalizedProviderQuery = SearchTextNormalizer.normalizeQueryWhitespace(query)
-        val contacts = LinkedHashMap<Long, ContactInfo>()
-        if (allowNumberSearch || normalizedProviderQuery.none(Char::isDigit)) {
-            queryContactsBySearch(normalizedProviderQuery, limit, cancellationSignal).values.forEach { contact ->
-                contacts[contact.contactId] = contact.toMinimalContactInfo()
-            }
-        }
-        // CONTENT_FILTER_URI can miss middle/last name matches on some providers, so fill the rest
-        // by requiring every query token somewhere in the display name.
-        if (contacts.size < limit) {
-            ContactSearchSnapshot
-                .findByNameTokens(
-                    entries = contactSearchEntries(),
-                    query = normalizedProviderQuery,
-                    limit = limit - contacts.size,
-                    excludedContactIds = contacts.keys,
-                ).forEach { contact -> contacts[contact.contactId] = contact }
-        }
-        return contacts.values.take(limit)
+        return ContactSearchSnapshot.findByNameTokens(
+            entries = contactSearchEntries(),
+            query = normalizedProviderQuery,
+            limit = limit,
+            excludedContactIds = emptySet(),
+            allowNumberSearch = allowNumberSearch,
+        )
     }
 
     /**
@@ -257,31 +325,23 @@ class ContactRepository(
         ContactSearchSnapshot.get(contentResolver, ::loadContactSearchEntries)
 
     private fun loadContactSearchEntries(): List<ContactSearchEntry> {
-        val alternativeNames = HashMap<Long, String>()
         val cursor =
             contentResolver.query(
                 ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                PHONE_PROJECTION + ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME_ALTERNATIVE,
+                SNAPSHOT_PHONE_PROJECTION,
                 null,
                 null,
                 SORT_ORDER,
             ) ?: return emptyList()
         val contacts =
             cursor.use {
-                val idIndex = it.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.CONTACT_ID)
-                val alternativeIndex =
-                    it.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME_ALTERNATIVE)
-                processPhoneCursor(it) { rowCursor ->
-                    rowCursor.getString(alternativeIndex)?.let { name ->
-                        alternativeNames[rowCursor.getLong(idIndex)] = name
-                    }
-                }
+                processPhoneCursor(it, includeAlternativeName = true)
             }
         return contacts.values.map { contact ->
             ContactSearchEntry(
                 contact = contact.toMinimalContactInfo(),
                 primaryName = contact.displayName,
-                alternativeName = alternativeNames[contact.contactId],
+                alternativeName = contact.alternativeName,
             )
         }
     }
@@ -296,25 +356,63 @@ class ContactRepository(
     ): List<ContactInfo> {
         if (contacts.isEmpty() || !hasPermission()) return contacts
 
-        val mutableContacts =
-            LinkedHashMap<Long, MutableContact>(contacts.size).apply {
-                contacts.forEach { contact ->
-                    put(
-                        contact.contactId,
+        val generation = ContactsChangeTracker.generation(contentResolver)
+        if (generation != hydratedCacheGeneration) {
+            hydratedContactDetailsCache.clear()
+            hydratedCacheGeneration = generation
+        }
+
+        // Fast path: every requested contact is already in the details cache — zero IPC and no
+        // MutableContact / LinkedHashMap / sorting allocations.
+        var missingContacts: LinkedHashMap<Long, MutableContact>? = null
+        for (i in contacts.indices) {
+            val contact = contacts[i]
+            if (!hydratedContactDetailsCache.containsKey(contact.contactId)) {
+                val map = missingContacts ?: LinkedHashMap<Long, MutableContact>().also { missingContacts = it }
+                if (!map.containsKey(contact.contactId)) {
+                    map[contact.contactId] =
                         MutableContact(
                             contactId = contact.contactId,
                             lookupKey = contact.lookupKey,
                             displayName = contact.displayName,
                             numbers = contact.phoneNumbers.toMutableList(),
                             phoneNumberLabels = contact.phoneNumberLabels.toMutableMap(),
-                        ),
-                    )
+                            photoUri = contact.photoUri,
+                        )
                 }
             }
+        }
 
-        hydrateContactDetails(mutableContacts, cancellationSignal)
-        return contacts.mapNotNull { original ->
-            mutableContacts[original.contactId]?.toContactInfo()
+        val uncached = missingContacts
+        if (uncached != null) {
+            if (!phoneProjectionProvidesPhotoUri) {
+                fetchPhotoUris(uncached, cancellationSignal)
+            }
+            fetchContactMethods(uncached, cancellationSignal)
+
+            // Results read before a provider change finished must not repopulate the cleared cache.
+            if (ContactsChangeTracker.currentGeneration() == generation) {
+                uncached.forEach { (contactId, contact) ->
+                    val finalizedMethods = finalizeContactMethods(contact.contactMethods)
+                    hydratedContactDetailsCache[contactId] =
+                        CachedContactDetails(
+                            photoUri = contact.photoUri,
+                            contactMethods = finalizedMethods,
+                        )
+                }
+            }
+        }
+
+        return contacts.map { original ->
+            val cached = hydratedContactDetailsCache[original.contactId]
+            if (cached != null) {
+                original.copy(
+                    photoUri = cached.photoUri ?: original.photoUri,
+                    contactMethods = cached.contactMethods,
+                )
+            } else {
+                uncached?.get(original.contactId)?.toContactInfo() ?: original
+            }
         }
     }
 
@@ -343,40 +441,17 @@ class ContactRepository(
         return cursor.use { processPhoneCursor(it) }
     }
 
-    private fun queryContactsBySearch(
-        query: String,
-        limit: Int,
-        cancellationSignal: CancellationSignal?,
-    ): LinkedHashMap<Long, MutableContact> {
-        val filterUri = Uri.withAppendedPath(ContactsContract.CommonDataKinds.Phone.CONTENT_FILTER_URI, Uri.encode(query))
-        val cursor =
-            try {
-                contentResolver.query(
-                    filterUri,
-                    PHONE_PROJECTION,
-                    null,
-                    null,
-                    SORT_ORDER,
-                    cancellationSignal,
-                )
-            } catch (exception: SQLiteException) {
-                // Some OEM Contacts providers fail while resolving CONTENT_FILTER_URI. Returning no
-                // provider-filtered matches lets searchContacts continue with the name-token fallback.
-                Log.w(TAG, "Contacts filter query failed; using name-token fallback", exception)
-                null
-            } ?: return LinkedHashMap()
-
-        return cursor.use { processPhoneCursor(it, limit) }
-    }
-
     private fun processPhoneCursor(
         cursor: Cursor,
         limit: Int? = null,
-        onRow: ((Cursor) -> Unit)? = null,
+        includeAlternativeName: Boolean = false,
     ): LinkedHashMap<Long, MutableContact> {
         val contacts = LinkedHashMap<Long, MutableContact>()
 
-        val columnIndices = PhoneColumnIndices.fromCursor(cursor)
+        val columnIndices = PhoneColumnIndices.fromCursor(cursor, includeAlternativeName)
+        if (columnIndices.photoUriIndex < 0) {
+            phoneProjectionProvidesPhotoUri = false
+        }
         // Standard type labels repeat on almost every row; resolve each one from resources once.
         val typeLabels = HashMap<Int, String>()
 
@@ -389,7 +464,6 @@ class ContactRepository(
                     .getString(columnIndices.numberIndex)
                     ?.takeIf { it.isNotBlank() } ?: continue
             val phoneNumberLabel = cursor.getPhoneNumberLabel(columnIndices, typeLabels)
-            onRow?.invoke(cursor)
 
             val existing = contacts[contactId]
             if (existing == null) {
@@ -397,13 +471,27 @@ class ContactRepository(
                 if (limit != null && contacts.size >= limit) {
                     break
                 }
+                val photoUri =
+                    if (columnIndices.photoUriIndex >= 0) {
+                        cursor.getString(columnIndices.photoUriIndex)?.takeIf { it.isNotBlank() }
+                    } else {
+                        null
+                    }
+                val alternativeName =
+                    if (columnIndices.alternativeNameIndex >= 0) {
+                        cursor.getString(columnIndices.alternativeNameIndex)?.takeIf { it.isNotBlank() }
+                    } else {
+                        null
+                    }
                 contacts[contactId] =
                     MutableContact(
                         contactId = contactId,
                         lookupKey = lookupKey,
                         displayName = displayName,
+                        alternativeName = alternativeName,
                         numbers = mutableListOf(phoneNumber),
                         phoneNumberLabels = mutableMapOf(phoneNumber to phoneNumberLabel),
+                        photoUri = photoUri,
                     )
             } else {
                 addOrUpdatePhoneNumber(existing.numbers, existing.phoneNumberLabels, phoneNumber, phoneNumberLabel)
@@ -448,104 +536,10 @@ class ContactRepository(
         }
     }
 
-    /**
-     * Fetches all contact methods for the given contacts from the Data table.
-     * This includes phone, email, and app-specific methods like WhatsApp, Telegram, etc.
-     */
-    private fun fetchContactMethods(
-        contacts: LinkedHashMap<Long, MutableContact>,
-        cancellationSignal: CancellationSignal?,
-    ) {
-        if (contacts.isEmpty()) return
-
-        val selection = buildInClause(ContactsContract.Data.CONTACT_ID, contacts.keys)
-
-        val cursor =
-            contentResolver.query(
-                ContactsContract.Data.CONTENT_URI,
-                DATA_PROJECTION,
-                selection,
-                null,
-                "${ContactsContract.Data.IS_SUPER_PRIMARY} DESC, ${ContactsContract.Data.IS_PRIMARY} DESC",
-                cancellationSignal,
-            ) ?: return
-
-        cursor.use { c ->
-            val dataIdIndex = c.getColumnIndexOrThrow(ContactsContract.Data._ID)
-            val contactIdIndex = c.getColumnIndexOrThrow(ContactsContract.Data.CONTACT_ID)
-            val mimeTypeIndex = c.getColumnIndexOrThrow(ContactsContract.Data.MIMETYPE)
-            val data1Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA1)
-            val data2Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA2)
-            val data3Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA3)
-            val data4Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA4)
-            val data5Index = c.getColumnIndexOrThrow(ContactsContract.Data.DATA5)
-            val resPackageIndex = c.getColumnIndex(ContactsContract.Data.RES_PACKAGE)
-            val isPrimaryIndex = c.getColumnIndexOrThrow(ContactsContract.Data.IS_PRIMARY)
-            val isSuperPrimaryIndex = c.getColumnIndexOrThrow(ContactsContract.Data.IS_SUPER_PRIMARY)
-
-            while (c.moveToNext()) {
-                val dataId = c.getLong(dataIdIndex)
-                val contactId = c.getLong(contactIdIndex)
-                val contact = contacts[contactId] ?: continue
-
-                val mimeType = c.getString(mimeTypeIndex) ?: continue
-                val data1 = c.getString(data1Index) ?: continue
-                val data2 = c.getString(data2Index)
-                val data3 = c.getString(data3Index)
-                val data4 = c.getString(data4Index)
-                val data5 = c.getString(data5Index)
-                val resPackage = if (resPackageIndex >= 0) c.getString(resPackageIndex) else null
-                val isPrimary = c.getInt(isPrimaryIndex) == 1 || c.getInt(isSuperPrimaryIndex) == 1
-
-                val method =
-                    parseContactMethod(
-                        mimeType = mimeType,
-                        data1 = data1,
-                        data2 = data2,
-                        data3 = data3,
-                        data4 = data4,
-                        data5 = data5,
-                        resPackage = resPackage,
-                        dataId = dataId,
-                        isPrimary = isPrimary,
-                    )
-                if (method != null) {
-                    // For Phone methods, create both Phone and SMS methods for each phone number
-                    if (method is ContactMethod.Phone) {
-                        // Check if we already have a Phone method for this specific phone number
-                        val hasPhoneForThisNumber =
-                            contact.contactMethods.any {
-                                it is ContactMethod.Phone && it.data == data1
-                            }
-
-                        if (!hasPhoneForThisNumber) {
-                            contact.contactMethods.add(method)
-                            // Also add SMS method for the same phone number
-                            val smsMethod = ContactMethod.Sms(messageLabel, data1, dataId, isPrimary)
-                            contact.contactMethods.add(smsMethod)
-                            // Add Google Meet method if Meet is available
-                            if (isGoogleMeetInstalled) {
-                                val meetMethod =
-                                    ContactMethod.GoogleMeet(
-                                        displayLabel = context.getString(R.string.contact_method_google_meet_label),
-                                        data = data1,
-                                        dataId = dataId,
-                                        isPrimary = isPrimary,
-                                    )
-                                contact.contactMethods.add(meetMethod)
-                            }
-                        }
-                    } else {
-                        contact.contactMethods.add(method)
-                    }
-                }
-            }
-        }
-    }
-
     private fun hydrateContactDetails(
         contacts: LinkedHashMap<Long, MutableContact>,
         cancellationSignal: CancellationSignal? = null,
+        hasPhotoUriFromPhoneQuery: Boolean = false,
     ) {
         if (contacts.isEmpty()) return
 
@@ -560,7 +554,7 @@ class ContactRepository(
         contacts.forEach { (contactId, contact) ->
             val cached = hydratedContactDetailsCache[contactId]
             if (cached != null) {
-                contact.photoUri = cached.photoUri
+                contact.photoUri = cached.photoUri ?: contact.photoUri
                 contact.contactMethods.addAll(cached.contactMethods)
             } else {
                 missingContactIds.add(contactId)
@@ -575,7 +569,9 @@ class ContactRepository(
                     contacts[contactId]?.let { put(contactId, it) }
                 }
             }
-        fetchPhotoUris(missingContacts, cancellationSignal)
+        if (!hasPhotoUriFromPhoneQuery) {
+            fetchPhotoUris(missingContacts, cancellationSignal)
+        }
         fetchContactMethods(missingContacts, cancellationSignal)
 
         // Results read before a provider change finished must not repopulate the cleared cache.
@@ -584,12 +580,12 @@ class ContactRepository(
             hydratedContactDetailsCache[contactId] =
                 CachedContactDetails(
                     photoUri = contact.photoUri,
-                    contactMethods = contact.contactMethods.toList(),
+                    contactMethods = finalizeContactMethods(contact.contactMethods),
                 )
         }
     }
 
-    private fun buildInClause(
+    internal fun buildInClause(
         columnName: String,
         ids: Collection<Long>,
     ): String {
@@ -661,35 +657,26 @@ class ContactRepository(
         }
     }
 
-    private data class MutableContact(
+    internal data class MutableContact(
         val contactId: Long,
         val lookupKey: String,
         val displayName: String,
+        val alternativeName: String? = null,
         val numbers: MutableList<String>,
         val phoneNumberLabels: MutableMap<String, String> = mutableMapOf(),
         var photoUri: String? = null,
         val contactMethods: MutableList<ContactMethod> = mutableListOf(),
     ) {
-        fun toContactInfo(): ContactInfo {
-            // Linked contacts from different accounts can each carry the same email address.
-            val seenEmails = mutableSetOf<String>()
-            val uniqueMethods =
-                contactMethods.filter { method ->
-                    method !is ContactMethod.Email || seenEmails.add(method.data.trim().lowercase())
-                }
-            // Email comes last; sortedBy is stable, so each group keeps its original order.
-            val reorderedMethods = uniqueMethods.sortedBy { if (it is ContactMethod.Email) 1 else 0 }
-
-            return ContactInfo(
+        fun toContactInfo(): ContactInfo =
+            ContactInfo(
                 contactId = contactId,
                 lookupKey = lookupKey,
                 displayName = displayName,
                 phoneNumbers = numbers,
                 phoneNumberLabels = phoneNumberLabels.toMap(),
                 photoUri = photoUri,
-                contactMethods = reorderedMethods,
+                contactMethods = finalizeContactMethods(contactMethods),
             )
-        }
 
         fun toMinimalContactInfo(): ContactInfo =
             ContactInfo(
@@ -698,6 +685,7 @@ class ContactRepository(
                 displayName = displayName,
                 phoneNumbers = numbers.toList(),
                 phoneNumberLabels = phoneNumberLabels.toMap(),
+                photoUri = photoUri,
             )
     }
 
@@ -713,9 +701,14 @@ class ContactRepository(
         val numberIndex: Int,
         val typeIndex: Int,
         val labelIndex: Int,
+        val photoUriIndex: Int,
+        val alternativeNameIndex: Int,
     ) {
         companion object {
-            fun fromCursor(cursor: Cursor): PhoneColumnIndices =
+            fun fromCursor(
+                cursor: Cursor,
+                includeAlternativeName: Boolean = false,
+            ): PhoneColumnIndices =
                 PhoneColumnIndices(
                     idIndex = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.CONTACT_ID),
                     lookupIndex = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.LOOKUP_KEY),
@@ -723,6 +716,13 @@ class ContactRepository(
                     numberIndex = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER),
                     typeIndex = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.TYPE),
                     labelIndex = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.LABEL),
+                    photoUriIndex = cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.PHOTO_URI),
+                    alternativeNameIndex =
+                        if (includeAlternativeName) {
+                            cursor.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME_ALTERNATIVE)
+                        } else {
+                            -1
+                        },
                 )
         }
     }
