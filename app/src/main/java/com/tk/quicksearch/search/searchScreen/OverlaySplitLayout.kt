@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.search.core.BackgroundSource
+import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
@@ -62,6 +64,8 @@ internal fun OverlaySplitLayout(
     contentMayBeEmpty: Boolean,
     /** The bottom search bar's compact engine card is its own card; nothing goes behind the rest. */
     bottomChromeHasOwnCard: Boolean,
+    /** With the bar at the top, the compact engine strip leads the bottom chrome: round its top corners. */
+    roundBottomChromeTop: Boolean,
     searchBar: (@Composable () -> Unit)?,
     content: @Composable (Modifier) -> Unit,
     bottomChrome: @Composable () -> Unit,
@@ -107,7 +111,7 @@ internal fun OverlaySplitLayout(
                         // Kept composed and measured while hidden, so it can tell when Home fills up.
                         .graphicsLayer { alpha = cardAlpha }
                         // Before the size animation, so the card's fill follows it frame by frame.
-                        .overlayCard(AppShapes.extraLarge, enabled = showContentCard || cardAlpha > 0f)
+                        .overlayCard(AppShapes.extraLarge, enabled = showContentCard || cardAlpha > 0f, translucent = true)
                         .then(
                             if (sizeChangesAnimate) {
                                 Modifier.animateContentSize(
@@ -134,9 +138,23 @@ internal fun OverlaySplitLayout(
                 Column(cardWidthModifier) { bottomChrome() }
             }
         } else {
+            // Same radius as the bottom search bar's fixed shape over the compact engine card.
+            val chromeShape =
+                if (roundBottomChromeTop) {
+                    val radius = SearchBarStyle.DEFAULT_CORNER_RADIUS_DP.dp
+                    RoundedCornerShape(topStart = radius, topEnd = radius)
+                } else {
+                    RectangleShape
+                }
             Box(
                 modifier =
-                    Modifier.fillMaxWidth().overlayCard(RectangleShape, enabled = !bottomChromeHasOwnCard),
+                    Modifier.fillMaxWidth()
+                        .overlayCard(chromeShape, enabled = !bottomChromeHasOwnCard)
+                        // The strip paints its own full-width fill, so clip it to the rounded top too.
+                        .graphicsLayer {
+                            shape = chromeShape
+                            clip = roundBottomChromeTop
+                        },
             ) {
                 // Same inset as the regular search screen, so full-bleed strips reach the edges.
                 Column(Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)) { bottomChrome() }

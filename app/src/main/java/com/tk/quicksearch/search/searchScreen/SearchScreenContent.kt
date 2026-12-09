@@ -776,6 +776,7 @@ internal fun SearchScreenContent(
         OverlaySplitLayout(
             barAtBottom = showBottomSearchBar,
             bottomChromeHasOwnCard = useInsetEngineStrip,
+            roundBottomChromeTop = !showBottomSearchBar && state.isSearchEngineCompactMode && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
             contentMayBeEmpty = state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
             searchBar =
                 if (showBottomSearchBar) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },

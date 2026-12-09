@@ -286,10 +286,7 @@ internal fun InsetSearchCard(
                     else if (style.showGlow) Modifier.insetCardGlow(style.borderColor, shape)
                     else Modifier,
                 ).insetCardBackdrop(true, shape),
-        // In the overlay, Modifier.overlayCard already paints the card's (translucent) fill.
-        color =
-            if (com.tk.quicksearch.overlay.overlayCardPaintsFill()) Color.Transparent
-            else insetCardBackground(true, style.containerColor),
+        color = insetCardBackground(true, style.containerColor),
         shape = shape,
         // The overlay's search bar has no outline.
         border = if (isOverlayCard) null else style.border,

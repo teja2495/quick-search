@@ -41,16 +41,18 @@ private const val LIGHT_CARD_SHADOW_STRENGTH = 2f
  * Makes this node one of the overlay's floating cards: it paints the card tone in [shape] at its own
  * bounds (so the fill follows size animations in the same frame), with the cards' finish. Taps on
  * the card's empty space are swallowed so they don't reach the dismiss-on-scrim handler. Does
- * nothing outside the overlay, or while [enabled] is false.
+ * nothing outside the overlay, or while [enabled] is false. Only the results card is [translucent]
+ * (the slightly see-through card fill); the search bar and bottom chrome stay opaque.
  */
 @Composable
 fun Modifier.overlayCard(
     shape: Shape,
     enabled: Boolean = true,
+    translucent: Boolean = false,
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
     val tones = LocalOverlaySurfaceTones.current ?: return this
-    val fill = tones.cardFill
+    val fill = if (translucent) tones.cardFill else tones.card
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = isDark && tones.showTopEdgeHighlight
     return this
@@ -92,15 +94,6 @@ private fun DrawScope.drawCardHighlight(outline: Path) {
         style = Stroke(width = CardHighlightWidth.toPx() * 2f),
     )
 }
-
-/**
- * True where [overlayCard] paints the card fill, so a card's own content (the search bar, the
- * compact engine card) must not paint the card tone again: stacking two translucent fills would
- * make that card read more opaque than the others.
- */
-@Composable
-internal fun overlayCardPaintsFill(): Boolean =
-    LocalOverlayCards.current && LocalOverlaySurfaceTones.current != null
 
 /**
  * The cards' top-edge highlight drawn over a node's own content, for a card that paints a fill of
