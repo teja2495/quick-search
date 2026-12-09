@@ -22,7 +22,15 @@ internal data class OverlaySurfaceTones(
     val row: Color,
     /** Dark mode's light-catching top edge on the cards; off on AMOLED's pure black cards. */
     val showTopEdgeHighlight: Boolean = true,
+    /**
+     * What the cards actually paint: [card] made slightly see-through so the dimmed app behind shows
+     * a little. [card] itself stays opaque for contrast checks and the rows derived from it.
+     */
+    val cardFill: Color = card.copy(alpha = OVERLAY_CARD_FILL_ALPHA),
 )
+
+/** The overlay cards' opacity: a slight see-through over the dimmed app behind. AMOLED stays opaque. */
+internal const val OVERLAY_CARD_FILL_ALPHA = 0.9f
 
 /** The overlay's surface tones; null outside the overlay, where cards follow the page background. */
 internal val LocalOverlaySurfaceTones = staticCompositionLocalOf<OverlaySurfaceTones?> { null }
@@ -61,6 +69,7 @@ internal fun rememberOverlaySurfaceTones(
                     card = Color.Black,
                     row = AppColors.AmoledCardBackground,
                     showTopEdgeHighlight = false,
+                    cardFill = Color.Black,
                 )
             state.deviceThemeEnabled ->
                 OverlaySurfaceTones(

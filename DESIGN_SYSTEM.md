@@ -224,6 +224,11 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   `surfaceContainerHighest`/`Lowest`, and AMOLED black with the AMOLED card colour. A gradient behind
   rows left too little separation between card and row. Each card paints the card tone itself
   (`Modifier.overlayCard`), so its fill follows the results card's size animation frame by frame.
+  The fill is the card tone at 90% opacity (`OverlaySurfaceTones.cardFill`), so the dimmed app
+  behind shows through slightly; AMOLED stays opaque black, and the rows stay opaque. The search
+  bar and compact engine card skip their own fill there (`overlayCardPaintsFill()`) so the
+  translucent fill isn't stacked twice. The pinned glance bubble, which has no dim behind it,
+  stays opaque.
   There is no outline or glow. The overlay blurs (Android 12+) and dims
   the app behind it, which separates the cards. In dark mode each card gets a light-catching top
   edge; in light mode a soft, wide black shadow (`OverlayCardSurfaces.kt`). The

@@ -190,6 +190,8 @@ internal fun PersistentSearchBar(
             Color.Transparent
         } else if (opaqueBackground) {
             AppColors.DialogBackground
+        } else if (com.tk.quicksearch.overlay.overlayCardPaintsFill()) {
+            Color.Transparent // The overlay card behind the bar paints its (translucent) fill.
         } else {
             searchBarStyle.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground))
         }

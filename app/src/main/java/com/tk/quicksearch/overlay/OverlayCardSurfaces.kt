@@ -50,7 +50,7 @@ fun Modifier.overlayCard(
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
     val tones = LocalOverlaySurfaceTones.current ?: return this
-    val fill = tones.card
+    val fill = tones.cardFill
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = isDark && tones.showTopEdgeHighlight
     return this
@@ -94,8 +94,17 @@ private fun DrawScope.drawCardHighlight(outline: Path) {
 }
 
 /**
- * The cards' top-edge highlight drawn over a node's own content, for a card that paints an opaque
- * fill of its own (the search bar), which would otherwise hide it.
+ * True where [overlayCard] paints the card fill, so a card's own content (the search bar, the
+ * compact engine card) must not paint the card tone again: stacking two translucent fills would
+ * make that card read more opaque than the others.
+ */
+@Composable
+internal fun overlayCardPaintsFill(): Boolean =
+    LocalOverlayCards.current && LocalOverlaySurfaceTones.current != null
+
+/**
+ * The cards' top-edge highlight drawn over a node's own content, for a card that paints a fill of
+ * its own, which would otherwise hide it.
  */
 @Composable
 internal fun Modifier.overlayCardHighlight(shape: Shape): Modifier {
