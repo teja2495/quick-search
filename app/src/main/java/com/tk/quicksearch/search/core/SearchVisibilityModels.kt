@@ -21,6 +21,7 @@ import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.models.BookmarkInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
+import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
@@ -396,6 +397,7 @@ data class SearchUiState(
         val hasSeenOverlayAssistantTip: Boolean = true,
         // Recent items
         val recentItems: List<RecentSearchItem> = emptyList(),
+        val searchHistorySelectedTab: SearchHistoryTab = SearchHistoryTab.SEARCHES,
         val aliasRecentItems: List<RecentSearchItem> = emptyList(),
         val aliasRecentRemovableKeys: Set<String> = emptySet(),
         val aliasFileTypeFilter: com.tk.quicksearch.search.models.FileType? = null,
@@ -529,6 +531,7 @@ fun SearchUiState(
                 detectedCustomToolId = results.detectedCustomToolId,
                 detectedTaskerIntentId = results.detectedTaskerIntentId,
                 recentItems = results.recentItems,
+                searchHistorySelectedTab = results.searchHistorySelectedTab,
                 aliasRecentItems = results.aliasRecentItems,
                 aliasRecentRemovableKeys = results.aliasRecentRemovableKeys,
                 aliasFileTypeFilter = results.aliasFileTypeFilter,

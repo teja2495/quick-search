@@ -82,8 +82,8 @@ import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
 import com.tk.quicksearch.search.searchScreen.LocalOverlayActionColor
 import com.tk.quicksearch.search.searchScreen.components.CollapseButton
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
-import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
@@ -121,8 +121,7 @@ internal fun SearchContentArea(
     onSearchEngineLongPress: () -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
     onOpenAiSearchConfigure: () -> Unit = {},
-    onDeleteRecentItem: (RecentSearchEntry) -> Unit = {},
-    onClearRecentItems: () -> Unit = {},
+    searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
     onGeminiModelInfoClick: () -> Unit = {},
     onSearchHistoryExpandedChange: (Boolean) -> Unit = {},
     searchHistoryCollapseRequestKey: Int = 0,
@@ -266,7 +265,7 @@ internal fun SearchContentArea(
             if (alignResultsToBottom) scrollState.value >= scrollState.maxValue else scrollState.value <= 0
         },
     )
-    var searchHistorySelectedTab by rememberSaveable { mutableStateOf(SearchHistoryTab.SEARCHES) }
+    val searchHistorySelectedTab = state.searchHistorySelectedTab
     val canSwitchSearchHistoryTabs =
         state.recentItems.any { it is RecentSearchItem.Query } &&
             state.recentItems.any { it !is RecentSearchItem.Query }
@@ -349,7 +348,7 @@ internal fun SearchContentArea(
                         enabled = isSearchHistoryExpanded,
                         canSwitchTabs = canSwitchSearchHistoryTabs,
                         selectedTab = searchHistorySelectedTab,
-                        onTabSelected = { searchHistorySelectedTab = it },
+                        onTabSelected = searchHistoryActions.onTabSelected,
                     ),
         ) {
             // Card heights follow the area's settled height, so the keyboard sliding in or out (or
@@ -648,14 +647,14 @@ internal fun SearchContentArea(
                                 onCustomizeSearchEnginesClick,
                                 onOpenAiSearchConfigure = onOpenAiSearchConfigure,
                                 onSearchTargetClick = onSearchTargetClick,
-                                onDeleteRecentItem = onDeleteRecentItem,
-                                onClearRecentItems = onClearRecentItems,
+                                onDeleteRecentItem = searchHistoryActions.onDeleteItem,
+                                onClearRecentItems = searchHistoryActions.onClearAll,
                                 onGeminiModelInfoClick = onGeminiModelInfoClick,
                                 isSearchHistoryExpanded = isSearchHistoryExpanded,
                                 onSearchHistoryExpandedChange = onSearchHistoryExpandedChange,
                                 searchHistoryCollapseRequestKey = searchHistoryCollapseRequestKey,
                                 searchHistorySelectedTab = searchHistorySelectedTab,
-                                onSearchHistorySelectedTabChange = { searchHistorySelectedTab = it },
+                                onSearchHistorySelectedTabChange = searchHistoryActions.onTabSelected,
                                 onOpenPermissionsSettings = onOpenPermissionsSettings,
                                 onHomePinnedSectionOrderChange = onHomePinnedSectionOrderChange,
                                 selectedTopMatchIndex = selectedTopMatchIndex,

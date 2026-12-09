@@ -15,6 +15,7 @@ import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +27,8 @@ internal interface SearchViewModelManagementApi {
     fun deleteRecentItem(entry: RecentSearchEntry) = managementApiDelegate.deleteRecentItem(entry)
 
     fun clearRecentItems() = managementApiDelegate.clearRecentItems()
+
+    fun setSearchHistorySelectedTab(tab: SearchHistoryTab) = managementApiDelegate.setSearchHistorySelectedTab(tab)
 
     fun setAliasFileTypeFilter(fileType: FileType?) = managementApiDelegate.setAliasFileTypeFilter(fileType)
 

@@ -16,6 +16,7 @@ import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.search.noted.withoutQuickNoteWhileNoted
 import com.tk.quicksearch.search.data.NotesRepository
@@ -63,13 +64,12 @@ class SearchViewModelManagementApiDelegate internal constructor(
         )
     }
 
-    fun deleteRecentItem(entry: RecentSearchEntry) {
+    fun deleteRecentItem(entry: RecentSearchEntry) =
         historyDelegate.deleteRecentItem(entry, lockedAliasSearchSectionProvider())
-    }
 
-    fun clearRecentItems() {
-        historyDelegate.clearRecentItems(lockedAliasSearchSectionProvider())
-    }
+    fun clearRecentItems() = historyDelegate.clearRecentItems(lockedAliasSearchSectionProvider())
+
+    fun setSearchHistorySelectedTab(tab: SearchHistoryTab) = historyDelegate.setSelectedTab(tab)
 
     fun setAliasFileTypeFilter(fileType: FileType?) {
         historyDelegate.setAliasFileTypeFilter(fileType)

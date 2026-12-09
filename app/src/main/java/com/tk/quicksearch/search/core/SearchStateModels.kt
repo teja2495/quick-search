@@ -19,6 +19,7 @@ import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.models.BookmarkInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
+import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
@@ -123,6 +124,8 @@ data class SearchResultsState(
         val detectedTaskerIntentId: String? = null,
         // Recent items (shown when query is blank)
         val recentItems: List<RecentSearchItem> = emptyList(),
+        // Saved search history tab, loaded with recentItems
+        val searchHistorySelectedTab: SearchHistoryTab = SearchHistoryTab.SEARCHES,
         // Recently opened items filtered to the active alias section (shown when alias detected + query blank)
         val aliasRecentItems: List<RecentSearchItem> = emptyList(),
         // Keys of the alias items that came from history (the rest only fill the list)

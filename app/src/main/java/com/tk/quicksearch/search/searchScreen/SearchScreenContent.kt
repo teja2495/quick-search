@@ -48,6 +48,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
+import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -120,8 +121,7 @@ internal fun SearchScreenContent(
         onCustomizeSearchEnginesClick: () -> Unit = {},
         onOpenAiSearchConfigure: () -> Unit = {},
         onAiFollowUpSubmit: (String) -> Unit = {},
-        onDeleteRecentItem: (RecentSearchEntry) -> Unit = {},
-        onClearRecentItems: () -> Unit = {},
+        searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
         onGeminiModelInfoClick: () -> Unit = {},
         onCurrencyConversionClick: () -> Unit = {},
         onDictionarySearchClick: () -> Unit = {},
@@ -664,8 +664,7 @@ internal fun SearchScreenContent(
                 onSearchEngineLongPress = onSearchEngineLongPress,
                 onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
                 onOpenAiSearchConfigure = onOpenAiSearchConfigure,
-                onDeleteRecentItem = onDeleteRecentItem,
-                onClearRecentItems = onClearRecentItems,
+                searchHistoryActions = searchHistoryActions,
                 onGeminiModelInfoClick = onGeminiModelInfoClick,
                 onSearchHistoryExpandedChange = { isSearchHistoryExpanded = it },
                 searchHistoryCollapseRequestKey = searchHistoryCollapseRequestKey,

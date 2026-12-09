@@ -15,6 +15,7 @@ import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
+import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -73,6 +74,7 @@ internal class SearchHistoryDelegate(
                     .filterIsInstance<RecentSearchEntry.Query>()
                     .take(MAX_RECENT_ITEMS)
             val openedEntries = userPreferences.getRecentResultOpens().take(MAX_RECENT_ITEMS)
+            val selectedTab = userPreferences.getSearchHistorySelectedTab()
             val entries = queryEntries + openedEntries
 
             val contactIds =
@@ -165,7 +167,7 @@ internal class SearchHistoryDelegate(
             // The lookups above block without suspending, so a replaced refresh still reaches
             // here; drop it rather than overwrite the newer one's result.
             ensureActive()
-            updateResultsState { it.copy(recentItems = items) }
+            updateResultsState { it.copy(recentItems = items, searchHistorySelectedTab = selectedTab) }
             StartupTrace.mark("QS.Home.SearchHistoryAvailable")
         }
     }
@@ -311,6 +313,11 @@ internal class SearchHistoryDelegate(
             refreshRecentItems()
             refreshAliasRecentItems(lockedAliasSearchSection)
         }
+    }
+
+    fun setSelectedTab(tab: SearchHistoryTab) {
+        updateResultsState { it.copy(searchHistorySelectedTab = tab) }
+        scope.launch(Dispatchers.IO) { userPreferences.setSearchHistorySelectedTab(tab) }
     }
 
     fun clearRecentItems(lockedAliasSearchSection: SearchSection?) {

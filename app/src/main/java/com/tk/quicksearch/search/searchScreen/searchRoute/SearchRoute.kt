@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
@@ -669,8 +670,7 @@ fun SearchRoute(
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
             onOpenAiSearchConfigure = onOpenAiSearchConfigure,
             onAiFollowUpSubmit = viewModel::submitAiFollowUp,
-            onDeleteRecentItem = viewModel::deleteRecentItem,
-            onClearRecentItems = viewModel::clearRecentItems,
+            searchHistoryActions = SearchHistoryActions(viewModel::deleteRecentItem, viewModel::clearRecentItems, viewModel::setSearchHistorySelectedTab),
             onCurrencyConversionClick = viewModel::executeCurrencyConversion,
             onDictionarySearchClick = viewModel::executeDictionaryLookup,
             onWeatherSearchClick = viewModel::executeWeatherLookup,

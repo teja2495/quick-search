@@ -298,6 +298,12 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun setRecentQueriesEnabled(enabled: Boolean) =
             recentSearchesPreferences.setRecentQueriesEnabled(enabled)
 
+    fun getSearchHistorySelectedTab(): com.tk.quicksearch.search.searchHistory.SearchHistoryTab =
+            recentSearchesPreferences.getSelectedTab()
+
+    fun setSearchHistorySelectedTab(tab: com.tk.quicksearch.search.searchHistory.SearchHistoryTab) =
+            recentSearchesPreferences.setSelectedTab(tab)
+
     fun isFuzzySearchEnabled(): Boolean = uiPreferences.isFuzzySearchEnabled()
 
     fun setFuzzySearchEnabled(enabled: Boolean) = uiPreferences.setFuzzySearchEnabled(enabled)

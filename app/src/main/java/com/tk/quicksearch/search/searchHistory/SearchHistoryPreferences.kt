@@ -101,4 +101,14 @@ class SearchHistoryPreferences(
         setBooleanPref(BasePreferences.KEY_RECENT_QUERIES_ENABLED, enabled)
     }
 
+    /** The search history tab last selected in the expanded card; the collapsed card shows it too. */
+    fun getSelectedTab(): SearchHistoryTab {
+        val raw = prefs.getString(BasePreferences.KEY_SEARCH_HISTORY_SELECTED_TAB, null)
+        return SearchHistoryTab.entries.firstOrNull { it.name == raw } ?: SearchHistoryTab.SEARCHES
+    }
+
+    fun setSelectedTab(tab: SearchHistoryTab) {
+        prefs.edit().putString(BasePreferences.KEY_SEARCH_HISTORY_SELECTED_TAB, tab.name).apply()
+    }
+
 }

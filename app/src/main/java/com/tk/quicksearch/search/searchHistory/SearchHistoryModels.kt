@@ -14,6 +14,13 @@ enum class SearchHistoryTab {
     RECENTLY_OPENED,
 }
 
+/** Search history card callbacks, passed from the route down to the history section. */
+data class SearchHistoryActions(
+    val onDeleteItem: (RecentSearchEntry) -> Unit = {},
+    val onClearAll: () -> Unit = {},
+    val onTabSelected: (SearchHistoryTab) -> Unit = {},
+)
+
 sealed class RecentSearchEntry {
     abstract val stableKey: String
 

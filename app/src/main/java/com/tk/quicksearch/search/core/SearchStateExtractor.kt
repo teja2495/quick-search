@@ -77,6 +77,7 @@ internal object SearchStateExtractor {
             detectedCustomToolId = s.detectedCustomToolId,
             detectedTaskerIntentId = s.detectedTaskerIntentId,
             recentItems = s.recentItems,
+            searchHistorySelectedTab = s.searchHistorySelectedTab,
             aliasRecentItems = s.aliasRecentItems,
             aliasRecentRemovableKeys = s.aliasRecentRemovableKeys,
             aliasFileTypeFilter = s.aliasFileTypeFilter,
