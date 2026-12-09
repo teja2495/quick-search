@@ -278,7 +278,7 @@ private fun StackPageThumbnail(
 }
 
 /** Scales a full widget snapshot down to the thumbnail it is drawn at, keeping its aspect ratio. */
-private fun fitThumbnail(bitmap: Bitmap, maxWidthPx: Int, maxHeightPx: Int): ImageBitmap {
+internal fun fitThumbnail(bitmap: Bitmap, maxWidthPx: Int, maxHeightPx: Int): ImageBitmap {
     val scale = minOf(1f, maxWidthPx / bitmap.width.toFloat(), maxHeightPx / bitmap.height.toFloat())
     if (scale >= 1f) return bitmap.asImageBitmap()
     val width = (bitmap.width * scale).toInt().coerceAtLeast(1)

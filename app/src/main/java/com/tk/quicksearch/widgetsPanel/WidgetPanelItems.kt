@@ -339,9 +339,8 @@ internal fun BoxScope.WidgetEditOverlay(
 }
 
 /**
- * Edit badges along the widget's top edge: Add to stack, Reorder stack, Add to Home and Move to Widget Panel
- * packed at the top-start
- * corner, then Settings and Remove packed at the top-end corner. Unavailable actions are omitted.
+ * Edit badges along the widget's top edge: Remove at the top-start corner, then Settings and a More
+ * badge packed at the top-end corner. More opens [WidgetEditMoreMenu]. Unavailable actions are omitted.
  */
 @Composable
 internal fun BoxScope.WidgetEditActionButtons(
@@ -359,47 +358,21 @@ internal fun BoxScope.WidgetEditActionButtons(
         Arrangement.spacedBy(
             DesignTokens.SpacingSmall - (DesignTokens.MinTouchTarget - WidgetActionButtonSize),
         )
-    Row(
+    val menuActions =
+        listOfNotNull(
+            onAddToStack?.let { WidgetEditMenuAction(MaterialSymbols.Add, R.string.widget_stack_widgets, it) },
+            onReorderStack?.let { WidgetEditMenuAction(MaterialSymbols.Reorder, R.string.widget_reorder_stack, it) },
+            onPinToHome?.let { WidgetEditMenuAction(MaterialSymbols.Home, R.string.folder_move_to_home_screen, it) },
+            onMoveToPanel?.let { WidgetEditMenuAction(MaterialSymbols.Widgets, R.string.widget_move_to_panel, it) },
+        )
+    WidgetActionButton(
+        icon = MaterialSymbols.Close,
+        contentDescription = stringResource(R.string.action_remove),
+        tint = MaterialTheme.colorScheme.onError,
+        background = MaterialTheme.colorScheme.error,
+        onClick = onRemove,
         modifier = Modifier.align(Alignment.TopStart),
-        horizontalArrangement = badgeArrangement,
-    ) {
-        onAddToStack?.let { onClick ->
-            WidgetActionButton(
-                icon = MaterialSymbols.Add,
-                contentDescription = stringResource(R.string.widget_add_to_stack),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                background = MaterialTheme.colorScheme.primary,
-                onClick = onClick,
-            )
-        }
-        onReorderStack?.let { onClick ->
-            WidgetActionButton(
-                icon = MaterialSymbols.Reorder,
-                contentDescription = stringResource(R.string.widget_reorder_stack),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                background = MaterialTheme.colorScheme.primary,
-                onClick = onClick,
-            )
-        }
-        onPinToHome?.let { onClick ->
-            WidgetActionButton(
-                icon = MaterialSymbols.Home,
-                contentDescription = stringResource(R.string.action_add_to_home),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                background = MaterialTheme.colorScheme.primary,
-                onClick = onClick,
-            )
-        }
-        onMoveToPanel?.let { onClick ->
-            WidgetActionButton(
-                icon = MaterialSymbols.Widgets,
-                contentDescription = stringResource(R.string.widget_move_to_panel),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                background = MaterialTheme.colorScheme.primary,
-                onClick = onClick,
-            )
-        }
-    }
+    )
     Row(
         modifier = Modifier.align(Alignment.TopEnd),
         horizontalArrangement = badgeArrangement,
@@ -413,13 +386,7 @@ internal fun BoxScope.WidgetEditActionButtons(
                 onClick = onClick,
             )
         }
-        WidgetActionButton(
-            icon = MaterialSymbols.Close,
-            contentDescription = stringResource(R.string.action_remove),
-            tint = MaterialTheme.colorScheme.onError,
-            background = MaterialTheme.colorScheme.error,
-            onClick = onRemove,
-        )
+        WidgetEditMoreMenu(actions = menuActions)
     }
 }
 

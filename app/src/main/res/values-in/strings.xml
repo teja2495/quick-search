@@ -1300,6 +1300,9 @@
     <string name="widget_decrease_height">Kurangi tinggi</string>
     <string name="widgets_panel_lock_layout">Kunci tata letak</string>
     <string name="widgets_panel_unlock_layout">Buka kunci tata letak</string>
+    <string name="widgets_panel_reorder_pages">Urutkan Ulang Halaman</string>
+    <string name="widgets_panel_reorder_pages_info">Seret untuk mengurutkan ulang. Halaman teratas ditampilkan lebih dulu.</string>
+    <string name="widgets_panel_page_number">Halaman %1$d</string>
     <string name="widgets_panel_page_zone_previous">Halaman sebelumnya</string>
     <string name="widgets_panel_page_zone_next">Halaman berikutnya</string>
     <string name="widgets_panel_page_zone_new">Halaman baru</string>
@@ -1309,6 +1312,7 @@
     <string name="widgets_picker_widget_count">%1$d widget</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Tambahkan ke Tumpukan</string>
+    <string name="widget_stack_widgets">Tumpuk Widget</string>
     <string name="widget_stack_picker_empty">Tidak ada widget yang muat di ukuran ini.</string>
     <string name="widget_stack_picker_subtitle">Widget yang muat di tumpukan ini</string>
     <string name="widget_reorder_stack">Ubah Urutan Tumpukan</string>

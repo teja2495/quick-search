@@ -1298,6 +1298,9 @@
     <string name="widget_decrease_height">Μείωση ύψους</string>
     <string name="widgets_panel_lock_layout">Κλείδωμα διάταξης</string>
     <string name="widgets_panel_unlock_layout">Ξεκλείδωμα διάταξης</string>
+    <string name="widgets_panel_reorder_pages">Αναδιάταξη σελίδων</string>
+    <string name="widgets_panel_reorder_pages_info">Σύρετε για αναδιάταξη. Η επάνω σελίδα εμφανίζεται πρώτη.</string>
+    <string name="widgets_panel_page_number">Σελίδα %1$d</string>
     <string name="widgets_panel_page_zone_previous">Προηγούμενη σελίδα</string>
     <string name="widgets_panel_page_zone_next">Επόμενη σελίδα</string>
     <string name="widgets_panel_page_zone_new">Νέα σελίδα</string>
@@ -1307,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d widgets</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Προσθήκη στη στοίβα</string>
+    <string name="widget_stack_widgets">Στοίβαξη widget</string>
     <string name="widget_stack_picker_empty">Κανένα widget δεν χωράει σε αυτό το μέγεθος.</string>
     <string name="widget_stack_picker_subtitle">Widget που χωράνε σε αυτή τη στοίβα</string>
     <string name="widget_reorder_stack">Αναδιάταξη στοίβας</string>

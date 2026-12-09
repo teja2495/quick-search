@@ -1295,6 +1295,9 @@
     <string name="widget_decrease_height">높이 줄이기</string>
     <string name="widgets_panel_lock_layout">레이아웃 잠그기</string>
     <string name="widgets_panel_unlock_layout">레이아웃 잠금 해제</string>
+    <string name="widgets_panel_reorder_pages">페이지 순서 변경</string>
+    <string name="widgets_panel_reorder_pages_info">드래그하여 순서를 바꾸세요. 맨 위 페이지가 먼저 표시됩니다.</string>
+    <string name="widgets_panel_page_number">%1$d페이지</string>
     <string name="widgets_panel_page_zone_previous">이전 페이지</string>
     <string name="widgets_panel_page_zone_next">다음 페이지</string>
     <string name="widgets_panel_page_zone_new">새 페이지</string>
@@ -1304,6 +1307,7 @@
     <string name="widgets_picker_widget_count">위젯 %1$d개</string>
     <string name="widgets_picker_widget_grid_size">%1$d × %2$d</string>
     <string name="widget_add_to_stack">스택에 추가</string>
+    <string name="widget_stack_widgets">위젯 쌓기</string>
     <string name="widget_stack_picker_empty">이 크기에 맞는 위젯이 없습니다.</string>
     <string name="widget_stack_picker_subtitle">이 스택에 넣을 수 있는 위젯</string>
     <string name="widget_reorder_stack">스택 순서 변경</string>

@@ -315,4 +315,20 @@ class WidgetPanelGridLayoutTest {
         assertEquals(1, result.byId(1).pageOrZero())
         assertEquals(2, result.byId(2).pageOrZero())
     }
+
+    @Test
+    fun `reordering pages renumbers panel widgets and leaves Home records alone`() {
+        val a = widget(id = 1, column = 0, row = 0, columnSpan = 4, rowSpan = 2)
+        val b = widget(id = 2, column = 0, row = 0, columnSpan = 4, rowSpan = 2).copy(panelPage = 1)
+        val c = widget(id = 3, column = 0, row = 0, columnSpan = 4, rowSpan = 2).copy(panelPage = 2)
+        val home = widget(id = 4, column = 0, row = 0, columnSpan = 2, rowSpan = 2).copy(isInPanel = false)
+
+        val result = listOf(a, b, c, home).withPanelPagesReordered(listOf(2, 0, 1))
+
+        assertEquals(1, result.byId(1).pageOrZero())
+        assertEquals(2, result.byId(2).pageOrZero())
+        assertEquals(0, result.byId(3).pageOrZero())
+        assertEquals(null, result.byId(3).panelPage)
+        assertEquals(home, result.byId(4))
+    }
 }

@@ -1298,6 +1298,9 @@
     <string name="widget_decrease_height">Reducir la altura</string>
     <string name="widgets_panel_lock_layout">Bloquear diseño</string>
     <string name="widgets_panel_unlock_layout">Desbloquear diseño</string>
+    <string name="widgets_panel_reorder_pages">Reordenar páginas</string>
+    <string name="widgets_panel_reorder_pages_info">Arrastra para reordenar. La página superior se muestra primero.</string>
+    <string name="widgets_panel_page_number">Página %1$d</string>
     <string name="widgets_panel_page_zone_previous">Página anterior</string>
     <string name="widgets_panel_page_zone_next">Página siguiente</string>
     <string name="widgets_panel_page_zone_new">Página nueva</string>
@@ -1307,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d widgets</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">Añadir a la pila</string>
+    <string name="widget_stack_widgets">Apilar widgets</string>
     <string name="widget_stack_picker_empty">Ningún widget cabe en este tamaño.</string>
     <string name="widget_stack_picker_subtitle">Widgets que caben en esta pila</string>
     <string name="widget_reorder_stack">Reordenar pila</string>

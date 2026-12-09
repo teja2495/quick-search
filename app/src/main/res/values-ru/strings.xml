@@ -1328,6 +1328,9 @@
 <string name="widget_decrease_height">Уменьшить высоту</string>
 <string name="widgets_panel_lock_layout">Заблокировать расположение</string>
 <string name="widgets_panel_unlock_layout">Разблокировать расположение</string>
+<string name="widgets_panel_reorder_pages">Изменить порядок страниц</string>
+<string name="widgets_panel_reorder_pages_info">Перетащите, чтобы изменить порядок. Верхняя страница показывается первой.</string>
+<string name="widgets_panel_page_number">Страница %1$d</string>
 <string name="widgets_panel_page_zone_previous">Предыдущая страница</string>
 <string name="widgets_panel_page_zone_next">Следующая страница</string>
 <string name="widgets_panel_page_zone_new">Новая страница</string>
@@ -1337,6 +1340,7 @@
 <string name="widgets_picker_widget_count">%1$d виджетов</string>
 <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
 <string name="widget_add_to_stack">Добавить в стопку</string>
+<string name="widget_stack_widgets">Сложить виджеты в стопку</string>
 <string name="widget_stack_picker_empty">Нет виджетов такого размера.</string>
 <string name="widget_stack_picker_subtitle">Виджеты, которые поместятся в эту стопку</string>
 <string name="widget_reorder_stack">Изменить порядок стопки</string>

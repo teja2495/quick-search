@@ -224,3 +224,12 @@ internal fun List<PanelWidgetInfo>.withPanelWidgetMovedToPage(
 /** Keeps a resize inside the widget's page. */
 internal fun WidgetGridResize.withinPage(pageRows: Int): WidgetGridResize =
     if (pageRows <= 0) this else copy(rowSpan = rowSpan.coerceAtMost((pageRows - row).coerceAtLeast(1)))
+
+/** Renumbers the panel's pages so page `order[i]` becomes page `i`; Home records are unchanged. */
+internal fun List<PanelWidgetInfo>.withPanelPagesReordered(order: List<Int>): List<PanelWidgetInfo> {
+    val newIndex = order.withIndex().associate { (index, page) -> page to index }
+    return map { widget ->
+        val page = if (widget.isInPanel) newIndex[widget.pageOrZero()] else null
+        if (page == null || page == widget.pageOrZero()) widget else widget.copy(panelPage = page.takeIf { it > 0 })
+    }
+}

@@ -200,6 +200,7 @@ internal fun WidgetsPanelScreen(
     var layoutLocked by remember(appContext) { mutableStateOf<Boolean?>(null) }
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var reorderStackOwnerId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var showPageReorder by rememberSaveable { mutableStateOf(false) }
     // Set while the picker adds a page to this stack rather than a new widget to the panel.
     // Saved so a bind or configure screen that recreates the activity still adds to the stack.
     var stackTarget by rememberSaveable(stateSaver = WidgetStackTargetSaver) {
@@ -327,6 +328,7 @@ internal fun WidgetsPanelScreen(
         editingWidgetId = null
         showPicker = false
         reorderStackOwnerId = null
+        showPageReorder = false
         stackTarget = null
     }
 
@@ -410,12 +412,15 @@ internal fun WidgetsPanelScreen(
 
     // Leaving the panel previews Search sliding in; closing the editor or picker stays a plain back.
     PageBackHandler(
-        enabled = editingWidgetId == null && !showPicker && reorderStackOwnerId == null,
+        enabled = editingWidgetId == null && !showPicker && reorderStackOwnerId == null && !showPageReorder,
         onBack = onNavigateToSearch,
     )
-    BackHandler(enabled = pageActive && (editingWidgetId != null || showPicker || reorderStackOwnerId != null)) {
-        if (reorderStackOwnerId != null) {
+    BackHandler(
+        enabled = pageActive && (editingWidgetId != null || showPicker || reorderStackOwnerId != null || showPageReorder),
+    ) {
+        if (reorderStackOwnerId != null || showPageReorder) {
             reorderStackOwnerId = null
+            showPageReorder = false
         } else if (showPicker) {
             showPicker = false
             stackTarget = null
@@ -518,6 +523,7 @@ internal fun WidgetsPanelScreen(
                         focusManager.clearFocus(force = true)
                         editingWidgetId = null
                     },
+                    onReorderPages = { showPageReorder = true }.takeIf { pager.pageCount > 1 },
                 )
 
                 val panelWidgets = widgets.filter { it.isInPanel }
@@ -746,6 +752,17 @@ internal fun WidgetsPanelScreen(
                         stackTarget = null
                     },
                     onSelectWidget = requestAddWidget,
+                )
+            }
+
+            if (showPageReorder && layoutLocked == false) {
+                WidgetPanelPageReorderSheet(
+                    panelWidgets = widgets,
+                    pageRows = pager.pageRows,
+                    appWidgetHost = appWidgetHost,
+                    folderNames = remember(panelFolders) { panelFolders.mapValues { it.value.name } },
+                    onReorder = { order -> persistWidgets(widgets.withPanelPagesReordered(order)) },
+                    onDismiss = { showPageReorder = false },
                 )
             }
 

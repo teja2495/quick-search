@@ -1298,6 +1298,9 @@
 <string name="widget_decrease_height">Réduire la hauteur</string>
 <string name="widgets_panel_lock_layout">Verrouiller la disposition</string>
 <string name="widgets_panel_unlock_layout">Déverrouiller la disposition</string>
+<string name="widgets_panel_reorder_pages">Réorganiser les pages</string>
+<string name="widgets_panel_reorder_pages_info">Faites glisser pour réorganiser. La page du haut s’affiche en premier.</string>
+<string name="widgets_panel_page_number">Page %1$d</string>
 <string name="widgets_panel_page_zone_previous">Page précédente</string>
 <string name="widgets_panel_page_zone_next">Page suivante</string>
 <string name="widgets_panel_page_zone_new">Nouvelle page</string>
@@ -1307,6 +1310,7 @@
 <string name="widgets_picker_widget_count">%1$d widgets</string>
 <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
 <string name="widget_add_to_stack">Ajouter à la pile</string>
+<string name="widget_stack_widgets">Empiler les widgets</string>
 <string name="widget_stack_picker_empty">Aucun widget ne tient dans cette taille.</string>
 <string name="widget_stack_picker_subtitle">Widgets qui tiennent dans cette pile</string>
 <string name="widget_reorder_stack">Réorganiser la pile</string>

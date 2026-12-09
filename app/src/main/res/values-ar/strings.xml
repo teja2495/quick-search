@@ -1359,6 +1359,9 @@
     <string name="widget_decrease_height">تقليل الارتفاع</string>
     <string name="widgets_panel_lock_layout">قفل التخطيط</string>
     <string name="widgets_panel_unlock_layout">إلغاء قفل التخطيط</string>
+    <string name="widgets_panel_reorder_pages">إعادة ترتيب الصفحات</string>
+    <string name="widgets_panel_reorder_pages_info">اسحب لإعادة الترتيب. تظهر الصفحة العلوية أولاً.</string>
+    <string name="widgets_panel_page_number">الصفحة %1$d</string>
     <string name="widgets_panel_page_zone_previous">الصفحة السابقة</string>
     <string name="widgets_panel_page_zone_next">الصفحة التالية</string>
     <string name="widgets_panel_page_zone_new">صفحة جديدة</string>
@@ -1368,6 +1371,7 @@
     <string name="widgets_picker_widget_count">%1$d من عناصر واجهة المستخدم</string>
     <string name="widgets_picker_widget_grid_size">%1$d × %2$d</string>
     <string name="widget_add_to_stack">إضافة إلى المجموعة</string>
+    <string name="widget_stack_widgets">تجميع الأدوات</string>
     <string name="widget_stack_picker_empty">لا توجد أدوات تناسب هذا الحجم.</string>
     <string name="widget_stack_picker_subtitle">الأدوات التي يمكن أن تتسع في هذه المجموعة</string>
     <string name="widget_reorder_stack">إعادة ترتيب المجموعة</string>

@@ -1298,6 +1298,9 @@
     <string name="widget_decrease_height">ఎత్తు తగ్గించండి</string>
     <string name="widgets_panel_lock_layout">లేఅవుట్‌ను లాక్ చేయండి</string>
     <string name="widgets_panel_unlock_layout">లేఅవుట్‌ను అన్‌లాక్ చేయండి</string>
+    <string name="widgets_panel_reorder_pages">పేజీల క్రమాన్ని మార్చండి</string>
+    <string name="widgets_panel_reorder_pages_info">క్రమం మార్చడానికి లాగండి. పైన ఉన్న పేజీ ముందుగా కనిపిస్తుంది.</string>
+    <string name="widgets_panel_page_number">పేజీ %1$d</string>
     <string name="widgets_panel_page_zone_previous">మునుపటి పేజీ</string>
     <string name="widgets_panel_page_zone_next">తదుపరి పేజీ</string>
     <string name="widgets_panel_page_zone_new">కొత్త పేజీ</string>
@@ -1307,6 +1310,7 @@
     <string name="widgets_picker_widget_count">%1$d విడ్జెట్‌లు</string>
     <string name="widgets_picker_widget_grid_size">%1$d x %2$d</string>
     <string name="widget_add_to_stack">స్టాక్‌కు జోడించండి</string>
+    <string name="widget_stack_widgets">విడ్జెట్‌లను స్టాక్ చేయండి</string>
     <string name="widget_stack_picker_empty">ఈ పరిమాణానికి సరిపోయే విడ్జెట్‌లు లేవు.</string>
     <string name="widget_stack_picker_subtitle">ఈ స్టాక్‌లో సరిపోయే విడ్జెట్‌లు</string>
     <string name="widget_reorder_stack">స్టాక్ క్రమాన్ని మార్చండి</string>

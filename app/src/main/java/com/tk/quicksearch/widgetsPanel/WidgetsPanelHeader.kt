@@ -8,13 +8,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -30,6 +30,9 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -39,6 +42,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
+import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
+import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.components.AppTonalButton
@@ -59,6 +64,8 @@ internal fun WidgetsPanelHeader(
     onLayoutLockChange: (Boolean) -> Unit,
     onAddWidget: () -> Unit,
     onExitEditMode: () -> Unit,
+    /** Shows Reorder Pages in the overflow menu; null with only one page. */
+    onReorderPages: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val foreground = homeTextColor()
@@ -75,7 +82,7 @@ internal fun WidgetsPanelHeader(
         label = "widgetsPanelHeaderVisibility",
     )
     Row(
-        // A fixed minimum height keeps the pages the same size when the lock button hides.
+        // A fixed minimum height keeps the pages the same size when the header actions change.
         modifier =
             modifier
                 .fillMaxWidth()
@@ -91,17 +98,15 @@ internal fun WidgetsPanelHeader(
             color = foreground,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
-        if (!inEditMode && layoutLocked != null) {
-            WidgetLayoutLockButton(
-                locked = layoutLocked,
-                actionColors = actionColors,
-                onCheckedChange = onLayoutLockChange,
-            )
-            Spacer(modifier = Modifier.width(DesignTokens.SpacingXSmall))
-        }
-        // Swap the add button for Done with a fade and springy scale instead of a hard cut.
+        val mode =
+            when {
+                inEditMode -> WidgetsPanelHeaderMode.Editing
+                layoutLocked == true -> WidgetsPanelHeaderMode.Locked
+                else -> WidgetsPanelHeaderMode.Unlocked
+            }
+        // Swap the actions with a fade and springy scale instead of a hard cut.
         AnimatedContent(
-            targetState = inEditMode,
+            targetState = mode,
             transitionSpec = {
                 (fadeIn(tween(HEADER_ACTION_FADE_MS, easing = AppMotion.EmphasizedDecelerateEasing)) +
                     scaleIn(initialScale = HEADER_ACTION_INITIAL_SCALE, animationSpec = AppMotion.fastSpatial()))
@@ -110,30 +115,99 @@ internal fun WidgetsPanelHeader(
             },
             contentAlignment = Alignment.CenterEnd,
             label = "widgetPanelHeaderAction",
-        ) { editing ->
-            if (editing) {
-                AppTonalButton(
-                    onClick = onExitEditMode,
-                    tone = AppButtonTone.Custom(foreground),
-                    icon = MaterialSymbols.Check,
-                ) {
-                    Text(text = stringResource(R.string.dialog_done))
-                }
-            } else {
-                AppIconButton(
-                    onClick = onAddWidget,
-                    tooltip = stringResource(R.string.common_action_add),
-                    style = AppIconButtonStyle.Tonal,
-                    enabled = layoutLocked == false,
-                    modifier = Modifier.size(DesignTokens.Spacing40),
-                    colors = actionColors,
-                ) {
-                    Icon(
-                        imageVector = MaterialSymbols.Add,
-                        contentDescription = stringResource(R.string.common_action_add),
-                        modifier = Modifier.size(DesignTokens.IconSize),
+        ) { headerMode ->
+            when (headerMode) {
+                WidgetsPanelHeaderMode.Editing ->
+                    AppTonalButton(
+                        onClick = onExitEditMode,
+                        tone = AppButtonTone.Custom(foreground),
+                        icon = MaterialSymbols.Check,
+                    ) {
+                        Text(text = stringResource(R.string.dialog_done))
+                    }
+                // A locked layout offers only the way back to editing it.
+                WidgetsPanelHeaderMode.Locked ->
+                    WidgetLayoutLockButton(
+                        locked = true,
+                        actionColors = actionColors,
+                        onCheckedChange = onLayoutLockChange,
                     )
-                }
+                WidgetsPanelHeaderMode.Unlocked ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+                    ) {
+                        AppIconButton(
+                            onClick = onAddWidget,
+                            tooltip = stringResource(R.string.common_action_add),
+                            style = AppIconButtonStyle.Tonal,
+                            enabled = layoutLocked == false,
+                            modifier = Modifier.size(DesignTokens.Spacing40),
+                            colors = actionColors,
+                        ) {
+                            Icon(
+                                imageVector = MaterialSymbols.Add,
+                                contentDescription = stringResource(R.string.common_action_add),
+                                modifier = Modifier.size(DesignTokens.IconSize),
+                            )
+                        }
+                        WidgetsPanelOverflowMenu(
+                            enabled = layoutLocked == false,
+                            actionColors = actionColors,
+                            onLockLayout = { onLayoutLockChange(true) },
+                            onReorderPages = onReorderPages,
+                        )
+                    }
+            }
+        }
+    }
+}
+
+private enum class WidgetsPanelHeaderMode { Editing, Locked, Unlocked }
+
+/** The header's overflow: Lock layout, and Reorder Pages when the panel has more than one page. */
+@Composable
+private fun WidgetsPanelOverflowMenu(
+    enabled: Boolean,
+    actionColors: IconButtonColors,
+    onLockLayout: () -> Unit,
+    onReorderPages: (() -> Unit)?,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val moreLabel = stringResource(R.string.settings_more_options_title)
+    Box {
+        AppIconButton(
+            onClick = { expanded = true },
+            tooltip = moreLabel,
+            style = AppIconButtonStyle.Tonal,
+            enabled = enabled,
+            modifier = Modifier.size(DesignTokens.Spacing40),
+            colors = actionColors,
+        ) {
+            Icon(
+                imageVector = MaterialSymbols.MoreVert,
+                contentDescription = moreLabel,
+                modifier = Modifier.size(DesignTokens.IconSize),
+            )
+        }
+        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            AppDropdownMenuItem(
+                text = stringResource(R.string.widgets_panel_lock_layout),
+                icon = MaterialSymbols.Lock,
+                onClick = {
+                    expanded = false
+                    onLockLayout()
+                },
+            )
+            onReorderPages?.let { onClick ->
+                AppDropdownMenuItem(
+                    text = stringResource(R.string.widgets_panel_reorder_pages),
+                    icon = MaterialSymbols.Reorder,
+                    onClick = {
+                        expanded = false
+                        onClick()
+                    },
+                )
             }
         }
     }
