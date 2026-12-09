@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.aiSearch.aiProviderDisplayName
-import com.tk.quicksearch.settings.shared.rememberTavilyKeyState
+import com.tk.quicksearch.settings.shared.rememberWebSearchKeyState
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -49,7 +49,7 @@ data class AiModelInlineState(
 @Composable
 internal fun AiModelInlineContent(state: AiModelInlineState) {
     LaunchedEffect(Unit) { state.onRefreshModels() }
-    val tavilyKeyState = rememberTavilyKeyState()
+    val webSearchKeyState = rememberWebSearchKeyState()
     val selectedModel = state.availableModels.firstOrNull { it.id == state.selectedModelId }
     val isLoadingModels = state.configuredProviderIds.any { it !in state.modelsByProvider }
     if (selectedModel == null && isLoadingModels) {
@@ -85,7 +85,7 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
             providerId = state.providerId,
             modelSupportsGrounding =
                 modelSupportsGrounding(state.selectedModelId, state.availableModels, state.providerId),
-            hasTavilyKey = tavilyKeyState.isPresent,
+            hasWebSearchKey = webSearchKeyState.isPresent,
         )
     if (!showThinking && !showWebSearch) return
     Row(

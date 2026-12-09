@@ -1568,13 +1568,14 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="home_flashlight_on">Zaklamp staat aan</string>
     <string name="home_wifi_sign_in">Aanmelden bij wifinetwerk</string>
     <string name="home_turn_off">Uitzetten</string>
-    <string name="settings_tavily_title">Tavily voor webzoeken</string>
-    <string name="settings_tavily_desc">Voeg een Tavily API-sleutel toe om webzoeken toe te voegen aan modellen die dit niet ondersteunen.</string>
     <string name="settings_tavily_mode_always">Altijd</string>
     <string name="settings_tavily_mode_when_unsupported">Als terugval</string>
     <string name="settings_tavily_mode_always_desc">Wordt bij elk model gebruikt voor zoeken op het web.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Wordt alleen gebruikt als het gekozen model niet op het web kan zoeken.</string>
-    <string name="tavily_search_failed_toast">Tavily-webzoekopdracht mislukt. Antwoord zonder webresultaten.</string>
+    <string name="settings_web_search_providers_desc">Stel een zoekprovider in om AI-modellen toegang tot internet te geven</string>
+    <string name="settings_web_search_provider_in_use">Gebruiken voor webzoeken</string>
+    <string name="settings_web_search_mode_title">Wanneer zoeken</string>
+    <string name="web_search_failed_toast">Zoeken op het web mislukt. Antwoord zonder webresultaten.</string>
     <string name="search_hint_reminders">Herinneringen zoeken…</string>
     <string name="search_hint_bookmarks">Bladwijzers zoeken…</string>
     <string name="search_section_reminders_toggle_desc">Zoeken in herinneringen in- of uitschakelen</string>

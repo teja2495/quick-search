@@ -522,8 +522,10 @@ abstract class BasePreferences(
         const val KEY_AI_SEARCH_LLM_PROVIDER = "direct_search_llm_provider"
         const val KEY_CUSTOM_LLM_PROVIDERS = "custom_llm_providers"
 
-        // Tavily web search preferences keys
+        // AI web search provider keys. The Tavily names predate Keenable and stay for compatibility.
         const val KEY_TAVILY_API_KEY = "tavily_api_key"
+        const val KEY_KEENABLE_API_KEY = "keenable_api_key"
+        const val KEY_WEB_SEARCH_PROVIDER = "web_search_provider"
         const val KEY_TAVILY_WEB_SEARCH_MODE = "tavily_web_search_mode"
 
         // Usage permission banner preferences keys

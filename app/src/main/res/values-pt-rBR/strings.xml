@@ -1513,13 +1513,14 @@
     <string name="home_flashlight_on">A lanterna está acesa</string>
     <string name="home_wifi_sign_in">Faça login na rede Wi-Fi</string>
     <string name="home_turn_off">Desativar</string>
-    <string name="settings_tavily_title">Tavily para pesquisa na web</string>
-    <string name="settings_tavily_desc">Adicione uma chave de API do Tavily para dar pesquisa na web aos modelos que não oferecem suporte.</string>
     <string name="settings_tavily_mode_always">Sempre</string>
     <string name="settings_tavily_mode_when_unsupported">Como alternativa</string>
     <string name="settings_tavily_mode_always_desc">Usado para pesquisa na web com todos os modelos.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usado apenas quando o modelo selecionado não consegue pesquisar na web.</string>
-    <string name="tavily_search_failed_toast">A pesquisa na web do Tavily falhou. Respondendo sem resultados da web.</string>
+    <string name="settings_web_search_providers_desc">Configure um provedor de pesquisa para dar aos modelos de IA acesso à internet</string>
+    <string name="settings_web_search_provider_in_use">Usar para pesquisa na web</string>
+    <string name="settings_web_search_mode_title">Quando pesquisar</string>
+    <string name="web_search_failed_toast">A pesquisa na web falhou. Respondendo sem resultados da web.</string>
     <string name="search_hint_reminders">Pesquisar lembretes…</string>
     <string name="search_hint_bookmarks">Buscar favoritos…</string>
     <string name="search_section_reminders_toggle_desc">Ativar ou desativar a pesquisa de lembretes</string>

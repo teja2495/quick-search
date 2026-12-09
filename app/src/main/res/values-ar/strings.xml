@@ -1596,13 +1596,14 @@
     <string name="home_flashlight_on">المصباح مُضاء</string>
     <string name="home_wifi_sign_in">سجّل الدخول إلى شبكة Wi-Fi</string>
     <string name="home_turn_off">إيقاف</string>
-    <string name="settings_tavily_title">Tavily للبحث على الويب</string>
-    <string name="settings_tavily_desc">أضف مفتاح Tavily API لإضافة دعم البحث على الويب للنماذج التي لا تدعمه.</string>
     <string name="settings_tavily_mode_always">دائمًا</string>
     <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
     <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">يُستخدم فقط عندما لا يستطيع النموذج المحدد البحث على الويب.</string>
-    <string name="tavily_search_failed_toast">فشل البحث على الويب عبر Tavily. تتم الإجابة بدون نتائج الويب.</string>
+    <string name="settings_web_search_providers_desc">أعدّ مزوّد بحث لنماذج الذكاء الاصطناعي لمنحها إمكانية الوصول إلى الإنترنت</string>
+    <string name="settings_web_search_provider_in_use">الاستخدام للبحث على الويب</string>
+    <string name="settings_web_search_mode_title">متى يتم البحث</string>
+    <string name="web_search_failed_toast">فشل البحث على الويب. ستتم الإجابة بدون نتائج الويب.</string>
     <string name="search_hint_reminders">البحث في التذكيرات…</string>
     <string name="search_hint_bookmarks">البحث في الإشارات المرجعية…</string>
     <string name="search_section_reminders_toggle_desc">تشغيل البحث في التذكيرات أو إيقافه</string>

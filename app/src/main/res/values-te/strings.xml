@@ -1513,13 +1513,14 @@
     <string name="home_flashlight_on">ఫ్లాష్‌లైట్ ఆన్‌లో ఉంది</string>
     <string name="home_wifi_sign_in">Wi-Fi నెట్‌వర్క్‌కు సైన్ ఇన్ చేయండి</string>
     <string name="home_turn_off">ఆఫ్ చేయండి</string>
-    <string name="settings_tavily_title">వెబ్ సెర్చ్ కోసం Tavily</string>
-    <string name="settings_tavily_desc">వెబ్ సెర్చ్‌కు మద్దతు లేని మోడల్‌లకు వెబ్ సెర్చ్ జోడించడానికి Tavily API కీని జోడించండి.</string>
     <string name="settings_tavily_mode_always">ఎల్లప్పుడూ</string>
     <string name="settings_tavily_mode_when_unsupported">బ్యాకప్‌గా</string>
     <string name="settings_tavily_mode_always_desc">ప్రతి మోడల్‌తో వెబ్ సెర్చ్ కోసం ఉపయోగించబడుతుంది.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">ఎంచుకున్న మోడల్ వెబ్ సెర్చ్ చేయలేనప్పుడు మాత్రమే ఉపయోగించబడుతుంది.</string>
-    <string name="tavily_search_failed_toast">Tavily వెబ్ సెర్చ్ విఫలమైంది. వెబ్ ఫలితాలు లేకుండా సమాధానం ఇస్తోంది.</string>
+    <string name="settings_web_search_providers_desc">AI మోడల్‌లకు ఇంటర్నెట్ యాక్సెస్ ఇవ్వడానికి శోధన ప్రదాతను సెటప్ చేయండి</string>
+    <string name="settings_web_search_provider_in_use">వెబ్ శోధన కోసం ఉపయోగించు</string>
+    <string name="settings_web_search_mode_title">ఎప్పుడు శోధించాలి</string>
+    <string name="web_search_failed_toast">వెబ్ శోధన విఫలమైంది. వెబ్ ఫలితాలు లేకుండా సమాధానం ఇస్తోంది.</string>
     <string name="search_hint_reminders">రిమైండర్‌లను వెతకండి…</string>
     <string name="search_hint_bookmarks">బుక్‌మార్క్‌లను వెతకండి…</string>
     <string name="search_section_reminders_toggle_desc">రిమైండర్‌ల శోధనను ఆన్ లేదా ఆఫ్ చేయండి</string>

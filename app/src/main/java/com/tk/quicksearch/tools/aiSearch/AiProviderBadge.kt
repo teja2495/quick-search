@@ -57,6 +57,19 @@ fun AiProviderBadge(providerId: AiSearchLlmProviderId) {
     }
 }
 
+/** A web search provider's logo in the same 40dp badge as [AiProviderBadge]. */
+@Composable
+fun WebSearchProviderBadge(providerId: WebSearchProviderId) {
+    val isDarkSurface = MaterialTheme.colorScheme.onSurface.luminance() > 0.5f
+    TonalIconBadgeContainer(size = AiProviderBadgeSize) {
+        Image(
+            painter = painterResource(if (isDarkSurface) providerId.logoOnDark else providerId.logo),
+            contentDescription = null,
+            modifier = Modifier.size(AiProviderBadgeLogoSize),
+        )
+    }
+}
+
 /** Short provider name, such as the one shown under a selected model. */
 @Composable
 fun aiProviderDisplayName(providerId: AiSearchLlmProviderId): String =

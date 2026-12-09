@@ -86,12 +86,11 @@ internal fun CoroutineScope.launchMultiModelAiSearch(
         )
     }
 
-    // Models without their own web search share one Tavily lookup instead of one each.
-    val sharedTavilySearch: Deferred<Result<List<TavilySearchResult>>>? =
-        withContext(Dispatchers.IO) { userPreferences.getTavilyApiKey() }
-            ?.takeIf { it.isNotBlank() }
-            ?.let { key -> async(start = CoroutineStart.LAZY) { TavilyClient(key).search(query) } }
-    var tavilyFailureShown = false
+    // Models without their own web search share one provider lookup instead of one each.
+    val sharedWebSearch: Deferred<Result<List<WebSearchResult>>>? =
+        withContext(Dispatchers.IO) { userPreferences.getActiveWebSearchCredentials() }
+            ?.let { credentials -> async(start = CoroutineStart.LAZY) { searchWeb(credentials, query) } }
+    var webSearchFailureShown = false
 
     coroutineScope {
         selections.forEachIndexed { index, selection ->
@@ -104,11 +103,11 @@ internal fun CoroutineScope.launchMultiModelAiSearch(
                         userPreferences = userPreferences,
                         query = query,
                         selection = selection,
-                        tavilySearch = sharedTavilySearch?.let { deferred -> { deferred.await() } },
-                        onTavilyFailure = {
-                            if (!tavilyFailureShown) {
-                                tavilyFailureShown = true
-                                showToast(R.string.tavily_search_failed_toast)
+                        sharedWebSearch = sharedWebSearch?.let { deferred -> { deferred.await() } },
+                        onWebSearchFailure = {
+                            if (!webSearchFailureShown) {
+                                webSearchFailureShown = true
+                                showToast(R.string.web_search_failed_toast)
                             }
                         },
                     )
@@ -143,7 +142,7 @@ internal fun CoroutineScope.launchMultiModelAiSearch(
     }
     // Unused when every model searches the web itself; a lazy child never started would keep
     // this job from completing.
-    sharedTavilySearch?.cancel()
+    sharedWebSearch?.cancel()
 }
 
 private const val LOG_TAG = "MultiModelAiSearch"
@@ -155,8 +154,8 @@ private suspend fun fetchModelAnswer(
     userPreferences: UserAppPreferences,
     query: String,
     selection: LlmModelSelection,
-    tavilySearch: (suspend () -> Result<List<TavilySearchResult>>)?,
-    onTavilyFailure: () -> Unit,
+    sharedWebSearch: (suspend () -> Result<List<WebSearchResult>>)?,
+    onWebSearchFailure: () -> Unit,
 ): Result<String> {
     val providerId = selection.providerId
     val modelId = selection.modelId
@@ -184,8 +183,8 @@ private suspend fun fetchModelAnswer(
             nativeSearchSupported =
                 providerSupportsNativeSearch(providerId) && modelSupportsGrounding(modelId, models, providerId),
             nativeSearchRequested = settings.groundingEnabled,
-            onTavilyFailure = onTavilyFailure,
-            tavilySearch = tavilySearch,
+            onWebSearchFailure = onWebSearchFailure,
+            sharedWebSearch = sharedWebSearch,
         )
     val useSystemInstruction = model?.supportsSystemInstructions != false
     return settings.provider

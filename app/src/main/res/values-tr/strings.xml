@@ -1512,13 +1512,14 @@
     <string name="home_flashlight_on">El feneri açık</string>
     <string name="home_wifi_sign_in">Wi-Fi ağında oturum açın</string>
     <string name="home_turn_off">Kapat</string>
-    <string name="settings_tavily_title">Web Araması için Tavily</string>
-    <string name="settings_tavily_desc">Web aramasını desteklemeyen modellere web araması eklemek için Tavily API anahtarı ekleyin.</string>
     <string name="settings_tavily_mode_always">Her zaman</string>
     <string name="settings_tavily_mode_when_unsupported">Yedek olarak</string>
     <string name="settings_tavily_mode_always_desc">Her modelde web araması için kullanılır.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Yalnızca seçili model web’de arama yapamadığında kullanılır.</string>
-    <string name="tavily_search_failed_toast">Tavily web araması başarısız oldu. Web sonuçları olmadan yanıtlanıyor.</string>
+    <string name="settings_web_search_providers_desc">Yapay zeka modellerine internet erişimi vermek için bir arama sağlayıcısı ayarlayın</string>
+    <string name="settings_web_search_provider_in_use">Web araması için kullan</string>
+    <string name="settings_web_search_mode_title">Ne zaman aranacak</string>
+    <string name="web_search_failed_toast">Web araması başarısız oldu. Web sonuçları olmadan yanıtlanıyor.</string>
     <string name="search_hint_reminders">Hatırlatıcılarda ara…</string>
     <string name="search_hint_bookmarks">Yer işaretlerinde ara…</string>
     <string name="search_section_reminders_toggle_desc">Hatırlatıcı aramasını aç veya kapat</string>

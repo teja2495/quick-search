@@ -32,8 +32,8 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 
-/** Whether a Tavily key is stored, with `Unknown` while the encrypted read is still in flight. */
-enum class TavilyKeyState {
+/** Whether a web search provider key is stored, with `Unknown` while the encrypted read is still in flight. */
+enum class WebSearchKeyState {
     Unknown,
     Present,
     Absent,
@@ -44,17 +44,17 @@ enum class TavilyKeyState {
 }
 
 /**
- * Reads the stored Tavily key off the main thread. Stays [TavilyKeyState.Unknown] until the read
+ * Reads the stored web search keys off the main thread. Stays [WebSearchKeyState.Unknown] until the read
  * lands, so callers can avoid acting on a key that is merely not loaded yet.
  */
 @Composable
-fun rememberTavilyKeyState(): TavilyKeyState {
+fun rememberWebSearchKeyState(): WebSearchKeyState {
     val context = LocalContext.current
     val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
-    var state by remember(preferences) { mutableStateOf(TavilyKeyState.Unknown) }
+    var state by remember(preferences) { mutableStateOf(WebSearchKeyState.Unknown) }
     LaunchedEffect(preferences) {
-        val hasKey = withContext(Dispatchers.IO) { !preferences.getTavilyApiKey().isNullOrBlank() }
-        state = if (hasKey) TavilyKeyState.Present else TavilyKeyState.Absent
+        val hasKey = withContext(Dispatchers.IO) { preferences.getActiveWebSearchCredentials() != null }
+        state = if (hasKey) WebSearchKeyState.Present else WebSearchKeyState.Absent
     }
     return state
 }
@@ -81,7 +81,7 @@ fun ModelFeatureSettingsCard(
     showThinkingCheckbox: Boolean = true,
     showGroundingCheckbox: Boolean = true,
     groundingCheckboxEnabled: Boolean = true,
-    tavilyKeyState: TavilyKeyState = rememberTavilyKeyState(),
+    webSearchKeyState: WebSearchKeyState = rememberWebSearchKeyState(),
     isLoading: Boolean = false,
 ) {
     var showModelDialog by remember { mutableStateOf(false) }
@@ -107,7 +107,7 @@ fun ModelFeatureSettingsCard(
             providerId = selectedProviderId,
             modelSupportsGrounding =
                 modelSupportsGrounding(selectedModelId, availableModels, selectedProviderId),
-            hasTavilyKey = tavilyKeyState.isPresent,
+            hasWebSearchKey = webSearchKeyState.isPresent,
         )
 
     val showFeatures = !isLoadingModels && selectedModel != null

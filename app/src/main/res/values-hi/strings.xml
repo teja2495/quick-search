@@ -1513,13 +1513,14 @@
     <string name="home_flashlight_on">फ़्लैशलाइट चालू है</string>
     <string name="home_wifi_sign_in">Wi-Fi नेटवर्क में साइन इन करें</string>
     <string name="home_turn_off">बंद करें</string>
-    <string name="settings_tavily_title">वेब सर्च के लिए Tavily</string>
-    <string name="settings_tavily_desc">जो मॉडल वेब सर्च सपोर्ट नहीं करते, उनमें वेब सर्च जोड़ने के लिए Tavily API कुंजी जोड़ें।</string>
     <string name="settings_tavily_mode_always">हमेशा</string>
     <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
     <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
     <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
-    <string name="tavily_search_failed_toast">Tavily वेब सर्च विफल रहा। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
+    <string name="settings_web_search_providers_desc">AI मॉडल को इंटरनेट तक पहुंच देने के लिए खोज प्रदाता सेट करें</string>
+    <string name="settings_web_search_provider_in_use">वेब खोज के लिए उपयोग करें</string>
+    <string name="settings_web_search_mode_title">कब खोजें</string>
+    <string name="web_search_failed_toast">वेब खोज विफल रही। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
     <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
     <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>
     <string name="search_section_reminders_toggle_desc">रिमाइंडर खोज चालू या बंद करें</string>

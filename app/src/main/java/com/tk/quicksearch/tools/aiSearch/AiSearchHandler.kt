@@ -473,7 +473,7 @@ class AiSearchHandler(
                                 providerSupportsNativeSearch(activeProviderId) &&
                                     selectedModel?.supportsGrounding != false,
                             nativeSearchRequested = groundingEnabled,
-                            onTavilyFailure = { showToastCallback(R.string.tavily_search_failed_toast) },
+                            onWebSearchFailure = { showToastCallback(R.string.web_search_failed_toast) },
                         )
                     }
                 val result =
@@ -653,7 +653,7 @@ class AiSearchHandler(
                         prompt = trimmedQuery,
                         nativeSearchSupported = providerSupportsNativeSearch(providerId) && supportsGrounding,
                         nativeSearchRequested = groundingEnabled,
-                        onTavilyFailure = { showToastCallback(R.string.tavily_search_failed_toast) },
+                        onWebSearchFailure = { showToastCallback(R.string.web_search_failed_toast) },
                     )
                 val result =
                     provider.fetchAnswer(

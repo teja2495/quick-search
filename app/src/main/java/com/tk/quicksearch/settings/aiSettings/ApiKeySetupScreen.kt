@@ -1,7 +1,6 @@
 package com.tk.quicksearch.settings.aiSettings
 
 import androidx.compose.ui.semantics.Role
-import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -40,13 +39,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
-import com.tk.quicksearch.shared.ui.components.ChoiceOption
-import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
-import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
@@ -57,17 +51,14 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.readText
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
 import com.tk.quicksearch.settings.searchEngineSettings.dialogs.ExpandScrollDelayMillis
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 
 /**
  * API key setup as Material 3 tiles: one group with a tile per provider (built-in, then custom)
- * ending in Add Custom Provider, then a Tavily group for web search.
+ * ending in Add Custom Provider, then a web search group with a tile per web search provider.
  */
 @Composable
 fun ApiKeySetupScreen(
@@ -140,88 +131,9 @@ fun ApiKeySetupScreen(
             )
         }
 
-        TavilyWebSearchSection()
+        WebSearchProvidersSection()
     }
 }
-
-@Composable
-private fun TavilyWebSearchSection() {
-    val context = LocalContext.current
-    val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
-    val coroutineScope = rememberCoroutineScope()
-    var apiKeyLast4 by remember { mutableStateOf<String?>(null) }
-    var mode by remember { mutableStateOf(TavilyWebSearchMode.DEFAULT) }
-    var isSaving by remember { mutableStateOf(false) }
-
-    LaunchedEffect(preferences) {
-        val (key, savedMode) =
-            withContext(Dispatchers.IO) {
-                preferences.getTavilyApiKey() to preferences.getTavilyWebSearchMode()
-            }
-        apiKeyLast4 = key?.trim()?.takeLast(4)
-        mode = savedMode
-    }
-
-    fun saveApiKey(key: String?) {
-        coroutineScope.launch {
-            isSaving = true
-            withContext(Dispatchers.IO) { preferences.setTavilyApiKey(key) }
-            apiKeyLast4 = key?.trim()?.takeIf { it.isNotEmpty() }?.takeLast(4)
-            isSaving = false
-        }
-    }
-
-    val hasSavedKey = apiKeyLast4 != null
-    SegmentedGroup {
-        AnimatedSegmentedTiles {
-            item { index, count ->
-                ApiKeyTile(
-                    title = stringResource(R.string.settings_tavily_title),
-                    description = stringResource(R.string.settings_tavily_desc),
-                    leading = { TonalIconBadge(icon = MaterialSymbols.Public) },
-                    savedLast4 = apiKeyLast4,
-                    isSaving = isSaving,
-                    onSave = ::saveApiKey,
-                    onDelete = { saveApiKey(null) },
-                    index = index,
-                    count = count,
-                )
-            }
-            tile(visible = hasSavedKey) {
-                SegmentedTileContent {
-                    ConnectedChoiceGroup(
-                        options =
-                            TavilyWebSearchMode.entries.map { option ->
-                                ChoiceOption(option, stringResource(option.labelResId()))
-                            },
-                        selected = mode,
-                        onSelect = { selected ->
-                            if (selected != mode) {
-                                mode = selected
-                                coroutineScope.launch(Dispatchers.IO) {
-                                    preferences.setTavilyWebSearchMode(selected)
-                                }
-                                AppMessages.show(context, selected.descriptionResId())
-                            }
-                        },
-                    )
-                }
-            }
-        }
-    }
-}
-
-private fun TavilyWebSearchMode.labelResId(): Int =
-    when (this) {
-        TavilyWebSearchMode.ALWAYS -> R.string.settings_tavily_mode_always
-        TavilyWebSearchMode.WHEN_MODEL_UNSUPPORTED -> R.string.settings_tavily_mode_when_unsupported
-    }
-
-private fun TavilyWebSearchMode.descriptionResId(): Int =
-    when (this) {
-        TavilyWebSearchMode.ALWAYS -> R.string.settings_tavily_mode_always_desc
-        TavilyWebSearchMode.WHEN_MODEL_UNSUPPORTED -> R.string.settings_tavily_mode_when_unsupported_desc
-    }
 
 /**
  * The last provider tile: tapping its header expands fields for an OpenAI-compatible base URL and

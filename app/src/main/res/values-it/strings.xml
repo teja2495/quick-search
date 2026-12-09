@@ -1512,13 +1512,14 @@
     <string name="home_flashlight_on">La torcia è accesa</string>
     <string name="home_wifi_sign_in">Accedi alla rete Wi-Fi</string>
     <string name="home_turn_off">Disattiva</string>
-    <string name="settings_tavily_title">Tavily per la ricerca web</string>
-    <string name="settings_tavily_desc">Aggiungi una chiave API Tavily per abilitare la ricerca web nei modelli che non la supportano.</string>
     <string name="settings_tavily_mode_always">Sempre</string>
     <string name="settings_tavily_mode_when_unsupported">Come riserva</string>
     <string name="settings_tavily_mode_always_desc">Usato per la ricerca web con tutti i modelli.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Usato solo quando il modello selezionato non può cercare sul web.</string>
-    <string name="tavily_search_failed_toast">Ricerca web Tavily non riuscita. Risposta senza risultati web.</string>
+    <string name="settings_web_search_providers_desc">Configura un provider di ricerca per dare ai modelli di IA l’accesso a internet</string>
+    <string name="settings_web_search_provider_in_use">Usa per la ricerca web</string>
+    <string name="settings_web_search_mode_title">Quando cercare</string>
+    <string name="web_search_failed_toast">Ricerca web non riuscita. Risposta senza risultati web.</string>
     <string name="search_hint_reminders">Cerca promemoria…</string>
     <string name="search_hint_bookmarks">Cerca segnalibri…</string>
     <string name="search_section_reminders_toggle_desc">Attiva o disattiva la ricerca dei promemoria</string>

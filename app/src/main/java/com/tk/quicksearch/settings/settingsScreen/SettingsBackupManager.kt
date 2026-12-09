@@ -21,6 +21,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
 import java.io.File
@@ -141,8 +142,6 @@ object SettingsBackupManager {
     private const val FIELD_EXPORTED_AT_EPOCH_MS = "exportedAtEpochMs"
     private const val FIELD_PREFERENCES = "preferences"
     private const val FIELD_LLM_API_KEYS = "llmApiKeys"
-    // Stored inside FIELD_LLM_API_KEYS alongside the LLM provider keys.
-    private const val TAVILY_API_KEY_FIELD = "tavily"
     private const val FIELD_LLM_PERSONAL_CONTEXTS = "llmPersonalContexts"
     private const val FIELD_CUSTOM_LLM_PROVIDERS = "customLlmProviders"
     private const val FIELD_SELECTED_EXPORT_ITEMS = "selectedExportItems"
@@ -578,8 +577,11 @@ object SettingsBackupManager {
                     userPreferences.setLlmApiKey(providerId, it)
                 }
             }
-            keys.optString(TAVILY_API_KEY_FIELD, "").takeIf { it.isNotBlank() }?.let {
-                userPreferences.setTavilyApiKey(it)
+            // Web search keys sit alongside the LLM keys, named by WebSearchProviderId.storageValue.
+            WebSearchProviderId.entries.forEach { providerId ->
+                keys.optString(providerId.storageValue, "").takeIf { it.isNotBlank() }?.let {
+                    userPreferences.setWebSearchApiKey(providerId, it)
+                }
             }
         }
         root.optJSONObject(FIELD_LLM_PERSONAL_CONTEXTS)?.let { contexts ->
@@ -606,8 +608,10 @@ object SettingsBackupManager {
                     put(providerId.storageValue, it)
                 }
             }
-            userPreferences.getTavilyApiKey()?.takeIf { it.isNotBlank() }?.let {
-                put(TAVILY_API_KEY_FIELD, it)
+            WebSearchProviderId.entries.forEach { providerId ->
+                userPreferences.getWebSearchApiKey(providerId)?.takeIf { it.isNotBlank() }?.let {
+                    put(providerId.storageValue, it)
+                }
             }
         }
 

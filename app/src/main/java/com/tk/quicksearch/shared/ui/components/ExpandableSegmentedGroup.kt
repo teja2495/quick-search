@@ -59,8 +59,8 @@ import com.tk.quicksearch.shared.util.hapticToggle
  * tile under the header and [remainingTiles] (each a [SegmentedTile], indexed from 1 of
  * [tileCount]) follow. The first tile's bottom corners morph between the inner and outer radius.
  * Pass a null [firstTileContent] for a header-only first tile. [icon] shows a leading
- * [TonalIconBadge] before the title and [description] (up to two lines summarizing what the card
- * holds) under it, both only while collapsed.
+ * [TonalIconBadge] before the title and [description] (summarizing what the card holds, cut at
+ * [descriptionMaxLines]) under it, both only while collapsed.
  *
  * Inside an [ExpandableCardStack], a collapsed card joins its collapsed neighbours as one
  * connected list (small corners and gap between them); expanding it detaches it with large
@@ -78,6 +78,7 @@ fun ExpandableSegmentedGroup(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     description: String? = null,
+    descriptionMaxLines: Int = 2,
     enabled: Boolean = true,
     onDisabledClick: () -> Unit = {},
     firstTileContent: (@Composable ColumnScope.() -> Unit)?,
@@ -127,6 +128,7 @@ fun ExpandableSegmentedGroup(
                     title = title,
                     icon = icon,
                     description = description,
+                    descriptionMaxLines = descriptionMaxLines,
                     expanded = expanded,
                     enabled = enabled,
                     interactionSource = interactionSource,
@@ -173,6 +175,7 @@ private fun ExpandableGroupHeader(
     title: String,
     icon: ImageVector?,
     description: String?,
+    descriptionMaxLines: Int,
     expanded: Boolean,
     enabled: Boolean,
     interactionSource: MutableInteractionSource,
@@ -236,7 +239,7 @@ private fun ExpandableGroupHeader(
                         text = description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = descriptionMaxLines,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

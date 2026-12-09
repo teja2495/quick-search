@@ -17,7 +17,9 @@ import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
 import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
-import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
+import com.tk.quicksearch.tools.aiSearch.WebSearchCredentials
+import com.tk.quicksearch.tools.aiSearch.WebSearchMode
+import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore(context) {
@@ -216,13 +218,23 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
                     .apply()
         }
 
-    fun getTavilyApiKey(): String? = tavilyPreferences.getApiKey()
+    fun getWebSearchApiKey(providerId: WebSearchProviderId): String? = webSearchPreferences.getApiKey(providerId)
 
-    fun setTavilyApiKey(key: String?) = tavilyPreferences.setApiKey(key)
+    fun setWebSearchApiKey(
+        providerId: WebSearchProviderId,
+        key: String?,
+    ) = webSearchPreferences.setApiKey(providerId, key)
 
-    fun getTavilyWebSearchMode(): TavilyWebSearchMode = tavilyPreferences.getWebSearchMode()
+    fun getSelectedWebSearchProvider(): WebSearchProviderId? = webSearchPreferences.getSelectedProvider()
 
-    fun setTavilyWebSearchMode(mode: TavilyWebSearchMode) = tavilyPreferences.setWebSearchMode(mode)
+    fun setSelectedWebSearchProvider(providerId: WebSearchProviderId) = webSearchPreferences.setSelectedProvider(providerId)
+
+    /** The web search provider AI search uses and its key, or null when none has a key. */
+    fun getActiveWebSearchCredentials(): WebSearchCredentials? = webSearchPreferences.getActiveCredentials()
+
+    fun getWebSearchMode(): WebSearchMode = webSearchPreferences.getWebSearchMode()
+
+    fun setWebSearchMode(mode: WebSearchMode) = webSearchPreferences.setWebSearchMode(mode)
 
     fun getLlmApiKeyLast4ByProvider(): Map<AiSearchLlmProviderId, String> =
         getConfiguredLlmProviderIds().mapNotNull { providerId ->

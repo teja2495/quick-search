@@ -25,7 +25,7 @@ enum class OpenCodeApiFormat(
 
 /** Shared OpenCode Zen / Go model configuration defaults. */
 object OpenCodeModelCatalog {
-    // Kept on even though OpenCode has no native search so adding Tavily immediately enables the
+    // Kept on even though OpenCode has no native search so adding a web search key immediately enables the
     // already-selected Web Search preference.
     const val DEFAULT_GROUNDING_ENABLED = true
 

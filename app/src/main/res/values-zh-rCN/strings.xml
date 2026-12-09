@@ -1498,13 +1498,14 @@
     <string name="home_flashlight_on">手电筒已开启</string>
     <string name="home_wifi_sign_in">登录 WLAN 网络</string>
     <string name="home_turn_off">关闭</string>
-    <string name="settings_tavily_title">用于网页搜索的 Tavily</string>
-    <string name="settings_tavily_desc">添加 Tavily API 密钥，为不支持网页搜索的模型添加网页搜索功能。</string>
     <string name="settings_tavily_mode_always">始终</string>
     <string name="settings_tavily_mode_when_unsupported">作为备用</string>
     <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
     <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
-    <string name="tavily_search_failed_toast">Tavily 网页搜索失败，将在没有网页结果的情况下回答。</string>
+    <string name="settings_web_search_providers_desc">设置搜索服务商，让 AI 模型能够访问互联网</string>
+    <string name="settings_web_search_provider_in_use">用于网页搜索</string>
+    <string name="settings_web_search_mode_title">何时搜索</string>
+    <string name="web_search_failed_toast">网页搜索失败。将在没有网页结果的情况下回答。</string>
     <string name="search_hint_reminders">搜索提醒…</string>
     <string name="search_hint_bookmarks">搜索书签…</string>
     <string name="search_section_reminders_toggle_desc">开启或关闭提醒搜索</string>

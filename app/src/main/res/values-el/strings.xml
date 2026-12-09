@@ -1513,13 +1513,14 @@
     <string name="home_flashlight_on">Ο φακός είναι αναμμένος</string>
     <string name="home_wifi_sign_in">Συνδεθείτε στο δίκτυο Wi-Fi</string>
     <string name="home_turn_off">Απενεργοποίηση</string>
-    <string name="settings_tavily_title">Tavily για αναζήτηση ιστού</string>
-    <string name="settings_tavily_desc">Προσθέστε κλειδί API του Tavily για υποστήριξη αναζήτησης ιστού σε μοντέλα που δεν την υποστηρίζουν.</string>
     <string name="settings_tavily_mode_always">Πάντα</string>
     <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
     <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
-    <string name="tavily_search_failed_toast">Η αναζήτηση ιστού Tavily απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
+    <string name="settings_web_search_providers_desc">Ρυθμίστε πάροχο αναζήτησης για τα μοντέλα AI ώστε να έχουν πρόσβαση στο διαδίκτυο</string>
+    <string name="settings_web_search_provider_in_use">Χρήση για αναζήτηση στον ιστό</string>
+    <string name="settings_web_search_mode_title">Πότε γίνεται αναζήτηση</string>
+    <string name="web_search_failed_toast">Η αναζήτηση στον ιστό απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
     <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
     <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>
     <string name="search_section_reminders_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης υπενθυμίσεων</string>

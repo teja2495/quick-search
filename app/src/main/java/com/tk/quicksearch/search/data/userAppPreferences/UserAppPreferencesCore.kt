@@ -23,7 +23,6 @@ import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInpu
 import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.aiSearch.TavilyWebSearchMode
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 internal const val AI_STARTUP_PREFS_NAME = "ai_startup_state"
@@ -58,7 +57,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
     protected val searchEnginePreferences by lazy { SearchEnginePreferences(context) }
     protected val aliasPreferences by lazy { AliasPreferences(context) }
     protected val customLlmProviderPreferences by lazy { CustomLlmProviderPreferences(context) }
-    protected val tavilyPreferences by lazy { TavilyPreferences(context) }
+    protected val webSearchPreferences by lazy { WebSearchPreferences(context) }
     protected val llmPreferences by lazy { LlmPreferences(context) }
     val uiPreferences by lazy { UiPreferences(context) }
     protected val amazonPreferences by lazy { AmazonPreferences(context) }

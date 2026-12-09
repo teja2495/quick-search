@@ -5,7 +5,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Prompt and native-search flag for one request after the Tavily setting is applied. */
+/** Prompt and native-search flag for one request after the web search setting is applied. */
 data class PreparedWebSearch(
     val prompt: String,
     val useNativeSearch: Boolean,
@@ -32,9 +32,9 @@ fun isThinkingRequestSupported(providerId: AiSearchLlmProviderId): Boolean =
 fun isWebSearchAvailable(
     providerId: AiSearchLlmProviderId,
     modelSupportsGrounding: Boolean,
-    hasTavilyKey: Boolean,
+    hasWebSearchKey: Boolean,
 ): Boolean =
-    hasTavilyKey ||
+    hasWebSearchKey ||
         (providerSupportsNativeSearch(providerId) && modelSupportsGrounding)
 
 /** Whether [modelId] can ground answers itself, including when no live catalog entry is available. */
@@ -49,11 +49,11 @@ fun modelSupportsGrounding(
             ?: false)
 
 /**
- * Applies the Tavily web search setting to one request. If Tavily fails, the prompt is sent
- * unchanged and the model's own web search is used when it is available and turned on.
+ * Applies the web search setting to one request. If the web search provider fails, the prompt is
+ * sent unchanged and the model's own web search is used when it is available and turned on.
  *
- * @param onTavilyFailure invoked when the Tavily call fails, so callers can surface a toast.
- * @param tavilySearch runs the Tavily lookup; requests for the same question can share one.
+ * @param onWebSearchFailure invoked when the provider call fails, so callers can surface a toast.
+ * @param sharedWebSearch runs the provider lookup; requests for the same question can share one.
  */
 suspend fun prepareWebSearch(
     userPreferences: UserAppPreferences,
@@ -61,34 +61,34 @@ suspend fun prepareWebSearch(
     prompt: String,
     nativeSearchSupported: Boolean,
     nativeSearchRequested: Boolean,
-    onTavilyFailure: () -> Unit = {},
-    tavilySearch: (suspend () -> Result<List<TavilySearchResult>>)? = null,
+    onWebSearchFailure: () -> Unit = {},
+    sharedWebSearch: (suspend () -> Result<List<WebSearchResult>>)? = null,
 ): PreparedWebSearch {
-    val (mode, tavilyApiKey) =
+    val (mode, credentials) =
         withContext(Dispatchers.IO) {
-            userPreferences.getTavilyWebSearchMode() to userPreferences.getTavilyApiKey()
+            userPreferences.getWebSearchMode() to userPreferences.getActiveWebSearchCredentials()
         }
     val plan =
         resolveWebSearchPlan(
             mode = mode,
-            hasTavilyKey = !tavilyApiKey.isNullOrBlank(),
+            hasWebSearchKey = credentials != null,
             nativeSearchSupported = nativeSearchSupported,
             nativeSearchRequested = nativeSearchRequested,
         )
-    if (!plan.useTavily || tavilyApiKey == null) {
+    if (!plan.useWebSearchProvider || credentials == null) {
         return PreparedWebSearch(prompt = prompt, useNativeSearch = plan.useNativeSearch)
     }
-    return (tavilySearch?.invoke() ?: TavilyClient(tavilyApiKey).search(searchQuery))
+    return (sharedWebSearch?.invoke() ?: searchWeb(credentials, searchQuery))
         .fold(
             onSuccess = { results ->
                 PreparedWebSearch(
-                    prompt = TavilyClient.buildPromptWithResults(prompt, results),
+                    prompt = buildPromptWithWebResults(prompt, results),
                     useNativeSearch = false,
                 )
             },
             onFailure = { error ->
                 if (error is CancellationException) throw error
-                onTavilyFailure()
+                onWebSearchFailure()
                 PreparedWebSearch(
                     prompt = prompt,
                     useNativeSearch = nativeSearchSupported && nativeSearchRequested,

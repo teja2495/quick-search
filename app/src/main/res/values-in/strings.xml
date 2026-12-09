@@ -1507,13 +1507,14 @@
     <string name="home_flashlight_on">Senter menyala</string>
     <string name="home_wifi_sign_in">Masuk ke jaringan Wi-Fi</string>
     <string name="home_turn_off">Nonaktifkan</string>
-    <string name="settings_tavily_title">Tavily untuk Penelusuran Web</string>
-    <string name="settings_tavily_desc">Tambahkan kunci API Tavily untuk menambahkan penelusuran web pada model yang tidak mendukungnya.</string>
     <string name="settings_tavily_mode_always">Selalu</string>
     <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
     <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Hanya digunakan jika model yang dipilih tidak dapat menelusuri web.</string>
-    <string name="tavily_search_failed_toast">Penelusuran web Tavily gagal. Menjawab tanpa hasil web.</string>
+    <string name="settings_web_search_providers_desc">Siapkan penyedia penelusuran agar model AI dapat mengakses internet</string>
+    <string name="settings_web_search_provider_in_use">Gunakan untuk penelusuran web</string>
+    <string name="settings_web_search_mode_title">Kapan menelusuri</string>
+    <string name="web_search_failed_toast">Penelusuran web gagal. Menjawab tanpa hasil web.</string>
     <string name="search_hint_reminders">Cari pengingat…</string>
     <string name="search_hint_bookmarks">Cari bookmark…</string>
     <string name="search_section_reminders_toggle_desc">Aktifkan atau nonaktifkan pencarian pengingat</string>

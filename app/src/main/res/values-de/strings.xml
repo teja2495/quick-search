@@ -1513,13 +1513,14 @@
     <string name="home_flashlight_on">Taschenlampe ist an</string>
     <string name="home_wifi_sign_in">Im WLAN anmelden</string>
     <string name="home_turn_off">Ausschalten</string>
-    <string name="settings_tavily_title">Tavily für die Websuche</string>
-    <string name="settings_tavily_desc">Füge einen Tavily-API-Schlüssel hinzu, um Modellen ohne Websuche eine Websuche zu ermöglichen.</string>
     <string name="settings_tavily_mode_always">Immer</string>
     <string name="settings_tavily_mode_when_unsupported">Als Fallback</string>
     <string name="settings_tavily_mode_always_desc">Wird bei jedem Modell für die Websuche verwendet.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">Wird nur verwendet, wenn das gewählte Modell keine Websuche unterstützt.</string>
-    <string name="tavily_search_failed_toast">Tavily-Websuche fehlgeschlagen. Antwort ohne Webergebnisse.</string>
+    <string name="settings_web_search_providers_desc">Richte einen Suchanbieter für KI-Modelle ein, um ihnen Zugriff auf das Internet zu geben</string>
+    <string name="settings_web_search_provider_in_use">Für die Websuche verwenden</string>
+    <string name="settings_web_search_mode_title">Wann suchen</string>
+    <string name="web_search_failed_toast">Websuche fehlgeschlagen. Antwort ohne Webergebnisse.</string>
     <string name="search_hint_reminders">Erinnerungen durchsuchen…</string>
     <string name="search_hint_bookmarks">Lesezeichen durchsuchen…</string>
     <string name="search_section_reminders_toggle_desc">Erinnerungssuche ein- oder ausschalten</string>

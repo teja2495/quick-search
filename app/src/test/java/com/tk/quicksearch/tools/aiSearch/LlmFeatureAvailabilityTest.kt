@@ -18,7 +18,7 @@ class LlmFeatureAvailabilityTest {
     }
 
     @Test
-    fun webSearchRequiresNativeSupportOrTavily() {
+    fun webSearchRequiresNativeSupportOrAWebSearchKey() {
         assertTrue(isWebSearchAvailable(AiSearchLlmProviderId.GEMINI, true, false))
         assertTrue(isWebSearchAvailable(AiSearchLlmProviderId.OPENAI, true, false))
         assertFalse(isWebSearchAvailable(AiSearchLlmProviderId.GEMINI, false, false))

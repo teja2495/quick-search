@@ -1026,13 +1026,14 @@
     <string name="settings_gemini_api_config_desc">AI 검색과 도구에 사용할 AI 제공업체를 설정합니다.</string>
     <string name="settings_gemini_api_desc">AI 제공업체 설정</string>
     <string name="settings_gemini_api_key_paste_hint">눌러서 키 붙여넣기</string>
-    <string name="settings_tavily_title">Tavily 웹 검색</string>
-    <string name="settings_tavily_desc">웹 검색을 지원하지 않는 모델에서 웹 검색을 사용하려면 Tavily API 키를 추가하세요.</string>
     <string name="settings_tavily_mode_always">항상</string>
     <string name="settings_tavily_mode_when_unsupported">지원하지 않을 때</string>
     <string name="settings_tavily_mode_always_desc">모든 모델의 웹 검색에 사용합니다.</string>
     <string name="settings_tavily_mode_when_unsupported_desc">선택한 모델이 웹 검색을 지원하지 않을 때만 사용합니다.</string>
-    <string name="tavily_search_failed_toast">Tavily 웹 검색에 실패했습니다. 웹 검색 결과 없이 답변합니다.</string>
+    <string name="settings_web_search_providers_desc">검색 제공업체를 설정하여 AI 모델이 인터넷에 액세스할 수 있게 합니다</string>
+    <string name="settings_web_search_provider_in_use">웹 검색에 사용</string>
+    <string name="settings_web_search_mode_title">검색 시점</string>
+    <string name="web_search_failed_toast">웹 검색에 실패했습니다. 웹 결과 없이 답변합니다.</string>
     <string name="settings_gemini_api_key_reset">키 재설정</string>
     <string name="settings_gemini_api_key_saving">저장 중…</string>
     <string name="settings_model_picker_search_hint">모델 검색</string>
