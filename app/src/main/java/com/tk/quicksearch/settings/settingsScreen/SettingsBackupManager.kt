@@ -146,7 +146,7 @@ object SettingsBackupManager {
     private const val FIELD_CUSTOM_LLM_PROVIDERS = "customLlmProviders"
     private const val FIELD_SELECTED_EXPORT_ITEMS = "selectedExportItems"
     private const val FIELD_NOTES = "notes"
-    // The icon pack lives in session prefs, which aren't exported, so it travels as its own field.
+    // The icon pack travels as its own field so import can skip a pack that isn't installed.
     private const val FIELD_SELECTED_ICON_PACK = "selectedIconPack"
     private const val FIELD_TYPE = "type"
     private const val FIELD_VALUE = "value"
@@ -184,6 +184,7 @@ object SettingsBackupManager {
         setOf(
             BasePreferences.KEY_FIRST_LAUNCH,
             BasePreferences.KEY_INSTALL_TIME,
+            BasePreferences.KEY_SELECTED_ICON_PACK,
             // Permission prompts are per device, so a restore should still ask on the first reminder.
             BasePreferences.KEY_REMINDER_PERMISSIONS_REQUESTED,
             BasePreferences.KEY_NOTES_DATA,
@@ -290,6 +291,9 @@ object SettingsBackupManager {
             }
         }
 
+        // A full import clears the main prefs, so remember the pack to keep when the backup's isn't installed.
+        val previousIconPack = UserAppPreferences(context).getSelectedIconPackPackage()
+
         val importedNames = preferencesJson.keys().asSequence().toSet()
         val preferenceNames =
             if (selectedExportItems != null) {
@@ -363,7 +367,7 @@ object SettingsBackupManager {
         if (selectedExportItems == null || ExportItem.SETTINGS in selectedExportItems) {
             val importedLanguage = UserAppPreferences(context).getAppLanguageTag()
             BootstrapPreferences.setAppLanguageTag(context, importedLanguage)
-            importSelectedIconPack(context, root)
+            importSelectedIconPack(context, root, previousIconPack)
         }
 
         importAiProviders(
@@ -408,13 +412,15 @@ object SettingsBackupManager {
     private fun importSelectedIconPack(
         context: Context,
         root: JSONObject,
+        previousIconPack: String?,
     ) {
-        val iconPackPackage = root.optString(FIELD_SELECTED_ICON_PACK).takeIf { it.isNotBlank() } ?: return
+        val iconPackPackage = root.optString(FIELD_SELECTED_ICON_PACK).takeIf { it.isNotBlank() }
         val isInstalled =
-            IconPackManager.findInstalledIconPacks(context).any { it.packageName == iconPackPackage }
-        if (isInstalled) {
-            UserAppPreferences(context).setSelectedIconPackPackage(iconPackPackage)
-        }
+            iconPackPackage != null &&
+                IconPackManager.findInstalledIconPacks(context).any { it.packageName == iconPackPackage }
+        UserAppPreferences(context).setSelectedIconPackPackage(
+            if (isInstalled) iconPackPackage else previousIconPack,
+        )
     }
 
     private fun parseSelectedExportItems(root: JSONObject): Set<ExportItem>? {

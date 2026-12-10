@@ -378,7 +378,10 @@ abstract class BasePreferences(
 
         if (storedInstallTime != currentInstallTime) {
             // Restored from backup on a fresh install: treat as first launch again
-            prefs.edit().putLong(KEY_INSTALL_TIME, currentInstallTime).apply()
+            prefs.edit()
+                .putLong(KEY_INSTALL_TIME, currentInstallTime)
+                .apply { KEYS_CLEARED_AFTER_BACKUP_RESTORE.forEach(::remove) }
+                .apply()
             setFirstLaunchFlag(true)
         }
     }
@@ -499,6 +502,37 @@ abstract class BasePreferences(
         const val KEY_FIRST_LAUNCH = "first_launch"
         const val KEY_INSTALL_TIME = "install_time"
         const val KEY_SELECTED_ICON_PACK = "selected_icon_pack"
+
+        /**
+         * Android Auto Backup can only exclude whole files, so these per-device keys are backed up
+         * with the rest of [PREFS_NAME] and removed here once a restore is detected.
+         */
+        private val KEYS_CLEARED_AFTER_BACKUP_RESTORE =
+            listOf(
+                "hidden_packages_suggestions",
+                "hidden_packages_results",
+                "excluded_contact_ids",
+                "excluded_file_uris",
+                "excluded_file_extensions",
+                "excluded_app_shortcuts",
+                "excluded_settings",
+                "search_engine_onboarding_seen",
+                "has_seen_search_bar_welcome",
+                "has_seen_contact_action_hint",
+                "has_seen_personal_context_hint",
+                "recent_app_launches",
+                "last_seen_version",
+                "direct_search_setup_expanded",
+                "disabled_search_engines_expanded",
+                "usage_permission_banner_dismiss_count",
+                "usage_permission_banner_session_dismissed",
+                "shortcut_hint_banner_dismiss_count",
+                "shortcut_hint_banner_session_dismissed",
+                "default_engine_hint_banner_dismissed",
+                "last_overlay_keyboard_open_height_dp",
+                "update_check_shown_this_session",
+                "feature_flag_app_settings_search",
+            )
         const val KEY_LAST_SEEN_VERSION = "last_seen_version"
         const val KEY_AI_SEARCH_SETUP_EXPANDED = "direct_search_setup_expanded"
         const val KEY_DISABLED_SEARCH_ENGINES_EXPANDED = "disabled_search_engines_expanded"

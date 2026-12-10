@@ -99,7 +99,12 @@ class StartupCoordinator(
             val reconciledFirstLaunch = userPreferences.isFirstLaunch()
             BootstrapPreferences.setFirstLaunch(context, reconciledFirstLaunch)
             if (reconciledFirstLaunch != isFirstLaunch) {
-                activity?.runOnUiThread { activity.recreate() }
+                activity?.runOnUiThread {
+                    // A backup restore was just detected and per-device keys were cleared, so reload
+                    // the ViewModel (which survives recreate) from the cleaned preferences.
+                    viewModel.onSettingsImported()
+                    activity.recreate()
+                }
             }
         }
 

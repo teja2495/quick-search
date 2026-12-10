@@ -13,17 +13,24 @@ import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 
 open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) {
-    fun getSelectedIconPackPackage(): String? =
-            sessionPrefs.getString(UiPreferences.KEY_SELECTED_ICON_PACK, null)
+    // Stored in the backed-up prefs so Auto Backup restores it; older installs kept it in session prefs.
+    // A restored pack that isn't installed is dropped by IconPackService.refreshIconPacks.
+    fun getSelectedIconPackPackage(): String? {
+        prefs.getString(UiPreferences.KEY_SELECTED_ICON_PACK, null)?.let { return it }
+        val legacy = sessionPrefs.getString(UiPreferences.KEY_SELECTED_ICON_PACK, null) ?: return null
+        setSelectedIconPackPackage(legacy)
+        return legacy
+    }
 
     fun setSelectedIconPackPackage(packageName: String?) {
-        val editor = sessionPrefs.edit()
+        val editor = prefs.edit()
         if (packageName.isNullOrBlank()) {
             editor.remove(UiPreferences.KEY_SELECTED_ICON_PACK)
         } else {
             editor.putString(UiPreferences.KEY_SELECTED_ICON_PACK, packageName)
         }
         editor.apply()
+        sessionPrefs.edit().remove(UiPreferences.KEY_SELECTED_ICON_PACK).apply()
     }
 
     fun isIconPackUnsupportedIconMaskEnabled(): Boolean =
