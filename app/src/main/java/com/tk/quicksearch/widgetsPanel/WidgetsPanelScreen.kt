@@ -21,7 +21,6 @@ import com.tk.quicksearch.app.navigation.detectPageSwipe
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -529,59 +528,6 @@ internal fun WidgetsPanelScreen(
                     remember(panelFolders, folderAppearance, folderActions) {
                         folderActions?.let { PanelFolderTiles(panelFolders, folderAppearance, it) }
                     }
-                val soloQuickNote =
-                    panelWidgets.singleOrNull()?.takeIf { it.isQuickNoteWidget() && it.stack.isEmpty() }
-                if (soloQuickNote != null) {
-                    BoxWithConstraints(
-                        modifier = Modifier.weight(1f).fillMaxWidth(),
-                    ) {
-                        val soloCellWidth =
-                            (maxWidth - WidgetPanelGridGap * (WIDGET_PANEL_GRID_COLUMNS - 1)) / WIDGET_PANEL_GRID_COLUMNS
-                        // Wrap the card so the edit outline matches its height rather than the
-                        // full remaining panel height.
-                        Box(modifier = Modifier.fillMaxWidth()) {
-                            CompactQuickNoteWidget(
-                                modifier = Modifier.fillMaxWidth().widgetEditAction(
-                                    if (layoutLocked == false && editingWidgetId == null) {
-                                        { editingWidgetId = QUICK_NOTE_PANEL_WIDGET_ID }
-                                    } else null,
-                                ),
-                                fitContentHeight = true,
-                                onFocusChanged = { isQuickNoteFocused = it },
-                                onDragStart = if (layoutLocked == false) {
-                                    { if (layoutLocked == false) editingWidgetId = QUICK_NOTE_PANEL_WIDGET_ID }
-                                } else {
-                                    null
-                                },
-                            )
-                            if (editingWidgetId == QUICK_NOTE_PANEL_WIDGET_ID) {
-                                QuickNoteEditOverlay(
-                                    onRemove = {
-                                        WidgetsPanelStore.removeStackPage(
-                                            appContext,
-                                            QUICK_NOTE_PANEL_WIDGET_ID,
-                                            QUICK_NOTE_PANEL_WIDGET_ID,
-                                            onHome = false,
-                                        )
-                                        editingWidgetId = null
-                                    },
-                                    onAddToStack = {
-                                        focusManager.clearFocus(force = true)
-                                        stackTarget =
-                                            QUICK_NOTE_PANEL_WIDGET_ID to
-                                            WidgetStackFit(
-                                                columnSpan = soloQuickNote.columnSpan ?: WIDGET_PANEL_GRID_COLUMNS,
-                                                rowSpan = soloQuickNote.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN,
-                                                cellWidthDp = soloCellWidth.value,
-                                            )
-                                        editingWidgetId = null
-                                        showPicker = true
-                                    },
-                                )
-                            }
-                        }
-                    }
-                } else {
                   Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     Column(
                         modifier =
@@ -723,7 +669,6 @@ internal fun WidgetsPanelScreen(
                                 .offset(x = DesignTokens.ContentHorizontalPadding / 2 + WidgetPanelPageIndicatorHalfWidth),
                     )
                   }
-                }
             }
 
             WidgetPanelPageZones(pager)

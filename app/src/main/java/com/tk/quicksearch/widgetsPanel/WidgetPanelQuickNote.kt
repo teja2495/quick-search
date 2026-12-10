@@ -10,11 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,7 +31,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
@@ -54,7 +50,6 @@ import kotlin.math.max
 
 private const val QUICK_NOTE_SAVE_DELAY_MS = 450L
 private const val QUICK_NOTE_MINIMUM_CONTAINER_ALPHA = 0.78f
-private val QuickNoteHeight = 164.dp
 
 // One queue for every Quick Note read and write, so a card reopened right after another closed
 // reads the text that closing save wrote.
@@ -67,7 +62,6 @@ private val quickNoteSaveScope = CoroutineScope(SupervisorJob() + quickNoteIoDis
 @Composable
 internal fun CompactQuickNoteWidget(
     modifier: Modifier = Modifier,
-    fitContentHeight: Boolean = false,
     onFocusChanged: (Boolean) -> Unit = {},
     onDragStart: (() -> Unit)? = null,
     onDrag: (x: Float, y: Float) -> Unit = { _, _ -> },
@@ -83,14 +77,6 @@ internal fun CompactQuickNoteWidget(
     val linkHighlighter = remember(linkColor) { NoteLinkOutputTransformation(linkColor) }
     var baselineBody by rememberSaveable { mutableStateOf<String?>(null) }
     var quickNoteId by rememberSaveable { mutableStateOf(-1L) }
-    val surfaceModifier =
-        if (fitContentHeight) {
-            modifier
-                .fillMaxWidth()
-                .heightIn(min = QuickNoteHeight)
-        } else {
-            modifier
-        }
 
     LaunchedEffect(Unit) {
         val note = withContext(quickNoteIoDispatcher) { repository.getOrCreateQuickNote() }
@@ -136,7 +122,7 @@ internal fun CompactQuickNoteWidget(
     // Over a frosted wallpaper the note matches search result cards: frost behind a lighter scrim.
     val isFrosted = LocalFrostedCardSource.current?.isActive == true
     Surface(
-        modifier = surfaceModifier.frostedCardBackground(AppShapes.widgetPanelCard),
+        modifier = modifier.frostedCardBackground(AppShapes.widgetPanelCard),
         shape = AppShapes.widgetPanelCard,
         color =
             if (isFrosted) {
@@ -152,7 +138,7 @@ internal fun CompactQuickNoteWidget(
     ) {
         Column(
             modifier =
-                (if (fitContentHeight) Modifier.fillMaxWidth() else Modifier.fillMaxSize())
+                Modifier.fillMaxSize()
                     .padding(DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
         ) {
@@ -190,13 +176,6 @@ internal fun CompactQuickNoteWidget(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .then(
-                            if (fitContentHeight) {
-                                Modifier.verticalScroll(rememberScrollState())
-                            } else {
-                                Modifier
-                            },
-                        )
                         .onFocusChanged {
                             onFocusChanged(it.isFocused)
                         },
