@@ -8,7 +8,6 @@ import android.mtp.MtpConstants
 import android.net.Uri
 import android.os.Build
 import android.os.CancellationSignal
-import android.os.OperationCanceledException
 import android.os.SystemClock
 import android.provider.MediaStore
 import com.tk.quicksearch.search.models.DeviceFile
@@ -17,9 +16,6 @@ import com.tk.quicksearch.search.utils.PermissionUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.LinkedHashMap
 import java.util.Locale
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 
 class FileSearchRepository(
     context: Context,
@@ -42,6 +38,8 @@ class FileSearchRepository(
         private const val COLUMN_FORMAT = "format"
         private const val BATCH_ID_QUERY_CHUNK_SIZE = 200
         private const val MAX_RECENT_FILE_SNAPSHOT_SIZE = 400
+        private const val MAX_HYDRATED_ID_CACHE_SIZE = 1_500
+        private const val LOW_RAM_HYDRATED_ID_CACHE_SIZE = 250
         private const val SQL_DOT = "'.'"
         private const val SQL_EMPTY = "''"
         private const val SQL_HYPHEN = "'-'"
@@ -56,6 +54,42 @@ class FileSearchRepository(
         private val FILE_PROJECTION = buildFileProjection()
 
         private const val DATE_MODIFIED_SORT = "${MediaStore.Files.FileColumns.DATE_MODIFIED} DESC"
+
+        // Process-wide generation-aware cache of hydrated MediaStore DeviceFiles by row _ID so
+        // consecutive keystrokes and overlay/main surfaces skip repeated _ID IN (...) IPC reads.
+        private val idCacheLock = Any()
+        @Volatile private var idCacheMaxSize = MAX_HYDRATED_ID_CACHE_SIZE
+        private var idCacheGeneration = -1L
+        private val hydratedFilesById =
+            object : LinkedHashMap<Long, DeviceFile>(256, 0.75f, true) {
+                override fun removeEldestEntry(
+                    eldest: MutableMap.MutableEntry<Long, DeviceFile>?,
+                ): Boolean = size > idCacheMaxSize
+            }
+
+        fun releaseMemoryCaches() {
+            synchronized(idCacheLock) {
+                hydratedFilesById.clear()
+                idCacheGeneration = -1L
+            }
+        }
+
+        internal fun parseMediaStoreFileId(uriString: String): Long? {
+            if (!uriString.startsWith("content://media/")) return null
+            val lastSlash = uriString.lastIndexOf('/')
+            if (lastSlash <= 0 || lastSlash >= uriString.lastIndex) return null
+            val id = uriString.substring(lastSlash + 1).toLongOrNull() ?: return null
+            if (id <= 0L) return null
+            val collectionEnd = lastSlash
+            val collectionStart = uriString.lastIndexOf('/', collectionEnd - 1)
+            if (collectionStart < 0) return null
+            if (!uriString.regionMatches(collectionStart + 1, "file", 0, 4) ||
+                collectionEnd - (collectionStart + 1) != 4
+            ) {
+                return null
+            }
+            return id
+        }
 
         private fun buildFileProjection(): Array<String> {
             val projection =
@@ -85,6 +119,122 @@ class FileSearchRepository(
 
     fun hasPermission(): Boolean = PermissionUtils.hasFileAccessPermission(context)
 
+    /** Builds the file name index in the background ahead of the first search. */
+    fun prewarmSearchIndex() {
+        if (isLowRamDevice || !hasPermission()) return
+        FileNameIndex.prewarm(contentResolver, getFilesContentUri())
+    }
+
+    /** Returns the cached file name index immediately without blocking, or null when cold. */
+    internal fun getReadyFileNameIndex(): FileNameIndex? {
+        if (isLowRamDevice || !hasPermission()) return null
+        return FileNameIndex.getIfReady(contentResolver, getFilesContentUri())
+    }
+
+    /** Returns the file name index, waiting for an in-flight load if needed, or null if unavailable. */
+    internal fun getOrLoadFileNameIndex(cancellationSignal: CancellationSignal? = null): FileNameIndex? {
+        if (isLowRamDevice || !hasPermission()) return null
+        return FileNameIndex.get(contentResolver, getFilesContentUri(), cancellationSignal)
+    }
+
+    /** O(n) check whether every MediaStore row id in [ids] is already hydrated in memory. */
+    internal fun areAllIdsCached(ids: List<Long>): Boolean {
+        if (ids.isEmpty()) return true
+        val generation = FileNameIndex.currentChangeGeneration()
+        synchronized(idCacheLock) {
+            if (idCacheGeneration != generation) return false
+            for (i in ids.indices) {
+                if (!hydratedFilesById.containsKey(ids[i])) return false
+            }
+            return true
+        }
+    }
+
+    /** O(n) check whether every URI string in [uris] is already cached in memory. */
+    internal fun areAllUrisCached(uris: Collection<String>): Boolean {
+        if (uris.isEmpty()) return true
+        synchronized(recentFilesByUri) {
+            for (uri in uris) {
+                if (!recentFilesByUri.containsKey(uri)) return false
+            }
+            return true
+        }
+    }
+
+    /**
+     * Hydrates full [DeviceFile] rows for [ids] in order, serving cached rows from the
+     * generation-aware process cache and querying MediaStore only for uncached ids.
+     */
+    internal fun hydrateFilesByIds(
+        ids: List<Long>,
+        cancellationSignal: CancellationSignal? = null,
+    ): List<DeviceFile> {
+        if (ids.isEmpty() || !hasPermission()) return emptyList()
+        val generation = FileNameIndex.currentChangeGeneration()
+        val filesById = HashMap<Long, DeviceFile>(ids.size * 4 / 3 + 1)
+        var missingIds: ArrayList<Long>? = null
+        synchronized(idCacheLock) {
+            idCacheMaxSize = if (isLowRamDevice) LOW_RAM_HYDRATED_ID_CACHE_SIZE else MAX_HYDRATED_ID_CACHE_SIZE
+            if (idCacheGeneration != generation) {
+                hydratedFilesById.clear()
+                idCacheGeneration = generation
+            }
+            for (i in ids.indices) {
+                val id = ids[i]
+                val cached = hydratedFilesById[id]
+                if (cached != null) {
+                    filesById[id] = cached
+                } else {
+                    if (missingIds == null) missingIds = ArrayList(ids.size - i)
+                    missingIds!!.add(id)
+                }
+            }
+        }
+
+        val toFetch = missingIds
+        if (toFetch != null && toFetch.isNotEmpty()) {
+            val uri = getFilesContentUri()
+            val fetched = ArrayList<Pair<Long, DeviceFile>>(toFetch.size)
+            toFetch.chunked(BATCH_ID_QUERY_CHUNK_SIZE).forEach { chunkIds ->
+                cancellationSignal?.throwIfCanceled()
+                val selection = "${MediaStore.Files.FileColumns._ID} IN (${chunkIds.joinToString(",")})"
+                contentResolver
+                    .query(uri, FILE_PROJECTION, selection, null, null, cancellationSignal)
+                    ?.use { cursor ->
+                        val columnIndices = getColumnIndices(cursor)
+                        while (cursor.moveToNext()) {
+                            val file = createDeviceFileFromCursor(cursor, uri, columnIndices) ?: continue
+                            val rowId = cursor.getLong(columnIndices.idIndex)
+                            filesById[rowId] = file
+                            fetched.add(rowId to file)
+                        }
+                    }
+            }
+            if (fetched.isNotEmpty()) {
+                synchronized(idCacheLock) {
+                    if (idCacheGeneration == FileNameIndex.currentChangeGeneration()) {
+                        for (i in fetched.indices) {
+                            val (rowId, file) = fetched[i]
+                            hydratedFilesById[rowId] = file
+                        }
+                    }
+                }
+                synchronized(recentFilesByUri) {
+                    for (i in fetched.indices) {
+                        val file = fetched[i].second
+                        recentFilesByUri[file.uri.toString()] = file
+                    }
+                }
+            }
+        }
+
+        val results = ArrayList<DeviceFile>(ids.size)
+        for (i in ids.indices) {
+            filesById[ids[i]]?.let(results::add)
+        }
+        return results
+    }
+
     /**
      * Performs a lightweight MediaStore read to refresh file data visibility from the provider.
      * Returns true when the query succeeds (even if no files are returned).
@@ -93,6 +243,7 @@ class FileSearchRepository(
         if (!hasPermission()) return false
         synchronized(this) { recentFilesSnapshotAtMillis = 0L }
         FileNameIndex.invalidate()
+        releaseMemoryCaches()
         // Start the rebuild now so the next search waits less; it still never sees the old index.
         if (!isLowRamDevice) FileNameIndex.prewarm(contentResolver, getFilesContentUri())
 
@@ -403,23 +554,7 @@ class FileSearchRepository(
         val index = FileNameIndex.get(contentResolver, uri, cancellationSignal) ?: return null
         val ids = index.matchingIds(queryTokens, extension, foldersOnly, limit, cancellationSignal)
         if (ids.isEmpty()) return emptyList()
-
-        val filesById = HashMap<Long, DeviceFile>(ids.size)
-        ids.chunked(BATCH_ID_QUERY_CHUNK_SIZE).forEach { chunkIds ->
-            val selection = "${MediaStore.Files.FileColumns._ID} IN (${chunkIds.joinToString(",")})"
-            contentResolver
-                .query(uri, FILE_PROJECTION, selection, null, null, cancellationSignal)
-                ?.use { cursor ->
-                    val columnIndices = getColumnIndices(cursor)
-                    while (cursor.moveToNext()) {
-                        val file = createDeviceFileFromCursor(cursor, uri, columnIndices) ?: continue
-                        filesById[cursor.getLong(columnIndices.idIndex)] = file
-                    }
-                }
-        }
-        val results = ids.mapNotNull(filesById::get)
-        cacheFiles(results)
-        return results
+        return hydrateFilesByIds(ids, cancellationSignal)
     }
 
     private fun normalizeQuery(query: String): String =
@@ -644,26 +779,3 @@ class FileSearchRepository(
         )
     }
 }
-
-/**
- * Runs a blocking content-provider read with a [CancellationSignal] that is cancelled with the
- * calling coroutine, so a superseded keystroke's query stops instead of running to the end.
- */
-internal suspend fun <T> withQueryCancellation(block: suspend (CancellationSignal) -> T): T =
-    coroutineScope {
-        val signal = CancellationSignal()
-        val result =
-            async {
-                try {
-                    block(signal)
-                } catch (e: OperationCanceledException) {
-                    throw CancellationException("MediaStore query cancelled").apply { initCause(e) }
-                }
-            }
-        try {
-            result.await()
-        } catch (e: CancellationException) {
-            signal.cancel()
-            throw e
-        }
-    }

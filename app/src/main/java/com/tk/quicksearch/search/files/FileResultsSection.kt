@@ -13,7 +13,6 @@ import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonSegment
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import android.os.Build
-import android.util.Size
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -37,6 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,7 +47,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -78,7 +77,6 @@ import com.tk.quicksearch.search.utils.FileUtils
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticConfirm
-import kotlinx.coroutines.async
 
 // ============================================================================
 // Constants
@@ -87,7 +85,6 @@ import kotlinx.coroutines.async
 private const val FILE_ICON_SIZE = 24
 private const val CUSTOM_FILE_ICON_SIZE = 20
 private const val THUMBNAIL_SIZE_DP = 60
-private const val THUMBNAIL_LOAD_SIZE_PX = 160
 private const val APK_ICON_SIZE_DP = FILE_ICON_SIZE
 internal const val THUMBNAIL_CACHE_MAX_SIZE = 60
 internal const val THUMBNAIL_FAILURE_RETRY_DELAY_MS = 30_000L
@@ -102,17 +99,6 @@ private fun Modifier.compactExpandButtonSize(cardLayoutEnabled: Boolean): Modifi
             this
         }
 private val FILE_CARD_CONTENT_VERTICAL_PADDING = 4.dp
-private val WORD_EXTENSIONS = setOf("doc", "docx")
-private val SHEET_EXTENSIONS = setOf("xls", "xlsx")
-private val SLIDES_EXTENSIONS = setOf("ppt", "pptx")
-private val TEXT_EXTENSIONS = setOf("txt")
-private val EPUB_EXTENSIONS = setOf("epub")
-private val ZIP_EXTENSIONS = setOf("zip")
-
-private data class CustomFileIconSpec(
-        val drawableRes: Int,
-        val aspectRatio: Float,
-)
 
 @Composable
 fun FileResultsSection(
@@ -218,14 +204,25 @@ private fun FilesResultCard(
     val overlayCardColor = LocalOverlayResultCardColor.current
     val overlayDividerColor = LocalOverlayDividerColor.current
     val lazyListState = rememberLazyListState()
-    val hasLazyListOverflow = lazyListState.canScrollForward || lazyListState.canScrollBackward
+    val hasLazyListOverflow by
+            remember(lazyListState) {
+                derivedStateOf {
+                    lazyListState.canScrollForward || lazyListState.canScrollBackward
+                }
+            }
     val predictedFileUri = (predictedTarget as? PredictedSubmitTarget.File)?.uri
     val hasPredictedFile =
-            predictedFileUri != null && files.any { it.uri.toString() == predictedFileUri }
+            remember(predictedFileUri, files) {
+                predictedFileUri != null && files.any { it.uri.toString() == predictedFileUri }
+            }
     val displayAsExpanded = isExpanded || showAllResults
     val useCardLevelPrediction =
             hasPredictedFile && (!displayAsExpanded || files.size == 1)
     val shouldUseLazyList = isExpanded && files.size > SearchScreenConstants.INITIAL_RESULT_COUNT
+    val listedFileUris =
+            remember(files) {
+                if (files.size <= 4) null else files.mapTo(HashSet(files.size * 2)) { it.uri.toString() }
+            }
 
     Column(
             modifier = Modifier.fillMaxWidth(),
@@ -245,14 +242,18 @@ private fun FilesResultCard(
                 segmented = true,
         ) { contentModifier, cardState ->
             val displayFiles =
-                    if (cardState.displayAsExpanded) {
-                        files
-                    } else {
-                        files.take(SearchScreenConstants.INITIAL_RESULT_COUNT)
+                    remember(files, cardState.displayAsExpanded) {
+                        if (cardState.displayAsExpanded) {
+                            files
+                        } else {
+                            files.take(SearchScreenConstants.INITIAL_RESULT_COUNT)
+                        }
                     }
             FileCardContent(
                     displayFiles = displayFiles,
-                    isStillListed = { key -> files.any { it.uri.toString() == key } },
+                    isStillListed = { key ->
+                        listedFileUris?.contains(key) ?: files.any { it.uri.toString() == key }
+                    },
                     overlayDividerColor = overlayDividerColor,
                     showWallpaperBackground = showWallpaperBackground,
                     shouldShowExpandButton = cardState.shouldShowExpandButton,
@@ -455,40 +456,24 @@ private fun FileCardContent(
 // File Row
 // ============================================================================
 
-private fun customFileIconSpec(deviceFile: DeviceFile): CustomFileIconSpec? {
-    if (deviceFile.isDirectory) return null
-
-    val extension = deviceFile.displayName.substringAfterLast('.', missingDelimiterValue = "").lowercase()
-    if (extension.isBlank()) return null
-
-    return when {
-        FileTypeUtils.isPdf(deviceFile) -> CustomFileIconSpec(R.drawable.ic_pdf, 1f)
-        extension in WORD_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_doc, 3800f / 4800f)
-        extension in SHEET_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_sheet, 47.333332f / 65.083336f)
-        extension in SLIDES_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_slides, 421f / 511.605f)
-        extension in TEXT_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_txt, 1f)
-        extension in EPUB_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_epub, 508.893f / 471.466f)
-        extension in ZIP_EXTENSIONS -> CustomFileIconSpec(R.drawable.ic_zip, 500f / 511.56f)
-        else -> null
-    }
-}
-
 @Composable
-private fun fileResultIcon(deviceFile: DeviceFile): ImageVector {
-    val customIcon = customFileIconSpec(deviceFile)
-    return when {
-        deviceFile.isDirectory -> MaterialSymbols.Folder
-        customIcon != null -> ImageVector.vectorResource(customIcon.drawableRes)
-        else ->
-                when (FileTypeUtils.getFileType(deviceFile)) {
-                    FileType.AUDIO -> MaterialSymbols.AudioFile
-                    FileType.PICTURES -> MaterialSymbols.Image
-                    FileType.VIDEOS -> MaterialSymbols.VideoLibrary
-                    FileType.APKS -> MaterialSymbols.Android
-                    else -> MaterialSymbols.InsertDriveFile
-                }
-    }
-}
+private fun fileResultIcon(
+        deviceFile: DeviceFile,
+        fileType: FileType,
+        customIconSpec: CustomFileIconSpec?,
+): ImageVector =
+        when {
+            deviceFile.isDirectory -> MaterialSymbols.Folder
+            customIconSpec != null -> ImageVector.vectorResource(customIconSpec.drawableRes)
+            else ->
+                    when (fileType) {
+                        FileType.AUDIO -> MaterialSymbols.AudioFile
+                        FileType.PICTURES -> MaterialSymbols.Image
+                        FileType.VIDEOS -> MaterialSymbols.VideoLibrary
+                        FileType.APKS -> MaterialSymbols.Android
+                        else -> MaterialSymbols.InsertDriveFile
+                    }
+        }
 
 @Composable
 internal fun FileResultThumbnailOrIcon(
@@ -498,14 +483,17 @@ internal fun FileResultThumbnailOrIcon(
         modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val fileType = FileTypeUtils.getFileType(deviceFile)
-    val customIconSpec = if (iconOverride == null) customFileIconSpec(deviceFile) else null
+    val fileType = remember(deviceFile) { FileTypeUtils.getFileType(deviceFile) }
+    val customIconSpec =
+            remember(deviceFile, iconOverride == null) {
+                if (iconOverride == null) customFileIconSpec(deviceFile) else null
+            }
     val customIcon = customIconSpec?.let { ImageVector.vectorResource(it.drawableRes) }
     val isApk = !deviceFile.isDirectory && fileType == FileType.APKS
     val showThumbnail =
             !deviceFile.isDirectory &&
                     (fileType == FileType.PICTURES || fileType == FileType.VIDEOS || isApk)
-    val uriString = deviceFile.uri.toString()
+    val uriString = remember(deviceFile.uri) { deviceFile.uri.toString() }
     val cachedThumbnail = remember(uriString) { FileThumbnailCache.get(uriString) }
     var thumbnailBitmap by
             remember(uriString) { mutableStateOf<ImageBitmap?>(cachedThumbnail) }
@@ -518,20 +506,11 @@ internal fun FileResultThumbnailOrIcon(
             if (thumbnailBitmap != null) return@LaunchedEffect
             val imageBitmap =
                     FileThumbnailCache.getOrLoad(uriString) {
-                        if (isApk) {
-                            return@getOrLoad ApkIconLoader.load(context, deviceFile, THUMBNAIL_LOAD_SIZE_PX)
-                        }
-                        try {
-                            context.contentResolver
-                                    .loadThumbnail(
-                                            deviceFile.uri,
-                                            Size(THUMBNAIL_LOAD_SIZE_PX, THUMBNAIL_LOAD_SIZE_PX),
-                                            null,
-                                    )
-                                    .asImageBitmap()
-                        } catch (_: Exception) {
-                            null
-                        }
+                        FileThumbnailCache.loadThumbnailBitmap(
+                                context = context,
+                                deviceFile = deviceFile,
+                                sizePx = FILE_THUMBNAIL_LOAD_SIZE_PX,
+                        )
                     }
             if (imageBitmap != null) {
                 thumbnailBitmap = imageBitmap
@@ -555,7 +534,7 @@ internal fun FileResultThumbnailOrIcon(
                 contentAlignment = Alignment.Center,
         ) {
             Icon(
-                    imageVector = fileResultIcon(deviceFile),
+                    imageVector = fileResultIcon(deviceFile, fileType, customIconSpec),
                     contentDescription = null,
                     tint = iconTint,
                     modifier =
@@ -617,7 +596,7 @@ internal fun FileResultThumbnailOrIcon(
         }
     } else {
         Icon(
-                imageVector = iconOverride ?: fileResultIcon(deviceFile),
+                imageVector = iconOverride ?: fileResultIcon(deviceFile, fileType, customIconSpec),
                 contentDescription = null,
                 tint = iconTint,
                 modifier = modifier.size(iconSize),
@@ -649,11 +628,29 @@ internal fun FileResultRow(
 ) {
     val context = LocalContext.current
     val customizationRemover = LocalItemCustomizationRemover.current
-    val addToHomeHandler =
-            remember(context) { com.tk.quicksearch.search.common.AddToHomeHandler(context) }
     var showOptions by remember { mutableStateOf(false) }
     var showFileInfoDialog by remember { mutableStateOf(false) }
     val view = LocalView.current
+    val sdCardLabel = stringResource(R.string.file_path_sd_card)
+    val displayTitle =
+            remember(deviceFile.displayName) {
+                FileUtils.getFileNameWithoutExtension(deviceFile.displayName)
+            }
+    val subtitleText =
+            remember(deviceFile, sdCardLabel) {
+                val extension = FileUtils.getFileExtension(deviceFile.displayName)
+                val folderLabel =
+                        FileFolderPathFormatter.folderLabel(
+                                folderPath = FileFolderPathFormatter.format(deviceFile),
+                                secondaryVolumeLabel = sdCardLabel,
+                        )
+                when {
+                    extension != null && folderLabel != null -> "${extension.uppercase()} · $folderLabel"
+                    extension != null -> extension.uppercase()
+                    folderLabel != null -> folderLabel
+                    else -> null
+                }
+            }
     Box(modifier = Modifier.fillMaxWidth()) {
         Column(
                 modifier =
@@ -686,33 +683,18 @@ internal fun FileResultRow(
                         modifier = Modifier.padding(start = DesignTokens.SpacingSmall),
                 )
 
-                val extension = FileUtils.getFileExtension(deviceFile.displayName)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                            text =
-                                    rememberQueryHighlightedText(
-                                            FileUtils.getFileNameWithoutExtension(
-                                                    deviceFile.displayName,
-                                            ),
-                                    ),
+                            text = rememberQueryHighlightedText(displayTitle),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                     )
-                    val sdCardLabel = stringResource(R.string.file_path_sd_card)
-                    val folderLabel =
-                            remember(deviceFile, sdCardLabel) {
-                                FileFolderPathFormatter.folderLabel(
-                                        folderPath = FileFolderPathFormatter.format(deviceFile),
-                                        secondaryVolumeLabel = sdCardLabel,
-                                )
-                            }
-                    if (extension != null || folderLabel != null) {
+                    if (subtitleText != null) {
                         Spacer(modifier = Modifier.height(DesignTokens.SpacingXSmall / 2))
                         Text(
-                                text = listOfNotNull(extension?.uppercase(), folderLabel)
-                                        .joinToString(" · "),
+                                text = subtitleText,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -765,7 +747,7 @@ internal fun FileResultRow(
                     onOpenFolderClick = { onOpenFolder(deviceFile) },
                     onFileInfoClick = { showFileInfoDialog = true },
                     onShareClick = { FileIntents.shareFile(context, deviceFile) },
-                    onAddToHome = { addToHomeHandler.addFileToHome(deviceFile) },
+                    onAddToHome = { com.tk.quicksearch.search.common.AddToHomeHandler(context).addFileToHome(deviceFile) },
                     showPinnedItemMenu = showPinnedItemMenu,
             )
         }

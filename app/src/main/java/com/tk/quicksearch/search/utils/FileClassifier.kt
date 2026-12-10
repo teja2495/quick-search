@@ -55,8 +55,7 @@ object FileClassifier {
      */
     fun isSystemFolder(deviceFile: DeviceFile): Boolean {
         if (!deviceFile.isDirectory) return false
-        val name = deviceFile.displayName.lowercase(Locale.getDefault())
-        return name.startsWith("com.")
+        return deviceFile.displayName.startsWith("com.", ignoreCase = true)
     }
 
     /**
@@ -67,6 +66,7 @@ object FileClassifier {
         if (deviceFile.displayName.equals(".Trash", ignoreCase = true)) return true
 
         val relativePath = deviceFile.relativePath ?: return false
+        if (!relativePath.contains(".trash", ignoreCase = true)) return false
         return relativePath
             .split('/')
             .asSequence()

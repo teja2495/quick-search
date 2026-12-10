@@ -302,6 +302,21 @@ internal class SearchHandlerContainer(
         contactRepository.prewarmSearchSnapshot()
     }
 
+    /**
+     * Starts loading the file name index in the background ahead of the first file query. Skipped
+     * on low-RAM devices, or when Files is disabled in both regular search and Top Matches.
+     */
+    fun prewarmFileSearch() {
+        if (isLowRamDevice) return
+        val enabledInResults = SearchSection.FILES !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                SearchSection.FILES !in userPreferences.getDisabledTopMatchesSections() &&
+                SearchSection.FILES in userPreferences.getTopMatchesSectionOrder()
+        if (!enabledInResults && !enabledInTopMatches) return
+        fileRepository.prewarmSearchIndex()
+    }
+
     fun initializeServices(
         getPrimaryContactButton: () -> ContactButtonAction,
         getSecondaryContactButton: () -> ContactButtonAction,

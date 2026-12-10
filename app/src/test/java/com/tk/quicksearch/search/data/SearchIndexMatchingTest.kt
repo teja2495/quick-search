@@ -1,8 +1,11 @@
 package com.tk.quicksearch.search.data
 
+import com.tk.quicksearch.search.files.FileSearchPolicy
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.ContactInfo
+import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
+import com.tk.quicksearch.search.utils.FileSearchTextNormalizer
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,6 +46,156 @@ class SearchIndexMatchingTest {
     @Test
     fun fileMatchesStopAtTheLimit() {
         assertEquals(listOf(1L), index.matchingIds(listOf("e"), null, false, 1, null))
+    }
+
+    @Test
+    fun fileSearchExactRankedIdsFiltersVisibilityAndOrdersByPriorityRecencyAndName() {
+        val richIndex =
+            FileNameIndex(
+                ids = longArrayOf(1, 2, 3, 4, 5, 6, 7, 8),
+                normalizedNames =
+                    arrayOf(
+                        "my report.pdf",
+                        "report_alpha.pdf",
+                        "report_beta.pdf",
+                        "reports",
+                        ".report_hidden.pdf",
+                        "report_temp.tmp",
+                        "report_photo.jpg",
+                        "other_doc.pdf",
+                    ),
+                isFolder = booleanArrayOf(false, false, false, true, false, false, false, false),
+            )
+        val queryContext = SearchQueryContext.fromRawQuery("report")
+        val preparedQuery = FileSearchPolicy.prepareQuery(queryContext)
+        val filter =
+            FileNameIndex.VisibilityFilter(
+                enabledFileTypes = setOf(FileType.DOCUMENTS),
+                showFolders = false,
+                showSystemFiles = false,
+                excludedExtensions = emptySet(),
+                excludedIds = emptySet(),
+                extension = null,
+            )
+
+        val ranked =
+            richIndex.searchExactRankedIds(
+                queryTokens = FileSearchTextNormalizer.queryTokens(queryContext.normalizedQuery),
+                preparedFileQuery = preparedQuery,
+                filter = filter,
+                nicknamesById = mapOf(8L to "report"),
+                recentFileScoresById = mapOf(3L to 50, 2L to 10),
+                fileOpenCountsById = emptyMap(),
+                secondaryRankingSignal = SecondaryRankingSignal.RECENCY,
+                prefetchLimit = 50,
+            )
+
+        // 3 & 2 both start with "report" (3 ahead via recency), 1 is word-starts-with;
+        // 4 (folder), 5 (hidden), 6 (.tmp system), 7 (.jpg disabled), 8 (displayName doesn't match) excluded.
+        assertEquals(listOf(3L, 2L, 1L), ranked)
+
+        // Enabling folders and excluding extension "pdf" returns only the folder.
+        val folderOnlyRanked =
+            richIndex.searchExactRankedIds(
+                queryTokens = FileSearchTextNormalizer.queryTokens(queryContext.normalizedQuery),
+                preparedFileQuery = preparedQuery,
+                filter =
+                    FileNameIndex.VisibilityFilter(
+                        enabledFileTypes = setOf(FileType.DOCUMENTS),
+                        showFolders = true,
+                        showSystemFiles = false,
+                        excludedExtensions = setOf("pdf"),
+                        excludedIds = emptySet(),
+                        extension = null,
+                    ),
+                nicknamesById = emptyMap(),
+                recentFileScoresById = emptyMap(),
+                fileOpenCountsById = emptyMap(),
+                secondaryRankingSignal = SecondaryRankingSignal.NONE,
+                prefetchLimit = 50,
+            )
+        assertEquals(listOf(4L), folderOnlyRanked)
+    }
+
+    @Test
+    fun fileSearchExtensionOnlyKeepsNewestFirstWithRecencyAhead() {
+        val extIndex =
+            FileNameIndex(
+                ids = longArrayOf(10, 20, 30, 40),
+                normalizedNames = arrayOf("newest.mkv", "videos.mkv", "middle.mkv", "oldest.mkv"),
+                isFolder = booleanArrayOf(false, true, false, false),
+            )
+        val filter =
+            FileNameIndex.VisibilityFilter(
+                enabledFileTypes = setOf(FileType.VIDEOS),
+                showFolders = true,
+                showSystemFiles = false,
+                excludedExtensions = emptySet(),
+                excludedIds = emptySet(),
+                extension = "mkv",
+            )
+        val ranked =
+            extIndex.searchExactRankedIds(
+                queryTokens = emptyList(),
+                preparedFileQuery = FileSearchPolicy.prepareQuery(SearchQueryContext.fromRawQuery("")),
+                filter = filter,
+                nicknamesById = emptyMap(),
+                recentFileScoresById = mapOf(40L to 100),
+                fileOpenCountsById = emptyMap(),
+                secondaryRankingSignal = SecondaryRankingSignal.RECENCY,
+                prefetchLimit = 50,
+            )
+
+        // Folder "videos.mkv" is skipped; recently opened oldest.mkv moves ahead; newest precedes middle.
+        assertEquals(listOf(40L, 10L, 30L), ranked)
+    }
+
+    @Test
+    fun fileFuzzyMatchingIdsScoresRecentVisibleEntriesAndSkipsExactMatches() {
+        val fuzzyIndex =
+            FileNameIndex(
+                ids = longArrayOf(1, 2, 3, 4),
+                normalizedNames =
+                    arrayOf("budget_2026.pdf", "budgt_draft.pdf", ".budgt_hidden.pdf", "unrelated.txt"),
+                isFolder = booleanArrayOf(false, false, false, false),
+            )
+        val filter =
+            FileNameIndex.VisibilityFilter(
+                enabledFileTypes = FileType.values().toSet(),
+                showFolders = false,
+                showSystemFiles = false,
+                excludedExtensions = emptySet(),
+                excludedIds = emptySet(),
+                extension = null,
+            )
+        val matches =
+            fuzzyIndex.fuzzyMatchingIds(
+                queryContext = SearchQueryContext.fromRawQuery("budget"),
+                filter = filter,
+                exactMatchedIds = setOf(1L),
+                nicknamesById = emptyMap(),
+                recentFileScoresById = emptyMap(),
+                fileOpenCountsById = emptyMap(),
+                secondaryRankingSignal = SecondaryRankingSignal.NONE,
+                fuzzyCandidateLimit = 100,
+                fuzzyCandidateBudget = 100,
+                fuzzyMinScore = 60,
+                fuzzyMaxEditDistance = 2,
+            )
+
+        assertEquals(listOf(2L), matches.map { it.id })
+    }
+
+    @Test
+    fun parseMediaStoreFileIdExtractsOnlyMediaStoreFileIds() {
+        assertEquals(123L, FileSearchRepository.parseMediaStoreFileId("content://media/external/file/123"))
+        assertEquals(
+            456L,
+            FileSearchRepository.parseMediaStoreFileId("content://media/external_primary/file/456"),
+        )
+        assertEquals(null, FileSearchRepository.parseMediaStoreFileId("content://media/external/images/123"))
+        assertEquals(null, FileSearchRepository.parseMediaStoreFileId("content://com.android.providers.downloads/document/5"))
+        assertEquals(null, FileSearchRepository.parseMediaStoreFileId("content://media/external/file/abc"))
     }
 
     @Test

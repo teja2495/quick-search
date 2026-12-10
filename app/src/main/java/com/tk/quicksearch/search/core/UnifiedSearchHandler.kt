@@ -101,6 +101,16 @@ class UnifiedSearchHandler(
         private val contactSectionSearch by lazy {
                 ContactSectionSearch(context, isLowRamDevice, contactRepository, userPreferences)
         }
+        private val fileSectionSearch by lazy {
+                FileSectionSearch(
+                        context = context,
+                        isLowRamDevice = isLowRamDevice,
+                        fileRepository = fileRepository,
+                        fileSearchHandler = fileSearchHandler,
+                        resultRanker = resultRanker,
+                        userPreferences = userPreferences,
+                )
+        }
 
         override suspend fun performSearch(
                 query: String,
@@ -194,7 +204,6 @@ class UnifiedSearchHandler(
                         val canUseFileFuzzySearch by lazy(LazyThreadSafetyMode.NONE) {
                                 enableFuzzyFileSearch && fileFuzzyPolicy.enabled
                         }
-                        val nicknameOnlyFileUriHydrationLimit = fileResultLimit * 2
                         val calendarResultLimit = if (isCalendarAliasSearch) aliasResultLimit else 25
                         val settingsResultLimit =
                                 if (aliasSection == SearchSection.SETTINGS) ALIAS_CATALOG_RESULT_LIMIT
@@ -209,22 +218,6 @@ class UnifiedSearchHandler(
                         // Defer per-section SharedPreferences reads until each section actually
                         // runs (after its debounce) so zero-delay sections like APP_SHORTCUTS
                         // start immediately and cancelled debounced sections skip those reads.
-                        val excludedFileUris by lazy(LazyThreadSafetyMode.NONE) {
-                                if (canSearchFiles) userPreferences.getExcludedFileUris()
-                                else emptySet()
-                        }
-                        val excludedFileExtensions by lazy(LazyThreadSafetyMode.NONE) {
-                                if (canSearchFiles) userPreferences.getExcludedFileExtensions()
-                                else emptySet()
-                        }
-                        val folderWhitelistPatterns by lazy(LazyThreadSafetyMode.NONE) {
-                                if (canSearchFiles) userPreferences.getFolderWhitelistPatterns()
-                                else emptySet()
-                        }
-                        val folderBlacklistPatterns by lazy(LazyThreadSafetyMode.NONE) {
-                                if (canSearchFiles) userPreferences.getFolderBlacklistPatterns()
-                                else emptySet()
-                        }
                         val excludedCalendarEventIds by lazy(LazyThreadSafetyMode.NONE) {
                                 if (canSearchCalendar) userPreferences.getExcludedCalendarEventIds()
                                 else emptySet()
@@ -294,80 +287,33 @@ class UnifiedSearchHandler(
                                                                 ),
                                                         )
                                                 }
-                                                put(
-                                                        SearchSection.FILES,
-                                                        SectionSearchSpec(
-                                                                section = SearchSection.FILES,
-                                                                shouldSearch = canSearchFiles,
-                                                                search = {
-                                                                        SectionSearchResultPayload.Files(
-                                                                                withQueryCancellation { cancellationSignal ->
-                                                                                fileSearchHandler.searchFiles(
-                                                                                        fileQueryContext,
-                                                                                        enabledFileTypes,
-                                                                                        excludedFileUris,
-                                                                                        excludedFileExtensions,
-                                                                                        folderWhitelistPatterns,
-                                                                                        folderBlacklistPatterns,
-                                                                                        showFolders,
-                                                                                        showSystemFiles,
-                                                                                        recencyIndex.fileScores,
-                                                                                        recencyIndex.fileOpenCounts,
-                                                                                        secondaryRankingSignal,
-                                                                                        includeFuzzyCandidates =
-                                                                                                canUseFileFuzzySearch,
-                                                                                        resultLimit =
-                                                                                                fileResultLimit,
-                                                                                        fuzzyCandidateLimit =
-                                                                                                fileFuzzyCandidateLimit,
+                                                if (canSearchFiles) {
+                                                        put(
+                                                                SearchSection.FILES,
+                                                                fileSectionSearch.sectionSpec(
+                                                                        shouldSearch = true,
+                                                                        request =
+                                                                                FileSectionSearch.Request(
+                                                                                        queryContext = fileQueryContext,
                                                                                         extensionQuery = fileExtensionQuery,
-                                                                                        cancellationSignal = cancellationSignal,
-                                                                                )
-                                                                                }
-                                                                        )
-                                                                },
-                                                                applyResult = { payload ->
-                                                                        if (payload is SectionSearchResultPayload.Files) {
-                                                                                val nicknameResults =
-                                                                                        findNicknameOnlyFiles(
-                                                                                                payload.results,
-                                                                                                fileQueryContext,
-                                                                                                enabledFileTypes,
-                                                                                                canSearchFiles && !isExtensionOnlyFileQuery,
-                                                                                                excludedFileUris,
-                                                                                                excludedFileExtensions,
-                                                                                                folderWhitelistPatterns,
-                                                                                                folderBlacklistPatterns,
-                                                                                                showFolders,
-                                                                                                showSystemFiles,
-                                                                                                nicknameOnlyFileUriHydrationLimit,
-                                                                                        ).filter {
-                                                                                                fileExtensionQuery?.matchesFileName(it.displayName, it.isDirectory) != false
-                                                                                        }
-                                                                                fileResults =
-                                                                                        if (isExtensionOnlyFileQuery) payload.results
-                                                                                        else resultRanker.filterAndRankFiles(
-                                                                                                payload.results + nicknameResults,
-                                                                                                fileQueryContext,
-                                                                                                recencyIndex.fileScores,
-                                                                                                recencyIndex.fileOpenCounts,
-                                                                                                secondaryRankingSignal,
-                                                                                                canUseFileFuzzySearch,
-                                                                                                fileFuzzyPolicy.minimumScore,
+                                                                                        isExtensionOnlyQuery = isExtensionOnlyFileQuery,
+                                                                                        enabledFileTypes = enabledFileTypes,
+                                                                                        showFolders = showFolders,
+                                                                                        showSystemFiles = showSystemFiles,
+                                                                                        resultLimit = fileResultLimit,
+                                                                                        isAliasSearch = isFilesAliasSearch,
+                                                                                        enableFuzzyMatching = canUseFileFuzzySearch,
+                                                                                        fuzzyCandidateLimit = fileFuzzyCandidateLimit,
+                                                                                        fuzzyMinScore = fileFuzzyPolicy.minimumScore,
+                                                                                        fuzzyMaxEditDistance =
                                                                                                 fileFuzzyPolicy.maximumEditDistance,
-                                                                                                fileResultLimit,
-                                                                                        )
-                                                                                UnifiedSectionSearchResult.Files(
-                                                                                        fileResults
-                                                                                )
-                                                                        } else {
-                                                                                UnifiedSectionSearchResult.Skipped(
-                                                                                        SearchSection.FILES
-                                                                                )
-                                                                        }
-                                                                },
-                                                        ),
-                                                )
+                                                                                        recencyIndex = recencyIndex,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                                                ),
+                                                                        onResults = { fileResults = it },
+                                                                ),
+                                                        )
+                                                }
                                                 put(
                                                         SearchSection.SETTINGS,
                                                         SectionSearchSpec(
@@ -714,54 +660,6 @@ class UnifiedSearchHandler(
                                 shortcutIconPrefetchScope.launch {
                                         prefetchShortcutIcons(context, targets, shortcutIconSizePx)
                                 }
-                }
-        }
-
-        private suspend fun findNicknameOnlyFiles(
-                displayNameFiles: List<DeviceFile>,
-                queryContext: SearchQueryContext,
-                enabledFileTypes: Set<FileType>,
-                canSearchFiles: Boolean,
-                excludedFileUris: Set<String>,
-                excludedFileExtensions: Set<String>,
-                folderWhitelistPatterns: Set<String>,
-                folderBlacklistPatterns: Set<String>,
-                showFolders: Boolean,
-                showSystemFiles: Boolean,
-                nicknameOnlyFileUriHydrationLimit: Int,
-        ): List<DeviceFile> {
-                if (!canSearchFiles) return emptyList()
-
-                val nicknameMatchingUris =
-                        userPreferences.findFilesWithMatchingNickname(queryContext.normalizedQuery).filterNot {
-                                excludedFileUris.contains(it)
-                        }
-
-                if (nicknameMatchingUris.isEmpty()) return emptyList()
-
-                val displayNameMatchedUris = displayNameFiles.map { it.uri.toString() }.toSet()
-                val nicknameOnlyUris =
-                        nicknameMatchingUris.filterNot { displayNameMatchedUris.contains(it) }
-                val limitedNicknameOnlyUris =
-                        nicknameOnlyUris.take(nicknameOnlyFileUriHydrationLimit)
-                // The same visibility rules as display-name matches.
-                val isVisible =
-                        FileSearchAlgorithm.visibilityPredicate(
-                                enabledFileTypes = enabledFileTypes,
-                                excludedFileUris = excludedFileUris,
-                                excludedFileExtensions = excludedFileExtensions,
-                                folderWhitelistPatterns = folderWhitelistPatterns,
-                                folderBlacklistPatterns = folderBlacklistPatterns,
-                                showFolders = showFolders,
-                                showSystemFiles = showSystemFiles,
-                        )
-
-                return if (limitedNicknameOnlyUris.isNotEmpty()) {
-                        fileRepository.getFilesByUris(limitedNicknameOnlyUris.toSet()).filter { file ->
-                                isVisible(file) && file.displayName.contains(".")
-                        }
-                } else {
-                        emptyList()
                 }
         }
 

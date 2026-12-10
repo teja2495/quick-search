@@ -210,6 +210,8 @@ object FileSearchAlgorithm {
             secondaryRankingSignal: SecondaryRankingSignal,
     ): List<DeviceFile> {
         if (files.isEmpty()) return emptyList()
+        val preparedQuery = FileSearchPolicy.prepareQuery(queryContext)
+        if (preparedQuery.isBlank) return emptyList()
 
         return files
                 .distinctBy { it.uri.toString() }
@@ -217,7 +219,7 @@ object FileSearchAlgorithm {
                     val uriString = file.uri.toString()
                     val nickname = fileNicknames[uriString]
                     val priority =
-                            FileSearchPolicy.matchPriority(file.displayName, nickname, queryContext)
+                            FileSearchPolicy.matchPriority(file.displayName, nickname, preparedQuery)
                     if (!DefaultSearchMatcher.isMatch(priority)) {
                         null
                     } else {
@@ -237,11 +239,10 @@ object FileSearchAlgorithm {
     }
 
     private fun isApkFile(deviceFile: DeviceFile): Boolean {
-        val mime = deviceFile.mimeType?.lowercase(Locale.getDefault())
-        if (mime == "application/vnd.android.package-archive") {
+        val mime = deviceFile.mimeType
+        if (mime != null && mime.equals("application/vnd.android.package-archive", ignoreCase = true)) {
             return true
         }
-        val name = deviceFile.displayName.lowercase(Locale.getDefault())
-        return name.endsWith(".apk")
+        return deviceFile.displayName.endsWith(".apk", ignoreCase = true)
     }
 }

@@ -62,4 +62,32 @@ object SearchTokenCoveragePolicy {
                 ) >= fuzzyMinScore
         }
     }
+
+    /** Pre-tokenized overload avoiding repeated target tokenization for multi-token queries. */
+    fun areAllTokensCoveredPrepared(
+        preparedQueryTokens: List<FuzzyMatcher.PreparedText>,
+        normalizedPrimary: String,
+        preparedPrimary: FuzzyMatcher.PreparedText,
+        normalizedSupporting: String?,
+        preparedSupporting: FuzzyMatcher.PreparedText?,
+        fuzzyMinScore: Int,
+        fuzzyMaxEditDistance: Int,
+    ): Boolean {
+        val hasSupporting = !normalizedSupporting.isNullOrBlank()
+        for (i in preparedQueryTokens.indices) {
+            val preparedToken = preparedQueryTokens[i]
+            val token = preparedToken.trimmed
+            if (normalizedPrimary.contains(token)) continue
+            if (hasSupporting && normalizedSupporting!!.contains(token)) continue
+            val score =
+                FuzzyMatcher.score(
+                    query = preparedToken,
+                    primaryTarget = preparedPrimary,
+                    secondaryTarget = preparedSupporting,
+                    maxEditDistance = fuzzyMaxEditDistance,
+                )
+            if (score < fuzzyMinScore) return false
+        }
+        return true
+    }
 }

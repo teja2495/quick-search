@@ -59,6 +59,8 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
          * when it grows past its cap so it stays bounded.
          */
         private val normalizedFileTexts = java.util.concurrent.ConcurrentHashMap<String, String>()
+        private val preparedFileNames =
+                java.util.concurrent.ConcurrentHashMap<String, com.tk.quicksearch.search.utils.PreparedSearchText>()
 
         private fun normalizeFileText(text: String): String {
                 normalizedFileTexts[text]?.let { return it }
@@ -68,6 +70,16 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                 val normalized = SearchTextNormalizer.normalizeForSearch(text)
                 normalizedFileTexts[text] = normalized
                 return normalized
+        }
+
+        private fun prepareFileDisplayName(displayName: String): com.tk.quicksearch.search.utils.PreparedSearchText {
+                preparedFileNames[displayName]?.let { return it }
+                if (preparedFileNames.size >= FILE_NORMALIZED_NAME_CACHE_MAX_ENTRIES) {
+                        preparedFileNames.clear()
+                }
+                val prepared = FileSearchPolicy.prepareNormalizedDisplayName(normalizeFileText(displayName))
+                preparedFileNames[displayName] = prepared
+                return prepared
         }
 
         internal fun filterAndRankContacts(
@@ -205,42 +217,43 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
         ): List<DeviceFile> {
                 if (files.isEmpty()) return emptyList()
 
-                // Pre-fetch all file nicknames in a single call to reduce SharedPreferences reads
                 val distinctFiles = files.distinctBy { it.uri.toString() }
-                val fileNicknames =
-                        distinctFiles.associate { file ->
-                                file.uri.toString() to
-                                        userPreferences.getFileNickname(file.uri.toString())
-                        }
+                val allFileNicknames = userPreferences.getAllFileNicknames()
+                val hasNicknames = allFileNicknames.isNotEmpty()
+                val preparedFileQuery = FileSearchPolicy.prepareQuery(queryContext)
 
                 val exactMatches =
-                        distinctFiles
-                        .mapNotNull { file: DeviceFile ->
-                                val uriString = file.uri.toString()
-                                val nickname = fileNicknames[uriString]
-                                val priority =
-                                        FileSearchPolicy.matchPriority(
-                                                displayName = file.displayName,
-                                                nickname = nickname,
-                                                query = queryContext,
+                        if (preparedFileQuery.isBlank) {
+                                emptyList()
+                        } else {
+                                distinctFiles
+                                        .mapNotNull { file: DeviceFile ->
+                                                val nickname =
+                                                        if (hasNicknames) allFileNicknames[file.uri.toString()] else null
+                                                val priority =
+                                                        FileSearchPolicy.matchPriorityPrepared(
+                                                                preparedName = prepareFileDisplayName(file.displayName),
+                                                                nickname = nickname,
+                                                                preparedQuery = preparedFileQuery,
+                                                        )
+                                                if (!DefaultSearchMatcher.isMatch(priority)) {
+                                                        null
+                                                } else {
+                                                        Pair(file, priority)
+                                                }
+                                        }
+                                        .sortedWith(
+                                                RecentResultRankingUtils.matchThenRecencyThenAlphabeticalComparator(
+                                                        recencyScores = recentFileScores,
+                                                        openCounts = fileOpenCounts,
+                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                        keySelector = { it.uri.toString() },
+                                                        labelSelector = { it.displayName },
+                                                ),
                                         )
-                                if (!DefaultSearchMatcher.isMatch(priority)) {
-                                        null
-                                } else {
-                                        Pair(file, priority)
-                                }
+                                        .map { it.first }
+                                        .take(resultLimit)
                         }
-                        .sortedWith(
-                                RecentResultRankingUtils.matchThenRecencyThenAlphabeticalComparator(
-                                        recencyScores = recentFileScores,
-                                        openCounts = fileOpenCounts,
-                                        secondaryRankingSignal = secondaryRankingSignal,
-                                        keySelector = { it.uri.toString() },
-                                        labelSelector = { it.displayName },
-                                ),
-                        )
-                        .map { it.first }
-                        .take(resultLimit)
 
                 if (!enableFuzzyMatching) return exactMatches
                 if (exactMatches.size >= resultLimit) return exactMatches
@@ -251,38 +264,55 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                 val fuzzyCandidateBudget =
                         (remainingSlots * FILE_FUZZY_CANDIDATE_BUFFER_MULTIPLIER)
                                 .coerceAtLeast(remainingSlots)
+                val preparedFuzzyQuery = FuzzyMatcher.prepareText(queryContext.normalizedQuery)
+                val preparedQueryTokens =
+                        if (queryContext.tokens.size > 1) {
+                                queryContext.tokens.map(FuzzyMatcher::prepareText)
+                        } else {
+                                emptyList()
+                        }
                 val fuzzyMatches =
                         distinctFiles
                                 .asSequence()
                                 .filterNot { exactFileUris.contains(it.uri.toString()) }
                                 .take(fuzzyCandidateBudget)
                                 .mapNotNull { file ->
-                                        val uriString = file.uri.toString()
-                                        val nickname = fileNicknames[uriString]
+                                        val nickname =
+                                                if (hasNicknames) allFileNicknames[file.uri.toString()] else null
                                         val normalizedName = normalizeFileText(file.displayName)
+                                        val preparedTarget = FuzzyMatcher.prepareText(normalizedName)
                                         val normalizedNickname = nickname?.let(::normalizeFileText)
+                                        val preparedNickname = normalizedNickname?.let(FuzzyMatcher::prepareText)
                                         val fuzzyScore =
                                                 FuzzyMatcher.score(
-                                                        query = queryContext.normalizedQuery,
-                                                        primaryTarget = normalizedName,
-                                                        secondaryTarget = normalizedNickname,
+                                                        query = preparedFuzzyQuery,
+                                                        primaryTarget = preparedTarget,
+                                                        secondaryTarget = preparedNickname,
                                                         maxEditDistance = fuzzyMaxEditDistance,
                                                 )
                                         if (fuzzyScore < fuzzyMinScore) {
                                                 null
-                                        } else if (
-                                                !FileSearchPolicy.areAllQueryTokensCovered(
-                                                        query = queryContext,
-                                                        displayName = file.displayName,
-                                                        nickname = nickname,
-                                                        fuzzyMinScore = fuzzyMinScore,
-                                                        fuzzyMaxEditDistance = fuzzyMaxEditDistance,
-                                                        normalize = ::normalizeFileText,
-                                                )
-                                        ) {
-                                                null
                                         } else {
-                                                file to fuzzyScore
+                                                val allCovered =
+                                                        if (preparedQueryTokens.size <= 1) {
+                                                                true
+                                                        } else {
+                                                                val supportingNormalized =
+                                                                        NicknameUtils.searchText(nickname)
+                                                                                ?.takeIf { it.isNotBlank() }
+                                                                                ?.let(::normalizeFileText)
+                                                                FileSearchPolicy.areAllQueryTokensCoveredPrepared(
+                                                                        queryTokens = preparedQueryTokens,
+                                                                        normalizedPrimary = normalizedName,
+                                                                        preparedPrimary = preparedTarget,
+                                                                        normalizedSupporting = supportingNormalized,
+                                                                        preparedSupporting =
+                                                                                supportingNormalized?.let(FuzzyMatcher::prepareText),
+                                                                        fuzzyMinScore = fuzzyMinScore,
+                                                                        fuzzyMaxEditDistance = fuzzyMaxEditDistance,
+                                                                )
+                                                        }
+                                                if (!allCovered) null else file to fuzzyScore
                                         }
                                 }
                                 .sortedWith(

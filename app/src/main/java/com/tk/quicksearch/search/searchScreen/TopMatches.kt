@@ -368,7 +368,11 @@ private fun buildTopMatches(
             val uri = file.uri.toString()
             matches += TopMatchItem.File(
                 file = file,
-                priority = priority(file.displayName, inputs.getFileNickname(uri)),
+                priority = matcher.match(
+                    primaryText = file.displayName,
+                    query = queryContext,
+                    nickname = inputs.getFileNickname(uri),
+                ),
                 sectionOrder = order(SearchSection.FILES),
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,

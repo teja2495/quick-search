@@ -449,8 +449,9 @@ internal class SearchStartupLifecycleDelegate(
                 }
                 StartupTrace.mark("QS.Home.PinnedSettingsAvailable")
                 StartupTrace.mark("QS.Home.EnabledSectionsAvailable")
-                // After Home content is ready, so the first contact query skips the full load.
+                // After Home content is ready, so the first contact/file query skips the full load.
                 handlersProvider().prewarmContactSearch()
+                handlersProvider().prewarmFileSearch()
             }
 
             // Pinned shortcuts are part of the empty-query home surface. Restore the bounded

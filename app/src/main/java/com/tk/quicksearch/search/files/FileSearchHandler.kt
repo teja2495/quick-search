@@ -140,39 +140,56 @@ class FileSearchHandler(
             ).sortedByDescending { recentFileScores[it.uri.toString()] ?: 0 }
                 .take(resultLimit)
         }
-        val allFiles =
-            if (includeFuzzyCandidates) {
-                (exactCandidates + fileRepository.getRecentFilesSnapshot(fuzzyCandidateLimit, cancellationSignal))
-                    .distinctBy { it.uri.toString() }
-            } else {
-                exactCandidates
-            }
-
         if (includeFuzzyCandidates) {
+            val filteredExact =
+                FileSearchAlgorithm.filterCandidates(
+                    fullList = exactCandidates,
+                    query = whitespaceNormalized,
+                    enabledFileTypes = enabledFileTypes,
+                    excludedFileUris = excludedFileUris,
+                    excludedFileExtensions = excludedFileExtensions,
+                    folderWhitelistPatterns = folderWhitelistPatterns,
+                    folderBlacklistPatterns = folderBlacklistPatterns,
+                    showFolders = showFolders,
+                    showSystemFiles = showSystemFiles,
+                    extensionQuery = extensionQuery,
+                )
+            // Skip scanning 500 recent files from MediaStore when exact candidates already fill the limit.
+            if (filteredExact.size >= resultLimit) {
+                return filteredExact
+            }
+            val recentFiltered =
+                FileSearchAlgorithm.filterCandidates(
+                    fullList = fileRepository.getRecentFilesSnapshot(fuzzyCandidateLimit, cancellationSignal),
+                    query = whitespaceNormalized,
+                    enabledFileTypes = enabledFileTypes,
+                    excludedFileUris = excludedFileUris,
+                    excludedFileExtensions = excludedFileExtensions,
+                    folderWhitelistPatterns = folderWhitelistPatterns,
+                    folderBlacklistPatterns = folderBlacklistPatterns,
+                    showFolders = showFolders,
+                    showSystemFiles = showSystemFiles,
+                    extensionQuery = extensionQuery,
+                )
             // Ranking (including nicknames) happens once in UnifiedResultRanker.
-            return FileSearchAlgorithm.filterCandidates(
-                fullList = allFiles,
-                query = whitespaceNormalized,
-                enabledFileTypes = enabledFileTypes,
-                excludedFileUris = excludedFileUris,
-                excludedFileExtensions = excludedFileExtensions,
-                folderWhitelistPatterns = folderWhitelistPatterns,
-                folderBlacklistPatterns = folderBlacklistPatterns,
-                showFolders = showFolders,
-                showSystemFiles = showSystemFiles,
-                extensionQuery = extensionQuery,
-            )
+            return (filteredExact + recentFiltered).distinctBy { it.uri.toString() }
         }
 
         // Pre-fetch nicknames for all candidates so search() can apply them during
         // ranking — avoids a second pass in UnifiedSearchHandler for display-name matches.
+        val allNicknames = userPreferences.getAllFileNicknames()
         val fileNicknames =
-            allFiles.associate { file ->
-                file.uri.toString() to userPreferences.getFileNickname(file.uri.toString())
+            if (allNicknames.isEmpty()) {
+                emptyMap()
+            } else {
+                exactCandidates.associate { file ->
+                    val uri = file.uri.toString()
+                    uri to allNicknames[uri]
+                }
             }
 
         return FileSearchAlgorithm.search(
-            fullList = allFiles,
+            fullList = exactCandidates,
             queryContext = queryContext,
             enabledFileTypes = enabledFileTypes,
             excludedFileUris = excludedFileUris,
