@@ -30,6 +30,7 @@ object AppLanguageManager {
             "fr",
             "bn",
             "pt-BR",
+            "ur",
             "ru",
             "id",
             "de",

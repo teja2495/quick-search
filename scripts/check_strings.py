@@ -43,6 +43,7 @@ PLURAL_QUANTITIES = {
     "te": {"one", "other"},
     "tr": {"one", "other"},
     "uk": {"one", "few", "many", "other"},
+    "ur": {"one", "other"},
     "vi": {"other"},
     "zh-rCN": {"other"},
 }

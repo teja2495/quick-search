@@ -20,6 +20,7 @@
     <locale android:name="te" />
     <locale android:name="tr" />
     <locale android:name="uk" />
+    <locale android:name="ur" />
     <locale android:name="vi" />
     <locale android:name="zh-CN" />
 </locale-config>
