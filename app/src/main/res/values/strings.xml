@@ -1039,6 +1039,7 @@
     <string name="settings_ai_provider_meta" translatable="false">Meta AI</string>
     <string name="settings_ai_provider_opencode" translatable="false">OpenCode</string>
     <string name="settings_ai_provider_openai" translatable="false">OpenAI</string>
+    <string name="settings_ai_provider_openrouter" translatable="false">OpenRouter</string>
     <string name="settings_alias_label">Alias:</string>
     <string name="settings_amazon_domain_default" translatable="false">amazon.com</string>
     <string name="settings_amazon_domain_label">Domain:</string>

@@ -27,6 +27,7 @@ class AiSearchLlmProviderRegistryTest {
             AiSearchLlmProviderId.GROQ to "groq",
             AiSearchLlmProviderId.META to "meta",
             AiSearchLlmProviderId.OPENCODE to "opencode",
+            AiSearchLlmProviderId.OPENROUTER to "openrouter",
         )
         for ((id, storedId) in legacy) {
             val definition = requireNotNull(AiSearchLlmProviderRegistry.definition(id))
@@ -43,6 +44,10 @@ class AiSearchLlmProviderRegistryTest {
     fun keyDetectionChecksSpecificSignaturesBeforeOpenAi() {
         assertEquals(AiSearchLlmProviderId.ANTHROPIC, AiSearchLlmProviderId.detectFromApiKey(" sk-ant-test "))
         assertEquals(AiSearchLlmProviderId.OPENCODE, AiSearchLlmProviderId.detectFromApiKey("sk-" + "a".repeat(64)))
+        assertEquals(
+            AiSearchLlmProviderId.OPENROUTER,
+            AiSearchLlmProviderId.detectFromApiKey("sk-or-v1-" + "a".repeat(64)),
+        )
         assertEquals(AiSearchLlmProviderId.OPENAI, AiSearchLlmProviderId.detectFromApiKey("sk-test"))
         assertEquals(AiSearchLlmProviderId.GROQ, AiSearchLlmProviderId.detectFromApiKey("gsk_test"))
         assertEquals(AiSearchLlmProviderId.META, AiSearchLlmProviderId.detectFromApiKey("LLM|test"))

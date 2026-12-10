@@ -164,12 +164,31 @@ object AiSearchLlmProviderRegistry {
                 apiKeySignature = Regex("sk-[A-Za-z0-9]{64}"),
                 legacyPersonalContext = LegacyPersonalContext.KEEP_PLAINTEXT_FALLBACK,
             ),
+            AiSearchLlmProviderDefinition(
+                id = AiSearchLlmProviderId.OPENROUTER,
+                searchName = "OpenRouter",
+                nameRes = R.string.settings_ai_provider_openrouter,
+                priority = 7,
+                branding = AiProviderBranding(
+                    icon = R.drawable.openrouter_logo_light,
+                    iconOnDark = R.drawable.openrouter_logo_dark,
+                    attribution = AiProviderAttribution.Wordmark(R.drawable.openrouter_wordmark, 1024f / 168.582f, 16),
+                ),
+                create = { OpenRouterAiSearchLlmProvider },
+                apiKeySignature = Regex("sk-or-.*", RegexOption.DOT_MATCHES_ALL),
+                // Through OpenRouter's web plugin, which works for every model.
+                supportsNativeSearch = true,
+                supportsThinkingRequest = true,
+                supportsModelThinking = { OpenRouterModelCatalog.supportsReasoningToggle(it) },
+                featuredModels = { OpenRouterModelCatalog.pickerModels(it) },
+                preferredModel = { OpenRouterModelCatalog.preferredModel(it) },
+            ),
         )
 
     private val byId = definitions.associateBy { it.id }
     internal val ids = definitions.map { it.id }
     internal const val CUSTOM_PRIORITY = 1
-    // OpenAI's generic sk- prefix also matches Anthropic and OpenCode keys.
+    // OpenAI's generic sk- prefix also matches Anthropic, OpenCode, and OpenRouter keys.
     private val apiKeyCandidates = definitions.filter { it.apiKeySignature != null }
         .sortedBy { it.id == AiSearchLlmProviderId.OPENAI }
 

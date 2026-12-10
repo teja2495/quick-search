@@ -70,6 +70,7 @@ data class AiSearchLlmProviderId(
         val GROQ = AiSearchLlmProviderId("groq")
         val META = AiSearchLlmProviderId("meta")
         val OPENCODE = AiSearchLlmProviderId("opencode")
+        val OPENROUTER = AiSearchLlmProviderId("openrouter")
         val entries: List<AiSearchLlmProviderId>
             get() = AiSearchLlmProviderRegistry.ids
 
