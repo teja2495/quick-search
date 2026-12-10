@@ -1,5 +1,6 @@
 package com.tk.quicksearch.shared.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -128,17 +129,20 @@ fun AppExtendedFloatingActionButton(
  * Material 3 Expressive floating toolbar: one fully round `surfaceContainerHighest` pill with a
  * level-3 shadow that holds a few related actions, such as Uninstall and Cancel while selecting
  * apps. Put 56dp actions inside ([AppButton] with `AppButtonSize.Medium`, [AppIconButton] sized to
- * `FloatingActionHeight`); the pill resizes smoothly as actions appear or leave.
+ * `FloatingActionHeight`); the pill resizes smoothly as actions appear or leave. [border] outlines
+ * the pill where it floats over busy content, such as a web page.
  */
 @Composable
 fun AppFloatingToolbar(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(DesignTokens.SpacingXSmall),
+    border: BorderStroke? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
+        border = border,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shadowElevation = DesignTokens.ElevationLevel3,
