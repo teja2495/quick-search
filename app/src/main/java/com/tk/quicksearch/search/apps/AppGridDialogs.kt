@@ -374,7 +374,6 @@ internal fun AllAppsDrawer(
                 }
             },
     ) {
-        var scrollbarDragFraction by remember { mutableStateOf<Float?>(null) }
         Box(
             modifier =
                 Modifier
@@ -499,21 +498,22 @@ internal fun AllAppsDrawer(
                     )
                 }
             }
-            // Letters only make sense for the alphabetical order.
+            // Letters only make sense for the alphabetical order; other orders keep the scrollbar.
             if (sortOption == AppSortOption.NAME && normalizedQuery.isEmpty()) {
-                AllAppsScrollLetterPopup(
+                AllAppsAlphabetIndex(
                         apps = displayedApps,
                         gridState = gridState,
-                        scrollbarDragFraction = scrollbarDragFraction,
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                        endOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingXSmall,
+                )
+            } else {
+                LazyGridVerticalScrollbar(
+                        state = gridState,
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                        // Sit the thumb in the drawer's end padding, clear of the last column.
+                        thumbEndOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingSmall,
                 )
             }
-            LazyGridVerticalScrollbar(
-                    state = gridState,
-                    modifier = Modifier.align(Alignment.CenterEnd),
-                    // Sit the thumb in the drawer's end padding, clear of the last column.
-                    thumbEndOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingSmall,
-                    onDragFractionChange = { scrollbarDragFraction = it },
-            )
             // Fade the grid into the sheet behind the toolbar so its labels stay readable.
             AnimatedVisibility(
                 visible = isSelecting,

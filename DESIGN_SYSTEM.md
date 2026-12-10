@@ -248,9 +248,18 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   because `AppIconButton` uses long press for its tooltip.
 - **PDF paper.** `FilePreviewDialog` draws PDF pages on `Color.White` in every theme. Pages render
   with a transparent background, and the white is the page itself, not an app surface.
-- **Icon shadows.** App icons and search engine icons over a light wallpaper, and the All Apps
-  letter bubble, cast a shadow at a Material elevation level. A tonal surface can't separate a bare
-  icon from an arbitrary wallpaper.
+- **Icon shadows.** App icons and search engine icons over a light wallpaper cast a shadow at a
+  Material elevation level. A tonal surface can't separate a bare icon from an arbitrary wallpaper.
+- **All Apps alphabet index.** Material 3 has no fast-scroller pattern. With the name sort, the All
+  Apps drawer shows a `#`, A–Z column (`AllAppsAlphabetIndex`) in the drawer's end padding instead
+  of a scrollbar, with no container behind it. It fades in while the grid scrolls and out 3 seconds
+  after the last scroll or touch. Its touch strip stays active while hidden, so a vertical swipe
+  along the edge starts scrubbing at once; taps there do nothing until it shows. The first visible app's letter is `primary` and bold; the rest
+  use `onSurface` at `ContentMutedAlpha`. A tap or drag on a letter scrolls to it. While the index
+  is touched, a 64dp `primaryContainer` teardrop bubble beside the finger shows the letter in
+  `displaySmall`, pointing at it, with a level-3 shadow. Letter rows are shorter than 48dp, which a
+  dense index needs; dragging along the column covers the gap. Other sorts and search results keep
+  `LazyGridVerticalScrollbar`.
 - **Loading.** Every indeterminate wait uses `AppLoadingIndicator`, Material 3 Expressive's
   `LoadingIndicator`, which is still experimental in material3 1.5 (the wrapper holds the opt-in).
   Information cards (AI answers, weather, dictionary, currency, world clock) pair it with shimmering

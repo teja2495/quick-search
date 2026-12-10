@@ -50,16 +50,4 @@ class AllAppsAlphabetSeekTest {
         assertEquals('A', letterAtTrackPosition(y = 45f, trackHeightPx = 90f, letters = letters))
         assertEquals('B', letterAtTrackPosition(y = 89f, trackHeightPx = 90f, letters = letters))
     }
-
-    @Test
-    fun `popup tracks the scrollbar thumb center`() {
-        val metrics =
-                LazyGridScrollbarMetrics(
-                        totalItems = 80,
-                        scrollFraction = 0.5f,
-                        thumbSizeFraction = 0.2f,
-                )
-
-        assertEquals(250f, letterPopupThumbCenterY(500f, metrics, minThumbPx = 40f), 0.01f)
-    }
 }
