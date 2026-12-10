@@ -79,6 +79,7 @@
     <string name="app_lock_prompt_unlock">%1$s 잠금 해제</string>
     <string name="app_lock_unlock_device_credential">기기 인증으로 잠금 해제</string>
     <string name="app_lock_unavailable">이 앱의 잠금을 해제하려면 Quick Search를 여세요.</string>
+    <string name="app_lock_requires_screen_lock">앱 잠금을 사용하려면 기기에 화면 잠금을 설정하세요</string>
     <string name="action_change_icon">아이콘 변경</string>
     <string name="icon_picker_no_icon_packs">아이콘을 변경하려면 아이콘 팩을 설치하세요.</string>
     <string name="icon_picker_download_icon_packs">다운로드</string>

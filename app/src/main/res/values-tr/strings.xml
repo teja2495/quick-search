@@ -84,6 +84,7 @@
     <string name="app_lock_prompt_unlock">%1$s uygulamasının kilidini aç</string>
     <string name="app_lock_unlock_device_credential">Cihaz kimlik bilgileriyle kilidi aç</string>
     <string name="app_lock_unavailable">Bu uygulamanın kilidini açmak için Quick Search\'ü açın</string>
+    <string name="app_lock_requires_screen_lock">Uygulama Kilidi\'ni kullanmak için cihazınızda bir ekran kilidi ayarlayın</string>
 <string name="action_change_icon">Simgeyi değiştir</string>
 <string name="icon_picker_search">Simgeleri ara</string>
 <string name="icon_picker_title">"%1$s" için simgeyi değiştir</string>

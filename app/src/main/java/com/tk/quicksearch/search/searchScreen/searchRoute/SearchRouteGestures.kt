@@ -29,6 +29,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalView
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.util.hapticGestureThreshold
 import com.tk.quicksearch.shared.util.hapticGestureTriggered
 import com.tk.quicksearch.app.navigation.LocalPageSwipeController
@@ -125,6 +126,8 @@ internal fun rememberRouteGestures(
                     if (credentialIntent != null) {
                         pendingDeviceCredentialAction = onAuthenticated
                         deviceCredentialLauncher.launch(credentialIntent)
+                    } else {
+                        AppMessages.show(context, R.string.app_lock_requires_screen_lock, long = true)
                     }
                 }
                 Unit

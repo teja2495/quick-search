@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">Déverrouiller %1$s</string>
     <string name="app_lock_unlock_device_credential">Déverrouiller avec les identifiants de l’appareil</string>
     <string name="app_lock_unavailable">Ouvrez Quick Search pour déverrouiller cette appli</string>
+    <string name="app_lock_requires_screen_lock">Définissez un verrouillage de l\'écran sur votre appareil pour utiliser le verrouillage des applis</string>
 <string name="action_change_icon">Changer l\'icône</string>
 <string name="icon_picker_search">Rechercher des icônes</string>
 <string name="icon_picker_title">Changer l\'icône de « %1$s »</string>

@@ -84,6 +84,7 @@
     <string name="app_lock_prompt_unlock">Buka kunci %1$s</string>
     <string name="app_lock_unlock_device_credential">Buka kunci dengan kredensial perangkat</string>
     <string name="app_lock_unavailable">Buka Quick Search untuk membuka kunci aplikasi ini</string>
+    <string name="app_lock_requires_screen_lock">Setel kunci layar di perangkat Anda untuk menggunakan Kunci Aplikasi</string>
     <string name="action_change_icon">Ubah Ikon</string>
     <string name="icon_picker_no_icon_packs">Tidak ada paket ikon yang terpasang untuk mengubah ikon aplikasi.</string>
     <string name="icon_picker_download_icon_packs">Unduh</string>

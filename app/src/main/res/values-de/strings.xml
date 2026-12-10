@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">%1$s entsperren</string>
     <string name="app_lock_unlock_device_credential">Mit Geräteanmeldedaten entsperren</string>
     <string name="app_lock_unavailable">Öffne Quick Search, um diese App zu entsperren</string>
+    <string name="app_lock_requires_screen_lock">Richte auf deinem Gerät eine Displaysperre ein, um die App-Sperre zu verwenden</string>
     <string name="action_change_icon">Symbol ändern</string>
     <string name="icon_picker_search">Symbole suchen</string>
     <string name="icon_picker_title">Symbol für „%1$s“ ändern</string>

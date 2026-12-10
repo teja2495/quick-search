@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">%1$sను అన్‌లాక్ చేయండి</string>
     <string name="app_lock_unlock_device_credential">పరికర ఆధారాలతో అన్‌లాక్ చేయండి</string>
     <string name="app_lock_unavailable">ఈ యాప్‌ను అన్‌లాక్ చేయడానికి Quick Searchను తెరవండి</string>
+    <string name="app_lock_requires_screen_lock">యాప్ లాక్‌ను ఉపయోగించడానికి మీ పరికరంలో స్క్రీన్ లాక్‌ను సెట్ చేయండి</string>
     <string name="action_change_icon">ఐకాన్ మార్చు</string>
     <string name="icon_picker_search">చిహ్నాలను శోధించండి</string>
     <string name="icon_picker_title">"%1$s" కోసం చిహ్నాన్ని మార్చండి</string>

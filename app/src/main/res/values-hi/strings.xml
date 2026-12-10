@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">%1$s को अनलॉक करें</string>
     <string name="app_lock_unlock_device_credential">डिवाइस क्रेडेंशियल से अनलॉक करें</string>
     <string name="app_lock_unavailable">इस ऐप को अनलॉक करने के लिए Quick Search खोलें</string>
+    <string name="app_lock_requires_screen_lock">ऐप लॉक इस्तेमाल करने के लिए अपने डिवाइस पर स्क्रीन लॉक सेट करें</string>
     <string name="action_change_icon">आइकन बदलें</string>
     <string name="icon_picker_search">आइकन खोजें</string>
     <string name="icon_picker_title">"%1$s" के लिए आइकन बदलें</string>

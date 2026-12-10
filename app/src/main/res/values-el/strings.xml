@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">Ξεκλείδωμα %1$s</string>
     <string name="app_lock_unlock_device_credential">Ξεκλείδωμα με τα διαπιστευτήρια της συσκευής</string>
     <string name="app_lock_unavailable">Ανοίξτε το Quick Search για να ξεκλειδώσετε αυτήν την εφαρμογή</string>
+    <string name="app_lock_requires_screen_lock">Ορίστε κλείδωμα οθόνης στη συσκευή σας για να χρησιμοποιήσετε το κλείδωμα εφαρμογών</string>
     <string name="action_change_icon">Αλλαγή εικονιδίου</string>
     <string name="icon_picker_search">Αναζήτηση εικονιδίων</string>
     <string name="icon_picker_title">Αλλαγή εικονιδίου για το "%1$s"</string>

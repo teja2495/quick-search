@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">Разблокировать %1$s</string>
     <string name="app_lock_unlock_device_credential">Разблокировать с помощью данных устройства</string>
     <string name="app_lock_unavailable">Откройте Quick Search, чтобы разблокировать это приложение</string>
+    <string name="app_lock_requires_screen_lock">Установите блокировку экрана на устройстве, чтобы использовать блокировку приложений</string>
 <string name="action_change_icon">Изменить значок</string>
 <string name="icon_picker_search">Поиск значков</string>
 <string name="icon_picker_title">Изменить значок для «%1$s»</string>

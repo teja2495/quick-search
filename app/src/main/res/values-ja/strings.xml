@@ -84,6 +84,7 @@
     <string name="app_lock_prompt_unlock">%1$s のロックを解除</string>
     <string name="app_lock_unlock_device_credential">デバイスの認証情報でロック解除</string>
     <string name="app_lock_unavailable">このアプリのロックを解除するには Quick Search を開いてください</string>
+    <string name="app_lock_requires_screen_lock">アプリロックを使用するには、デバイスに画面ロックを設定してください</string>
     <string name="action_change_icon">アイコンを変更</string>
     <string name="icon_picker_no_icon_packs">アプリアイコンを変更するためのアイコンパックがインストールされていません。</string>
     <string name="icon_picker_download_icon_packs">ダウンロード</string>

@@ -85,6 +85,7 @@
     <string name="app_lock_prompt_unlock">Desbloquear %1$s</string>
     <string name="app_lock_unlock_device_credential">Desbloquear com as credenciais do dispositivo</string>
     <string name="app_lock_unavailable">Abra o Quick Search para desbloquear este app</string>
+    <string name="app_lock_requires_screen_lock">Defina um bloqueio de tela no seu dispositivo para usar o bloqueio de apps</string>
     <string name="action_change_icon">Alterar ícone</string>
     <string name="icon_picker_search">Buscar ícones</string>
     <string name="icon_picker_title">Alterar ícone de "%1$s"</string>

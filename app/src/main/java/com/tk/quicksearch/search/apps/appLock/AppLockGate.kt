@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.apps.appLock
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import android.app.Activity
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Bundle
@@ -113,6 +114,13 @@ object AppLockGate {
             onCancelled()
             return
         }
+        val authenticators = resolveAuthenticators(activity, allowedAuthenticators)
+        if (authenticators == null) {
+            // No biometric and no screen lock: the prompt would fail at once, so say why.
+            AppMessages.show(context, R.string.app_lock_requires_screen_lock, long = true)
+            onCancelled()
+            return
+        }
         // BiometricPrompt must be built and shown on the main thread.
         activity.runOnUiThread {
             val prompt =
@@ -125,6 +133,9 @@ object AppLockGate {
                         }
 
                         override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                            if (errorCode !in SilentErrorCodes && errString.isNotBlank()) {
+                                AppMessages.show(activity, errString)
+                            }
                             onCancelled()
                         }
                     },
@@ -132,14 +143,40 @@ object AppLockGate {
             val promptInfo =
                 BiometricPrompt.PromptInfo.Builder()
                     .setTitle(promptTitle)
-                    .setAllowedAuthenticators(allowedAuthenticators)
+                    .setAllowedAuthenticators(authenticators)
                     .apply {
-                        if (allowedAuthenticators and BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) {
+                        if (authenticators and BiometricManager.Authenticators.DEVICE_CREDENTIAL == 0) {
                             setNegativeButtonText(activity.getString(android.R.string.cancel))
                         }
                     }.build()
             prompt.authenticate(promptInfo)
         }
+    }
+
+    /** Errors the user caused or that need no explanation; everything else is shown. */
+    private val SilentErrorCodes =
+        setOf(
+            BiometricPrompt.ERROR_USER_CANCELED,
+            BiometricPrompt.ERROR_NEGATIVE_BUTTON,
+            BiometricPrompt.ERROR_CANCELED,
+        )
+
+    /**
+     * Returns the authenticators the device can actually use for [requested], or null if none.
+     * A biometric-only request falls back to biometric-or-screen-lock when no class 2 biometric is
+     * enrolled (no fingerprint, or only a "convenience" face unlock), since BiometricPrompt would
+     * otherwise error out before showing anything.
+     */
+    private fun resolveAuthenticators(context: Context, requested: Int): Int? {
+        val biometricManager = BiometricManager.from(context)
+        if (biometricManager.canAuthenticate(requested) == BiometricManager.BIOMETRIC_SUCCESS) {
+            return requested
+        }
+        val keyguardManager = context.getSystemService(KeyguardManager::class.java)
+        if (keyguardManager?.isDeviceSecure != true) return null
+        if (requested and BiometricManager.Authenticators.DEVICE_CREDENTIAL != 0) return requested
+        return BiometricManager.Authenticators.BIOMETRIC_WEAK or
+            BiometricManager.Authenticators.DEVICE_CREDENTIAL
     }
 
     private fun appLabel(context: Context, packageName: String): String =

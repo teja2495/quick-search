@@ -86,6 +86,7 @@
     <string name="app_lock_prompt_unlock">إلغاء قفل %1$s</string>
     <string name="app_lock_unlock_device_credential">فتح القفل ببيانات اعتماد الجهاز</string>
     <string name="app_lock_unavailable">افتح Quick Search لإلغاء قفل هذا التطبيق</string>
+    <string name="app_lock_requires_screen_lock">عيّن قفل شاشة على جهازك لاستخدام قفل التطبيقات</string>
     <string name="action_change_icon">تغيير الأيقونة</string>
     <string name="icon_picker_search">البحث عن الأيقونات</string>
     <string name="icon_picker_title">تغيير أيقونة "%1$s"</string>
