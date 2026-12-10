@@ -7,13 +7,24 @@ import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.search.models.ContactInfo
+import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.models.ReminderInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.app.startup.StartupTrace
+
+data class StartupPinnedItems(
+    val contacts: List<ContactInfo>,
+    val files: List<DeviceFile>,
+    val notes: List<NoteInfo>,
+    val reminders: List<ReminderInfo>,
+)
 
 class PinningHandler(
     private val scope: CoroutineScope,
@@ -52,25 +63,38 @@ class PinningHandler(
         }
     }
 
-    suspend fun loadPinnedContactsAndFilesNow() {
+    suspend fun fetchPinnedItemsParallel(): StartupPinnedItems =
         withContext(Dispatchers.IO) {
             val permissions = checkPermissions()
-
-            val pinnedContacts = loadPinnedContacts(permissions.contacts)
-            val pinnedFiles = loadPinnedFiles(permissions.files)
-            val pinnedNotes = loadPinnedNotes()
-            val pinnedReminders = loadPinnedReminders()
-
-            uiStateUpdater { state ->
-                state.copy(
-                    pinnedContacts = pinnedContacts,
-                    pinnedFiles = pinnedFiles,
-                    pinnedNotes = pinnedNotes,
-                    pinnedReminders = pinnedReminders,
+            coroutineScope {
+                val contactsDeferred = async { loadPinnedContacts(permissions.contacts) }
+                val filesDeferred = async { loadPinnedFiles(permissions.files) }
+                val notesDeferred = async { loadPinnedNotes() }
+                val remindersDeferred = async { loadPinnedReminders() }
+                StartupPinnedItems(
+                    contacts = contactsDeferred.await(),
+                    files = filesDeferred.await(),
+                    notes = notesDeferred.await(),
+                    reminders = remindersDeferred.await(),
                 )
             }
-            StartupTrace.mark("QS.Home.PinnedItemsAvailable")
         }
+
+    fun publishPinnedItems(items: StartupPinnedItems) {
+        uiStateUpdater { state ->
+            state.copy(
+                pinnedContacts = items.contacts,
+                pinnedFiles = items.files,
+                pinnedNotes = items.notes,
+                pinnedReminders = items.reminders,
+            )
+        }
+        StartupTrace.mark("QS.Home.PinnedContactsMinimalAvailable")
+        StartupTrace.mark("QS.Home.PinnedItemsAvailable")
+    }
+
+    suspend fun loadPinnedContactsAndFilesNow() {
+        publishPinnedItems(fetchPinnedItemsParallel())
     }
 
     fun loadExcludedContactsAndFiles() {

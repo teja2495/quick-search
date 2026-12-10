@@ -18,7 +18,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -221,22 +225,30 @@ internal fun rememberRouteGestures(
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
+    val coroutineScope = rememberCoroutineScope()
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                isDefaultLauncher = context.isDefaultHomeApp()
-                homeSwipeDownAction = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, isDefaultLauncher)
-                // Clear the lock action only when the user turned the service off. A service that is
-                // on but not running yet (or stopped by Android) must not wipe the user's choice.
-                // Check the saved action first so the accessibility lookups only run when it matters.
-                if (
-                    gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP) == HomeSwipeGestureAction.LOCK_SCREEN &&
-                    !LockScreenAccessibilityService.isEnabled(context) &&
-                    !LockScreenAccessibilityService.isTurnedOnInSettings(context)
-                ) {
-                    gesturePreferences.setActionFor(HomeGesture.DOUBLE_TAP, HomeSwipeGestureAction.NONE)
+                coroutineScope.launch(Dispatchers.IO) {
+                    val defaultLauncher = context.isDefaultHomeApp()
+                    val swipeDown = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, defaultLauncher)
+                    // Clear the lock action only when the user turned the service off. A service that is
+                    // on but not running yet (or stopped by Android) must not wipe the user's choice.
+                    // Check the saved action first so the accessibility lookups only run when it matters.
+                    if (
+                        gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP) == HomeSwipeGestureAction.LOCK_SCREEN &&
+                        !LockScreenAccessibilityService.isEnabled(context) &&
+                        !LockScreenAccessibilityService.isTurnedOnInSettings(context)
+                    ) {
+                        gesturePreferences.setActionFor(HomeGesture.DOUBLE_TAP, HomeSwipeGestureAction.NONE)
+                    }
+                    val doubleTap = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
+                    withContext(Dispatchers.Main.immediate) {
+                        isDefaultLauncher = defaultLauncher
+                        homeSwipeDownAction = swipeDown
+                        homeDoubleTapAction = doubleTap
+                    }
                 }
-                homeDoubleTapAction = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)

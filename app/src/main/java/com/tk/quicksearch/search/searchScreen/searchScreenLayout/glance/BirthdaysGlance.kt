@@ -52,14 +52,14 @@ internal fun rememberBirthdaysGlance(
     // Not keyed on [enabled]: typing a query hides the rows without reading contacts again.
     LaunchedEffect(refreshKey) {
         birthdays =
-            if (preferences.isShowBirthdaysEnabled() && repository.hasPermission()) {
-                withContext(Dispatchers.IO) {
+            withContext(Dispatchers.IO) {
+                if (preferences.isShowBirthdaysEnabled() && repository.hasPermission()) {
                     val today = LocalDate.now()
                     val dismissed = preferences.getDismissedBirthdays(today.toString())
                     repository.birthdaysOn(today).filterNot { it.contactId in dismissed }
+                } else {
+                    emptyList()
                 }
-            } else {
-                emptyList()
             }
     }
 

@@ -377,8 +377,11 @@ internal class SearchDerivedStateDelegate(
             if (!allowDuringQuery && results.query.isNotBlank()) {
                 return@launch
             }
-            // Until startup publishes suggestions the app lists are still empty; saving now would
-            // wipe the cached Home the next launch draws first. Later saves cover these changes.
+            // Until startup completes, Home sections are still populating; saving mid-startup would
+            // write partial data and burn extra JSON work. Deferred startup saves once at completion.
+            if (!forcePreviewRefresh && config.startupPhase != StartupPhase.COMPLETE) {
+                return@launch
+            }
             if (results.screenState is ScreenVisibilityState.Initializing) {
                 return@launch
             }

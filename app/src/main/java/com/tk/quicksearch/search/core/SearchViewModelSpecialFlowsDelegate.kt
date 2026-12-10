@@ -14,7 +14,6 @@ import kotlinx.coroutines.withContext
 internal class SearchViewModelSpecialFlowsDelegate(
     private val scope: CoroutineScope,
     private val userPreferences: com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences,
-    private val aiSearchStateFlow: Flow<AiSearchState>,
     private val clearAiSearchState: () -> Unit,
     private val cancelInactiveTools: (SearchViewModel.ActiveInformationCard) -> Unit,
     private val shouldRecordPendingAiSearchQueryInHistory: () -> Boolean,
@@ -25,6 +24,7 @@ internal class SearchViewModelSpecialFlowsDelegate(
     private val resultsStateProvider: () -> SearchResultsState,
 ) {
     private var lastAiHistoryWrite: Job? = null
+    private val aiSearchListenerStarted = java.util.concurrent.atomic.AtomicBoolean(false)
 
     fun clearInformationCardsExcept(activeCard: SearchViewModel.ActiveInformationCard) {
         cancelInactiveTools(activeCard)
@@ -77,7 +77,8 @@ internal class SearchViewModelSpecialFlowsDelegate(
         }
     }
 
-    fun setupAiSearchStateListener() {
+    fun setupAiSearchStateListener(aiSearchStateFlow: Flow<AiSearchState>) {
+        if (!aiSearchListenerStarted.compareAndSet(false, true)) return
         scope.launch {
             aiSearchStateFlow.collect { aiState ->
                 if (aiState.status == AiSearchStatus.Loading && !aiState.isFollowUp) {

@@ -103,18 +103,22 @@ internal fun rememberUpcomingAlarmGlance(enabled: Boolean): UpcomingAlarmGlance?
                     refreshKey++
                 }
             }
-        val registered =
-            runCatching {
-                ContextCompat.registerReceiver(
-                    appContext,
-                    receiver,
-                    IntentFilter(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED),
-                    ContextCompat.RECEIVER_NOT_EXPORTED,
-                )
-            }.isSuccess
+        val unregister =
+            GlanceRegistrar.register(
+                register = {
+                    ContextCompat.registerReceiver(
+                        appContext,
+                        receiver,
+                        IntentFilter(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED),
+                        ContextCompat.RECEIVER_NOT_EXPORTED,
+                    )
+                    true
+                },
+                unregister = { appContext.unregisterReceiver(receiver) },
+            )
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            if (registered) runCatching { appContext.unregisterReceiver(receiver) }
+            unregister()
         }
     }
     LaunchedEffect(repository, refreshKey) {

@@ -256,15 +256,20 @@ fun QuickSearchTheme(
                     }
                 }
             val filter = IntentFilter(wallpaperChangedAction)
-            ContextCompat.registerReceiver(
-                appContext,
-                receiver,
-                filter,
-                ContextCompat.RECEIVER_NOT_EXPORTED,
-            )
-            onDispose {
-                appContext.unregisterReceiver(receiver)
-            }
+            val dispose =
+                com.tk.quicksearch.shared.util.BackgroundRegistrar.register(
+                    register = {
+                        ContextCompat.registerReceiver(
+                            appContext,
+                            receiver,
+                            filter,
+                            ContextCompat.RECEIVER_NOT_EXPORTED,
+                        )
+                        true
+                    },
+                    unregister = { appContext.unregisterReceiver(receiver) },
+                )
+            onDispose(dispose)
         }
     }
 

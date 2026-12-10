@@ -49,18 +49,24 @@ internal object SearchViewModelInitialStateFactory {
         // Pinned apps don't depend on usage metadata, so when the Pinned tab is the one on screen
         // it shows straight from the snapshot instead of waiting for startup to publish recents.
         // Folders need the full app catalog to resolve, so a grid with folders waits for it.
+        val candidatePinnedApps =
+            rawStartupSnapshot?.homeSurface?.pinnedApps.orEmpty()
+                .filter { it.launchCountKey() in pinnedAppKeys }
         val canShowCachedPinnedTab =
             initialQuery.isBlank() &&
-                rawStartupSnapshot?.homeSurface?.pinnedApps.orEmpty().any { it.launchCountKey() in pinnedAppKeys } &&
+                candidatePinnedApps.isNotEmpty() &&
                 appFolders.isEmpty() &&
                 selectedAppSuggestionTab == AppSuggestionTabType.PINNED &&
                 AppSuggestionTabType.PINNED in enabledAppSuggestionTabs
-        val startupSnapshot =
+        // Only check PackageManager availability on the main thread for the pinned apps actually
+        // drawn in frame 1; phase 1 checks suggestedApps and recentApps off the main thread.
+        val cachedPinnedApps =
             if (canShowCachedPinnedTab) {
-                rawStartupSnapshot?.withAvailableStartupApps(appContext)
+                filterAvailableStartupApps(appContext, candidatePinnedApps)
             } else {
-                rawStartupSnapshot
+                emptyList()
             }
+        val startupSnapshot = rawStartupSnapshot
         if (startupSnapshot != null) {
             StartupTrace.mark("QS.Home.StartupSnapshotAvailable")
         }
@@ -88,6 +94,12 @@ internal object SearchViewModelInitialStateFactory {
                         startupSnapshot.customImageUri == initialCustomImageUri) &&
                     !snapshotPath.isNullOrBlank()
             }
+        val hasWallpaperPermission =
+            if (initialBackgroundSource == BackgroundSource.SYSTEM_WALLPAPER) {
+                WallpaperUtils.hasWallpaperAccessPermission(appContext)
+            } else {
+                false
+            }
         // Decode the preview off the main thread while the activity is still being created, so the
         // first composition can draw it instead of a solid color.
         val needsStartupPreview =
@@ -96,7 +108,7 @@ internal object SearchViewModelInitialStateFactory {
                     WallpaperUtils.getCachedOverlayCustomImageBitmap(initialCustomImageUri) == null
                 BackgroundSource.SYSTEM_WALLPAPER ->
                     WallpaperUtils.getCachedWallpaperBitmap(Int.MAX_VALUE) == null &&
-                        WallpaperUtils.hasWallpaperAccessPermission(appContext)
+                        hasWallpaperPermission
                 BackgroundSource.THEME -> false
             }
         if (needsStartupPreview) StartupBackgroundPreview.prefetch(initialPreviewPath)
@@ -111,21 +123,19 @@ internal object SearchViewModelInitialStateFactory {
         val pinnedCalendarEventIds = startupPreferencesReader.getPinnedCalendarEventIds()
         val pinnedNoteIds = startupPreferencesReader.getPinnedNoteIds()
         val pinnedAppShortcutIds = startupPreferencesReader.getPinnedAppShortcutIds()
-        val currentRecentItemKeys =
-            if (startupPreferencesReader.areRecentQueriesEnabled()) {
-                buildSet {
-                    startupPreferencesReader.getRecentItems()
-                        .filterIsInstance<RecentSearchEntry.Query>()
-                        .forEach { add(it.stableKey) }
-                    startupPreferencesReader.getRecentResultOpens()
-                        .forEach { add(it.stableKey) }
-                }
-            } else {
-                emptySet()
-            }
+        val recentQueriesEnabled = startupPreferencesReader.areRecentQueriesEnabled()
+        val cachedHomeRecentItems = cachedHome?.recentItems.orEmpty()
         val cachedRecentItems =
-            if (startupPreferencesReader.areRecentQueriesEnabled()) {
-                cachedHome?.recentItems.orEmpty().filter { item ->
+            if (recentQueriesEnabled && cachedHomeRecentItems.isNotEmpty()) {
+                val currentRecentItemKeys =
+                    buildSet {
+                        startupPreferencesReader.getRecentItems()
+                            .filterIsInstance<RecentSearchEntry.Query>()
+                            .forEach { add(it.stableKey) }
+                        startupPreferencesReader.getRecentResultOpens()
+                            .forEach { add(it.stableKey) }
+                    }
+                cachedHomeRecentItems.filter { item ->
                     item.entry.stableKey in currentRecentItemKeys &&
                         when (item) {
                             is RecentSearchItem.Contact ->
@@ -149,14 +159,6 @@ internal object SearchViewModelInitialStateFactory {
                 }
             } == true
 
-        // Snapshot apps reach the state only once checked for uninstalls: here for the Pinned tab drawn
-        // in the first frame, otherwise in phase 1 (publishSnapshotSuggestions).
-        val cachedPinnedApps =
-            if (canShowCachedPinnedTab) {
-                cachedHome?.pinnedApps.orEmpty().filter { it.launchCountKey() in pinnedAppKeys }
-            } else {
-                emptyList()
-            }
         val showCachedPinnedTab = canShowCachedPinnedTab && cachedPinnedApps.isNotEmpty()
         AppSearchPerformanceLogger.log {
             "startupPinned initialState showCachedPinnedTab=$showCachedPinnedTab " +
@@ -167,7 +169,7 @@ internal object SearchViewModelInitialStateFactory {
         val initialResultsState =
             SearchResultsState(
                 query = initialQuery,
-                recentApps = if (canShowCachedPinnedTab) cachedHome?.recentApps.orEmpty() else emptyList(),
+                recentApps = emptyList(),
                 pinnedApps = cachedPinnedApps,
                 screenState =
                     if (showCachedPinnedTab) {
@@ -261,6 +263,7 @@ internal object SearchViewModelInitialStateFactory {
                 hasContactPermission = hasContactPermission,
                 hasFilePermission = hasFilePermission,
                 hasCalendarPermission = hasCalendarPermission,
+                hasWallpaperPermission = hasWallpaperPermission,
             )
 
         val initialConfigState =
@@ -343,9 +346,11 @@ internal object SearchViewModelInitialStateFactory {
                 includeArchivedAppsInSearch =
                     startupPreferencesReader.shouldIncludeArchivedAppsInSearch(),
                 showInRecents = startupPreferencesReader.shouldShowInRecents(),
+                // Avoid synchronous NotificationManager binder IPC on frame 1; phase 1/optional
+                // permission refresh verifies listener access off the main thread and disables if revoked.
                 notificationDotsEnabled =
                     startupPreferencesReader.areNotificationDotsEnabled() &&
-                        NotificationDotsPermission.canEnableNotificationDots(appContext),
+                        (NotificationDotsPermission.peekNotificationListenerAccess() ?: true),
                 notificationCountsEnabled = startupPreferencesReader.areNotificationCountsEnabled(),
                 selectedAppSuggestionTab = selectedAppSuggestionTab,
                 enabledAppSuggestionTabs = enabledAppSuggestionTabs,

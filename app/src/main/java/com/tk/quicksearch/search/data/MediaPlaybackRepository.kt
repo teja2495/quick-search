@@ -49,14 +49,23 @@ class MediaPlaybackRepository(private val context: Context) {
      */
     fun activeController(): MediaController? {
         if (!isEnabled() || !hasAccess()) return null
-        return activeSessions().firstOrNull { controller ->
+        val sessions = activeSessions()
+        return sessions.firstOrNull { controller ->
             when (runCatching { controller.playbackState }.getOrNull()?.state) {
                 PlaybackState.STATE_PLAYING,
                 PlaybackState.STATE_BUFFERING,
                 -> true
                 else -> false
             }
-        } ?: currentController()
+        } ?: sessions.firstOrNull { controller ->
+            when (runCatching { controller.playbackState }.getOrNull()?.state) {
+                PlaybackState.STATE_PLAYING,
+                PlaybackState.STATE_PAUSED,
+                PlaybackState.STATE_BUFFERING,
+                -> true
+                else -> false
+            }
+        }
     }
 
     /**
@@ -79,11 +88,18 @@ class MediaPlaybackRepository(private val context: Context) {
     }
 
     /** Registers [onChanged] for whenever the set of active sessions changes; null if unavailable. */
-    fun registerSessionsListener(onChanged: () -> Unit): OnActiveSessionsChangedListener? {
+    fun registerSessionsListener(
+        handler: android.os.Handler? = null,
+        onChanged: () -> Unit,
+    ): OnActiveSessionsChangedListener? {
         val manager = mediaSessionManager ?: return null
         val listener = OnActiveSessionsChangedListener { onChanged() }
         return runCatching {
-            manager.addOnActiveSessionsChangedListener(listener, listenerComponent)
+            if (handler != null) {
+                manager.addOnActiveSessionsChangedListener(listener, listenerComponent, handler)
+            } else {
+                manager.addOnActiveSessionsChangedListener(listener, listenerComponent)
+            }
             listener
         }.getOrNull()
     }

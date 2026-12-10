@@ -178,7 +178,6 @@ internal suspend fun SearchStartupLifecycleDelegate.loadCacheAndMinimalPrefs() {
         markPermissionSnapshotRefreshed()
 
         setStartupConfig(startupConfig)
-        applyLauncherIconSelection()
 
         if (!cachedAppsList.isNullOrEmpty()) {
             val searchableAppsWarmupJob =
@@ -270,16 +269,35 @@ internal suspend fun SearchStartupLifecycleDelegate.loadRemainingStartupPreferen
         val startupPrefs =
             getStartupConfig()?.startupPreferences
                 ?: userPreferences.getStartupPreferences()
+        val prefetch = startStartupBackgroundPrefetch()
 
         withContext(Dispatchers.Main) {
             applyStartupPreferences(startupPrefs)
         }
 
+        // Apply usage metadata prefetched during the keyboard animation BEFORE refreshDerivedState
+        // so suggestions and messaging state are computed ONCE with fresh usage stats.
+        val refreshedUsageApps = prefetch.usageMetadata.await()
+        appSearchManager.applyPrefetchedUsageMetadata(refreshedUsageApps, notify = false)
+
         val lastUpdated =
             getStartupConfig()?.cachedAppsLastUpdate
                 ?: repository.cacheLastUpdatedMillis()
         withContext(Dispatchers.Default) { refreshDerivedState(lastUpdated, false) }
-        withContext(Dispatchers.Main) { updateConfigState { it.copy(isInitializing = false) } }
+        val disableNotificationDots =
+            configStateProvider().notificationDotsEnabled && !prefetch.notificationDotsPermissionOk.await()
+        if (disableNotificationDots) {
+            userPreferences.setNotificationDotsEnabled(false)
+        }
+        withContext(Dispatchers.Main) {
+            updateConfigState {
+                it.copy(
+                    isInitializing = false,
+                    notificationDotsEnabled =
+                        if (disableNotificationDots) false else it.notificationDotsEnabled,
+                )
+            }
+        }
         AppSearchPerformanceLogger.logTiming(
             event = "startupRemainingPreferencesReady",
             elapsedMs = SystemClock.elapsedRealtime() - startedAtElapsedMs,
@@ -287,7 +305,10 @@ internal suspend fun SearchStartupLifecycleDelegate.loadRemainingStartupPreferen
         )
     }
 
-internal fun SearchStartupLifecycleDelegate.applyStartupPreferences(prefs: StartupPreferencesFacade.StartupPreferences) {
+internal fun SearchStartupLifecycleDelegate.applyStartupPreferences(
+    prefs: StartupPreferencesFacade.StartupPreferences,
+    fromSettingsImport: Boolean = false,
+) {
         // Also runs after a settings import, so restored icon corners apply without a restart.
         setAppIconCornerPercent(prefs.appIconCornerPercent)
         setPrefCache(
@@ -382,7 +403,9 @@ internal fun SearchStartupLifecycleDelegate.applyStartupPreferences(prefs: Start
             userPreferences.clearRecentQueries()
         }
 
-        applyLauncherIconSelection()
-        refreshRecentItems()
-        saveStartupSurfaceSnapshotAsync(false, false)
+        if (fromSettingsImport) {
+            applyLauncherIconSelection()
+            refreshRecentItems()
+            saveStartupSurfaceSnapshotAsync(false, false)
+        }
     }

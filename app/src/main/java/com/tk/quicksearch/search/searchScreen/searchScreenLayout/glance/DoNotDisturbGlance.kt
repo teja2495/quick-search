@@ -43,48 +43,49 @@ internal fun rememberDoNotDisturbGlance(enabled: Boolean): DoNotDisturbGlance? {
     var filter by remember { mutableIntStateOf(NotificationManager.INTERRUPTION_FILTER_ALL) }
 
     DisposableEffect(show, refreshKey, notificationManager) {
+        if (!show) {
+            filter = NotificationManager.INTERRUPTION_FILTER_ALL
+            return@DisposableEffect onDispose {}
+        }
+        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        var disposed = false
         val readFilter = {
             filter =
-                if (show) {
-                    notificationManager?.currentInterruptionFilter ?: NotificationManager.INTERRUPTION_FILTER_ALL
-                } else {
-                    NotificationManager.INTERRUPTION_FILTER_ALL
-                }
+                notificationManager?.currentInterruptionFilter ?: NotificationManager.INTERRUPTION_FILTER_ALL
         }
-        readFilter()
         val receiver =
             object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) = readFilter()
             }
         val unregister =
-            if (show) {
-                GlanceRegistrar.register(
-                    register = {
-                        ContextCompat.registerReceiver(
-                            context,
-                            receiver,
-                            IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED),
-                            ContextCompat.RECEIVER_NOT_EXPORTED,
-                        )
-                        true
-                    },
-                    unregister = { context.unregisterReceiver(receiver) },
-                )
-            } else {
-                null
-            }
-        onDispose { unregister?.invoke() }
+            GlanceRegistrar.register(
+                register = {
+                    ContextCompat.registerReceiver(
+                        context,
+                        receiver,
+                        IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED),
+                        ContextCompat.RECEIVER_NOT_EXPORTED,
+                    )
+                    val initialFilter =
+                        notificationManager?.currentInterruptionFilter ?: NotificationManager.INTERRUPTION_FILTER_ALL
+                    mainHandler.post { if (!disposed) filter = initialFilter }
+                    true
+                },
+                unregister = { context.unregisterReceiver(receiver) },
+            )
+        onDispose {
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
+        }
     }
 
-    // A binder call; the grant only changes in Settings, so re-check it on resume.
-    val canTurnOff =
-        remember(refreshKey, notificationManager) {
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM &&
-                runCatching { notificationManager?.isNotificationPolicyAccessGranted == true }.getOrDefault(false)
-        }
     if (!enabled || notificationManager == null || !isDoNotDisturbOn(filter)) return null
     return DoNotDisturbGlance(
         onClick = {
+            val canTurnOff =
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+                    runCatching { notificationManager.isNotificationPolicyAccessGranted }.getOrDefault(false)
             if (canTurnOff) {
                 runCatching { notificationManager.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL) }
             }

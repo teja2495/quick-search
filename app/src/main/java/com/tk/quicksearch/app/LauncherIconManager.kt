@@ -11,10 +11,12 @@ class LauncherIconManager(
 ) {
     fun applySelection(
         selection: LauncherAppIcon,
+        force: Boolean = false,
     ) {
         // Alternate icons are adaptive-only; below API 26 they don't resolve, so keep the default.
         val resolved =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) selection else LauncherAppIcon.DEFAULT
+        if (!force && lastVerifiedSelection == resolved) return
         val packageManager = context.packageManager
         // Enable the new alias first, then disable the rest. Enabling before disabling ensures
         // Android does not kill the app when the previously-active alias is disabled.
@@ -24,6 +26,7 @@ class LauncherIconManager(
             if (option == resolved) return@forEach
             setAliasEnabled(packageManager, componentClass, enabled = false)
         }
+        lastVerifiedSelection = resolved
     }
 
     /**
@@ -58,6 +61,9 @@ class LauncherIconManager(
     }
 
     companion object {
+        @Volatile
+        private var lastVerifiedSelection: LauncherAppIcon? = null
+
         private const val DEFAULT_ALIAS = "com.tk.quicksearch.app.MainActivityAliasDefault"
         private const val MONOCHROME_LIGHT_ALIAS =
             "com.tk.quicksearch.app.MainActivityAliasMonochromeLight"

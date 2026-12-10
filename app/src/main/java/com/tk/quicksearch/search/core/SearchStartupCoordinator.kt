@@ -19,8 +19,15 @@ internal class SearchStartupCoordinator(
     private val loadCacheAndMinimalPrefsBlock: suspend () -> Unit,
     private val loadRemainingStartupPreferencesBlock: suspend () -> Unit,
     private val launchDeferredInitializationBlock: () -> Unit,
+    /** Pure IO prefetch launched after phase 1 so it overlaps with the keyboard slide-in window. */
+    private val onStartBackgroundPrefetchBlock: () -> Unit = {},
     /** Main thread, once the keyboard has settled (or right after phase 1 without one). */
     private val onKeyboardWindowEndBlock: () -> Unit = {},
+    private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.IO,
+    private val elapsedRealtimeProvider: () -> Long = SystemClock::elapsedRealtime,
+    private val beginTrace: (String) -> Unit = Trace::beginSection,
+    private val endTrace: () -> Unit = Trace::endSection,
+    private val log: (() -> String) -> Unit = AppSearchPerformanceLogger::log,
 ) {
     private companion object {
         /** Cap on waiting for the keyboard to reach full height, so a slow IME can't stall startup. */
@@ -37,44 +44,47 @@ internal class SearchStartupCoordinator(
         if (!hasStartedStartupPhases.compareAndSet(false, true)) return
 
         scope.launch(Dispatchers.Main.immediate) {
-            val startedAtMs = SystemClock.elapsedRealtime()
-            AppSearchPerformanceLogger.log { "startupPinned phase1Start" }
+            val startedAtMs = elapsedRealtimeProvider()
+            log { "startupPinned phase1Start" }
             updateStartupPhase(StartupPhase.PHASE_1_CACHE_PREFS)
-            Trace.beginSection("QS.Startup.Phase1.CachePrefs")
+            beginTrace("QS.Startup.Phase1.CachePrefs")
             try {
-                withContext(Dispatchers.IO) { loadCacheAndMinimalPrefs() }
+                withContext(ioDispatcher) { loadCacheAndMinimalPrefs() }
             } finally {
-                Trace.endSection()
+                endTrace()
             }
 
-            AppSearchPerformanceLogger.log {
-                "startupPinned phase1Done atMs=${SystemClock.elapsedRealtime() - startedAtMs}"
+            log {
+                "startupPinned phase1Done atMs=${elapsedRealtimeProvider() - startedAtMs}"
             }
+            // Start pure background IO prefetch now so Home data warms in parallel while the main
+            // thread drives the keyboard slide-in animation.
+            onStartBackgroundPrefetchBlock()
             kotlinx.coroutines.yield()
             if (shouldReserveKeyboardStartupWindow()) {
                 withTimeoutOrNull(KeyboardStartupMaxWaitMs) { startupKeyboardVisible.await() }
             }
 
-            AppSearchPerformanceLogger.log {
-                "startupPinned keyboardWaitDone atMs=${SystemClock.elapsedRealtime() - startedAtMs}"
+            log {
+                "startupPinned keyboardWaitDone atMs=${elapsedRealtimeProvider() - startedAtMs}"
             }
             onKeyboardWindowEndBlock()
             updateStartupPhase(StartupPhase.PHASE_2_HEAVY_FEATURES)
-            Trace.beginSection("QS.Startup.Phase2.HeavyInit")
+            beginTrace("QS.Startup.Phase2.HeavyInit")
             try {
-                withContext(Dispatchers.IO) { loadRemainingStartupPreferences() }
+                withContext(ioDispatcher) { loadRemainingStartupPreferences() }
             } finally {
-                Trace.endSection()
+                endTrace()
             }
 
-            AppSearchPerformanceLogger.log {
-                "startupPinned phase2Done atMs=${SystemClock.elapsedRealtime() - startedAtMs}"
+            log {
+                "startupPinned phase2Done atMs=${elapsedRealtimeProvider() - startedAtMs}"
             }
-            Trace.beginSection("QS.Startup.Phase3.DeferredInit")
+            beginTrace("QS.Startup.Phase3.DeferredInit")
             try {
                 launchDeferredInitialization()
             } finally {
-                Trace.endSection()
+                endTrace()
             }
         }
     }

@@ -183,7 +183,6 @@ internal fun SearchStartupLifecycleDelegate.initializeWithCacheMinimal(
                 isStartupCoreSurfaceReady = true,
             )
         }
-        saveStartupSurfaceSnapshotAsync(false, false)
     }
 
 internal suspend fun SearchStartupLifecycleDelegate.publishCurrentStartupAppSuggestions() {

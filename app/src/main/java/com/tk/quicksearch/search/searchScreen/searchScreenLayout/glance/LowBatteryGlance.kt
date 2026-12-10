@@ -177,19 +177,10 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
         // The time-to-full estimate can change at a steady level, so re-read it at most once a minute.
         var lastInputs: List<Int>? = null
         var lastReadMillis = 0L
-        fun updateBattery(intent: Intent?) {
-            val inputs =
-                intent?.let {
-                    listOf(
-                        it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_STATUS, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
-                    )
-                }
-            val now = SystemClock.elapsedRealtime()
-            if (inputs != null && inputs == lastInputs && now - lastReadMillis < 60_000L) return
-            val status = BatteryStatus.from(intent, batteryManager) ?: return
+        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        var disposed = false
+        fun applyBatteryStatus(status: BatteryStatus, inputs: List<Int>?, now: Long) {
+            if (disposed) return
             lastInputs = inputs
             lastReadMillis = now
             battery = status
@@ -203,6 +194,21 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
                 } else {
                     dismissedPercent
                 }
+        }
+        fun updateBattery(intent: Intent?) {
+            val inputs =
+                intent?.let {
+                    listOf(
+                        it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+                        it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+                        it.getIntExtra(BatteryManager.EXTRA_STATUS, -1),
+                        it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
+                    )
+                }
+            val now = SystemClock.elapsedRealtime()
+            if (inputs != null && inputs == lastInputs && now - lastReadMillis < 60_000L) return
+            val status = BatteryStatus.from(intent, batteryManager) ?: return
+            applyBatteryStatus(status, inputs, now)
         }
         fun updatePowerSave() {
             isPowerSaveOn = runCatching { powerManager?.isPowerSaveMode }.getOrNull() == true
@@ -220,14 +226,39 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
             IntentFilter(Intent.ACTION_BATTERY_CHANGED).apply {
                 addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
             }
-        // Battery changes are sticky, so registering hands back the current level immediately.
-        val sticky =
-            runCatching {
-                ContextCompat.registerReceiver(appContext, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-            }.getOrNull()
-        updateBattery(sticky)
-        updatePowerSave()
-        onStopOrDispose { runCatching { appContext.unregisterReceiver(receiver) } }
+        // Register and read sticky battery + power-save state off the main thread during launch.
+        val unregister =
+            GlanceRegistrar.register(
+                register = {
+                    val sticky =
+                        ContextCompat.registerReceiver(appContext, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+                    val inputs =
+                        sticky?.let {
+                            listOf(
+                                it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+                                it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+                                it.getIntExtra(BatteryManager.EXTRA_STATUS, -1),
+                                it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
+                            )
+                        }
+                    val now = SystemClock.elapsedRealtime()
+                    val status = BatteryStatus.from(sticky, batteryManager)
+                    val powerSave = runCatching { powerManager?.isPowerSaveMode }.getOrNull() == true
+                    mainHandler.post {
+                        if (!disposed) {
+                            if (status != null) applyBatteryStatus(status, inputs, now)
+                            isPowerSaveOn = powerSave
+                        }
+                    }
+                    true
+                },
+                unregister = { appContext.unregisterReceiver(receiver) },
+            )
+        onStopOrDispose {
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
+        }
     }
 
     val current = battery.takeIf { enabled }

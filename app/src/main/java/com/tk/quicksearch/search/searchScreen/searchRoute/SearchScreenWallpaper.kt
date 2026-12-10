@@ -25,6 +25,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
+import com.tk.quicksearch.shared.util.BackgroundRegistrar
 import com.tk.quicksearch.shared.util.StartupBackgroundPreview
 import com.tk.quicksearch.shared.util.WallpaperUtils
 
@@ -105,15 +106,20 @@ internal fun SearchScreenWallpaperLogic(
                     }
                 }
             val filter = IntentFilter(wallpaperChangedAction)
-            ContextCompat.registerReceiver(
-                appContext,
-                receiver,
-                filter,
-                ContextCompat.RECEIVER_NOT_EXPORTED,
-            )
-            onDispose {
-                appContext.unregisterReceiver(receiver)
-            }
+            val dispose =
+                BackgroundRegistrar.register(
+                    register = {
+                        ContextCompat.registerReceiver(
+                            appContext,
+                            receiver,
+                            filter,
+                            ContextCompat.RECEIVER_NOT_EXPORTED,
+                        )
+                        true
+                    },
+                    unregister = { appContext.unregisterReceiver(receiver) },
+                )
+            onDispose(dispose)
         }
     }
 
@@ -145,6 +151,7 @@ internal fun SearchScreenWallpaperLogic(
     if (!retainBitmap) return SearchScreenWallpaperState(null, false, false, false)
 
     val shouldUseStartupPreview = wallpaperChangeVersion == 0
+    val latestStartupPreviewPath by rememberUpdatedState(state.startupBackgroundPreviewPath)
     val sourceWallpaperState =
         produceState<WallpaperBitmapState>(
             initialValue =
@@ -170,8 +177,6 @@ internal fun SearchScreenWallpaperLogic(
                 },
             state.backgroundSource,
             state.hasWallpaperPermission,
-            state.wallpaperAvailable,
-            state.startupBackgroundPreviewPath,
             wallpaperChangeVersion,
             wallpaperDivisor,
         ) {
@@ -187,7 +192,7 @@ internal fun SearchScreenWallpaperLogic(
                     value = WallpaperBitmapState(imageBitmap = cachedWallpaper, loadResult = null)
                 } else if (shouldUseStartupPreview) {
                     WallpaperUtils.loadStartupBackgroundPreviewBitmap(
-                        previewPath = state.startupBackgroundPreviewPath,
+                        previewPath = latestStartupPreviewPath,
                     )?.asImageBitmap()?.let {
                         value = WallpaperBitmapState(imageBitmap = it, loadResult = null)
                     }
@@ -234,7 +239,6 @@ internal fun SearchScreenWallpaperLogic(
             ),
             state.backgroundSource,
             state.customImageUri,
-            state.startupBackgroundPreviewPath,
             customImageDivisor,
         ) {
             if (state.backgroundSource != BackgroundSource.CUSTOM_IMAGE) {
@@ -245,7 +249,7 @@ internal fun SearchScreenWallpaperLogic(
             // A blur change only reloads the image at a new size; keep showing the current one.
             if (value.imageBitmap == null) {
                 WallpaperUtils.loadStartupBackgroundPreviewBitmap(
-                    previewPath = state.startupBackgroundPreviewPath,
+                    previewPath = latestStartupPreviewPath,
                 )?.asImageBitmap()?.let { value = value.copy(imageBitmap = it) }
             }
 

@@ -34,17 +34,26 @@ object NotificationDotsPermission {
     private val rebindScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var deferredRebindJob: Job? = null
 
+    @Volatile
+    private var cachedNotificationListenerAccess: Boolean? = null
+
+    fun peekNotificationListenerAccess(): Boolean? = cachedNotificationListenerAccess
+
     fun hasNotificationListenerAccess(context: Context): Boolean {
         // NotificationManagerCompat caches the enabled-listener list and can keep reporting access
         // after it is revoked, so ask the platform directly where that API exists.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            val notificationManager = context.getSystemService(NotificationManager::class.java)
-            val component = ComponentName(context, NotificationDotsListenerService::class.java)
-            runCatching { notificationManager?.isNotificationListenerAccessGranted(component) }
-                .getOrNull()
-                ?.let { return it }
-        }
-        return NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
+        val granted =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                val notificationManager = context.getSystemService(NotificationManager::class.java)
+                val component = ComponentName(context, NotificationDotsListenerService::class.java)
+                runCatching { notificationManager?.isNotificationListenerAccessGranted(component) }
+                    .getOrNull()
+                    ?: NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
+            } else {
+                NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
+            }
+        cachedNotificationListenerAccess = granted
+        return granted
     }
 
     fun canEnableNotificationDots(context: Context): Boolean = hasNotificationListenerAccess(context)

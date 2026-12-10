@@ -158,8 +158,17 @@ internal fun rememberAtAGlanceItems(
 ): AtAGlanceItems {
     val context = LocalContext.current
     val refreshKey = rememberResumeRefreshKey()
-    val hasNotificationAccess =
-        remember(refreshKey) { NotificationDotsPermission.hasNotificationListenerAccess(context) }
+    val hasNotificationAccess by
+        androidx.compose.runtime.produceState(
+            initialValue = NotificationDotsPermission.peekNotificationListenerAccess() ?: false,
+            context,
+            refreshKey,
+        ) {
+            value =
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    NotificationDotsPermission.hasNotificationListenerAccess(context)
+                }
+        }
     val battery = rememberBatteryGlances(enabled)
     val notifications = rememberNotificationGlances(enabled, hasNotificationAccess)
     val alarm = rememberUpcomingAlarmGlance(enabled)

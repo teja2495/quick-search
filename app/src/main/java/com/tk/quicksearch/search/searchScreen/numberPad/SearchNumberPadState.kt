@@ -196,11 +196,14 @@ internal fun ProvideSearchNumberPad(
     }
     padState.updateRequested(requested)
 
+    var hadRequestedPad by remember { mutableStateOf(false) }
     LaunchedEffect(requested) {
         if (requested) {
+            hadRequestedPad = true
             systemKeyboard?.hide()
             if (!padState.isFieldFocused) runCatching { focusRequester.requestFocus() }
-        } else if (padState.isFieldFocused) {
+        } else if (hadRequestedPad && padState.isFieldFocused) {
+            hadRequestedPad = false
             padState.awaitKeyboardHandOff {
                 // Let the field restart its input session with the keyboard unblocked first.
                 withFrameNanos { }
@@ -210,6 +213,8 @@ internal fun ProvideSearchNumberPad(
                     target > 0 && ime.getBottom(density) >= target
                 }.first { it }
             }
+        } else {
+            hadRequestedPad = false
         }
     }
 

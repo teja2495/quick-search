@@ -63,22 +63,33 @@ internal fun rememberAirplaneModeGlance(enabled: Boolean): AirplaneModeGlance? {
     var isOn by remember { mutableStateOf(false) }
 
     DisposableEffect(show, refreshKey) {
-        val readState = { isOn = show && isAirplaneModeOn(context) }
-        readState()
+        if (!show) {
+            isOn = false
+            return@DisposableEffect onDispose {}
+        }
+        val mainHandler = Handler(Looper.getMainLooper())
+        var disposed = false
         val receiver =
             object : BroadcastReceiver() {
-                override fun onReceive(context: Context, intent: Intent) = readState()
+                override fun onReceive(context: Context, intent: Intent) {
+                    isOn = isAirplaneModeOn(context)
+                }
             }
         val unregister =
-            if (show) {
-                GlanceRegistrar.register(
-                    register = { registerSystemReceiver(context, receiver, Intent.ACTION_AIRPLANE_MODE_CHANGED) },
-                    unregister = { context.unregisterReceiver(receiver) },
-                )
-            } else {
-                null
-            }
-        onDispose { unregister?.invoke() }
+            GlanceRegistrar.register(
+                register = {
+                    val registered = registerSystemReceiver(context, receiver, Intent.ACTION_AIRPLANE_MODE_CHANGED)
+                    val initial = isAirplaneModeOn(context)
+                    mainHandler.post { if (!disposed) isOn = initial }
+                    registered
+                },
+                unregister = { context.unregisterReceiver(receiver) },
+            )
+        onDispose {
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
+        }
     }
 
     if (!enabled || !isOn) return null
@@ -113,29 +124,38 @@ internal fun rememberHotspotGlance(enabled: Boolean): HotspotGlance? {
     var isOn by remember { mutableStateOf(false) }
 
     DisposableEffect(show, refreshKey) {
+        if (!show) {
+            isOn = false
+            return@DisposableEffect onDispose {}
+        }
+        val mainHandler = Handler(Looper.getMainLooper())
+        var disposed = false
         val receiver =
             object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) {
-                    isOn = show && isHotspotOn(context, intent)
+                    isOn = isHotspotOn(context, intent)
                 }
             }
-        var registered = false
-        if (show) {
-            val sticky =
-                runCatching {
-                    ContextCompat.registerReceiver(
-                        context,
-                        receiver,
-                        IntentFilter(ACTION_WIFI_AP_STATE_CHANGED),
-                        ContextCompat.RECEIVER_NOT_EXPORTED,
-                    ).also { registered = true }
-                }.getOrNull()
-            isOn = isHotspotOn(context, sticky)
-        } else {
-            isOn = false
-        }
+        val unregister =
+            GlanceRegistrar.register(
+                register = {
+                    val sticky =
+                        ContextCompat.registerReceiver(
+                            context,
+                            receiver,
+                            IntentFilter(ACTION_WIFI_AP_STATE_CHANGED),
+                            ContextCompat.RECEIVER_NOT_EXPORTED,
+                        )
+                    val initial = isHotspotOn(context, sticky)
+                    mainHandler.post { if (!disposed) isOn = initial }
+                    true
+                },
+                unregister = { context.unregisterReceiver(receiver) },
+            )
         onDispose {
-            if (registered) runCatching { context.unregisterReceiver(receiver) }
+            disposed = true
+            mainHandler.removeCallbacksAndMessages(null)
+            unregister()
         }
     }
 
@@ -173,36 +193,42 @@ internal fun rememberWifiSignInGlance(enabled: Boolean): WifiSignInGlance? {
             } else {
                 null
             }
-        needsSignIn = connectivityManager != null && hasCaptivePortalWifi(connectivityManager)
-        if (show && !needsSignIn) WifiSignInDismissal.dismissed = false
+        if (connectivityManager == null) {
+            needsSignIn = false
+            return@DisposableEffect onDispose {}
+        }
 
-        // Callbacks arrive on a system thread; state is only written on the main thread.
+        // Callbacks and initial read run off the main thread; state is only written on the main thread.
         val mainHandler = Handler(Looper.getMainLooper())
         var disposed = false
         val callback =
-            connectivityManager?.let {
-                CaptivePortalWifiCallback(it) { value ->
-                    mainHandler.post {
-                        if (!disposed) {
-                            needsSignIn = value
-                            if (!value) WifiSignInDismissal.dismissed = false
-                        }
+            CaptivePortalWifiCallback(connectivityManager) { value ->
+                mainHandler.post {
+                    if (!disposed) {
+                        needsSignIn = value
+                        if (!value) WifiSignInDismissal.dismissed = false
                     }
                 }
             }
         val unregister =
-            if (callback != null) {
-                GlanceRegistrar.register(
-                    register = { registerWifiNetworkCallback(connectivityManager, callback) },
-                    unregister = { connectivityManager.unregisterNetworkCallback(callback) },
-                )
-            } else {
-                null
-            }
+            GlanceRegistrar.register(
+                register = {
+                    val registered = registerWifiNetworkCallback(connectivityManager, callback)
+                    val initial = hasCaptivePortalWifi(connectivityManager)
+                    mainHandler.post {
+                        if (!disposed) {
+                            needsSignIn = initial
+                            if (!initial) WifiSignInDismissal.dismissed = false
+                        }
+                    }
+                    registered
+                },
+                unregister = { connectivityManager.unregisterNetworkCallback(callback) },
+            )
         onDispose {
             disposed = true
             mainHandler.removeCallbacksAndMessages(null)
-            unregister?.invoke()
+            unregister()
         }
     }
 

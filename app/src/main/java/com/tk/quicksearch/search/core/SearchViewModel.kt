@@ -102,16 +102,16 @@ class SearchViewModel(
     SearchViewModelContactActionsApi,
     SearchViewModelSearchEngineApi {
     internal val appContext = application.applicationContext
-    private val startupPreferencesReader = UserAppPreferences(appContext)
+    internal val userPreferences = UserAppPreferences(appContext)
     private val startupSurfaceStore = StartupSurfaceStore(appContext)
     private val initialState =
         StartupTrace.section("QS.Startup.ViewModel.InitialState") {
-            startupPreferencesReader.applyDefaultLauncherPreferencesIfNeeded(
+            userPreferences.applyDefaultLauncherPreferencesIfNeeded(
                 appContext.cachedDefaultHomeAppStatus(),
             )
             SearchViewModelInitialStateFactory.create(
                 appContext = appContext,
-                startupPreferencesReader = startupPreferencesReader,
+                startupPreferencesReader = userPreferences,
                 startupSurfaceStore = startupSurfaceStore,
                 inMemoryRetainedQuery = inMemoryRetainedQuery,
             )
@@ -137,7 +137,6 @@ class SearchViewModel(
     private val appSettingsRepository by lazy {
         AppSettingsRepository(appContext)
     }
-    internal val userPreferences by lazy { UserAppPreferences(appContext) }
     internal val launcherIconManager by lazy { LauncherIconManager(appContext) }
     private val contactPreferences by lazy {
         com.tk.quicksearch.search.data.preferences.ContactPreferences(
@@ -313,8 +312,8 @@ class SearchViewModel(
             config = _configState.value,
         )
 
-    private val handlers: SearchHandlerContainer by lazy { SearchHandlerContainer(application = application, appContext = appContext, userPreferences = userPreferences, scope = viewModelScope, repository = repository, contactRepository = contactRepository, fileRepository = fileRepository, calendarRepository = calendarRepository, notesRepository = notesRepository, appShortcutRepository = appShortcutRepository, settingsShortcutRepository = settingsShortcutRepository, appSettingsRepository = appSettingsRepository, permissionManager = permissionManager, searchOperations = searchOperations, startupDispatcher = startupDispatcher, updateUiState = this::updateUiState, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, refreshSecondarySearches = this::refreshSecondarySearches, refreshAppShortcutsState = this::refreshAppShortcutsState, refreshAppSuggestions = this::refreshAppSuggestions, refreshDerivedState = this::refreshDerivedState, showToast = this::showToast, currentStateProvider = ::currentSearchState, isLowRamDevice = isLowRamDevice(appContext)) }
-    private val startupCoordinator by lazy { SearchStartupCoordinator(scope = viewModelScope, hasStartedStartupPhases = hasStartedStartupPhases, updateStartupPhase = { phase -> updateConfigState { it.copy(startupPhase = phase) } }, shouldReserveKeyboardStartupWindow = { openKeyboardOnLaunch }, loadCacheAndMinimalPrefsBlock = this::loadCacheAndMinimalPrefs, loadRemainingStartupPreferencesBlock = this::loadRemainingStartupPreferences, launchDeferredInitializationBlock = this::launchDeferredInitialization, onKeyboardWindowEndBlock = { startupLifecycleDelegate.publishPendingSnapshotSuggestions() }) }
+    private val handlers: SearchHandlerContainer by lazy { SearchHandlerContainer(application = application, appContext = appContext, userPreferences = userPreferences, scope = viewModelScope, repository = repository, contactRepository = contactRepository, fileRepository = fileRepository, calendarRepository = calendarRepository, notesRepository = notesRepository, appShortcutRepository = appShortcutRepository, settingsShortcutRepository = settingsShortcutRepository, appSettingsRepository = appSettingsRepository, permissionManager = permissionManager, searchOperations = searchOperations, startupDispatcher = startupDispatcher, updateUiState = this::updateUiState, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, refreshSecondarySearches = this::refreshSecondarySearches, refreshAppShortcutsState = this::refreshAppShortcutsState, refreshAppSuggestions = this::refreshAppSuggestions, refreshDerivedState = this::refreshDerivedState, showToast = this::showToast, currentStateProvider = ::currentSearchState, isLowRamDevice = isLowRamDevice(appContext), onAiSearchHandlerCreated = { aiFlow -> specialFlowsDelegate.setupAiSearchStateListener(aiFlow) }, getDirectDialEnabled = { directDialEnabled }, getHasSeenDirectDialChoice = { hasSeenDirectDialChoice }, clearQuery = this::onNavigationTriggered, externalNavigation = { _externalNavigationEvent.tryEmit(Unit) }, onRequestAiSearch = { query, addToSearchHistory -> shouldRecordPendingAiSearchQueryInHistory = addToSearchHistory; handlers.aiSearchHandler.requestAiSearch(query) }, showFormattedToast = { resId, formatArg -> showToast(runCatching { if (formatArg != null) getApplication<Application>().getString(resId, formatArg) else getApplication<Application>().getString(resId) }.getOrElse { getApplication<Application>().getString(resId) }) }) }
+    private val startupCoordinator by lazy { SearchStartupCoordinator(scope = viewModelScope, hasStartedStartupPhases = hasStartedStartupPhases, updateStartupPhase = { phase -> updateConfigState { it.copy(startupPhase = phase) } }, shouldReserveKeyboardStartupWindow = { openKeyboardOnLaunch }, loadCacheAndMinimalPrefsBlock = this::loadCacheAndMinimalPrefs, loadRemainingStartupPreferencesBlock = this::loadRemainingStartupPreferences, launchDeferredInitializationBlock = this::launchDeferredInitialization, onStartBackgroundPrefetchBlock = { startupLifecycleDelegate.startStartupBackgroundPrefetch() }, onKeyboardWindowEndBlock = { startupLifecycleDelegate.publishPendingSnapshotSuggestions() }) }
     private val toolCoordinator by lazy { SearchToolCoordinator(appContext = appContext, scope = viewModelScope, workerDispatcher = Dispatchers.Default, userPreferences = userPreferences, currencyConverterHandler = handlers.currencyConverterHandler, worldClockHandler = handlers.worldClockHandler, dictionaryHandler = handlers.dictionaryHandler, weatherHandler = handlers.weatherHandler, toolAliasStateProvider = { ToolAliasState(lockedToolMode = lockedToolMode, lockedCurrencyConverterAlias = lockedCurrencyConverterAlias, lockedWorldClockAlias = lockedWorldClockAlias, lockedDictionaryAlias = lockedDictionaryAlias, lockedWeatherAlias = lockedWeatherAlias, lockedCustomToolId = lockedCustomToolId) }, hasApiKeyProvider = { _featureState.value.hasApiKey }, currentResultsProvider = { _resultsState.value }, currentQueryProvider = { _resultsState.value.query }, clearInformationCardsExcept = this::clearInformationCardsExcept, updateResultsState = this::updateResultsState, showToast = this::showToast, setQuery = this::onQueryChange) }
     private val queryCoordinator by lazy { SearchQueryCoordinator(scope = viewModelScope, workerDispatcher = Dispatchers.Default, handlers = handlers, toolCoordinator = toolCoordinator, userPreferences = userPreferences, appSearchDebounceMs = APP_SEARCH_DEBOUNCE_MS, aliasStateProvider = { SearchQueryAliasState(lockedShortcutTarget = lockedShortcutTarget, lockedAliasSearchSection = lockedAliasSearchSection, lockedToolMode = lockedToolMode, lockedCurrencyConverterAlias = lockedCurrencyConverterAlias, lockedWorldClockAlias = lockedWorldClockAlias, lockedDictionaryAlias = lockedDictionaryAlias, lockedWeatherAlias = lockedWeatherAlias, lockedCustomToolId = lockedCustomToolId, lockedTaskerIntentId = lockedTaskerIntentId) }, updateAliasState = { state -> lockedShortcutTarget = state.lockedShortcutTarget; lockedAliasSearchSection = state.lockedAliasSearchSection; lockedToolMode = state.lockedToolMode; lockedCurrencyConverterAlias = state.lockedCurrencyConverterAlias; lockedWorldClockAlias = state.lockedWorldClockAlias; lockedDictionaryAlias = state.lockedDictionaryAlias; lockedWeatherAlias = state.lockedWeatherAlias; lockedCustomToolId = state.lockedCustomToolId; lockedTaskerIntentId = state.lockedTaskerIntentId }, currentResultsStateProvider = { _resultsState.value }, updateUiState = this::updateUiState, updateResultsState = this::updateResultsState, clearInformationCardsExcept = this::clearInformationCardsExcept, getSearchableAppsSnapshot = this::getSearchableAppsSnapshot, getGridItemCount = this::getGridItemCount, loadAppShortcuts = this::loadAppShortcuts, refreshRecentItems = this::refreshRecentItems, refreshAliasRecentItems = this::refreshAliasRecentItems, setAliasFileTypeFilter = { historyDelegate.setAliasFileTypeFilter(it) }) }
     internal val visibilityStateResolver by lazy { SearchVisibilityStateResolver() }
@@ -344,9 +343,9 @@ class SearchViewModel(
             directDialEnabledProvider = { legacyPreferenceState.directDialEnabled },
             setDirectDialEnabled = { legacyPreferenceState.directDialEnabled = it },
         )
-    private val startupLifecycleDelegate by lazy { SearchStartupLifecycleDelegate(scope = viewModelScope, applicationProvider = { getApplication() }, repository = repository, userPreferences = userPreferences, handlersProvider = { handlers }, resultsStateProvider = { _resultsState.value }, permissionStateProvider = { _permissionState.value }, configStateProvider = { _configState.value }, stateAccess = startupLifecycleStateAccess, getStartupConfig = { startupConfig }, setStartupConfig = { startupConfig = it }, setPrefCache = { prefCache = it }, readStartupPreferencesSnapshot = this::startupPreferencesSnapshot, readLoadedPreferencesSnapshot = this::loadedPreferencesSnapshot, updatePermissionState = this::updatePermissionState, updateFeatureState = this::updateFeatureState, updateResultsState = this::updateResultsState, updateUiState = this::updateUiState, updateConfigState = this::updateConfigState, applyVisibilityStates = this::applyVisibilityStates, hasContactPermission = this::hasContactPermission, hasFilePermission = this::hasFilePermission, hasCalendarPermission = this::hasCalendarPermission, clearQuery = this::clearQuery, refreshApps = { refreshApps() }, refreshAppSuggestions = { refreshAppSuggestions() }, warmSearchableAppsSnapshot = this::warmSearchableAppsSnapshot, refreshSettingsState = { refreshSettingsState() }, refreshAppShortcutsState = { refreshAppShortcutsState() }, refreshAppShortcutsStateFromBackground = { staticDataDelegate.refreshAppShortcutsStateFromBackground() }, refreshDerivedState = this::refreshDerivedState, refreshPostStartupState = this::refreshPostStartupState, saveStartupSurfaceSnapshotAsync = this::saveStartupSurfaceSnapshotAsync, applyPreferenceCacheToLegacyVars = this::applyPreferenceCacheToLegacyVars, applyLauncherIconSelection = this::applyLauncherIconSelection, refreshRecentItems = this::refreshRecentItems, awaitRecentItemsReady = historyDelegate::awaitRecentItemsReady, getGridItemCount = this::getGridItemCount, selectSuggestedApps = this::extractSuggestedApps, shouldShowSearchBarWelcome = this::shouldShowSearchBarWelcome, loadApps = { staticDataDelegate.loadAppsForStartup() }, loadSettingsShortcuts = this::loadSettingsShortcuts, loadAppSettings = { handlers.appSettingsSearchHandler.loadSettings() }, loadAppShortcuts = { staticDataDelegate.loadAppShortcutsForStartup() }, startupDispatcher = startupDispatcher, loadPinnedAndExcludedCalendarEvents = this::loadPinnedAndExcludedCalendarEvents, setDirectDialEnabled = this::setDirectDialEnabled, isQueryActive = { _resultsState.value.query.isNotBlank() }, rerunCurrentQuery = { queryCoordinator.rerunCurrentQuery() }, rerunCurrentQueryResolvingAliases = { queryCoordinator.rerunCurrentQueryResolvingAliases() }, startupSnapshotProvider = { initialState.startupSnapshot }) }
+    private val startupLifecycleDelegate by lazy { SearchStartupLifecycleDelegate(scope = viewModelScope, applicationProvider = { getApplication() }, repository = repository, userPreferences = userPreferences, handlersProvider = { handlers }, resultsStateProvider = { _resultsState.value }, permissionStateProvider = { _permissionState.value }, configStateProvider = { _configState.value }, stateAccess = startupLifecycleStateAccess, getStartupConfig = { startupConfig }, setStartupConfig = { startupConfig = it }, setPrefCache = { prefCache = it }, readStartupPreferencesSnapshot = this::startupPreferencesSnapshot, readLoadedPreferencesSnapshot = this::loadedPreferencesSnapshot, updatePermissionState = this::updatePermissionState, updateFeatureState = this::updateFeatureState, updateResultsState = this::updateResultsState, updateUiState = this::updateUiState, updateConfigState = this::updateConfigState, applyVisibilityStates = this::applyVisibilityStates, hasContactPermission = this::hasContactPermission, hasFilePermission = this::hasFilePermission, hasCalendarPermission = this::hasCalendarPermission, clearQuery = this::clearQuery, refreshApps = { refreshApps() }, refreshAppSuggestions = { refreshAppSuggestions() }, warmSearchableAppsSnapshot = this::warmSearchableAppsSnapshot, refreshSettingsState = { refreshSettingsState() }, refreshAppShortcutsState = { refreshAppShortcutsState() }, refreshAppShortcutsStateFromBackground = { staticDataDelegate.refreshAppShortcutsStateFromBackground() }, refreshDerivedState = this::refreshDerivedState, refreshPostStartupState = this::refreshPostStartupState, saveStartupSurfaceSnapshotAsync = this::saveStartupSurfaceSnapshotAsync, applyPreferenceCacheToLegacyVars = this::applyPreferenceCacheToLegacyVars, applyLauncherIconSelection = this::applyLauncherIconSelection, refreshRecentItems = this::refreshRecentItems, computeRecentItems = historyDelegate::computeRecentItems, publishPrefetchedRecentItems = historyDelegate::publishPrefetchedRecentItems, awaitRecentItemsReady = historyDelegate::awaitRecentItemsReady, getGridItemCount = this::getGridItemCount, selectSuggestedApps = this::extractSuggestedApps, shouldShowSearchBarWelcome = this::shouldShowSearchBarWelcome, loadApps = { staticDataDelegate.loadAppsForStartup() }, loadSettingsShortcuts = this::loadSettingsShortcuts, loadAppSettings = { handlers.appSettingsSearchHandler.loadSettings() }, loadAppShortcuts = { staticDataDelegate.loadAppShortcutsForStartup() }, startupDispatcher = startupDispatcher, loadPinnedAndExcludedCalendarEvents = this::loadPinnedAndExcludedCalendarEvents, fetchCalendarHomeData = staticDataDelegate::fetchCalendarHomeData, publishCalendarHomeData = staticDataDelegate::publishCalendarHomeData, setDirectDialEnabled = this::setDirectDialEnabled, isQueryActive = { _resultsState.value.query.isNotBlank() }, rerunCurrentQuery = { queryCoordinator.rerunCurrentQuery() }, rerunCurrentQueryResolvingAliases = { queryCoordinator.rerunCurrentQueryResolvingAliases() }, startupSnapshotProvider = { initialState.startupSnapshot }, startFolderAvailabilityObserver = this::startFolderAvailabilityObserver) }
     internal val derivedStateDelegate: SearchDerivedStateDelegate by lazy { SearchDerivedStateDelegate(scope = viewModelScope, appContext = appContext, applicationProvider = { getApplication() }, startupSurfaceStore = startupSurfaceStore, userPreferences = userPreferences, handlersProvider = { handlers }, appSuggestionSelector = appSuggestionSelector, instantStartupSurfaceEnabled = instantStartupSurfaceEnabled, cachedAllSearchableAppsProvider = { cachedAllSearchableApps }, setCachedAllSearchableApps = { cachedAllSearchableApps = it }, resultsStateProvider = { _resultsState.value }, permissionStateProvider = { _permissionState.value }, featureStateProvider = { _featureState.value }, configStateProvider = { _configState.value }, updateResultsState = this::updateResultsState, updatePermissionState = this::updatePermissionState, updateConfigState = this::updateConfigState) }
-    private val specialFlowsDelegate by lazy { SearchViewModelSpecialFlowsDelegate(scope = viewModelScope, userPreferences = userPreferences, aiSearchStateFlow = handlers.aiSearchHandler.aiSearchState, clearAiSearchState = { handlers.aiSearchHandler.clearAiSearchState() }, cancelInactiveTools = toolCoordinator::cancelInactive, shouldRecordPendingAiSearchQueryInHistory = { shouldRecordPendingAiSearchQueryInHistory }, setShouldRecordPendingAiSearchQueryInHistory = { shouldRecordPendingAiSearchQueryInHistory = it }, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, updateFeatureState = this::updateFeatureState, resultsStateProvider = { _resultsState.value }) }
+    private val specialFlowsDelegate by lazy { SearchViewModelSpecialFlowsDelegate(scope = viewModelScope, userPreferences = userPreferences, clearAiSearchState = { handlers.aiSearchHandler.clearAiSearchState() }, cancelInactiveTools = toolCoordinator::cancelInactive, shouldRecordPendingAiSearchQueryInHistory = { shouldRecordPendingAiSearchQueryInHistory }, setShouldRecordPendingAiSearchQueryInHistory = { shouldRecordPendingAiSearchQueryInHistory = it }, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, updateFeatureState = this::updateFeatureState, resultsStateProvider = { _resultsState.value }) }
     private val taskerIntentDelegate by lazy { SearchTaskerIntentDelegate(scope = viewModelScope, appContext = appContext, userPreferences = userPreferences, aliasHandler = { handlers.aliasHandler }, aiSearchHandler = { handlers.aiSearchHandler }, featureStateProvider = { _featureState.value }, currentQueryProvider = { _resultsState.value.query }, lockedTaskerIntentIdProvider = { lockedTaskerIntentId }, updateFeatureState = this::updateFeatureState, clearQuery = this::clearQuery, showToast = this::showToast) }
     override val preferencesApiDelegate by lazy { SearchViewModelPreferencesApiDelegate(preferencesDelegate = preferencesDelegate, webSuggestionHandler = handlers.webSuggestionHandler, iconPackHandler = handlers.iconPackHandler, configStateProvider = { _configState.value }) }
     override val navigationApiDelegate by lazy { SearchViewModelNavigationApiDelegate(applicationProvider = { getApplication() }, navigationHandler = { handlers.navigationHandler }, userPreferences = userPreferences, resultsStateProvider = { _resultsState.value }, currentQueryProvider = { uiState.value.query }, onQueryChange = this::onQueryChange, updateResultsState = this::updateResultsState, onNavigationTriggered = this::onNavigationTriggered, showToastText = this::showToast) }
@@ -491,37 +490,16 @@ class SearchViewModel(
         startupLifecycleDelegate.handleOnStop()
     }
     fun handleInAppBrowserClosed() = startupLifecycleDelegate.handleInAppBrowserClosed()
-    private fun initializeServices() {
-        handlers.initializeServices(
-            getPrimaryContactButton = { handlers.messagingHandler.primaryContactButton },
-            getSecondaryContactButton = { handlers.messagingHandler.secondaryContactButton },
-            getDirectDialEnabled = { directDialEnabled },
-            getHasSeenDirectDialChoice = { hasSeenDirectDialChoice },
-            getCurrentState = { uiState.value },
-            clearQuery = this::onNavigationTriggered,
-            externalNavigation = { _externalNavigationEvent.tryEmit(Unit) },
-            onRequestAiSearch = { query, addToSearchHistory ->
-                shouldRecordPendingAiSearchQueryInHistory = addToSearchHistory
-                handlers.aiSearchHandler.requestAiSearch(query)
-            },
-            showFormattedToast = { resId, formatArg ->
-                val message =
-                    runCatching {
-                        if (formatArg != null) getApplication<Application>().getString(resId, formatArg) else getApplication<Application>().getString(resId)
-                    }.getOrElse { getApplication<Application>().getString(resId) }
-                showToast(message)
-            },
-            showToastText = { resId -> showToast(resId) },
-        )
+    private val folderAvailabilityObserverStarted = AtomicBoolean(false)
+    internal fun startFolderAvailabilityObserver() {
+        if (folderAvailabilityObserverStarted.compareAndSet(false, true)) {
+            managementApiDelegate.folderManager.observeAvailability(uiState)
+        }
     }
     init {
         StartupTrace.section("QS.Startup.ViewModel.Init") {
-            // Initialize services after all handlers are available
-            initializeServices()
-            setupAiSearchStateListener()
             setupStartupHomeSurfaceCacheListener()
             setupReminderChangeListener()
-            managementApiDelegate.folderManager.observeAvailability(uiState)
         }
     }
 
@@ -573,9 +551,6 @@ class SearchViewModel(
     fun notifyStartupKeyboardVisible() = startupCoordinator.notifyStartupKeyboardVisible()
     private fun clearInformationCardsExcept(activeCard: ActiveInformationCard) {
         specialFlowsDelegate.clearInformationCardsExcept(activeCard)
-    }
-    private fun setupAiSearchStateListener() {
-        specialFlowsDelegate.setupAiSearchStateListener()
     }
     private suspend fun loadCacheAndMinimalPrefs() {
         startupLifecycleDelegate.loadCacheAndMinimalPrefs()
@@ -741,7 +716,9 @@ class SearchViewModel(
     }
     fun onSettingsImported() {
         startupLifecycleDelegate.onSettingsImported(
-                applyStartupPreferences = this::applyStartupPreferences,
+                applyStartupPreferences = { prefs ->
+                    startupLifecycleDelegate.applyStartupPreferences(prefs, fromSettingsImport = true)
+                },
                 handleOnResume = this::handleOnResume,
                 onAfterSettingsImportMain = {
                     val q = _resultsState.value.query

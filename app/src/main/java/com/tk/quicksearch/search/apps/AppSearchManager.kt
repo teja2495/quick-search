@@ -279,19 +279,29 @@ class AppSearchManager(
         }
     }
 
-    suspend fun refreshUsageMetadataNow() {
-        if (cachedApps.isEmpty()) return
+    suspend fun prefetchUsageMetadata(): List<AppInfo>? {
+        val current = cachedApps
+        if (current.isEmpty()) return null
+        return repository.refreshUsageMetadata(
+            apps = current,
+            launchCounts = userPreferences.getAllAppLaunchCounts(),
+        )
+    }
 
-        val refreshedApps =
-            repository.refreshUsageMetadata(
-                apps = cachedApps,
-                launchCounts = userPreferences.getAllAppLaunchCounts(),
-            )
-        if (refreshedApps != cachedApps) {
-            cachedApps = refreshedApps
-            noMatchPrefix = null
-            onAppsUpdated()
-        }
+    fun applyPrefetchedUsageMetadata(
+        refreshedApps: List<AppInfo>?,
+        notify: Boolean = true,
+    ): Boolean {
+        if (refreshedApps == null || refreshedApps == cachedApps) return false
+        cachedApps = refreshedApps
+        noMatchPrefix = null
+        if (notify) onAppsUpdated()
+        return true
+    }
+
+    suspend fun refreshUsageMetadataNow() {
+        val refreshedApps = prefetchUsageMetadata() ?: return
+        applyPrefetchedUsageMetadata(refreshedApps, notify = true)
     }
 
     fun resetNoMatchPrefixIfNeeded(normalizedQuery: String) {

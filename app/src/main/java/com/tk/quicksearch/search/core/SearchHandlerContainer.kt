@@ -72,6 +72,13 @@ internal class SearchHandlerContainer(
     private val showToast: (Int) -> Unit,
     private val currentStateProvider: () -> SearchUiState,
     private val isLowRamDevice: Boolean,
+    private val onAiSearchHandlerCreated: (kotlinx.coroutines.flow.Flow<AiSearchState>) -> Unit,
+    private val getDirectDialEnabled: () -> Boolean,
+    private val getHasSeenDirectDialChoice: () -> Boolean,
+    private val clearQuery: () -> Unit,
+    private val externalNavigation: () -> Unit,
+    private val onRequestAiSearch: (query: String, addToSearchHistory: Boolean) -> Unit,
+    private val showFormattedToast: (Int, String?) -> Unit,
 ) {
     val appManager by lazy {
         // Pin, hide and reorder refresh the whole app catalog; keep that off the main thread.
@@ -245,7 +252,7 @@ internal class SearchHandlerContainer(
             userPreferences = userPreferences,
             scope = scope,
             showToastCallback = showToast,
-        )
+        ).also { onAiSearchHandlerCreated(it.aiSearchState) }
     }
 
     val aliasHandler by lazy {
@@ -296,11 +303,34 @@ internal class SearchHandlerContainer(
         )
     }
 
-    lateinit var navigationHandler: NavigationHandler
-        private set
+    val navigationHandler: NavigationHandler by lazy {
+        NavigationHandler(
+            application = application,
+            userPreferences = userPreferences,
+            settingsSearchHandler = settingsSearchHandler,
+            currentQueryProvider = { currentStateProvider().query },
+            onRequestAiSearch = onRequestAiSearch,
+            onClearQuery = clearQuery,
+            onExternalNavigation = externalNavigation,
+            onAppLaunched = { appInfo -> appSearchManager.recordAppLaunch(appInfo) },
+            showToastCallback = showFormattedToast,
+        )
+    }
 
-    lateinit var contactActionHandler: ContactActionHandler
-        private set
+    val contactActionHandler: ContactActionHandler by lazy {
+        ContactActionHandler(
+            context = application,
+            userPreferences = userPreferences,
+            getPrimaryContactButton = { messagingHandler.primaryContactButton },
+            getSecondaryContactButton = { messagingHandler.secondaryContactButton },
+            getDirectDialEnabled = getDirectDialEnabled,
+            getHasSeenDirectDialChoice = getHasSeenDirectDialChoice,
+            getCurrentState = currentStateProvider,
+            uiStateUpdater = updateUiState,
+            clearQuery = clearQuery,
+            showToastCallback = showToast,
+        )
+    }
 
     private fun shouldPrewarmSection(section: SearchSection): Boolean {
         if (isLowRamDevice) return false
@@ -385,45 +415,5 @@ internal class SearchHandlerContainer(
     fun prewarmAppSettingsSearch() {
         if (!shouldPrewarmSection(SearchSection.APP_SETTINGS)) return
         appSettingsSearchHandler.prewarm()
-    }
-
-    fun initializeServices(
-        getPrimaryContactButton: () -> ContactButtonAction,
-        getSecondaryContactButton: () -> ContactButtonAction,
-        getDirectDialEnabled: () -> Boolean,
-        getHasSeenDirectDialChoice: () -> Boolean,
-        getCurrentState: () -> SearchUiState,
-        clearQuery: () -> Unit,
-        externalNavigation: () -> Unit,
-        onRequestAiSearch: (query: String, addToSearchHistory: Boolean) -> Unit,
-        showFormattedToast: (Int, String?) -> Unit,
-        showToastText: (Int) -> Unit,
-    ) {
-        navigationHandler =
-            NavigationHandler(
-                application = application,
-                userPreferences = userPreferences,
-                settingsSearchHandler = settingsSearchHandler,
-                currentQueryProvider = { getCurrentState().query },
-                onRequestAiSearch = onRequestAiSearch,
-                onClearQuery = clearQuery,
-                onExternalNavigation = externalNavigation,
-                onAppLaunched = { appInfo -> appSearchManager.recordAppLaunch(appInfo) },
-                showToastCallback = showFormattedToast,
-            )
-
-        contactActionHandler =
-            ContactActionHandler(
-                context = application,
-                userPreferences = userPreferences,
-                getPrimaryContactButton = getPrimaryContactButton,
-                getSecondaryContactButton = getSecondaryContactButton,
-                getDirectDialEnabled = getDirectDialEnabled,
-                getHasSeenDirectDialChoice = getHasSeenDirectDialChoice,
-                getCurrentState = getCurrentState,
-                uiStateUpdater = updateUiState,
-                clearQuery = clearQuery,
-                showToastCallback = showToastText,
-            )
     }
 }

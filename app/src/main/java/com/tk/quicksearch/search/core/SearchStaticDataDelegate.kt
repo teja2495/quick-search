@@ -258,8 +258,31 @@ internal class SearchStaticDataDelegate(
         }
     }
 
-    fun loadPinnedAndExcludedCalendarEvents() {
-        if (!hasCalendarPermission()) {
+    fun fetchCalendarHomeData(): StartupCalendarHomeData? {
+        if (!hasCalendarPermission()) return null
+
+        val excludedIds = userPreferences.getExcludedCalendarEventIds()
+        val pinnedIds =
+            userPreferences.getPinnedCalendarEventIds().filterNot { excludedIds.contains(it) }.toSet()
+        val pinned =
+            if (pinnedIds.isEmpty()) {
+                emptyList()
+            } else {
+                calendarRepository.getEventsByIds(pinnedIds)
+                    .sortedByPinnedOrder(userPreferences.getPinnedCalendarEventOrder()) { it.eventId }
+            }
+        val excluded = if (pinningHandler.excludedItemsRequested) calendarRepository.getEventsByIds(excludedIds) else null
+        val todayEvents = if (userPreferences.getShowTodayEvents()) userPreferences.getTodayGlanceEvents(calendarRepository) else null
+        return StartupCalendarHomeData(
+            pinned = pinned,
+            excluded = excluded,
+            today = todayEvents?.visible.orEmpty(),
+            nextReloadAtMillis = todayEvents?.nextVisibleAtMillis,
+        )
+    }
+
+    fun publishCalendarHomeData(data: StartupCalendarHomeData?) {
+        if (data == null) {
             updateResultsState {
                 it.copy(
                     pinnedCalendarEvents = emptyList(),
@@ -269,26 +292,19 @@ internal class SearchStaticDataDelegate(
             }
             return
         }
-
-        val excludedIds = userPreferences.getExcludedCalendarEventIds()
-        val pinnedIds =
-            userPreferences.getPinnedCalendarEventIds().filterNot { excludedIds.contains(it) }.toSet()
-        val pinned =
-            calendarRepository.getEventsByIds(pinnedIds)
-                .sortedByPinnedOrder(userPreferences.getPinnedCalendarEventOrder()) { it.eventId }
-        val excluded = if (pinningHandler.excludedItemsRequested) calendarRepository.getEventsByIds(excludedIds) else null
-        val todayEvents = if (userPreferences.getShowTodayEvents()) userPreferences.getTodayGlanceEvents(calendarRepository) else null
-        val today = todayEvents?.visible.orEmpty()
-        scheduleTodayEventsReload(todayEvents?.nextVisibleAtMillis)
-
+        scheduleTodayEventsReload(data.nextReloadAtMillis)
         updateResultsState {
             it.copy(
-                pinnedCalendarEvents = pinned,
-                excludedCalendarEvents = excluded ?: it.excludedCalendarEvents,
-                todayCalendarEvents = today,
+                pinnedCalendarEvents = data.pinned,
+                excludedCalendarEvents = data.excluded ?: it.excludedCalendarEvents,
+                todayCalendarEvents = data.today,
             )
         }
         StartupTrace.mark("QS.Home.CalendarAvailable")
+    }
+
+    fun loadPinnedAndExcludedCalendarEvents() {
+        publishCalendarHomeData(fetchCalendarHomeData())
     }
 
     /**
@@ -597,6 +613,13 @@ internal class SearchStaticDataDelegate(
         refreshAppShortcutsState(updateResults = false)
     }
 }
+
+internal data class StartupCalendarHomeData(
+    val pinned: List<com.tk.quicksearch.search.models.CalendarEventInfo>,
+    val excluded: List<com.tk.quicksearch.search.models.CalendarEventInfo>?,
+    val today: List<com.tk.quicksearch.search.models.CalendarEventInfo>,
+    val nextReloadAtMillis: Long?,
+)
 
 private fun <T, K> List<T>.sortedByPinnedOrder(
     order: List<K>,

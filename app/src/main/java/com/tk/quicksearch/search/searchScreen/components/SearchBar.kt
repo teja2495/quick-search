@@ -587,8 +587,11 @@ internal fun PersistentSearchBar(
                             }
                         }
                         .onGloballyPositioned {
-                            if (!hasLaidOutSearchField) {
-                                hasLaidOutSearchField = true
+                            if (hasLaidOutSearchField) return@onGloballyPositioned
+                            hasLaidOutSearchField = true
+                            if (autoFocusOnStart && !skipLaunchAutoFocus && latestPageSettled.value && !hasCompletedStartupAutoFocus && runCatching { focusRequester.requestFocus() }.isSuccess) {
+                                keyboardController?.show()
+                                hasCompletedStartupAutoFocus = true
                             }
                         }
                         .onPreviewKeyEvent { keyEvent ->

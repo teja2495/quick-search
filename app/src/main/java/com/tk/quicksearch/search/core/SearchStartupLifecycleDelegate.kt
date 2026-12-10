@@ -157,6 +157,8 @@ internal class SearchStartupLifecycleDelegate(
     internal val applyPreferenceCacheToLegacyVars: () -> Unit,
     internal val applyLauncherIconSelection: () -> Unit,
     internal val refreshRecentItems: () -> Unit,
+    internal val computeRecentItems: suspend () -> ComputedRecentItems,
+    internal val publishPrefetchedRecentItems: (ComputedRecentItems) -> Unit,
     internal val awaitRecentItemsReady: suspend () -> Unit,
     internal val getGridItemCount: () -> Int,
     internal val selectSuggestedApps: (List<AppInfo>, Int, Boolean) -> List<AppInfo>,
@@ -167,11 +169,14 @@ internal class SearchStartupLifecycleDelegate(
     internal val loadAppShortcuts: suspend () -> Unit,
     internal val startupDispatcher: CoroutineDispatcher,
     internal val loadPinnedAndExcludedCalendarEvents: () -> Unit,
+    internal val fetchCalendarHomeData: () -> StartupCalendarHomeData?,
+    internal val publishCalendarHomeData: (StartupCalendarHomeData?) -> Unit,
     internal val setDirectDialEnabled: (Boolean, Boolean) -> Unit,
     internal val isQueryActive: () -> Boolean,
     internal val rerunCurrentQuery: () -> Unit,
     internal val rerunCurrentQueryResolvingAliases: () -> Unit,
     internal val startupSnapshotProvider: () -> com.tk.quicksearch.search.startup.StartupSurfaceSnapshot?,
+    internal val startFolderAvailabilityObserver: () -> Unit,
 ) {
     internal var optionalStartupJob: Job? = null
     internal var packageRefreshJob: Job? = null
@@ -179,6 +184,7 @@ internal class SearchStartupLifecycleDelegate(
     internal var resumeCalendarRefreshJob: Job? = null
     private var resumePermissionJob: Job? = null
     internal var pendingSnapshotSuggestions: SnapshotSuggestions? = null
+    internal var startupPrefetchBundle: StartupPrefetchBundle? = null
     internal val pinningHandler get() = handlersProvider().pinningHandler
     internal val searchEngineManager get() = handlersProvider().searchEngineManager
     internal val secondarySearchOrchestrator get() = handlersProvider().secondarySearchOrchestrator
@@ -423,68 +429,28 @@ internal class SearchStartupLifecycleDelegate(
         scope.launch(startupDispatcher) {
             val startupStartedAtElapsedMs = SystemClock.elapsedRealtime()
             AppSearchPerformanceLogger.log { "startupDeferredInitializationStarted" }
+            val prefetch = startStartupBackgroundPrefetch()
             startPackageChangeMonitoring()
 
             withContext(Dispatchers.Main.immediate) {
                 releaseNotesHandler.checkForReleaseNotes()
             }
 
-            val pinnedContactsStartupJob =
-                scope.launch(Dispatchers.IO) {
-                    pinningHandler.loadPinnedContactsForStartup()
-                }
-
-            // These provider-backed values define whether enabled Home sections have content or
-            // a valid empty state. Load them on IO during phased startup instead of holding them
-            // behind the long-idle maintenance window.
+            // Publish Home provider data and search history that were prefetched in parallel during
+            // the keyboard window. Search-index prewarming runs separately after Home is published
+            // so full-index scans never hold back StartupPhase.COMPLETE.
             val homeProviderStateJob = scope.launch(Dispatchers.IO) {
-                pinnedContactsStartupJob.join()
-                pinningHandler.loadPinnedContactsAndFilesNow()
-                pinningHandler.loadExcludedContactsAndFilesNow()
-                loadPinnedAndExcludedCalendarEvents()
-
-                val pinnedSettingsState = settingsSearchHandler.getPinnedAndExcludedOnly()
-                updateResultsState { state ->
-                    state.copy(
-                        pinnedSettings = pinnedSettingsState.pinned,
-                        excludedSettings = pinnedSettingsState.excluded,
-                    )
-                }
-                StartupTrace.mark("QS.Home.PinnedSettingsAvailable")
-                StartupTrace.mark("QS.Home.EnabledSectionsAvailable")
-                // After Home content is ready, warm local min-length-1 indexes first so keystroke #1
-                // skips DB/JSON loads, then warm the provider-backed min-length-2 sections.
-                handlersProvider().prewarmNoteSearch()
-                handlersProvider().prewarmReminderSearch()
-                handlersProvider().prewarmBookmarkSearch()
-                handlersProvider().prewarmContactSearch()
-                handlersProvider().prewarmFileSearch()
-                handlersProvider().prewarmCalendarSearch()
-                handlersProvider().prewarmAppSettingsSearch()
-                handlersProvider().prewarmDeviceSettingsSearch()
+                publishPrefetchedHomeData(prefetch)
             }
 
-            // Pinned shortcuts are part of the empty-query home surface. Restore the bounded
-            // persisted cache as soon as deferred initialization begins so they do not wait for
-            // the long-idle system refresh below.
-            if (appShortcutSearchHandler.loadCachedShortcutsOnly()) {
-                refreshAppShortcutsStateFromBackground()
-                StartupTrace.mark("QS.Home.ShortcutsCacheAvailable")
+            if (shouldRefreshPermissionSnapshot()) {
+                refreshAppsUsageAndPermissions()
+                markPermissionSnapshotRefreshed()
             }
 
-            val usageRefreshStartedAtElapsedMs = SystemClock.elapsedRealtime()
-            refreshAppsUsageAndPermissions()
-            if (appSearchManager.cachedApps.isNotEmpty() && permissionStateProvider().hasUsagePermission) {
-                appSearchManager.refreshUsageMetadataNow()
-            }
-            AppSearchPerformanceLogger.logTiming(
-                event = "startupPinned usageRefresh",
-                elapsedMs = SystemClock.elapsedRealtime() - usageRefreshStartedAtElapsedMs,
-                slowThresholdMs = 100L,
-            )
-            // A persisted catalog is already safe to render. Publish its suggestions before any
-            // required reconciliation so slow PackageManager metadata reads cannot hold the app
-            // grid in its loading state. A missing catalog still has to be loaded first.
+            // A persisted catalog is already safe to render. Phase 2 already refreshed derived
+            // state with fresh usage metadata, so publish suggestions immediately before any
+            // required catalog reconciliation. A missing catalog still has to be loaded first.
             val hasCachedApps = appSearchManager.cachedApps.isNotEmpty()
             val reconcileAppsInBackground =
                 shouldReconcileAppsAtStartup() && hasCachedApps
@@ -498,11 +464,7 @@ internal class SearchStartupLifecycleDelegate(
                     } + " cachedApps=${appSearchManager.cachedApps.size}"
             }
             if (hasCachedApps) {
-                publishCurrentStartupAppSuggestions()
-            }
-            val hasApiKey = userPreferences.hasAnyLlmApiKey()
-            val enginesInitialization = async(Dispatchers.IO) {
-                searchEngineManager.ensureInitialized(hasApiKey)
+                publishStartupAppSuggestions()
             }
             if (reconcileAppsInBackground) {
                 packageRefreshJob?.cancel()
@@ -522,10 +484,8 @@ internal class SearchStartupLifecycleDelegate(
                 publishCurrentStartupAppSuggestions()
             }
 
-            val packageNames = appSearchManager.cachedApps.map { it.packageName }.toSet()
-            val messagingInfo = getMessagingAppInfo(packageNames)
-
-            enginesInitialization.await()
+            val hasApiKey = prefetch.hasApiKey.await()
+            prefetch.searchEnginesReady.await()
             aiSearchHandler.initializeForStartup(hasApiKey)
             val shortcutsState = aliasHandler.getInitialState()
             val customTools = normalizeCustomToolModels(userPreferences.getCustomTools())
@@ -607,37 +567,8 @@ internal class SearchStartupLifecycleDelegate(
                 forceCircularMask = configStateProvider().appIconShape == AppIconShape.CIRCLE,
                 includeArchived = false,
             )
-            updateConfigState { state ->
-                state.copy(
-                    showSearchBarWelcomeAnimation = shouldShowSearchBarWelcome(),
-                    appSuggestionsEnabled = userPreferences.areAppSuggestionsEnabled(),
-                    showAllAppsButton = userPreferences.shouldShowAllAppsButton(),
-                    selectedAppSuggestionTab = userPreferences.getSelectedAppSuggestionTab(),
-                enabledAppSuggestionTabs = userPreferences.getEnabledAppSuggestionTabs(),
-                showAppLabels = userPreferences.shouldShowAppLabels(),
-                phoneAppGridColumns = userPreferences.getPhoneAppGridColumns(),
-                appIconSizeStep = userPreferences.getAppIconSizeStep(),
-                bottomSearchBarEnabled = userPreferences.isBottomSearchBarEnabled(),
-                unifiedPinnedItemsEnabled = userPreferences.isUnifiedPinnedItemsEnabled(),
-                searchHintsEnabled = userPreferences.isSearchHintsEnabled(),
-                cardLayoutEnabled = userPreferences.isCardLayoutEnabled(),
-                settingsIconEnabled = userPreferences.isSettingsIconEnabled(),
-                    topResultIndicatorEnabled = userPreferences.isTopResultIndicatorEnabled(),
-                    openTopResultUsingKeyboardEnabled = userPreferences.isOpenTopResultUsingKeyboardEnabled(),
-                    openKeyboardOnLaunch = userPreferences.isOpenKeyboardOnLaunchEnabled(),
-                    clearQueryOnLaunch = userPreferences.isClearQueryOnLaunchEnabled(),
-                    autoCloseOverlay = userPreferences.isAutoCloseOverlayEnabled(),
-                )
-            }
-            updatePermissionState { state ->
-                state.copy(
-                    primaryContactButton = messagingInfo.primaryContactButton,
-                    secondaryContactButton = messagingInfo.secondaryContactButton,
-                    installedContactProviders = messagingInfo.installedContactProviders,
-                )
-            }
-            updateFeatureState { state ->
-                state.copy(disabledAppShortcutIds = userPreferences.getDisabledAppShortcutIds())
+            if (shouldShowSearchBarWelcome()) {
+                updateConfigState { it.copy(showSearchBarWelcomeAnimation = true) }
             }
 
             if (!aiSearchHandler.getLlmApiKey().isNullOrBlank()) {
@@ -662,6 +593,7 @@ internal class SearchStartupLifecycleDelegate(
                 while (isQueryActive()) {
                     delay(OPTIONAL_STARTUP_QUERY_RECHECK_MS)
                 }
+                applyLauncherIconSelection()
                 val hasApiKey = userPreferences.refreshConfiguredAiProviderHint()
                 val activeProviderId = aiSearchHandler.getAiSearchProviderId()
                 val activeLlmAvailableModels = aiSearchHandler.getAvailableModels()
@@ -702,6 +634,7 @@ internal class SearchStartupLifecycleDelegate(
 
             homeProviderStateJob.join()
             awaitRecentItemsReady()
+            startupPrefetchBundle = null
 
             withContext(Dispatchers.Main) {
                 stateAccess.isStartupComplete = true
@@ -712,10 +645,16 @@ internal class SearchStartupLifecycleDelegate(
                         ),
                     )
                 }
+                startFolderAvailabilityObserver()
             }
-            // Suggestions were finalized and published above. Only refresh the remaining
-            // derived state here so the visible app grid does not change after first display.
-            withContext(Dispatchers.Default) { refreshPostStartupState() }
+            // Start parallel search-index prewarming now that Home is live so typing is instant
+            // across all sections without having blocked StartupPhase.COMPLETE.
+            launchParallelSearchIndexPrewarm()
+            // Only re-run secondary searches if the user already started typing; messaging state
+            // was already computed when the app catalog loaded in Phase 2 / loadApps().
+            if (isQueryActive()) {
+                withContext(Dispatchers.Default) { refreshPostStartupState() }
+            }
             StartupTrace.mark("QS.Startup.PhasedInitializationComplete")
             AppSearchPerformanceLogger.logTiming(
                 event = "startupDeferredInitializationComplete",
