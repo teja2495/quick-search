@@ -17,7 +17,10 @@ import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
 import com.tk.quicksearch.tools.aiSearch.LlmTextModel
 import com.tk.quicksearch.tools.aiSearch.resolveModelSelection
 import com.tk.quicksearch.shared.util.isLowRamDevice
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.DONE_UNDO_WINDOW_MILLIS
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -428,18 +431,38 @@ internal class SearchPreferencesDelegate(
         }
     }
 
+    // Delayed removals of today's events just marked done, cancelled by Undo.
+    private val pendingDoneRemovals = mutableMapOf<Long, Job>()
+
+    /**
+     * Saves the event as done at once but keeps it in today's events for the Undo window, so the
+     * Home card (and its Undo row) isn't torn down the moment the list changes.
+     */
     fun markTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) {
-        scope.launch(Dispatchers.IO) {
-            userPreferences.markTodayCalendarEventDone(event)
-            updateResultsState { state ->
-                state.copy(todayCalendarEvents = state.todayCalendarEvents.filterNot { it.eventId == event.eventId })
+        synchronized(pendingDoneRemovals) { pendingDoneRemovals.remove(event.eventId)?.cancel() }
+        val removal =
+            scope.launch(Dispatchers.IO) {
+                userPreferences.markTodayCalendarEventDone(event)
+                delay(DONE_UNDO_WINDOW_MILLIS)
+                updateResultsState { state ->
+                    state.copy(todayCalendarEvents = state.todayCalendarEvents.filterNot { it.eventId == event.eventId })
+                }
+            }
+        synchronized(pendingDoneRemovals) { pendingDoneRemovals[event.eventId] = removal }
+        removal.invokeOnCompletion {
+            synchronized(pendingDoneRemovals) {
+                if (pendingDoneRemovals[event.eventId] === removal) pendingDoneRemovals.remove(event.eventId)
             }
         }
     }
 
     /** Undo for [markTodayCalendarEventDone]: puts the event back in today's events. */
     fun undoTodayCalendarEventDone(event: com.tk.quicksearch.search.models.CalendarEventInfo) {
+        val removal = synchronized(pendingDoneRemovals) { pendingDoneRemovals.remove(event.eventId) }
+        removal?.cancel()
         scope.launch(Dispatchers.IO) {
+            // Let an in-flight save finish first so it can't land after the undo.
+            removal?.join()
             userPreferences.undoTodayCalendarEventDone(event)
             updateResultsState { state ->
                 if (state.todayCalendarEvents.any { it.eventId == event.eventId }) {

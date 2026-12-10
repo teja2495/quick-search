@@ -23,9 +23,10 @@ internal class PendingDoneCalendarEvents(
 )
 
 /**
- * Marking an event done saves it at once through [onMarkDone], which drops it from [events]; its row
- * stays at its old index for [DONE_UNDO_WINDOW_MILLIS] with an Undo button, as reminders do. Undo
- * calls [onUndoDone] and keeps the row until the event is back in [events], so it doesn't flicker.
+ * Marking an event done saves it at once through [onMarkDone], which drops it from [events] after
+ * [DONE_UNDO_WINDOW_MILLIS]; its row stays at its old index until then with an Undo button, as
+ * reminders do. Undo calls [onUndoDone] and keeps the row until the event is back in [events], so it
+ * doesn't flicker.
  */
 @Composable
 internal fun rememberPendingDoneCalendarEvents(
@@ -42,11 +43,20 @@ internal fun rememberPendingDoneCalendarEvents(
     var undoing by remember { mutableStateOf(emptySet<Long>()) }
     val jobs = remember { mutableMapOf<Long, Job>() }
 
-    LaunchedEffect(events, undoing) {
+    // Pending events whose Undo window has ended, kept until they leave [events] so the row doesn't
+    // briefly lose its done state before the removal lands.
+    var expired by remember { mutableStateOf(emptySet<Long>()) }
+
+    LaunchedEffect(events, undoing, expired) {
         val restored = undoing.filter { id -> events.any { it.eventId == id } }.toSet()
         if (restored.isNotEmpty()) {
             pending = pending - restored
             undoing = undoing - restored
+        }
+        val gone = expired.filterNot { id -> events.any { it.eventId == id } }.toSet()
+        if (gone.isNotEmpty()) {
+            pending = pending - gone
+            expired = expired - gone
         }
     }
 
@@ -68,17 +78,19 @@ internal fun rememberPendingDoneCalendarEvents(
             val index = shown.indexOfFirst { it.eventId == event.eventId }.coerceAtLeast(0)
             pending = pending + (event.eventId to (index to event))
             undoing = undoing - event.eventId
+            expired = expired - event.eventId
             jobs.remove(event.eventId)?.cancel()
             currentMarkDone(event)
             jobs[event.eventId] =
                 scope.launch {
                     delay(DONE_UNDO_WINDOW_MILLIS)
-                    pending = pending - event.eventId
+                    expired = expired + event.eventId
                     jobs.remove(event.eventId)
                 }
         },
         undoDone = { event ->
             jobs.remove(event.eventId)?.cancel()
+            expired = expired - event.eventId
             undoing = undoing + event.eventId
             currentUndoDone(event)
         },
