@@ -172,6 +172,11 @@ fun SearchRoute(
         remember(nicknameUpdateVersion) { { viewModel.getAllTriggerWordsById() } }
     val getAllAliasWordsById: () -> Map<String, String> =
         remember(nicknameUpdateVersion) { { viewModel.getAllAliasWordsById() } }
+    val contactActionsVersion = uiState.contactActionsVersion
+    val getPrimaryContactCardAction: (Long) -> com.tk.quicksearch.search.contacts.models.ContactCardAction? =
+        remember(contactActionsVersion) { { contactId -> viewModel.getPrimaryContactCardAction(contactId) } }
+    val getSecondaryContactCardAction: (Long) -> com.tk.quicksearch.search.contacts.models.ContactCardAction? =
+        remember(contactActionsVersion) { { contactId -> viewModel.getSecondaryContactCardAction(contactId) } }
 
     val undoActions = rememberRouteUndoActions(viewModel, uiState, overlaySnackbarHostState)
     val snackbarHostState = undoActions.snackbarHostState
@@ -675,8 +680,8 @@ fun SearchRoute(
             onWelcomeAnimationCompleted = onWelcomeAnimationCompleted,
             onCustomAction = viewModel::onCustomAction,
             onContactActionTrigger = viewModel::onCustomActionTrigger,
-            getPrimaryContactCardAction = viewModel::getPrimaryContactCardAction,
-            getSecondaryContactCardAction = viewModel::getSecondaryContactCardAction,
+            getPrimaryContactCardAction = getPrimaryContactCardAction,
+            getSecondaryContactCardAction = getSecondaryContactCardAction,
             onSavePrimaryContactCardAction = viewModel::setPrimaryContactCardAction,
             onSaveSecondaryContactCardAction = viewModel::setSecondaryContactCardAction,
             onWallpaperLoaded = onWallpaperLoaded,

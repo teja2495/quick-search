@@ -1070,6 +1070,7 @@
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>
     <string name="settings_gemini_api_desc">Configure AI provider</string>
     <string name="settings_gemini_api_key_paste_hint">Tap to paste the key</string>
+    <string name="settings_api_key_clipboard_empty">Clipboard is empty</string>
     <string name="settings_tavily_mode_always">Always</string>
     <string name="settings_tavily_mode_when_unsupported">As fallback</string>
     <string name="settings_tavily_mode_always_desc">Used for web search with every model.</string>

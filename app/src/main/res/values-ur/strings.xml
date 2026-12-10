@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">AI سرچ اور ٹولز کے لیے اپنا AI فراہم کنندہ ترتیب دیں</string>
     <string name="settings_gemini_api_desc">AI فراہم کنندہ کو ترتیب دیں</string>
     <string name="settings_gemini_api_key_paste_hint">کلید چسپاں کرنے کے لیے ٹیپ کریں</string>
+    <string name="settings_api_key_clipboard_empty">کلپ بورڈ خالی ہے</string>
     <string name="settings_tavily_mode_always">ہمیشہ</string>
     <string name="settings_tavily_mode_when_unsupported">فال بیک کے طور پر</string>
     <string name="settings_tavily_mode_always_desc">ہر ماڈل کے ساتھ ویب تلاش کے لیے استعمال کیا جاتا ہے۔</string>

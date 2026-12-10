@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">AI-ఆధారిత శోధన మరియు సాధనాల కోసం మీ AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>
     <string name="settings_gemini_api_desc">AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>
     <string name="settings_gemini_api_key_paste_hint">కీని అతికించడానికి నొక్కండి</string>
+    <string name="settings_api_key_clipboard_empty">క్లిప్‌బోర్డ్ ఖాళీగా ఉంది</string>
     <string name="settings_tavily_mode_always">ఎల్లప్పుడూ</string>
     <string name="settings_tavily_mode_when_unsupported">బ్యాకప్‌గా</string>
     <string name="settings_tavily_mode_always_desc">ప్రతి మోడల్‌తో వెబ్ సెర్చ్ కోసం ఉపయోగించబడుతుంది.</string>

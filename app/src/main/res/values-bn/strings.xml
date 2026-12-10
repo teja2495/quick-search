@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">AI-চালিত অনুসন্ধান এবং সরঞ্জামগুলির জন্য আপনার AI প্রদানকারীকে কনফিগার করুন।</string>
     <string name="settings_gemini_api_desc">AI প্রদানকারী কনফিগার করুন</string>
     <string name="settings_gemini_api_key_paste_hint">কী পেস্ট করতে ট্যাপ করুন</string>
+    <string name="settings_api_key_clipboard_empty">ক্লিপবোর্ড খালি</string>
     <string name="settings_tavily_mode_always">সর্বদা</string>
     <string name="settings_tavily_mode_when_unsupported">ফলব্যাক হিসাবে</string>
     <string name="settings_tavily_mode_always_desc">প্রতিটি মডেলের সাথে ওয়েব অনুসন্ধানের জন্য ব্যবহৃত হয়।</string>

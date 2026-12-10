@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">Configura tu AI Provider para la búsqueda y herramientas asistidas por AI</string>
     <string name="settings_gemini_api_desc">Configurar AI Provider</string>
     <string name="settings_gemini_api_key_paste_hint">Toca para pegar la clave</string>
+    <string name="settings_api_key_clipboard_empty">El portapapeles está vacío</string>
     <string name="settings_tavily_mode_always">Siempre</string>
     <string name="settings_tavily_mode_when_unsupported">Como respaldo</string>
     <string name="settings_tavily_mode_always_desc">Se usa para la búsqueda web con todos los modelos.</string>

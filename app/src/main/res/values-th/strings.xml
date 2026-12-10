@@ -965,6 +965,7 @@
     <string name="settings_gemini_api_config_desc">กำหนดค่าผู้ให้บริการ AI สำหรับการค้นหาและเครื่องมือที่ขับเคลื่อนด้วย AI</string>
     <string name="settings_gemini_api_desc">กำหนดค่าผู้ให้บริการ AI</string>
     <string name="settings_gemini_api_key_paste_hint">แตะเพื่อวางคีย์</string>
+    <string name="settings_api_key_clipboard_empty">คลิปบอร์ดว่างเปล่า</string>
     <string name="settings_tavily_mode_always">ทุกครั้ง</string>
     <string name="settings_tavily_mode_when_unsupported">เป็นตัวสำรอง</string>
     <string name="settings_tavily_mode_always_desc">ใช้สำหรับการค้นหาเว็บกับทุกโมเดล</string>

@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">AI இயங்கும் தேடல் மற்றும் கருவிகளுக்கு உங்கள் AI வழங்குநரை உள்ளமைக்கவும்</string>
     <string name="settings_gemini_api_desc">AI வழங்குநரை உள்ளமைக்கவும்</string>
     <string name="settings_gemini_api_key_paste_hint">விசையை ஒட்ட தட்டவும்</string>
+    <string name="settings_api_key_clipboard_empty">கிளிப்போர்டு காலியாக உள்ளது</string>
     <string name="settings_tavily_mode_always">எப்போதும்</string>
     <string name="settings_tavily_mode_when_unsupported">மாற்று வழியாக</string>
     <string name="settings_tavily_mode_always_desc">ஒவ்வொரு மாதிரியிலும் இணையத் தேடலுக்குப் பயன்படுத்தப்படுகிறது.</string>

@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">Configura il tuo fornitore AI per la ricerca e gli strumenti basati su intelligenza artificiale</string>
     <string name="settings_gemini_api_desc">Configura fornitore AI</string>
     <string name="settings_gemini_api_key_paste_hint">Tocca per incollare la chiave</string>
+    <string name="settings_api_key_clipboard_empty">Gli appunti sono vuoti</string>
     <string name="settings_tavily_mode_always">Sempre</string>
     <string name="settings_tavily_mode_when_unsupported">Come riserva</string>
     <string name="settings_tavily_mode_always_desc">Usato per la ricerca web con tutti i modelli.</string>

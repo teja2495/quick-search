@@ -23,10 +23,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -90,6 +92,7 @@ internal fun ApiKeyTile(
     description: String? = null,
     showDelete: Boolean = savedLast4 != null,
 ) {
+    val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val clipboardScope = rememberCoroutineScope()
     var pendingKey by rememberSaveable(title) { mutableStateOf("") }
@@ -97,7 +100,12 @@ internal fun ApiKeyTile(
 
     fun pasteFromClipboard() {
         clipboardScope.launch {
-            pendingKey = clipboard.readText()?.trim().orEmpty()
+            val pasted = clipboard.readText()?.trim().orEmpty()
+            if (pasted.isEmpty()) {
+                AppMessages.show(context, R.string.settings_api_key_clipboard_empty)
+            } else {
+                pendingKey = pasted
+            }
         }
     }
 

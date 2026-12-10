@@ -1020,6 +1020,7 @@
     <string name="settings_gemini_api_config_desc">Định cấu hình nhà cung cấp AI của bạn cho các công cụ và tìm kiếm được hỗ trợ bởi AI</string>
     <string name="settings_gemini_api_desc">Định cấu hình nhà cung cấp AI</string>
     <string name="settings_gemini_api_key_paste_hint">Nhấn để dán khóa</string>
+    <string name="settings_api_key_clipboard_empty">Bộ nhớ tạm trống</string>
     <string name="settings_tavily_mode_always">Luôn luôn</string>
     <string name="settings_tavily_mode_when_unsupported">Là dự phòng</string>
     <string name="settings_tavily_mode_always_desc">Được sử dụng để tìm kiếm trên web với mọi mô hình.</string>

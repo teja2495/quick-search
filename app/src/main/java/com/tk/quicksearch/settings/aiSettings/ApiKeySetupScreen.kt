@@ -39,6 +39,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -146,6 +147,7 @@ private fun AddCustomProviderTile(
     index: Int,
     count: Int,
 ) {
+    val context = LocalContext.current
     val clipboard = LocalClipboard.current
     val clipboardScope = rememberCoroutineScope()
     var baseUrlInput by rememberSaveable { mutableStateOf("") }
@@ -159,7 +161,12 @@ private fun AddCustomProviderTile(
 
     fun pasteKeyFromClipboard() {
         clipboardScope.launch {
-            apiKeyInput = clipboard.readText()?.trim().orEmpty()
+            val pasted = clipboard.readText()?.trim().orEmpty()
+            if (pasted.isEmpty()) {
+                AppMessages.show(context, R.string.settings_api_key_clipboard_empty)
+            } else {
+                apiKeyInput = pasted
+            }
         }
     }
 

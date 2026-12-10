@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">Configurez votre fournisseur AI pour la recherche et les outils enrichis par l\'AI</string>
     <string name="settings_gemini_api_desc">Configurez le fournisseur AI</string>
     <string name="settings_gemini_api_key_paste_hint">Appuyez pour coller la clé</string>
+    <string name="settings_api_key_clipboard_empty">Le presse-papiers est vide</string>
     <string name="settings_tavily_mode_always">Toujours</string>
     <string name="settings_tavily_mode_when_unsupported">En secours</string>
     <string name="settings_tavily_mode_always_desc">Utilisé pour la recherche web avec tous les modèles.</string>

@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">AI-आधारित खोज और टूल्स के लिए अपना AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_desc">AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_key_paste_hint">key पेस्ट करने के लिए टैप करें</string>
+    <string name="settings_api_key_clipboard_empty">क्लिपबोर्ड खाली है</string>
     <string name="settings_tavily_mode_always">हमेशा</string>
     <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
     <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>

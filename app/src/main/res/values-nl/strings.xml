@@ -1040,6 +1040,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_config_desc">Configureer je AI-provider voor AI-gestuurd zoeken en tools</string>
     <string name="settings_gemini_api_desc">AI-provider configureren</string>
     <string name="settings_gemini_api_key_paste_hint">Tik om de sleutel te plakken</string>
+    <string name="settings_api_key_clipboard_empty">Klembord is leeg</string>
     <string name="settings_tavily_mode_always">Altijd</string>
     <string name="settings_tavily_mode_when_unsupported">Als terugval</string>
     <string name="settings_tavily_mode_always_desc">Wordt bij elk model gebruikt voor zoeken op het web.</string>

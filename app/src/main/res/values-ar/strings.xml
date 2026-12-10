@@ -1090,6 +1090,7 @@
     <string name="settings_gemini_api_config_desc">إعداد مزود AI المفضل لديك لتفعيل ميزات البحث والأدوات المدعومة بـ AI</string>
     <string name="settings_gemini_api_desc">إعداد مزود AI</string>
     <string name="settings_gemini_api_key_paste_hint">انقر هنا للصق المفتاح</string>
+    <string name="settings_api_key_clipboard_empty">الحافظة فارغة</string>
     <string name="settings_tavily_mode_always">دائمًا</string>
     <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
     <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>

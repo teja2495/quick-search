@@ -1068,6 +1068,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_config_desc">Skonfiguruj dostawcę AI dla wyszukiwania opartego na AI i narzędzi</string>
     <string name="settings_gemini_api_desc">Skonfiguruj dostawcę AI</string>
     <string name="settings_gemini_api_key_paste_hint">Dotknij, aby wkleić klucz</string>
+    <string name="settings_api_key_clipboard_empty">Schowek jest pusty</string>
     <string name="settings_tavily_mode_always">Zawsze</string>
     <string name="settings_tavily_mode_when_unsupported">Awaryjnie</string>
     <string name="settings_tavily_mode_always_desc">Używany do wyszukiwania w sieci z każdym modelem.</string>

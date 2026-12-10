@@ -1034,6 +1034,7 @@
     <string name="settings_gemini_api_config_desc">Διαμορφώστε τον πάροχο AI για αναζήτηση και εργαλεία με υποστήριξη AI</string>
     <string name="settings_gemini_api_desc">Διαμόρφωση παρόχου AI</string>
     <string name="settings_gemini_api_key_paste_hint">Πατήστε για επικόλληση του κλειδιού</string>
+    <string name="settings_api_key_clipboard_empty">Το πρόχειρο είναι κενό</string>
     <string name="settings_tavily_mode_always">Πάντα</string>
     <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
     <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>

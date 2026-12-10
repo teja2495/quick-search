@@ -1049,6 +1049,7 @@
     <string name="settings_gemini_api_config_desc">Налаштуйте свого постачальника ШІ для пошуку та інструментів на основі ШІ</string>
     <string name="settings_gemini_api_desc">Налаштувати постачальника ШІ</string>
     <string name="settings_gemini_api_key_paste_hint">Торкніться, щоб вставити ключ</string>
+    <string name="settings_api_key_clipboard_empty">Буфер обміну порожній</string>
     <string name="settings_tavily_mode_always">Завжди</string>
     <string name="settings_tavily_mode_when_unsupported">Як запасний варіант</string>
     <string name="settings_tavily_mode_always_desc">Використовується для пошуку в Інтернеті з кожною моделлю.</string>

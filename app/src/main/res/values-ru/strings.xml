@@ -1062,6 +1062,7 @@
     <string name="settings_gemini_api_config_desc">Настройте AI-провайдера для поиска и инструментов на базе искусственного интеллекта</string>
     <string name="settings_gemini_api_desc">Настройка AI-провайдера</string>
     <string name="settings_gemini_api_key_paste_hint">Нажмите, чтобы вставить ключ</string>
+    <string name="settings_api_key_clipboard_empty">Буфер обмена пуст</string>
     <string name="settings_tavily_mode_always">Всегда</string>
     <string name="settings_tavily_mode_when_unsupported">Как запасной</string>
     <string name="settings_tavily_mode_always_desc">Используется для веб-поиска со всеми моделями.</string>

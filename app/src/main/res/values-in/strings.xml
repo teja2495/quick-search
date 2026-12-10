@@ -1031,6 +1031,7 @@
     <string name="settings_gemini_api_config_desc">Konfigurasikan penyedia AI Anda untuk pencarian dan alat bertenaga AI</string>
     <string name="settings_gemini_api_desc">Konfigurasi penyedia AI</string>
     <string name="settings_gemini_api_key_paste_hint">Ketuk untuk menempelkan kunci</string>
+    <string name="settings_api_key_clipboard_empty">Papan klip kosong</string>
     <string name="settings_tavily_mode_always">Selalu</string>
     <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
     <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
