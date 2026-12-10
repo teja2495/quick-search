@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
@@ -383,6 +384,9 @@ private fun ClockActionPill(
  * squares its corners on the expressive fast spatial spring. Buttons take a light tint of the strip's
  * foreground, so they stay neutral over every background (theme gradient, wallpaper, custom image,
  * AMOLED, Material You).
+ *
+ * In the overlay ([overlayButtonColor] set) there is no strip: the buttons themselves take the
+ * overlay's surface tone and float like its cards, over the dimmed backdrop or inside the bottom card.
  */
 @Composable
 internal fun OpenKeyboardAction(
@@ -394,8 +398,11 @@ internal fun OpenKeyboardAction(
     showMic: Boolean = true,
     padTop: Boolean = false,
     contentAlpha: () -> Float = { 1f },
+    overlayButtonColor: Color? = null,
+    horizontalPadding: Dp = DesignTokens.ContentHorizontalPadding,
 ) {
-    val backgroundColor = openKeyboardActionBackground(showWallpaperBackground)
+    val backgroundColor =
+        if (overlayButtonColor != null) Color.Transparent else openKeyboardActionBackground(showWallpaperBackground)
     // Buttons are tinted from the strip's own foreground, so they sit in the same neutral family as
     // the strip and the cards above it in every theme instead of introducing a new hue.
     val contentColor = MaterialTheme.colorScheme.onSurface
@@ -403,7 +410,7 @@ internal fun OpenKeyboardAction(
         modifier =
             modifier
                 .fillMaxWidth()
-                .insetCardBackdrop(true, RectangleShape),
+                .then(if (overlayButtonColor != null) Modifier else Modifier.insetCardBackdrop(true, RectangleShape)),
         color = backgroundColor,
         tonalElevation = DesignTokens.ElevationLevel0,
     ) {
@@ -416,12 +423,13 @@ internal fun OpenKeyboardAction(
                     // An engine strip above already ends with its own bottom padding; without one
                     // ([padTop]) the band needs the same space above the buttons as below them.
                     .padding(
-                        start = DesignTokens.ContentHorizontalPadding,
+                        start = horizontalPadding,
                         top = if (padTop) DesignTokens.SpacingXLarge else 0.dp,
-                        end = DesignTokens.ContentHorizontalPadding,
+                        end = horizontalPadding,
                         bottom = DesignTokens.SpacingXLarge,
                     ),
             tone = AppButtonTone.Custom(contentColor),
+            containerColor = overlayButtonColor ?: Color.Unspecified,
         ) {
             if (showMic) {
                 button(onClick = onVoiceClick, width = VoiceButtonWidth) {

@@ -229,6 +229,9 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   (`OverlaySurfaceTones.cardFill`, `overlayCard(translucent = true)`), so the dimmed app behind
   shows through slightly; AMOLED stays opaque black, and the rows stay opaque. The search bar,
   compact engine card, bottom engine strip, Open Keyboard row, and pinned glance bubble stay opaque.
+  The overlay's Open Keyboard row has no full-width strip of its own: with compact engines its
+  buttons float over the dimmed backdrop at the cards' width in the card tone; inside the full-width
+  bottom card they take the row tone.
   With the bar at the top and compact engines, the bottom chrome rounds its top corners with the
   bottom search bar's fixed radius (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`).
   There is no outline or glow. The overlay blurs (Android 12+) and dims

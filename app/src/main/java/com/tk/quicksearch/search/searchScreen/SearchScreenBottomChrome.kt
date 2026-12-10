@@ -49,6 +49,7 @@ import com.tk.quicksearch.searchEngines.inline.AiFollowUpInputSection
 import com.tk.quicksearch.searchEngines.inline.LocalSearchEngineAreaFooter
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 import com.tk.quicksearch.reminders.ReminderNaturalLanguageParser
 
 @Composable
@@ -320,10 +321,21 @@ internal fun SearchScreenBottomChrome(
 
         // Composed from the pill's enter until its exit animation ends.
         var openKeyboardActionComposed by remember { mutableStateOf(false) }
+        // In the overlay the buttons float in its surface tones: over the dimmed backdrop beside the
+        // compact engine pill (the cards' width, in the cards' tone), or inside the full-width
+        // bottom card (one step up, in the row tone, so they separate from it).
+        val overlayTones = LocalOverlaySurfaceTones.current
+        val openKeyboardOnBackdrop = isOverlayPresentation && state.isSearchEngineCompactMode
+        val openKeyboardOverlayButtonColor =
+                when {
+                    !isOverlayPresentation || overlayTones == null -> null
+                    openKeyboardOnBackdrop -> overlayTones.card
+                    else -> overlayTones.row
+                }
         Box(
                 modifier =
                         Modifier.fillMaxWidth()
-                                .extendToScreenEdges()
+                                .then(if (openKeyboardOnBackdrop) Modifier else Modifier.extendToScreenEdges())
                                 .then(
                                         if (isOverlayPresentation) {
                                             Modifier
@@ -376,6 +388,9 @@ internal fun SearchScreenBottomChrome(
                         showMic = !state.searchBarStyle.showMicIcon,
                         showWallpaperBackground = state.showWallpaperBackground,
                         contentAlpha = { buttonsAlpha },
+                        overlayButtonColor = openKeyboardOverlayButtonColor,
+                        horizontalPadding =
+                                if (openKeyboardOnBackdrop) 0.dp else DesignTokens.ContentHorizontalPadding,
                         // Only the engine strip / AI follow-up input bring their own bottom spacing.
                         padTop =
                                 isSearchHistoryExpanded ||

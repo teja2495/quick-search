@@ -16,6 +16,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -52,13 +54,15 @@ class ConnectedButtonRowScope internal constructor() {
  * first and last buttons are fully round on the group's outer edges; edges between buttons use the
  * small inner corner. The row works out each button's position, so conditional buttons just work.
  *
- * Buttons are tonal in [tone]. With [pressMorph] the inner corners tighten while pressed, as in
+ * Buttons are tonal in [tone]; a specified [containerColor] replaces the tonal container (the
+ * overlay paints its floating buttons in its card tone). With [pressMorph] the inner corners tighten while pressed, as in
  * Material's connected button group. Content inherits [textStyle].
  */
 @Composable
 fun ConnectedButtonRow(
     modifier: Modifier = Modifier,
     tone: AppButtonTone = AppButtonTone.Accent,
+    containerColor: Color = Color.Unspecified,
     height: Dp = DesignTokens.FloatingActionHeight,
     pressMorph: Boolean = true,
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
@@ -66,7 +70,8 @@ fun ConnectedButtonRow(
     content: @Composable ConnectedButtonRowScope.() -> Unit,
 ) {
     val entries = ConnectedButtonRowScope().apply { content() }.entries
-    val colors = tone.tonalColors()
+    val tonalColors = tone.tonalColors()
+    val colors = if (containerColor.isSpecified) tonalColors.copy(containerColor = containerColor) else tonalColors
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
