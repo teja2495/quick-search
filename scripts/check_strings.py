@@ -39,6 +39,7 @@ PLURAL_QUANTITIES = {
     "pl": {"one", "few", "many", "other"},
     "pt-rBR": {"one", "other"},
     "ru": {"one", "few", "many", "other"},
+    "ta": {"one", "other"},
     "te": {"one", "other"},
     "tr": {"one", "other"},
     "uk": {"one", "few", "many", "other"},

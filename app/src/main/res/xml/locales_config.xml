@@ -16,6 +16,7 @@
     <locale android:name="pl" />
     <locale android:name="pt-BR" />
     <locale android:name="ru" />
+    <locale android:name="ta" />
     <locale android:name="te" />
     <locale android:name="tr" />
     <locale android:name="uk" />

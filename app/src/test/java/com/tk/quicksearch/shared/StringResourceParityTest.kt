@@ -155,7 +155,7 @@ class StringResourceParityTest {
             }.toSet()
 
     private companion object {
-        const val EXPECTED_LOCALE_COUNT = 19
+        const val EXPECTED_LOCALE_COUNT = 20
         val RESOURCE_TAGS = setOf("string", "plurals", "string-array")
 
         /** Quantities each locale's grammar needs for integer counts (CLDR plural rules). */
@@ -177,6 +177,7 @@ class StringResourceParityTest {
                 "pl" to setOf("one", "few", "many", "other"),
                 "pt-rBR" to setOf("one", "other"),
                 "ru" to setOf("one", "few", "many", "other"),
+                "ta" to setOf("one", "other"),
                 "te" to setOf("one", "other"),
                 "tr" to setOf("one", "other"),
                 "uk" to setOf("one", "few", "many", "other"),
