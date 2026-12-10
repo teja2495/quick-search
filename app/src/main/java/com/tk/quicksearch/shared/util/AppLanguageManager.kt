@@ -37,6 +37,7 @@ object AppLanguageManager {
             "te",
             "tr",
             "ta",
+            "vi",
             "ko",
             "it",
             "pl",

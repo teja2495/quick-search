@@ -98,6 +98,7 @@ android {
                 "te",
                 "tr",
                 "uk",
+                "vi",
                 "zh-rCN",
             )
     }
