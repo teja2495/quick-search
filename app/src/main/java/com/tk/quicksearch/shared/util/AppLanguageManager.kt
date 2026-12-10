@@ -115,12 +115,14 @@ object AppLanguageManager {
         }
     }
 
+    private val supportedLanguageTagSet = supportedLanguageTags.toSet()
+
     fun getSelectedLanguageLabel(context: Context): String {
         val selectedLanguageTag = getSelectedLanguageTag(context)
-        return getAvailableLanguages(context)
-            .firstOrNull { it.languageTag == selectedLanguageTag }
-            ?.label
-            ?: context.getString(R.string.settings_app_language_system_default)
+        if (selectedLanguageTag == null || selectedLanguageTag !in supportedLanguageTagSet) {
+            return context.getString(R.string.settings_app_language_system_default)
+        }
+        return Locale.forLanguageTag(selectedLanguageTag).toLanguageOptionLabel()
     }
 
     private fun String?.toLocaleListCompat(): LocaleListCompat =

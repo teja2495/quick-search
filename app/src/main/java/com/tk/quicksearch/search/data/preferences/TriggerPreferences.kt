@@ -26,11 +26,8 @@ class TriggerPreferences(
         registerTriggerIndexListener(customizationStore)
     }
 
-    /** Whether any item has a trigger; stops at the first one instead of building every map. */
-    fun hasAnyTrigger(): Boolean =
-        customizationStore.snapshot().any { (key, value) ->
-            key.startsWith(KEY_TRIGGER_COMMON_PREFIX) && readTriggerValue(value) != null
-        }
+    /** Whether any item has a trigger; O(1) read from the cached trigger index. */
+    fun hasAnyTrigger(): Boolean = triggerWordIndex().hasAnyTrigger
 
     /** Partitions every trigger category from one SharedPreferences snapshot. */
     fun getAllTriggerWordsById(): Map<String, String> {
@@ -268,10 +265,12 @@ class TriggerPreferences(
         val fileUris = HashMap<String, MutableSet<String>>()
         val settingIds = HashMap<String, MutableSet<String>>()
         val noteIds = HashMap<String, MutableSet<Long>>()
+        var hasAnyTrigger = false
 
         for ((key, value) in customizationStore.snapshot()) {
             if (!key.startsWith(KEY_TRIGGER_COMMON_PREFIX)) continue
             val trigger = readTriggerValue(value) ?: continue
+            hasAnyTrigger = true
             val words = normalizeWords(trigger.word)
             if (words.isEmpty()) continue
             when {
@@ -307,6 +306,7 @@ class TriggerPreferences(
         }
         val index =
             TriggerWordIndex(
+                hasAnyTrigger = hasAnyTrigger,
                 contactIdsByWord = contactIds,
                 fileUrisByWord = fileUris,
                 settingIdsByWord = settingIds,
@@ -325,6 +325,7 @@ class TriggerPreferences(
     private class ParsedTrigger(val trigger: ResultTrigger?)
 
     private class TriggerWordIndex(
+        val hasAnyTrigger: Boolean,
         val contactIdsByWord: Map<String, Set<Long>>,
         val fileUrisByWord: Map<String, Set<String>>,
         val settingIdsByWord: Map<String, Set<String>>,

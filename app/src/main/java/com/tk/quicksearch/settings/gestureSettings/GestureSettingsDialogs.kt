@@ -24,7 +24,7 @@ import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.permissions.LockScreenAccessibilityDisclosureDialog
 import com.tk.quicksearch.shared.permissions.shouldShowAccessibilityDisclosure
-import com.tk.quicksearch.shared.util.isDefaultHomeApp
+import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonPickerDialog
 
@@ -247,7 +247,7 @@ internal fun rememberGestureSettingsState(
 ): GestureSettingsState {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val isDefaultLauncher = context.isDefaultHomeApp()
+    val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
     val state =
         remember(context) {
             GestureSettingsState(

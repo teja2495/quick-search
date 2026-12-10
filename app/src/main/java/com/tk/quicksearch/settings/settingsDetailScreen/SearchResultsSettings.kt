@@ -344,11 +344,13 @@ fun SearchResultsSettingsSection(
         mutableStateOf(cardPreferences.isAppearanceCardExpanded(CARD_SEARCH_OPTIONS))
     }
 
-    // A cheap first read (shared nickname index, early-exit trigger scan) avoids rows popping in;
-    // later refreshes run off the main thread whenever the settings state changes.
+    // A cheap first read (shared nickname index + cached trigger index) avoids rows popping in;
+    // refresh off the main thread when returning to this screen rather than on every toggle.
+    val resumeRefreshKey =
+        com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey()
     val initialCustomizationFlags = remember(context) { readSearchCustomizationFlags(context) }
     val customizationFlags by
-        produceState(initialValue = initialCustomizationFlags, context, state) {
+        produceState(initialValue = initialCustomizationFlags, context, resumeRefreshKey) {
             value = withContext(Dispatchers.IO) { readSearchCustomizationFlags(context) }
         }
     val hasNicknames = customizationFlags.first

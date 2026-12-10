@@ -130,36 +130,29 @@ object SearchSectionRegistry {
 
     private val bySection = allDefinitions.associateBy { it.section }
 
-    private val enabledDefinitions: List<SearchSectionDefinition>
-        get() = allDefinitions
+    private val byAliasTargetId: Map<String, SearchSectionDefinition> =
+        allDefinitions.associateBy { it.aliasTargetId }
 
-    private val byAliasTargetId: Map<String, SearchSectionDefinition>
-        get() = enabledDefinitions.associateBy { it.aliasTargetId }
+    private val byToggleKey: Map<AppSettingsToggleKey, SearchSectionDefinition> =
+        allDefinitions
+            .mapNotNull { definition -> definition.appSettingsToggleKey?.let { it to definition } }
+            .toMap()
 
-    private val byToggleKey: Map<AppSettingsToggleKey, SearchSectionDefinition>
-        get() =
-            enabledDefinitions
-                .mapNotNull { definition -> definition.appSettingsToggleKey?.let { it to definition } }
-                .toMap()
+    private val byItemType: Map<ItemPriorityConfig.ItemType, SearchSectionDefinition> =
+        allDefinitions.associateBy { it.itemType }
 
-    private val byItemType: Map<ItemPriorityConfig.ItemType, SearchSectionDefinition>
-        get() = enabledDefinitions.associateBy { it.itemType }
+    val orderedDefinitions: List<SearchSectionDefinition> = allDefinitions
 
-    val orderedDefinitions: List<SearchSectionDefinition>
-        get() = enabledDefinitions
-
-    val orderedSections: List<SearchSection>
-        get() = enabledDefinitions.map { it.section }
+    val orderedSections: List<SearchSection> = allDefinitions.map { it.section }
 
     /** Sections listed in Search Results settings; Noted has no settings. */
-    val settingsSections: List<SearchSection>
-        get() = enabledDefinitions.filter { it.appSettingsToggleKey != null }.map { it.section }
+    val settingsSections: List<SearchSection> =
+        allDefinitions.filter { it.appSettingsToggleKey != null }.map { it.section }
 
-    val searchSectionAliasIds: Set<String>
-        get() = enabledDefinitions.map { it.aliasTargetId }.toSet()
+    val searchSectionAliasIds: Set<String> = allDefinitions.map { it.aliasTargetId }.toSet()
 
-    val secondarySearchDefinitions: List<SearchSectionDefinition>
-        get() = enabledDefinitions.filter { it.participatesInSecondarySearch }
+    val secondarySearchDefinitions: List<SearchSectionDefinition> =
+        allDefinitions.filter { it.participatesInSecondarySearch }
 
     fun definitionFor(section: SearchSection): SearchSectionDefinition = bySection.getValue(section)
 

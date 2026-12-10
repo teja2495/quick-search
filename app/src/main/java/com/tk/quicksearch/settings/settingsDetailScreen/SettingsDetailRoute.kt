@@ -37,6 +37,7 @@ import com.tk.quicksearch.settings.shared.settingsRoute.rememberSectionToggleHan
 import com.tk.quicksearch.settings.shared.settingsRoute.rememberWallpaperPermissionController
 import com.tk.quicksearch.tile.requestAddQuickSearchTile
 import com.tk.quicksearch.shared.util.WallpaperUtils
+import com.tk.quicksearch.shared.util.cachedDefaultDigitalAssistantStatus
 import com.tk.quicksearch.shared.util.isDefaultDigitalAssistant
 import com.tk.quicksearch.widgets.utils.requestAddQuickSearchWidget
 import kotlinx.coroutines.Dispatchers
@@ -65,7 +66,7 @@ fun SettingsDetailRoute(
     // Detail pages opened directly (without the main Settings screen) still need excluded items.
     LaunchedEffect(Unit) { viewModel.loadExcludedItemsForSettings(onlyIfNotLoaded = true) }
 
-    val state = uiState.toSettingsScreenState()
+    val state = remember(uiState) { uiState.toSettingsScreenState() }
     var showAllAppsDrawer by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
@@ -100,11 +101,26 @@ fun SettingsDetailRoute(
     val onSelectWallpaperSource: () -> Unit = wallpaperPermissionController.onRequestPermission
 
     val lifecycleOwner = LocalLifecycleOwner.current
-    val userPreferences = remember { UserAppPreferences(context) }
-    var isDefaultAssistant by remember { mutableStateOf(context.isDefaultDigitalAssistant()) }
+    val userPreferences = viewModel.userPreferences
+    var isDefaultAssistant by
+            remember(detailType, context) {
+                mutableStateOf(
+                        if (detailType == SettingsDetailType.LAUNCH_OPTIONS) {
+                            context.cachedDefaultDigitalAssistantStatus()
+                        } else {
+                            false
+                        },
+                )
+            }
     var assistantLaunchVoiceModeEnabled by
-            remember {
-                mutableStateOf(userPreferences.isAssistantLaunchVoiceModeEnabled())
+            remember(detailType) {
+                mutableStateOf(
+                        if (detailType == SettingsDetailType.LAUNCH_OPTIONS) {
+                            userPreferences.isAssistantLaunchVoiceModeEnabled()
+                        } else {
+                            false
+                        },
+                )
             }
     var disabledSearchEnginesExpanded by
             remember(detailType) {
@@ -121,30 +137,26 @@ fun SettingsDetailRoute(
     LaunchedEffect(pageSettled) {
         if (pageSettled) hasSettled = true
     }
+    LaunchedEffect(detailType, hasSettled) {
+        if (hasSettled && detailType == SettingsDetailType.LAUNCH_OPTIONS) {
+            isDefaultAssistant = withContext(Dispatchers.Default) { context.isDefaultDigitalAssistant() }
+            assistantLaunchVoiceModeEnabled = userPreferences.isAssistantLaunchVoiceModeEnabled()
+        }
+    }
     DisposableEffect(lifecycleOwner, detailType, hasSettled) {
         if (!hasSettled) return@DisposableEffect onDispose { }
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 viewModel.refreshPermissionSnapshotForVisiblePage()
                 wallpaperPermissionController.onRefreshPermissionState()
-            }
-            if (
-                    detailType != SettingsDetailType.LAUNCH_OPTIONS
-            ) {
-                return@LifecycleEventObserver
-            }
-            when (event) {
-                Lifecycle.Event.ON_START -> {
-                    isDefaultAssistant = context.isDefaultDigitalAssistant()
+                if (detailType == SettingsDetailType.LAUNCH_OPTIONS) {
                     assistantLaunchVoiceModeEnabled =
                             userPreferences.isAssistantLaunchVoiceModeEnabled()
+                    scope.launch {
+                        isDefaultAssistant =
+                                withContext(Dispatchers.Default) { context.isDefaultDigitalAssistant() }
+                    }
                 }
-                Lifecycle.Event.ON_RESUME -> {
-                    isDefaultAssistant = context.isDefaultDigitalAssistant()
-                    assistantLaunchVoiceModeEnabled =
-                            userPreferences.isAssistantLaunchVoiceModeEnabled()
-                }
-                else -> {}
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)

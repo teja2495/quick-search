@@ -5,12 +5,45 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.SystemClock
 import android.provider.Settings
+
+@Volatile
+private var cachedDefaultAssistantStatus: Boolean? = null
+
+@Volatile
+private var defaultAssistantStatusResolvedAtMs = 0L
+
+// The default assistant role can't change while the user stays inside the app, so reuse recent
+// lookups across keystrokes and resume observers instead of hammering RoleManager/Settings IPC.
+private const val DEFAULT_ASSISTANT_STATUS_REUSE_MS = 2_000L
+
+/** Ends the reuse window so the next check asks the system again (e.g. after returning from system settings). */
+fun expireDefaultDigitalAssistantStatusReuse() {
+    defaultAssistantStatusResolvedAtMs = 0L
+}
+
+/** Returns the last resolved assistant role status without doing IPC during composition. */
+fun Context.cachedDefaultDigitalAssistantStatus(): Boolean = cachedDefaultAssistantStatus ?: false
 
 /**
  * Helpers for determining whether this app is configured as the system assistant.
  */
 fun Context.isDefaultDigitalAssistant(): Boolean {
+    val now = SystemClock.elapsedRealtime()
+    cachedDefaultAssistantStatus?.let { cached ->
+        val resolvedAtMs = defaultAssistantStatusResolvedAtMs
+        if (resolvedAtMs != 0L && now - resolvedAtMs in 0 until DEFAULT_ASSISTANT_STATUS_REUSE_MS) {
+            return cached
+        }
+    }
+    val result = resolveDefaultDigitalAssistantStatus()
+    cachedDefaultAssistantStatus = result
+    defaultAssistantStatusResolvedAtMs = now
+    return result
+}
+
+private fun Context.resolveDefaultDigitalAssistantStatus(): Boolean {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         val roleManager = getSystemService(RoleManager::class.java)
         if (roleManager?.isRoleHeld(RoleManager.ROLE_ASSISTANT) == true) {

@@ -23,9 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
+import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.appShortcutRepository.AppShortcutCache
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
@@ -46,6 +47,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -53,34 +55,82 @@ fun TriggerItemsScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    var refreshSignal by remember { mutableIntStateOf(0) }
+    val scope = rememberCoroutineScope()
     var allItems by remember { mutableStateOf<List<TriggerItem>>(emptyList()) }
 
-    LaunchedEffect(refreshSignal) {
+    LaunchedEffect(Unit) {
         val items = withContext(Dispatchers.IO) {
             val prefs = TriggerPreferences(context)
             val pm = context.packageManager
-            val settingsById = try {
-                DeviceSettingsRepository(context).loadShortcuts().associateBy { it.id }
-            } catch (e: Exception) {
-                emptyMap()
-            }
-            val shortcutsById = try {
-                val cache = AppShortcutCache(context)
-                val all = (cache.loadCachedShortcuts() ?: emptyList()) +
-                    (cache.loadCustomShortcuts() ?: emptyList())
-                all.associateBy { "${it.packageName}:${it.id}" }
-            } catch (e: Exception) {
-                emptyMap()
-            }
-            val notesById = try {
-                NotesRepository(context).getAllNotes().associateBy { it.noteId }
-            } catch (e: Exception) {
-                emptyMap()
-            }
+            val appTriggers = prefs.getAllAppTriggers()
+            val shortcutTriggers = prefs.getAllAppShortcutTriggers()
+            val contactTriggers = prefs.getAllContactTriggers()
+            val contactActionTriggers = prefs.getAllContactActionTriggers()
+            val fileTriggers = prefs.getAllFileTriggers()
+            val settingTriggers = prefs.getAllSettingTriggers()
+            val noteTriggers = prefs.getAllNoteTriggers()
+
+            val settingsById =
+                if (settingTriggers.isNotEmpty()) {
+                    try {
+                        DeviceSettingsRepository(context).loadShortcuts().associateBy { it.id }
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
+            val shortcutsById =
+                if (shortcutTriggers.isNotEmpty()) {
+                    try {
+                        val cache = AppShortcutCache(context)
+                        val all = (cache.loadCachedShortcuts() ?: emptyList()) +
+                            (cache.loadCustomShortcuts() ?: emptyList())
+                        all.associateBy { "${it.packageName}:${it.id}" }
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
+            val notesById =
+                if (noteTriggers.isNotEmpty()) {
+                    try {
+                        NotesRepository(context).getAllNotes().associateBy { it.noteId }
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
+
+            val allContactIds =
+                buildSet(contactTriggers.size + contactActionTriggers.size) {
+                    addAll(contactTriggers.keys)
+                    contactActionTriggers.keys.forEach { add(it.contactId) }
+                }
+            val contactNames =
+                queryNamesById(
+                    context = context,
+                    uri = ContactsContract.Contacts.CONTENT_URI,
+                    idColumn = ContactsContract.Contacts._ID,
+                    nameColumn = ContactsContract.Contacts.DISPLAY_NAME_PRIMARY,
+                    ids = allContactIds,
+                )
+
+            val batchedFileNames =
+                if (fileTriggers.isNotEmpty()) {
+                    try {
+                        FileSearchRepository(context).getMediaStoreDisplayNames(fileTriggers.keys)
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
 
             buildList {
-                prefs.getAllAppTriggers().forEach { (triggerKey, trigger) ->
+                appTriggers.forEach { (triggerKey, trigger) ->
                     val packageName = triggerKey.substringBefore(':')
                     val appName = try {
                         pm.getApplicationInfo(packageName, 0).loadLabel(pm).toString()
@@ -89,7 +139,7 @@ fun TriggerItemsScreen(
                     }
                     add(TriggerItem.App(triggerKey = triggerKey, packageName = packageName, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = appName))
                 }
-                prefs.getAllAppShortcutTriggers().forEach { (shortcutId, trigger) ->
+                shortcutTriggers.forEach { (shortcutId, trigger) ->
                     val shortcut = shortcutsById[shortcutId]
                     val shortcutName = shortcut?.shortLabel?.takeIf { it.isNotBlank() }
                         ?: shortcut?.longLabel?.takeIf { it.isNotBlank() }
@@ -97,12 +147,12 @@ fun TriggerItemsScreen(
                         ?: try { pm.getApplicationInfo(shortcutId.substringBefore(':'), 0).loadLabel(pm).toString() } catch (e: Exception) { shortcutId.substringBefore(':') }
                     add(TriggerItem.AppShortcut(shortcutId = shortcutId, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = shortcutName, iconBase64 = shortcut?.iconBase64))
                 }
-                prefs.getAllContactTriggers().forEach { (contactId, trigger) ->
-                    val contactName = loadContactName(context, contactId)
+                contactTriggers.forEach { (contactId, trigger) ->
+                    val contactName = contactNames[contactId] ?: contactId.toString()
                     add(TriggerItem.Contact(contactId = contactId, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = contactName))
                 }
-                prefs.getAllContactActionTriggers().forEach { (key, trigger) ->
-                    val contactName = loadContactName(context, key.contactId)
+                contactActionTriggers.forEach { (key, trigger) ->
+                    val contactName = contactNames[key.contactId] ?: key.contactId.toString()
                     val actionName = contactActionLabel(context, key.action)
                     add(
                         TriggerItem.ContactAction(
@@ -114,8 +164,8 @@ fun TriggerItemsScreen(
                         ),
                     )
                 }
-                prefs.getAllFileTriggers().forEach { (uri, trigger) ->
-                    val fileName = try {
+                fileTriggers.forEach { (uri, trigger) ->
+                    val fileName = batchedFileNames[uri] ?: try {
                         context.contentResolver.query(
                             android.net.Uri.parse(uri),
                             arrayOf(OpenableColumns.DISPLAY_NAME),
@@ -128,11 +178,11 @@ fun TriggerItemsScreen(
                     } ?: android.net.Uri.parse(uri).lastPathSegment ?: uri
                     add(TriggerItem.File(uri = uri, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = fileName))
                 }
-                prefs.getAllSettingTriggers().forEach { (settingId, trigger) ->
+                settingTriggers.forEach { (settingId, trigger) ->
                     val settingName = settingsById[settingId]?.title ?: settingId
                     add(TriggerItem.Setting(settingId = settingId, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = settingName))
                 }
-                prefs.getAllNoteTriggers().forEach { (noteId, trigger) ->
+                noteTriggers.forEach { (noteId, trigger) ->
                     val noteTitle = notesById[noteId]?.title?.takeIf { it.isNotBlank() }
                         ?: context.getString(R.string.notes_untitled)
                     add(TriggerItem.Note(noteId = noteId, word = trigger.word, triggerAfterSpace = trigger.triggerAfterSpace, itemName = noteTitle))
@@ -169,22 +219,27 @@ fun TriggerItemsScreen(
             modifier = Modifier.fillMaxWidth().weight(1f).settingsScrollClip(listState),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
         ) {
-            itemsIndexed(allItems) { index, item ->
+            itemsIndexed(
+                items = allItems,
+                key = { _, item -> item.stableKey },
+            ) { index, item ->
                 SegmentedTile(index = index, count = allItems.size) {
                     TriggerItemRow(
                         item = item,
                         onRemove = {
-                            val prefs = TriggerPreferences(context)
-                            when (item) {
-                                is TriggerItem.App -> prefs.setAppTrigger(item.triggerKey, null)
-                                is TriggerItem.AppShortcut -> prefs.setAppShortcutTrigger(item.shortcutId, null)
-                                is TriggerItem.Contact -> prefs.setContactTrigger(item.contactId, null)
-                                is TriggerItem.ContactAction -> prefs.setContactActionTrigger(item.contactId, item.action, null)
-                                is TriggerItem.File -> prefs.setFileTrigger(item.uri, null)
-                                is TriggerItem.Setting -> prefs.setSettingTrigger(item.settingId, null)
-                                is TriggerItem.Note -> prefs.setNoteTrigger(item.noteId, null)
+                            allItems = allItems.filterNot { it == item }
+                            scope.launch(Dispatchers.IO) {
+                                val prefs = TriggerPreferences(context)
+                                when (item) {
+                                    is TriggerItem.App -> prefs.setAppTrigger(item.triggerKey, null)
+                                    is TriggerItem.AppShortcut -> prefs.setAppShortcutTrigger(item.shortcutId, null)
+                                    is TriggerItem.Contact -> prefs.setContactTrigger(item.contactId, null)
+                                    is TriggerItem.ContactAction -> prefs.setContactActionTrigger(item.contactId, item.action, null)
+                                    is TriggerItem.File -> prefs.setFileTrigger(item.uri, null)
+                                    is TriggerItem.Setting -> prefs.setSettingTrigger(item.settingId, null)
+                                    is TriggerItem.Note -> prefs.setNoteTrigger(item.noteId, null)
+                                }
                             }
-                            refreshSignal++
                         },
                     )
                 }
@@ -304,6 +359,7 @@ private sealed class TriggerItem {
     abstract val word: String
     abstract val triggerAfterSpace: Boolean
     abstract val itemName: String
+    abstract val stableKey: String
 
     data class App(
         val triggerKey: String,
@@ -311,7 +367,9 @@ private sealed class TriggerItem {
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "app:$triggerKey"
+    }
 
     data class AppShortcut(
         val shortcutId: String,
@@ -319,14 +377,18 @@ private sealed class TriggerItem {
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
         val iconBase64: String?,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "shortcut:$shortcutId"
+    }
 
     data class Contact(
         val contactId: Long,
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "contact:$contactId"
+    }
 
     data class ContactAction(
         val contactId: Long,
@@ -334,47 +396,37 @@ private sealed class TriggerItem {
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "contact_action:$contactId:${action.toSerializedString()}"
+    }
 
     data class File(
         val uri: String,
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "file:$uri"
+    }
 
     data class Setting(
         val settingId: String,
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "setting:$settingId"
+    }
 
     data class Note(
         val noteId: Long,
         override val word: String,
         override val triggerAfterSpace: Boolean,
         override val itemName: String,
-    ) : TriggerItem()
+    ) : TriggerItem() {
+        override val stableKey: String = "note:$noteId"
+    }
 }
-
-private fun loadContactName(
-    context: android.content.Context,
-    contactId: Long,
-): String =
-    try {
-        context.contentResolver.query(
-            ContactsContract.Contacts.CONTENT_URI,
-            arrayOf(ContactsContract.Contacts.DISPLAY_NAME_PRIMARY),
-            "${ContactsContract.Contacts._ID} = ?",
-            arrayOf(contactId.toString()),
-            null,
-        )?.use { cursor ->
-            if (cursor.moveToFirst()) cursor.getString(0) else null
-        }
-    } catch (e: Exception) {
-        null
-    } ?: contactId.toString()
 
 private fun contactActionLabel(
     context: android.content.Context,

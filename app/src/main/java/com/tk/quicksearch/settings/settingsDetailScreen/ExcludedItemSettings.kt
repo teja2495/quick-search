@@ -191,7 +191,10 @@ private fun ExcludedItemsList(
         modifier = Modifier.fillMaxSize().settingsScrollClip(listState),
         verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
     ) {
-        itemsIndexed(allItems) { index, item ->
+        itemsIndexed(
+            items = allItems,
+            key = { _, item -> item.stableKey },
+        ) { index, item ->
             SegmentedTile(index = index, count = allItems.size) {
                 ExcludedItemRow(
                     item = item,
@@ -388,12 +391,14 @@ fun ClearAllConfirmationDialog(
 private sealed class ExcludedItem {
     abstract val displayName: String
     abstract val typeLabelRes: Int
+    abstract val stableKey: String
 
     data class SuggestionApp(
         val appInfo: AppInfo,
     ) : ExcludedItem() {
         override val displayName: String = appInfo.appName
         override val typeLabelRes: Int = R.string.excluded_item_type_app_suggestions
+        override val stableKey: String = "suggestion_app:${appInfo.launchCountKey()}"
     }
 
     data class ResultApp(
@@ -401,6 +406,7 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = appInfo.appName
         override val typeLabelRes: Int = R.string.excluded_item_type_app_results
+        override val stableKey: String = "result_app:${appInfo.launchCountKey()}"
     }
 
     data class AllAppsApp(
@@ -408,6 +414,7 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = appInfo.appName
         override val typeLabelRes: Int = R.string.excluded_item_type_app_all_apps
+        override val stableKey: String = "all_apps_app:${appInfo.launchCountKey()}"
     }
 
     data class Contact(
@@ -415,12 +422,14 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = contactInfo.displayName
         override val typeLabelRes: Int = R.string.notification_pinned_item_type_contact
+        override val stableKey: String = "contact:${contactInfo.contactId}"
     }
 
     data class File(
         val deviceFile: DeviceFile,
     ) : ExcludedItem() {
         override val displayName: String = deviceFile.displayName
+        override val stableKey: String = "file:${deviceFile.uri}"
         override val typeLabelRes: Int
             get() =
                 if (deviceFile.isDirectory) {
@@ -435,6 +444,7 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = ".$extension"
         override val typeLabelRes: Int = R.string.excluded_item_type_file_extension
+        override val stableKey: String = "ext:$extension"
     }
 
     data class Setting(
@@ -442,6 +452,7 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = setting.title
         override val typeLabelRes: Int = R.string.excluded_item_type_setting
+        override val stableKey: String = "setting:${setting.id}"
     }
 
     data class AppShortcut(
@@ -449,6 +460,7 @@ private sealed class ExcludedItem {
     ) : ExcludedItem() {
         override val displayName: String = shortcutDisplayName(shortcut)
         override val typeLabelRes: Int = R.string.excluded_item_type_app_shortcut
+        override val stableKey: String = "shortcut:${shortcut.packageName}:${shortcut.id}"
     }
 
     data class Other(
@@ -456,5 +468,6 @@ private sealed class ExcludedItem {
         override val displayName: String,
     ) : ExcludedItem() {
         override val typeLabelRes: Int = R.string.excluded_item_type_search_result
+        override val stableKey: String = "other:${itemId.persistedId}"
     }
 }

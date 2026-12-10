@@ -57,10 +57,12 @@ import com.tk.quicksearch.shared.ui.components.AppTextButton
 @Composable
 fun getAppVersionName(): String? {
     val context = LocalContext.current
-    return try {
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName
-    } catch (e: Exception) {
-        null
+    return remember(context) {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        } catch (e: Exception) {
+            null
+        }
     }
 }
 
@@ -87,9 +89,10 @@ fun SettingsScreen(
     PageBackHandler(onBack = callbacks.onBack)
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val availableLanguages = remember(context) { AppLanguageManager.getAvailableLanguages(context) }
-    val selectedLanguageLabel = AppLanguageManager.getSelectedLanguageLabel(context)
-    val selectedLanguageTag = AppLanguageManager.getSelectedLanguageTag(context)
+    val selectedLanguageTag = remember(context) { AppLanguageManager.getSelectedLanguageTag(context) }
+    val selectedLanguageLabel = remember(context, selectedLanguageTag) {
+        AppLanguageManager.getSelectedLanguageLabel(context)
+    }
     var showImportWarningDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var pendingImportSourceUri by remember { mutableStateOf<Uri?>(null) }
@@ -447,6 +450,7 @@ fun SettingsScreen(
     }
 
     if (showLanguageDialog) {
+        val availableLanguages = remember(context) { AppLanguageManager.getAvailableLanguages(context) }
         AppLanguagePickerDialog(
             selectedLanguageTag = selectedLanguageTag,
             languageOptions = availableLanguages,

@@ -740,7 +740,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
             aliasPreferences.getAllAliasWordsById() - NotedEndAlias.all.map { it.aliasTargetId }.toSet() +
                 NotedEndAlias.activeAliasesById(context)
 
-    fun hasAnyTriggerItems(): Boolean = getAllTriggerWordsById().isNotEmpty()
+    fun hasAnyTriggerItems(): Boolean = triggerPreferences.hasAnyTrigger()
 
     fun findNotesWithMatchingTrigger(query: String): Set<Long> =
             triggerPreferences.findNotesWithMatchingTrigger(query)

@@ -370,6 +370,24 @@ internal class SearchHandlerContainer(
         )
     }
 
+    /**
+     * Resolves system-settings intents and builds the prepared search catalog ahead of the first
+     * query. Skipped on low-RAM devices, or when Device Settings is disabled everywhere. Call on IO.
+     */
+    fun prewarmDeviceSettingsSearch() {
+        if (!shouldPrewarmSection(SearchSection.SETTINGS)) return
+        settingsSearchHandler.prewarm()
+    }
+
+    /**
+     * Loads the searchable app-settings catalog and builds its prepared search index ahead of the
+     * first query. Skipped on low-RAM devices, or when App Settings is disabled everywhere. Call on IO.
+     */
+    fun prewarmAppSettingsSearch() {
+        if (!shouldPrewarmSection(SearchSection.APP_SETTINGS)) return
+        appSettingsSearchHandler.prewarm()
+    }
+
     fun initializeServices(
         getPrimaryContactButton: () -> ContactButtonAction,
         getSecondaryContactButton: () -> ContactButtonAction,

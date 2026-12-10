@@ -460,6 +460,8 @@ internal class SearchStartupLifecycleDelegate(
                 handlersProvider().prewarmContactSearch()
                 handlersProvider().prewarmFileSearch()
                 handlersProvider().prewarmCalendarSearch()
+                handlersProvider().prewarmAppSettingsSearch()
+                handlersProvider().prewarmDeviceSettingsSearch()
             }
 
             // Pinned shortcuts are part of the empty-query home surface. Restore the bounded

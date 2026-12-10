@@ -16,10 +16,23 @@ class DeviceSettingsRepository(
 ) {
     private val packageManager = context.packageManager
 
-    fun loadShortcuts(): List<DeviceSetting> =
-        allShortcuts()
-            .filter { it.isSupported() }
-            .filter { canResolve(it) }
+    fun loadShortcuts(forceRefresh: Boolean = false): List<DeviceSetting> {
+        val localeKey = currentLocaleKey(context)
+        if (!forceRefresh) {
+            cachedShortcuts?.takeIf { it.localeKey == localeKey }?.let { return it.shortcuts }
+        }
+        return synchronized(cacheLock) {
+            if (!forceRefresh) {
+                cachedShortcuts?.takeIf { it.localeKey == localeKey }?.let { return it.shortcuts }
+            }
+            val resolved =
+                allShortcuts()
+                    .filter { it.isSupported() }
+                    .filter { canResolve(it) }
+            cachedShortcuts = CachedShortcuts(localeKey = localeKey, shortcuts = resolved)
+            resolved
+        }
+    }
 
     fun buildIntent(shortcut: DeviceSetting): Intent = shortcut.toIntent(context)
 
@@ -467,4 +480,29 @@ class DeviceSettingsRepository(
             minSdk = minSdk,
             showsNavigationChevron = showsNavigationChevron,
         )
+
+    companion object {
+        private class CachedShortcuts(
+            val localeKey: String,
+            val shortcuts: List<DeviceSetting>,
+        )
+
+        private val cacheLock = Any()
+
+        @Volatile
+        private var cachedShortcuts: CachedShortcuts? = null
+
+        private fun currentLocaleKey(context: Context): String =
+            context.resources.configuration.locales.toLanguageTags()
+
+        /** Returns the already-resolved catalog for the active locale without doing PackageManager IPC. */
+        fun getCachedShortcuts(context: Context): List<DeviceSetting>? {
+            val localeKey = currentLocaleKey(context)
+            return cachedShortcuts?.takeIf { it.localeKey == localeKey }?.shortcuts
+        }
+
+        fun clearCache() {
+            cachedShortcuts = null
+        }
+    }
 }

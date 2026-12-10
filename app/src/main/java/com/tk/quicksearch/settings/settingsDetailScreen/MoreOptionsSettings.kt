@@ -39,7 +39,7 @@ import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.shared.util.isDefaultHomeApp
+import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.rememberPhysicalKeyboardConnected
 
 @Composable
@@ -52,7 +52,7 @@ fun MoreOptionsSettings(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val isDefaultLauncher = context.isDefaultHomeApp()
+    val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
     val isPhysicalKeyboardConnected = rememberPhysicalKeyboardConnected()
 
     val onNotificationDotsCheckedChange =

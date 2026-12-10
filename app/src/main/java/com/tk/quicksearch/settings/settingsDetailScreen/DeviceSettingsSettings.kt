@@ -42,18 +42,29 @@ fun DeviceSettingsSettingsSection(
     // Search state populates this list during startup, which has not necessarily run when this
     // screen is opened directly (for example when a cold launch restores it). Load the catalog
     // here so the screen always lists the settings the user can search and open.
-    val fallbackSettings by produceState(initialValue = emptyList(), settings.isEmpty(), context) {
-        value =
+    val cachedFallbackSettings =
+        remember(settings.isEmpty(), context) {
             if (settings.isEmpty()) {
-                withContext(Dispatchers.IO) {
-                    DeviceSettingsRepository(context).loadShortcuts().sortedBy {
-                        it.title.lowercase(Locale.getDefault())
-                    }
-                }
+                DeviceSettingsRepository.getCachedShortcuts(context)?.sortedBy {
+                    it.title.lowercase(Locale.getDefault())
+                }.orEmpty()
             } else {
                 emptyList()
             }
-    }
+        }
+    val fallbackSettings by
+        produceState(initialValue = cachedFallbackSettings, settings.isEmpty(), context) {
+            value =
+                if (settings.isEmpty() && cachedFallbackSettings.isEmpty()) {
+                    withContext(Dispatchers.IO) {
+                        DeviceSettingsRepository(context).loadShortcuts().sortedBy {
+                            it.title.lowercase(Locale.getDefault())
+                        }
+                    }
+                } else {
+                    cachedFallbackSettings
+                }
+        }
 
     val displayedSettings = remember(settings, fallbackSettings) {
         settings.ifEmpty { fallbackSettings }

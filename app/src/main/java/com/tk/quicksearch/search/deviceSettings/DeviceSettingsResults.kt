@@ -231,8 +231,6 @@ internal fun SettingResultRow(
         showPinnedItemMenu: Boolean = false,
 ) {
         val context = LocalContext.current
-        val addToHomeHandler =
-                remember(context) { com.tk.quicksearch.search.common.AddToHomeHandler(context) }
         var showOptions by remember { mutableStateOf(false) }
         val view = LocalView.current
 
@@ -316,7 +314,10 @@ internal fun SettingResultRow(
                                 onExclude = { onExclude(shortcut) },
                                 onNicknameClick = { onNicknameClick(shortcut) },
                                 onTriggerClick = { onTriggerClick(shortcut) },
-                                onAddToHome = { addToHomeHandler.addDeviceSettingToHome(shortcut) },
+                                onAddToHome = {
+                                        com.tk.quicksearch.search.common.AddToHomeHandler(context)
+                                                .addDeviceSettingToHome(shortcut)
+                                },
                                 setting = shortcut,
                                 showPinnedItemMenu = showPinnedItemMenu,
                         )

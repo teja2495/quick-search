@@ -33,6 +33,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.ImageBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -361,12 +365,16 @@ fun SettingsVersionDisplay(
     val versionLabel = stringResource(R.string.app_menu_version, versionName)
     val developerName = stringResource(R.string.settings_feedback_developer_name)
     val madeByLabel = stringResource(R.string.settings_feedback_developer_made_by)
-    val appIcon =
-        remember(context) {
-            runCatching {
-                circularAppIconBitmap(context.packageManager.getApplicationIcon(context.packageName))
-                    .asImageBitmap()
-            }.getOrNull()
+    val appIcon by
+        produceState<ImageBitmap?>(initialValue = null, context) {
+            value =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        circularAppIconBitmap(
+                            context.packageManager.getApplicationIcon(context.packageName),
+                        ).asImageBitmap()
+                    }.getOrNull()
+                }
         }
 
     val versionTapInteractionSource = remember { MutableInteractionSource() }
@@ -410,9 +418,9 @@ fun SettingsVersionDisplay(
                     .then(identityModifier),
         ) {
             VersionFooterCookie()
-            if (appIcon != null) {
+            appIcon?.let { iconBitmap ->
                 Image(
-                    bitmap = appIcon,
+                    bitmap = iconBitmap,
                     contentDescription = null,
                     modifier = Modifier.size(VersionFooterIconSize).clip(AppShapes.full),
                 )

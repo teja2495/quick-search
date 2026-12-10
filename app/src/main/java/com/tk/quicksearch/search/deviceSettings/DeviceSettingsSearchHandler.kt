@@ -4,7 +4,6 @@ import android.content.Context
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
 import java.util.Locale
@@ -24,16 +23,26 @@ class DeviceSettingsSearchHandler(
     private val showToastCallback: (Int) -> Unit,
     private val isLowRamDevice: Boolean = false,
 ) {
-    @Volatile private var availableSettings: List<DeviceSetting> = emptyList()
+    private class CatalogSnapshot(
+        val settings: List<DeviceSetting> = emptyList(),
+        val sortedSettings: List<DeviceSetting> = emptyList(),
+        val settingsById: Map<String, DeviceSetting> = emptyMap(),
+        val preparedCatalog: List<PreparedDeviceSettingData> = emptyList(),
+    )
+
+    @Volatile private var catalog = CatalogSnapshot()
     private val loadLock = Any()
     private val searchTextCache = SearchTextCache()
-    private val searchMatcher = CachedSearchMatcher(searchTextCache)
 
     suspend fun loadShortcuts() {
         synchronized(loadLock) {
-            availableSettings = repository.loadShortcuts()
-            searchTextCache.clear()
+            publishCatalog(repository.loadShortcuts())
         }
+    }
+
+    /** Preloads the resolved settings catalog and prepared search index off the main thread. */
+    fun prewarm() {
+        ensureLoaded()
     }
 
     /**
@@ -41,44 +50,63 @@ class DeviceSettingsSearchHandler(
      * for the first load instead of repeating it.
      */
     private fun ensureLoaded() {
-        if (availableSettings.isNotEmpty()) return
+        if (catalog.settings.isNotEmpty()) return
         synchronized(loadLock) {
-            if (availableSettings.isEmpty()) {
-                availableSettings = repository.loadShortcuts()
-                searchTextCache.clear()
+            if (catalog.settings.isEmpty()) {
+                publishCatalog(repository.loadShortcuts())
             }
         }
+    }
+
+    private fun publishCatalog(settings: List<DeviceSetting>) {
+        val prepared = DeviceSettingsSearchAlgorithm.prepareCatalog(settings)
+        val sorted = prepared.sortedBy { it.alphabeticalKey }.map { it.setting }
+        val byId = HashMap<String, DeviceSetting>(settings.size)
+        for (setting in settings) {
+            byId[setting.id] = setting
+        }
+        catalog =
+            CatalogSnapshot(
+                settings = settings,
+                sortedSettings = sorted,
+                settingsById = byId,
+                preparedCatalog = prepared,
+            )
+        searchTextCache.clear()
     }
 
     suspend fun getSettingsByIds(ids: Set<String>): Map<String, DeviceSetting> {
         if (ids.isEmpty()) return emptyMap()
         ensureLoaded()
-        return availableSettings
-            .filter { ids.contains(it.id) }
-            .associateBy { it.id }
+        val byId = catalog.settingsById
+        val result = LinkedHashMap<String, DeviceSetting>(ids.size)
+        for (id in ids) {
+            byId[id]?.let { result[id] = it }
+        }
+        return result
     }
 
-    fun getAvailableSettings(): List<DeviceSetting> =
-        availableSettings.sortedBy { it.title.lowercase(Locale.getDefault()) }
+    fun getAvailableSettings(): List<DeviceSetting> = catalog.sortedSettings
 
     suspend fun getPinnedAndExcludedOnly(): DeviceSettingsSearchResults {
         val pinnedIds = userPreferences.getPinnedSettingIds()
         val excludedIds = userPreferences.getExcludedSettingIds()
-        // Nothing to look up: leave the catalog for the first settings query.
+        // Nothing to look up: leave the catalog for post-home prewarm or the first settings query.
         if (pinnedIds.isEmpty() && excludedIds.isEmpty()) {
             return DeviceSettingsSearchResults(emptyList(), emptyList(), emptyList())
         }
         ensureLoaded()
 
+        val settings = catalog.settings
         val pinned =
-            availableSettings
+            settings
                 .filter { pinnedIds.contains(it.id) && !excludedIds.contains(it.id) }
                 .sortedByPinnedOrder(
                     order = userPreferences.getPinnedSettingOrder(),
                     fallbackSelector = { it.title.lowercase(Locale.getDefault()) },
                 ) { it.id }
         val excluded =
-            availableSettings.filter { excludedIds.contains(it.id) }.sortedBy {
+            settings.filter { excludedIds.contains(it.id) }.sortedBy {
                 it.title.lowercase(Locale.getDefault())
             }
 
@@ -92,26 +120,28 @@ class DeviceSettingsSearchHandler(
         // Cache preference reads to avoid repeated SharedPreferences lookups
         val pinnedIds = userPreferences.getPinnedSettingIds()
         val excludedIds = userPreferences.getExcludedSettingIds()
+        val settings = catalog.settings
 
         val pinned =
-            availableSettings
+            settings
                 .filter { pinnedIds.contains(it.id) && !excludedIds.contains(it.id) }
                 .sortedByPinnedOrder(
                     order = userPreferences.getPinnedSettingOrder(),
                     fallbackSelector = { it.title.lowercase(Locale.getDefault()) },
                 ) { it.id }
         val excluded =
-            availableSettings.filter { excludedIds.contains(it.id) }.sortedBy {
+            settings.filter { excludedIds.contains(it.id) }.sortedBy {
                 it.title.lowercase(Locale.getDefault())
             }
 
         val results =
             if (query.isNotBlank() && isSettingsSectionEnabled) {
+                val recencyIndex = userPreferences.getRecentResultRecencyIndex()
                 searchSettingsInternal(
                     queryContext = SearchQueryContext.fromRawQuery(query),
                     excludedIds = excludedIds,
-                    recentSettingScores = getRecentSettingScores(),
-                    settingOpenCounts = getSettingOpenCounts(),
+                    recentSettingScores = recencyIndex.settingScores,
+                    settingOpenCounts = recencyIndex.settingOpenCounts,
                     secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
                 )
             } else {
@@ -130,8 +160,6 @@ class DeviceSettingsSearchHandler(
         enableFuzzyMatching: Boolean = false,
         resultLimit: Int = DEVICE_SETTINGS_RESULT_LIMIT,
     ): List<DeviceSetting> {
-        // Unified secondary search invokes this on its IO worker. Resolve the catalog on first
-        // relevant query rather than during generic app startup.
         ensureLoaded()
         return searchSettingsInternal(
             queryContext = queryContext,
@@ -153,16 +181,19 @@ class DeviceSettingsSearchHandler(
         enableFuzzyMatching: Boolean = false,
         resultLimit: Int = DEVICE_SETTINGS_RESULT_LIMIT,
     ): List<DeviceSetting> {
+        val rawNicknameMatches =
+            userPreferences.findSettingsWithMatchingNickname(queryContext.normalizedQuery)
         val nicknameMatches =
-            userPreferences
-                .findSettingsWithMatchingNickname(queryContext.normalizedQuery)
-                .filterNot { excludedIds.contains(it) }
-                .toSet()
+            if (rawNicknameMatches.isEmpty() || excludedIds.isEmpty()) {
+                rawNicknameMatches
+            } else {
+                rawNicknameMatches.filterNotTo(HashSet(rawNicknameMatches.size)) { excludedIds.contains(it) }
+            }
 
         val nicknameCache = userPreferences.getAllSettingNicknames()
 
-        return DeviceSettingsSearchAlgorithm.search(
-            fullList = availableSettings,
+        return DeviceSettingsSearchAlgorithm.searchPrepared(
+            preparedCatalog = catalog.preparedCatalog,
             queryContext = queryContext,
             excludedIds = excludedIds,
             matchingNicknameIds = nicknameMatches,
@@ -173,7 +204,6 @@ class DeviceSettingsSearchHandler(
             resultLimit = resultLimit,
             enableFuzzyMatching = enableFuzzyMatching,
             isLowRamDevice = isLowRamDevice,
-            matcher = searchMatcher,
             textCache = searchTextCache,
         )
     }

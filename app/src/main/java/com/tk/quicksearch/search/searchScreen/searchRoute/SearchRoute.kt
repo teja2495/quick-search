@@ -275,7 +275,7 @@ fun SearchRoute(
             null
         }
 
-    val isAppSettingToggleChecked = rememberAppSettingToggleChecked(uiState)
+    val isAppSettingToggleChecked = rememberAppSettingToggleChecked(viewModel)
 
     // Created here rather than with the gestures so setting rows can open the drawer too.
     val allAppsDrawer = remember { AllAppsDrawerController() }
@@ -290,6 +290,7 @@ fun SearchRoute(
         onShowDefaultCalendarDialog = { showDefaultCalendarDialog = true },
         onOpenAppSettingDestination = onOpenAppSettingDestination,
         onOpenAllAppsDrawer = allAppsDrawer::open,
+        onOpenNotificationHistory = onOpenNotificationHistory,
     )
     val onAppSettingToggle = settingActions.onAppSettingToggle
     val onAppSettingClick = settingActions.onAppSettingClick
@@ -373,6 +374,7 @@ fun SearchRoute(
     val multiModelPicker = rememberMultiModelPickerState()
     val openSearchTargetAlternate: (String, SearchTarget) -> Unit =
         remember(viewModel) { { query, target -> viewModel.openSearchTargetAlternate(query, target) } }
+    val inlineControls = rememberAppSettingInlineControls(viewModel)
     Box(modifier = containerModifier) {
         CompositionLocalProvider(
             LocalHomeHorizontalSwipeHandler provides handleHomeHorizontalSwipe,
@@ -381,7 +383,7 @@ fun SearchRoute(
             LocalAppLockAuthenticator provides requestBiometricAuthentication,
             LocalAppLockCredentialAuthenticator provides requestDeviceCredentialAuthentication,
             LocalOpenAppSettingDestination provides onOpenAppSettingDestination,
-            LocalAppSettingInlineControls provides appSettingInlineControls(uiState, viewModel),
+            LocalAppSettingInlineControls provides inlineControls,
             LocalPopupOverlayContent provides popupUndoSnackbar,
             LocalShowUndoSnackbar provides undoActions.showUndoSnackbarWithIcon,
             LocalUndoSnackbarAnchor provides undoActions.snackbarAnchor,
@@ -519,17 +521,7 @@ fun SearchRoute(
             onExcludeFile = onExcludeFileWithUndo,
             onExcludeFileExtension = onExcludeFileExtensionWithUndo,
             onAliasFileTypeFilterChange = viewModel::setAliasFileTypeFilter,
-            onSettingClick = { setting: com.tk.quicksearch.search.deviceSettings.DeviceSetting ->
-                // Notification History is a Quick Search screen, so it navigates in-app instead of
-                // starting an Activity the way every other device setting does.
-                if (setting.id ==
-                    com.tk.quicksearch.search.deviceSettings.NOTIFICATION_HISTORY_SETTING_ID
-                ) {
-                    onOpenNotificationHistory()
-                } else {
-                    viewModel.openSetting(setting)
-                }
-            },
+            onSettingClick = settingActions.onSettingClick,
             onAppSettingClick = onAppSettingClick,
             onAppSettingToggle = onAppSettingToggle,
             onAppSettingWebSuggestionsCountChange = viewModel::setWebSuggestionsCount,

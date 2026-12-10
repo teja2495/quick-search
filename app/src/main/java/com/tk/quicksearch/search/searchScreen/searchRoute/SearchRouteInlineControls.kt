@@ -1,18 +1,46 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
-import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
-import com.tk.quicksearch.settings.shared.applySettingsCommand
-import com.tk.quicksearch.settings.shared.SettingsCommand
-import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
-import com.tk.quicksearch.search.appSettings.BooleanSettings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tk.quicksearch.search.appSettings.AiModelInlineState
 import com.tk.quicksearch.search.appSettings.AppSettingInlineControls
+import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
+import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.search.core.SearchResultsState
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.settings.appearanceSettings.hasWallpaperColorSource
+import com.tk.quicksearch.settings.shared.SettingsCommand
+import com.tk.quicksearch.settings.shared.applySettingsCommand
+import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
 
-/** Binds the app-setting rows that edit their value inline to the current state and ViewModel setters. */
+/**
+ * Binds the app-setting rows that edit their value inline to the current state and ViewModel setters.
+ * Keyed on config, feature, and permission sub-states (never [SearchViewModel.resultsState]) so
+ * typing does not recreate the controls object or invalidate [LocalAppSettingInlineControls] readers.
+ */
+@Composable
+internal fun rememberAppSettingInlineControls(
+    viewModel: SearchViewModel,
+): AppSettingInlineControls {
+    val configState by viewModel.configState.collectAsStateWithLifecycle()
+    val featureState by viewModel.featureState.collectAsStateWithLifecycle()
+    val permissionState by viewModel.permissionState.collectAsStateWithLifecycle()
+    return remember(configState, featureState, permissionState, viewModel) {
+        val settingsState =
+            SearchUiState(
+                results = SearchResultsState(),
+                permissions = permissionState,
+                features = featureState,
+                config = configState,
+            )
+        appSettingInlineControls(settingsState, viewModel)
+    }
+}
+
 internal fun appSettingInlineControls(
     uiState: SearchUiState,
     viewModel: SearchViewModel,
@@ -70,7 +98,7 @@ internal fun appSettingInlineControls(
         onSecondaryRankingSignalChange = { signal ->
             viewModel.setSecondaryRankingSignal(signal)
             // Re-run the query so the visible results take the new order.
-            viewModel.onQueryChange(uiState.query)
+            viewModel.onQueryChange(viewModel.resultsState.value.query)
         },
         enabledAppSuggestionTabs = uiState.enabledAppSuggestionTabs,
         onAppSuggestionTabEnabledChange = viewModel::setAppSuggestionTabEnabled,

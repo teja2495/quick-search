@@ -260,6 +260,7 @@ open class MainActivity : FragmentActivity() {
         super.onPause()
         LockScreenAccessibilityService.onAppSurfacePaused()
         com.tk.quicksearch.shared.util.expireDefaultHomeAppStatusReuse()
+        com.tk.quicksearch.shared.util.expireDefaultDigitalAssistantStatusReuse()
     }
 
     override fun onStart() {

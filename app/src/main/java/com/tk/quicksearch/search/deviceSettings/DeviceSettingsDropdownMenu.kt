@@ -45,29 +45,29 @@ fun DeviceSettingsDropdownMenu(
 ) {
     val context = LocalContext.current
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
-    val notificationAction = CustomWidgetButtonAction.Setting(
-            id = setting.id, title = setting.title, description = setting.description,
-            keywords = setting.keywords, action = setting.action, data = setting.data,
-            categories = setting.categories,
-            extras = setting.extras.map { (key, value) ->
-                    SettingExtra(
-                            key,
-                            when (value) {
-                                is Boolean -> SettingExtraType.BOOLEAN
-                                is Int -> SettingExtraType.INT
-                                is Long -> SettingExtraType.LONG
-                                else -> SettingExtraType.STRING
-                            },
-                            value.toString(),
-                    )
-            },
-            minSdk = setting.minSdk, maxSdk = setting.maxSdk,
-    )
-    val isPinnedToNotifications = PinnedNotifications.isPinned(context, notificationAction)
     AppDropdownMenu(
             expanded = expanded,
             onDismissRequest = onDismissRequest,
     ) {
+        val notificationAction = CustomWidgetButtonAction.Setting(
+                id = setting.id, title = setting.title, description = setting.description,
+                keywords = setting.keywords, action = setting.action, data = setting.data,
+                categories = setting.categories,
+                extras = setting.extras.map { (key, value) ->
+                        SettingExtra(
+                                key,
+                                when (value) {
+                                    is Boolean -> SettingExtraType.BOOLEAN
+                                    is Int -> SettingExtraType.INT
+                                    is Long -> SettingExtraType.LONG
+                                    else -> SettingExtraType.STRING
+                                },
+                                value.toString(),
+                        )
+                },
+                minSdk = setting.minSdk, maxSdk = setting.maxSdk,
+        )
+        val isPinnedToNotifications = PinnedNotifications.isPinned(context, notificationAction)
         val menuItems = buildList {
             if (showPinnedItemMenu && isPinned) {
                 add(

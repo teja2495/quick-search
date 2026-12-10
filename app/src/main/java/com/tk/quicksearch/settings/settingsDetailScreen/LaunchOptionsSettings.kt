@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.settings.shared.SettingsIconBadge
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
@@ -28,8 +30,11 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.settings.shared.SettingsCardItem
+import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
 import com.tk.quicksearch.shared.ui.components.AppTextButton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Launch Options settings screen with default assistant and quick settings tile settings.
@@ -48,7 +53,11 @@ fun LaunchOptionsSettings(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val isDefaultLauncher = context.isDefaultHomeApp()
+    val resumeRefreshKey = rememberResumeRefreshKey()
+    var isDefaultLauncher by remember(context) { mutableStateOf(context.cachedDefaultHomeAppStatus()) }
+    LaunchedEffect(context, resumeRefreshKey) {
+        isDefaultLauncher = withContext(Dispatchers.Default) { context.isDefaultHomeApp() }
+    }
     val notchGesturesSupported = remember(context) { NotchGestureSupport.isSupported(context) }
     var showWidgetConfirmDialog by remember { mutableStateOf(false) }
 

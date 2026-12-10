@@ -62,21 +62,34 @@ fun NicknameItemsScreen(
         val items = withContext(Dispatchers.IO) {
             val prefs = NicknamePreferences(context)
             val pm = context.packageManager
-            val settingsById = try {
-                DeviceSettingsRepository(context).loadShortcuts().associateBy { it.id }
-            } catch (e: Exception) {
-                emptyMap()
-            }
-            val shortcutsById = try {
-                val cache = AppShortcutCache(context)
-                val all = (cache.loadCachedShortcuts() ?: emptyList()) +
-                    (cache.loadCustomShortcuts() ?: emptyList())
-                all.associateBy { "${it.packageName}:${it.id}" }
-            } catch (e: Exception) {
-                emptyMap()
-            }
+            val appNicknames = prefs.getAllAppNicknames()
+            val appShortcutNicknames = prefs.getAllAppShortcutNicknames()
+            val settingNicknames = prefs.getAllSettingNicknames()
+            val settingsById =
+                if (settingNicknames.isNotEmpty()) {
+                    try {
+                        DeviceSettingsRepository(context).loadShortcuts().associateBy { it.id }
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
+            val shortcutsById =
+                if (appShortcutNicknames.isNotEmpty()) {
+                    try {
+                        val cache = AppShortcutCache(context)
+                        val all = (cache.loadCachedShortcuts() ?: emptyList()) +
+                            (cache.loadCustomShortcuts() ?: emptyList())
+                        all.associateBy { "${it.packageName}:${it.id}" }
+                    } catch (e: Exception) {
+                        emptyMap()
+                    }
+                } else {
+                    emptyMap()
+                }
             buildList {
-                prefs.getAllAppNicknames().forEach { (appKey, nickname) ->
+                appNicknames.forEach { (appKey, nickname) ->
                     val packageName = appKey.substringBefore(':')
                     val userHandleId = appKey.substringAfter(':', "").toIntOrNull()
                     val appName = try {
@@ -94,7 +107,7 @@ fun NicknameItemsScreen(
                         ),
                     )
                 }
-                prefs.getAllAppShortcutNicknames().forEach { (shortcutId, nickname) ->
+                appShortcutNicknames.forEach { (shortcutId, nickname) ->
                     val shortcut = shortcutsById[shortcutId]
                     val shortcutName = shortcut?.shortLabel?.takeIf { it.isNotBlank() }
                         ?: shortcut?.longLabel?.takeIf { it.isNotBlank() }
@@ -137,7 +150,7 @@ fun NicknameItemsScreen(
                     } ?: android.net.Uri.parse(uri).lastPathSegment ?: uri
                     add(NicknameItem.File(uri = uri, nickname = nickname, itemName = fileName))
                 }
-                prefs.getAllSettingNicknames().forEach { (settingId, nickname) ->
+                settingNicknames.forEach { (settingId, nickname) ->
                     val settingName = settingsById[settingId]?.title ?: settingId
                     add(NicknameItem.Setting(settingId = settingId, nickname = nickname, itemName = settingName))
                 }
@@ -371,7 +384,7 @@ private const val NAME_QUERY_BATCH_SIZE = 500
  * Looks up display names for [ids] with one `IN (...)` query per batch instead of one query per
  * row. Ids that fail to load are left out, so callers fall back to the id as before.
  */
-private fun queryNamesById(
+internal fun queryNamesById(
     context: android.content.Context,
     uri: android.net.Uri,
     idColumn: String,

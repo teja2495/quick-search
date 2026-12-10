@@ -72,13 +72,13 @@ fun SettingsRoute(
     val pageSettled = LocalRootPageSettled.current
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val userPreferences = remember { UserAppPreferences(context) }
+    val userPreferences = viewModel.userPreferences
     // Reload on each visit so items excluded from search since the last one show up.
     LaunchedEffect(Unit) { viewModel.loadExcludedItemsForSettings(onlyIfNotLoaded = false) }
 
     val onToggleSection = rememberSectionToggleHandler(viewModel, uiState.disabledSections)
 
-    val state = uiState.toSettingsScreenState()
+    val state = remember(uiState) { uiState.toSettingsScreenState() }
 
     val hasSeenSettingsSearchTip = remember {
         mutableStateOf(userPreferences.hasSeenSettingsSearchTip())

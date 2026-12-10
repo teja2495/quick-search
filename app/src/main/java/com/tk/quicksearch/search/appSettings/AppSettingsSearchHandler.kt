@@ -1,12 +1,11 @@
 package com.tk.quicksearch.search.appSettings
 
-import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
+import android.os.Build
+import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
-import com.tk.quicksearch.search.utils.SearchTextCache
-import java.util.Locale
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 
 internal const val APP_SETTINGS_RESULT_LIMIT = 25
 
@@ -15,26 +14,53 @@ class AppSettingsSearchHandler(
     private val userPreferences: UserAppPreferences,
     private val isLowRamDevice: Boolean = false,
 ) {
-    @Volatile private var availableSettings: List<AppSettingResult> = emptyList()
-    private val searchTextCache = SearchTextCache()
-    private val searchMatcher = CachedSearchMatcher(searchTextCache)
+    private class CatalogSnapshot(
+        val preparedCatalog: List<PreparedAppSettingData> = emptyList(),
+        val preparedById: Map<String, PreparedAppSettingData> = emptyMap(),
+        val preparedSortedByTitle: List<PreparedAppSettingData> = emptyList(),
+    )
+
+    @Volatile private var catalog = CatalogSnapshot()
+    private val loadLock = Any()
 
     fun loadSettings() {
-        availableSettings = repository.loadSettings()
-        searchTextCache.clear()
+        synchronized(loadLock) {
+            publishCatalog(repository.loadSettings())
+        }
+    }
+
+    /** Preloads the app-settings catalog and prepared search index off the main thread. */
+    fun prewarm() {
+        ensureLoaded()
     }
 
     fun getSettingsByIds(ids: Set<String>): Map<String, AppSettingResult> {
         if (ids.isEmpty()) return emptyMap()
         ensureLoaded()
-        return getVisibleSettings()
-            .filter { ids.contains(it.id) }
-            .associateBy { it.id }
+        val byId = catalog.preparedById
+        val visibility = newVisibilityEvaluator()
+        val result = LinkedHashMap<String, AppSettingResult>(ids.size)
+        for (id in ids) {
+            val entry = byId[id] ?: continue
+            if (visibility.isVisible(entry.visibilityRule)) {
+                result[id] = entry.setting
+            }
+        }
+        return result
     }
 
     fun getAvailableSettings(): List<AppSettingResult> {
         ensureLoaded()
-        return getVisibleSettings().sortedBy { it.title.lowercase(Locale.getDefault()) }
+        val visibility = newVisibilityEvaluator()
+        val sorted = catalog.preparedSortedByTitle
+        val result = ArrayList<AppSettingResult>(sorted.size)
+        for (i in sorted.indices) {
+            val entry = sorted[i]
+            if (visibility.isVisible(entry.visibilityRule)) {
+                result.add(entry.setting)
+            }
+        }
+        return result
     }
 
     fun searchSettings(
@@ -47,26 +73,46 @@ class AppSettingsSearchHandler(
         resultLimit: Int = APP_SETTINGS_RESULT_LIMIT,
     ): List<AppSettingResult> {
         ensureLoaded()
-        return AppSettingsSearchAlgorithm
-            .search(
-                fullList = getVisibleSettings(),
-                queryContext = queryContext,
-                recentSettingScores = recentSettingScores,
-                settingOpenCounts = settingOpenCounts,
-                secondaryRankingSignal = secondaryRankingSignal,
-                resultLimit = resultLimit,
-                enableFuzzyMatching = enableFuzzyMatching,
-                isLowRamDevice = isLowRamDevice,
-                matcher = searchMatcher,
-                textCache = searchTextCache,
-            )
+        val visibility = newVisibilityEvaluator()
+        return AppSettingsSearchAlgorithm.searchPrepared(
+            preparedCatalog = catalog.preparedCatalog,
+            queryContext = queryContext,
+            recentSettingScores = recentSettingScores,
+            settingOpenCounts = settingOpenCounts,
+            secondaryRankingSignal = secondaryRankingSignal,
+            resultLimit = resultLimit,
+            enableFuzzyMatching = enableFuzzyMatching,
+            isLowRamDevice = isLowRamDevice,
+            isVisible = visibility::isVisible,
+        )
     }
 
     private fun ensureLoaded() {
-        if (availableSettings.isEmpty()) {
-            availableSettings = repository.loadSettings()
-            searchTextCache.clear()
+        if (catalog.preparedCatalog.isNotEmpty()) return
+        synchronized(loadLock) {
+            if (catalog.preparedCatalog.isEmpty()) {
+                publishCatalog(repository.loadSettings())
+            }
         }
+    }
+
+    private fun publishCatalog(settings: List<AppSettingResult>) {
+        val prepared =
+            AppSettingsSearchAlgorithm.prepareCatalog(
+                fullList = settings,
+                visibilityRuleClassifier = ::classifyVisibilityRule,
+            )
+        val byId = HashMap<String, PreparedAppSettingData>(prepared.size)
+        for (entry in prepared) {
+            byId[entry.setting.id] = entry
+        }
+        val sorted = prepared.sortedBy { it.alphabeticalKey }
+        catalog =
+            CatalogSnapshot(
+                preparedCatalog = prepared,
+                preparedById = byId,
+                preparedSortedByTitle = sorted,
+            )
     }
 
     private fun getRecentSettingScores(): Map<String, Int> =
@@ -75,68 +121,59 @@ class AppSettingsSearchHandler(
     private fun getSettingOpenCounts(): Map<String, Int> =
         userPreferences.getRecentResultRecencyIndex().appSettingOpenCounts
 
+    private fun newVisibilityEvaluator(): VisibilityEvaluator = VisibilityEvaluator()
+
     /**
-     * Settings that apply to the current configuration. Each visibility flag is read at most once
-     * per call, and only when a row it governs is present, instead of once per catalog row.
+     * Evaluates each conditional visibility rule at most once per search/lookup, and only when a
+     * row governed by that rule is actually checked.
      */
-    private fun getVisibleSettings(): List<AppSettingResult> {
-        val hideExcludedItems by lazy(LazyThreadSafetyMode.NONE) { !hasExcludedItems() }
-        val hideNicknames by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.hasAnyNicknameItems() }
-        val hideTriggers by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.hasAnyTriggerItems() }
-        val hidePinnedNotificationItems by lazy(LazyThreadSafetyMode.NONE) {
-            !repository.hasPinnedNotificationItems()
+    private inner class VisibilityEvaluator {
+        // -1 = uncomputed, 0 = hidden, 1 = visible
+        private val cache = ByteArray(AppSettingVisibilityRule.entries.size) { -1 }
+
+        fun isVisible(rule: AppSettingVisibilityRule): Boolean {
+            if (rule == AppSettingVisibilityRule.ALWAYS_VISIBLE) return true
+            val ordinal = rule.ordinal
+            val cached = cache[ordinal]
+            if (cached >= 0) return cached == 1.toByte()
+            val visible = computeVisible(rule)
+            cache[ordinal] = if (visible) 1 else 0
+            return visible
         }
-        val hideTopResultIndicator by lazy(LazyThreadSafetyMode.NONE) {
-            userPreferences.isPhysicalKeyboardConnected() ||
-                !userPreferences.isOpenTopResultUsingKeyboardEnabled()
-        }
-        val hidePinnedSectionsOrder by lazy(LazyThreadSafetyMode.NONE) {
-            userPreferences.isUnifiedPinnedItemsEnabled()
-        }
-        val hideTopMatchesOptions by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.isTopMatchesEnabled() }
-        val hideAppSuggestionTabs by lazy(LazyThreadSafetyMode.NONE) {
-            !userPreferences.areAppSuggestionsEnabled()
-        }
-        // Assistant Voice Mode only applies, and only shows in Settings, while Quick Search is the assistant.
-        val hideAssistantVoiceMode by lazy(LazyThreadSafetyMode.NONE) { !repository.isDefaultAssistant() }
-        // AI provider settings (model, personal context) only exist once a key is set up.
-        val hideAiProvider by lazy(LazyThreadSafetyMode.NONE) { !userPreferences.hasConfiguredAiProviderHint() }
-        val hideAppResultRows by lazy(LazyThreadSafetyMode.NONE) {
-            SearchSection.APPS.name in userPreferences.getDisabledSections()
-        }
-        // Android archives apps starting with Android 15.
-        val hideArchivedApps =
-            android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM
-        val hideAmoledTheme by lazy(LazyThreadSafetyMode.NONE) {
-            userPreferences.getAppThemeMode() == com.tk.quicksearch.search.core.AppThemeMode.LIGHT ||
-                userPreferences.isDeviceThemeEnabled()
-        }
-        return availableSettings.filter { setting ->
-            val hidden =
-                when {
-                    setting.destination == AppSettingsTarget.Page(SettingsDetailType.EXCLUDED_ITEMS) && hideExcludedItems -> true
-                    setting.destination == AppSettingsTarget.Page(SettingsDetailType.NICKNAMES) && hideNicknames -> true
-                    setting.destination == AppSettingsTarget.Page(SettingsDetailType.TRIGGERS) && hideTriggers -> true
-                    setting.destination == AppSettingsRouteAction.PINNED_NOTIFICATION_ITEMS &&
-                        hidePinnedNotificationItems -> true
-                    setting.toggleKey == AppSettingsToggleKey.TOP_RESULT_INDICATOR && hideTopResultIndicator -> true
-                    setting.destination == AppSettingsRouteAction.PINNED_SECTIONS_ORDER && hidePinnedSectionsOrder -> true
-                    (setting.destination == AppSettingsRouteAction.TOP_MATCHES_PRIORITY ||
-                        setting.id == TOP_MATCHES_COUNT_SETTING_ID) && hideTopMatchesOptions -> true
-                    setting.id == APP_SUGGESTION_TABS_SETTING_ID && hideAppSuggestionTabs -> true
-                    (setting.destination == AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG) ||
-                        setting.destination == AppSettingsRouteAction.AI_MODEL) && hideAiProvider -> true
-                    setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH && isLowRamDevice -> true
-                    setting.toggleKey == AppSettingsToggleKey.APP_RESULT_ROWS && hideAppResultRows -> true
-                    setting.toggleKey == AppSettingsToggleKey.INCLUDE_ARCHIVED_APPS_IN_SEARCH && hideArchivedApps -> true
-                    setting.toggleKey == AppSettingsToggleKey.AMOLED_THEME && hideAmoledTheme -> true
-                    setting.toggleKey == AppSettingsToggleKey.ASSISTANT_LAUNCH_VOICE_MODE && hideAssistantVoiceMode -> true
-                    setting.id == BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId &&
-                        userPreferences.isBottomSearchBarEnabled() -> true
-                    else -> false
-                }
-            !hidden
-        }
+
+        private fun computeVisible(rule: AppSettingVisibilityRule): Boolean =
+            when (rule) {
+                AppSettingVisibilityRule.ALWAYS_VISIBLE -> true
+                AppSettingVisibilityRule.EXCLUDED_ITEMS -> hasExcludedItems()
+                AppSettingVisibilityRule.NICKNAMES -> userPreferences.hasAnyNicknameItems()
+                AppSettingVisibilityRule.TRIGGERS -> userPreferences.hasAnyTriggerItems()
+                AppSettingVisibilityRule.PINNED_NOTIFICATION_ITEMS ->
+                    repository.hasPinnedNotificationItems()
+                AppSettingVisibilityRule.TOP_RESULT_INDICATOR ->
+                    !userPreferences.isPhysicalKeyboardConnected() &&
+                        userPreferences.isOpenTopResultUsingKeyboardEnabled()
+                AppSettingVisibilityRule.PINNED_SECTIONS_ORDER ->
+                    !userPreferences.isUnifiedPinnedItemsEnabled()
+                AppSettingVisibilityRule.TOP_MATCHES_OPTIONS ->
+                    userPreferences.isTopMatchesEnabled()
+                AppSettingVisibilityRule.APP_SUGGESTION_TABS ->
+                    userPreferences.areAppSuggestionsEnabled()
+                AppSettingVisibilityRule.AI_PROVIDER ->
+                    userPreferences.hasConfiguredAiProviderHint()
+                AppSettingVisibilityRule.FUZZY_SEARCH -> !isLowRamDevice
+                AppSettingVisibilityRule.APP_RESULT_ROWS ->
+                    SearchSection.APPS.name !in userPreferences.getDisabledSections()
+                AppSettingVisibilityRule.ARCHIVED_APPS ->
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+                AppSettingVisibilityRule.AMOLED_THEME ->
+                    userPreferences.getAppThemeMode() != AppThemeMode.LIGHT &&
+                        !userPreferences.isDeviceThemeEnabled()
+                // Assistant Voice Mode only applies, and only shows in Settings, while Quick Search is the assistant.
+                AppSettingVisibilityRule.ASSISTANT_VOICE_MODE ->
+                    repository.isDefaultAssistant()
+                AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON ->
+                    !userPreferences.isBottomSearchBarEnabled()
+            }
     }
 
     private fun hasExcludedItems(): Boolean =
@@ -149,4 +186,49 @@ class AppSettingsSearchHandler(
             userPreferences.getExcludedSettingIds().isNotEmpty() ||
             userPreferences.getExcludedAppShortcutIds().isNotEmpty() ||
             userPreferences.getExcludedOtherItemIds().isNotEmpty()
+
+    private companion object {
+        val PAGE_EXCLUDED_ITEMS = AppSettingsTarget.Page(SettingsDetailType.EXCLUDED_ITEMS)
+        val PAGE_NICKNAMES = AppSettingsTarget.Page(SettingsDetailType.NICKNAMES)
+        val PAGE_TRIGGERS = AppSettingsTarget.Page(SettingsDetailType.TRIGGERS)
+        val PAGE_GEMINI_API_CONFIG = AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG)
+        val OPEN_KEYBOARD_BUTTON_ID = BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId
+
+        fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
+            when {
+                setting.destination == PAGE_EXCLUDED_ITEMS ->
+                    AppSettingVisibilityRule.EXCLUDED_ITEMS
+                setting.destination == PAGE_NICKNAMES ->
+                    AppSettingVisibilityRule.NICKNAMES
+                setting.destination == PAGE_TRIGGERS ->
+                    AppSettingVisibilityRule.TRIGGERS
+                setting.destination == AppSettingsRouteAction.PINNED_NOTIFICATION_ITEMS ->
+                    AppSettingVisibilityRule.PINNED_NOTIFICATION_ITEMS
+                setting.toggleKey == AppSettingsToggleKey.TOP_RESULT_INDICATOR ->
+                    AppSettingVisibilityRule.TOP_RESULT_INDICATOR
+                setting.destination == AppSettingsRouteAction.PINNED_SECTIONS_ORDER ->
+                    AppSettingVisibilityRule.PINNED_SECTIONS_ORDER
+                setting.destination == AppSettingsRouteAction.TOP_MATCHES_PRIORITY ||
+                    setting.id == TOP_MATCHES_COUNT_SETTING_ID ->
+                    AppSettingVisibilityRule.TOP_MATCHES_OPTIONS
+                setting.id == APP_SUGGESTION_TABS_SETTING_ID ->
+                    AppSettingVisibilityRule.APP_SUGGESTION_TABS
+                setting.destination == PAGE_GEMINI_API_CONFIG ||
+                    setting.destination == AppSettingsRouteAction.AI_MODEL ->
+                    AppSettingVisibilityRule.AI_PROVIDER
+                setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->
+                    AppSettingVisibilityRule.FUZZY_SEARCH
+                setting.toggleKey == AppSettingsToggleKey.APP_RESULT_ROWS ->
+                    AppSettingVisibilityRule.APP_RESULT_ROWS
+                setting.toggleKey == AppSettingsToggleKey.INCLUDE_ARCHIVED_APPS_IN_SEARCH ->
+                    AppSettingVisibilityRule.ARCHIVED_APPS
+                setting.toggleKey == AppSettingsToggleKey.AMOLED_THEME ->
+                    AppSettingVisibilityRule.AMOLED_THEME
+                setting.toggleKey == AppSettingsToggleKey.ASSISTANT_LAUNCH_VOICE_MODE ->
+                    AppSettingVisibilityRule.ASSISTANT_VOICE_MODE
+                setting.id == OPEN_KEYBOARD_BUTTON_ID ->
+                    AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON
+                else -> AppSettingVisibilityRule.ALWAYS_VISIBLE
+            }
+    }
 }

@@ -363,6 +363,54 @@ internal fun SearchScreenStateManagement(
                 },
         )
 
+    val onEditCustomAppShortcutStable = remember { { shortcut: StaticShortcut -> shortcutToEdit = shortcut } }
+    val onEditAppShortcutIconStable = remember { { shortcut: StaticShortcut -> shortcutIconEdit = shortcut } }
+    val currentGetDefaultContactAction by rememberUpdatedState(::getDefaultContactAction)
+    val onPrimaryActionLongPressStable =
+        remember {
+            { contact: ContactInfo ->
+                contactActionPickerDialogState =
+                    ContactActionPickerDialogState(
+                        contact,
+                        true,
+                        currentGetDefaultContactAction(contact, true),
+                    )
+            }
+        }
+    val onSecondaryActionLongPressStable =
+        remember {
+            { contact: ContactInfo ->
+                contactActionPickerDialogState =
+                    ContactActionPickerDialogState(
+                        contact,
+                        false,
+                        currentGetDefaultContactAction(contact, false),
+                    )
+            }
+        }
+    val onUpdateNicknameDialogStateStable = remember { { newState: NicknameDialogState? -> nicknameDialogState = newState } }
+    val onUpdateTriggerDialogStateStable = remember { { newState: TriggerDialogState? -> triggerDialogState = newState } }
+    val currentKeyboardController by rememberUpdatedState(keyboardController)
+    val currentFocusManager by rememberUpdatedState(focusManager)
+    val onUpdateExpandedSectionStable: (ExpandedSection) -> Unit =
+        remember(searchFocusRequester) {
+            { newSection: ExpandedSection ->
+                if (expandedSection == ExpandedSection.NONE && newSection != ExpandedSection.NONE) {
+                    keyboardOpenBeforeExpand = currentIsImeVisible
+                }
+                expandedSection = newSection
+                if (newSection == ExpandedSection.NONE) {
+                    if (keyboardOpenBeforeExpand) {
+                        searchFocusRequester.requestFocus()
+                        currentKeyboardController?.show()
+                    }
+                } else {
+                    currentFocusManager.clearFocus(force = true)
+                    currentKeyboardController?.hide()
+                }
+            }
+        }
+
     val sectionParams =
         buildSectionParams(
             state = effectiveStateForCards,
@@ -399,8 +447,8 @@ internal fun SearchScreenStateManagement(
             onDisableAppShortcut = onDisableAppShortcut,
             onDisableAllAppShortcutsForApp = onDisableAllAppShortcutsForApp,
             onAppShortcutAppInfoClick = onAppShortcutAppInfoClick,
-            onEditCustomAppShortcut = { shortcutToEdit = it },
-            onEditAppShortcutIcon = { shortcutIconEdit = it },
+            onEditCustomAppShortcut = onEditCustomAppShortcutStable,
+            onEditAppShortcutIcon = onEditAppShortcutIconStable,
             onContactClick = onContactClick,
             onShowContactMethods = onShowContactMethods,
             onCallContact = onCallContact,
@@ -448,28 +496,14 @@ internal fun SearchScreenStateManagement(
             getAppNickname = getAppNickname,
             getAppShortcutNickname = getAppShortcutNickname,
             getCalendarEventNickname = getCalendarEventNickname,
-            onPrimaryActionLongPress = { contact ->
-                contactActionPickerDialogState =
-                    ContactActionPickerDialogState(
-                        contact,
-                        true,
-                        getDefaultContactAction(contact, true),
-                    )
-            },
-            onSecondaryActionLongPress = { contact ->
-                contactActionPickerDialogState =
-                    ContactActionPickerDialogState(
-                        contact,
-                        false,
-                        getDefaultContactAction(contact, false),
-                    )
-            },
+            onPrimaryActionLongPress = onPrimaryActionLongPressStable,
+            onSecondaryActionLongPress = onSecondaryActionLongPressStable,
             onCustomAction = onCustomAction,
             getPrimaryContactCardAction = getPrimaryContactCardAction,
             getSecondaryContactCardAction = getSecondaryContactCardAction,
             onContactActionHintDismissed = onContactActionHintDismissed,
-            onUpdateNicknameDialogState = { newState -> nicknameDialogState = newState },
-            onUpdateTriggerDialogState = { newState -> triggerDialogState = newState },
+            onUpdateNicknameDialogState = onUpdateNicknameDialogStateStable,
+            onUpdateTriggerDialogState = onUpdateTriggerDialogStateStable,
             getAppTrigger = getAppTrigger,
             getContactTrigger = getContactTrigger,
             getContactActionTrigger = getContactActionTrigger,
@@ -477,21 +511,7 @@ internal fun SearchScreenStateManagement(
             getAppShortcutTrigger = getAppShortcutTrigger,
             getSettingTrigger = getSettingTrigger,
             getNoteTrigger = getNoteTrigger,
-            onUpdateExpandedSection = { newSection: ExpandedSection ->
-                if (expandedSection == ExpandedSection.NONE && newSection != ExpandedSection.NONE) {
-                    keyboardOpenBeforeExpand = currentIsImeVisible
-                }
-                expandedSection = newSection
-                if (newSection == ExpandedSection.NONE) {
-                    if (keyboardOpenBeforeExpand) {
-                        searchFocusRequester.requestFocus()
-                        keyboardController?.show()
-                    }
-                } else {
-                    focusManager.clearFocus(force = true)
-                    keyboardController?.hide()
-                }
-            },
+            onUpdateExpandedSection = onUpdateExpandedSectionStable,
             expandedSection = expandedSection,
         )
 

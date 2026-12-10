@@ -10,8 +10,15 @@ import android.view.Display
  * notch or camera cutout; the feature is hidden otherwise.
  */
 object NotchGestureSupport {
-    fun isSupported(context: Context): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasDisplayCutout(context)
+    @Volatile
+    private var cachedSupported: Boolean? = null
+
+    fun isSupported(context: Context): Boolean {
+        cachedSupported?.let { return it }
+        val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasDisplayCutout(context)
+        cachedSupported = supported
+        return supported
+    }
 
     /**
      * Whether the default display has a cutout on any edge. Checking every edge keeps the answer

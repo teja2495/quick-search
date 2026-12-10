@@ -97,6 +97,13 @@ fun AppSettingsResultsSection(
 
     val overlayCardColor = LocalOverlayResultCardColor.current
     val overlayDividerColor = LocalOverlayDividerColor.current
+    val context = LocalContext.current
+    val sharedAppIconBitmap =
+        rememberAppIcon(
+            packageName = QUICK_SEARCH_PACKAGE_NAME,
+            iconPackPackage = null,
+        ).bitmap
+    val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
     val predictedAppSettingId = (predictedTarget as? PredictedSubmitTarget.AppSetting)?.id
     val scrollState = rememberScrollState()
     val displayAsExpanded = isExpanded || showAllResults
@@ -173,6 +180,8 @@ fun AppSettingsResultsSection(
                         appSettingAppResultRowCount = appSettingAppResultRowCount,
                         onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
                         isPredicted = showPredictedOnRow,
+                        appIconBitmap = sharedAppIconBitmap,
+                        isDefaultLauncher = isDefaultLauncher,
                     )
                     }
 
@@ -212,24 +221,27 @@ internal fun AppSettingResultRow(
     appSettingAppResultRowCount: Int = 1,
     onAppSettingAppResultRowCountChange: (Int) -> Unit = {},
     isPredicted: Boolean = false,
+    appIconBitmap: androidx.compose.ui.graphics.ImageBitmap? = null,
+    isDefaultLauncher: Boolean? = null,
 ) {
     val view = LocalView.current
-    val appIconResult =
-        rememberAppIcon(
-            packageName = QUICK_SEARCH_PACKAGE_NAME,
-            iconPackPackage = null,
-        )
+    val resolvedIconBitmap =
+        appIconBitmap
+            ?: rememberAppIcon(
+                packageName = QUICK_SEARCH_PACKAGE_NAME,
+                iconPackPackage = null,
+            ).bitmap
     val isWebSuggestionsToggle = setting.toggleKey == AppSettingsToggleKey.WEB_SUGGESTIONS
     val isAppsPerRowSetting = setting.toggleKey == AppSettingsToggleKey.APPS_PER_ROW
     val isAppResultRowsSetting = setting.toggleKey == AppSettingsToggleKey.APP_RESULT_ROWS
     val isNotificationDotsSetting = setting.toggleKey == AppSettingsToggleKey.NOTIFICATION_DOTS
     val context = LocalContext.current
     // Cached status: the live check queries RoleManager and writes a preference on every recomposition.
-    val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
+    val resolvedIsDefaultLauncher = isDefaultLauncher ?: context.cachedDefaultHomeAppStatus()
     val isOverlayBlockedByLauncher =
-        setting.toggleKey == AppSettingsToggleKey.OVERLAY_MODE && isDefaultLauncher
+        setting.toggleKey == AppSettingsToggleKey.OVERLAY_MODE && resolvedIsDefaultLauncher
     val isAutoCloseBlockedByLauncher =
-        setting.toggleKey == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY && isDefaultLauncher
+        setting.toggleKey == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY && resolvedIsDefaultLauncher
     val isBlockedByLauncher = isOverlayBlockedByLauncher || isAutoCloseBlockedByLauncher
     val effectiveDescription =
         if (isBlockedByLauncher) {
@@ -280,7 +292,7 @@ internal fun AppSettingResultRow(
             modifier = Modifier.size(ICON_SIZE.dp).padding(start = DesignTokens.SpacingXSmall)
                 .then(if (isBlockedByLauncher) Modifier.alpha(AppColors.ContentMutedAlpha) else Modifier),
         ) {
-            appIconResult.bitmap?.let { iconBitmap ->
+            resolvedIconBitmap?.let { iconBitmap ->
                 Image(
                     bitmap = iconBitmap,
                     contentDescription = null,
