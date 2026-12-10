@@ -540,20 +540,10 @@ private fun WidgetPickerRow(
             withContext(Dispatchers.IO) {
                 val previewImage =
                     if (provider.previewImage != 0) {
-                        var loaded: Drawable? = null
-                        val densities =
-                            intArrayOf(
-                                densityDpi,
-                                DisplayMetrics.DENSITY_DEVICE_STABLE,
-                                DisplayMetrics.DENSITY_DEFAULT,
-                            )
-                        for (i in densities.indices) {
-                            val d = densities[i]
-                            if (i > 0 && (0 until i).any { densities[it] == d }) continue
-                            loaded = runCatching { provider.loadPreviewImage(context, d) }.getOrNull()
-                            if (loaded != null) break
-                        }
-                        loaded?.let { rasterize(it, stageWidthPx, stageHeightPx) }
+                        listOf(densityDpi, DisplayMetrics.DENSITY_DEVICE_STABLE, DisplayMetrics.DENSITY_DEFAULT)
+                            .distinct()
+                            .firstNotNullOfOrNull { d -> runCatching { provider.loadPreviewImage(context, d) }.getOrNull() }
+                            ?.let { rasterize(it, stageWidthPx, stageHeightPx) }
                     } else {
                         null
                     }
@@ -688,19 +678,10 @@ private fun WidgetRemoteViewsPreview(
         packageName,
         layoutRes,
     ) {
-        val bgView =
-            withContext(widgetPreviewInflationDispatcher) {
-                runCatching {
-                    val parent = FrameLayout(context)
-                    RemoteViews(packageName, layoutRes).apply(context, parent)
-                }.getOrNull()
-            }
-        val finalView =
-            bgView ?: runCatching {
-                val parent = FrameLayout(context)
-                RemoteViews(packageName, layoutRes).apply(context, parent)
-            }.getOrNull()
-        value = true to finalView
+        fun inflate(): View? =
+            runCatching { RemoteViews(packageName, layoutRes).apply(context, FrameLayout(context)) }.getOrNull()
+        // Retry on the main thread when background inflation fails.
+        value = true to (withContext(widgetPreviewInflationDispatcher) { inflate() } ?: inflate())
     }
     if (!inflatedState.first) {
         Box(modifier = modifier)

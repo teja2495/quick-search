@@ -1,6 +1,6 @@
 package com.tk.quicksearch.searchEngines
 
-import java.util.Locale
+import com.tk.quicksearch.search.utils.lowercaseRange
 
 data class ParsedAliasMatch<T>(
     val queryWithoutAlias: String,
@@ -8,6 +8,8 @@ data class ParsedAliasMatch<T>(
 )
 
 internal object AliasParser {
+    private val WHITESPACE_REGEX = Regex("\\s+")
+
     fun <T> detectSuffixAlias(
         query: String,
         aliases: Map<String, T>,
@@ -27,20 +29,11 @@ internal object AliasParser {
         while (lastWordStart > 0 && !query[lastWordStart - 1].isWhitespace()) lastWordStart--
         if (lastWordStart == 0) return null
 
-        var prevWordEnd = lastWordStart - 1
-        while (prevWordEnd >= 0 && query[prevWordEnd].isWhitespace()) prevWordEnd--
-        if (prevWordEnd < 0) return null
-
-        val suffix = lowercaseSlice(query, lastWordStart, end + 1)
+        val suffix = query.lowercaseRange(lastWordStart, end + 1)
         val match = aliases[suffix] ?: return null
-
-        var firstNonWs = 0
-        while (firstNonWs < prevWordEnd && query[firstNonWs].isWhitespace()) firstNonWs++
-
-        return ParsedAliasMatch(
-            queryWithoutAlias = collapseWhitespaceSlice(query, firstNonWs, prevWordEnd + 1),
-            target = match,
-        )
+        val rest = query.substring(0, lastWordStart).trim()
+        if (rest.isEmpty()) return null
+        return ParsedAliasMatch(queryWithoutAlias = rest.replace(WHITESPACE_REGEX, " "), target = match)
     }
 
     fun <T> detectPrefixAlias(
@@ -59,7 +52,7 @@ internal object AliasParser {
         while (sep < len && !query[sep].isWhitespace()) sep++
         if (sep == len) return null
 
-        val prefix = lowercaseSlice(query, start, sep)
+        val prefix = query.lowercaseRange(start, sep)
         val match = aliases[prefix] ?: return null
 
         var restStart = sep + 1
@@ -69,66 +62,5 @@ internal object AliasParser {
             queryWithoutAlias = if (restStart == len) "" else query.substring(restStart),
             target = match,
         )
-    }
-
-    private fun lowercaseSlice(
-        source: String,
-        start: Int,
-        end: Int,
-    ): String {
-        var hasUpperAscii = false
-        for (i in start until end) {
-            val ch = source[i]
-            if (ch >= '\u0080') {
-                return source.substring(start, end).lowercase(Locale.getDefault())
-            }
-            if (ch in 'A'..'Z') hasUpperAscii = true
-        }
-        if (!hasUpperAscii) {
-            return if (start == 0 && end == source.length) source else source.substring(start, end)
-        }
-        val chars = CharArray(end - start)
-        for (i in start until end) {
-            val ch = source[i]
-            chars[i - start] = if (ch in 'A'..'Z') (ch.code + 32).toChar() else ch
-        }
-        return String(chars)
-    }
-
-    private fun collapseWhitespaceSlice(
-        source: String,
-        start: Int,
-        end: Int,
-    ): String {
-        var needsCollapse = false
-        var prevSpace = false
-        for (i in start until end) {
-            val ch = source[i]
-            if (ch.isWhitespace()) {
-                if (ch != ' ' || prevSpace) {
-                    needsCollapse = true
-                    break
-                }
-                prevSpace = true
-            } else {
-                prevSpace = false
-            }
-        }
-        if (!needsCollapse) return source.substring(start, end)
-        val sb = StringBuilder(end - start)
-        var inSpace = false
-        for (i in start until end) {
-            val ch = source[i]
-            if (ch.isWhitespace()) {
-                if (!inSpace) {
-                    sb.append(' ')
-                    inSpace = true
-                }
-            } else {
-                sb.append(ch)
-                inSpace = false
-            }
-        }
-        return sb.toString()
     }
 }

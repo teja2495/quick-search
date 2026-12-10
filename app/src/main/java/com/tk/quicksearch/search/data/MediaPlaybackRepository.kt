@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.data
 
+import android.os.Handler
 import android.content.ComponentName
 import android.content.Context
 import android.media.session.MediaController
@@ -30,17 +31,14 @@ class MediaPlaybackRepository(private val context: Context) {
             .getOrNull()
             .orEmpty()
 
+    private fun List<MediaController>.firstInState(vararg states: Int): MediaController? =
+        firstOrNull { controller -> runCatching { controller.playbackState }.getOrNull()?.state?.let { it in states } == true }
+
     /** The system-priority session that is playing, paused, or buffering, if any. */
-    private fun currentController(): MediaController? =
-        activeSessions().firstOrNull { controller ->
-            when (runCatching { controller.playbackState }.getOrNull()?.state) {
-                PlaybackState.STATE_PLAYING,
-                PlaybackState.STATE_PAUSED,
-                PlaybackState.STATE_BUFFERING,
-                -> true
-                else -> false
-            }
-        }
+    private fun List<MediaController>.firstShown(): MediaController? =
+        firstInState(PlaybackState.STATE_PLAYING, PlaybackState.STATE_PAUSED, PlaybackState.STATE_BUFFERING)
+
+    private fun currentController(): MediaController? = activeSessions().firstShown()
 
     /**
      * The session for the At a Glance card: one that is playing or buffering first, so a paused
@@ -50,22 +48,7 @@ class MediaPlaybackRepository(private val context: Context) {
     fun activeController(): MediaController? {
         if (!isEnabled() || !hasAccess()) return null
         val sessions = activeSessions()
-        return sessions.firstOrNull { controller ->
-            when (runCatching { controller.playbackState }.getOrNull()?.state) {
-                PlaybackState.STATE_PLAYING,
-                PlaybackState.STATE_BUFFERING,
-                -> true
-                else -> false
-            }
-        } ?: sessions.firstOrNull { controller ->
-            when (runCatching { controller.playbackState }.getOrNull()?.state) {
-                PlaybackState.STATE_PLAYING,
-                PlaybackState.STATE_PAUSED,
-                PlaybackState.STATE_BUFFERING,
-                -> true
-                else -> false
-            }
-        }
+        return sessions.firstInState(PlaybackState.STATE_PLAYING, PlaybackState.STATE_BUFFERING) ?: sessions.firstShown()
     }
 
     /**
@@ -89,7 +72,7 @@ class MediaPlaybackRepository(private val context: Context) {
 
     /** Registers [onChanged] for whenever the set of active sessions changes; null if unavailable. */
     fun registerSessionsListener(
-        handler: android.os.Handler? = null,
+        handler: Handler? = null,
         onChanged: () -> Unit,
     ): OnActiveSessionsChangedListener? {
         val manager = mediaSessionManager ?: return null

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import kotlinx.coroutines.CoroutineDispatcher
 import android.os.SystemClock
 import android.os.Trace
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
@@ -23,7 +24,7 @@ internal class SearchStartupCoordinator(
     private val onStartBackgroundPrefetchBlock: () -> Unit = {},
     /** Main thread, once the keyboard has settled (or right after phase 1 without one). */
     private val onKeyboardWindowEndBlock: () -> Unit = {},
-    private val ioDispatcher: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.IO,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val elapsedRealtimeProvider: () -> Long = SystemClock::elapsedRealtime,
     private val beginTrace: (String) -> Unit = Trace::beginSection,
     private val endTrace: () -> Unit = Trace::endSection,

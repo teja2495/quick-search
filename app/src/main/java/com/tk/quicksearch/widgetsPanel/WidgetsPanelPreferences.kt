@@ -1,6 +1,5 @@
 package com.tk.quicksearch.widgetsPanel
 
-import android.content.ComponentName
 import android.content.Context
 import android.content.SharedPreferences
 import com.tk.quicksearch.search.data.preferences.BasePreferences
@@ -173,15 +172,10 @@ data class StackedPanelWidget(
 
 /** Every hosted widget id in this panel item: the first page, then the stacked pages. */
 internal val PanelWidgetInfo.pageIds: List<Int>
-    get() =
-        if (stack.isEmpty()) {
-            listOf(appWidgetId)
-        } else {
-            buildList(stack.size + 1) {
-                add(appWidgetId)
-                stack.forEach { add(it.appWidgetId) }
-            }
-        }
+    get() = buildList(stack.size + 1) {
+        add(appWidgetId)
+        stack.mapTo(this) { it.appWidgetId }
+    }
 
 /** The panel item that shows [appWidgetId], as its first page or as a stacked page. */
 internal fun List<PanelWidgetInfo>.stackOwnerOf(appWidgetId: Int): PanelWidgetInfo? =
@@ -354,135 +348,6 @@ class WidgetsPanelPreferences(
             )
         }
         editor.putString(KEY_WIDGETS_PANEL_ITEMS, array.toString()).apply()
-    }
-
-    /** Adds the Quick Note to the panel on its own. */
-    fun addQuickNote(): List<PanelWidgetInfo> {
-        val current = getWidgets()
-        if (current.containsQuickNote()) return current
-        val next = current + newQuickNotePanelWidget()
-        setWidgets(next)
-        return next
-    }
-
-    /** Adds the Quick Note as the last page of the stack owned by [ownerId]. */
-    fun addQuickNoteToStack(ownerId: Int): List<PanelWidgetInfo> {
-        val current = getWidgets()
-        if (current.containsQuickNote()) return current
-        val page = StackedPanelWidget(QUICK_NOTE_PANEL_WIDGET_ID, QUICK_NOTE_PROVIDER, QUICK_NOTE_PROVIDER)
-        val next =
-            current.map { widget ->
-                if (widget.isOwner(ownerId, onHome = false)) widget.copy(stack = widget.stack + page) else widget
-            }
-        setWidgets(next)
-        return next
-    }
-
-    fun addWidget(
-        appWidgetId: Int,
-        provider: ComponentName,
-        columnSpan: Int,
-        rowSpan: Int,
-    ): List<PanelWidgetInfo> {
-        val next =
-            getWidgets() +
-                PanelWidgetInfo(
-                    appWidgetId = appWidgetId,
-                    providerPackage = provider.packageName,
-                    providerClassName = provider.className,
-                    columnSpan = columnSpan,
-                    rowSpan = rowSpan,
-                )
-        setWidgets(next)
-        return next
-    }
-
-    /** Adds a widget straight to Home, without a place in the widgets panel. */
-    fun addHomeWidget(
-        appWidgetId: Int,
-        provider: ComponentName,
-        columnSpan: Int,
-        rowSpan: Int,
-    ): List<PanelWidgetInfo> {
-        val current = getWidgets()
-        val widget =
-            PanelWidgetInfo(
-                appWidgetId = appWidgetId,
-                providerPackage = provider.packageName,
-                providerClassName = provider.className,
-                columnSpan = columnSpan,
-                rowSpan = rowSpan,
-                isInPanel = false,
-            )
-        val next = current + widget.copy(home = defaultHomePlacement(widget, current))
-        setWidgets(next)
-        return next
-    }
-
-    /** Adds [appWidgetId] as the last page of the stack owned by [ownerId], on Home or in the panel. */
-    fun addToStack(
-        ownerId: Int,
-        appWidgetId: Int,
-        provider: ComponentName,
-        onHome: Boolean = false,
-    ): List<PanelWidgetInfo> {
-        val page = StackedPanelWidget(appWidgetId, provider.packageName, provider.className)
-        val next =
-            getWidgets().map { widget ->
-                if (widget.isOwner(ownerId, onHome)) widget.copy(stack = widget.stack + page) else widget
-            }
-        setWidgets(next)
-        return next
-    }
-
-    /**
-     * Removes one page of a stack on Home or in the panel. Removing the first page promotes the
-     * next one to own the stack's placement, so the stack keeps its place; a stack left with one page becomes a
-     * regular widget. Ids no longer shown anywhere are for the caller to release.
-     */
-    fun reorderStack(
-        ownerId: Int,
-        orderedIds: List<Int>,
-        onHome: Boolean = false,
-    ): List<PanelWidgetInfo> {
-        val next = getWidgets().withStackOrder(ownerId, orderedIds, onHome)
-        setWidgets(next)
-        return next
-    }
-
-    fun removeStackPage(
-        ownerId: Int,
-        pageId: Int,
-        onHome: Boolean = false,
-    ): List<PanelWidgetInfo> {
-        val next = getWidgets().withoutStackPage(ownerId, pageId, onHome)
-        setWidgets(next)
-        return next
-    }
-
-    /**
-     * Replaces the placements of the given Home widgets; a null placement removes the widget from
-     * Home. Returns the widget ids no record shows any more, so the caller can release them.
-     */
-    fun setHomePlacements(placements: Map<Int, HomeWidgetPlacement?>): List<Int> {
-        val updated =
-            getWidgets().map { widget ->
-                if (widget.isOnHome && widget.appWidgetId in placements) {
-                    widget.copy(home = placements[widget.appWidgetId])
-                } else {
-                    widget
-                }
-            }
-        val (removed, next) = updated.partition { !it.isInPanel && it.home == null }
-        setWidgets(next)
-        return removed.flatMap { it.pageIds }.filterNot { isBuiltInPanelPage(it) || next.referencesWidgetId(it) }
-    }
-
-    /** Moves a Home widget (with its stack) to the panel. Returns the updated widget list. */
-    fun moveHomeWidgetToPanel(ownerId: Int): List<PanelWidgetInfo> {
-        val next = getWidgets().withHomeWidgetMovedToPanel(ownerId)
-        setWidgets(next)
-        return next
     }
 
     private companion object {

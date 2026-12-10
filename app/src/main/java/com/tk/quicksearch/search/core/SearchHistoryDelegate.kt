@@ -16,11 +16,12 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -110,48 +111,34 @@ internal class SearchHistoryDelegate(
                     .map { it.noteId }
                     .toSet()
 
-            val (contactsById, filesByUri, settingsById, shortcutsByKey, appSettingsById, notesAndPinned) =
-                coroutineScope {
-                    val contactsDeferred =
-                        if (contactIds.isEmpty()) null
-                        else async { contactRepository.getContactsByIds(contactIds).associateBy { it.contactId } }
-                    val filesDeferred =
-                        if (fileUris.isEmpty()) null
-                        else async { fileRepository.getFilesByUris(fileUris).associateBy { it.uri.toString() } }
-                    val settingsDeferred =
-                        if (settingIds.isEmpty()) null
-                        else async { settingsSearchHandler.getSettingsByIds(settingIds) }
-                    val shortcutsDeferred =
-                        if (shortcutKeys.isEmpty()) null
-                        else async { appShortcutSearchHandler.getShortcutsByKeys(shortcutKeys) }
-                    val appSettingsDeferred =
-                        if (appSettingIds.isEmpty()) null
-                        else async { appSettingsSearchHandler.getSettingsByIds(appSettingIds) }
-                    val notesDeferred =
-                        if (noteIds.isEmpty()) null
-                        else async {
-                            val notes =
-                                notesRepository
-                                    .getNotesByIds(noteIds)
-                                    .filterNot { notesRepository.isQuickNote(it.noteId) }
-                                    .associateBy { it.noteId }
-                            notes to notesRepository.getPinnedNoteIds()
-                        }
-                    RecentLookupResults(
-                        contactsById = contactsDeferred?.await().orEmpty(),
-                        filesByUri = filesDeferred?.await().orEmpty(),
-                        settingsById = settingsDeferred?.await().orEmpty(),
-                        shortcutsByKey = shortcutsDeferred?.await().orEmpty(),
-                        appSettingsById = appSettingsDeferred?.await().orEmpty(),
-                        notesAndPinned = notesDeferred?.await() ?: (emptyMap<Long, NoteInfo>() to emptySet()),
-                    )
+            // Independent provider and database lookups, run in parallel and skipped when unused.
+            val contactsDeferred =
+                lookupAsync(contactIds) { contactRepository.getContactsByIds(contactIds).associateBy { it.contactId } }
+            val filesDeferred =
+                lookupAsync(fileUris) { fileRepository.getFilesByUris(fileUris).associateBy { it.uri.toString() } }
+            val settingsDeferred = lookupAsync(settingIds) { settingsSearchHandler.getSettingsByIds(settingIds) }
+            val shortcutsDeferred = lookupAsync(shortcutKeys) { appShortcutSearchHandler.getShortcutsByKeys(shortcutKeys) }
+            val appSettingsDeferred = lookupAsync(appSettingIds) { appSettingsSearchHandler.getSettingsByIds(appSettingIds) }
+            val notesDeferred =
+                lookupAsync(noteIds) {
+                    notesRepository.getNotesByIds(noteIds)
+                        .filterNot { notesRepository.isQuickNote(it.noteId) }
+                        .associateBy { it.noteId }
                 }
+            val pinnedNoteIdsDeferred =
+                if (noteIds.isEmpty()) CompletableDeferred(emptySet()) else async { notesRepository.getPinnedNoteIds() }
+            val contactsById = contactsDeferred.await()
+            val filesByUri = filesDeferred.await()
+            val settingsById = settingsDeferred.await()
+            val shortcutsByKey = shortcutsDeferred.await()
+            val appSettingsById = appSettingsDeferred.await()
+            val notesById = notesDeferred.await()
 
             val pinnedContactIds = if (contactIds.isEmpty()) emptySet() else userPreferences.getPinnedContactIds()
             val pinnedFileUris = if (fileUris.isEmpty()) emptySet() else userPreferences.getPinnedFileUris()
             val pinnedSettingIds = if (settingIds.isEmpty()) emptySet() else userPreferences.getPinnedSettingIds()
             val pinnedAppShortcutIds = if (shortcutKeys.isEmpty()) emptySet() else userPreferences.getPinnedAppShortcutIds()
-            val (notesById, pinnedNoteIds) = notesAndPinned
+            val pinnedNoteIds = pinnedNoteIdsDeferred.await()
 
             val items =
                 buildList {
@@ -205,41 +192,30 @@ internal class SearchHistoryDelegate(
         }
 
     fun publishPrefetchedRecentItems(computed: ComputedRecentItems) {
-        if (recentItemsGeneration.get() != computed.generation) return
-        if (!featureStateProvider().recentQueriesEnabled) {
-            updateResultsState { it.copy(recentItems = emptyList()) }
-        } else {
-            updateResultsState {
-                it.copy(
-                    recentItems = computed.items,
-                    searchHistorySelectedTab = computed.selectedTab,
-                )
-            }
-        }
-        StartupTrace.mark("QS.Home.SearchHistoryAvailable")
+        if (recentItemsGeneration.get() == computed.generation) applyRecentItems(computed)
     }
 
     fun refreshRecentItems() {
         recentItemsGeneration.incrementAndGet()
         recentItemsRefreshJob?.cancel()
         recentItemsRefreshJob = scope.launch(Dispatchers.IO) {
-            if (!featureStateProvider().recentQueriesEnabled) {
-                updateResultsState { it.copy(recentItems = emptyList()) }
-                StartupTrace.mark("QS.Home.SearchHistoryAvailable")
-                return@launch
-            }
             val computed = computeRecentItems()
-            // The lookups above block without suspending, so a replaced refresh still reaches
-            // here; drop it rather than overwrite the newer one's result.
+            // The lookups block without suspending, so a replaced refresh still reaches here;
+            // drop it rather than overwrite the newer one's result.
             ensureActive()
-            updateResultsState {
-                it.copy(
-                    recentItems = computed.items,
-                    searchHistorySelectedTab = computed.selectedTab,
-                )
-            }
-            StartupTrace.mark("QS.Home.SearchHistoryAvailable")
+            applyRecentItems(computed)
         }
+    }
+
+    private fun applyRecentItems(computed: ComputedRecentItems) {
+        if (featureStateProvider().recentQueriesEnabled) {
+            updateResultsState {
+                it.copy(recentItems = computed.items, searchHistorySelectedTab = computed.selectedTab)
+            }
+        } else {
+            updateResultsState { it.copy(recentItems = emptyList()) }
+        }
+        StartupTrace.mark("QS.Home.SearchHistoryAvailable")
     }
 
     suspend fun awaitRecentItemsReady() {
@@ -461,11 +437,7 @@ internal class SearchHistoryDelegate(
     }
 }
 
-private data class RecentLookupResults(
-    val contactsById: Map<Long, ContactInfo>,
-    val filesByUri: Map<String, com.tk.quicksearch.search.models.DeviceFile>,
-    val settingsById: Map<String, com.tk.quicksearch.search.deviceSettings.DeviceSetting>,
-    val shortcutsByKey: Map<String, com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut>,
-    val appSettingsById: Map<String, com.tk.quicksearch.search.appSettings.AppSettingResult>,
-    val notesAndPinned: Pair<Map<Long, NoteInfo>, Set<Long>>,
-)
+private fun <K, V> CoroutineScope.lookupAsync(
+    keys: Set<*>,
+    load: suspend () -> Map<K, V>,
+): Deferred<Map<K, V>> = if (keys.isEmpty()) CompletableDeferred(emptyMap()) else async { load() }

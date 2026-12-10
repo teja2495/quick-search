@@ -4,10 +4,8 @@ import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
-import android.graphics.drawable.Drawable
 import android.media.ExifInterface
 import android.net.Uri
 import android.os.Build
@@ -25,7 +23,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private const val MAX_BACKGROUND_BITMAP_DIMENSION = 2400
-private const val MAX_BACKGROUND_BITMAP_PIXELS = 4_000_000
+internal const val MAX_BACKGROUND_BITMAP_PIXELS = 4_000_000
 private const val STARTUP_PREVIEW_MAX_DIMENSION = 720
 private const val STARTUP_PREVIEW_QUALITY = 82
 

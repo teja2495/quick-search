@@ -35,7 +35,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 
 private const val WIDGET_EDIT_LONG_PRESS_CONFIRMATION_MS = 100L
@@ -430,19 +429,9 @@ internal class WidgetPanelHost(
             val missing = appWidgetIds.filter { !sharedProviderInfoCache.containsKey(it) }
             if (missing.isNotEmpty()) {
                 withContext(Dispatchers.IO) {
-                    if (missing.size <= 3) {
-                        missing.forEach { id ->
-                            sharedProviderInfoCache[id] = CachedProviderInfo(manager.getAppWidgetInfo(id))
-                        }
-                    } else {
-                        coroutineScope {
-                            missing.map { id ->
-                                async {
-                                    sharedProviderInfoCache[id] = CachedProviderInfo(manager.getAppWidgetInfo(id))
-                                }
-                            }.awaitAll()
-                        }
-                    }
+                    missing.map { id ->
+                        async { sharedProviderInfoCache[id] = CachedProviderInfo(manager.getAppWidgetInfo(id)) }
+                    }.awaitAll()
                 }
             }
             return appWidgetIds.filterTo(HashSet()) { sharedProviderInfoCache[it]?.info != null }

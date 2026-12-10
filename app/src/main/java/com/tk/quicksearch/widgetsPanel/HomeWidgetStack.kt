@@ -294,7 +294,7 @@ internal fun HomeWidgetStack(
                 val offsetSteps = (distance / stepPx).roundToInt().coerceIn(0, HOME_WIDGET_OFFSET_STEPS_MAX)
                 widget.appWidgetId to home.copy(offsetSteps = offsetSteps)
             }.toMap()
-        if (changes.isNotEmpty()) HomePinnedWidgetsStore.updatePlacements(context, changes)
+        if (changes.isNotEmpty()) WidgetsPanelStore.updateHomePlacements(context, changes)
     }
 
     LaunchedEffect(widgets) {
@@ -353,7 +353,7 @@ internal fun HomeWidgetStack(
         if (changes.isEmpty()) {
             liveWidgets = null
         } else {
-            HomePinnedWidgetsStore.updatePlacements(context, changes)
+            WidgetsPanelStore.updateHomePlacements(context, changes)
         }
     }
 
@@ -690,7 +690,7 @@ internal fun HomeWidgetStack(
                                 onResizePreview = { resize -> resizePreview(appWidgetId, resize) },
                                 onRemove = {
                                     editingWidgetId = null
-                                    HomePinnedWidgetsStore.updatePlacements(context, mapOf(appWidgetId to null))
+                                    WidgetsPanelStore.updateHomePlacements(context, mapOf(appWidgetId to null))
                                 },
                                 onConfigure = { intent ->
                                     editingWidgetId = null
@@ -706,7 +706,7 @@ internal fun HomeWidgetStack(
                                 },
                                 onMoveToPanel = {
                                     editingWidgetId = null
-                                    HomePinnedWidgetsStore.moveToPanel(context, appWidgetId)
+                                    WidgetsPanelStore.moveHomeWidgetToPanel(context, appWidgetId)
                                     AppMessages.show(context, R.string.widget_moved_to_panel)
                                 },
                             )

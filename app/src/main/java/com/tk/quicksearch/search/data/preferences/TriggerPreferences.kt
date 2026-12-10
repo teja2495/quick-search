@@ -147,8 +147,6 @@ class TriggerPreferences(
         "${BasePreferences.KEY_TRIGGER_CONTACT_ACTION_PREFIX}$contactId$KEY_SEPARATOR${action.toSerializedString()}"
 
     private class TriggerIndex(
-        val version: Long,
-        val source: Any,
         val hasAnyTrigger: Boolean,
         val apps: Map<String, ResultTrigger>,
         val appShortcuts: Map<String, ResultTrigger>,
@@ -165,28 +163,11 @@ class TriggerPreferences(
     )
 
     private object TriggerIndexCache {
-        private val lock = Any()
+        private val cache = CustomizationIndexCache(::build)
 
-        @Volatile
-        private var index: TriggerIndex? = null
-
-        fun get(store: SearchCustomizationStore): TriggerIndex {
-            val current = index
-            if (current != null && isCurrent(current, store)) return current
-            return synchronized(lock) {
-                index?.takeIf { isCurrent(it, store) }
-                    ?: build(store).also { index = it }
-            }
-        }
-
-        private fun isCurrent(
-            index: TriggerIndex,
-            store: SearchCustomizationStore,
-        ): Boolean = index.version == SearchCustomizationStore.version && index.source === store.preferencesIdentity
+        fun get(store: SearchCustomizationStore): TriggerIndex = cache.get(store)
 
         private fun build(store: SearchCustomizationStore): TriggerIndex {
-            // Read the version before the snapshot so a concurrent write forces a rebuild on the next read.
-            val version = SearchCustomizationStore.version
             val apps = HashMap<String, ResultTrigger>()
             val appShortcuts = HashMap<String, ResultTrigger>()
             val contacts = HashMap<Long, ResultTrigger>()
@@ -263,8 +244,6 @@ class TriggerPreferences(
             }
 
             return TriggerIndex(
-                version = version,
-                source = store.preferencesIdentity,
                 hasAnyTrigger = hasAnyTrigger,
                 apps = apps,
                 appShortcuts = appShortcuts,
@@ -300,34 +279,12 @@ class TriggerPreferences(
         const val KEY_WORD = "word"
         const val KEY_AFTER_SPACE = "afterSpace"
 
-        fun normalizeWord(word: String): String {
-            val normalized = SearchTextNormalizer.normalizeForSearch(word)
-            val start = normalized.indexOfFirst { !it.isWhitespace() }
-            if (start < 0) return ""
-            var end = normalized.length - 1
-            while (end > start && normalized[end].isWhitespace()) end--
-            val spaceIdx = normalized.indexOf(' ', startIndex = start)
-            val stop = if (spaceIdx in start..end) spaceIdx else end + 1
-            return if (start == 0 && stop == normalized.length) normalized else normalized.substring(start, stop)
-        }
+        fun normalizeWord(word: String): String =
+            SearchTextNormalizer.normalizeForSearch(word).trim().substringBefore(' ')
 
         /** Every word of a possibly comma-separated trigger, normalized and deduplicated. */
-        fun normalizeWords(word: String): List<String> {
-            val codes = AliasValidator.splitAliasCodes(word)
-            if (codes.isEmpty()) return emptyList()
-            if (codes.size == 1) {
-                val single = normalizeWord(codes[0])
-                return if (single.isEmpty()) emptyList() else listOf(single)
-            }
-            val result = ArrayList<String>(codes.size)
-            for (i in codes.indices) {
-                val normalized = normalizeWord(codes[i])
-                if (normalized.isNotEmpty() && !result.contains(normalized)) {
-                    result.add(normalized)
-                }
-            }
-            return result
-        }
+        fun normalizeWords(word: String): List<String> =
+            AliasValidator.splitAliasCodes(word).map(::normalizeWord).filter { it.isNotEmpty() }.distinct()
 
         fun parseTriggerValue(stored: String): ResultTrigger? =
             runCatching {

@@ -25,7 +25,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
-import com.tk.quicksearch.shared.util.BackgroundRegistrar
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.GlanceRegistrar
 import com.tk.quicksearch.shared.util.StartupBackgroundPreview
 import com.tk.quicksearch.shared.util.WallpaperUtils
 
@@ -107,7 +107,7 @@ internal fun SearchScreenWallpaperLogic(
                 }
             val filter = IntentFilter(wallpaperChangedAction)
             val dispose =
-                BackgroundRegistrar.register(
+                GlanceRegistrar.register(
                     register = {
                         ContextCompat.registerReceiver(
                             appContext,

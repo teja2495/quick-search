@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
@@ -177,7 +179,7 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
         // The time-to-full estimate can change at a steady level, so re-read it at most once a minute.
         var lastInputs: List<Int>? = null
         var lastReadMillis = 0L
-        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        val mainHandler = Handler(Looper.getMainLooper())
         var disposed = false
         fun applyBatteryStatus(status: BatteryStatus, inputs: List<Int>?, now: Long) {
             if (disposed) return
@@ -196,15 +198,7 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
                 }
         }
         fun updateBattery(intent: Intent?) {
-            val inputs =
-                intent?.let {
-                    listOf(
-                        it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_STATUS, -1),
-                        it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
-                    )
-                }
+            val inputs = intent?.batteryInputs()
             val now = SystemClock.elapsedRealtime()
             if (inputs != null && inputs == lastInputs && now - lastReadMillis < 60_000L) return
             val status = BatteryStatus.from(intent, batteryManager) ?: return
@@ -232,15 +226,7 @@ internal fun rememberBatteryGlances(enabled: Boolean): BatteryGlances {
                 register = {
                     val sticky =
                         ContextCompat.registerReceiver(appContext, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-                    val inputs =
-                        sticky?.let {
-                            listOf(
-                                it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                                it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
-                                it.getIntExtra(BatteryManager.EXTRA_STATUS, -1),
-                                it.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
-                            )
-                        }
+                    val inputs = sticky?.batteryInputs()
                     val now = SystemClock.elapsedRealtime()
                     val status = BatteryStatus.from(sticky, batteryManager)
                     val powerSave = runCatching { powerManager?.isPowerSaveMode }.getOrNull() == true
@@ -387,3 +373,12 @@ private fun BatteryLevelIcon(
         )
     }
 }
+
+/** The battery broadcast extras that change what the battery rows show. */
+private fun Intent.batteryInputs(): List<Int> =
+    listOf(
+        getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+        getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+        getIntExtra(BatteryManager.EXTRA_STATUS, -1),
+        getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
+    )

@@ -145,3 +145,33 @@ internal class SearchCustomizationStore private constructor(context: Context, up
         }
     }
 }
+
+/**
+ * A process-wide value built from one [SearchCustomizationStore] snapshot and rebuilt lazily on the
+ * first read after [SearchCustomizationStore.version] changes.
+ */
+internal class CustomizationIndexCache<T : Any>(
+    private val build: (SearchCustomizationStore) -> T,
+) {
+    private class Entry<T>(val version: Long, val source: Any, val value: T)
+
+    @Volatile
+    private var entry: Entry<T>? = null
+
+    fun get(store: SearchCustomizationStore): T {
+        entry?.takeIf { it.isCurrent(store) }?.let { return it.value }
+        return synchronized(this) {
+            entry?.takeIf { it.isCurrent(store) }?.value
+                ?: run {
+                    // Read the version before the snapshot: a write that lands in between leaves the entry
+                    // stamped older than its data, which costs one extra rebuild instead of a stale read.
+                    val version = SearchCustomizationStore.version
+                    build(store).also { entry = Entry(version, store.preferencesIdentity, it) }
+                }
+        }
+    }
+
+    // The source check only matters when the preferences object is replaced (a new Application in tests).
+    private fun Entry<T>.isCurrent(store: SearchCustomizationStore): Boolean =
+        version == SearchCustomizationStore.version && source === store.preferencesIdentity
+}

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import kotlinx.coroutines.flow.Flow
 import android.app.Application
 import android.content.Context
 import com.tk.quicksearch.app.ReleaseNotesHandler
@@ -72,7 +73,7 @@ internal class SearchHandlerContainer(
     private val showToast: (Int) -> Unit,
     private val currentStateProvider: () -> SearchUiState,
     private val isLowRamDevice: Boolean,
-    private val onAiSearchHandlerCreated: (kotlinx.coroutines.flow.Flow<AiSearchState>) -> Unit,
+    private val onAiSearchHandlerCreated: (Flow<AiSearchState>) -> Unit,
     private val getDirectDialEnabled: () -> Boolean,
     private val getHasSeenDirectDialChoice: () -> Boolean,
     private val clearQuery: () -> Unit,

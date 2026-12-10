@@ -7,6 +7,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
+import com.tk.quicksearch.search.utils.lowercaseRange
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
 import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
 import java.util.Arrays
@@ -28,12 +29,8 @@ internal fun rememberAliasHighlightOutputTransformation(
             if (triggerWords.isEmpty()) {
                 suffixIndex
             } else {
-                val combined = HashSet<String>(activeShortcutAliases.size + triggerWords.size * 2)
-                combined.addAll(activeShortcutAliases)
-                for (word in triggerWords) {
-                    val split = splitAliasCodes(word)
-                    for (i in split.indices) combined.add(split[i])
-                }
+                val combined = HashSet(activeShortcutAliases)
+                triggerWords.flatMapTo(combined) { splitAliasCodes(it) }
                 AliasMatchIndex.from(combined)
             }
         }
@@ -53,9 +50,8 @@ internal fun rememberAliasHighlightOutputTransformation(
  */
 @Stable
 internal class AliasMatchIndex private constructor(
-    private val exactSet: HashSet<String>,
+    private val exactSet: Set<String>,
     private val sortedAliases: Array<String>,
-    private val hasNonAscii: Boolean,
 ) {
     val isEmpty: Boolean get() = sortedAliases.isEmpty()
 
@@ -66,72 +62,20 @@ internal class AliasMatchIndex private constructor(
         allowPrefix: Boolean,
     ): Boolean {
         if (sortedAliases.isEmpty() || start >= end) return false
-        var hasUpperAscii = false
-        var tokenHasNonAscii = false
-        for (i in start until end) {
-            val ch = source[i]
-            if (ch >= '\u0080') {
-                tokenHasNonAscii = true
-                break
-            }
-            if (ch in 'A'..'Z') hasUpperAscii = true
-        }
-        if (tokenHasNonAscii || hasNonAscii) {
-            val token = source.substring(start, end)
-            for (i in sortedAliases.indices) {
-                val alias = sortedAliases[i]
-                if (token.equals(alias, ignoreCase = true) ||
-                    (allowPrefix && alias.startsWith(token, ignoreCase = true))
-                ) {
-                    return true
-                }
-            }
-            return false
-        }
-        val lowerToken =
-            if (!hasUpperAscii) {
-                if (start == 0 && end == source.length) source else source.substring(start, end)
-            } else {
-                val chars = CharArray(end - start)
-                for (i in start until end) {
-                    val ch = source[i]
-                    chars[i - start] = if (ch in 'A'..'Z') (ch.code + 32).toChar() else ch
-                }
-                String(chars)
-            }
-        if (exactSet.contains(lowerToken)) return true
+        val token = source.lowercaseRange(start, end)
+        if (token in exactSet) return true
         if (!allowPrefix) return false
-        val idx = Arrays.binarySearch(sortedAliases, lowerToken)
-        if (idx >= 0) return true
-        val insertionPoint = -idx - 1
-        return insertionPoint < sortedAliases.size && sortedAliases[insertionPoint].startsWith(lowerToken)
+        val insertionPoint = -Arrays.binarySearch(sortedAliases, token) - 1
+        return insertionPoint < sortedAliases.size && sortedAliases[insertionPoint].startsWith(token)
     }
 
     companion object {
-        val EMPTY = AliasMatchIndex(HashSet(0), emptyArray(), hasNonAscii = false)
+        val EMPTY = AliasMatchIndex(emptySet(), emptyArray())
 
         fun from(aliases: Set<String>): AliasMatchIndex {
-            if (aliases.isEmpty()) return EMPTY
-            val exactSet = HashSet<String>(aliases.size * 2)
-            var hasNonAscii = false
-            for (raw in aliases) {
-                if (raw.isEmpty()) continue
-                var rawHasNonAscii = false
-                for (i in 0 until raw.length) {
-                    if (raw[i] >= '\u0080') {
-                        rawHasNonAscii = true
-                        hasNonAscii = true
-                        break
-                    }
-                }
-                val normalized =
-                    if (rawHasNonAscii) raw.lowercase(Locale.getDefault()) else raw.lowercase(Locale.ROOT)
-                exactSet.add(normalized)
-            }
+            val exactSet = aliases.mapNotNullTo(HashSet()) { raw -> raw.lowercase(Locale.getDefault()).ifEmpty { null } }
             if (exactSet.isEmpty()) return EMPTY
-            val sorted = exactSet.toTypedArray()
-            Arrays.sort(sorted)
-            return AliasMatchIndex(exactSet = exactSet, sortedAliases = sorted, hasNonAscii = hasNonAscii)
+            return AliasMatchIndex(exactSet, exactSet.toTypedArray().apply { sort() })
         }
     }
 }
@@ -186,14 +130,7 @@ private class AliasHighlightOutputTransformation(
         val lastWordStart = lastSpace + 1
         if (lastWordStart <= 0) return null
 
-        var hasPrefixContent = false
-        for (i in 0 until lastWordStart) {
-            if (!query[i].isWhitespace()) {
-                hasPrefixContent = true
-                break
-            }
-        }
-        if (!hasPrefixContent) return null
+        if ((0 until lastWordStart).all { query[it].isWhitespace() }) return null
 
         val tokenEnd = end + 1
         if (suffixIndex.matchesExactOrPrefix(

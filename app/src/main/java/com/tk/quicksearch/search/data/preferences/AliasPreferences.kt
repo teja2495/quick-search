@@ -101,34 +101,16 @@ open class AliasPreferences(
     fun getAllAliasWordsById(): Map<String, String> = index.validWordsById
 
     private class AliasIndex(
-        val version: Long,
-        val source: Any,
         val rawByTargetId: Map<String, String>,
         val validWordsById: Map<String, String>,
     )
 
     private object AliasIndexCache {
-        private val lock = Any()
+        private val cache = CustomizationIndexCache(::build)
 
-        @Volatile
-        private var index: AliasIndex? = null
-
-        fun get(store: SearchCustomizationStore): AliasIndex {
-            val current = index
-            if (current != null && isCurrent(current, store)) return current
-            return synchronized(lock) {
-                index?.takeIf { isCurrent(it, store) }
-                    ?: build(store).also { index = it }
-            }
-        }
-
-        private fun isCurrent(
-            index: AliasIndex,
-            store: SearchCustomizationStore,
-        ): Boolean = index.version == SearchCustomizationStore.version && index.source === store.preferencesIdentity
+        fun get(store: SearchCustomizationStore): AliasIndex = cache.get(store)
 
         private fun build(store: SearchCustomizationStore): AliasIndex {
-            val version = SearchCustomizationStore.version
             val rawByTargetId = HashMap<String, String>()
             val validWordsById = HashMap<String, String>()
             for ((key, value) in store.rawSnapshot()) {
@@ -143,8 +125,6 @@ open class AliasPreferences(
                 }
             }
             return AliasIndex(
-                version = version,
-                source = store.preferencesIdentity,
                 rawByTargetId = rawByTargetId,
                 validWordsById = validWordsById,
             )

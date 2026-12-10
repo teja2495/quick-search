@@ -1,8 +1,6 @@
 package com.tk.quicksearch.widgetsPanel
 
-import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
-import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -64,16 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.search.core.ItemPriorityConfig
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.withContext
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -137,36 +126,6 @@ internal fun Modifier.homeWidgetEditTapGuard(guard: HomeWidgetEditGuard): Modifi
                 } while (event.changes.any { it.pressed })
             }
         }
-
-/** Process-wide source of the widgets pinned to Home, backed by [WidgetsPanelStore]. */
-internal object HomePinnedWidgetsStore {
-    val widgets: StateFlow<List<PanelWidgetInfo>> get() = WidgetsPanelStore.homeWidgets
-
-    suspend fun load(context: Context) {
-        WidgetsPanelStore.loadAndValidate(context)
-    }
-
-    /** Publishes the full panel widget list after it was persisted. */
-    fun publish(widgets: List<PanelWidgetInfo>) {
-        WidgetsPanelStore.publish(widgets)
-    }
-
-    /** Applies the placements in memory right away and persists them off the main thread. */
-    fun updatePlacements(
-        context: Context,
-        placements: Map<Int, HomeWidgetPlacement?>,
-    ) {
-        WidgetsPanelStore.updateHomePlacements(context, placements)
-    }
-
-    /** Moves a Home widget to the panel: drops it from Home right away and persists off the main thread. */
-    fun moveToPanel(
-        context: Context,
-        ownerId: Int,
-    ) {
-        WidgetsPanelStore.moveHomeWidgetToPanel(context, ownerId)
-    }
-}
 
 /**
  * The At a Glance item. It always sits between the app grid and every Home widget: below the
@@ -335,8 +294,8 @@ internal fun canMoveHomeWidgetTo(
 @Composable
 internal fun rememberHomePinnedWidgets(enabled: Boolean): List<PanelWidgetInfo> {
     val context = LocalContext.current
-    LaunchedEffect(Unit) { HomePinnedWidgetsStore.load(context) }
-    val widgets by HomePinnedWidgetsStore.widgets.collectAsState()
+    LaunchedEffect(Unit) { WidgetsPanelStore.loadAndValidate(context) }
+    val widgets by WidgetsPanelStore.homeWidgets.collectAsState()
     return if (enabled) widgets else emptyList()
 }
 

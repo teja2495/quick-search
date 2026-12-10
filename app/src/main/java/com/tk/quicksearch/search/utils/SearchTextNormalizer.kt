@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.utils
 
 import java.text.Normalizer
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 private val NORMALIZE_WHITESPACE_REGEX = "[\\s\\u00A0]+".toRegex()
@@ -274,4 +275,24 @@ object SearchTextNormalizer {
 
     private fun isAsciiRegexWhitespace(ch: Char): Boolean =
         ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\u000B' || ch == '\u000C'
+}
+
+/**
+ * Lowercases `this[start, end)` for alias and trigger lookups that run on every keystroke: ASCII
+ * text skips [String.lowercase]'s locale lookup, and text that is already lowercase is returned
+ * without a copy when it spans the whole string.
+ */
+internal fun String.lowercaseRange(
+    start: Int = 0,
+    end: Int = length,
+): String {
+    var hasUpperAscii = false
+    for (i in start until end) {
+        val ch = this[i]
+        if (ch >= '\u0080') return substring(start, end).lowercase(Locale.getDefault())
+        if (ch in 'A'..'Z') hasUpperAscii = true
+    }
+    if (!hasUpperAscii) return if (start == 0 && end == length) this else substring(start, end)
+    val chars = CharArray(end - start) { i -> this[start + i].let { if (it in 'A'..'Z') it + 32 else it } }
+    return String(chars)
 }

@@ -9,7 +9,10 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import android.media.MediaMetadata
 import android.media.session.MediaController
+import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -211,9 +214,9 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
 
     // Not keyed on [enabled]: typing a query hides the card without re-registering the listener.
     DisposableEffect(repository, refreshKey) {
-        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        val mainHandler = Handler(Looper.getMainLooper())
         var disposed = false
-        var listener: android.media.session.MediaSessionManager.OnActiveSessionsChangedListener? = null
+        var listener: MediaSessionManager.OnActiveSessionsChangedListener? = null
         val unregister =
             GlanceRegistrar.register(
                 register = {
@@ -245,7 +248,7 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
             playbackState = null
             return@DisposableEffect onDispose {}
         }
-        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        val mainHandler = Handler(Looper.getMainLooper())
         var disposed = false
         val callback =
             object : MediaController.Callback() {

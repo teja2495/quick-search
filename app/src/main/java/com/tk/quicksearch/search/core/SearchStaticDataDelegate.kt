@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.models.CalendarEventInfo
 import android.content.Intent
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.appShortcutRepository.AppShortcutRepository
@@ -615,9 +616,9 @@ internal class SearchStaticDataDelegate(
 }
 
 internal data class StartupCalendarHomeData(
-    val pinned: List<com.tk.quicksearch.search.models.CalendarEventInfo>,
-    val excluded: List<com.tk.quicksearch.search.models.CalendarEventInfo>?,
-    val today: List<com.tk.quicksearch.search.models.CalendarEventInfo>,
+    val pinned: List<CalendarEventInfo>,
+    val excluded: List<CalendarEventInfo>?,
+    val today: List<CalendarEventInfo>,
     val nextReloadAtMillis: Long?,
 )
 

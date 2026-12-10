@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.data.preferences
 
+import com.tk.quicksearch.search.data.FileSearchRepository
 import android.content.Context
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
@@ -165,8 +166,6 @@ class NicknamePreferences(
 
     /** Immutable view of every nickname, built from one store snapshot. */
     private class NicknameIndex(
-        val version: Long,
-        val source: Any,
         val apps: Map<String, String>,
         val appShortcuts: Map<String, String>,
         val contacts: Map<Long, String>,
@@ -181,31 +180,11 @@ class NicknamePreferences(
     }
 
     private object NicknameIndexCache {
-        private val lock = Any()
+        private val cache = CustomizationIndexCache(::build)
 
-        @Volatile
-        private var index: NicknameIndex? = null
-
-        fun get(store: SearchCustomizationStore): NicknameIndex {
-            val current = index
-            if (current != null && isCurrent(current, store)) return current
-            return synchronized(lock) {
-                index?.takeIf { isCurrent(it, store) }
-                    ?: build(store).also { index = it }
-            }
-        }
-
-        // The source check only matters when the preferences object is replaced (a new
-        // Application in tests).
-        private fun isCurrent(
-            index: NicknameIndex,
-            store: SearchCustomizationStore,
-        ): Boolean = index.version == SearchCustomizationStore.version && index.source === store.preferencesIdentity
+        fun get(store: SearchCustomizationStore): NicknameIndex = cache.get(store)
 
         private fun build(store: SearchCustomizationStore): NicknameIndex {
-            // Read the version before the snapshot: a write that lands in between leaves the index
-            // stamped older than its data, which costs one extra rebuild instead of a stale read.
-            val version = SearchCustomizationStore.version
             val apps = HashMap<String, String>()
             val appShortcuts = HashMap<String, String>()
             val contacts = HashMap<Long, String>()
@@ -231,7 +210,7 @@ class NicknamePreferences(
                     key.startsWith(BasePreferences.KEY_NICKNAME_FILE_PREFIX) -> {
                         val uri = key.removePrefix(BasePreferences.KEY_NICKNAME_FILE_PREFIX)
                         files[uri] = value
-                        com.tk.quicksearch.search.data.FileSearchRepository.parseMediaStoreFileId(uri)?.let { id ->
+                        FileSearchRepository.parseMediaStoreFileId(uri)?.let { id ->
                             filesByMediaStoreId[id] = value
                         }
                     }
@@ -246,8 +225,6 @@ class NicknamePreferences(
                 }
             }
             return NicknameIndex(
-                version = version,
-                source = store.preferencesIdentity,
                 apps = apps,
                 appShortcuts = appShortcuts,
                 contacts = contacts,

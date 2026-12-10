@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import java.util.concurrent.atomic.AtomicBoolean
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -24,7 +25,7 @@ internal class SearchViewModelSpecialFlowsDelegate(
     private val resultsStateProvider: () -> SearchResultsState,
 ) {
     private var lastAiHistoryWrite: Job? = null
-    private val aiSearchListenerStarted = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val aiSearchListenerStarted = AtomicBoolean(false)
 
     fun clearInformationCardsExcept(activeCard: SearchViewModel.ActiveInformationCard) {
         cancelInactiveTools(activeCard)

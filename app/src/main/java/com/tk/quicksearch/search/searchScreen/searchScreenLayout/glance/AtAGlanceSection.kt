@@ -40,6 +40,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -159,13 +162,13 @@ internal fun rememberAtAGlanceItems(
     val context = LocalContext.current
     val refreshKey = rememberResumeRefreshKey()
     val hasNotificationAccess by
-        androidx.compose.runtime.produceState(
+        produceState(
             initialValue = NotificationDotsPermission.peekNotificationListenerAccess() ?: false,
             context,
             refreshKey,
         ) {
             value =
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                withContext(Dispatchers.IO) {
                     NotificationDotsPermission.hasNotificationListenerAccess(context)
                 }
         }

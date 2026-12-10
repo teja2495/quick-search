@@ -9,11 +9,21 @@ import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
-import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
-private const val MAX_WALLPAPER_PIXELS = 4_000_000L
+/** Scale that fits a [sourceWidth] x [sourceHeight] image within the background bitmap bounds, then [divisor]. */
+private fun boundedWallpaperScale(
+    sourceWidth: Int,
+    sourceHeight: Int,
+    divisor: Int,
+    maxDimension: Int,
+): Float =
+    minOf(
+        1f,
+        maxDimension.toFloat() / sourceWidth,
+        maxDimension.toFloat() / sourceHeight,
+        sqrt(MAX_BACKGROUND_BITMAP_PIXELS.toFloat() / (sourceWidth.toFloat() * sourceHeight.toFloat())),
+    ) / divisor.coerceAtLeast(1)
 
 /**
  * Decodes the static system wallpaper file directly at a subsampled size on API 24+, avoiding
@@ -36,14 +46,7 @@ internal fun decodeSubsampledSystemWallpaperFile(
         val sourceHeight = bounds.outHeight
         if (sourceWidth <= 0 || sourceHeight <= 0) return@use null
 
-        val scale =
-            minOf(
-                1f,
-                maxDimension.toFloat() / sourceWidth,
-                maxDimension.toFloat() / sourceHeight,
-                sqrt(MAX_WALLPAPER_PIXELS.toFloat() / (sourceWidth.toFloat() * sourceHeight.toFloat()))
-                    .coerceAtMost(1f),
-            ) / divisor.coerceAtLeast(1)
+        val scale = boundedWallpaperScale(sourceWidth, sourceHeight, divisor, maxDimension)
         val targetWidth = (sourceWidth * scale).toInt().coerceAtLeast(1)
         val targetHeight = (sourceHeight * scale).toInt().coerceAtLeast(1)
 
@@ -72,35 +75,6 @@ internal fun decodeSubsampledSystemWallpaperFile(
 }
 
 /**
- * Runs broadcast-receiver or callback registrations on a single background thread so launch-time
- * composition doesn't block on synchronous ActivityManager binder IPCs, while preserving FIFO
- * register-then-unregister ordering.
- */
-internal object BackgroundRegistrar {
-    private val executor =
-        Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "QS-BgRegistrar").apply { isDaemon = true }
-        }
-
-    fun register(
-        register: () -> Boolean,
-        unregister: () -> Unit,
-    ): () -> Unit {
-        val disposed = AtomicBoolean(false)
-        val registered = AtomicBoolean(false)
-        executor.execute {
-            if (!disposed.get()) registered.set(runCatching(register).getOrDefault(false))
-        }
-        return {
-            disposed.set(true)
-            executor.execute {
-                if (registered.getAndSet(false)) runCatching(unregister)
-            }
-        }
-    }
-}
-
-/**
  * Converts a Drawable to a Bitmap.
  * Uses the drawable's intrinsic dimensions if available, otherwise falls back to standard HD resolution.
  */
@@ -111,14 +85,7 @@ internal fun Drawable.toBoundedWallpaperBitmap(
     runCatching {
         val sourceWidth = intrinsicWidth.takeIf { it > 0 } ?: 1920
         val sourceHeight = intrinsicHeight.takeIf { it > 0 } ?: 1080
-        val scale =
-            minOf(
-                1f,
-                maxDimension.toFloat() / sourceWidth,
-                maxDimension.toFloat() / sourceHeight,
-                sqrt(MAX_WALLPAPER_PIXELS.toFloat() / (sourceWidth.toFloat() * sourceHeight.toFloat()))
-                    .coerceAtMost(1f),
-            ) / divisor.coerceAtLeast(1)
+        val scale = boundedWallpaperScale(sourceWidth, sourceHeight, divisor, maxDimension)
         val width = (sourceWidth * scale).toInt().coerceAtLeast(1)
         val height = (sourceHeight * scale).toInt().coerceAtLeast(1)
 

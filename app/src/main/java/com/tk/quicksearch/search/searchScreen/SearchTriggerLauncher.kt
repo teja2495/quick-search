@@ -14,7 +14,7 @@ import com.tk.quicksearch.search.data.preferences.ResultTrigger
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
 import com.tk.quicksearch.searchEngines.AliasValidator
-import java.util.Locale
+import com.tk.quicksearch.search.utils.lowercaseRange
 
 /**
  * Pre-indexed trigger lookup table built once whenever triggers change (not per keystroke).
@@ -51,32 +51,8 @@ internal class PreparedTriggerLookup private constructor(
         if (wordEnd <= 0) return null
 
         // Trigger words never contain whitespace, so any whitespace inside the word rules out a match.
-        var hasUpperAscii = false
-        var hasNonAscii = false
-        for (i in 0 until wordEnd) {
-            val ch = query[i]
-            if (ch.isWhitespace()) return null
-            if (ch >= '\u0080') {
-                hasNonAscii = true
-            } else if (ch in 'A'..'Z') {
-                hasUpperAscii = true
-            }
-        }
-        val normalizedWord =
-            when {
-                hasNonAscii -> query.substring(0, wordEnd).lowercase(Locale.getDefault())
-                hasUpperAscii -> {
-                    val chars = CharArray(wordEnd)
-                    for (i in 0 until wordEnd) {
-                        val ch = query[i]
-                        chars[i] = if (ch in 'A'..'Z') (ch.code + 32).toChar() else ch
-                    }
-                    String(chars)
-                }
-                wordEnd == len -> query
-                else -> query.substring(0, wordEnd)
-            }
-        val targets = byWord[normalizedWord] ?: return null
+        for (i in 0 until wordEnd) if (query[i].isWhitespace()) return null
+        val targets = byWord[query.lowercaseRange(0, wordEnd)] ?: return null
         return MatchedQuery(targets = targets, hasTrailingSpace = hasTrailingSpace)
     }
 
@@ -93,42 +69,30 @@ internal class PreparedTriggerLookup private constructor(
                 for (i in codes.indices) {
                     val bucket = byWord.getOrPut(codes[i]) { TriggerWordTargets() }
                     when {
-                        compositeId.startsWith("app:") -> {
-                            val set = bucket.appKeys ?: HashSet<String>(2).also { bucket.appKeys = it }
-                            set.add(compositeId.removePrefix("app:"))
-                        }
-                        compositeId.startsWith("shortcut:") -> {
-                            val set = bucket.shortcutIds ?: HashSet<String>(2).also { bucket.shortcutIds = it }
-                            set.add(compositeId.removePrefix("shortcut:"))
-                        }
-                        compositeId.startsWith("contactAction:") -> {
-                            bucket.hasContactActions = true
-                        }
-                        compositeId.startsWith("contact:") -> {
-                            compositeId.removePrefix("contact:").toLongOrNull()?.let { id ->
-                                val set = bucket.contactIds ?: HashSet<Long>(2).also { bucket.contactIds = it }
-                                set.add(id)
+                        compositeId.startsWith("app:") ->
+                            bucket.appKeys = bucket.appKeys.withAdded(compositeId.removePrefix("app:"))
+                        compositeId.startsWith("shortcut:") ->
+                            bucket.shortcutIds = bucket.shortcutIds.withAdded(compositeId.removePrefix("shortcut:"))
+                        compositeId.startsWith("contactAction:") -> bucket.hasContactActions = true
+                        compositeId.startsWith("contact:") ->
+                            compositeId.removePrefix("contact:").toLongOrNull()?.let {
+                                bucket.contactIds = bucket.contactIds.withAdded(it)
                             }
-                        }
-                        compositeId.startsWith("file:") -> {
-                            val set = bucket.fileUris ?: HashSet<String>(2).also { bucket.fileUris = it }
-                            set.add(compositeId.removePrefix("file:"))
-                        }
-                        compositeId.startsWith("setting:") -> {
-                            val set = bucket.settingIds ?: HashSet<String>(2).also { bucket.settingIds = it }
-                            set.add(compositeId.removePrefix("setting:"))
-                        }
-                        compositeId.startsWith("note:") -> {
-                            compositeId.removePrefix("note:").toLongOrNull()?.let { id ->
-                                val set = bucket.noteIds ?: HashSet<Long>(2).also { bucket.noteIds = it }
-                                set.add(id)
+                        compositeId.startsWith("file:") ->
+                            bucket.fileUris = bucket.fileUris.withAdded(compositeId.removePrefix("file:"))
+                        compositeId.startsWith("setting:") ->
+                            bucket.settingIds = bucket.settingIds.withAdded(compositeId.removePrefix("setting:"))
+                        compositeId.startsWith("note:") ->
+                            compositeId.removePrefix("note:").toLongOrNull()?.let {
+                                bucket.noteIds = bucket.noteIds.withAdded(it)
                             }
-                        }
                     }
                 }
             }
             return PreparedTriggerLookup(words = words, byWord = byWord)
         }
+
+        private fun <T> MutableSet<T>?.withAdded(value: T): MutableSet<T> = (this ?: HashSet(2)).apply { add(value) }
     }
 }
 

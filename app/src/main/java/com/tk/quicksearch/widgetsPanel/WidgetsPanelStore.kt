@@ -1,6 +1,7 @@
 package com.tk.quicksearch.widgetsPanel
 
 import android.appwidget.AppWidgetHost
+import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Process
@@ -81,17 +82,14 @@ internal object WidgetsPanelStore {
                 stored.flatMapTo(HashSet()) { it.pageIds }.filterNotTo(HashSet(), ::isBuiltInPanelPage)
             val boundIds = WidgetPanelHost.preloadProviderInfo(appContext, storedIds)
             val invalidIds = storedIds - boundIds
-            if (invalidIds.isNotEmpty()) {
-                invalidIds.forEach { WidgetPanelSnapshots.remove(appContext, it) }
-            }
-            val cleaned = if (invalidIds.isEmpty()) stored else stored.dropUnboundPages(invalidIds)
+            invalidIds.forEach { WidgetPanelSnapshots.remove(appContext, it) }
             if (mutationVersion.get() == versionAtStart) {
-                isLoaded = true
+                val cleaned = if (invalidIds.isEmpty()) stored else stored.dropUnboundPages(invalidIds)
                 publishInMemory(cleaned)
                 if (invalidIds.isNotEmpty()) enqueueWidgetsWrite(appContext, cleaned)
             } else if (invalidIds.isNotEmpty()) {
                 val updated = _allWidgets.value.dropUnboundPages(invalidIds)
-                if (updated != _allWidgets.value) setWidgets(appContext, updated)
+                if (updated != _allWidgets.value) commit(appContext, updated)
             }
             isLoaded = true
             isValidated = true
@@ -111,7 +109,7 @@ internal object WidgetsPanelStore {
             }
         if (firstPageWidgets.isEmpty()) return
         val myProfile = Process.myUserHandle()
-        val manager = android.appwidget.AppWidgetManager.getInstance(appContext)
+        val manager = AppWidgetManager.getInstance(appContext)
         withContext(Dispatchers.IO) {
             coroutineScope {
                 firstPageWidgets.mapNotNull { widget ->
@@ -128,24 +126,19 @@ internal object WidgetsPanelStore {
 
     fun setLayoutLocked(context: Context, locked: Boolean) {
         _layoutLocked.value = locked
-        val appContext = context.applicationContext
-        persistScope.launch {
-            WidgetsPanelPreferences(appContext).setLayoutLocked(locked)
-        }
+        persist(context) { setLayoutLocked(locked) }
     }
 
-    fun saveViewedStackPages(context: Context, value: String) {
+    fun saveViewedStackPages(context: Context, value: String) = persist(context) { setViewedStackPages(value) }
+
+    private fun persist(context: Context, write: WidgetsPanelPreferences.() -> Unit) {
         val appContext = context.applicationContext
-        persistScope.launch {
-            WidgetsPanelPreferences(appContext).setViewedStackPages(value)
-        }
+        persistScope.launch { WidgetsPanelPreferences(appContext).write() }
     }
 
     fun setWidgets(context: Context, next: List<PanelWidgetInfo>) {
         if (next == _allWidgets.value && isValidated) return
-        mutationVersion.incrementAndGet()
-        publishInMemory(next)
-        enqueueWidgetsWrite(context.applicationContext, next)
+        commit(context.applicationContext, next)
     }
 
     private fun ensureLoadedSync(context: Context): List<PanelWidgetInfo> {
@@ -166,9 +159,7 @@ internal object WidgetsPanelStore {
         val current = ensureLoadedSync(appContext)
         val next = transform(current)
         if (next == current) return current
-        mutationVersion.incrementAndGet()
-        publishInMemory(next)
-        enqueueWidgetsWrite(appContext, next)
+        commit(appContext, next)
         return next
     }
 
@@ -301,9 +292,7 @@ internal object WidgetsPanelStore {
         val (removed, next) = updated.partition { !it.isInPanel && it.home == null }
         val orphanedIds =
             removed.flatMap { it.pageIds }.filterNot { isBuiltInPanelPage(it) || next.referencesWidgetId(it) }
-        mutationVersion.incrementAndGet()
-        publishInMemory(next)
-        enqueueWidgetsWrite(appContext, next)
+        commit(appContext, next)
         if (orphanedIds.isNotEmpty()) {
             persistScope.launch {
                 val host = AppWidgetHost(appContext, QUICK_SEARCH_WIDGET_HOST_ID)
@@ -322,10 +311,11 @@ internal object WidgetsPanelStore {
         updateWidgets(context) { current -> current.withHomeWidgetMovedToPanel(ownerId) }
     }
 
-    /** Publishes an externally updated list (keeps [HomePinnedWidgetsStore.publish] compatible). */
-    fun publish(widgets: List<PanelWidgetInfo>) {
+    /** Applies [next] in memory right away and persists it off the main thread. */
+    private fun commit(appContext: Context, next: List<PanelWidgetInfo>) {
         mutationVersion.incrementAndGet()
-        publishInMemory(widgets)
+        publishInMemory(next)
+        enqueueWidgetsWrite(appContext, next)
     }
 
     private fun publishInMemory(widgets: List<PanelWidgetInfo>) {

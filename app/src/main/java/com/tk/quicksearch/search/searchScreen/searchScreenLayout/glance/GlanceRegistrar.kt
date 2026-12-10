@@ -4,8 +4,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Runs At a Glance rows' system registrations (receivers, torch and network callbacks) on one
- * background thread. Each is a binder call, and the rows register during the first composition, so
+ * Runs At a Glance rows' system registrations (receivers, torch and network callbacks), and the
+ * launch-time wallpaper receivers, on one background thread. Each is a binder call, and the rows register during the first composition, so
  * on the main thread they lengthened the first frame. One thread keeps every unregister after its
  * register. Callbacks still arrive where they did: receivers on the main thread, others on the
  * handler they were registered with.
