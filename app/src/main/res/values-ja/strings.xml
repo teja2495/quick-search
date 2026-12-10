@@ -452,6 +452,8 @@
     <string name="settings_app_shortcuts_expand_all">すべて展開</string>
     <string name="settings_app_shortcuts_filter_all_apps">すべてのアプリ</string>
     <string name="all_apps_private_space">プライベート スペース</string>
+    <string name="all_apps_private_space_apps">プライベート スペースのアプリ</string>
+    <string name="all_apps_uninstall_apps">アプリをアンインストール</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">ショートカット付きアプリ</string>
     <string name="settings_app_shortcuts_filter_search_engines">検索エンジン</string>
     <string name="settings_app_shortcuts_query_label">クエリ</string>

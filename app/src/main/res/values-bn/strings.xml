@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">সব প্রসারিত করুন</string>
     <string name="settings_app_shortcuts_filter_all_apps">সব অ্যাপ</string>
     <string name="all_apps_private_space">ব্যক্তিগত স্থান</string>
+    <string name="all_apps_private_space_apps">ব্যক্তিগত স্থানের অ্যাপ</string>
+    <string name="all_apps_uninstall_apps">অ্যাপ আনইনস্টল করুন</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">শর্টকাট সহ অ্যাপ</string>
     <string name="settings_app_shortcuts_filter_search_engines">সার্চ ইঞ্জিন</string>
     <string name="settings_app_shortcuts_query_label">কোয়েরি</string>

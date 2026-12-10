@@ -37,6 +37,11 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
 
     internal fun setAllAppsSortAscending(ascending: Boolean) = setBooleanPref(KEY_ALL_APPS_SORT_ASCENDING, ascending)
 
+    /** Whether the All Apps drawer lists the Private Space section. */
+    internal fun isAllAppsPrivateSpaceShown(): Boolean = getBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, true)
+
+    internal fun setAllAppsPrivateSpaceShown(shown: Boolean) = setBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, shown)
+
     /** Most Used and Least Used were saved ascending; they become Usage in the order they showed. */
     private fun migrateLegacyAllAppsUsageSort() {
         val ascending =
@@ -460,6 +465,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_APP_ICON_SIZE_STEP = "app_icon_size_step"
         private const val KEY_ALL_APPS_SORT_OPTION = "all_apps_sort_option"
         private const val KEY_ALL_APPS_SORT_ASCENDING = "all_apps_sort_ascending"
+        private const val KEY_ALL_APPS_SHOW_PRIVATE_SPACE = "all_apps_show_private_space"
         const val DEFAULT_PHONE_APP_GRID_COLUMNS = 4
         const val MIN_APP_ICON_SIZE_STEP = 0
         const val MAX_APP_ICON_SIZE_STEP = 10

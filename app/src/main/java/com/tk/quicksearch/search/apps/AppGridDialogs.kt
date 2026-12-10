@@ -143,9 +143,11 @@ internal fun AllAppsDrawer(
     val context = LocalContext.current
     val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
     var selectedSort by remember(preferences) { mutableStateOf<Pair<AppSortOption, Boolean>?>(null) }
+    var showPrivateSpaceApps by remember(preferences) { mutableStateOf(true) }
     LaunchedEffect(preferences) {
         selectedSort = withContext(Dispatchers.IO) {
             val uiPreferences = preferences.uiPreferences
+            showPrivateSpaceApps = uiPreferences.isAllAppsPrivateSpaceShown()
             uiPreferences.getAllAppsSortOption() to uiPreferences.isAllAppsSortAscending()
         }
     }
@@ -156,8 +158,9 @@ internal fun AllAppsDrawer(
     val addToHomeHandler = remember(context) { AddToHomeHandler(context) }
     val privateSpace = rememberPrivateSpaceController()
     val privateSpaceState by privateSpace.state.collectAsState()
-    val uninstallableApps = remember(apps, privateSpaceState.apps, context.packageName) {
-        (apps.asSequence() + privateSpaceState.apps.asSequence())
+    val privateSpaceApps = if (showPrivateSpaceApps) privateSpaceState.apps else emptyList()
+    val uninstallableApps = remember(apps, privateSpaceApps, context.packageName) {
+        (apps.asSequence() + privateSpaceApps.asSequence())
             .filter { !it.isSystemApp && it.packageName != context.packageName }
             .associateBy(AppInfo::launchCountKey)
     }
@@ -354,20 +357,38 @@ internal fun AllAppsDrawer(
                             ) {
                                 Icon(imageVector = MaterialSymbols.Search, contentDescription = searchLabel)
                             }
+                            // With a Private Space the row has a menu, which takes over uninstall.
                             // Cancelling a selection lives beside the floating uninstall button.
-                            val selectionAction = stringResource(R.string.all_apps_select_to_uninstall)
-                            AppIconButton(
-                                onClick = {
-                                    hapticConfirm(view)()
-                                    isSelecting = !isSelecting
-                                    selectedKeys = emptySet()
-                                },
-                                tooltip = selectionAction,
-                                enabled = !batchUninstall.isBusy && (isSelecting || uninstallableApps.isNotEmpty()),
-                                style = if (isSelecting) AppIconButtonStyle.Filled else AppIconButtonStyle.Tonal,
-                                modifier = Modifier.size(SortRowIconButtonSize),
-                            ) {
-                                Icon(imageVector = MaterialSymbols.DeleteOutline, contentDescription = selectionAction)
+                            if (privateSpaceState.isAvailable) {
+                                AllAppsHeaderMenu(
+                                    uninstallEnabled = !batchUninstall.isBusy && uninstallableApps.isNotEmpty(),
+                                    onUninstallClick = {
+                                        isSelecting = true
+                                        selectedKeys = emptySet()
+                                    },
+                                    showPrivateSpaceApps = showPrivateSpaceApps,
+                                    onShowPrivateSpaceAppsChange = {
+                                        hapticConfirm(view)()
+                                        showPrivateSpaceApps = it
+                                        preferences.uiPreferences.setAllAppsPrivateSpaceShown(it)
+                                    },
+                                    onOpen = { hapticConfirm(view)() },
+                                )
+                            } else {
+                                val selectionAction = stringResource(R.string.all_apps_select_to_uninstall)
+                                AppIconButton(
+                                    onClick = {
+                                        hapticConfirm(view)()
+                                        isSelecting = !isSelecting
+                                        selectedKeys = emptySet()
+                                    },
+                                    tooltip = selectionAction,
+                                    enabled = !batchUninstall.isBusy && (isSelecting || uninstallableApps.isNotEmpty()),
+                                    style = if (isSelecting) AppIconButtonStyle.Filled else AppIconButtonStyle.Tonal,
+                                    modifier = Modifier.size(SortRowIconButtonSize),
+                                ) {
+                                    Icon(imageVector = MaterialSymbols.DeleteOutline, contentDescription = selectionAction)
+                                }
                             }
                         }
                     }
@@ -475,7 +496,7 @@ internal fun AllAppsDrawer(
                 }
                 // Private Space apps get no options menu: pinning, nicknames, and the
                 // like would persist them outside the locked profile.
-                if (normalizedQuery.isEmpty()) privateSpaceItems(
+                if (normalizedQuery.isEmpty() && showPrivateSpaceApps) privateSpaceItems(
                         state = privateSpaceState,
                         onLockedChange = privateSpace::setLocked,
                 ) { app ->
@@ -562,7 +583,7 @@ internal fun AllAppsDrawer(
                         if (currentSelection.isNotEmpty()) lastCount = currentSelection.size
                         AppButton(
                             onClick = {
-                                val selectedApps = (sortedDisplayedApps + privateSpaceState.apps)
+                                val selectedApps = (sortedDisplayedApps + privateSpaceApps)
                                     .filter { it.launchCountKey() in currentSelection }
                                     .distinctBy(AppInfo::launchCountKey)
                                 batchUninstall.start(context, selectedApps) {
@@ -761,40 +782,4 @@ internal fun AllAppsDialogGridItem(
                 onOpenInSplitScreen = appActions.onOpenInSplitScreen,
         )
     }
-}
-
-internal fun fillSuggestionGridApps(
-        primaryApps: List<AppInfo>,
-        fallbackApps: List<AppInfo>,
-        minItems: Int,
-): List<AppInfo> {
-    if (primaryApps.size >= minItems) return primaryApps
-
-    val seen = LinkedHashSet<String>(primaryApps.size + fallbackApps.size)
-    val result = ArrayList<AppInfo>(minItems)
-    primaryApps.forEach { app ->
-        if (seen.add(app.launchCountKey())) {
-            result.add(app)
-        }
-    }
-    fallbackApps.forEach { app ->
-        if (result.size >= minItems) return@forEach
-        if (seen.add(app.launchCountKey())) {
-            result.add(app)
-        }
-    }
-    return result
-}
-
-internal fun replaceSuggestionAppsWithPinned(
-        pinnedApps: List<AppInfo>,
-        suggestedApps: List<AppInfo>,
-        slotCount: Int,
-): List<AppInfo> {
-    val seen = LinkedHashSet<String>(slotCount)
-    return (pinnedApps + suggestedApps)
-            .asSequence()
-            .filter { seen.add(it.launchCountKey()) }
-            .take(slotCount)
-            .toList()
 }

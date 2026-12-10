@@ -447,6 +447,8 @@
     <string name="settings_app_shortcuts_expand_all">모두 펼치기</string>
     <string name="settings_app_shortcuts_filter_all_apps">모든 앱</string>
     <string name="all_apps_private_space">비공개 공간</string>
+    <string name="all_apps_private_space_apps">비공개 공간 앱</string>
+    <string name="all_apps_uninstall_apps">앱 제거</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">바로가기가 있는 앱</string>
     <string name="settings_app_shortcuts_filter_search_engines">검색 엔진</string>
     <string name="settings_app_shortcuts_query_label">검색어</string>

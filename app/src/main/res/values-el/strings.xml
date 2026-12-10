@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">Ανάπτυξη όλων</string>
     <string name="settings_app_shortcuts_filter_all_apps">Όλες οι εφαρμογές</string>
     <string name="all_apps_private_space">Ιδιωτικός χώρος</string>
+    <string name="all_apps_private_space_apps">Εφαρμογές ιδιωτικού χώρου</string>
+    <string name="all_apps_uninstall_apps">Απεγκατάσταση εφαρμογών</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Εφαρμογές με συντομεύσεις</string>
     <string name="settings_app_shortcuts_filter_search_engines">Μηχανές αναζήτησης</string>
     <string name="settings_app_shortcuts_query_label">Ερώτημα</string>

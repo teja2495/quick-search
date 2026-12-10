@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">அனைத்தையும் விரிவாக்கு</string>
     <string name="settings_app_shortcuts_filter_all_apps">அனைத்து பயன்பாடுகள்</string>
     <string name="all_apps_private_space">தனிப்பட்ட இடம்</string>
+    <string name="all_apps_private_space_apps">தனிப்பட்ட இட ஆப்ஸ்</string>
+    <string name="all_apps_uninstall_apps">ஆப்ஸை நிறுவல் நீக்கு</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">குறுக்குவழிகள் கொண்ட பயன்பாடுகள்</string>
     <string name="settings_app_shortcuts_filter_search_engines">தேடுபொறிகள்</string>
     <string name="settings_app_shortcuts_query_label">தேடல் உரை</string>

@@ -449,6 +449,8 @@
     <string name="settings_app_shortcuts_expand_all">Perluas semua</string>
     <string name="settings_app_shortcuts_filter_all_apps">Semua Aplikasi</string>
     <string name="all_apps_private_space">Ruang pribadi</string>
+    <string name="all_apps_private_space_apps">Aplikasi ruang pribadi</string>
+    <string name="all_apps_uninstall_apps">Copot pemasangan aplikasi</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Aplikasi dengan Pintasan</string>
     <string name="settings_app_shortcuts_filter_search_engines">Mesin Pencari</string>
     <string name="settings_app_shortcuts_query_label">Kueri</string>

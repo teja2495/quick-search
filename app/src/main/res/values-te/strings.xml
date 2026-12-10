@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">అన్నింటినీ విస్తరించు</string>
     <string name="settings_app_shortcuts_filter_all_apps">అన్ని యాప్‌లు</string>
     <string name="all_apps_private_space">ప్రైవేట్ స్పేస్</string>
+    <string name="all_apps_private_space_apps">ప్రైవేట్ స్పేస్ యాప్‌లు</string>
+    <string name="all_apps_uninstall_apps">యాప్‌లను అన్‌ఇన్‌స్టాల్ చేయండి</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">షార్ట్‌కట్‌లు ఉన్న యాప్‌లు</string>
     <string name="settings_app_shortcuts_filter_search_engines">శోధన ఇంజిన్‌లు</string>
     <string name="settings_app_shortcuts_query_label">ప్రశ్న</string>

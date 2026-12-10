@@ -457,6 +457,8 @@
     <string name="settings_app_shortcuts_expand_all">Rozwiń wszystko</string>
     <string name="settings_app_shortcuts_filter_all_apps">Wszystkie aplikacje</string>
     <string name="all_apps_private_space">Przestrzeń prywatna</string>
+    <string name="all_apps_private_space_apps">Aplikacje z przestrzeni prywatnej</string>
+    <string name="all_apps_uninstall_apps">Odinstaluj aplikacje</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Aplikacje ze skrótami</string>
     <string name="settings_app_shortcuts_filter_search_engines">Wyszukiwarki</string>
     <string name="settings_app_shortcuts_query_label">Zapytanie</string>

@@ -448,6 +448,8 @@
     <string name="settings_app_shortcuts_expand_all">全部展开</string>
     <string name="settings_app_shortcuts_filter_all_apps">所有应用</string>
     <string name="all_apps_private_space">私密空间</string>
+    <string name="all_apps_private_space_apps">私密空间应用</string>
+    <string name="all_apps_uninstall_apps">卸载应用</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">包含快捷方式的应用</string>
     <string name="settings_app_shortcuts_filter_search_engines">搜索引擎</string>
     <string name="settings_app_shortcuts_query_label">查询内容</string>

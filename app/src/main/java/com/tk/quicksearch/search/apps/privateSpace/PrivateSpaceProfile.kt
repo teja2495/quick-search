@@ -25,9 +25,16 @@ internal object PrivateSpaceProfile {
         }.getOrDefault(false)
     }
 
-    /** Returns the Private Space profile, or null when it does not exist or is hidden from us. */
+    /**
+     * Returns the Private Space profile, or null when it does not exist or is hidden from us.
+     *
+     * Samsung reports Secure Folder as this profile type, but Secure Folder has its own app and
+     * lock, so the All Apps section isn't offered there. [isPrivateProfile] still keeps Secure
+     * Folder apps out of the regular catalog.
+     */
     fun find(context: Context): UserHandle? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return null
+        if (Build.MANUFACTURER.equals("samsung", ignoreCase = true)) return null
         val launcherApps = context.getSystemService(LauncherApps::class.java) ?: return null
         val profiles = runCatching { launcherApps.profiles }.getOrNull().orEmpty()
         return profiles.firstOrNull { isPrivateProfile(context, it) }

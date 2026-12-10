@@ -449,6 +449,8 @@
     <string name="settings_app_shortcuts_expand_all">Розгорнути все</string>
     <string name="settings_app_shortcuts_filter_all_apps">Усі застосунки</string>
     <string name="all_apps_private_space">Приватний простір</string>
+    <string name="all_apps_private_space_apps">Додатки приватного простору</string>
+    <string name="all_apps_uninstall_apps">Видалити додатки</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Застосунки з ярликами</string>
     <string name="settings_app_shortcuts_filter_search_engines">Пошукові системи</string>
     <string name="settings_app_shortcuts_query_label">Запит</string>

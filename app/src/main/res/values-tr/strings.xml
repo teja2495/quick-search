@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">Tümünü genişlet</string>
     <string name="settings_app_shortcuts_filter_all_apps">Tüm uygulamalar</string>
     <string name="all_apps_private_space">Özel alan</string>
+    <string name="all_apps_private_space_apps">Özel alan uygulamaları</string>
+    <string name="all_apps_uninstall_apps">Uygulamaları kaldır</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Kısayolu olan uygulamalar</string>
     <string name="settings_app_shortcuts_filter_search_engines">Arama motorları</string>
     <string name="settings_app_shortcuts_query_label">Sorgu</string>

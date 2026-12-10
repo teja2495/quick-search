@@ -192,7 +192,10 @@ fun AppDropdownMenuItem(
     )
 }
 
-/** On/off row for [AppDropdownMenu]: a leading icon, the label, and a trailing checkbox, with checkbox semantics. */
+/**
+ * On/off row for [AppDropdownMenu] with checkbox semantics: a leading icon, the label, and a
+ * trailing checkbox; or, with [leadingCheckbox], the checkbox in the icon's place.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppCheckboxDropdownMenuItem(
@@ -202,7 +205,9 @@ fun AppCheckboxDropdownMenuItem(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     enabled: Boolean = true,
+    leadingCheckbox: Boolean = false,
 ) {
+    val checkbox: @Composable () -> Unit = { Checkbox(checked = checked, onCheckedChange = null, enabled = enabled) }
     DropdownMenuItem(
         text = { Text(text = text) },
         onClick = { onCheckedChange(!checked) },
@@ -214,8 +219,9 @@ fun AppCheckboxDropdownMenuItem(
                     role = Role.Checkbox
                     toggleableState = ToggleableState(checked)
                 },
-        leadingIcon = icon?.let { { Icon(imageVector = it, contentDescription = null) } },
-        trailingContent = { Checkbox(checked = checked, onCheckedChange = null, enabled = enabled) },
+        leadingIcon =
+            if (leadingCheckbox) checkbox else icon?.let { { Icon(imageVector = it, contentDescription = null) } },
+        trailingContent = if (leadingCheckbox) null else checkbox,
         enabled = enabled,
     )
 }

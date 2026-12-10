@@ -425,6 +425,8 @@
     <string name="settings_app_shortcuts_expand_all">ขยายทั้งหมด</string>
     <string name="settings_app_shortcuts_filter_all_apps">แอปทั้งหมด</string>
     <string name="all_apps_private_space">พื้นที่ส่วนตัว</string>
+    <string name="all_apps_private_space_apps">แอปในพื้นที่ส่วนตัว</string>
+    <string name="all_apps_uninstall_apps">ถอนการติดตั้งแอป</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">แอปที่มีทางลัด</string>
     <string name="settings_app_shortcuts_filter_search_engines">เครื่องมือค้นหา</string>
     <string name="settings_app_shortcuts_query_label">คำค้นหา</string>

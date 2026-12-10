@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">सभी फैलाएं</string>
     <string name="settings_app_shortcuts_filter_all_apps">सभी ऐप्स</string>
     <string name="all_apps_private_space">प्राइवेट स्पेस</string>
+    <string name="all_apps_private_space_apps">प्राइवेट स्पेस ऐप्स</string>
+    <string name="all_apps_uninstall_apps">ऐप्स अनइंस्टॉल करें</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">शॉर्टकट वाले ऐप्स</string>
     <string name="settings_app_shortcuts_filter_search_engines">सर्च इंजन</string>
     <string name="settings_app_shortcuts_query_label">क्वेरी</string>

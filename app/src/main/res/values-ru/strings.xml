@@ -454,6 +454,8 @@
     <string name="settings_app_shortcuts_expand_all">Развернуть все</string>
     <string name="settings_app_shortcuts_filter_all_apps">Все приложения</string>
     <string name="all_apps_private_space">Частное пространство</string>
+    <string name="all_apps_private_space_apps">Приложения частного пространства</string>
+    <string name="all_apps_uninstall_apps">Удалить приложения</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Приложения с ярлыками</string>
     <string name="settings_app_shortcuts_filter_search_engines">Поисковые системы</string>
     <string name="settings_app_shortcuts_query_label">Запрос</string>

@@ -468,6 +468,8 @@
     <string name="settings_app_shortcuts_expand_all">Expand all</string>
     <string name="settings_app_shortcuts_filter_all_apps">All Apps</string>
     <string name="all_apps_private_space">Private space</string>
+    <string name="all_apps_private_space_apps">Private Space Apps</string>
+    <string name="all_apps_uninstall_apps">Uninstall apps</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Apps with Shortcuts</string>
     <string name="settings_app_shortcuts_filter_search_engines">Search Engines</string>
     <string name="settings_app_shortcuts_query_label">Query</string>

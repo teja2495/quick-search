@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">Tout développer</string>
     <string name="settings_app_shortcuts_filter_all_apps">Toutes les applications</string>
     <string name="all_apps_private_space">Espace privé</string>
+    <string name="all_apps_private_space_apps">Applis de l\'espace privé</string>
+    <string name="all_apps_uninstall_apps">Désinstaller des applis</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Applications avec raccourcis</string>
     <string name="settings_app_shortcuts_filter_search_engines">Moteurs de recherche</string>
     <string name="settings_app_shortcuts_query_label">Recherche</string>

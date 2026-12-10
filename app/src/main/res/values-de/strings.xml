@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">Alle aufklappen</string>
     <string name="settings_app_shortcuts_filter_all_apps">Alle Apps</string>
     <string name="all_apps_private_space">Privater Bereich</string>
+    <string name="all_apps_private_space_apps">Apps im privaten Bereich</string>
+    <string name="all_apps_uninstall_apps">Apps deinstallieren</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Apps mit Verknüpfungen</string>
     <string name="settings_app_shortcuts_filter_search_engines">Suchmaschinen</string>
     <string name="settings_app_shortcuts_query_label">Suchanfrage</string>

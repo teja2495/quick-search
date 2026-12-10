@@ -448,6 +448,8 @@
     <string name="settings_app_shortcuts_expand_all">Mở rộng tất cả</string>
     <string name="settings_app_shortcuts_filter_all_apps">Tất cả ứng dụng</string>
     <string name="all_apps_private_space">Không gian riêng tư</string>
+    <string name="all_apps_private_space_apps">Ứng dụng trong không gian riêng tư</string>
+    <string name="all_apps_uninstall_apps">Gỡ cài đặt ứng dụng</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Ứng dụng có lối tắt</string>
     <string name="settings_app_shortcuts_filter_search_engines">Công cụ tìm kiếm</string>
     <string name="settings_app_shortcuts_query_label">Truy vấn</string>

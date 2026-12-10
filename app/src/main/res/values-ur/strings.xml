@@ -450,6 +450,8 @@
     <string name="settings_app_shortcuts_expand_all">سبھی کو پھیلائیں</string>
     <string name="settings_app_shortcuts_filter_all_apps">تمام ایپس</string>
     <string name="all_apps_private_space">نجی جگہ</string>
+    <string name="all_apps_private_space_apps">نجی جگہ کی ایپس</string>
+    <string name="all_apps_uninstall_apps">ایپس ان انسٹال کریں</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">شارٹ کٹ کے ساتھ ایپس</string>
     <string name="settings_app_shortcuts_filter_search_engines">سرچ انجنز</string>
     <string name="settings_app_shortcuts_query_label">استفسار</string>
