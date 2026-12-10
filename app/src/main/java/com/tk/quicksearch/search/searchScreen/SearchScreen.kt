@@ -514,7 +514,11 @@ fun SearchScreen(
         LocalAmoledThemeActive provides dialogSurfaceColors.amoledSurfacesActive,
         LocalAmoledPopupsActive provides dialogSurfaceColors.amoledPopupsActive,
     ) {
-        GestureAllAppsDrawer(params = stateResult.sectionParams.appsParams, onHideApp = onHideAppFromAllApps)
+        GestureAllAppsDrawer(
+            params = stateResult.sectionParams.appsParams,
+            onHideApp = onHideAppFromAllApps,
+            searchFocusRequester = stateResult.searchFocusRequester,
+        )
         SearchScreenDialogLogic(
             state = state,
             nicknameDialogState = stateResult.nicknameDialogState,
