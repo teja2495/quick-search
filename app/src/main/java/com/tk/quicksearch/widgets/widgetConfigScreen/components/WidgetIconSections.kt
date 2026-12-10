@@ -57,7 +57,7 @@ fun WidgetMicIconSection(
     count: Int = 1,
     onStateChange: (WidgetPreferences) -> Unit,
 ) {
-    WidgetSettingTile(title = stringResource(R.string.widget_mic_icon), index = index, count = count) {
+    WidgetSettingTile(title = stringResource(R.string.settings_mic_icon_title), index = index, count = count) {
         MicActionChoiceSegmentedButtonRow(
             selectedAction = state.micAction,
             onSelectionChange = { onStateChange(state.copy(micAction = it)) },

@@ -178,7 +178,7 @@ fun FileInfoDialog(
                             )
                             FileInfoSection(
                                     icon = MaterialSymbols.Storage,
-                                    label = stringResource(R.string.file_info_size),
+                                    label = stringResource(R.string.common_size),
                                     value = fileSizeBytes?.let { formatFileSize(it) } ?: "—",
                                     modifier = Modifier.weight(1f),
                             )

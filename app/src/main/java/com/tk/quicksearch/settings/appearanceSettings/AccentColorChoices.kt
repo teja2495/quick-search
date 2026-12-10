@@ -144,7 +144,7 @@ internal fun AccentColorChoices(
                 }
                 showCustomAccentPicker = false
             },
-            title = stringResource(R.string.settings_accent_color_picker_title),
+            title = stringResource(R.string.settings_wallpaper_accent_title),
         )
     }
 }

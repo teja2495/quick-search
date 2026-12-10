@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Greek -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">Εισαγάγετε τοποθεσία ή χρησιμοποιήστε την προεπιλεγμένη</string>
     <string name="search_hint_files">Αναζήτηση στα αρχεία…</string>
     <string name="search_hint_notes">Αναζήτηση στις σημειώσεις…</string>
+    <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
+    <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>
     <string name="search_hint_settings">Αναζήτηση στις ρυθμίσεις συσκευής…</string>
     <string name="search_hint_static">Αναζήτηση για οτιδήποτε</string>
     <string name="search_hint_world_clock">Εισαγάγετε μια τοποθεσία για να δείτε την τοπική ώρα</string>
@@ -87,6 +79,8 @@
     <string name="app_lock_unavailable">Ανοίξτε το Quick Search για να ξεκλειδώσετε αυτήν την εφαρμογή</string>
     <string name="app_lock_requires_screen_lock">Ορίστε κλείδωμα οθόνης στη συσκευή σας για να χρησιμοποιήσετε το κλείδωμα εφαρμογών</string>
     <string name="action_change_icon">Αλλαγή εικονιδίου</string>
+    <string name="icon_picker_no_icon_packs">Δεν έχουν εγκατασταθεί πακέτα εικονιδίων για αλλαγή του εικονιδίου της εφαρμογής.</string>
+    <string name="icon_picker_download_icon_packs">Λήψη</string>
     <string name="icon_picker_search">Αναζήτηση εικονιδίων</string>
     <string name="icon_picker_title">Αλλαγή εικονιδίου για το "%1$s"</string>
     <string name="action_change_wallpaper">Αλλαγή ταπετσαρίας</string>
@@ -127,22 +121,22 @@
     <string name="settings_gesture_swipe_left">Σάρωση αριστερά</string>
     <string name="settings_gesture_swipe_up">Σάρωση προς τα πάνω</string>
     <string name="settings_gesture_swipe_down">Σάρωση προς τα κάτω</string>
-<string name="settings_gesture_close_quick_search">Κλείσιμο του Quick Search</string>
-<string name="settings_gesture_double_tap_home">Διπλό πάτημα</string>
-<string name="settings_gesture_single_tap">Μονό πάτημα</string>
-<string name="settings_gesture_long_press">Παρατεταμένο πάτημα</string>
-<string name="settings_gesture_open_quick_search">Άνοιγμα Quick Search</string>
-<string name="settings_gesture_pinned_glance">Καρφιτσωμένα στοιχεία &amp; Με μια ματιά</string>
-<string name="overlay_pinned_glance_empty">Τίποτα για εμφάνιση</string>
-<string name="settings_gesture_play_pause_media">Παύση/Αναπαραγωγή πολυμέσων</string>
-<string name="settings_notch_gestures_title">Χειρονομίες εγκοπής</string>
-<string name="settings_home_gestures_title">Χειρονομίες αρχικής οθόνης</string>
-<string name="settings_notch_accessibility_needed">Απαιτείται άδεια Προσβασιμότητας</string>
-<string name="settings_notch_single_tap_search_title">Μονό πάτημα εγκοπής</string>
-<string name="settings_notch_double_tap_search_title">Διπλό πάτημα εγκοπής</string>
-<string name="settings_notch_long_press_search_title">Παρατεταμένο πάτημα εγκοπής</string>
-<string name="settings_gesture_two_finger_swipe_up_home">Σάρωση με δύο δάχτυλα προς τα πάνω</string>
-<string name="settings_gesture_two_finger_swipe_down_home">Σάρωση με δύο δάχτυλα προς τα κάτω</string>
+    <string name="settings_gesture_close_quick_search">Κλείσιμο του Quick Search</string>
+    <string name="settings_gesture_double_tap_home">Διπλό πάτημα</string>
+    <string name="settings_gesture_single_tap">Μονό πάτημα</string>
+    <string name="settings_gesture_long_press">Παρατεταμένο πάτημα</string>
+    <string name="settings_gesture_open_quick_search">Άνοιγμα Quick Search</string>
+    <string name="settings_gesture_pinned_glance">Καρφιτσωμένα στοιχεία &amp; Με μια ματιά</string>
+    <string name="overlay_pinned_glance_empty">Τίποτα για εμφάνιση</string>
+    <string name="settings_gesture_play_pause_media">Παύση/Αναπαραγωγή πολυμέσων</string>
+    <string name="settings_notch_gestures_title">Χειρονομίες εγκοπής</string>
+    <string name="settings_home_gestures_title">Χειρονομίες αρχικής οθόνης</string>
+    <string name="settings_notch_accessibility_needed">Απαιτείται άδεια Προσβασιμότητας</string>
+    <string name="settings_notch_single_tap_search_title">Μονό πάτημα εγκοπής</string>
+    <string name="settings_notch_double_tap_search_title">Διπλό πάτημα εγκοπής</string>
+    <string name="settings_notch_long_press_search_title">Παρατεταμένο πάτημα εγκοπής</string>
+    <string name="settings_gesture_two_finger_swipe_up_home">Σάρωση με δύο δάχτυλα προς τα πάνω</string>
+    <string name="settings_gesture_two_finger_swipe_down_home">Σάρωση με δύο δάχτυλα προς τα κάτω</string>
     <string name="settings_gesture_settings">Ρυθμίσεις</string>
     <string name="settings_gesture_close_keyboard_notifications">Κλείσιμο πληκτρολογίου / Άνοιγμα ειδοποιήσεων</string>
     <string name="settings_gesture_close_keyboard">Κλείσιμο πληκτρολογίου</string>
@@ -153,7 +147,7 @@
     <string name="settings_gesture_lock_screen_requires_accessibility">Απαιτείται άδεια προσβασιμότητας</string>
     <string name="accessibility_lock_screen_service_description">Επιτρέπει στο Quick Search να κλειδώνει την οθόνη με τη χειρονομία διπλού πατήματος στην αρχική οθόνη, να ανταποκρίνεται σε πατήματα στην εγκοπή, να ανοίγει με σάρωση από την άκρη ή με ένα αιωρούμενο κουμπί σε οποιαδήποτε εφαρμογή και να εμφανίζει το SpeedBump ή να ζητά ξεκλείδωμα για εφαρμογές που ανοίγουν εκτός Quick Search. Ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή και δεν διαβάζει το περιεχόμενο της οθόνης.</string>
     <string name="accessibility_service_stopped_hint">Το Android σταμάτησε την υπηρεσία προσβασιμότητας του Quick Search. Απενεργοποιήστε την και ενεργοποιήστε την ξανά στις ρυθμίσεις προσβασιμότητας.</string>
-<string name="accessibility_permission_disclaimer_title">Αποποίηση ευθύνης άδειας προσβασιμότητας</string>
+    <string name="accessibility_permission_disclaimer_title">Αποποίηση ευθύνης άδειας προσβασιμότητας</string>
     <string name="accessibility_lock_screen_disclosure_message">Το Quick Search χρησιμοποιεί την Προσβασιμότητα για να:\n\n• ενεργοποιεί τη χειρονομία διπλού πατήματος για κλείδωμα οθόνης.\n• ανοίγει το Quick Search με χειρονομίες σάρωσης από την άκρη.\n• ανοίγει το Quick Search με το αιωρούμενο κουμπί.\n• εκτελεί ενέργειες όταν πατάτε την εγκοπή.\n• εμφανίζει το SpeedBump ή ζητά ξεκλείδωμα όταν μια εφαρμογή με SpeedBump ή κλείδωμα εφαρμογών ανοίγει εκτός Quick Search. Για αυτό ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή.\n\nΔεν διαβάζει, συλλέγει, αποθηκεύει ή κοινοποιεί το περιεχόμενο της οθόνης σας ή άλλα προσωπικά δεδομένα.</string>
     <string name="settings_gesture_none">Κανένα</string>
     <string name="settings_gesture_custom">Προσαρμοσμένο (Εφαρμογές, Αρχεία κ.λπ.)</string>
@@ -171,7 +165,6 @@
     <string name="notification_pinned_items_description">Διαχείριση καρφιτσωμένων στοιχείων στο πλαίσιο ειδοποιήσεων</string>
     <string name="notification_pinned_items_remove">Κατάργηση του %1$s από τις ειδοποιήσεις</string>
     <string name="notification_pinned_item_type_app">Εφαρμογή</string>
-    <string name="notification_pinned_item_type_app_shortcut">Συντόμευση εφαρμογής</string>
     <string name="notification_pinned_item_type_contact">Επαφή</string>
     <string name="notification_pinned_item_type_file">Αρχείο</string>
     <string name="notification_pinned_item_type_note">Σημείωση</string>
@@ -208,6 +201,7 @@
     <string name="common_most_used">Συχνότερα χρησιμοποιούμενα</string>
     <string name="common_nickname">Ψευδώνυμο</string>
     <string name="common_search">Αναζήτηση</string>
+    <string name="common_size">Μέγεθος</string>
     <string name="common_theme_dark">Σκούρο</string>
     <string name="common_theme_device">Συσκευή</string>
     <string name="common_theme_light">Φωτεινό</string>
@@ -241,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">Παραδείγματα: amazon.com, amazon.in, amazon.ca, κ.λπ.</string>
     <string name="dialog_edit_amazon_domain_message">Ενημερώστε το domain της Amazon για τη χώρα σας.</string>
     <string name="dialog_edit_amazon_domain_title">Επεξεργασία Amazon Domain</string>
-    <string name="dialog_gemini_model_picker_title">Επιλογή μοντέλου</string>
     <string name="ai_search_multi_model_action">Αναζήτηση με πολλά μοντέλα</string>
     <string name="ai_search_multi_model_search">Αναζήτηση</string>
     <string name="dialog_nickname_message">Εισαγάγετε ένα ή περισσότερα ψευδώνυμα για το "%1$s", χωρισμένα με κόμματα. Μπορείτε να το αναζητήσετε χρησιμοποιώντας οποιοδήποτε από αυτά.</string>
@@ -328,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">Αναζήτηση ρυθμίσεων συσκευής</string>
     <string name="search_section_files_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης αρχείων</string>
     <string name="search_section_files_toggle_title">Αναζήτηση αρχείων</string>
+    <string name="search_section_reminders_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης υπενθυμίσεων</string>
+    <string name="search_section_reminders_toggle_title">Αναζήτηση υπενθυμίσεων</string>
+    <string name="search_section_bookmarks_toggle_desc">Ενεργοποίηση ή απενεργοποίηση της αναζήτησης σελιδοδεικτών</string>
+    <string name="search_section_bookmarks_toggle_title">Αναζήτηση σελιδοδεικτών</string>
     <string name="search_section_notes_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης σημειώσεων</string>
     <string name="search_section_notes_toggle_title">Αναζήτηση σημειώσεων</string>
     <string name="section_app_settings">Ρυθμίσεις εφαρμογών</string>
@@ -488,11 +485,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Βιντεοκλήση</string>
     <string name="contacts_action_button_voice_call">Φωνητική κλήση</string>
-    <string name="contacts_action_call">Κλήση επαφής</string>
     <string name="contacts_action_hint_message">Συμβουλή: Κρατήστε πατημένη οποιαδήποτε ενέργεια εδώ για να την προσαρμόσετε για μεμονωμένες επαφές.</string>
     <string name="contacts_action_next_number">Επόμενος αριθμός τηλεφώνου</string>
     <string name="contacts_action_previous_number">Προηγούμενος αριθμός τηλεφώνου</string>
-    <string name="contacts_action_sms">Αποστολή μηνύματος στην επαφή</string>
     <string name="contacts_no_methods_available">Δεν υπάρχουν διαθέσιμοι τρόποι επικοινωνίας</string>
     <string name="contacts_refreshed_successfully">Επιτυχής ανανέωση επαφών</string>
     <string name="contacts_section_permission_subtitle">Απαιτείται η άδεια επαφών για την εκτέλεση αναζήτησης επαφών</string>
@@ -524,6 +519,8 @@
     <string name="settings_contact_buttons_fallback_note">Όταν μια επαφή δεν υποστηρίζει την επιλεγμένη ενέργεια, το πρώτο κουμπί επιστρέφει σε Κλήση και το δεύτερο σε SMS.</string>
     <string name="settings_direct_dial_desc">Πραγματοποίηση κλήσεων απευθείας χωρίς το άνοιγμα της εφαρμογής κλήσεων.</string>
     <string name="settings_direct_dial_title">Άμεση κλήση</string>
+    <string name="settings_number_search_title">Αναζήτηση αριθμού</string>
+    <string name="settings_number_search_desc">Αναζήτηση επαφών με χρήση των τηλεφωνικών τους αριθμών.</string>
     <string name="settings_messaging_app_not_installed">Το %s δεν είναι εγκατεστημένο στη συσκευή σας</string>
     <string name="settings_messaging_card_title">Προεπιλεγμένη εφαρμογή μηνυμάτων</string>
     <string name="settings_messaging_option_messages">Μηνύματα</string>
@@ -543,7 +540,6 @@
         <item quantity="other">%d στοιχεία</item>
     </plurals>
     <string name="file_path_sd_card">Κάρτα SD</string>
-    <string name="file_info_size">Μέγεθος</string>
     <string name="file_info_type">Τύπος</string>
     <string name="file_type_apks">APKs</string>
     <string name="file_type_audio">Ήχος</string>
@@ -716,6 +712,7 @@
          ============================================================================ -->
     <string name="settings_all_quick_search_features">Λίστα δυνατοτήτων</string>
     <string name="settings_all_quick_search_features_desc">Δείτε την πλήρη λίστα με τις δυνατότητες και τις λειτουργίες</string>
+    <string name="settings_more_apps_from_developer_title">Περισσότερες εφαρμογές από τον προγραμματιστή</string>
     <string name="settings_app_settings_desc">Αναζήτηση στις ρυθμίσεις του Quick Search</string>
     <string name="settings_features_load_failed">Αδυναμία φόρτωσης τεκμηρίωσης δυνατοτήτων.</string>
     <string name="settings_features_export">Λήψη και κοινοποίηση δυνατοτήτων</string>
@@ -824,7 +821,6 @@
     <string name="settings_edge_gesture_activation_tap">Πάτημα</string>
     <string name="settings_edge_gesture_activation_slide">Σύρσιμο</string>
     <string name="settings_edge_gesture_position">Θέση</string>
-    <string name="settings_edge_gesture_size">Μέγεθος</string>
     <string name="settings_edge_gesture_width">Πλάτος</string>
     <string name="settings_edge_gesture_visibility">Ορατότητα</string>
     <string name="settings_floating_button_title">Αιωρούμενο κουμπί</string>
@@ -987,7 +983,6 @@
     <string name="settings_use_system_font_desc">Χρήση του στυλ γραμματοσειράς της συσκευής</string>
     <string name="settings_use_system_font_title">Χρήση γραμματοσειράς συστήματος</string>
     <string name="settings_accent_color_from_wallpaper">Ταπετσαρία</string>
-    <string name="settings_accent_color_picker_title">Χρώμα έμφασης</string>
     <string name="settings_accent_color_wallpaper_required_toast">Ρυθμίστε πρώτα το φόντο ταπετσαρίας</string>
     <string name="settings_accent_color_default_theme_required_toast">Μεταβείτε πρώτα στο θέμα Προεπιλογή</string>
     <string name="settings_wallpaper_accent_desc">Προκύπτει το χρώμα έμφασης από την ταπετσαρία ή επιλέξτε προσαρμοσμένο χρώμα</string>
@@ -1029,7 +1024,6 @@
     <string name="settings_direct_search_personal_context">Προσωπικό πλαίσιο</string>
     <string name="settings_direct_search_personal_context_hint">Προσθέστε οποιοδήποτε πλαίσιο θέλετε να χρησιμοποιεί η AI κατά τη δημιουργία απαντήσεων.</string>
     <string name="settings_direct_search_personal_context_unsupported">Το προσωπικό πλαίσιο δεν είναι διαθέσιμο για αυτό το μοντέλο.</string>
-    <string name="settings_direct_search_setup_nav_desc">Προσθέστε ένα κλειδί API για να ενεργοποιήσετε την αναζήτηση με υποστήριξη AI</string>
     <string name="settings_direct_search_setup_nav_title">Αναζήτηση AI</string>
     <string name="settings_ai_search_setup_title">Ρύθμιση αναζήτησης AI</string>
     <string name="settings_ai_search_setup_desc">Προσθέστε ένα κλειδί API για απαντήσεις AI χωρίς να φύγετε από την εφαρμογή</string>
@@ -1038,6 +1032,14 @@
     <string name="settings_gemini_api_config_desc">Διαμορφώστε τον πάροχο AI για αναζήτηση και εργαλεία με υποστήριξη AI</string>
     <string name="settings_gemini_api_desc">Διαμόρφωση παρόχου AI</string>
     <string name="settings_gemini_api_key_paste_hint">Πατήστε για επικόλληση του κλειδιού</string>
+    <string name="settings_tavily_mode_always">Πάντα</string>
+    <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
+    <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
+    <string name="settings_web_search_providers_desc">Ρυθμίστε πάροχο αναζήτησης για τα μοντέλα AI ώστε να έχουν πρόσβαση στο διαδίκτυο</string>
+    <string name="settings_web_search_provider_in_use">Χρήση για αναζήτηση στον ιστό</string>
+    <string name="settings_web_search_mode_title">Πότε γίνεται αναζήτηση</string>
+    <string name="web_search_failed_toast">Η αναζήτηση στον ιστό απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
     <string name="settings_gemini_api_key_reset">Επαναφορά κλειδιού</string>
     <string name="settings_gemini_api_key_saving">Αποθήκευση...</string>
     <string name="settings_model_picker_search_hint">Αναζήτηση μοντέλων</string>
@@ -1085,7 +1087,6 @@
     <string name="settings_backup_export_title">Εξαγωγή ρυθμίσεων</string>
     <string name="settings_backup_export_desc">Αποθήκευση των ρυθμίσεών σας σε αρχείο αντιγράφου ασφαλείας</string>
     <string name="settings_backup_export_failed">Αδυναμία εξαγωγής ρυθμίσεων.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Καρφιτσωμένα στοιχεία</string>
     <string name="settings_backup_export_option_api_keys">Κλειδιά API</string>
     <string name="settings_backup_export_selection_title">Εξαγωγή δεδομένων</string>
     <string name="auto_backup_schedule_title">Προγραμματισμός αυτόματου αντιγράφου ασφαλείας</string>
@@ -1214,6 +1215,8 @@
     <string name="color_picker_decrease_brightness">Μείωση φωτεινότητας</string>
     <string name="widget_border_color">Χρώμα περιγράμματος</string>
     <string name="widget_custom_button_add_desc">Προσθήκη προσαρμοσμένου κουμπιού</string>
+    <string name="widget_custom_button_change_colour">Αλλαγή χρώματος</string>
+    <string name="widget_custom_button_choose_colour">Επιλογή χρώματος φακέλου</string>
     <string name="widget_custom_buttons_dialog_hint">Αναζητήστε Εφαρμογές, Συντομεύσεις, Επαφές, Αρχεία, Φακέλους, Σημειώσεις &amp; Ρυθμίσεις συσκευής.</string>
     <string name="widget_custom_buttons_dialog_title">Επιλογή ενέργειας</string>
     <string name="widget_custom_buttons_no_results">Δεν βρέθηκαν αποτελέσματα.</string>
@@ -1272,7 +1275,6 @@
     <string name="widget_mic_action_digital_assistant_current">Το %1$s έχει οριστεί αυτήν τη στιγμή ως ψηφιακός βοηθός σας, πατήστε εδώ για αλλαγή.</string>
     <string name="widget_mic_action_digital_assistant_none">Δεν έχει οριστεί ψηφιακός βοηθός, πατήστε εδώ για να ορίσετε έναν.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">πατήστε εδώ</string>
-    <string name="widget_mic_icon">Εικονίδιο μικροφώνου</string>
     <string name="widget_search_icon">Εικονίδιο αναζήτησης</string>
     <string name="widget_settings_title">Widget αναζήτησης</string>
     <string name="widget_slider_border">Πάχος περιγράμματος</string>
@@ -1336,11 +1338,6 @@
     <string name="permissions_granted">Χορηγήθηκε</string>
     <string name="permissions_reminder_dialog_message">Εάν αλλάξετε γνώμη αργότερα σχετικά με την άδεια %1$s, μπορείτε να τη χορηγήσετε μέσα από τις ρυθμίσεις της εφαρμογής.</string>
     <string name="permissions_reminder_dialog_title">Οι άδειες δεν χορηγήθηκαν</string>
-    <string name="permissions_screen_subtitle">Όλες οι άδειες είναι προαιρετικές. Ξεκλειδώνουν μόνο πρόσθετες λειτουργίες και τα δεδομένα σας παραμένουν στη συσκευή σας.</string>
-    <string name="permissions_open_source_title">Ανοιχτός κώδικας</string>
-    <string name="permissions_open_source_desc">Δείτε ακριβώς πώς χρησιμοποιούνται αυτά τα δικαιώματα.</string>
-    <string name="permissions_open_source_action">Πατήστε για προβολή του κώδικα.</string>
-    <string name="permissions_screen_optional_emphasis">προαιρετικές</string>
     <string name="permissions_trust_optional">Κάθε άδεια είναι προαιρετική</string>
     <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
@@ -1382,6 +1379,8 @@
     <string name="search_engine_google_drive">Google Drive</string>
     <string name="search_engine_google_maps">Google Maps</string>
     <string name="search_engine_google_photos">Google Photos</string>
+    <string name="search_engine_google_translate">Μετάφραση Google</string>
+    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_on_engine">Αναζήτηση στο %1$s</string>
 
@@ -1429,13 +1428,6 @@
     <string name="settings_triggers_desc">Δείτε και διαχειριστείτε τις λέξεις ενεργοποίησης που έχετε ορίσει</string>
     <string name="settings_triggers_empty">Δεν έχετε ορίσει ενεργοποιήσεις.</string>
     <string name="settings_triggers_title">Ενεργοποιήσεις</string>
-
-    <string name="settings_number_search_title">Αναζήτηση αριθμού</string>
-    <string name="settings_number_search_desc">Αναζήτηση επαφών με χρήση των τηλεφωνικών τους αριθμών.</string>
-    <string name="widget_custom_button_change_colour">Αλλαγή χρώματος</string>
-    <string name="widget_custom_button_choose_colour">Επιλογή χρώματος φακέλου</string>
-    <string name="search_engine_google_translate">Μετάφραση Google</string>
-    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="tasker_integration_title">Ενέργειες Tasker</string>
     <string name="tasker_integration_description">Δημιουργήστε ενέργειες Tasker χρησιμοποιώντας broadcast intents.</string>
     <string name="tasker_add_intent_title">Προσθήκη Intent Εκπομπής Tasker</string>
@@ -1449,9 +1441,6 @@
     <string name="tasker_intent_action">Intent Tasker (%1$s)</string>
     <string name="tasker_not_installed">Το Tasker δεν είναι εγκατεστημένο</string>
     <string name="tasker_broadcast_failed">Αδυναμία αποστολής της εκπομπής Tasker</string>
-    <string name="settings_more_apps_from_developer_title">Περισσότερες εφαρμογές από τον προγραμματιστή</string>
-    <string name="icon_picker_no_icon_packs">Δεν έχουν εγκατασταθεί πακέτα εικονιδίων για αλλαγή του εικονιδίου της εφαρμογής.</string>
-    <string name="icon_picker_download_icon_packs">Λήψη</string>
     <string name="app_menu_usage_today">%1$s σήμερα · Άνοιξε %2$s</string>
     <string name="app_menu_version">Έκδοση %1$s</string>
     <string name="app_menu_details_hint">Σύρετε αριστερά για περισσότερες πληροφορίες για την εφαρμογή</string>
@@ -1514,23 +1503,12 @@
     <string name="home_flashlight_on">Ο φακός είναι αναμμένος</string>
     <string name="home_wifi_sign_in">Συνδεθείτε στο δίκτυο Wi-Fi</string>
     <string name="home_turn_off">Απενεργοποίηση</string>
-    <string name="settings_tavily_mode_always">Πάντα</string>
-    <string name="settings_tavily_mode_when_unsupported">Ως εφεδρεία</string>
-    <string name="settings_tavily_mode_always_desc">Χρησιμοποιείται για αναζήτηση ιστού με κάθε μοντέλο.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">Χρησιμοποιείται μόνο όταν το επιλεγμένο μοντέλο δεν μπορεί να κάνει αναζήτηση ιστού.</string>
-    <string name="settings_web_search_providers_desc">Ρυθμίστε πάροχο αναζήτησης για τα μοντέλα AI ώστε να έχουν πρόσβαση στο διαδίκτυο</string>
-    <string name="settings_web_search_provider_in_use">Χρήση για αναζήτηση στον ιστό</string>
-    <string name="settings_web_search_mode_title">Πότε γίνεται αναζήτηση</string>
-    <string name="web_search_failed_toast">Η αναζήτηση στον ιστό απέτυχε. Απάντηση χωρίς αποτελέσματα ιστού.</string>
-    <string name="search_hint_reminders">Αναζήτηση υπενθυμίσεων…</string>
-    <string name="search_hint_bookmarks">Αναζήτηση σελιδοδεικτών…</string>
-    <string name="search_section_reminders_toggle_desc">Ενεργοποίηση ή απενεργοποίηση αναζήτησης υπενθυμίσεων</string>
-    <string name="search_section_reminders_toggle_title">Αναζήτηση υπενθυμίσεων</string>
-    <string name="search_section_bookmarks_toggle_desc">Ενεργοποίηση ή απενεργοποίηση της αναζήτησης σελιδοδεικτών</string>
-    <string name="search_section_bookmarks_toggle_title">Αναζήτηση σελιδοδεικτών</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Υπενθυμίσεις</string>
     <string name="section_bookmarks">Σελιδοδείκτες</string>
-    <string name="reminders_notification_channel_name">Υπενθυμίσεις</string>
     <string name="reminders_notification_channel_description">Ειδοποιήσεις για υπενθυμίσεις που δημιουργείτε στο Quick Search</string>
     <string name="reminder_notification_action_done">Ολοκληρώθηκε</string>
     <string name="reminder_notification_action_snooze">Αναβολή (30 λεπτά)</string>

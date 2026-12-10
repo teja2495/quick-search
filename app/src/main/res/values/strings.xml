@@ -178,7 +178,6 @@
     <string name="notification_pinned_items_description">Manage pinned items shown in your notification panel</string>
     <string name="notification_pinned_items_remove">Remove %1$s from notifications</string>
     <string name="notification_pinned_item_type_app">App</string>
-    <string name="notification_pinned_item_type_app_shortcut">App shortcut</string>
     <string name="notification_pinned_item_type_contact">Contact</string>
     <string name="notification_pinned_item_type_file">File</string>
     <string name="notification_pinned_item_type_note">Note</string>
@@ -211,10 +210,12 @@
     <string name="common_api_key_setup">API Key Setup</string>
     <string name="common_close">Close</string>
     <string name="common_custom">Custom</string>
+    <string name="common_dot_separated" translatable="false">%1$s · %2$s</string>
     <string name="common_error_unable_to_open">Unable to open %1$s</string>
     <string name="common_most_used">Most Used</string>
     <string name="common_nickname">Nickname</string>
     <string name="common_search">Search</string>
+    <string name="common_size">Size</string>
     <string name="common_theme_dark">Dark</string>
     <string name="common_theme_device">Device</string>
     <string name="common_theme_light">Light</string>
@@ -248,7 +249,6 @@
     <string name="dialog_edit_amazon_domain_hint">Examples: amazon.com, amazon.in, amazon.ca, etc.</string>
     <string name="dialog_edit_amazon_domain_message">Update Amazon domain for your country.</string>
     <string name="dialog_edit_amazon_domain_title">Edit Amazon Domain</string>
-    <string name="dialog_gemini_model_picker_title">Select Model</string>
     <string name="ai_search_multi_model_action">Search with Multiple Models</string>
     <string name="ai_search_multi_model_search">Search</string>
     <string name="dialog_nickname_message">Enter one or more nicknames for "%1$s", separated by commas. You can search for it using any of them.</string>
@@ -509,11 +509,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Video Call</string>
     <string name="contacts_action_button_voice_call">Voice Call</string>
-    <string name="contacts_action_call">Call contact</string>
     <string name="contacts_action_hint_message">Tip: Press and hold any action here to customize it for individual contacts.</string>
     <string name="contacts_action_next_number">Next phone number</string>
     <string name="contacts_action_previous_number">Previous phone number</string>
-    <string name="contacts_action_sms">Message contact</string>
     <string name="contacts_no_methods_available">No contact methods available</string>
     <string name="contacts_refreshed_successfully">Contacts refreshed successfully</string>
     <string name="contacts_section_permission_subtitle">Contacts permission is required to perform contact search</string>
@@ -567,7 +565,6 @@
         <item quantity="other">%d items</item>
     </plurals>
     <string name="file_path_sd_card">SD card</string>
-    <string name="file_info_size">Size</string>
     <string name="file_info_type">Type</string>
     <string name="file_type_apks">APKs</string>
     <string name="file_type_audio">Audio</string>
@@ -854,7 +851,6 @@
     <string name="settings_edge_gesture_activation_tap">Tap</string>
     <string name="settings_edge_gesture_activation_slide">Slide</string>
     <string name="settings_edge_gesture_position">Position</string>
-    <string name="settings_edge_gesture_size">Size</string>
     <string name="settings_edge_gesture_width">Width</string>
     <string name="settings_edge_gesture_visibility">Visibility</string>
     <string name="settings_floating_button_title">Floating Button</string>
@@ -1017,7 +1013,6 @@
     <string name="settings_use_system_font_desc">Follow your device font style</string>
     <string name="settings_use_system_font_title">Use System Font</string>
     <string name="settings_accent_color_from_wallpaper">Wallpaper</string>
-    <string name="settings_accent_color_picker_title">Accent color</string>
     <string name="settings_accent_color_wallpaper_required_toast">Setup wallpaper background first</string>
     <string name="settings_accent_color_default_theme_required_toast">Switch to the Default theme first</string>
     <string name="settings_wallpaper_accent_desc">Derive accent color from wallpaper or pick a custom color</string>
@@ -1061,12 +1056,10 @@
     <string name="settings_direct_search_how_to">Get Free API Key</string>
     <string name="settings_direct_search_model_label">Model</string>
     <string name="settings_select_model">Select Model</string>
-    <string name="settings_ai_model_with_provider" translatable="false">%1$s · %2$s</string>
     <string name="ai_error_selected_model_unavailable">Selected model isn\'t available. Please choose another model in settings.</string>
     <string name="settings_direct_search_personal_context">Personal Context</string>
     <string name="settings_direct_search_personal_context_hint">Add any context you want AI to use when generating answers.</string>
     <string name="settings_direct_search_personal_context_unsupported">Personal context is not available for this model.</string>
-    <string name="settings_direct_search_setup_nav_desc">Add an API key to enable AI-powered search</string>
     <string name="settings_direct_search_setup_nav_title">AI Search</string>
     <string name="settings_ai_search_setup_title">Setup AI Search</string>
     <string name="settings_ai_search_setup_desc">Add an API key to get AI answers without leaving the app</string>
@@ -1133,11 +1126,9 @@
     <string name="settings_backup_export_title">Export Settings</string>
     <string name="settings_backup_export_desc">Save your settings to a backup file</string>
     <string name="settings_backup_export_failed">Unable to export settings.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Pinned items</string>
     <string name="settings_backup_export_option_api_keys">API Keys</string>
     <string name="settings_backup_export_selection_title">Export Data</string>
     <string name="auto_backup_schedule_title">Schedule Auto-Backup</string>
-    <string name="auto_backup_summary" translatable="false">%1$s · %2$s</string>
     <string name="auto_backup_title">Auto-Backup</string>
     <string name="auto_backup_schedule_desc">Backs up the items checked in Export Data to a folder you pick.</string>
     <string name="auto_backup_frequency_every_3_days">Every 3 days</string>
@@ -1323,7 +1314,6 @@
     <string name="widget_mic_action_digital_assistant_current">%1$s is currently set as your digital assistant, tap here to change.</string>
     <string name="widget_mic_action_digital_assistant_none">No digital assistant is set, tap here to set one.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">tap here</string>
-    <string name="widget_mic_icon">Mic Icon</string>
     <string name="widget_search_icon">Search Icon</string>
     <string name="widget_settings_title">Search Widget</string>
     <string name="widget_slider_border">Border Thickness</string>
@@ -1388,11 +1378,6 @@
     <string name="permissions_mandatory_indicator" translatable="false">*</string>
     <string name="permissions_reminder_dialog_message">If you later change your mind about %1$s permission, you can grant the permission from app settings.</string>
     <string name="permissions_reminder_dialog_title">Permissions Not Granted</string>
-    <string name="permissions_screen_subtitle">All permissions are optional and only unlock extra features. Your data stays on-device.</string>
-    <string name="permissions_open_source_title">Open Source</string>
-    <string name="permissions_open_source_desc">See exactly how these permissions are used.</string>
-    <string name="permissions_open_source_action">Tap to view code.</string>
-    <string name="permissions_screen_optional_emphasis">optional</string>
     <string name="permissions_trust_optional">Every permission is optional</string>
     <string name="permissions_trust_on_device">Your data stays on the device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
@@ -1583,10 +1568,12 @@
     <string name="home_flashlight_on">Flashlight is ON</string>
     <string name="home_wifi_sign_in">Sign in to Wi-Fi network</string>
     <string name="home_turn_off">Turn off</string>
-    <!-- Reminders -->
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Reminders</string>
     <string name="section_bookmarks">Bookmarks</string>
-    <string name="reminders_notification_channel_name">Reminders</string>
     <string name="reminders_notification_channel_description">Notifications for reminders you create in Quick Search</string>
     <string name="reminder_notification_action_done">Done</string>
     <string name="reminder_notification_action_snooze">Snooze (30 min)</string>
@@ -1675,7 +1662,6 @@
     <string name="weather_outlook_wind" translatable="false">Windy from %1$s</string>
     <string name="weather_outlook_clouds" translatable="false">Cloudy from %1$s</string>
     <string name="weather_outlook_clearing" translatable="false">Clear from %1$s</string>
-    <string name="weather_alert_chance" translatable="false">%1$s · %2$s</string>
     <string name="weather_alert_gusts" translatable="false">Wind up to %1$s</string>
     <string name="weather_alert_freezing" translatable="false">Very cold, low %1$s</string>
     <string name="weather_alert_heat" translatable="false">Very hot, high %1$s</string>

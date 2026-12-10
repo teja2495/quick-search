@@ -131,7 +131,7 @@ object ReminderScheduler {
         val channel =
             NotificationChannel(
                 CHANNEL_ID,
-                context.getString(R.string.reminders_notification_channel_name),
+                context.getString(R.string.section_reminders),
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply { description = context.getString(R.string.reminders_notification_channel_description) }
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)

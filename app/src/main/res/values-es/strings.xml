@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Spanish -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">Introduce una ubicación o usa la predeterminada</string>
     <string name="search_hint_files">Buscar archivos…</string>
     <string name="search_hint_notes">Buscar notas…</string>
+    <string name="search_hint_reminders">Buscar recordatorios…</string>
+    <string name="search_hint_bookmarks">Buscar marcadores…</string>
     <string name="search_hint_settings">Buscar en los ajustes del dispositivo…</string>
     <string name="search_hint_static">Busca lo que sea</string>
     <string name="search_hint_world_clock">Introduce cualquier lugar para ver su hora local</string>
@@ -87,6 +79,8 @@
     <string name="app_lock_unavailable">Abre Quick Search para desbloquear esta app</string>
     <string name="app_lock_requires_screen_lock">Configura un bloqueo de pantalla en tu dispositivo para usar el bloqueo de apps</string>
     <string name="action_change_icon">Cambiar icono</string>
+    <string name="icon_picker_no_icon_packs">No hay paquetes de iconos instalados para cambiar el icono de la aplicación.</string>
+    <string name="icon_picker_download_icon_packs">Descargar</string>
     <string name="icon_picker_search">Buscar iconos</string>
     <string name="icon_picker_title">Cambiar icono de "%1$s"</string>
     <string name="action_change_wallpaper">Cambiar fondo de pantalla</string>
@@ -127,22 +121,22 @@
     <string name="settings_gesture_swipe_left">Deslizar a la izquierda</string>
     <string name="settings_gesture_swipe_up">Deslizar hacia arriba</string>
     <string name="settings_gesture_swipe_down">Deslizar hacia abajo</string>
-<string name="settings_gesture_close_quick_search">Cerrar Quick Search</string>
-<string name="settings_gesture_double_tap_home">Tocar dos veces</string>
-<string name="settings_gesture_single_tap">Tocar una vez</string>
-<string name="settings_gesture_long_press">Mantener pulsado</string>
-<string name="settings_gesture_open_quick_search">Abrir Quick Search</string>
-<string name="settings_gesture_pinned_glance">Elementos fijados y De un vistazo</string>
-<string name="overlay_pinned_glance_empty">Nada que mostrar</string>
-<string name="settings_gesture_play_pause_media">Pausar/reproducir multimedia</string>
-<string name="settings_notch_gestures_title">Gestos del notch</string>
-<string name="settings_home_gestures_title">Gestos de inicio</string>
-<string name="settings_notch_accessibility_needed">Se necesita el permiso de accesibilidad</string>
-<string name="settings_notch_single_tap_search_title">Tocar una vez el notch</string>
-<string name="settings_notch_double_tap_search_title">Tocar dos veces el notch</string>
-<string name="settings_notch_long_press_search_title">Mantener pulsado el notch</string>
-<string name="settings_gesture_two_finger_swipe_up_home">Deslizar con dos dedos hacia arriba</string>
-<string name="settings_gesture_two_finger_swipe_down_home">Deslizar con dos dedos hacia abajo</string>
+    <string name="settings_gesture_close_quick_search">Cerrar Quick Search</string>
+    <string name="settings_gesture_double_tap_home">Tocar dos veces</string>
+    <string name="settings_gesture_single_tap">Tocar una vez</string>
+    <string name="settings_gesture_long_press">Mantener pulsado</string>
+    <string name="settings_gesture_open_quick_search">Abrir Quick Search</string>
+    <string name="settings_gesture_pinned_glance">Elementos fijados y De un vistazo</string>
+    <string name="overlay_pinned_glance_empty">Nada que mostrar</string>
+    <string name="settings_gesture_play_pause_media">Pausar/reproducir multimedia</string>
+    <string name="settings_notch_gestures_title">Gestos del notch</string>
+    <string name="settings_home_gestures_title">Gestos de inicio</string>
+    <string name="settings_notch_accessibility_needed">Se necesita el permiso de accesibilidad</string>
+    <string name="settings_notch_single_tap_search_title">Tocar una vez el notch</string>
+    <string name="settings_notch_double_tap_search_title">Tocar dos veces el notch</string>
+    <string name="settings_notch_long_press_search_title">Mantener pulsado el notch</string>
+    <string name="settings_gesture_two_finger_swipe_up_home">Deslizar con dos dedos hacia arriba</string>
+    <string name="settings_gesture_two_finger_swipe_down_home">Deslizar con dos dedos hacia abajo</string>
     <string name="settings_gesture_settings">Ajustes</string>
     <string name="settings_gesture_close_keyboard_notifications">Cerrar teclado / Abrir notificaciones</string>
     <string name="settings_gesture_close_keyboard">Cerrar teclado</string>
@@ -171,7 +165,6 @@
     <string name="notification_pinned_items_description">Gestiona los elementos fijados que se muestran en el panel de notificaciones</string>
     <string name="notification_pinned_items_remove">Quitar %1$s de las notificaciones</string>
     <string name="notification_pinned_item_type_app">Aplicación</string>
-    <string name="notification_pinned_item_type_app_shortcut">Acceso directo de aplicación</string>
     <string name="notification_pinned_item_type_contact">Contacto</string>
     <string name="notification_pinned_item_type_file">Archivo</string>
     <string name="notification_pinned_item_type_note">Nota</string>
@@ -208,6 +201,7 @@
     <string name="common_most_used">Más usados</string>
     <string name="common_nickname">Apodo</string>
     <string name="common_search">Buscar</string>
+    <string name="common_size">Tamaño</string>
     <string name="common_theme_dark">Oscuro</string>
     <string name="common_theme_device">Dispositivo</string>
     <string name="common_theme_light">Claro</string>
@@ -241,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">Ejemplos: amazon.com, amazon.es, amazon.com.mx, etc.</string>
     <string name="dialog_edit_amazon_domain_message">Actualiza el dominio de Amazon para tu país.</string>
     <string name="dialog_edit_amazon_domain_title">Editar dominio de Amazon</string>
-    <string name="dialog_gemini_model_picker_title">Seleccionar modelo</string>
     <string name="ai_search_multi_model_action">Buscar con varios modelos</string>
     <string name="ai_search_multi_model_search">Buscar</string>
     <string name="dialog_nickname_message">Introduce uno o varios apodos para "%1$s", separados por comas. Podrás buscarlo usando cualquiera de ellos.</string>
@@ -328,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">Buscar en ajustes del dispositivo</string>
     <string name="search_section_files_toggle_desc">Activa o desactiva la búsqueda de archivos</string>
     <string name="search_section_files_toggle_title">Buscar archivos</string>
+    <string name="search_section_reminders_toggle_desc">Activar o desactivar la búsqueda de recordatorios</string>
+    <string name="search_section_reminders_toggle_title">Búsqueda de recordatorios</string>
+    <string name="search_section_bookmarks_toggle_desc">Activar o desactivar la búsqueda de marcadores</string>
+    <string name="search_section_bookmarks_toggle_title">Búsqueda de marcadores</string>
     <string name="search_section_notes_toggle_desc">Activa o desactiva la búsqueda de notas</string>
     <string name="search_section_notes_toggle_title">Buscar notas</string>
     <string name="section_app_settings">Ajustes de la app</string>
@@ -488,11 +485,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Videollamada</string>
     <string name="contacts_action_button_voice_call">Llamada de voz</string>
-    <string name="contacts_action_call">Llamar al contacto</string>
     <string name="contacts_action_hint_message">Consejo: Mantén presionada cualquier acción aquí para personalizarla para contactos individuales.</string>
     <string name="contacts_action_next_number">Siguiente número de teléfono</string>
     <string name="contacts_action_previous_number">Número de teléfono anterior</string>
-    <string name="contacts_action_sms">Enviar mensaje al contacto</string>
     <string name="contacts_no_methods_available">No hay métodos de contacto disponibles</string>
     <string name="contacts_refreshed_successfully">Contactos actualizados con éxito</string>
     <string name="contacts_section_permission_subtitle">Se requiere el permiso de contactos para realizar búsquedas de contactos</string>
@@ -524,6 +519,8 @@
     <string name="settings_contact_buttons_fallback_note">Si un contacto no admite la acción seleccionada, el primer botón usará Llamar y el segundo, SMS.</string>
     <string name="settings_direct_dial_desc">Realiza llamadas directamente sin abrir el teclado de marcación. </string>
     <string name="settings_direct_dial_title">Marcación directa</string>
+    <string name="settings_number_search_title">Búsqueda por número</string>
+    <string name="settings_number_search_desc">Busca contactos usando sus números de teléfono.</string>
     <string name="settings_messaging_app_not_installed">%s no está instalado en tu dispositivo</string>
     <string name="settings_messaging_card_title">App de mensajería predeterminada</string>
     <string name="settings_messaging_option_messages">Mensajes</string>
@@ -543,7 +540,6 @@
         <item quantity="other">%d elementos</item>
     </plurals>
     <string name="file_path_sd_card">Tarjeta SD</string>
-    <string name="file_info_size">Tamaño</string>
     <string name="file_info_type">Tipo</string>
     <string name="file_type_apks">APKs</string>
     <string name="file_type_audio">Audio</string>
@@ -716,6 +712,7 @@
          ============================================================================ -->
     <string name="settings_all_quick_search_features">Lista de funciones</string>
     <string name="settings_all_quick_search_features_desc">Ver la lista completa de funciones y capacidades</string>
+    <string name="settings_more_apps_from_developer_title">Más aplicaciones del desarrollador</string>
     <string name="settings_app_settings_desc">Buscar dentro de los ajustes de Quick Search</string>
     <string name="settings_features_load_failed">No se pudo cargar la documentación de las funciones.</string>
     <string name="settings_features_export">Descargar y compartir funciones</string>
@@ -824,7 +821,6 @@
     <string name="settings_edge_gesture_activation_tap">Tocar</string>
     <string name="settings_edge_gesture_activation_slide">Deslizar</string>
     <string name="settings_edge_gesture_position">Posición</string>
-    <string name="settings_edge_gesture_size">Tamaño</string>
     <string name="settings_edge_gesture_width">Ancho</string>
     <string name="settings_edge_gesture_visibility">Visibilidad</string>
     <string name="settings_floating_button_title">Botón flotante</string>
@@ -987,7 +983,6 @@
     <string name="settings_use_system_font_desc">Usa el estilo de fuente de tu dispositivo</string>
     <string name="settings_use_system_font_title">Usar fuente del sistema</string>
     <string name="settings_accent_color_from_wallpaper">Fondo de pantalla</string>
-    <string name="settings_accent_color_picker_title">Color de acento</string>
     <string name="settings_accent_color_wallpaper_required_toast">Configura primero un fondo de pantalla</string>
     <string name="settings_accent_color_default_theme_required_toast">Cambia primero al tema Predeterminado</string>
     <string name="settings_wallpaper_accent_desc">Obtén el color de acento del fondo de pantalla o elige un color personalizado</string>
@@ -1029,7 +1024,6 @@
     <string name="settings_direct_search_personal_context">Contexto personal</string>
     <string name="settings_direct_search_personal_context_hint">Añade cualquier contexto que quieras que la AI utilice al generar respuestas.</string>
     <string name="settings_direct_search_personal_context_unsupported">El contexto personal no está disponible para este modelo.</string>
-    <string name="settings_direct_search_setup_nav_desc">Añade una clave API para activar la búsqueda con AI</string>
     <string name="settings_direct_search_setup_nav_title">Búsqueda con AI</string>
     <string name="settings_ai_search_setup_title">Configurar búsqueda con AI</string>
     <string name="settings_ai_search_setup_desc">Añade una clave API para obtener respuestas de AI sin salir de la app</string>
@@ -1038,6 +1032,14 @@
     <string name="settings_gemini_api_config_desc">Configura tu AI Provider para la búsqueda y herramientas asistidas por AI</string>
     <string name="settings_gemini_api_desc">Configurar AI Provider</string>
     <string name="settings_gemini_api_key_paste_hint">Toca para pegar la clave</string>
+    <string name="settings_tavily_mode_always">Siempre</string>
+    <string name="settings_tavily_mode_when_unsupported">Como respaldo</string>
+    <string name="settings_tavily_mode_always_desc">Se usa para la búsqueda web con todos los modelos.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">Solo se usa cuando el modelo seleccionado no puede buscar en la web.</string>
+    <string name="settings_web_search_providers_desc">Configura un proveedor de búsqueda para que los modelos de IA tengan acceso a internet</string>
+    <string name="settings_web_search_provider_in_use">Usar para la búsqueda web</string>
+    <string name="settings_web_search_mode_title">Cuándo buscar</string>
+    <string name="web_search_failed_toast">La búsqueda web falló. Respondiendo sin resultados web.</string>
     <string name="settings_gemini_api_key_reset">Restablecer clave</string>
     <string name="settings_gemini_api_key_saving">Guardando...</string>
     <string name="settings_model_picker_search_hint">Buscar modelos</string>
@@ -1085,7 +1087,6 @@
     <string name="settings_backup_export_title">Exportar ajustes</string>
     <string name="settings_backup_export_desc">Guarda tus ajustes en un archivo de copia de seguridad</string>
     <string name="settings_backup_export_failed">No se pudieron exportar los ajustes.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Elementos fijados</string>
     <string name="settings_backup_export_option_api_keys">Claves API</string>
     <string name="settings_backup_export_selection_title">Exportar datos</string>
     <string name="auto_backup_schedule_title">Programar copia de seguridad automática</string>
@@ -1214,6 +1215,8 @@
     <string name="color_picker_decrease_brightness">Reducir el brillo</string>
     <string name="widget_border_color">Color del borde</string>
     <string name="widget_custom_button_add_desc">Añadir botón personalizado</string>
+    <string name="widget_custom_button_change_colour">Cambiar color</string>
+    <string name="widget_custom_button_choose_colour">Elegir color de la carpeta</string>
     <string name="widget_custom_buttons_dialog_hint">Busca aplicaciones, accesos directos, contactos, archivos, carpetas, notas y ajustes del dispositivo.</string>
     <string name="widget_custom_buttons_dialog_title">Seleccionar acción</string>
     <string name="widget_custom_buttons_no_results">No se encontraron resultados.</string>
@@ -1272,7 +1275,6 @@
     <string name="widget_mic_action_digital_assistant_current">%1$s está configurado actualmente como tu asistente digital, toca aquí para cambiarlo.</string>
     <string name="widget_mic_action_digital_assistant_none">No hay ningún asistente digital configurado, toca aquí para elegir uno.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">toca aquí</string>
-    <string name="widget_mic_icon">Icono de micrófono</string>
     <string name="widget_search_icon">Icono de búsqueda</string>
     <string name="widget_settings_title">Widget de búsqueda</string>
     <string name="widget_slider_border">Grosor del borde</string>
@@ -1336,11 +1338,6 @@
     <string name="permissions_granted">Concedido</string>
     <string name="permissions_reminder_dialog_message">Si más adelante cambias de opinión sobre el permiso de %1$s, puedes concederlo desde los ajustes de la app.</string>
     <string name="permissions_reminder_dialog_title">Permisos no concedidos</string>
-    <string name="permissions_screen_subtitle">Todos los permisos son opcionales. Solo desbloquean funciones adicionales y tus datos permanecen en tu dispositivo.</string>
-    <string name="permissions_open_source_title">Código abierto</string>
-    <string name="permissions_open_source_desc">Mira exactamente cómo se usan estos permisos.</string>
-    <string name="permissions_open_source_action">Toca para ver el código.</string>
-    <string name="permissions_screen_optional_emphasis">opcionales</string>
     <string name="permissions_trust_optional">Todos los permisos son opcionales</string>
     <string name="permissions_trust_on_device">Tus datos se quedan en el dispositivo</string>
     <string name="permissions_trust_open_source">Totalmente de código abierto</string>
@@ -1382,6 +1379,8 @@
     <string name="search_engine_google_drive">Google Drive</string>
     <string name="search_engine_google_maps">Google Maps</string>
     <string name="search_engine_google_photos">Google Photos</string>
+    <string name="search_engine_google_translate">Traductor de Google</string>
+    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_on_engine">Buscar en %1$s</string>
 
@@ -1429,13 +1428,6 @@
     <string name="settings_triggers_desc">Ver y gestionar las palabras de activación que has configurado</string>
     <string name="settings_triggers_empty">No has configurado ningún activador.</string>
     <string name="settings_triggers_title">Activadores</string>
-
-    <string name="settings_number_search_title">Búsqueda por número</string>
-    <string name="settings_number_search_desc">Busca contactos usando sus números de teléfono.</string>
-    <string name="widget_custom_button_change_colour">Cambiar color</string>
-    <string name="widget_custom_button_choose_colour">Elegir color de la carpeta</string>
-    <string name="search_engine_google_translate">Traductor de Google</string>
-    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="tasker_integration_title">Acciones de Tasker</string>
     <string name="tasker_integration_description">Crea acciones de Tasker usando intents de difusión (broadcast).</string>
     <string name="tasker_add_intent_title">Añadir intent de difusión de Tasker</string>
@@ -1449,9 +1441,6 @@
     <string name="tasker_intent_action">Intent de Tasker (%1$s)</string>
     <string name="tasker_not_installed">Tasker no está instalado</string>
     <string name="tasker_broadcast_failed">No se pudo enviar la difusión de Tasker</string>
-    <string name="settings_more_apps_from_developer_title">Más aplicaciones del desarrollador</string>
-    <string name="icon_picker_no_icon_packs">No hay paquetes de iconos instalados para cambiar el icono de la aplicación.</string>
-    <string name="icon_picker_download_icon_packs">Descargar</string>
     <string name="app_menu_usage_today">%1$s hoy · Abierta %2$s</string>
     <string name="app_menu_version">Versión %1$s</string>
     <string name="app_menu_details_hint">Desliza a la izquierda para ver más información sobre la app</string>
@@ -1514,23 +1503,12 @@
     <string name="home_flashlight_on">La linterna está encendida</string>
     <string name="home_wifi_sign_in">Inicia sesión en la red Wi-Fi</string>
     <string name="home_turn_off">Desactivar</string>
-    <string name="settings_tavily_mode_always">Siempre</string>
-    <string name="settings_tavily_mode_when_unsupported">Como respaldo</string>
-    <string name="settings_tavily_mode_always_desc">Se usa para la búsqueda web con todos los modelos.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">Solo se usa cuando el modelo seleccionado no puede buscar en la web.</string>
-    <string name="settings_web_search_providers_desc">Configura un proveedor de búsqueda para que los modelos de IA tengan acceso a internet</string>
-    <string name="settings_web_search_provider_in_use">Usar para la búsqueda web</string>
-    <string name="settings_web_search_mode_title">Cuándo buscar</string>
-    <string name="web_search_failed_toast">La búsqueda web falló. Respondiendo sin resultados web.</string>
-    <string name="search_hint_reminders">Buscar recordatorios…</string>
-    <string name="search_hint_bookmarks">Buscar marcadores…</string>
-    <string name="search_section_reminders_toggle_desc">Activar o desactivar la búsqueda de recordatorios</string>
-    <string name="search_section_reminders_toggle_title">Búsqueda de recordatorios</string>
-    <string name="search_section_bookmarks_toggle_desc">Activar o desactivar la búsqueda de marcadores</string>
-    <string name="search_section_bookmarks_toggle_title">Búsqueda de marcadores</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Recordatorios</string>
     <string name="section_bookmarks">Marcadores</string>
-    <string name="reminders_notification_channel_name">Recordatorios</string>
     <string name="reminders_notification_channel_description">Notificaciones de los recordatorios que creas en Quick Search</string>
     <string name="reminder_notification_action_done">Hecho</string>
     <string name="reminder_notification_action_snooze">Posponer (30 min)</string>

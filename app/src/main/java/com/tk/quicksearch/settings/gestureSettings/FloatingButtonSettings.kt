@@ -142,7 +142,7 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
                 )
                 SegmentedGroup {
                     SettingsSliderTile(
-                        title = stringResource(R.string.settings_edge_gesture_size),
+                        title = stringResource(R.string.common_size),
                         index = 0,
                         count = 2,
                         details =

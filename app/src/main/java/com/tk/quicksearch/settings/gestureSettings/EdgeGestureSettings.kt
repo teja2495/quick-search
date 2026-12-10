@@ -186,7 +186,7 @@ fun EdgeGestureSettingsSection(modifier: Modifier = Modifier) {
                         ),
                 )
                 SettingsSliderTile(
-                    title = stringResource(R.string.settings_edge_gesture_size),
+                    title = stringResource(R.string.common_size),
                     index = 3,
                     count = count,
                     details =

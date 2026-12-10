@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Hindi -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">स्थान दर्ज करें या डिफ़ॉल्ट स्थान का उपयोग करें</string>
     <string name="search_hint_files">फाइलें खोजें…</string>
     <string name="search_hint_notes">नोट्स खोजें…</string>
+    <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
+    <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>
     <string name="search_hint_settings">डिवाइस सेटिंग्स खोजें…</string>
     <string name="search_hint_static">कुछ भी खोजें</string>
     <string name="search_hint_world_clock">स्थानीय समय पाने के लिए कोई भी जगह दर्ज करें</string>
@@ -87,6 +79,8 @@
     <string name="app_lock_unavailable">इस ऐप को अनलॉक करने के लिए Quick Search खोलें</string>
     <string name="app_lock_requires_screen_lock">ऐप लॉक इस्तेमाल करने के लिए अपने डिवाइस पर स्क्रीन लॉक सेट करें</string>
     <string name="action_change_icon">आइकन बदलें</string>
+    <string name="icon_picker_no_icon_packs">ऐप आइकन बदलने के लिए कोई आइकन पैक इंस्टॉल नहीं है।</string>
+    <string name="icon_picker_download_icon_packs">डाउनलोड करें</string>
     <string name="icon_picker_search">आइकन खोजें</string>
     <string name="icon_picker_title">"%1$s" के लिए आइकन बदलें</string>
     <string name="action_change_wallpaper">वॉलपेपर बदलें</string>
@@ -127,22 +121,22 @@
     <string name="settings_gesture_swipe_left">बाएँ स्वाइप करें</string>
     <string name="settings_gesture_swipe_up">ऊपर स्वाइप करें</string>
     <string name="settings_gesture_swipe_down">नीचे स्वाइप करें</string>
-<string name="settings_gesture_close_quick_search">Quick Search बंद करें</string>
-<string name="settings_gesture_double_tap_home">डबल टैप</string>
-<string name="settings_gesture_single_tap">सिंगल टैप</string>
-<string name="settings_gesture_long_press">लॉन्ग प्रेस</string>
-<string name="settings_gesture_open_quick_search">Quick Search खोलें</string>
-<string name="settings_gesture_pinned_glance">पिन किए गए आइटम और एक नज़र में</string>
-<string name="overlay_pinned_glance_empty">दिखाने के लिए कुछ नहीं</string>
-<string name="settings_gesture_play_pause_media">मीडिया पॉज़/प्ले</string>
-<string name="settings_notch_gestures_title">नॉच जेस्चर</string>
-<string name="settings_home_gestures_title">होम जेस्चर</string>
-<string name="settings_notch_accessibility_needed">Accessibility अनुमति आवश्यक है</string>
-<string name="settings_notch_single_tap_search_title">नॉच सिंगल टैप</string>
-<string name="settings_notch_double_tap_search_title">नॉच डबल टैप</string>
-<string name="settings_notch_long_press_search_title">नॉच लॉन्ग प्रेस</string>
-<string name="settings_gesture_two_finger_swipe_up_home">दो उंगलियों से ऊपर स्वाइप करें</string>
-<string name="settings_gesture_two_finger_swipe_down_home">दो उंगलियों से नीचे स्वाइप करें</string>
+    <string name="settings_gesture_close_quick_search">Quick Search बंद करें</string>
+    <string name="settings_gesture_double_tap_home">डबल टैप</string>
+    <string name="settings_gesture_single_tap">सिंगल टैप</string>
+    <string name="settings_gesture_long_press">लॉन्ग प्रेस</string>
+    <string name="settings_gesture_open_quick_search">Quick Search खोलें</string>
+    <string name="settings_gesture_pinned_glance">पिन किए गए आइटम और एक नज़र में</string>
+    <string name="overlay_pinned_glance_empty">दिखाने के लिए कुछ नहीं</string>
+    <string name="settings_gesture_play_pause_media">मीडिया पॉज़/प्ले</string>
+    <string name="settings_notch_gestures_title">नॉच जेस्चर</string>
+    <string name="settings_home_gestures_title">होम जेस्चर</string>
+    <string name="settings_notch_accessibility_needed">Accessibility अनुमति आवश्यक है</string>
+    <string name="settings_notch_single_tap_search_title">नॉच सिंगल टैप</string>
+    <string name="settings_notch_double_tap_search_title">नॉच डबल टैप</string>
+    <string name="settings_notch_long_press_search_title">नॉच लॉन्ग प्रेस</string>
+    <string name="settings_gesture_two_finger_swipe_up_home">दो उंगलियों से ऊपर स्वाइप करें</string>
+    <string name="settings_gesture_two_finger_swipe_down_home">दो उंगलियों से नीचे स्वाइप करें</string>
     <string name="settings_gesture_settings">सेटिंग्स</string>
     <string name="settings_gesture_close_keyboard_notifications">कीबोर्ड बंद करें / नोटिफिकेशन खोलें</string>
     <string name="settings_gesture_close_keyboard">कीबोर्ड बंद करें</string>
@@ -153,7 +147,7 @@
     <string name="settings_gesture_lock_screen_requires_accessibility">सुलभता अनुमति आवश्यक है</string>
     <string name="accessibility_lock_screen_service_description">Quick Search को होम स्क्रीन पर डबल-टैप जेस्चर से स्क्रीन लॉक करने, नॉच पर टैप का जवाब देने, किसी भी ऐप में किनारे से स्वाइप या फ़्लोटिंग बटन से खुलने और Quick Search के बाहर खोले गए ऐप्स के लिए SpeedBump दिखाने या अनलॉक करने को कहने की अनुमति देता है। यह केवल देखता है कि कौन-सा ऐप खुला है और स्क्रीन की सामग्री नहीं पढ़ता।</string>
     <string name="accessibility_service_stopped_hint">Android ने Quick Search की सुलभता सेवा बंद कर दी है। सुलभता सेटिंग में इसे बंद करके फिर से चालू करें।</string>
-<string name="accessibility_permission_disclaimer_title">सुलभता अनुमति अस्वीकरण</string>
+    <string name="accessibility_permission_disclaimer_title">सुलभता अनुमति अस्वीकरण</string>
     <string name="accessibility_lock_screen_disclosure_message">Quick Search Accessibility का उपयोग इन कामों के लिए करता है:\n\n• स्क्रीन लॉक करने के लिए डबल-टैप जेस्चर सक्षम करने के लिए।\n• किनारे से स्वाइप जेस्चर से Quick Search खोलने के लिए।\n• फ़्लोटिंग बटन से Quick Search खोलने के लिए।\n• नॉच पर टैप करने पर कार्रवाइयाँ चलाने के लिए।\n• SpeedBump या ऐप लॉक वाला ऐप Quick Search के बाहर खोले जाने पर SpeedBump दिखाने या अनलॉक करने को कहने के लिए। इसके लिए यह केवल देखता है कि कौन-सा ऐप खुला है।\n\nयह आपकी स्क्रीन सामग्री या अन्य निजी डेटा को पढ़ता, एकत्र करता, संग्रहीत या साझा नहीं करता है।</string>
     <string name="settings_gesture_none">कोई नहीं</string>
     <string name="settings_gesture_custom">कस्टम (ऐप्स, फ़ाइलें आदि)</string>
@@ -171,7 +165,6 @@
     <string name="notification_pinned_items_description">सूचना पैनल में दिखाए गए पिन किए गए आइटम प्रबंधित करें</string>
     <string name="notification_pinned_items_remove">सूचनाओं से %1$s हटाएं</string>
     <string name="notification_pinned_item_type_app">ऐप</string>
-    <string name="notification_pinned_item_type_app_shortcut">ऐप शॉर्टकट</string>
     <string name="notification_pinned_item_type_contact">संपर्क</string>
     <string name="notification_pinned_item_type_file">फ़ाइल</string>
     <string name="notification_pinned_item_type_note">नोट</string>
@@ -208,6 +201,7 @@
     <string name="common_most_used">सबसे अधिक उपयोग</string>
     <string name="common_nickname">निकनेम</string>
     <string name="common_search">खोजें</string>
+    <string name="common_size">आकार</string>
     <string name="common_theme_dark">डार्क</string>
     <string name="common_theme_device">डिवाइस</string>
     <string name="common_theme_light">लाइट</string>
@@ -241,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">उदाहरण: amazon.com, amazon.in, amazon.ca, आदि।</string>
     <string name="dialog_edit_amazon_domain_message">अपने देश के लिए Amazon डोमेन अपडेट करें।</string>
     <string name="dialog_edit_amazon_domain_title">Amazon डोमेन संपादित करें</string>
-    <string name="dialog_gemini_model_picker_title">मॉडल चुनें</string>
     <string name="ai_search_multi_model_action">कई मॉडल से खोजें</string>
     <string name="ai_search_multi_model_search">खोजें</string>
     <string name="dialog_nickname_message">\"%1$s\" के लिए एक या अधिक निकनेम दर्ज करें, उन्हें कॉमा से अलग करें। आप इनमें से किसी भी निकनेम से इसे खोज सकेंगे।</string>
@@ -328,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">डिवाइस सेटिंग्स खोज</string>
     <string name="search_section_files_toggle_desc">फाइल खोज को चालू या बंद करें</string>
     <string name="search_section_files_toggle_title">फाइल खोज</string>
+    <string name="search_section_reminders_toggle_desc">रिमाइंडर खोज चालू या बंद करें</string>
+    <string name="search_section_reminders_toggle_title">रिमाइंडर खोज</string>
+    <string name="search_section_bookmarks_toggle_desc">बुकमार्क खोज चालू या बंद करें</string>
+    <string name="search_section_bookmarks_toggle_title">बुकमार्क खोज</string>
     <string name="search_section_notes_toggle_desc">नोट्स खोज को चालू या बंद करें</string>
     <string name="search_section_notes_toggle_title">नोट्स खोज</string>
     <string name="section_app_settings">ऐप सेटिंग्स</string>
@@ -488,11 +485,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">वीडियो कॉल</string>
     <string name="contacts_action_button_voice_call">वॉइस कॉल</string>
-    <string name="contacts_action_call">कॉन्टैक्ट को कॉल करें</string>
     <string name="contacts_action_hint_message">सुझाव: यहां किसी भी एक्शन को दबाकर रखें, ताकि उसे अलग-अलग कॉन्टैक्ट्स के लिए कस्टमाइज़ कर सकें।</string>
     <string name="contacts_action_next_number">अगला फोन नंबर</string>
     <string name="contacts_action_previous_number">पिछला फोन नंबर</string>
-    <string name="contacts_action_sms">कॉन्टैक्ट को संदेश भेजें</string>
     <string name="contacts_no_methods_available">कोई कॉन्टैक्ट तरीका उपलब्ध नहीं है</string>
     <string name="contacts_refreshed_successfully">कॉन्टैक्ट्स सफलतापूर्वक रिफ्रेश हो गए</string>
     <string name="contacts_section_permission_subtitle">कॉन्टैक्ट खोज के लिए कॉन्टैक्ट अनुमति आवश्यक है</string>
@@ -524,6 +519,8 @@
     <string name="settings_contact_buttons_fallback_note">अगर किसी कॉन्टैक्ट के लिए चुना गया एक्शन उपलब्ध नहीं है, तो पहला बटन कॉल और दूसरा बटन SMS पर लौट आता है।</string>
     <string name="settings_direct_dial_desc">डायलर खोले बिना सीधे कॉल करें। </string>
     <string name="settings_direct_dial_title">सीधी कॉल</string>
+    <string name="settings_number_search_title">नंबर खोज</string>
+    <string name="settings_number_search_desc">फ़ोन नंबरों का उपयोग करके संपर्कों को खोजें।</string>
     <string name="settings_messaging_app_not_installed">%s आपके डिवाइस पर इंस्टॉल नहीं है</string>
     <string name="settings_messaging_card_title">डिफ़ॉल्ट मैसेजिंग ऐप</string>
     <string name="settings_messaging_option_messages">Messages</string>
@@ -543,7 +540,6 @@
         <item quantity="other">%d आइटम</item>
     </plurals>
     <string name="file_path_sd_card">SD कार्ड</string>
-    <string name="file_info_size">आकार</string>
     <string name="file_info_type">प्रकार</string>
     <string name="file_type_apks">APKs</string>
     <string name="file_type_audio">ऑडियो</string>
@@ -716,6 +712,7 @@
          ============================================================================ -->
     <string name="settings_all_quick_search_features">फ़ीचर्स सूची</string>
     <string name="settings_all_quick_search_features_desc">फ़ीचर्स और क्षमताओं की पूरी सूची देखें</string>
+    <string name="settings_more_apps_from_developer_title">डेवलपर के और ऐप्स</string>
     <string name="settings_app_settings_desc">Quick Search सेटिंग्स खोजें</string>
     <string name="settings_features_load_failed">फ़ीचर दस्तावेज़ लोड नहीं हो सके।</string>
     <string name="settings_features_export">फ़ीचर डाउनलोड और शेयर करें</string>
@@ -824,7 +821,6 @@
     <string name="settings_edge_gesture_activation_tap">टैप</string>
     <string name="settings_edge_gesture_activation_slide">स्लाइड</string>
     <string name="settings_edge_gesture_position">स्थिति</string>
-    <string name="settings_edge_gesture_size">आकार</string>
     <string name="settings_edge_gesture_width">चौड़ाई</string>
     <string name="settings_edge_gesture_visibility">दृश्यता</string>
     <string name="settings_floating_button_title">फ़्लोटिंग बटन</string>
@@ -987,7 +983,6 @@
     <string name="settings_use_system_font_desc">अपने डिवाइस की फ़ॉन्ट शैली का पालन करें</string>
     <string name="settings_use_system_font_title">सिस्टम फ़ॉन्ट उपयोग करें</string>
     <string name="settings_accent_color_from_wallpaper">वॉलपेपर</string>
-    <string name="settings_accent_color_picker_title">एक्सेंट रंग</string>
     <string name="settings_accent_color_wallpaper_required_toast">पहले वॉलपेपर बैकग्राउंड सेट करें</string>
     <string name="settings_accent_color_default_theme_required_toast">पहले डिफ़ॉल्ट थीम पर स्विच करें</string>
     <string name="settings_wallpaper_accent_desc">वॉलपेपर से एक्सेंट रंग प्राप्त करें या कस्टम रंग चुनें</string>
@@ -1029,7 +1024,6 @@
     <string name="settings_direct_search_personal_context">व्यक्तिगत संदर्भ</string>
     <string name="settings_direct_search_personal_context_hint">उत्तर बनाते समय AI जिस संदर्भ का उपयोग करे, वह यहां जोड़ें।</string>
     <string name="settings_direct_search_personal_context_unsupported">इस मॉडल के लिए व्यक्तिगत संदर्भ उपलब्ध नहीं है।</string>
-    <string name="settings_direct_search_setup_nav_desc">AI-आधारित खोज सक्षम करने के लिए API key जोड़ें</string>
     <string name="settings_direct_search_setup_nav_title">AI खोज</string>
     <string name="settings_ai_search_setup_title">AI खोज सेट करें</string>
     <string name="settings_ai_search_setup_desc">ऐप छोड़े बिना AI जवाब पाने के लिए API key जोड़ें</string>
@@ -1038,6 +1032,14 @@
     <string name="settings_gemini_api_config_desc">AI-आधारित खोज और टूल्स के लिए अपना AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_desc">AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_key_paste_hint">key पेस्ट करने के लिए टैप करें</string>
+    <string name="settings_tavily_mode_always">हमेशा</string>
+    <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
+    <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
+    <string name="settings_web_search_providers_desc">AI मॉडल को इंटरनेट तक पहुंच देने के लिए खोज प्रदाता सेट करें</string>
+    <string name="settings_web_search_provider_in_use">वेब खोज के लिए उपयोग करें</string>
+    <string name="settings_web_search_mode_title">कब खोजें</string>
+    <string name="web_search_failed_toast">वेब खोज विफल रही। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
     <string name="settings_gemini_api_key_reset">Key रीसेट करें</string>
     <string name="settings_gemini_api_key_saving">सहेजा जा रहा है...</string>
     <string name="settings_model_picker_search_hint">मॉडल खोजें</string>
@@ -1085,7 +1087,6 @@
     <string name="settings_backup_export_title">सेटिंग्स एक्सपोर्ट करें</string>
     <string name="settings_backup_export_desc">अपनी सेटिंग्स को बैकअप फ़ाइल में सहेजें</string>
     <string name="settings_backup_export_failed">सेटिंग्स एक्सपोर्ट नहीं हो सकीं।</string>
-    <string name="settings_backup_export_option_pinned_items_title">पिन किए गए आइटम</string>
     <string name="settings_backup_export_option_api_keys">API keys</string>
     <string name="settings_backup_export_selection_title">डेटा एक्सपोर्ट करें</string>
     <string name="auto_backup_schedule_title">ऑटो-बैकअप शेड्यूल करें</string>
@@ -1214,6 +1215,8 @@
     <string name="color_picker_decrease_brightness">चमक घटाएँ</string>
     <string name="widget_border_color">बॉर्डर रंग</string>
     <string name="widget_custom_button_add_desc">कस्टम बटन जोड़ें</string>
+    <string name="widget_custom_button_change_colour">रंग बदलें</string>
+    <string name="widget_custom_button_choose_colour">फ़ोल्डर का रंग चुनें</string>
     <string name="widget_custom_buttons_dialog_hint">ऐप्स, ऐप शॉर्टकट्स, कॉन्टैक्ट्स, फाइलें, फोल्डर्स, नोट्स और डिवाइस सेटिंग्स खोजें।</string>
     <string name="widget_custom_buttons_dialog_title">क्रिया चुनें</string>
     <string name="widget_custom_buttons_no_results">कोई परिणाम नहीं मिला।</string>
@@ -1272,7 +1275,6 @@
     <string name="widget_mic_action_digital_assistant_current">%1$s अभी आपके डिजिटल असिस्टेंट के रूप में सेट है, बदलने के लिए यहां टैप करें।</string>
     <string name="widget_mic_action_digital_assistant_none">कोई डिजिटल असिस्टेंट सेट नहीं है, सेट करने के लिए यहां टैप करें।</string>
     <string name="widget_mic_action_digital_assistant_tap_here">यहां टैप करें</string>
-    <string name="widget_mic_icon">माइक आइकन</string>
     <string name="widget_search_icon">खोज आइकन</string>
     <string name="widget_settings_title">खोज विजेट</string>
     <string name="widget_slider_border">बॉर्डर मोटाई</string>
@@ -1336,11 +1338,6 @@
     <string name="permissions_granted">प्रदान की गई</string>
     <string name="permissions_reminder_dialog_message">यदि बाद में आप %1$s अनुमति के बारे में अपना निर्णय बदलते हैं, तो आप ऐप सेटिंग्स से अनुमति दे सकते हैं।</string>
     <string name="permissions_reminder_dialog_title">अनुमतियां प्रदान नहीं की गईं</string>
-    <string name="permissions_screen_subtitle">सभी अनुमतियाँ वैकल्पिक हैं। ये केवल अतिरिक्त सुविधाएँ अनलॉक करती हैं और आपका डेटा आपके डिवाइस पर ही रहता है।</string>
-    <string name="permissions_open_source_title">ओपन सोर्स</string>
-    <string name="permissions_open_source_desc">देखें कि इन अनुमतियों का उपयोग कैसे किया जाता है।</string>
-    <string name="permissions_open_source_action">कोड देखने के लिए टैप करें।</string>
-    <string name="permissions_screen_optional_emphasis">वैकल्पिक</string>
     <string name="permissions_trust_optional">हर अनुमति वैकल्पिक है</string>
     <string name="permissions_trust_on_device">आपका डेटा डिवाइस पर ही रहता है</string>
     <string name="permissions_trust_open_source">पूरी तरह ओपन सोर्स</string>
@@ -1382,6 +1379,8 @@
     <string name="search_engine_google_drive">Google Drive</string>
     <string name="search_engine_google_maps">Google Maps</string>
     <string name="search_engine_google_photos">Google Photos</string>
+    <string name="search_engine_google_translate">Google अनुवाद</string>
+    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_on_engine">%1$s पर खोजें</string>
 
@@ -1429,13 +1428,6 @@
     <string name="settings_triggers_desc">आपके सेट किए गए ट्रिगर शब्द देखें और प्रबंधित करें</string>
     <string name="settings_triggers_empty">आपने कोई ट्रिगर सेट नहीं किया है।</string>
     <string name="settings_triggers_title">ट्रिगर्स</string>
-
-    <string name="settings_number_search_title">नंबर खोज</string>
-    <string name="settings_number_search_desc">फ़ोन नंबरों का उपयोग करके संपर्कों को खोजें।</string>
-    <string name="widget_custom_button_change_colour">रंग बदलें</string>
-    <string name="widget_custom_button_choose_colour">फ़ोल्डर का रंग चुनें</string>
-    <string name="search_engine_google_translate">Google अनुवाद</string>
-    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="tasker_integration_title">Tasker क्रियाएं</string>
     <string name="tasker_integration_description">ब्रॉडकास्ट इंटेंट का उपयोग करके Tasker क्रियाएं बनाएं।</string>
     <string name="tasker_add_intent_title">Tasker ब्रॉडकास्ट इंटेंट जोड़ें</string>
@@ -1449,9 +1441,6 @@
     <string name="tasker_intent_action">Tasker इंटेंट (%1$s)</string>
     <string name="tasker_not_installed">Tasker इंस्टॉल नहीं है</string>
     <string name="tasker_broadcast_failed">Tasker ब्रॉडकास्ट नहीं भेजा जा सका</string>
-    <string name="settings_more_apps_from_developer_title">डेवलपर के और ऐप्स</string>
-    <string name="icon_picker_no_icon_packs">ऐप आइकन बदलने के लिए कोई आइकन पैक इंस्टॉल नहीं है।</string>
-    <string name="icon_picker_download_icon_packs">डाउनलोड करें</string>
     <string name="app_menu_usage_today">आज %1$s इस्तेमाल किया · %2$s बार खोला</string>
     <string name="app_menu_version">संस्करण %1$s</string>
     <string name="app_menu_details_hint">ऐप के बारे में अधिक जानकारी देखने के लिए बाईं ओर स्वाइप करें</string>
@@ -1514,23 +1503,12 @@
     <string name="home_flashlight_on">फ़्लैशलाइट चालू है</string>
     <string name="home_wifi_sign_in">Wi-Fi नेटवर्क में साइन इन करें</string>
     <string name="home_turn_off">बंद करें</string>
-    <string name="settings_tavily_mode_always">हमेशा</string>
-    <string name="settings_tavily_mode_when_unsupported">बैकअप के रूप में</string>
-    <string name="settings_tavily_mode_always_desc">हर मॉडल के साथ वेब सर्च के लिए उपयोग होता है।</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">केवल तब उपयोग होता है जब चुना गया मॉडल वेब सर्च नहीं कर सकता।</string>
-    <string name="settings_web_search_providers_desc">AI मॉडल को इंटरनेट तक पहुंच देने के लिए खोज प्रदाता सेट करें</string>
-    <string name="settings_web_search_provider_in_use">वेब खोज के लिए उपयोग करें</string>
-    <string name="settings_web_search_mode_title">कब खोजें</string>
-    <string name="web_search_failed_toast">वेब खोज विफल रही। वेब परिणामों के बिना उत्तर दिया जा रहा है।</string>
-    <string name="search_hint_reminders">रिमाइंडर खोजें…</string>
-    <string name="search_hint_bookmarks">बुकमार्क खोजें…</string>
-    <string name="search_section_reminders_toggle_desc">रिमाइंडर खोज चालू या बंद करें</string>
-    <string name="search_section_reminders_toggle_title">रिमाइंडर खोज</string>
-    <string name="search_section_bookmarks_toggle_desc">बुकमार्क खोज चालू या बंद करें</string>
-    <string name="search_section_bookmarks_toggle_title">बुकमार्क खोज</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">रिमाइंडर</string>
     <string name="section_bookmarks">बुकमार्क</string>
-    <string name="reminders_notification_channel_name">रिमाइंडर</string>
     <string name="reminders_notification_channel_description">Quick Search में बनाए गए रिमाइंडर की सूचनाएं</string>
     <string name="reminder_notification_action_done">हो गया</string>
     <string name="reminder_notification_action_snooze">स्नूज़ करें (30 मिनट)</string>

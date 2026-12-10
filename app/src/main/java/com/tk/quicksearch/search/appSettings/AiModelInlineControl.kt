@@ -65,7 +65,7 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
         text =
             if (selectedModel != null) {
                 stringResource(
-                    R.string.settings_ai_model_with_provider,
+                    R.string.common_dot_separated,
                     selectedModel.displayName,
                     aiProviderDisplayName(state.providerId),
                 )

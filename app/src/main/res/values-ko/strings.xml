@@ -1,7 +1,4 @@
 <resources>
-
-    <!-- Language: Korean -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -167,7 +164,6 @@
     <string name="notification_pinned_items_description">알림 패널에 표시할 고정 항목 관리</string>
     <string name="notification_pinned_items_remove">알림에서 %1$s 삭제</string>
     <string name="notification_pinned_item_type_app">앱</string>
-    <string name="notification_pinned_item_type_app_shortcut">앱 바로가기</string>
     <string name="notification_pinned_item_type_contact">연락처</string>
     <string name="notification_pinned_item_type_file">파일</string>
     <string name="notification_pinned_item_type_note">메모</string>
@@ -204,6 +200,7 @@
     <string name="common_most_used">자주 사용한 항목</string>
     <string name="common_nickname">별명</string>
     <string name="common_search">검색</string>
+    <string name="common_size">크기</string>
     <string name="common_theme_dark">어둡게</string>
     <string name="common_theme_device">기기</string>
     <string name="common_theme_light">밝게</string>
@@ -237,7 +234,6 @@
     <string name="dialog_edit_amazon_domain_hint">예: amazon.com, amazon.in, amazon.ca</string>
     <string name="dialog_edit_amazon_domain_message">거주 국가에 맞는 Amazon 도메인으로 변경하세요.</string>
     <string name="dialog_edit_amazon_domain_title">Amazon 도메인 편집</string>
-    <string name="dialog_gemini_model_picker_title">모델 선택</string>
     <string name="ai_search_multi_model_action">여러 모델로 검색</string>
     <string name="ai_search_multi_model_search">검색</string>
     <string name="dialog_nickname_message">‘%1$s’의 별명을 입력하세요. 여러 개는 쉼표로 구분합니다. 입력한 별명으로 이 항목을 검색할 수 있습니다.</string>
@@ -486,11 +482,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">영상 통화</string>
     <string name="contacts_action_button_voice_call">음성 통화</string>
-    <string name="contacts_action_call">연락처에 전화 걸기</string>
     <string name="contacts_action_hint_message">팁: 동작을 길게 눌러 연락처마다 다르게 설정할 수 있습니다.</string>
     <string name="contacts_action_next_number">다음 전화번호</string>
     <string name="contacts_action_previous_number">이전 전화번호</string>
-    <string name="contacts_action_sms">연락처에 메시지 보내기</string>
     <string name="contacts_no_methods_available">사용 가능한 연락 방법이 없습니다.</string>
     <string name="contacts_refreshed_successfully">연락처를 새로고침했습니다.</string>
     <string name="contacts_section_permission_subtitle">연락처를 검색하려면 연락처 권한이 필요합니다.</string>
@@ -542,7 +536,6 @@
         <item quantity="other">%d개 항목</item>
     </plurals>
     <string name="file_path_sd_card">SD 카드</string>
-    <string name="file_info_size">크기</string>
     <string name="file_info_type">유형</string>
     <string name="file_type_apks">APK</string>
     <string name="file_type_audio">오디오</string>
@@ -815,7 +808,6 @@
     <string name="settings_edge_gesture_activation_tap">탭</string>
     <string name="settings_edge_gesture_activation_slide">밀기</string>
     <string name="settings_edge_gesture_position">위치</string>
-    <string name="settings_edge_gesture_size">크기</string>
     <string name="settings_edge_gesture_width">너비</string>
     <string name="settings_edge_gesture_visibility">표시 여부</string>
     <string name="settings_floating_button_title">플로팅 버튼</string>
@@ -976,7 +968,6 @@
     <string name="settings_use_system_font_desc">기기의 글꼴 스타일 따르기</string>
     <string name="settings_use_system_font_title">시스템 글꼴 사용</string>
     <string name="settings_accent_color_from_wallpaper">배경화면</string>
-    <string name="settings_accent_color_picker_title">강조 색상</string>
     <string name="settings_accent_color_wallpaper_required_toast">먼저 배경화면을 설정하세요.</string>
     <string name="settings_accent_color_default_theme_required_toast">먼저 기본 테마로 전환하세요.</string>
     <string name="settings_wallpaper_accent_desc">배경화면에서 강조 색상을 가져오거나 직접 선택</string>
@@ -1018,7 +1009,6 @@
     <string name="settings_direct_search_personal_context">개인화 정보</string>
     <string name="settings_direct_search_personal_context_hint">AI가 답변을 생성할 때 참고할 정보를 입력하세요.</string>
     <string name="settings_direct_search_personal_context_unsupported">이 모델에서는 개인화 정보를 사용할 수 없습니다.</string>
-    <string name="settings_direct_search_setup_nav_desc">AI 검색을 사용하려면 API 키를 추가하세요.</string>
     <string name="settings_direct_search_setup_nav_title">AI 검색</string>
     <string name="settings_ai_search_setup_title">AI 검색 설정</string>
     <string name="settings_ai_search_setup_desc">API 키를 추가하면 앱에서 바로 AI 답변을 받을 수 있습니다.</string>
@@ -1082,7 +1072,6 @@
     <string name="settings_backup_export_title">설정 내보내기</string>
     <string name="settings_backup_export_desc">설정을 백업 파일로 저장</string>
     <string name="settings_backup_export_failed">설정을 내보낼 수 없습니다.</string>
-    <string name="settings_backup_export_option_pinned_items_title">고정 항목</string>
     <string name="settings_backup_export_option_api_keys">API 키</string>
     <string name="settings_backup_export_selection_title">데이터 내보내기</string>
     <string name="auto_backup_schedule_title">자동 백업 일정</string>
@@ -1270,7 +1259,6 @@
     <string name="widget_mic_action_digital_assistant_current">현재 디지털 어시스턴트는 %1$s입니다. 변경하려면 여기를 누르세요.</string>
     <string name="widget_mic_action_digital_assistant_none">설정된 디지털 어시스턴트가 없습니다. 설정하려면 여기를 누르세요.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">여기를 누르세요</string>
-    <string name="widget_mic_icon">마이크 아이콘</string>
     <string name="widget_search_icon">검색 아이콘</string>
     <string name="widget_settings_title">검색 위젯</string>
     <string name="widget_slider_border">테두리 두께</string>
@@ -1334,11 +1322,6 @@
     <string name="permissions_granted">허용됨</string>
     <string name="permissions_reminder_dialog_message">나중에 %1$s 권한이 필요해지면 앱 설정에서 허용할 수 있습니다.</string>
     <string name="permissions_reminder_dialog_title">권한이 허용되지 않음</string>
-    <string name="permissions_screen_subtitle">모든 권한은 선택 사항이며 추가 기능에만 필요합니다. 데이터는 기기에 보관됩니다.</string>
-    <string name="permissions_open_source_title">오픈소스</string>
-    <string name="permissions_open_source_desc">이 권한을 어떻게 사용하는지 확인하세요.</string>
-    <string name="permissions_open_source_action">눌러서 코드 보기</string>
-    <string name="permissions_screen_optional_emphasis">선택 사항</string>
     <string name="permissions_trust_optional">모든 권한은 선택 사항</string>
     <string name="permissions_trust_on_device">데이터는 기기에 보관</string>
     <string name="permissions_trust_open_source">전체 소스 코드 공개</string>
@@ -1510,10 +1493,12 @@
     <string name="home_flashlight_on">손전등 켜짐</string>
     <string name="home_wifi_sign_in">Wi-Fi 네트워크에 로그인</string>
     <string name="home_turn_off">끄기</string>
-    <!-- Reminders -->
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">리마인더</string>
     <string name="section_bookmarks">북마크</string>
-    <string name="reminders_notification_channel_name">리마인더</string>
     <string name="reminders_notification_channel_description">Quick Search에서 만든 리마인더 알림</string>
     <string name="reminder_notification_action_done">완료</string>
     <string name="reminder_notification_action_snooze">나중에 알림(30분)</string>
@@ -1563,8 +1548,4 @@
     <string name="settings_reminders_filter_past">지난 항목</string>
     <string name="settings_reminders_filter_future">예정 항목</string>
     <string name="reminders_home_card_dismiss_for_now">잠시 숨기기</string>
-
-    <!-- ============================================================================
-         Weather Card (English only, not translated)
-         ============================================================================ -->
 </resources>

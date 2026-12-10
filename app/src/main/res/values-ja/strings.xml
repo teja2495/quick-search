@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Japanese -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1, %1, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">場所を入力するか、デフォルトの場所を使用</string>
     <string name="search_hint_files">ファイルを検索…</string>
     <string name="search_hint_notes">メモを検索…</string>
+    <string name="search_hint_reminders">リマインダーを検索…</string>
+    <string name="search_hint_bookmarks">ブックマークを検索…</string>
     <string name="search_hint_settings">端末の設定を検索…</string>
     <string name="search_hint_static">何でも検索</string>
     <string name="search_hint_world_clock">都市名を入力して現地時間を表示</string>
@@ -172,7 +164,6 @@
     <string name="notification_pinned_items_description">通知パネルに表示する固定アイテムを管理</string>
     <string name="notification_pinned_items_remove">通知から「%1$s」を削除</string>
     <string name="notification_pinned_item_type_app">アプリ</string>
-    <string name="notification_pinned_item_type_app_shortcut">アプリのショートカット</string>
     <string name="notification_pinned_item_type_contact">連絡先</string>
     <string name="notification_pinned_item_type_file">ファイル</string>
     <string name="notification_pinned_item_type_note">メモ</string>
@@ -209,6 +200,7 @@
     <string name="common_most_used">よく使う項目</string>
     <string name="common_nickname">ニックネーム</string>
     <string name="common_search">検索</string>
+    <string name="common_size">サイズ</string>
     <string name="common_theme_dark">ダーク</string>
     <string name="common_theme_device">デバイス</string>
     <string name="common_theme_light">ライト</string>
@@ -242,7 +234,6 @@
     <string name="dialog_edit_amazon_domain_hint">例: amazon.co.jp, amazon.com, amazon.in など</string>
     <string name="dialog_edit_amazon_domain_message">お住まいの地域のAmazonドメインを更新します。</string>
     <string name="dialog_edit_amazon_domain_title">Amazonドメインを編集</string>
-    <string name="dialog_gemini_model_picker_title">モデルを選択</string>
     <string name="ai_search_multi_model_action">複数のモデルで検索</string>
     <string name="ai_search_multi_model_search">検索</string>
     <string name="dialog_nickname_message">「%1$s」のニックネームを入力してください。カンマで区切ると複数登録でき、そのいずれでも検索できます。</string>
@@ -329,6 +320,10 @@
     <string name="search_section_device_settings_toggle_title">端末設定の検索</string>
     <string name="search_section_files_toggle_desc">ファイル検索のオン/オフを切り替え</string>
     <string name="search_section_files_toggle_title">ファイル検索</string>
+    <string name="search_section_reminders_toggle_desc">リマインダー検索のオン/オフを切り替えます</string>
+    <string name="search_section_reminders_toggle_title">リマインダー検索</string>
+    <string name="search_section_bookmarks_toggle_desc">ブックマーク検索のオン/オフを切り替えます</string>
+    <string name="search_section_bookmarks_toggle_title">ブックマーク検索</string>
     <string name="search_section_notes_toggle_desc">メモ検索のオン/オフを切り替え</string>
     <string name="search_section_notes_toggle_title">メモ検索</string>
     <string name="section_app_settings">アプリ設定</string>
@@ -492,11 +487,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">ビデオ通話</string>
     <string name="contacts_action_button_voice_call">音声通話</string>
-    <string name="contacts_action_call">連絡先に発信</string>
     <string name="contacts_action_hint_message">ヒント: アクションを長押しすると、連絡先ごとにカスタマイズできます。</string>
     <string name="contacts_action_next_number">次の電話番号</string>
     <string name="contacts_action_previous_number">前の電話番号</string>
-    <string name="contacts_action_sms">メッセージ連絡先</string>
     <string name="contacts_no_methods_available">利用可能な連絡方法がありません</string>
     <string name="contacts_refreshed_successfully">連絡先を正常に更新しました</string>
     <string name="contacts_section_permission_subtitle">連絡先検索を行うには連絡先へのアクセス権限が必要です</string>
@@ -548,7 +541,6 @@
         <item quantity="other">%d 個の項目</item>
     </plurals>
     <string name="file_path_sd_card">SDカード</string>
-    <string name="file_info_size">サイズ</string>
     <string name="file_info_type">種類</string>
     <string name="file_type_apks">APK</string>
     <string name="file_type_audio">音声</string>
@@ -830,7 +822,6 @@
     <string name="settings_edge_gesture_activation_tap">タップ</string>
     <string name="settings_edge_gesture_activation_slide">スライド</string>
     <string name="settings_edge_gesture_position">位置</string>
-    <string name="settings_edge_gesture_size">サイズ</string>
     <string name="settings_edge_gesture_width">幅</string>
     <string name="settings_edge_gesture_visibility">表示の濃さ</string>
     <string name="settings_floating_button_title">フローティングボタン</string>
@@ -991,7 +982,6 @@
     <string name="settings_use_system_font_desc">端末のフォントスタイルに従う</string>
     <string name="settings_use_system_font_title">システムフォントを使用</string>
     <string name="settings_accent_color_from_wallpaper">壁紙</string>
-    <string name="settings_accent_color_picker_title">アクセントカラー</string>
     <string name="settings_accent_color_wallpaper_required_toast">最初に壁紙の背景を設定してください</string>
     <string name="settings_accent_color_default_theme_required_toast">最初にデフォルトのテーマに切り替えてください</string>
     <string name="settings_wallpaper_accent_desc">壁紙からアクセントカラーを抽出するか、カスタムカラーを選択</string>
@@ -1036,7 +1026,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_direct_search_personal_context">個人コンテキスト</string>
     <string name="settings_direct_search_personal_context_hint">回答生成時にAIに参照させたいコンテキストを追加します。</string>
     <string name="settings_direct_search_personal_context_unsupported">このモデルでは個人コンテキストは利用できません。</string>
-    <string name="settings_direct_search_setup_nav_desc">APIキーを追加してAI検索を有効にする</string>
     <string name="settings_direct_search_setup_nav_title">AI検索</string>
     <string name="settings_ai_search_setup_title">AI検索を設定</string>
     <string name="settings_ai_search_setup_desc">APIキーを追加すると、アプリ内でAIの回答を取得できます</string>
@@ -1045,6 +1034,14 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_config_desc">AI検索やツール用のAIプロバイダーを設定</string>
     <string name="settings_gemini_api_desc">AIプロバイダーを設定</string>
     <string name="settings_gemini_api_key_paste_hint">タップしてキーを貼り付け</string>
+    <string name="settings_tavily_mode_always">常に</string>
+    <string name="settings_tavily_mode_when_unsupported">代替として</string>
+    <string name="settings_tavily_mode_always_desc">すべてのモデルでウェブ検索に使用します。</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">選択したモデルがウェブ検索できない場合のみ使用します。</string>
+    <string name="settings_web_search_providers_desc">検索プロバイダを設定して、AI モデルがインターネットにアクセスできるようにします</string>
+    <string name="settings_web_search_provider_in_use">ウェブ検索に使用</string>
+    <string name="settings_web_search_mode_title">検索するタイミング</string>
+    <string name="web_search_failed_toast">ウェブ検索に失敗しました。ウェブの結果なしで回答します。</string>
     <string name="settings_gemini_api_key_reset">キーをリセット</string>
     <string name="settings_gemini_api_key_saving">保存中...</string>
     <string name="settings_model_picker_search_hint">モデルを検索</string>
@@ -1092,7 +1089,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_backup_export_title">設定をエクスポート</string>
     <string name="settings_backup_export_desc">設定をバックアップファイルに保存</string>
     <string name="settings_backup_export_failed">設定をエクスポートできません。</string>
-    <string name="settings_backup_export_option_pinned_items_title">固定アイテム</string>
     <string name="settings_backup_export_option_api_keys">APIキー</string>
     <string name="settings_backup_export_selection_title">データをエクスポート</string>
     <string name="auto_backup_schedule_title">自動バックアップをスケジュール</string>
@@ -1280,7 +1276,6 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_mic_action_digital_assistant_current">現在、%1$s がデジタルアシスタントに設定されています。変更するにはここをタップしてください。</string>
     <string name="widget_mic_action_digital_assistant_none">デジタルアシスタントが設定されていません。設定するにはここをタップしてください。</string>
     <string name="widget_mic_action_digital_assistant_tap_here">ここをタップ</string>
-    <string name="widget_mic_icon">マイクアイコン</string>
     <string name="widget_search_icon">検索アイコン</string>
     <string name="widget_settings_title">検索ウィジェット</string>
     <string name="widget_slider_border">枠線の太さ</string>
@@ -1344,11 +1339,6 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_granted">許可済み</string>
     <string name="permissions_reminder_dialog_message">後から %1$s の権限が必要になった場合は、アプリの設定からいつでも許可できます。</string>
     <string name="permissions_reminder_dialog_title">権限が許可されていません</string>
-    <string name="permissions_screen_subtitle">すべての権限は任意です。追加機能を有効にするだけで、データは端末内に保存されます。</string>
-    <string name="permissions_open_source_title">オープンソース</string>
-    <string name="permissions_open_source_desc">これらの権限がどのように使われているかを確認できます。</string>
-    <string name="permissions_open_source_action">タップしてコードを見る。</string>
-    <string name="permissions_screen_optional_emphasis">任意</string>
     <string name="permissions_trust_optional">すべての権限は任意です</string>
     <string name="permissions_trust_on_device">データは端末から出ません</string>
     <string name="permissions_trust_open_source">完全オープンソース</string>
@@ -1516,23 +1506,12 @@ www.google.com/search?q={{query}}</string>
     <string name="home_flashlight_on">ライトがオン</string>
     <string name="home_wifi_sign_in">Wi-Fi ネットワークにログイン</string>
     <string name="home_turn_off">オフにする</string>
-    <string name="settings_tavily_mode_always">常に</string>
-    <string name="settings_tavily_mode_when_unsupported">代替として</string>
-    <string name="settings_tavily_mode_always_desc">すべてのモデルでウェブ検索に使用します。</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">選択したモデルがウェブ検索できない場合のみ使用します。</string>
-    <string name="settings_web_search_providers_desc">検索プロバイダを設定して、AI モデルがインターネットにアクセスできるようにします</string>
-    <string name="settings_web_search_provider_in_use">ウェブ検索に使用</string>
-    <string name="settings_web_search_mode_title">検索するタイミング</string>
-    <string name="web_search_failed_toast">ウェブ検索に失敗しました。ウェブの結果なしで回答します。</string>
-    <string name="search_hint_reminders">リマインダーを検索…</string>
-    <string name="search_hint_bookmarks">ブックマークを検索…</string>
-    <string name="search_section_reminders_toggle_desc">リマインダー検索のオン/オフを切り替えます</string>
-    <string name="search_section_reminders_toggle_title">リマインダー検索</string>
-    <string name="search_section_bookmarks_toggle_desc">ブックマーク検索のオン/オフを切り替えます</string>
-    <string name="search_section_bookmarks_toggle_title">ブックマーク検索</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">リマインダー</string>
     <string name="section_bookmarks">ブックマーク</string>
-    <string name="reminders_notification_channel_name">リマインダー</string>
     <string name="reminders_notification_channel_description">Quick Search で作成したリマインダーの通知</string>
     <string name="reminder_notification_action_done">完了</string>
     <string name="reminder_notification_action_snooze">スヌーズ（30 分）</string>

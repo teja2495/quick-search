@@ -45,7 +45,7 @@ object SettingsBackupManager {
         SETTINGS,
         PINNED_ITEMS(
             option = BackupSectionOption(
-                R.string.settings_backup_export_option_pinned_items_title,
+                R.string.settings_pinned_items_card_title,
                 { MaterialSymbols.PushPin },
                 { source ->
                     listOf(

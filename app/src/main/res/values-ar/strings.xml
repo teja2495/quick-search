@@ -1,15 +1,4 @@
 <resources>
-
-
-    <!-- Language: Arabic -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -44,6 +33,8 @@
     <string name="search_hint_weather">أدخل موقعًا أو استخدم موقعك الافتراضي</string>
     <string name="search_hint_files">ابحث عن الملفات…</string>
     <string name="search_hint_notes">ابحث عن الملاحظات…</string>
+    <string name="search_hint_reminders">البحث في التذكيرات…</string>
+    <string name="search_hint_bookmarks">البحث في الإشارات المرجعية…</string>
     <string name="search_hint_settings">ابحث في إعدادات الجهاز…</string>
     <string name="search_hint_static">ابحث عن أي شيء</string>
     <string name="search_hint_world_clock">أدخل أي مكان لمعرفة التوقيت المحلي الخاص به</string>
@@ -88,6 +79,8 @@
     <string name="app_lock_unavailable">افتح Quick Search لإلغاء قفل هذا التطبيق</string>
     <string name="app_lock_requires_screen_lock">عيّن قفل شاشة على جهازك لاستخدام قفل التطبيقات</string>
     <string name="action_change_icon">تغيير الأيقونة</string>
+    <string name="icon_picker_no_icon_packs">لا توجد حزم أيقونات مثبتة لتغيير أيقونة التطبيق.</string>
+    <string name="icon_picker_download_icon_packs">تنزيل</string>
     <string name="icon_picker_search">البحث عن الأيقونات</string>
     <string name="icon_picker_title">تغيير أيقونة "%1$s"</string>
     <string name="action_change_wallpaper">تغيير الخلفية</string>
@@ -128,22 +121,22 @@
     <string name="settings_gesture_swipe_left">السحب لليسار</string>
     <string name="settings_gesture_swipe_up">السحب للأعلى</string>
     <string name="settings_gesture_swipe_down">السحب للأسفل</string>
-<string name="settings_gesture_close_quick_search">إغلاق البحث السريع</string>
-<string name="settings_gesture_double_tap_home">النقر المزدوج</string>
-<string name="settings_gesture_single_tap">نقرة واحدة</string>
-<string name="settings_gesture_long_press">ضغطة مطولة</string>
-<string name="settings_gesture_open_quick_search">فتح Quick Search</string>
-<string name="settings_gesture_pinned_glance">العناصر المثبتة ونظرة سريعة</string>
-<string name="overlay_pinned_glance_empty">لا يوجد شيء لعرضه</string>
-<string name="settings_gesture_play_pause_media">إيقاف/تشغيل الوسائط</string>
-<string name="settings_notch_gestures_title">إيماءات النتوء</string>
-<string name="settings_home_gestures_title">إيماءات الشاشة الرئيسية</string>
-<string name="settings_notch_accessibility_needed">يلزم إذن إمكانية الوصول</string>
-<string name="settings_notch_single_tap_search_title">نقرة واحدة على النتوء</string>
-<string name="settings_notch_double_tap_search_title">نقر مزدوج على النتوء</string>
-<string name="settings_notch_long_press_search_title">ضغطة مطولة على النتوء</string>
-<string name="settings_gesture_two_finger_swipe_up_home">السحب بإصبعين للأعلى</string>
-<string name="settings_gesture_two_finger_swipe_down_home">السحب بإصبعين للأسفل</string>
+    <string name="settings_gesture_close_quick_search">إغلاق البحث السريع</string>
+    <string name="settings_gesture_double_tap_home">النقر المزدوج</string>
+    <string name="settings_gesture_single_tap">نقرة واحدة</string>
+    <string name="settings_gesture_long_press">ضغطة مطولة</string>
+    <string name="settings_gesture_open_quick_search">فتح Quick Search</string>
+    <string name="settings_gesture_pinned_glance">العناصر المثبتة ونظرة سريعة</string>
+    <string name="overlay_pinned_glance_empty">لا يوجد شيء لعرضه</string>
+    <string name="settings_gesture_play_pause_media">إيقاف/تشغيل الوسائط</string>
+    <string name="settings_notch_gestures_title">إيماءات النتوء</string>
+    <string name="settings_home_gestures_title">إيماءات الشاشة الرئيسية</string>
+    <string name="settings_notch_accessibility_needed">يلزم إذن إمكانية الوصول</string>
+    <string name="settings_notch_single_tap_search_title">نقرة واحدة على النتوء</string>
+    <string name="settings_notch_double_tap_search_title">نقر مزدوج على النتوء</string>
+    <string name="settings_notch_long_press_search_title">ضغطة مطولة على النتوء</string>
+    <string name="settings_gesture_two_finger_swipe_up_home">السحب بإصبعين للأعلى</string>
+    <string name="settings_gesture_two_finger_swipe_down_home">السحب بإصبعين للأسفل</string>
     <string name="settings_gesture_settings">الإعدادات</string>
     <string name="settings_gesture_close_keyboard_notifications">إغلاق لوحة المفاتيح / فتح الإشعارات</string>
     <string name="settings_gesture_close_keyboard">إغلاق لوحة المفاتيح</string>
@@ -172,7 +165,6 @@
     <string name="notification_pinned_items_description">إدارة العناصر المثبتة المعروضة في لوحة الإشعارات</string>
     <string name="notification_pinned_items_remove">إزالة %1$s من الإشعارات</string>
     <string name="notification_pinned_item_type_app">تطبيق</string>
-    <string name="notification_pinned_item_type_app_shortcut">اختصار التطبيق</string>
     <string name="notification_pinned_item_type_contact">جهة اتصال</string>
     <string name="notification_pinned_item_type_file">ملف</string>
     <string name="notification_pinned_item_type_note">ملاحظة</string>
@@ -209,6 +201,7 @@
     <string name="common_most_used">الأكثر استخداماً</string>
     <string name="common_nickname">الاسم المستعار</string>
     <string name="common_search">البحث</string>
+    <string name="common_size">الحجم</string>
     <string name="common_theme_dark">داكن</string>
     <string name="common_theme_device">الجهاز</string>
     <string name="common_theme_light">فاتح</string>
@@ -242,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">أمثلة: amazon.com، amazon.in، amazon.ca، إلخ.</string>
     <string name="dialog_edit_amazon_domain_message">قم بتحديث نطاق Amazon لبلدك.</string>
     <string name="dialog_edit_amazon_domain_title">تعديل نطاق Amazon</string>
-    <string name="dialog_gemini_model_picker_title">اختر النموذج</string>
     <string name="ai_search_multi_model_action">البحث باستخدام عدة نماذج</string>
     <string name="ai_search_multi_model_search">ابحث</string>
     <string name="dialog_nickname_message">أدخل لقباً واحداً أو أكثر لـ "%1$s"، مفصولة بفواصل. ستتمكن من البحث عنه باستخدام أي منها.</string>
@@ -329,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">البحث في إعدادات الجهاز</string>
     <string name="search_section_files_toggle_desc">تفعيل أو تعطيل البحث عن الملفات</string>
     <string name="search_section_files_toggle_title">البحث عن الملفات</string>
+    <string name="search_section_reminders_toggle_desc">تشغيل البحث في التذكيرات أو إيقافه</string>
+    <string name="search_section_reminders_toggle_title">البحث في التذكيرات</string>
+    <string name="search_section_bookmarks_toggle_desc">تشغيل البحث في الإشارات المرجعية أو إيقافه</string>
+    <string name="search_section_bookmarks_toggle_title">البحث في الإشارات المرجعية</string>
     <string name="search_section_notes_toggle_desc">تفعيل أو تعطيل البحث في الملاحظات</string>
     <string name="search_section_notes_toggle_title">البحث في الملاحظات</string>
     <string name="section_app_settings">إعدادات التطبيقات</string>
@@ -497,11 +493,9 @@
     <string name="contacts_action_button_meet">مكالمة Meet</string>
     <string name="contacts_action_button_video_call">مكالمة فيديو</string>
     <string name="contacts_action_button_voice_call">مكالمة صوتية</string>
-    <string name="contacts_action_call">الاتصال بجهة الاتصال</string>
     <string name="contacts_action_hint_message">نصيحة: اضغط مع الاستمرار على أي إجراء هنا لتخصيصه لجهات الاتصال الفردية.</string>
     <string name="contacts_action_next_number">رقم الهاتف التالي</string>
     <string name="contacts_action_previous_number">رقم الهاتف السابق</string>
-    <string name="contacts_action_sms">إرسال رسالة</string>
     <string name="contacts_no_methods_available">لا توجد طرق اتصال متاحة</string>
     <string name="contacts_refreshed_successfully">تم تحديث جهات الاتصال بنجاح</string>
     <string name="contacts_section_permission_subtitle">إذن جهات الاتصال مطلوب لإجراء البحث في جهات الاتصال</string>
@@ -533,6 +527,8 @@
     <string name="settings_contact_buttons_fallback_note">إذا تعذّر استخدام الإجراء المحدد مع جهة اتصال، يعود الزر الأول إلى الاتصال والزر الثاني إلى رسالة SMS.</string>
     <string name="settings_direct_dial_desc">إجراء المكالمات مباشرة دون فتح لوحة الاتصال.</string>
     <string name="settings_direct_dial_title">الاتصال المباشر</string>
+    <string name="settings_number_search_title">البحث برقم الهاتف</string>
+    <string name="settings_number_search_desc">البحث في جهات الاتصال باستخدام أرقام هواتفهم.</string>
     <string name="settings_messaging_app_not_installed">تطبيق %s غير مثبت على جهازك</string>
     <string name="settings_messaging_card_title">تطبيق المراسلة الافتراضي</string>
     <string name="settings_messaging_option_messages">الرسائل</string>
@@ -556,7 +552,6 @@
         <item quantity="other">%d عنصر</item>
     </plurals>
     <string name="file_path_sd_card">بطاقة SD</string>
-    <string name="file_info_size">الحجم</string>
     <string name="file_info_type">النوع</string>
     <string name="file_type_apks">APKs</string>
     <string name="file_type_audio">الصوت</string>
@@ -765,6 +760,7 @@
          ============================================================================ -->
     <string name="settings_all_quick_search_features">قائمة الميزات</string>
     <string name="settings_all_quick_search_features_desc">عرض القائمة الكاملة للميزات والإمكانيات</string>
+    <string name="settings_more_apps_from_developer_title">المزيد من التطبيقات من المطور</string>
     <string name="settings_app_settings_desc">ابحث عن إعدادات Quick Search</string>
     <string name="settings_features_load_failed">تعذر تحميل مستندات الميزات.</string>
     <string name="settings_features_export">تنزيل الميزات ومشاركتها</string>
@@ -873,7 +869,6 @@
     <string name="settings_edge_gesture_activation_tap">النقر</string>
     <string name="settings_edge_gesture_activation_slide">السحب</string>
     <string name="settings_edge_gesture_position">الموضع</string>
-    <string name="settings_edge_gesture_size">الحجم</string>
     <string name="settings_edge_gesture_width">العرض</string>
     <string name="settings_edge_gesture_visibility">الظهور</string>
     <string name="settings_floating_button_title">الزر العائم</string>
@@ -1044,7 +1039,6 @@
     <string name="settings_use_system_font_desc">اتباع خط النظام الافتراضي للجهاز</string>
     <string name="settings_use_system_font_title">استخدام خط النظام</string>
     <string name="settings_accent_color_from_wallpaper">الخلفية</string>
-    <string name="settings_accent_color_picker_title">لون السمة</string>
     <string name="settings_accent_color_wallpaper_required_toast">أعد خلفية الشاشة أولاً</string>
     <string name="settings_accent_color_default_theme_required_toast">انتقل إلى السمة الافتراضي أولاً</string>
     <string name="settings_wallpaper_accent_desc">اشتقاق لون السمة من الخلفية أو اختيار لون مخصص</string>
@@ -1086,7 +1080,6 @@
     <string name="settings_direct_search_personal_context">السياق الشخصي</string>
     <string name="settings_direct_search_personal_context_hint">أضف أي سياق تريد من الذكاء الاصطناعي (AI) استخدامه عند صياغة الإجابات.</string>
     <string name="settings_direct_search_personal_context_unsupported">السياق الشخصي غير مدعوم في هذا النموذج.</string>
-    <string name="settings_direct_search_setup_nav_desc">أضف مفتاح API لتفعيل البحث المدعوم بـ AI</string>
     <string name="settings_direct_search_setup_nav_title">البحث بذكاء اصطناعي (AI)</string>
     <string name="settings_ai_search_setup_title">إعداد بحث AI</string>
     <string name="settings_ai_search_setup_desc">أضف مفتاح API للحصول على إجابات AI دون مغادرة التطبيق</string>
@@ -1095,6 +1088,14 @@
     <string name="settings_gemini_api_config_desc">إعداد مزود AI المفضل لديك لتفعيل ميزات البحث والأدوات المدعومة بـ AI</string>
     <string name="settings_gemini_api_desc">إعداد مزود AI</string>
     <string name="settings_gemini_api_key_paste_hint">انقر هنا للصق المفتاح</string>
+    <string name="settings_tavily_mode_always">دائمًا</string>
+    <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
+    <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">يُستخدم فقط عندما لا يستطيع النموذج المحدد البحث على الويب.</string>
+    <string name="settings_web_search_providers_desc">أعدّ مزوّد بحث لنماذج الذكاء الاصطناعي لمنحها إمكانية الوصول إلى الإنترنت</string>
+    <string name="settings_web_search_provider_in_use">الاستخدام للبحث على الويب</string>
+    <string name="settings_web_search_mode_title">متى يتم البحث</string>
+    <string name="web_search_failed_toast">فشل البحث على الويب. ستتم الإجابة بدون نتائج الويب.</string>
     <string name="settings_gemini_api_key_reset">إعادة تعيين المفتاح</string>
     <string name="settings_gemini_api_key_saving">جارٍ الحفظ…</string>
     <string name="settings_model_picker_search_hint">ابحث عن النماذج</string>
@@ -1142,7 +1143,6 @@
     <string name="settings_backup_export_title">تصدير الإعدادات</string>
     <string name="settings_backup_export_desc">احفظ إعداداتك في ملف نسخة احتياطية</string>
     <string name="settings_backup_export_failed">تعذر تصدير الإعدادات.</string>
-    <string name="settings_backup_export_option_pinned_items_title">العناصر المثبتة</string>
     <string name="settings_backup_export_option_api_keys">مفاتيح API</string>
     <string name="settings_backup_export_selection_title">تصدير البيانات</string>
     <string name="auto_backup_schedule_title">جدولة النسخ الاحتياطي التلقائي</string>
@@ -1271,6 +1271,8 @@
     <string name="color_picker_decrease_brightness">تقليل السطوع</string>
     <string name="widget_border_color">لون الحدود</string>
     <string name="widget_custom_button_add_desc">إضافة زر مخصص</string>
+    <string name="widget_custom_button_change_colour">تغيير اللون</string>
+    <string name="widget_custom_button_choose_colour">اختيار لون المجلد</string>
     <string name="widget_custom_buttons_dialog_hint">ابحث عن التطبيقات، واختصارات التطبيقات، وجهات الاتصال، والملفات، والمجلدات، والملاحظات، وإعدادات الجهاز.</string>
     <string name="widget_custom_buttons_dialog_title">اختر الإجراء</string>
     <string name="widget_custom_buttons_no_results">لم يتم العثور على أي نتائج.</string>
@@ -1333,7 +1335,6 @@
     <string name="widget_mic_action_digital_assistant_current">تم تعيين %1$s حاليًا كمساعدك الرقمي، اضغط هنا للتغيير.</string>
     <string name="widget_mic_action_digital_assistant_none">لم يتم تعيين مساعد رقمي، اضغط هنا لتعيين واحد.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">اضغط هنا</string>
-    <string name="widget_mic_icon">أيقونة الميكروفون</string>
     <string name="widget_search_icon">أيقونة البحث</string>
     <string name="widget_settings_title">إعدادات أداة البحث</string>
     <string name="widget_slider_border">سمك الإطار</string>
@@ -1397,11 +1398,6 @@
     <string name="permissions_granted">ممنوح</string>
     <string name="permissions_reminder_dialog_message">إذا غيرت رأيك لاحقاً بشأن إذن %1$s، يمكنك منحه في أي وقت من إعدادات التطبيق.</string>
     <string name="permissions_reminder_dialog_title">الأذونات غير ممنوحة</string>
-    <string name="permissions_screen_subtitle">جميع الأذونات اختيارية. فهي تفتح ميزات إضافية فقط، وتظل بياناتك على جهازك.</string>
-    <string name="permissions_open_source_title">مفتوح المصدر</string>
-    <string name="permissions_open_source_desc">اطّلع بالضبط على كيفية استخدام هذه الأذونات.</string>
-    <string name="permissions_open_source_action">انقر لعرض الكود.</string>
-    <string name="permissions_screen_optional_emphasis">اختيارية</string>
     <string name="permissions_trust_optional">كل الأذونات اختيارية</string>
     <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
@@ -1443,6 +1439,8 @@
     <string name="search_engine_google_drive">Google Drive</string>
     <string name="search_engine_google_maps">Google Maps</string>
     <string name="search_engine_google_photos">Google Photos</string>
+    <string name="search_engine_google_translate">ترجمة Google</string>
+    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_on_engine">البحث في %1$s</string>
 
@@ -1490,14 +1488,6 @@
     <string name="settings_triggers_desc">عرض وإدارة كلمات التشغيل التي قمت بإعدادها</string>
     <string name="settings_triggers_empty">ليس لديك أي كلمات تشغيل محددة.</string>
     <string name="settings_triggers_title">كلمات التشغيل</string>
-
-
-    <string name="settings_number_search_title">البحث برقم الهاتف</string>
-    <string name="settings_number_search_desc">البحث في جهات الاتصال باستخدام أرقام هواتفهم.</string>
-    <string name="widget_custom_button_change_colour">تغيير اللون</string>
-    <string name="widget_custom_button_choose_colour">اختيار لون المجلد</string>
-    <string name="search_engine_google_translate">ترجمة Google</string>
-    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="tasker_integration_title">إجراءات Tasker</string>
     <string name="tasker_integration_description">إنشاء إجراءات Tasker باستخدام نوايا البث (broadcast intents).</string>
     <string name="tasker_add_intent_title">إضافة نية بث لـ Tasker</string>
@@ -1511,9 +1501,6 @@
     <string name="tasker_intent_action">نية Tasker (%1$s)</string>
     <string name="tasker_not_installed">Tasker غير مثبت</string>
     <string name="tasker_broadcast_failed">تعذر إرسال بث Tasker</string>
-    <string name="settings_more_apps_from_developer_title">المزيد من التطبيقات من المطور</string>
-    <string name="icon_picker_no_icon_packs">لا توجد حزم أيقونات مثبتة لتغيير أيقونة التطبيق.</string>
-    <string name="icon_picker_download_icon_packs">تنزيل</string>
     <string name="app_menu_usage_today">%1$s اليوم · فُتح %2$s</string>
     <string name="app_menu_version">الإصدار %1$s</string>
     <string name="app_menu_details_hint">اسحب لليسار لعرض مزيد من المعلومات عن التطبيق</string>
@@ -1597,23 +1584,12 @@
     <string name="home_flashlight_on">المصباح مُضاء</string>
     <string name="home_wifi_sign_in">سجّل الدخول إلى شبكة Wi-Fi</string>
     <string name="home_turn_off">إيقاف</string>
-    <string name="settings_tavily_mode_always">دائمًا</string>
-    <string name="settings_tavily_mode_when_unsupported">كبديل احتياطي</string>
-    <string name="settings_tavily_mode_always_desc">يُستخدم للبحث على الويب مع كل النماذج.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">يُستخدم فقط عندما لا يستطيع النموذج المحدد البحث على الويب.</string>
-    <string name="settings_web_search_providers_desc">أعدّ مزوّد بحث لنماذج الذكاء الاصطناعي لمنحها إمكانية الوصول إلى الإنترنت</string>
-    <string name="settings_web_search_provider_in_use">الاستخدام للبحث على الويب</string>
-    <string name="settings_web_search_mode_title">متى يتم البحث</string>
-    <string name="web_search_failed_toast">فشل البحث على الويب. ستتم الإجابة بدون نتائج الويب.</string>
-    <string name="search_hint_reminders">البحث في التذكيرات…</string>
-    <string name="search_hint_bookmarks">البحث في الإشارات المرجعية…</string>
-    <string name="search_section_reminders_toggle_desc">تشغيل البحث في التذكيرات أو إيقافه</string>
-    <string name="search_section_reminders_toggle_title">البحث في التذكيرات</string>
-    <string name="search_section_bookmarks_toggle_desc">تشغيل البحث في الإشارات المرجعية أو إيقافه</string>
-    <string name="search_section_bookmarks_toggle_title">البحث في الإشارات المرجعية</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">التذكيرات</string>
     <string name="section_bookmarks">الإشارات المرجعية</string>
-    <string name="reminders_notification_channel_name">التذكيرات</string>
     <string name="reminders_notification_channel_description">إشعارات للتذكيرات التي تنشئها في Quick Search</string>
     <string name="reminder_notification_action_done">تم</string>
     <string name="reminder_notification_action_snooze">غفوة (30 دقيقة)</string>

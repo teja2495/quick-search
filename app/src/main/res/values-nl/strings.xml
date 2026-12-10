@@ -1,18 +1,7 @@
 <resources>
-
-    <!-- Language: Dutch -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
-
     <string name="direct_answer_contact_name">AI-antwoord</string>
     <string name="direct_search_enter_query">Voer een zoekopdracht in.</string>
     <string name="direct_search_ask_follow_up">Vervolgvraag stellen</string>
@@ -44,6 +33,8 @@
     <string name="search_hint_weather">Voer een locatie in of gebruik je standaardlocatie</string>
     <string name="search_hint_files">Bestanden doorzoeken…</string>
     <string name="search_hint_notes">Notities doorzoeken…</string>
+    <string name="search_hint_reminders">Herinneringen zoeken…</string>
+    <string name="search_hint_bookmarks">Bladwijzers zoeken…</string>
     <string name="search_hint_settings">Apparaatinstellingen doorzoeken…</string>
     <string name="search_hint_static">Alles doorzoeken</string>
     <string name="search_hint_world_clock">Voer een plaats in om de lokale tijd te zien</string>
@@ -67,11 +58,9 @@
     </string-array>
     <string name="search_provider_description">Doorzoek apps, contacten, bestanden, instellingen en meer met Quick Search.</string>
 
-    
     <!-- ============================================================================
          Common Actions, Labels &amp; Dialogs
          ============================================================================ -->
-
     <string name="action_add_to_home">Toevoegen aan startscherm</string>
     <string name="action_add_trigger">Trigger</string>
     <string name="action_app_info">App-info</string>
@@ -175,7 +164,6 @@
     <string name="notification_pinned_items_description">Beheer vastgemaakte items die in je meldingenpaneel worden weergegeven</string>
     <string name="notification_pinned_items_remove">%1$s verwijderen uit meldingen</string>
     <string name="notification_pinned_item_type_app">App</string>
-    <string name="notification_pinned_item_type_app_shortcut">App-snelkoppeling</string>
     <string name="notification_pinned_item_type_contact">Contact</string>
     <string name="notification_pinned_item_type_file">Bestand</string>
     <string name="notification_pinned_item_type_note">Notitie</string>
@@ -212,6 +200,7 @@
     <string name="common_most_used">Meest gebruikt</string>
     <string name="common_nickname">Bijnaam</string>
     <string name="common_search">Zoeken</string>
+    <string name="common_size">Grootte</string>
     <string name="common_theme_dark">Donker</string>
     <string name="common_theme_device">Apparaat</string>
     <string name="common_theme_light">Licht</string>
@@ -245,7 +234,6 @@
     <string name="dialog_edit_amazon_domain_hint">Voorbeelden: amazon.nl, amazon.de, amazon.com enz.</string>
     <string name="dialog_edit_amazon_domain_message">Amazon-domein bijwerken voor jouw land.</string>
     <string name="dialog_edit_amazon_domain_title">Amazon-domein bewerken</string>
-    <string name="dialog_gemini_model_picker_title">Model selecteren</string>
     <string name="ai_search_multi_model_action">Zoeken met meerdere modellen</string>
     <string name="ai_search_multi_model_search">Zoeken</string>
     <string name="dialog_nickname_message">Voer een of meer bijnamen in voor \"%1$s\", gescheiden door komma\'s. Je kunt ernaar zoeken met elk van deze bijnamen.</string>
@@ -268,11 +256,9 @@
     <string name="toast_excluded_from_suggestions">%1$s verborgen in suggesties</string>
     <string name="toast_excluded_from_all_apps">%1$s verborgen in Alle apps</string>
 
-    
     <!-- ============================================================================
          Accessibility
          ============================================================================ -->
-
     <string name="desc_clear_search">Zoektekst wissen</string>
     <string name="desc_collapse">Samenvouwen</string>
     <string name="desc_expand">Uitvouwen</string>
@@ -287,11 +273,9 @@
     <string name="desc_voice_search_stop">Stoppen met luisteren</string>
     <string name="voice_search_listening">Luisteren…</string>
 
-    
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
          ============================================================================ -->
-
     <string name="app_suggestions_tab_new_updated">Nieuw/Bijgewerkt</string>
     <string name="app_suggestions_tab_pinned">Vastgemaakt</string>
     <string name="app_suggestions_tab_recent">Recent</string>
@@ -336,6 +320,10 @@
     <string name="search_section_device_settings_toggle_title">Zoeken in apparaatinstellingen</string>
     <string name="search_section_files_toggle_desc">Zoeken naar bestanden in- of uitschakelen</string>
     <string name="search_section_files_toggle_title">Zoeken naar bestanden</string>
+    <string name="search_section_reminders_toggle_desc">Zoeken in herinneringen in- of uitschakelen</string>
+    <string name="search_section_reminders_toggle_title">Herinneringen zoeken</string>
+    <string name="search_section_bookmarks_toggle_desc">Zoeken in bladwijzers in- of uitschakelen</string>
+    <string name="search_section_bookmarks_toggle_title">Bladwijzers zoeken</string>
     <string name="search_section_notes_toggle_desc">Zoeken in notities in- of uitschakelen</string>
     <string name="search_section_notes_toggle_title">Zoeken in notities</string>
     <string name="section_app_settings">App-instellingen</string>
@@ -375,11 +363,9 @@
     <string name="web_search_suggestions_title">Websuggesties</string>
     <string name="web_search_suggestions_desc">Zoekopdrachten voorstellen tijdens het typen</string>
 
-    
     <!-- ============================================================================
          Apps
          ============================================================================ -->
-
     <string name="app_menu_section_actions">Acties</string>
     <string name="app_menu_section_shortcuts">Snelkoppelingen</string>
     <string name="app_menu_value_on">Aan</string>
@@ -419,11 +405,9 @@
     <string name="usage_permission_subtitle">Als je je recent gebruikte apps in suggesties wilt zien, verleen dan toegang tot gebruiksstatistieken.</string>
     <string name="usage_permission_title">Toegang tot gebruiksstatistieken verlenen</string>
 
-    
     <!-- ============================================================================
          App Shortcuts
          ============================================================================ -->
-
     <string name="error_shortcut_activity_not_exported">Gevonden activiteit is niet geëxporteerd.</string>
     <string name="error_shortcut_creation_failed">Aanmaken van snelkoppeling mislukt</string>
     <string name="error_shortcut_disabled">Snelkoppeling is uitgeschakeld.</string>
@@ -478,11 +462,9 @@
     <string name="shortcut_song_search_label">Nummer zoeken</string>
     <string name="shortcut_watch_later_label">Later bekijken</string>
 
-    
     <!-- ============================================================================
          Contacts &amp; Calls
          ============================================================================ -->
-
     <string name="contact_method_call_label">Bellen</string>
     <string name="contact_method_email_label">E-mail</string>
     <string name="contact_method_fallback_label">Overig</string>
@@ -506,11 +488,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Videogesprek</string>
     <string name="contacts_action_button_voice_call">Spraakoproep</string>
-    <string name="contacts_action_call">Contact bellen</string>
     <string name="contacts_action_hint_message">Tip: Houd een actie ingedrukt om deze voor individuele contacten aan te passen.</string>
     <string name="contacts_action_next_number">Volgend telefoonnummer</string>
     <string name="contacts_action_previous_number">Vorig telefoonnummer</string>
-    <string name="contacts_action_sms">Bericht sturen naar contact</string>
     <string name="contacts_no_methods_available">Geen contactmethoden beschikbaar</string>
     <string name="contacts_refreshed_successfully">Contacten succesvol vernieuwd</string>
     <string name="contacts_section_permission_subtitle">Contactmachtiging is vereist om contacten te doorzoeken</string>
@@ -548,11 +528,9 @@
     <string name="settings_messaging_card_title">Standaard berichten-app</string>
     <string name="settings_messaging_option_messages">Berichten</string>
 
-    
     <!-- ============================================================================
          Files &amp; Folders
          ============================================================================ -->
-
     <string name="excluded_item_type_file_extension">Bestandsextensie</string>
     <string name="excluded_item_type_folder">Map</string>
     <string name="file_extension_label">.%s-bestanden</string>
@@ -565,7 +543,6 @@
         <item quantity="other">%d items</item>
     </plurals>
     <string name="file_path_sd_card">SD-kaart</string>
-    <string name="file_info_size">Grootte</string>
     <string name="file_info_type">Type</string>
     <string name="file_type_apks">APK\'s</string>
     <string name="file_type_audio">Audio</string>
@@ -593,11 +570,9 @@
     <string name="settings_refresh_files_title">Bestanden vernieuwen</string>
     <string name="settings_system_files_toggle">Systeembestanden</string>
 
-    
     <!-- ============================================================================
          Calendar
          ============================================================================ -->
-
     <string name="calendar_create_event_name_hint">Afspraaknaam</string>
     <string name="calendar_create_event_select_date">Datum selecteren</string>
     <string name="calendar_relative_ago_format">%1$s geleden</string>
@@ -659,11 +634,9 @@
     <string name="settings_calendar_options_title">Opties</string>
     <string name="settings_calendar_view_all_events_desc">Alle afspraken bekijken</string>
 
-    
     <!-- ============================================================================
          Notes
          ============================================================================ -->
-
     <string name="app_settings_search_create_note_desc">Een nieuwe notitie starten in de editor</string>
     <string name="app_settings_search_create_note_title">Notitie maken</string>
     <string name="app_settings_search_create_notification_note_title">Meldingsnotitie maken</string>
@@ -685,11 +658,9 @@
     <string name="notes_untitled">Naamloos</string>
     <string name="settings_notes_view_all_desc">Alle notities bekijken</string>
 
-    
     <!-- ============================================================================
          Device Settings Shortcuts
          ============================================================================ -->
-
     <string name="device_settings_category_apps_permissions">Apps &amp; machtigingen</string>
     <string name="device_settings_category_battery_performance">Batterij &amp; prestaties</string>
     <string name="device_settings_category_developer_advanced">Ontwikkelaar &amp; geavanceerd</string>
@@ -739,11 +710,9 @@
     <string name="settings_shortcut_wifi">Wifi</string>
     <string name="settings_unable_to_open_settings">Kan instellingen niet openen</string>
 
-    
     <!-- ============================================================================
          App Settings Search
          ============================================================================ -->
-
     <string name="settings_all_quick_search_features">Functielijst</string>
     <string name="settings_all_quick_search_features_desc">Bekijk de volledige lijst met functies en mogelijkheden</string>
     <string name="settings_more_apps_from_developer_title">Meer apps van de ontwikkelaar</string>
@@ -759,11 +728,9 @@
     <string name="settings_search_dynamic_description_template">%1$s-instellingen beheren</string>
     <string name="settings_view_all_desc">Alle instellingen bekijken</string>
 
-    
     <!-- ============================================================================
          Settings - Main Navigation &amp; Appearance
          ============================================================================ -->
-
     <string name="customize_search_engines">Zoekmachines aanpassen</string>
     <string name="search_engine_open_alternate_action">In plaats daarvan openen in app of in-app browser</string>
     <string name="settings_app_theme_aurora">Aurora</string>
@@ -857,7 +824,6 @@
     <string name="settings_edge_gesture_activation_tap">Tikken</string>
     <string name="settings_edge_gesture_activation_slide">Schuiven</string>
     <string name="settings_edge_gesture_position">Positie</string>
-    <string name="settings_edge_gesture_size">Grootte</string>
     <string name="settings_edge_gesture_width">Breedte</string>
     <string name="settings_edge_gesture_visibility">Zichtbaarheid</string>
     <string name="settings_floating_button_title">Zwevende knop</string>
@@ -1020,7 +986,6 @@
     <string name="settings_use_system_font_desc">Het lettertype van je apparaat volgen</string>
     <string name="settings_use_system_font_title">Systeemlettertype gebruiken</string>
     <string name="settings_accent_color_from_wallpaper">Achtergrond</string>
-    <string name="settings_accent_color_picker_title">Accentkleur</string>
     <string name="settings_accent_color_wallpaper_required_toast">Stel eerst een achtergrond in</string>
     <string name="settings_accent_color_default_theme_required_toast">Schakel eerst over naar het thema Standaard</string>
     <string name="settings_wallpaper_accent_desc">Leid accentkleur af van de achtergrond of kies een aangepaste kleur</string>
@@ -1029,11 +994,9 @@
     <string name="settings_wallpaper_card_title">Achtergrond startscherm</string>
     <string name="settings_wallpaper_transparency_label">Transparantie</string>
 
-    
     <!-- ============================================================================
          Settings - Search Engines &amp; AI Provider
          ============================================================================ -->
-
     <string name="error_open_email">Geen e-mailapp gevonden om e-mail te verzenden.</string>
     <string name="settings_add_alias">Alias instellen</string>
     <string name="settings_add_custom_provider_desc">Voeg een OpenAI-compatibele provider toe.</string>
@@ -1067,7 +1030,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_direct_search_personal_context">Persoonlijke context</string>
     <string name="settings_direct_search_personal_context_hint">Voeg context toe die de AI moet gebruiken bij het genereren van antwoorden.</string>
     <string name="settings_direct_search_personal_context_unsupported">Persoonlijke context is niet beschikbaar voor dit model.</string>
-    <string name="settings_direct_search_setup_nav_desc">Voeg een API-sleutel toe om AI-gestuurd zoeken in te schakelen</string>
     <string name="settings_direct_search_setup_nav_title">AI-zoekopdracht</string>
     <string name="settings_ai_search_setup_title">AI-zoeken instellen</string>
     <string name="settings_ai_search_setup_desc">Voeg een API-sleutel toe voor AI-antwoorden zonder de app te verlaten</string>
@@ -1076,6 +1038,14 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_config_desc">Configureer je AI-provider voor AI-gestuurd zoeken en tools</string>
     <string name="settings_gemini_api_desc">AI-provider configureren</string>
     <string name="settings_gemini_api_key_paste_hint">Tik om de sleutel te plakken</string>
+    <string name="settings_tavily_mode_always">Altijd</string>
+    <string name="settings_tavily_mode_when_unsupported">Als terugval</string>
+    <string name="settings_tavily_mode_always_desc">Wordt bij elk model gebruikt voor zoeken op het web.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">Wordt alleen gebruikt als het gekozen model niet op het web kan zoeken.</string>
+    <string name="settings_web_search_providers_desc">Stel een zoekprovider in om AI-modellen toegang tot internet te geven</string>
+    <string name="settings_web_search_provider_in_use">Gebruiken voor webzoeken</string>
+    <string name="settings_web_search_mode_title">Wanneer zoeken</string>
+    <string name="web_search_failed_toast">Zoeken op het web mislukt. Antwoord zonder webresultaten.</string>
     <string name="settings_gemini_api_key_reset">Sleutel resetten</string>
     <string name="settings_gemini_api_key_saving">Opslaan…</string>
     <string name="settings_model_picker_search_hint">Modellen zoeken</string>
@@ -1104,11 +1074,9 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_search_engines_more_search_engines">Meer zoekmachines</string>
     <string name="settings_search_engines_default_hint">Als er geen resultaten zijn, zoek je met Enter via de bovenste zoekmachine in deze lijst.</string>
 
-    
     <!-- ============================================================================
          Settings - Backup, Feedback &amp; About
          ============================================================================ -->
-
     <string name="release_notes_previous_versions">Vorige versies</string>
     <string name="release_notes_previous_versions_unavailable">Kan vorige versies niet laden</string>
     <string name="release_notes_action_got_it">Begrepen</string>
@@ -1125,7 +1093,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_backup_export_title">Instellingen exporteren</string>
     <string name="settings_backup_export_desc">Sla je instellingen op in een back-upbestand</string>
     <string name="settings_backup_export_failed">Kan instellingen niet exporteren.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Vastgemaakte items</string>
     <string name="settings_backup_export_option_api_keys">API-sleutels</string>
     <string name="settings_backup_export_selection_title">Gegevens exporteren</string>
     <string name="auto_backup_schedule_title">Automatische back-up plannen</string>
@@ -1158,11 +1125,9 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_open_source_licenses_tap_to_view">Tik om de licentietekst te bekijken</string>
     <string name="settings_open_source_licenses_title">Open source-licenties</string>
 
-    
     <!-- ============================================================================
          Tools - Calculator, Converter, Time &amp; Dictionary
          ============================================================================ -->
-
     <string name="calculator_enter_math_expression_hint">Voer een wiskundige berekening in</string>
     <string name="calculator_invalid_or_unsupported_expression">Ongeldige of niet-ondersteunde berekening</string>
     <string name="calculator_copy_result">Kopiëren</string>
@@ -1231,11 +1196,9 @@ www.google.com/search?q={{query}}</string>
     <string name="world_clock_toggle_desc">Voorbeeld: Time in Tokyo</string>
     <string name="world_clock_toggle_title">Wereldklok</string>
 
-    
     <!-- ============================================================================
          Widgets &amp; Shortcuts
          ============================================================================ -->
-
     <string name="home_screen_widget_error">Kan de widget niet aanvragen. Probeer het opnieuw.</string>
     <string name="home_screen_widget_not_supported">Direct vastmaken van widgets wordt niet ondersteund op deze Android-versie. Voeg deze toe via de widgetlijst van je startscherm.</string>
     <string name="quick_settings_tile_added">Quick Search-tegel toegevoegd</string>
@@ -1318,7 +1281,6 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_mic_action_digital_assistant_current">%1$s is momenteel ingesteld als je digitale assistent, tik hier om dit te wijzigen.</string>
     <string name="widget_mic_action_digital_assistant_none">Er is geen digitale assistent ingesteld, tik hier om er een in te stellen.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">tik hier</string>
-    <string name="widget_mic_icon">Microfoon-icoon</string>
     <string name="widget_search_icon">Zoek-icoon</string>
     <string name="widget_settings_title">Zoekwidget</string>
     <string name="widget_slider_border">Randdikte</string>
@@ -1364,11 +1326,9 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_reorder_stack_info">Sleep om te herschikken. De bovenste widget wordt als eerste getoond.</string>
     <string name="widget_stack_page_indicator">Pagina %1$d van %2$d</string>
 
-    
     <!-- ============================================================================
          Permissions &amp; Onboarding
          ============================================================================ -->
-
     <string name="permissions_calendar_desc">Vereist om je agenda-afspraken te doorzoeken.</string>
     <string name="permissions_calling_desc">Vereist om je contacten direct te bellen zonder de kiezer te openen.</string>
     <string name="settings_notifications_permission_title">Meldingen sturen</string>
@@ -1384,11 +1344,6 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_granted">Verleend</string>
     <string name="permissions_reminder_dialog_message">Als je later van gedachten verandert over de machtiging %1$s, kun je deze verlenen via de app-instellingen.</string>
     <string name="permissions_reminder_dialog_title">Machtigingen niet verleend</string>
-    <string name="permissions_screen_subtitle">Alle machtigingen zijn optioneel. Ze ontgrendelen alleen extra functies en je gegevens blijven op je apparaat.</string>
-    <string name="permissions_open_source_title">Open source</string>
-    <string name="permissions_open_source_desc">Bekijk precies hoe deze machtigingen worden gebruikt.</string>
-    <string name="permissions_open_source_action">Tik om de code te bekijken.</string>
-    <string name="permissions_screen_optional_emphasis">optioneel</string>
     <string name="permissions_trust_optional">Elke machtiging is optioneel</string>
     <string name="permissions_trust_on_device">Je gegevens blijven op het apparaat</string>
     <string name="permissions_trust_open_source">Volledig open source</string>
@@ -1413,11 +1368,9 @@ www.google.com/search?q={{query}}</string>
     <string name="setup_import_title">Instellingen herstellen</string>
     <string name="setup_search_engines_subtitle">Schakel zoekmachines in die je nodig hebt en orden ze zoals je wilt.</string>
 
-    
     <!-- ============================================================================
          Search Engines
          ============================================================================ -->
-
     <string name="browser_brave_name">Brave Browser</string>
     <string name="browser_in_app_name">In-app browser</string>
     <string name="in_app_browser_open_in_browser">Openen in browser</string>
@@ -1437,11 +1390,9 @@ www.google.com/search?q={{query}}</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_on_engine">Zoeken op %1$s</string>
 
-    
     <!-- ============================================================================
          Miscellaneous
          ============================================================================ -->
-
     <string name="auto_close_overlay_toggle_desc">Sluit de app automatisch nadat een resultaat is geopend</string>
     <string name="auto_close_overlay_toggle_title">App automatisch sluiten</string>
     <string name="open_keyboard_button_toggle_title">Knop Toetsenbord openen</string>
@@ -1569,23 +1520,12 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="home_flashlight_on">Zaklamp staat aan</string>
     <string name="home_wifi_sign_in">Aanmelden bij wifinetwerk</string>
     <string name="home_turn_off">Uitzetten</string>
-    <string name="settings_tavily_mode_always">Altijd</string>
-    <string name="settings_tavily_mode_when_unsupported">Als terugval</string>
-    <string name="settings_tavily_mode_always_desc">Wordt bij elk model gebruikt voor zoeken op het web.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">Wordt alleen gebruikt als het gekozen model niet op het web kan zoeken.</string>
-    <string name="settings_web_search_providers_desc">Stel een zoekprovider in om AI-modellen toegang tot internet te geven</string>
-    <string name="settings_web_search_provider_in_use">Gebruiken voor webzoeken</string>
-    <string name="settings_web_search_mode_title">Wanneer zoeken</string>
-    <string name="web_search_failed_toast">Zoeken op het web mislukt. Antwoord zonder webresultaten.</string>
-    <string name="search_hint_reminders">Herinneringen zoeken…</string>
-    <string name="search_hint_bookmarks">Bladwijzers zoeken…</string>
-    <string name="search_section_reminders_toggle_desc">Zoeken in herinneringen in- of uitschakelen</string>
-    <string name="search_section_reminders_toggle_title">Herinneringen zoeken</string>
-    <string name="search_section_bookmarks_toggle_desc">Zoeken in bladwijzers in- of uitschakelen</string>
-    <string name="search_section_bookmarks_toggle_title">Bladwijzers zoeken</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Herinneringen</string>
     <string name="section_bookmarks">Bladwijzers</string>
-    <string name="reminders_notification_channel_name">Herinneringen</string>
     <string name="reminders_notification_channel_description">Meldingen voor herinneringen die je in Quick Search maakt</string>
     <string name="reminder_notification_action_done">Klaar</string>
     <string name="reminder_notification_action_snooze">Snoozen (30 min)</string>

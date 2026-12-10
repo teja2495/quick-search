@@ -1,13 +1,4 @@
 <resources>
-
-    <!-- Language: Indonesian -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -42,6 +33,8 @@
     <string name="search_hint_weather">Masukkan lokasi atau gunakan lokasi default Anda</string>
     <string name="search_hint_files">Cari File…</string>
     <string name="search_hint_notes">Cari Catatan…</string>
+    <string name="search_hint_reminders">Cari pengingat…</string>
+    <string name="search_hint_bookmarks">Cari bookmark…</string>
     <string name="search_hint_settings">Cari Pengaturan Perangkat…</string>
     <string name="search_hint_static">Cari Apa Saja</string>
     <string name="search_hint_world_clock">Masukkan tempat mana saja untuk melihat waktu setempat</string>
@@ -172,7 +165,6 @@
     <string name="notification_pinned_items_description">Kelola item yang disematkan di panel notifikasi Anda</string>
     <string name="notification_pinned_items_remove">Hapus %1$s dari notifikasi</string>
     <string name="notification_pinned_item_type_app">Aplikasi</string>
-    <string name="notification_pinned_item_type_app_shortcut">Pintasan aplikasi</string>
     <string name="notification_pinned_item_type_contact">Kontak</string>
     <string name="notification_pinned_item_type_file">File</string>
     <string name="notification_pinned_item_type_note">Catatan</string>
@@ -209,6 +201,7 @@
     <string name="common_most_used">Paling Sering Digunakan</string>
     <string name="common_nickname">Nama Panggilan</string>
     <string name="common_search">Cari</string>
+    <string name="common_size">Ukuran</string>
     <string name="common_theme_dark">Gelap</string>
     <string name="common_theme_device">Perangkat</string>
     <string name="common_theme_light">Terang</string>
@@ -242,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">Contoh: amazon.com, amazon.co.id, amazon.in, dll.</string>
     <string name="dialog_edit_amazon_domain_message">Perbarui domain Amazon untuk negara Anda.</string>
     <string name="dialog_edit_amazon_domain_title">Edit Domain Amazon</string>
-    <string name="dialog_gemini_model_picker_title">Pilih Model</string>
     <string name="ai_search_multi_model_action">Cari dengan Beberapa Model</string>
     <string name="ai_search_multi_model_search">Cari</string>
     <string name="dialog_nickname_message">Masukkan satu atau beberapa nama panggilan untuk "%1$s", dipisahkan dengan koma. Anda dapat mencarinya menggunakan salah satu di antaranya.</string>
@@ -329,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">Pencarian Pengaturan Perangkat</string>
     <string name="search_section_files_toggle_desc">Aktifkan atau nonaktifkan pencarian file</string>
     <string name="search_section_files_toggle_title">Pencarian File</string>
+    <string name="search_section_reminders_toggle_desc">Aktifkan atau nonaktifkan pencarian pengingat</string>
+    <string name="search_section_reminders_toggle_title">Pencarian Pengingat</string>
+    <string name="search_section_bookmarks_toggle_desc">Aktifkan atau nonaktifkan pencarian bookmark</string>
+    <string name="search_section_bookmarks_toggle_title">Pencarian Bookmark</string>
     <string name="search_section_notes_toggle_desc">Aktifkan atau nonaktifkan pencarian catatan</string>
     <string name="search_section_notes_toggle_title">Pencarian Catatan</string>
     <string name="section_app_settings">Pengaturan Aplikasi</string>
@@ -488,11 +484,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Panggilan Video</string>
     <string name="contacts_action_button_voice_call">Panggilan Suara</string>
-    <string name="contacts_action_call">Telepon kontak</string>
     <string name="contacts_action_hint_message">Tips: Tekan dan tahan tindakan apa pun di sini untuk menyesuaikannya bagi masing-masing kontak.</string>
     <string name="contacts_action_next_number">Nomor telepon berikutnya</string>
     <string name="contacts_action_previous_number">Nomor telepon sebelumnya</string>
-    <string name="contacts_action_sms">Kirim pesan ke kontak</string>
     <string name="contacts_no_methods_available">Tidak ada metode kontak yang tersedia</string>
     <string name="contacts_refreshed_successfully">Kontak berhasil diperbarui</string>
     <string name="contacts_section_permission_subtitle">Izin kontak diperlukan untuk melakukan pencarian kontak</string>
@@ -545,7 +539,6 @@
         <item quantity="other">%d item</item>
     </plurals>
     <string name="file_path_sd_card">Kartu SD</string>
-    <string name="file_info_size">Ukuran</string>
     <string name="file_info_type">Jenis</string>
     <string name="file_type_apks">APK</string>
     <string name="file_type_audio">Audio</string>
@@ -827,7 +820,6 @@
     <string name="settings_edge_gesture_activation_tap">Ketuk</string>
     <string name="settings_edge_gesture_activation_slide">Geser</string>
     <string name="settings_edge_gesture_position">Posisi</string>
-    <string name="settings_edge_gesture_size">Ukuran</string>
     <string name="settings_edge_gesture_width">Lebar</string>
     <string name="settings_edge_gesture_visibility">Visibilitas</string>
     <string name="settings_floating_button_title">Tombol Mengambang</string>
@@ -988,7 +980,6 @@
     <string name="settings_use_system_font_desc">Gunakan gaya font perangkat Anda</string>
     <string name="settings_use_system_font_title">Gunakan Font Sistem</string>
     <string name="settings_accent_color_from_wallpaper">Wallpaper</string>
-    <string name="settings_accent_color_picker_title">Warna Aksen</string>
     <string name="settings_accent_color_wallpaper_required_toast">Atur latar belakang wallpaper terlebih dahulu</string>
     <string name="settings_accent_color_default_theme_required_toast">Beralih ke tema Default terlebih dahulu</string>
     <string name="settings_wallpaper_accent_desc">Ambil warna aksen dari wallpaper atau pilih warna kustom</string>
@@ -1030,7 +1021,6 @@
     <string name="settings_direct_search_personal_context">Konteks Pribadi</string>
     <string name="settings_direct_search_personal_context_hint">Tambahkan konteks apa pun yang ingin digunakan AI saat menghasilkan jawaban.</string>
     <string name="settings_direct_search_personal_context_unsupported">Konteks pribadi tidak tersedia untuk model ini.</string>
-    <string name="settings_direct_search_setup_nav_desc">Tambahkan kunci API untuk mengaktifkan pencarian bertenaga AI</string>
     <string name="settings_direct_search_setup_nav_title">Pencarian AI</string>
     <string name="settings_ai_search_setup_title">Siapkan Pencarian AI</string>
     <string name="settings_ai_search_setup_desc">Tambahkan kunci API untuk mendapatkan jawaban AI tanpa keluar dari aplikasi</string>
@@ -1039,6 +1029,14 @@
     <string name="settings_gemini_api_config_desc">Konfigurasikan penyedia AI Anda untuk pencarian dan alat bertenaga AI</string>
     <string name="settings_gemini_api_desc">Konfigurasi penyedia AI</string>
     <string name="settings_gemini_api_key_paste_hint">Ketuk untuk menempelkan kunci</string>
+    <string name="settings_tavily_mode_always">Selalu</string>
+    <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
+    <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">Hanya digunakan jika model yang dipilih tidak dapat menelusuri web.</string>
+    <string name="settings_web_search_providers_desc">Siapkan penyedia penelusuran agar model AI dapat mengakses internet</string>
+    <string name="settings_web_search_provider_in_use">Gunakan untuk penelusuran web</string>
+    <string name="settings_web_search_mode_title">Kapan menelusuri</string>
+    <string name="web_search_failed_toast">Penelusuran web gagal. Menjawab tanpa hasil web.</string>
     <string name="settings_gemini_api_key_reset">Reset Kunci</string>
     <string name="settings_gemini_api_key_saving">Menyimpan...</string>
     <string name="settings_model_picker_search_hint">Cari model</string>
@@ -1086,7 +1084,6 @@
     <string name="settings_backup_export_title">Ekspor Pengaturan</string>
     <string name="settings_backup_export_desc">Simpan pengaturan Anda ke file cadangan</string>
     <string name="settings_backup_export_failed">Tidak dapat mengekspor pengaturan.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Item yang disematkan</string>
     <string name="settings_backup_export_option_api_keys">Kunci API</string>
     <string name="settings_backup_export_selection_title">Ekspor Data</string>
     <string name="auto_backup_schedule_title">Jadwalkan Pencadangan Otomatis</string>
@@ -1274,7 +1271,6 @@
     <string name="widget_mic_action_digital_assistant_current">%1$s saat ini ditetapkan sebagai asisten digital Anda, ketuk di sini untuk mengubahnya.</string>
     <string name="widget_mic_action_digital_assistant_none">Belum ada asisten digital, ketuk di sini untuk menetapkannya.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">ketuk di sini</string>
-    <string name="widget_mic_icon">Ikon Mikrofon</string>
     <string name="widget_search_icon">Ikon Pencarian</string>
     <string name="widget_settings_title">Widget Pencarian</string>
     <string name="widget_slider_border">Ketebalan Bingkai</string>
@@ -1338,11 +1334,6 @@
     <string name="permissions_granted">Diberikan</string>
     <string name="permissions_reminder_dialog_message">Jika nanti Anda berubah pikiran mengenai izin %1$s, Anda dapat memberikannya di pengaturan aplikasi.</string>
     <string name="permissions_reminder_dialog_title">Izin Tidak Diberikan</string>
-    <string name="permissions_screen_subtitle">Semua izin bersifat opsional. Izin hanya membuka fitur tambahan dan data Anda tetap di perangkat Anda.</string>
-    <string name="permissions_open_source_title">Sumber terbuka</string>
-    <string name="permissions_open_source_desc">Lihat persis bagaimana izin ini digunakan.</string>
-    <string name="permissions_open_source_action">Ketuk untuk melihat kode.</string>
-    <string name="permissions_screen_optional_emphasis">opsional</string>
     <string name="permissions_trust_optional">Setiap izin bersifat opsional</string>
     <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
@@ -1508,23 +1499,12 @@
     <string name="home_flashlight_on">Senter menyala</string>
     <string name="home_wifi_sign_in">Masuk ke jaringan Wi-Fi</string>
     <string name="home_turn_off">Nonaktifkan</string>
-    <string name="settings_tavily_mode_always">Selalu</string>
-    <string name="settings_tavily_mode_when_unsupported">Sebagai cadangan</string>
-    <string name="settings_tavily_mode_always_desc">Digunakan untuk penelusuran web dengan semua model.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">Hanya digunakan jika model yang dipilih tidak dapat menelusuri web.</string>
-    <string name="settings_web_search_providers_desc">Siapkan penyedia penelusuran agar model AI dapat mengakses internet</string>
-    <string name="settings_web_search_provider_in_use">Gunakan untuk penelusuran web</string>
-    <string name="settings_web_search_mode_title">Kapan menelusuri</string>
-    <string name="web_search_failed_toast">Penelusuran web gagal. Menjawab tanpa hasil web.</string>
-    <string name="search_hint_reminders">Cari pengingat…</string>
-    <string name="search_hint_bookmarks">Cari bookmark…</string>
-    <string name="search_section_reminders_toggle_desc">Aktifkan atau nonaktifkan pencarian pengingat</string>
-    <string name="search_section_reminders_toggle_title">Pencarian Pengingat</string>
-    <string name="search_section_bookmarks_toggle_desc">Aktifkan atau nonaktifkan pencarian bookmark</string>
-    <string name="search_section_bookmarks_toggle_title">Pencarian Bookmark</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Pengingat</string>
     <string name="section_bookmarks">Bookmark</string>
-    <string name="reminders_notification_channel_name">Pengingat</string>
     <string name="reminders_notification_channel_description">Notifikasi untuk pengingat yang Anda buat di Quick Search</string>
     <string name="reminder_notification_action_done">Selesai</string>
     <string name="reminder_notification_action_snooze">Tunda (30 mnt)</string>

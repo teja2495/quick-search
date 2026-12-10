@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Simplified Chinese -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">输入地点或使用默认地点</string>
     <string name="search_hint_files">搜索文件…</string>
     <string name="search_hint_notes">搜索笔记…</string>
+    <string name="search_hint_reminders">搜索提醒…</string>
+    <string name="search_hint_bookmarks">搜索书签…</string>
     <string name="search_hint_settings">搜索设备设置…</string>
     <string name="search_hint_static">搜索任何内容</string>
     <string name="search_hint_world_clock">输入任意地点以获取其当地时间</string>
@@ -87,6 +79,8 @@
     <string name="app_lock_unavailable">打开 Quick Search 以解锁此应用</string>
     <string name="app_lock_requires_screen_lock">请在设备上设置屏幕锁定以使用应用锁</string>
     <string name="action_change_icon">更改图标</string>
+    <string name="icon_picker_no_icon_packs">未安装可用于更改应用图标的图标包。</string>
+    <string name="icon_picker_download_icon_packs">下载</string>
     <string name="icon_picker_search">搜索图标</string>
     <string name="icon_picker_title">更改“%1$s”的图标</string>
     <string name="action_change_wallpaper">更改壁纸</string>
@@ -153,7 +147,7 @@
     <string name="settings_gesture_lock_screen_requires_accessibility">需要无障碍权限</string>
     <string name="accessibility_lock_screen_service_description">允许 Quick Search 通过主屏幕上的双击手势锁定屏幕、响应刘海点按、在任何应用中通过边缘滑动或悬浮按钮打开，并为在 Quick Search 之外打开的应用显示 SpeedBump 或要求解锁。它只检查当前打开的是哪个应用，不会读取屏幕内容。</string>
     <string name="accessibility_service_stopped_hint">Android 已停止 Quick Search 的无障碍服务。请在无障碍设置中将其关闭后重新开启。</string>
-<string name="accessibility_permission_disclaimer_title">无障碍权限免责声明</string>
+    <string name="accessibility_permission_disclaimer_title">无障碍权限免责声明</string>
     <string name="accessibility_lock_screen_disclosure_message">Quick Search 使用无障碍功能来：\n\n• 启用双击锁屏手势。\n• 使用边缘滑动手势打开 Quick Search。\n• 使用悬浮按钮打开 Quick Search。\n• 点按刘海时执行操作。\n• 在 Quick Search 之外打开已启用 SpeedBump 或应用锁的应用时，显示 SpeedBump 或要求解锁。为此，它只检查当前打开的是哪个应用。\n\n它不会读取、收集、存储或分享您的屏幕内容或其他个人数据。</string>
     <string name="settings_gesture_none">无</string>
     <string name="settings_gesture_custom">自定义 (应用、文件等)</string>
@@ -171,7 +165,6 @@
     <string name="notification_pinned_items_description">管理通知面板中显示的已固定项目</string>
     <string name="notification_pinned_items_remove">从通知中移除 %1$s</string>
     <string name="notification_pinned_item_type_app">应用</string>
-    <string name="notification_pinned_item_type_app_shortcut">应用快捷方式</string>
     <string name="notification_pinned_item_type_contact">联系人</string>
     <string name="notification_pinned_item_type_file">文件</string>
     <string name="notification_pinned_item_type_note">笔记</string>
@@ -208,6 +201,7 @@
     <string name="common_most_used">最常使用</string>
     <string name="common_nickname">昵称</string>
     <string name="common_search">搜索</string>
+    <string name="common_size">大小</string>
     <string name="common_theme_dark">深色</string>
     <string name="common_theme_device">设备默认</string>
     <string name="common_theme_light">浅色</string>
@@ -241,7 +235,6 @@
     <string name="dialog_edit_amazon_domain_hint">例如：amazon.com、amazon.in、amazon.ca 等。</string>
     <string name="dialog_edit_amazon_domain_message">更新适用于您所在国家的 Amazon 域名。</string>
     <string name="dialog_edit_amazon_domain_title">编辑 Amazon 域名</string>
-    <string name="dialog_gemini_model_picker_title">选择模型</string>
     <string name="ai_search_multi_model_action">使用多个模型搜索</string>
     <string name="ai_search_multi_model_search">搜索</string>
     <string name="dialog_nickname_message">为“%1$s”输入一个或多个昵称，用逗号分隔。此后您可以使用其中任意一个昵称来搜索它。</string>
@@ -328,6 +321,10 @@
     <string name="search_section_device_settings_toggle_title">设备设置搜索</string>
     <string name="search_section_files_toggle_desc">开启或关闭文件搜索</string>
     <string name="search_section_files_toggle_title">文件搜索</string>
+    <string name="search_section_reminders_toggle_desc">开启或关闭提醒搜索</string>
+    <string name="search_section_reminders_toggle_title">提醒搜索</string>
+    <string name="search_section_bookmarks_toggle_desc">开启或关闭书签搜索</string>
+    <string name="search_section_bookmarks_toggle_title">书签搜索</string>
     <string name="search_section_notes_toggle_desc">开启或关闭笔记搜索</string>
     <string name="search_section_notes_toggle_title">笔记搜索</string>
     <string name="section_app_settings">应用设置</string>
@@ -486,11 +483,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">视频通话</string>
     <string name="contacts_action_button_voice_call">语音通话</string>
-    <string name="contacts_action_call">呼叫联系人</string>
     <string name="contacts_action_hint_message">提示：长按此处的任意操作可以为单独的联系人进行个性化定制。</string>
     <string name="contacts_action_next_number">下一个电话号码</string>
     <string name="contacts_action_previous_number">上一个电话号码</string>
-    <string name="contacts_action_sms">给联系人发短信</string>
     <string name="contacts_no_methods_available">没有可用的联系方式</string>
     <string name="contacts_refreshed_successfully">联系人数据刷新成功</string>
     <string name="contacts_section_permission_subtitle">需要通讯录权限才能执行联系人搜索</string>
@@ -522,6 +517,8 @@
     <string name="settings_contact_buttons_fallback_note">如果联系人无法使用所选操作，第一个按钮将改为拨打电话，第二个按钮将改为发送短信。</string>
     <string name="settings_direct_dial_desc">直接拨打电话，无需先打开拨号盘。</string>
     <string name="settings_direct_dial_title">直接拨号</string>
+    <string name="settings_number_search_title">号码搜索</string>
+    <string name="settings_number_search_desc">使用电话号码搜索联系人。</string>
     <string name="settings_messaging_app_not_installed">您的设备上未安装 %s</string>
     <string name="settings_messaging_card_title">默认短信应用</string>
     <string name="settings_messaging_option_messages">信息</string>
@@ -540,7 +537,6 @@
         <item quantity="other">%d 个项目</item>
     </plurals>
     <string name="file_path_sd_card">SD 卡</string>
-    <string name="file_info_size">大小</string>
     <string name="file_info_type">类型</string>
     <string name="file_type_apks">APK 文件</string>
     <string name="file_type_audio">音频</string>
@@ -704,6 +700,7 @@
          ============================================================================ -->
     <string name="settings_all_quick_search_features">功能列表</string>
     <string name="settings_all_quick_search_features_desc">查看完整的功能与能力清单</string>
+    <string name="settings_more_apps_from_developer_title">开发者的更多应用</string>
     <string name="settings_app_settings_desc">搜索 Quick Search 本身的设置选项</string>
     <string name="settings_features_load_failed">无法加载功能说明文档。</string>
     <string name="settings_features_export">下载并分享功能列表</string>
@@ -812,7 +809,6 @@
     <string name="settings_edge_gesture_activation_tap">点按</string>
     <string name="settings_edge_gesture_activation_slide">滑动</string>
     <string name="settings_edge_gesture_position">位置</string>
-    <string name="settings_edge_gesture_size">大小</string>
     <string name="settings_edge_gesture_width">宽度</string>
     <string name="settings_edge_gesture_visibility">可见度</string>
     <string name="settings_floating_button_title">悬浮按钮</string>
@@ -973,7 +969,6 @@
     <string name="settings_use_system_font_desc">匹配并跟随您设备的系统字体样式</string>
     <string name="settings_use_system_font_title">使用系统字体</string>
     <string name="settings_accent_color_from_wallpaper">壁纸</string>
-    <string name="settings_accent_color_picker_title">强调色</string>
     <string name="settings_accent_color_wallpaper_required_toast">请先设置壁纸背景</string>
     <string name="settings_accent_color_default_theme_required_toast">请先切换到默认主题</string>
     <string name="settings_wallpaper_accent_desc">从壁纸提取强调色或选择自定义颜色</string>
@@ -1015,7 +1010,6 @@
     <string name="settings_direct_search_personal_context">个人背景信息</string>
     <string name="settings_direct_search_personal_context_hint">添加您希望 AI 在生成回答时参考的背景信息。</string>
     <string name="settings_direct_search_personal_context_unsupported">该模型不支持个人背景信息功能。</string>
-    <string name="settings_direct_search_setup_nav_desc">添加 API 密钥以解锁开启 AI 搜索</string>
     <string name="settings_direct_search_setup_nav_title">AI 搜索</string>
     <string name="settings_ai_search_setup_title">设置 AI 搜索</string>
     <string name="settings_ai_search_setup_desc">添加 API 密钥，无需离开应用即可获取 AI 回答</string>
@@ -1024,6 +1018,14 @@
     <string name="settings_gemini_api_config_desc">配置您的 AI 提供商来支持 AI 搜索和专属工具</string>
     <string name="settings_gemini_api_desc">配置 AI 提供商</string>
     <string name="settings_gemini_api_key_paste_hint">点击此处粘贴密钥</string>
+    <string name="settings_tavily_mode_always">始终</string>
+    <string name="settings_tavily_mode_when_unsupported">作为备用</string>
+    <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
+    <string name="settings_web_search_providers_desc">设置搜索服务商，让 AI 模型能够访问互联网</string>
+    <string name="settings_web_search_provider_in_use">用于网页搜索</string>
+    <string name="settings_web_search_mode_title">何时搜索</string>
+    <string name="web_search_failed_toast">网页搜索失败。将在没有网页结果的情况下回答。</string>
     <string name="settings_gemini_api_key_reset">重置密钥</string>
     <string name="settings_gemini_api_key_saving">正在保存...</string>
     <string name="settings_model_picker_search_hint">搜索模型</string>
@@ -1071,7 +1073,6 @@
     <string name="settings_backup_export_title">导出配置设置</string>
     <string name="settings_backup_export_desc">将您的配置设置保存到备份文件</string>
     <string name="settings_backup_export_failed">无法导出设置。</string>
-    <string name="settings_backup_export_option_pinned_items_title">固定的项目</string>
     <string name="settings_backup_export_option_api_keys">API 密钥</string>
     <string name="settings_backup_export_selection_title">导出数据</string>
     <string name="auto_backup_schedule_title">定时自动备份</string>
@@ -1200,6 +1201,8 @@
     <string name="color_picker_decrease_brightness">降低亮度</string>
     <string name="widget_border_color">边框颜色</string>
     <string name="widget_custom_button_add_desc">添加自定义按钮</string>
+    <string name="widget_custom_button_change_colour">更改颜色</string>
+    <string name="widget_custom_button_choose_colour">选择文件夹颜色</string>
     <string name="widget_custom_buttons_dialog_hint">搜索应用、应用快捷方式、联系人、文件、文件夹、笔记及设备系统设置。</string>
     <string name="widget_custom_buttons_dialog_title">选择关联操作</string>
     <string name="widget_custom_buttons_no_results">未找到匹配项结果。</string>
@@ -1257,7 +1260,6 @@
     <string name="widget_mic_action_digital_assistant_current">%1$s 当前已设为你的数字助理，点按此处即可更改。</string>
     <string name="widget_mic_action_digital_assistant_none">尚未设置数字助理，点按此处即可设置。</string>
     <string name="widget_mic_action_digital_assistant_tap_here">点按此处</string>
-    <string name="widget_mic_icon">麦克风图标</string>
     <string name="widget_search_icon">搜索图标</string>
     <string name="widget_settings_title">搜索小部件样式</string>
     <string name="widget_slider_border">边框粗细</string>
@@ -1321,11 +1323,6 @@
     <string name="permissions_granted">已授予</string>
     <string name="permissions_reminder_dialog_message">若您后续改变了关于 %1$s 权限的想法，可以随时前往应用系统设置页面内重新授予该项权限。</string>
     <string name="permissions_reminder_dialog_title">权限未授予</string>
-    <string name="permissions_screen_subtitle">所有权限均为可选。它们仅用于解锁额外功能，您的数据会保留在您的设备上。</string>
-    <string name="permissions_open_source_title">开源</string>
-    <string name="permissions_open_source_desc">查看这些权限的具体使用方式。</string>
-    <string name="permissions_open_source_action">点按查看代码。</string>
-    <string name="permissions_screen_optional_emphasis">可选</string>
     <string name="permissions_trust_optional">所有权限均为可选</string>
     <string name="permissions_trust_on_device">您的数据只保留在设备上</string>
     <string name="permissions_trust_open_source">完全开源</string>
@@ -1367,6 +1364,8 @@
     <string name="search_engine_google_drive">Google Drive</string>
     <string name="search_engine_google_maps">Google Maps</string>
     <string name="search_engine_google_photos">Google Photos</string>
+    <string name="search_engine_google_translate">谷歌翻译</string>
+    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="search_engine_wikipedia">维基百科 (Wikipedia)</string>
     <string name="search_on_engine">在 %1$s 上搜索</string>
 
@@ -1414,13 +1413,6 @@
     <string name="settings_triggers_desc">查看并管理您设置的触发词</string>
     <string name="settings_triggers_empty">您当前未绑定设置过任何触发词。</string>
     <string name="settings_triggers_title">别名触发词</string>
-
-    <string name="settings_number_search_title">号码搜索</string>
-    <string name="settings_number_search_desc">使用电话号码搜索联系人。</string>
-    <string name="widget_custom_button_change_colour">更改颜色</string>
-    <string name="widget_custom_button_choose_colour">选择文件夹颜色</string>
-    <string name="search_engine_google_translate">谷歌翻译</string>
-    <string name="search_engine_kagi_assistant">Kagi Assistant</string>
     <string name="tasker_integration_title">Tasker 操作</string>
     <string name="tasker_integration_description">使用广播 Intent 创建 Tasker 操作。</string>
     <string name="tasker_add_intent_title">添加 Tasker 广播 Intent</string>
@@ -1434,9 +1426,6 @@
     <string name="tasker_intent_action">Tasker Intent (%1$s)</string>
     <string name="tasker_not_installed">未安装 Tasker</string>
     <string name="tasker_broadcast_failed">无法发送 Tasker 广播</string>
-    <string name="settings_more_apps_from_developer_title">开发者的更多应用</string>
-    <string name="icon_picker_no_icon_packs">未安装可用于更改应用图标的图标包。</string>
-    <string name="icon_picker_download_icon_packs">下载</string>
     <string name="app_menu_usage_today">今天已使用 %1$s · 已打开 %2$s</string>
     <string name="app_menu_version">版本 %1$s</string>
     <string name="app_menu_details_hint">向左滑动查看应用的更多信息</string>
@@ -1499,23 +1488,12 @@
     <string name="home_flashlight_on">手电筒已开启</string>
     <string name="home_wifi_sign_in">登录 WLAN 网络</string>
     <string name="home_turn_off">关闭</string>
-    <string name="settings_tavily_mode_always">始终</string>
-    <string name="settings_tavily_mode_when_unsupported">作为备用</string>
-    <string name="settings_tavily_mode_always_desc">所有模型都使用它进行网页搜索。</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">仅在所选模型无法进行网页搜索时使用。</string>
-    <string name="settings_web_search_providers_desc">设置搜索服务商，让 AI 模型能够访问互联网</string>
-    <string name="settings_web_search_provider_in_use">用于网页搜索</string>
-    <string name="settings_web_search_mode_title">何时搜索</string>
-    <string name="web_search_failed_toast">网页搜索失败。将在没有网页结果的情况下回答。</string>
-    <string name="search_hint_reminders">搜索提醒…</string>
-    <string name="search_hint_bookmarks">搜索书签…</string>
-    <string name="search_section_reminders_toggle_desc">开启或关闭提醒搜索</string>
-    <string name="search_section_reminders_toggle_title">提醒搜索</string>
-    <string name="search_section_bookmarks_toggle_desc">开启或关闭书签搜索</string>
-    <string name="search_section_bookmarks_toggle_title">书签搜索</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">提醒</string>
     <string name="section_bookmarks">书签</string>
-    <string name="reminders_notification_channel_name">提醒</string>
     <string name="reminders_notification_channel_description">你在 Quick Search 中创建的提醒的通知</string>
     <string name="reminder_notification_action_done">完成</string>
     <string name="reminder_notification_action_snooze">稍后提醒（30 分钟）</string>

@@ -131,7 +131,7 @@ fun ScheduleAutoBackupTile(
         if (state == null) {
             stringResource(R.string.widget_icon_off)
         } else {
-            stringResource(R.string.auto_backup_summary, stringResource(state.frequency.labelRes), state.folderPath())
+            stringResource(R.string.common_dot_separated, stringResource(state.frequency.labelRes), state.folderPath())
         }
     SegmentedGroup {
         SegmentedTile(index = 0, count = 1, onClick = onClick) {

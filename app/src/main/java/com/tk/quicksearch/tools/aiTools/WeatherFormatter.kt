@@ -105,7 +105,7 @@ internal class WeatherFormatter(
                             PrecipitationKind.STORM -> R.string.weather_condition_thunderstorm
                         },
                     )
-                alert.chancePercent?.let { context.getString(R.string.weather_alert_chance, label, percent(it)) }
+                alert.chancePercent?.let { context.getString(R.string.common_dot_separated, label, percent(it)) }
                     ?: label
             }
             is WeatherAlert.Wind ->

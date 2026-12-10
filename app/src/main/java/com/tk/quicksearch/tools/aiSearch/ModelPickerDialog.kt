@@ -85,7 +85,7 @@ fun ModelPickerDialog(
     }
 
     AppPickerDrawer(
-        title = stringResource(R.string.dialog_gemini_model_picker_title),
+        title = stringResource(R.string.settings_select_model),
         onDismiss = onDismiss,
         search =
             AppPickerDrawerSearch(

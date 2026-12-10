@@ -1,14 +1,4 @@
 <resources>
-
-    <!-- Language: Polish -->
-
-    <!-- Translation Guidelines:
-         - Translate user-facing text into this locale.
-         - Do not translate brand/product names and technical identifiers (e.g., Quick Search, AI, API, Gemini, Android, Amazon, USD, INR, lbs, kgs).
-         - Do not translate placeholders or format specifiers (%1$s, %1$d, %s, %%).
-         - In search_hints_cycle, keep the example queries in English.
-    -->
-
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
@@ -43,6 +33,8 @@
     <string name="search_hint_weather">Wpisz lokalizację lub użyj domyślnej</string>
     <string name="search_hint_files">Szukaj plików…</string>
     <string name="search_hint_notes">Szukaj notatek…</string>
+    <string name="search_hint_reminders">Szukaj przypomnień…</string>
+    <string name="search_hint_bookmarks">Szukaj zakładek…</string>
     <string name="search_hint_settings">Szukaj w ustawieniach urządzenia…</string>
     <string name="search_hint_static">Szukaj czegokolwiek</string>
     <string name="search_hint_world_clock">Wpisz dowolne miejsce, aby sprawdzić czas lokalny</string>
@@ -172,7 +164,6 @@
     <string name="notification_pinned_items_description">Zarządzaj przypiętymi elementami widocznymi w panelu powiadomień</string>
     <string name="notification_pinned_items_remove">Usuń %1$s z powiadomień</string>
     <string name="notification_pinned_item_type_app">Aplikacja</string>
-    <string name="notification_pinned_item_type_app_shortcut">Skrót do aplikacji</string>
     <string name="notification_pinned_item_type_contact">Kontakt</string>
     <string name="notification_pinned_item_type_file">Plik</string>
     <string name="notification_pinned_item_type_note">Notatka</string>
@@ -209,6 +200,7 @@
     <string name="common_most_used">Najczęściej używane</string>
     <string name="common_nickname">Pseudonim</string>
     <string name="common_search">Szukaj</string>
+    <string name="common_size">Rozmiar</string>
     <string name="common_theme_dark">Ciemny</string>
     <string name="common_theme_device">Urządzenie</string>
     <string name="common_theme_light">Jasny</string>
@@ -242,7 +234,6 @@
     <string name="dialog_edit_amazon_domain_hint">Przykłady: amazon.pl, amazon.de, amazon.com itp.</string>
     <string name="dialog_edit_amazon_domain_message">Zaktualizuj domenę Amazon dla swojego kraju.</string>
     <string name="dialog_edit_amazon_domain_title">Edytuj domenę Amazon</string>
-    <string name="dialog_gemini_model_picker_title">Wybierz model</string>
     <string name="ai_search_multi_model_action">Szukaj za pomocą wielu modeli</string>
     <string name="ai_search_multi_model_search">Szukaj</string>
     <string name="dialog_nickname_message">Wpisz jeden lub więcej pseudonimów dla "%1$s", oddzielając je przecinkami. Będzie można wyszukiwać tę pozycję za pomocą dowolnego z nich.</string>
@@ -329,6 +320,10 @@
     <string name="search_section_device_settings_toggle_title">Wyszukiwanie w ustawieniach urządzenia</string>
     <string name="search_section_files_toggle_desc">Włącz lub wyłącz wyszukiwanie plików</string>
     <string name="search_section_files_toggle_title">Wyszukiwanie plików</string>
+    <string name="search_section_reminders_toggle_desc">Włącz lub wyłącz wyszukiwanie przypomnień</string>
+    <string name="search_section_reminders_toggle_title">Wyszukiwanie przypomnień</string>
+    <string name="search_section_bookmarks_toggle_desc">Włącz lub wyłącz wyszukiwanie zakładek</string>
+    <string name="search_section_bookmarks_toggle_title">Wyszukiwanie zakładek</string>
     <string name="search_section_notes_toggle_desc">Włącz lub wyłącz wyszukiwanie notatek</string>
     <string name="search_section_notes_toggle_title">Wyszukiwanie notatek</string>
     <string name="section_app_settings">Ustawienia aplikacji</string>
@@ -497,11 +492,9 @@
     <string name="contacts_action_button_meet">Meet</string>
     <string name="contacts_action_button_video_call">Rozmowa wideo</string>
     <string name="contacts_action_button_voice_call">Rozmowa głosowa</string>
-    <string name="contacts_action_call">Zadzwoń do kontaktu</string>
     <string name="contacts_action_hint_message">Wskazówka: naciśnij i przytrzymaj dowolne działanie tutaj, aby dostosować je dla poszczególnych kontaktów.</string>
     <string name="contacts_action_next_number">Następny numer telefonu</string>
     <string name="contacts_action_previous_number">Poprzedni numer telefonu</string>
-    <string name="contacts_action_sms">Wyślij wiadomość do kontaktu</string>
     <string name="contacts_no_methods_available">Brak dostępnych metod kontaktu</string>
     <string name="contacts_refreshed_successfully">Pomyślnie odświeżono kontakty</string>
     <string name="contacts_section_permission_subtitle">Uprawnienie do kontaktów jest wymagane do wyszukiwania kontaktów</string>
@@ -556,7 +549,6 @@
         <item quantity="other">%d elementu</item>
     </plurals>
     <string name="file_path_sd_card">Karta SD</string>
-    <string name="file_info_size">Rozmiar</string>
     <string name="file_info_type">Typ</string>
     <string name="file_type_apks">Pliki APK</string>
     <string name="file_type_audio">Dźwięk</string>
@@ -856,7 +848,6 @@
     <string name="settings_edge_gesture_activation_tap">Dotknięcie</string>
     <string name="settings_edge_gesture_activation_slide">Przesunięcie</string>
     <string name="settings_edge_gesture_position">Położenie</string>
-    <string name="settings_edge_gesture_size">Rozmiar</string>
     <string name="settings_edge_gesture_width">Szerokość</string>
     <string name="settings_edge_gesture_visibility">Widoczność</string>
     <string name="settings_floating_button_title">Pływający przycisk</string>
@@ -1023,7 +1014,6 @@
     <string name="settings_use_system_font_desc">Używaj czcionki systemowej urządzenia</string>
     <string name="settings_use_system_font_title">Użyj czcionki systemowej</string>
     <string name="settings_accent_color_from_wallpaper">Tapeta</string>
-    <string name="settings_accent_color_picker_title">Kolor akcentu</string>
     <string name="settings_accent_color_wallpaper_required_toast">Najpierw ustaw tło z tapety</string>
     <string name="settings_accent_color_default_theme_required_toast">Najpierw przełącz na motyw Domyślny</string>
     <string name="settings_wallpaper_accent_desc">Pobierz kolor akcentu z tapety lub wybierz własny kolor</string>
@@ -1068,7 +1058,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_direct_search_personal_context">Kontekst osobisty</string>
     <string name="settings_direct_search_personal_context_hint">Dodaj kontekst, z którego AI ma korzystać podczas generowania odpowiedzi.</string>
     <string name="settings_direct_search_personal_context_unsupported">Kontekst osobisty nie jest dostępny dla tego modelu.</string>
-    <string name="settings_direct_search_setup_nav_desc">Dodaj klucz API, aby włączyć wyszukiwanie oparte na AI</string>
     <string name="settings_direct_search_setup_nav_title">Wyszukiwanie AI</string>
     <string name="settings_ai_search_setup_title">Skonfiguruj wyszukiwanie AI</string>
     <string name="settings_ai_search_setup_desc">Dodaj klucz API, aby otrzymywać odpowiedzi AI bez opuszczania aplikacji</string>
@@ -1077,6 +1066,14 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_gemini_api_config_desc">Skonfiguruj dostawcę AI dla wyszukiwania opartego na AI i narzędzi</string>
     <string name="settings_gemini_api_desc">Skonfiguruj dostawcę AI</string>
     <string name="settings_gemini_api_key_paste_hint">Dotknij, aby wkleić klucz</string>
+    <string name="settings_tavily_mode_always">Zawsze</string>
+    <string name="settings_tavily_mode_when_unsupported">Awaryjnie</string>
+    <string name="settings_tavily_mode_always_desc">Używany do wyszukiwania w sieci z każdym modelem.</string>
+    <string name="settings_tavily_mode_when_unsupported_desc">Używany tylko wtedy, gdy wybrany model nie może wyszukiwać w sieci.</string>
+    <string name="settings_web_search_providers_desc">Skonfiguruj dostawcę wyszukiwania, aby modele AI miały dostęp do internetu</string>
+    <string name="settings_web_search_provider_in_use">Używaj do wyszukiwania w sieci</string>
+    <string name="settings_web_search_mode_title">Kiedy wyszukiwać</string>
+    <string name="web_search_failed_toast">Wyszukiwanie w sieci nie powiodło się. Odpowiedź bez wyników z sieci.</string>
     <string name="settings_gemini_api_key_reset">Zresetuj klucz</string>
     <string name="settings_gemini_api_key_saving">Zapisywanie...</string>
     <string name="settings_model_picker_search_hint">Szukaj modeli</string>
@@ -1124,7 +1121,6 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_backup_export_title">Eksportuj ustawienia</string>
     <string name="settings_backup_export_desc">Zapisz ustawienia w pliku kopii zapasowej</string>
     <string name="settings_backup_export_failed">Nie udało się wyeksportować ustawień.</string>
-    <string name="settings_backup_export_option_pinned_items_title">Przypięte elementy</string>
     <string name="settings_backup_export_option_api_keys">Klucze API</string>
     <string name="settings_backup_export_selection_title">Eksportuj dane</string>
     <string name="auto_backup_schedule_title">Zaplanuj automatyczną kopię zapasową</string>
@@ -1315,7 +1311,6 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_mic_action_digital_assistant_current">%1$s jest obecnie ustawiony jako asystent cyfrowy, dotknij tutaj, aby zmienić.</string>
     <string name="widget_mic_action_digital_assistant_none">Nie ustawiono asystenta cyfrowego, dotknij tutaj, aby go ustawić.</string>
     <string name="widget_mic_action_digital_assistant_tap_here">dotknij tutaj</string>
-    <string name="widget_mic_icon">Ikona mikrofonu</string>
     <string name="widget_search_icon">Ikona wyszukiwania</string>
     <string name="widget_settings_title">Widżet wyszukiwania</string>
     <string name="widget_slider_border">Grubość obramowania</string>
@@ -1379,11 +1374,6 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_granted">Przyznano</string>
     <string name="permissions_reminder_dialog_message">Jeśli później zmienisz zdanie w sprawie uprawnienia %1$s, możesz je przyznać w ustawieniach aplikacji.</string>
     <string name="permissions_reminder_dialog_title">Uprawnienia nieprzyznane</string>
-    <string name="permissions_screen_subtitle">Wszystkie uprawnienia są opcjonalne. Odblokowują jedynie dodatkowe funkcje, a Twoje dane pozostają na Twoim urządzeniu.</string>
-    <string name="permissions_open_source_title">Otwarte źródło</string>
-    <string name="permissions_open_source_desc">Zobacz dokładnie, jak używane są te uprawnienia.</string>
-    <string name="permissions_open_source_action">Dotknij, aby zobaczyć kod.</string>
-    <string name="permissions_screen_optional_emphasis">opcjonalne</string>
     <string name="permissions_trust_optional">Każde uprawnienie jest opcjonalne</string>
     <string name="permissions_trust_on_device">Twoje dane zostają na urządzeniu</string>
     <string name="permissions_trust_open_source">W pełni otwarte źródło</string>
@@ -1551,23 +1541,12 @@ www.google.com/search?q={{query}}</string>
     <string name="home_flashlight_on">Latarka jest włączona</string>
     <string name="home_wifi_sign_in">Zaloguj się do sieci Wi-Fi</string>
     <string name="home_turn_off">Wyłącz</string>
-    <string name="settings_tavily_mode_always">Zawsze</string>
-    <string name="settings_tavily_mode_when_unsupported">Awaryjnie</string>
-    <string name="settings_tavily_mode_always_desc">Używany do wyszukiwania w sieci z każdym modelem.</string>
-    <string name="settings_tavily_mode_when_unsupported_desc">Używany tylko wtedy, gdy wybrany model nie może wyszukiwać w sieci.</string>
-    <string name="settings_web_search_providers_desc">Skonfiguruj dostawcę wyszukiwania, aby modele AI miały dostęp do internetu</string>
-    <string name="settings_web_search_provider_in_use">Używaj do wyszukiwania w sieci</string>
-    <string name="settings_web_search_mode_title">Kiedy wyszukiwać</string>
-    <string name="web_search_failed_toast">Wyszukiwanie w sieci nie powiodło się. Odpowiedź bez wyników z sieci.</string>
-    <string name="search_hint_reminders">Szukaj przypomnień…</string>
-    <string name="search_hint_bookmarks">Szukaj zakładek…</string>
-    <string name="search_section_reminders_toggle_desc">Włącz lub wyłącz wyszukiwanie przypomnień</string>
-    <string name="search_section_reminders_toggle_title">Wyszukiwanie przypomnień</string>
-    <string name="search_section_bookmarks_toggle_desc">Włącz lub wyłącz wyszukiwanie zakładek</string>
-    <string name="search_section_bookmarks_toggle_title">Wyszukiwanie zakładek</string>
+
+    <!-- ============================================================================
+         Reminders &amp; Bookmarks
+         ============================================================================ -->
     <string name="section_reminders">Przypomnienia</string>
     <string name="section_bookmarks">Zakładki</string>
-    <string name="reminders_notification_channel_name">Przypomnienia</string>
     <string name="reminders_notification_channel_description">Powiadomienia o przypomnieniach utworzonych w Quick Search</string>
     <string name="reminder_notification_action_done">Gotowe</string>
     <string name="reminder_notification_action_snooze">Drzemka (30 min)</string>

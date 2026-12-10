@@ -24,7 +24,7 @@ enum class CustomWidgetButtonType(
     CONTACT("contact", R.string.notification_pinned_item_type_contact),
     FILE("file", R.string.notification_pinned_item_type_file),
     SETTING("setting", R.string.settings_gesture_settings),
-    APP_SHORTCUT("app_shortcut", R.string.notification_pinned_item_type_app_shortcut),
+    APP_SHORTCUT("app_shortcut", R.string.excluded_item_type_app_shortcut),
     NOTE("note", R.string.notification_pinned_item_type_note),
     MEDIA("media", R.string.section_media, mediaWidgetCommands),
 }

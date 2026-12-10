@@ -68,7 +68,7 @@ internal fun MultiModelAiSearchResult(
             footerText =
                 currentPage?.let { page ->
                     stringResource(
-                        R.string.settings_ai_model_with_provider,
+                        R.string.common_dot_separated,
                         page.modelDisplayName,
                         aiProviderDisplayName(page.providerId),
                     )
