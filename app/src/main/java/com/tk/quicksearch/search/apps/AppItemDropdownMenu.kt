@@ -191,7 +191,7 @@ private fun AppItemDropdownMenuExpanded(
             AppsRepository(context.applicationContext).getTodayAppUsage(appInfo.packageName)
         }
     }
-    val appDetails = rememberAppDetails(appInfo, enabled = true)
+    val appDetails = rememberAppDetails(appInfo)
     // Shown on every open until dismissed; never again after that.
     val detailsHintShownOnOpen = remember {
         !UserAppPreferences(context).hasSeenAppMenuDetailsHint()

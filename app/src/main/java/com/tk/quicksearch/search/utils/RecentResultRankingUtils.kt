@@ -98,6 +98,22 @@ object RecentResultRankingUtils {
                 ?.let { it to value }
         }.toMap()
 
+    /**
+     * The tie-breaker [signal] ranks equal matches by: the recency score, the open count, or 0.
+     * Higher ranks first.
+     */
+    fun <K> secondarySignalScore(
+        key: K,
+        signal: SecondaryRankingSignal,
+        recencyScores: Map<K, Int>,
+        openCounts: Map<K, Int>,
+    ): Int =
+        when (signal) {
+            SecondaryRankingSignal.RECENCY -> recencyScores[key] ?: 0
+            SecondaryRankingSignal.MOST_OPENED -> openCounts[key] ?: 0
+            SecondaryRankingSignal.NONE -> 0
+        }
+
     fun <T, K> matchThenRecencyThenAlphabeticalComparator(
         recencyScores: Map<K, Int>,
         openCounts: Map<K, Int> = emptyMap(),

@@ -288,6 +288,24 @@ object SearchRankingUtils {
         return minOf(primaryPriority, nicknamePriority)
     }
 
+    /**
+     * Priority of the best alias in a comma-separated [nickname] on its own, one step below a name
+     * match of the same strength. [PRIORITY_NO_MATCH] when the nickname is missing or blank.
+     */
+    fun calculateNicknamePriority(
+        nickname: String?,
+        query: SearchQueryContext,
+        textCache: SearchTextCache? = null,
+    ): Int =
+        bestNicknamePriority(nickname) { alias ->
+            val preparedAlias = textCache?.prepare(alias) ?: SearchTextNormalizer.prepareForSearch(alias)
+            if (isExactNicknameMatch(preparedAlias, query.normalizedQuery, query.compactQuery)) {
+                PRIORITY_NICKNAME_STARTS_WITH
+            } else {
+                toNicknamePriority(calculateMatchPriority(preparedAlias, query))
+            }
+        }
+
     /** Places a nickname match one step below a name match of the same strength. */
     private fun toNicknamePriority(namePriority: Int): Int =
         if (namePriority == PRIORITY_NO_MATCH) PRIORITY_NO_MATCH else namePriority + 1

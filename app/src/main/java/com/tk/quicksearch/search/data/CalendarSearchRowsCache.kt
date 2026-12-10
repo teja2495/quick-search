@@ -1,22 +1,15 @@
 package com.tk.quicksearch.search.data
 
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
-import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.PreparedSearchText
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextCache
-import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.Locale
 import java.util.concurrent.ExecutionException
-import java.util.concurrent.Executors
 import java.util.concurrent.Future
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicLong
 
 /** Pre-resolved calendar event candidate with normalized search text ready for fast matching. */
@@ -52,9 +45,7 @@ internal object CalendarSearchRowsCache {
     // With the calendar observer registered and no change seen, rows stay current this long.
     private const val MAX_UNCHANGED_AGE_MILLIS = 60L * 60L * 1000L
     private const val CHANGE_RELOAD_DELAY_MILLIS = 3_000L
-    private const val WAIT_POLL_MILLIS = 50L
     private const val DISTANCE_CAP_CACHE_MILLIS = 60_000L
-    private const val PRIORITY_NICKNAME_STARTS_WITH = 2
     private const val ALL_DAY_BOUNDARY_MARGIN_MILLIS = 24L * 60L * 60L * 1000L
 
     /** The day and past-events setting the rows were loaded for; either change needs a new window. */
@@ -246,7 +237,7 @@ internal object CalendarSearchRowsCache {
                 if (hasNicknames) {
                     val nickname = calendarNicknames[eventId]
                     if (nickname != null) {
-                        val nicknamePriority = calculateNicknamePriority(nickname, queryContext, nicknameTexts)
+                        val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, nicknameTexts)
                         if (nicknamePriority < priority) priority = nicknamePriority
                     }
                 }
@@ -267,7 +258,7 @@ internal object CalendarSearchRowsCache {
                         if (eventId <= 0L) continue
                         if (hasExcluded && eventId in excludedEventIds) continue
                         if (matchedIds != null && eventId in matchedIds) continue
-                        val nicknamePriority = calculateNicknamePriority(nickname, queryContext, nicknameTexts)
+                        val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, nicknameTexts)
                         if (!SearchRankingUtils.isOtherMatch(nicknamePriority)) {
                             (missing ?: ArrayList<Pair<Long, Int>>(4).also { missing = it })
                                 .add(eventId to nicknamePriority)
@@ -323,15 +314,10 @@ internal object CalendarSearchRowsCache {
 
     private val changeGeneration = AtomicLong()
     private val loadLock = Any()
-    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
-    private val reloadExecutor by lazy {
-        Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "CalendarSearchRowsLoad").apply { isDaemon = true }
-        }
-    }
+    private val reloadExecutor by lazy { snapshotLoadExecutor("CalendarSearchRowsLoad") }
     private val reloadAfterChange =
-        Runnable {
-            val entry = cached ?: return@Runnable
+        DebouncedMainTask(CHANGE_RELOAD_DELAY_MILLIS) {
+            val entry = cached ?: return@DebouncedMainTask
             startLoadIfNeeded(entry.key, entry.load, reloadIfStale = true)
         }
 
@@ -349,7 +335,7 @@ internal object CalendarSearchRowsCache {
     /** Returns usable rows for [key] immediately without blocking, scheduling a reload if changed. */
     fun getIfReady(key: Key): Entry? {
         val entry = usableOrNull(key) ?: return null
-        if (entry.changeGeneration != changeGeneration.get()) scheduleReloadAfterChange()
+        if (entry.changeGeneration != changeGeneration.get()) reloadAfterChange.schedule()
         return entry
     }
 
@@ -361,11 +347,6 @@ internal object CalendarSearchRowsCache {
         if (usableOrNull(key) != null) return
         startLoadIfNeeded(key, load, reloadIfStale = false)
     }
-
-    fun get(
-        key: Key,
-        load: () -> List<CalendarEventInfo>,
-    ): Entry = getOrAwait(key, load, ensureActive = {})
 
     /**
      * Returns usable rows for [key], or shares one background load and polls cancellably via
@@ -380,17 +361,13 @@ internal object CalendarSearchRowsCache {
         val future = startLoadIfNeeded(key, load, reloadIfStale = false)
             ?: getIfReady(key)?.let { return it }
             ?: return loadAndCache(key, load, reloadIfStale = false)
-        while (true) {
-            try {
-                return future.get(WAIT_POLL_MILLIS, TimeUnit.MILLISECONDS)
-            } catch (_: TimeoutException) {
-                ensureActive()
-            } catch (e: ExecutionException) {
-                val cause = e.cause
-                if (cause is RuntimeException) throw cause
-                if (cause is Error) throw cause
-                throw e
-            }
+        return try {
+            future.awaitSnapshotLoad(ensureActive)
+        } catch (e: ExecutionException) {
+            val cause = e.cause
+            if (cause is RuntimeException) throw cause
+            if (cause is Error) throw cause
+            throw e
         }
     }
 
@@ -406,19 +383,19 @@ internal object CalendarSearchRowsCache {
 
     fun markChanged() {
         changeGeneration.incrementAndGet()
-        if (cached != null && isSurfaceVisible) scheduleReloadAfterChange()
+        if (cached != null && isSurfaceVisible) reloadAfterChange.schedule()
     }
 
     /** Paired with the UI surfaces' start and stop; a change seen while hidden reloads immediately on return. */
     fun onSurfaceVisibilityChanged(visible: Boolean) {
         isSurfaceVisible = visible
         if (!visible) {
-            mainHandler.removeCallbacks(reloadAfterChange)
+            reloadAfterChange.cancel()
             return
         }
         val entry = cached ?: return
         if (entry.changeGeneration != changeGeneration.get()) {
-            mainHandler.removeCallbacks(reloadAfterChange)
+            reloadAfterChange.cancel()
             startLoadIfNeeded(entry.key, entry.load, reloadIfStale = true)
         }
     }
@@ -429,7 +406,7 @@ internal object CalendarSearchRowsCache {
             pendingLoad = null
             pendingLoadKey = null
         }
-        mainHandler.removeCallbacks(reloadAfterChange)
+        reloadAfterChange.cancel()
     }
 
     private fun startLoadIfNeeded(
@@ -468,15 +445,11 @@ internal object CalendarSearchRowsCache {
         SnapshotLoadLog.loaded("Calendar search rows", rows.size, startElapsed)
         cached = entry
         if (generation != changeGeneration.get() && isSurfaceVisible) {
-            scheduleReloadAfterChange()
+            reloadAfterChange.schedule()
         }
         return entry
     }
 
-    private fun scheduleReloadAfterChange() {
-        mainHandler.removeCallbacks(reloadAfterChange)
-        mainHandler.postDelayed(reloadAfterChange, CHANGE_RELOAD_DELAY_MILLIS)
-    }
 
     /**
      * Rows for [key] that are fresh, even when the calendar changed since (a reload is then due),
@@ -517,40 +490,6 @@ internal object CalendarSearchRowsCache {
             }
         }
         return sortedInstances[low]
-    }
-
-    internal fun calculateNicknamePriority(
-        nickname: String,
-        query: SearchQueryContext,
-        cache: SearchTextCache,
-    ): Int {
-        if (nickname.isBlank()) return SearchRankingUtils.PRIORITY_NO_MATCH
-        if (!NicknameUtils.hasMultiple(nickname)) {
-            return nicknameAliasPriority(cache.prepare(nickname), query)
-        }
-        var best = SearchRankingUtils.PRIORITY_NO_MATCH
-        for (alias in NicknameUtils.split(nickname)) {
-            val priority = nicknameAliasPriority(cache.prepare(alias), query)
-            if (priority < best) best = priority
-        }
-        return best
-    }
-
-    private fun nicknameAliasPriority(
-        prepared: PreparedSearchText,
-        query: SearchQueryContext,
-    ): Int {
-        if (prepared.normalized == query.normalizedQuery ||
-            (query.compactQuery.isNotBlank() && prepared.compact == query.compactQuery)
-        ) {
-            return PRIORITY_NICKNAME_STARTS_WITH
-        }
-        val namePriority = SearchRankingUtils.calculateMatchPriority(prepared, query)
-        return if (namePriority == SearchRankingUtils.PRIORITY_NO_MATCH) {
-            SearchRankingUtils.PRIORITY_NO_MATCH
-        } else {
-            namePriority + 1
-        }
     }
 
     internal fun sortScoredCalendarEvents(

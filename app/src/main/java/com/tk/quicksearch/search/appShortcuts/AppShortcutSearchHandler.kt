@@ -8,7 +8,6 @@ import com.tk.quicksearch.search.data.appShortcutRepository.isUserCreatedShortcu
 import com.tk.quicksearch.search.data.appShortcutRepository.removeSystemShortcutsForPackage
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutDisplayName
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
 import java.util.Locale
@@ -47,8 +46,6 @@ class AppShortcutSearchHandler(
     @Volatile
     private var hasRefreshedFromSystem = false
     private val searchTextCache = SearchTextCache()
-    private val searchMatcher = CachedSearchMatcher(searchTextCache)
-    private val combinedFieldsCache = AppShortcutCombinedFieldsCache()
     private val catalogLock = Any()
 
     private val currentShortcuts: List<StaticShortcut>
@@ -252,10 +249,8 @@ class AppShortcutSearchHandler(
                 resultLimit = resultLimit,
                 enableFuzzyMatching = enableFuzzyMatching,
                 isLowRamDevice = isLowRamDevice,
-                matcher = searchMatcher,
                 textCache = searchTextCache,
-                combinedFieldsCache = combinedFieldsCache,
-                alignedPreparedData = snapshot.prepared,
+                preparedCatalog = snapshot.prepared,
                 ensureActive = ensureActive,
             ),
         )
@@ -274,7 +269,6 @@ class AppShortcutSearchHandler(
                 return
             }
             searchTextCache.clear()
-            combinedFieldsCache.clear()
             val prepared = PreparedAppShortcutData.buildAlignedCatalog(normalized, searchTextCache, locale)
             catalogSnapshot = CatalogSnapshot(normalized, prepared, localeTag)
         }

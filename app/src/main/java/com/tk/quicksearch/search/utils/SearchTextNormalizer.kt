@@ -88,18 +88,12 @@ object SearchTextNormalizer {
                 acronym = "",
             )
         }
-        // Fast path for single lowercase ASCII alphanumeric word (most queries and many app names).
+        // Fast path for a single ASCII alphanumeric word (most queries and many app names).
         var isSingleAsciiToken = true
-        var isAllAscii = true
         for (i in 0 until length) {
-            val ch = normalizedText[i]
-            if (ch >= '\u0080') {
-                isAllAscii = false
+            if (!isAsciiLetterOrDigit(normalizedText[i])) {
                 isSingleAsciiToken = false
                 break
-            }
-            if (!isAsciiLetterOrDigit(ch)) {
-                isSingleAsciiToken = false
             }
         }
         if (isSingleAsciiToken) {
@@ -112,71 +106,14 @@ object SearchTextNormalizer {
                 acronym = normalizedText[0].lowercaseChar().toString(),
             )
         }
-        return if (isAllAscii) {
-            prepareAsciiNormalized(normalizedText)
-        } else {
-            prepareUnicodeNormalized(normalizedText)
-        }
+        return tokenizeNormalized(normalizedText)
     }
 
-    private fun prepareAsciiNormalized(text: String): PreparedSearchText {
-        val length = text.length
-        val words = ArrayList<String>(4)
-        val fuzzyTokens = ArrayList<String>(4)
-        val compact = StringBuilder(length)
-
-        var wordStart = 0
-        var inWhitespace = false
-        var tokenStart = -1
-
-        for (i in 0 until length) {
-            val ch = text[i]
-            if (isAsciiRegexWhitespace(ch)) {
-                if (!inWhitespace) {
-                    words.add(text.substring(wordStart, i))
-                    inWhitespace = true
-                }
-            } else if (inWhitespace) {
-                wordStart = i
-                inWhitespace = false
-            }
-
-            if (isAsciiLetterOrDigit(ch)) {
-                compact.append(ch)
-                if (tokenStart == -1) tokenStart = i
-            } else if (tokenStart != -1) {
-                fuzzyTokens.add(text.substring(tokenStart, i))
-                tokenStart = -1
-            }
-        }
-        if (inWhitespace) {
-            words.add("")
-        } else {
-            words.add(text.substring(wordStart, length))
-        }
-        if (tokenStart != -1) {
-            fuzzyTokens.add(text.substring(tokenStart, length))
-        }
-
-        val acronym =
-            if (fuzzyTokens.isEmpty()) {
-                ""
-            } else {
-                buildString(fuzzyTokens.size) {
-                    for (token in fuzzyTokens) append(token[0].lowercaseChar())
-                }
-            }
-
-        return PreparedSearchText(
-            normalized = text,
-            compact = if (compact.length == length) text else compact.toString(),
-            words = words,
-            fuzzyTokens = fuzzyTokens,
-            acronym = acronym,
-        )
-    }
-
-    private fun prepareUnicodeNormalized(text: String): PreparedSearchText {
+    /**
+     * One pass that splits [text] into whitespace words, letter/number fuzzy tokens and a compact
+     * letters-and-digits form. ASCII characters are classified inline; others by code point.
+     */
+    private fun tokenizeNormalized(text: String): PreparedSearchText {
         val length = text.length
         val words = ArrayList<String>(4)
         val fuzzyTokens = ArrayList<String>(4)
@@ -187,9 +124,27 @@ object SearchTextNormalizer {
         var tokenStart = -1
         var i = 0
         while (i < length) {
-            val codePoint = text.codePointAt(i)
-            val charCount = Character.charCount(codePoint)
-            if (charCount == 1 && isAsciiRegexWhitespace(text[i])) {
+            val ch = text[i]
+            val charCount: Int
+            val isLetterOrDecimalDigit: Boolean
+            val isLetterOrNumber: Boolean
+            if (ch < '\u0080') {
+                charCount = 1
+                isLetterOrDecimalDigit = isAsciiLetterOrDigit(ch)
+                isLetterOrNumber = isLetterOrDecimalDigit
+            } else {
+                val codePoint = text.codePointAt(i)
+                charCount = Character.charCount(codePoint)
+                val isLetter = Character.isLetter(codePoint)
+                val type = Character.getType(codePoint)
+                isLetterOrDecimalDigit = isLetter || type == Character.DECIMAL_DIGIT_NUMBER.toInt()
+                isLetterOrNumber =
+                    isLetterOrDecimalDigit ||
+                        type == Character.LETTER_NUMBER.toInt() ||
+                        type == Character.OTHER_NUMBER.toInt()
+            }
+
+            if (charCount == 1 && isAsciiRegexWhitespace(ch)) {
                 if (!inWhitespace) {
                     words.add(text.substring(wordStart, i))
                     inWhitespace = true
@@ -199,18 +154,10 @@ object SearchTextNormalizer {
                 inWhitespace = false
             }
 
-            val isLetter = Character.isLetter(codePoint)
-            val type = Character.getType(codePoint)
-            val isDecimalDigit = type == Character.DECIMAL_DIGIT_NUMBER.toInt()
-            val isNumber =
-                isDecimalDigit ||
-                    type == Character.LETTER_NUMBER.toInt() ||
-                    type == Character.OTHER_NUMBER.toInt()
-
-            if (isLetter || isDecimalDigit) {
-                compact.append(text, i, i + charCount)
+            if (isLetterOrDecimalDigit) {
+                if (charCount == 1) compact.append(ch) else compact.append(text, i, i + charCount)
             }
-            if (isLetter || isNumber) {
+            if (isLetterOrNumber) {
                 if (tokenStart == -1) tokenStart = i
             } else if (tokenStart != -1) {
                 fuzzyTokens.add(text.substring(tokenStart, i))
@@ -228,12 +175,8 @@ object SearchTextNormalizer {
         }
 
         val acronym =
-            if (fuzzyTokens.isEmpty()) {
-                ""
-            } else {
-                buildString(fuzzyTokens.size) {
-                    for (token in fuzzyTokens) append(token[0].lowercaseChar())
-                }
+            buildString(fuzzyTokens.size) {
+                for (token in fuzzyTokens) append(token[0].lowercaseChar())
             }
 
         return PreparedSearchText(

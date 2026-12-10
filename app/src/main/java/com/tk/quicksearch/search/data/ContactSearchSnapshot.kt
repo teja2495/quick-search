@@ -9,13 +9,13 @@ import com.tk.quicksearch.search.utils.FuzzyMatcher
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.PhoneNumberUtils
 import com.tk.quicksearch.search.utils.PreparedSearchText
+import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.search.utils.SearchTokenCoveragePolicy
 import java.util.Locale
-import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** A contact with a phone number plus pre-normalized fields used for in-memory matching and ranking. */
@@ -58,7 +58,6 @@ internal class ContactSearchEntry(
 internal object ContactSearchSnapshot {
     // The observer catches real changes; the TTL only bounds staleness if it failed to register.
     private const val MAX_AGE_MILLIS = 30L * 60L * 1000L
-    private const val PRIORITY_NICKNAME_STARTS_WITH = 2
     private const val CONTACT_FUZZY_CANDIDATE_BUFFER_MULTIPLIER = 10
 
     private class Cached(
@@ -75,11 +74,7 @@ internal object ContactSearchSnapshot {
 
     private val loadLock = Any()
     private val isBackgroundReloadQueued = AtomicBoolean(false)
-    private val backgroundExecutor by lazy {
-        Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "ContactSearchSnapshot").apply { isDaemon = true }
-        }
-    }
+    private val backgroundExecutor by lazy { snapshotLoadExecutor("ContactSearchSnapshot") }
     @Volatile private var cached: Cached? = null
 
     /** Prepared (normalized) contact nicknames for ranking; cleared with the snapshot. */
@@ -279,7 +274,7 @@ internal object ContactSearchSnapshot {
             if (hasNicknames) {
                 val nickname = contactNicknames[contactId]
                 if (nickname != null) {
-                    val nicknamePriority = calculateNicknamePriority(nickname, queryContext)
+                    val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, textCache)
                     if (nicknamePriority < priority) priority = nicknamePriority
                 }
             }
@@ -294,7 +289,8 @@ internal object ContactSearchSnapshot {
 
         if (exactMatches.size > 1) {
             exactMatches.sortWith(
-                exactEntryComparator(
+                entryComparator(
+                    higherScoreFirst = false,
                     recentContactScores = recentContactScores,
                     contactOpenCounts = contactOpenCounts,
                     secondaryRankingSignal = secondaryRankingSignal,
@@ -365,7 +361,8 @@ internal object ContactSearchSnapshot {
 
         if (fuzzyMatches.size > 1) {
             fuzzyMatches.sortWith(
-                fuzzyEntryComparator(
+                entryComparator(
+                    higherScoreFirst = true,
                     recentContactScores = recentContactScores,
                     contactOpenCounts = contactOpenCounts,
                     secondaryRankingSignal = secondaryRankingSignal,
@@ -377,38 +374,6 @@ internal object ContactSearchSnapshot {
             results.add(fuzzyMatches[i].entry.contact)
         }
         return results
-    }
-
-    private fun calculateNicknamePriority(
-        nickname: String,
-        query: SearchQueryContext,
-    ): Int {
-        if (!NicknameUtils.hasMultiple(nickname)) {
-            return nicknameAliasPriority(textCache.prepare(nickname), query)
-        }
-        var best = SearchRankingUtils.PRIORITY_NO_MATCH
-        for (alias in NicknameUtils.split(nickname)) {
-            val priority = nicknameAliasPriority(textCache.prepare(alias), query)
-            if (priority < best) best = priority
-        }
-        return best
-    }
-
-    private fun nicknameAliasPriority(
-        prepared: PreparedSearchText,
-        query: SearchQueryContext,
-    ): Int {
-        if (prepared.normalized == query.normalizedQuery ||
-            (query.compactQuery.isNotBlank() && prepared.compact == query.compactQuery)
-        ) {
-            return PRIORITY_NICKNAME_STARTS_WITH
-        }
-        val namePriority = SearchRankingUtils.calculateMatchPriority(prepared, query)
-        return if (namePriority == SearchRankingUtils.PRIORITY_NO_MATCH) {
-            SearchRankingUtils.PRIORITY_NO_MATCH
-        } else {
-            namePriority + 1
-        }
     }
 
     private fun matchPhoneDigitsPriority(
@@ -426,51 +391,38 @@ internal object ContactSearchSnapshot {
         return best
     }
 
-    private fun exactEntryComparator(
+    /**
+     * Exact matches rank by ascending match priority, fuzzy ones by descending score; ties then go
+     * to the secondary signal and finally the name.
+     */
+    private fun entryComparator(
+        higherScoreFirst: Boolean,
         recentContactScores: Map<Long, Int>,
         contactOpenCounts: Map<Long, Int>,
         secondaryRankingSignal: SecondaryRankingSignal,
     ): Comparator<ScoredEntry> =
         Comparator { a, b ->
-            val priorityDiff = a.score.compareTo(b.score)
-            if (priorityDiff != 0) return@Comparator priorityDiff
-            val secondaryDiff =
-                secondarySignalScore(b.entry.contact.contactId, recentContactScores, contactOpenCounts, secondaryRankingSignal)
-                    .compareTo(
-                        secondarySignalScore(a.entry.contact.contactId, recentContactScores, contactOpenCounts, secondaryRankingSignal),
-                    )
-            if (secondaryDiff != 0) return@Comparator secondaryDiff
-            a.entry.lowerDisplayName.compareTo(b.entry.lowerDisplayName)
-        }
-
-    private fun fuzzyEntryComparator(
-        recentContactScores: Map<Long, Int>,
-        contactOpenCounts: Map<Long, Int>,
-        secondaryRankingSignal: SecondaryRankingSignal,
-    ): Comparator<ScoredEntry> =
-        Comparator { a, b ->
-            val scoreDiff = b.score.compareTo(a.score)
+            val scoreDiff = if (higherScoreFirst) b.score.compareTo(a.score) else a.score.compareTo(b.score)
             if (scoreDiff != 0) return@Comparator scoreDiff
             val secondaryDiff =
-                secondarySignalScore(b.entry.contact.contactId, recentContactScores, contactOpenCounts, secondaryRankingSignal)
-                    .compareTo(
-                        secondarySignalScore(a.entry.contact.contactId, recentContactScores, contactOpenCounts, secondaryRankingSignal),
-                    )
+                secondaryScore(b, recentContactScores, contactOpenCounts, secondaryRankingSignal)
+                    .compareTo(secondaryScore(a, recentContactScores, contactOpenCounts, secondaryRankingSignal))
             if (secondaryDiff != 0) return@Comparator secondaryDiff
             a.entry.lowerDisplayName.compareTo(b.entry.lowerDisplayName)
         }
 
-    private fun secondarySignalScore(
-        contactId: Long,
+    private fun secondaryScore(
+        scored: ScoredEntry,
         recentContactScores: Map<Long, Int>,
         contactOpenCounts: Map<Long, Int>,
         signal: SecondaryRankingSignal,
     ): Int =
-        when (signal) {
-            SecondaryRankingSignal.RECENCY -> recentContactScores[contactId] ?: 0
-            SecondaryRankingSignal.MOST_OPENED -> contactOpenCounts[contactId] ?: 0
-            SecondaryRankingSignal.NONE -> 0
-        }
+        RecentResultRankingUtils.secondarySignalScore(
+            scored.entry.contact.contactId,
+            signal,
+            recentContactScores,
+            contactOpenCounts,
+        )
 
     private const val TAG = "ContactSearchSnapshot"
 }

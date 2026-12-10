@@ -12,8 +12,6 @@ import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchScreen.components.queryHighlightRanges
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
-import com.tk.quicksearch.search.utils.DefaultSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
@@ -25,7 +23,7 @@ import org.junit.Test
 
 class AppSearchOptimizationParityTest {
     @Test
-    fun `aligned prepared search matches uncached search across ranking signals and edge cases`() {
+    fun `precomputed catalog search matches on-the-fly preparation across ranking signals and edge cases`() {
         val apps =
             listOf(
                 app("Chrome", "com.android.chrome", lastUsed = 500L, launches = 12),
@@ -47,9 +45,7 @@ class AppSearchOptimizationParityTest {
             )
         val fuzzyStrategy = FuzzyAppSearchStrategy(FuzzySearchConfig.DEFAULT_APP_CONFIG)
         val cache = SearchTextCache()
-        val cachedMatcher = CachedSearchMatcher(cache)
-        val prepared = apps.associate { it.launchCountKey() to PreparedAppSearchData.from(it, cache) }
-        val aligned = Array(apps.size) { prepared.getValue(apps[it].launchCountKey()) }
+        val aligned = Array(apps.size) { PreparedAppSearchData.from(apps[it], cache) }
 
         val queries =
             listOf(
@@ -75,7 +71,7 @@ class AppSearchOptimizationParityTest {
         for (signal in SecondaryRankingSignal.entries) {
             for (query in queries) {
                 val queryContext = SearchQueryContext.fromRawQuery(query)
-                val uncached =
+                val onTheFly =
                     AppSearchAlgorithm.findMatches(
                         queryContext = queryContext,
                         source = apps,
@@ -83,22 +79,19 @@ class AppSearchOptimizationParityTest {
                         fuzzySearchStrategy = fuzzyStrategy,
                         appNicknames = nicknames,
                         secondaryRankingSignal = signal,
-                        matcher = DefaultSearchMatcher,
-                        preparedAppData = emptyMap(),
                     )
-                val optimized =
-                    AppSearchAlgorithm.findMatchesInternal(
+                val precomputed =
+                    AppSearchAlgorithm.findMatches(
                         queryContext = queryContext,
                         source = apps,
                         limit = 10,
                         fuzzySearchStrategy = fuzzyStrategy,
                         appNicknames = nicknames,
                         secondaryRankingSignal = signal,
-                        matcher = cachedMatcher,
-                        preparedAppData = prepared,
-                        alignedPreparedData = aligned,
+                        preparedAppData = aligned,
+                        textCache = cache,
                     )
-                assertEquals("Mismatch for query='$query' signal=$signal", uncached, optimized)
+                assertEquals("Mismatch for query='$query' signal=$signal", onTheFly, precomputed)
             }
         }
     }

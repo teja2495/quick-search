@@ -9,7 +9,6 @@ import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.applyCatalogRemoval
 import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
 import com.tk.quicksearch.search.models.AppInfo
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
 import kotlinx.coroutines.CoroutineScope
@@ -106,7 +105,6 @@ class AppSearchManager(
 
     private var noMatchPrefix: String? = null
     private val searchTextCache = SearchTextCache()
-    private val searchMatcher = CachedSearchMatcher(searchTextCache)
     @Volatile private var preparedAppSearchData: Map<String, PreparedAppSearchData> = emptyMap()
     @Volatile private var alignedPreparedCatalog: AlignedPreparedCatalog? = null
 
@@ -367,16 +365,15 @@ class AppSearchManager(
     ): List<AppInfo> {
         val prepared = preparedAppSearchDataForQuery()
         val aligned = alignedPreparedDataFor(source, prepared)
-        return AppSearchAlgorithm.findMatchesInternal(
+        return AppSearchAlgorithm.findMatches(
             queryContext = queryContext,
             source = source,
             limit = limit,
             fuzzySearchStrategy = fuzzySearchStrategy,
             appNicknames = cachedAppNicknames,
             secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
-            matcher = searchMatcher,
-            preparedAppData = prepared,
-            alignedPreparedData = aligned,
+            preparedAppData = aligned,
+            textCache = searchTextCache,
             ensureActive = ensureActive,
         )
     }

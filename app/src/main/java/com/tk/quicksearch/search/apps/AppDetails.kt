@@ -40,21 +40,18 @@ data class AppDetails(
     val lastUpdate: String,
 )
 
-/** Loads [AppDetails] for [app] on [Dispatchers.IO] while [enabled]; null until loaded. */
+/** Loads [AppDetails] for [app] on [Dispatchers.IO]; null until loaded. */
 @Composable
-fun rememberAppDetails(app: AppInfo, enabled: Boolean = true): AppDetails? {
+fun rememberAppDetails(app: AppInfo): AppDetails? {
     val context = LocalContext.current
     val notAvailableText = stringResource(R.string.settings_app_info_not_available)
     val details by produceState<AppDetails?>(
         initialValue = null,
         app.launchCountKey(),
-        enabled,
         notAvailableText,
     ) {
-        if (enabled) {
-            value = withContext(Dispatchers.IO) {
-                loadAppDetails(context.applicationContext, app, notAvailableText)
-            }
+        value = withContext(Dispatchers.IO) {
+            loadAppDetails(context.applicationContext, app, notAvailableText)
         }
     }
     return details

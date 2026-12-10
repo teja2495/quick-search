@@ -75,7 +75,7 @@ object DefaultSearchMatcher : SearchMatcher {
 }
 
 class CachedSearchMatcher(
-    internal val textCache: SearchTextCache,
+    private val textCache: SearchTextCache,
 ) : SearchMatcher {
     override fun match(
         primaryText: String,

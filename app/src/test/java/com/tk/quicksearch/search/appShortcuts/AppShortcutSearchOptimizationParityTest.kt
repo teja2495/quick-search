@@ -5,8 +5,6 @@ import com.tk.quicksearch.search.data.appShortcutRepository.allAppShortcutsKey
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchScreen.appShortcutTopMatchPriority
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
-import com.tk.quicksearch.search.utils.DefaultSearchMatcher
 import com.tk.quicksearch.search.utils.FuzzyMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
@@ -17,7 +15,7 @@ import org.junit.Test
 
 class AppShortcutSearchOptimizationParityTest {
     @Test
-    fun `prepared catalog search matches uncached fallback across signals, nicknames, exclusions, and fuzzy queries`() {
+    fun `precomputed catalog search matches on-the-fly preparation across signals, nicknames, exclusions, and fuzzy queries`() {
         val shortcuts =
             listOf(
                 shortcut("com.google.android.gm", "Gmail", "compose", "Compose", "Compose email"),
@@ -65,7 +63,6 @@ class AppShortcutSearchOptimizationParityTest {
             )
 
         val cache = SearchTextCache()
-        val cachedMatcher = CachedSearchMatcher(cache)
         val alignedPrepared = PreparedAppShortcutData.buildAlignedCatalog(shortcuts, cache)
 
         val queries =
@@ -114,10 +111,7 @@ class AppShortcutSearchOptimizationParityTest {
                                 secondaryRankingSignal = signal,
                                 resultLimit = limit,
                                 enableFuzzyMatching = enableFuzzy,
-                                matcher = DefaultSearchMatcher,
                                 textCache = SearchTextCache(),
-                                combinedFieldsCache = null,
-                                alignedPreparedData = null,
                             )
                         val optimized =
                             AppShortcutSearchAlgorithm.search(
@@ -131,10 +125,8 @@ class AppShortcutSearchOptimizationParityTest {
                                 secondaryRankingSignal = signal,
                                 resultLimit = limit,
                                 enableFuzzyMatching = enableFuzzy,
-                                matcher = cachedMatcher,
                                 textCache = cache,
-                                combinedFieldsCache = null,
-                                alignedPreparedData = alignedPrepared,
+                                preparedCatalog = alignedPrepared,
                             )
                         assertEquals(
                             "Mismatch for query='$query' signal=$signal fuzzy=$enableFuzzy limit=$limit",
@@ -148,7 +140,7 @@ class AppShortcutSearchOptimizationParityTest {
     }
 
     @Test
-    fun `prepared catalog fuzzy candidate cap matches uncached fallback on large catalogs`() {
+    fun `precomputed catalog fuzzy candidate cap matches on-the-fly preparation on large catalogs`() {
         val shortcuts =
             (0 until 60).map { index ->
                 shortcut(
@@ -173,9 +165,7 @@ class AppShortcutSearchOptimizationParityTest {
                     shortcutNicknames = emptyMap(),
                     resultLimit = limit,
                     enableFuzzyMatching = true,
-                    matcher = DefaultSearchMatcher,
                     textCache = SearchTextCache(),
-                    alignedPreparedData = null,
                 )
             val optimized =
                 AppShortcutSearchAlgorithm.search(
@@ -186,9 +176,8 @@ class AppShortcutSearchOptimizationParityTest {
                     shortcutNicknames = emptyMap(),
                     resultLimit = limit,
                     enableFuzzyMatching = true,
-                    matcher = CachedSearchMatcher(cache),
                     textCache = cache,
-                    alignedPreparedData = alignedPrepared,
+                    preparedCatalog = alignedPrepared,
                 )
             assertEquals("Mismatch for limit=$limit", uncached, optimized)
         }
@@ -242,7 +231,7 @@ class AppShortcutSearchOptimizationParityTest {
                 excludedIds = emptySet(),
                 disabledIds = emptySet(),
                 shortcutNicknames = emptyMap(),
-                alignedPreparedData = alignedPrepared,
+                preparedCatalog = alignedPrepared,
                 ensureActive = {
                     checks++
                     if (checks >= 2) throw CancellationException("superseded")
@@ -256,15 +245,13 @@ class AppShortcutSearchOptimizationParityTest {
     }
 
     @Test
-    fun `top matches appShortcutTopMatchPriority with cached matcher matches default matcher`() {
+    fun `top matches appShortcutTopMatchPriority with a text cache matches uncached priority`() {
         val shortcuts =
             listOf(
                 shortcut("com.google.android.gm", "Gmail", "compose", "Compose", null),
                 shortcut("com.spotify.music", "Spotify", "liked", "Liked Songs", null),
             )
         val cache = SearchTextCache()
-        val cachedMatcher = CachedSearchMatcher(cache)
-        val combinedCache = AppShortcutCombinedFieldsCache()
         val nicknames = listOf(null, "mail", "write, send")
         val queries = listOf("com", "gmail", "compose gmail", "send", "spotify", "zzz")
 
@@ -277,16 +264,13 @@ class AppShortcutSearchOptimizationParityTest {
                             shortcut = shortcut,
                             nickname = nickname,
                             query = queryContext,
-                            matcher = DefaultSearchMatcher,
-                            combinedFieldsCache = null,
                         )
                     val actual =
                         appShortcutTopMatchPriority(
                             shortcut = shortcut,
                             nickname = nickname,
                             query = queryContext,
-                            matcher = cachedMatcher,
-                            combinedFieldsCache = combinedCache,
+                            textCache = cache,
                         )
                     assertEquals("Mismatch for $shortcut nick=$nickname q=$query", expected, actual)
                 }

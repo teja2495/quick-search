@@ -3,7 +3,6 @@ package com.tk.quicksearch.search.apps
 import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchTextCache
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -245,7 +244,7 @@ class AppSearchAlgorithmTest {
                 config = FuzzySearchConfig.DEFAULT_APP_CONFIG,
                 textCache = textCache,
             )
-        val preparedData = apps.associate { it.launchCountKey() to PreparedAppSearchData.from(it) }
+        val preparedData = Array(apps.size) { PreparedAppSearchData.from(apps[it], textCache) }
 
         listOf("settings", "setings", "whatsapp", "fdroi", "balagunateja", "missing").forEach { query ->
             val uncached =
@@ -265,8 +264,8 @@ class AppSearchAlgorithmTest {
                     fuzzySearchStrategy = cachedStrategy,
                     appNicknames = nicknames,
                     secondaryRankingSignal = SecondaryRankingSignal.MOST_OPENED,
-                    matcher = CachedSearchMatcher(textCache),
                     preparedAppData = preparedData,
+                    textCache = textCache,
                 )
 
             assertEquals("Unexpected prepared-path results for $query", uncached, cached)

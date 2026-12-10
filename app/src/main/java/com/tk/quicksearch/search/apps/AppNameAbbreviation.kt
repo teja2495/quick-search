@@ -1,8 +1,9 @@
 package com.tk.quicksearch.search.apps
 
-import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.utils.NicknameUtils
+import com.tk.quicksearch.search.utils.PreparedSearchText
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 
 /**
@@ -16,48 +17,22 @@ object AppNameAbbreviation {
     // Skipping a single character is a typo, which stays with fuzzy search and its settings.
     private const val MIN_SKIPPED_LENGTH = 2
 
-    /** Compact (separator-free, normalized) app name and aliases, precomputed per app. */
-    fun targetsFor(app: AppInfo): List<String> {
-        val minTargetLength = MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH
-        if (app.searchAliases.isEmpty()) {
-            val compacted = compact(app.appName)
-            return if (compacted.length >= minTargetLength) listOf(compacted) else emptyList()
-        }
-        return sequenceOf(app.appName)
-            .plus(app.searchAliases.asSequence())
-            .map(::compact)
-            .filter { it.length >= minTargetLength }
-            .distinct()
-            .toList()
-    }
-
-    /** Builds abbreviation targets from already-compacted name and alias texts without re-normalizing. */
+    /** Abbreviation targets from an app's already-compacted (separator-free, normalized) name and aliases. */
     internal fun targetsFromCompact(
         compactName: String,
-        preparedAliases: List<com.tk.quicksearch.search.utils.PreparedSearchText>,
-    ): List<String> {
-        val minTargetLength = MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH
-        if (preparedAliases.isEmpty()) {
-            return if (compactName.length >= minTargetLength) listOf(compactName) else emptyList()
-        }
-        val result = ArrayList<String>(1 + preparedAliases.size)
-        if (compactName.length >= minTargetLength) {
-            result.add(compactName)
-        }
-        for (i in 0 until preparedAliases.size) {
-            val aliasCompact = preparedAliases[i].compact
-            if (aliasCompact.length >= minTargetLength && aliasCompact !in result) {
-                result.add(aliasCompact)
-            }
-        }
-        return result
-    }
+        preparedAliases: List<PreparedSearchText>,
+    ): List<String> =
+        sequenceOf(compactName)
+            .plus(preparedAliases.asSequence().map { it.compact })
+            .filter { it.length >= MIN_QUERY_LENGTH + MIN_SKIPPED_LENGTH }
+            .distinct()
+            .toList()
 
     fun matches(
         query: SearchQueryContext,
         targets: List<String>,
         nickname: String?,
-        textCache: com.tk.quicksearch.search.utils.SearchTextCache? = null,
+        textCache: SearchTextCache? = null,
     ): Boolean {
         if (query.tokens.size != 1) return false
         val compactQuery = query.compactQuery

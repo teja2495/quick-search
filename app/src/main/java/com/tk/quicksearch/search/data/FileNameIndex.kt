@@ -16,15 +16,13 @@ import com.tk.quicksearch.search.utils.FileSearchTextNormalizer
 import com.tk.quicksearch.search.utils.FuzzyMatcher
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.PreparedSearchText
+import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutionException
-import java.util.concurrent.Executors
 import java.util.concurrent.Future
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
@@ -205,15 +203,22 @@ internal class FileNameIndex(
             }
         }
         if (scored.isEmpty()) return emptyList()
+        fun secondaryScore(id: Long): Int =
+            RecentResultRankingUtils.secondarySignalScore(
+                id,
+                secondaryRankingSignal,
+                recentFileScoresById,
+                fileOpenCountsById,
+            )
         if (scored.size > 1) {
             scored.sortWith(
                 Comparator { a, b ->
                     val priorityDiff = a.score.compareTo(b.score)
                     if (priorityDiff != 0) return@Comparator priorityDiff
                     val secondaryDiff =
-                        secondaryScore(b.id, recentFileScoresById, fileOpenCountsById, secondaryRankingSignal)
+                        secondaryScore(b.id)
                             .compareTo(
-                                secondaryScore(a.id, recentFileScoresById, fileOpenCountsById, secondaryRankingSignal),
+                                secondaryScore(a.id),
                             )
                     if (secondaryDiff != 0) return@Comparator secondaryDiff
                     a.normalizedName.compareTo(b.normalizedName)
@@ -310,15 +315,22 @@ internal class FileNameIndex(
             if (inspected >= fuzzyCandidateBudget) break
         }
 
+        fun secondaryScore(id: Long): Int =
+            RecentResultRankingUtils.secondarySignalScore(
+                id,
+                secondaryRankingSignal,
+                recentFileScoresById,
+                fileOpenCountsById,
+            )
         if (matches.size > 1) {
             matches.sortWith(
                 Comparator { a, b ->
                     val scoreDiff = b.score.compareTo(a.score)
                     if (scoreDiff != 0) return@Comparator scoreDiff
                     val secondaryDiff =
-                        secondaryScore(b.id, recentFileScoresById, fileOpenCountsById, secondaryRankingSignal)
+                        secondaryScore(b.id)
                             .compareTo(
-                                secondaryScore(a.id, recentFileScoresById, fileOpenCountsById, secondaryRankingSignal),
+                                secondaryScore(a.id),
                             )
                     if (secondaryDiff != 0) return@Comparator secondaryDiff
                     a.normalizedName.compareTo(b.normalizedName)
@@ -372,7 +384,6 @@ internal class FileNameIndex(
     companion object {
         private const val CANCELLATION_CHECK_MASK = 0x3FF
         private const val MAX_AGE_MILLIS = 10L * 60L * 1000L
-        private const val WAIT_POLL_MILLIS = 50L
         private const val RECENT_FUZZY_CACHE_MAX = 500
         private const val PREPARED_NAME_CACHE_MAX_ENTRIES = 2_000
 
@@ -400,24 +411,21 @@ internal class FileNameIndex(
         private val changeGeneration = AtomicLong()
         private val isObserverRegistered = AtomicBoolean(false)
         private val loadLock = Any()
-        private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
-        private val loadExecutor by lazy {
-            Executors.newSingleThreadExecutor { runnable ->
-                Thread(runnable, "FileNameIndexLoad").apply { isDaemon = true }
-            }
-        }
+        private val loadExecutor by lazy { snapshotLoadExecutor("FileNameIndexLoad") }
 
         // MediaStore changes only rebuild while a UI surface is visible; a hidden process just
         // marks the index stale and the next search (or the surface returning) rebuilds it.
         private val rebuildAfterChange =
-            Runnable {
+            DebouncedMainTask(CHANGE_REBUILD_DELAY_MILLIS) {
                 val requestedBySearch = isRebuildRequestedBySearch.getAndSet(false)
                 if (isSurfaceVisible || requestedBySearch) startLoadIfNeeded(rebuildStale = true)
             }
         private val isRebuildRequestedBySearch = AtomicBoolean(false)
 
-        // Holds no snapshot, so a pending timer never keeps an old index reachable.
-        private val releaseExpired = Runnable { releaseIfExpired() }
+        // An expired index is never reused, so free it when it expires rather than at the next
+        // search. One timer for the newest snapshot, holding no snapshot itself, so replaced
+        // indexes become collectable at once.
+        private val releaseExpired = DebouncedMainTask(MAX_AGE_MILLIS) { releaseIfExpired() }
 
         @Volatile private var isSurfaceVisible = false
 
@@ -429,8 +437,6 @@ internal class FileNameIndex(
         private var pendingLoad: Future<FileNameIndex?>? = null
 
         fun currentChangeGeneration(): Long = changeGeneration.get()
-
-        fun hasUsableIndex(): Boolean = usableOrNull()?.index != null
 
         /**
          * Returns the cached index immediately without blocking if one is usable, scheduling a
@@ -446,7 +452,7 @@ internal class FileNameIndex(
             val snapshot = usableOrNull() ?: return null
             if (snapshot.changeGeneration != changeGeneration.get()) {
                 isRebuildRequestedBySearch.set(true)
-                scheduleRebuildAfterChange()
+                rebuildAfterChange.schedule()
             }
             return snapshot.index
         }
@@ -470,19 +476,15 @@ internal class FileNameIndex(
             usableOrNull()?.let { snapshot ->
                 if (snapshot.changeGeneration != changeGeneration.get()) {
                     isRebuildRequestedBySearch.set(true)
-                    scheduleRebuildAfterChange()
+                    rebuildAfterChange.schedule()
                 }
                 return snapshot.index
             }
             val load = startLoadIfNeeded(rebuildStale = false) ?: return usableOrNull()?.index
-            while (true) {
-                try {
-                    return load.get(WAIT_POLL_MILLIS, TimeUnit.MILLISECONDS)
-                } catch (_: TimeoutException) {
-                    cancellationSignal?.throwIfCanceled()
-                } catch (_: ExecutionException) {
-                    return null
-                }
+            return try {
+                load.awaitSnapshotLoad { cancellationSignal?.throwIfCanceled() }
+            } catch (_: ExecutionException) {
+                null
             }
         }
 
@@ -494,7 +496,7 @@ internal class FileNameIndex(
 
         /** Drops the index; the next file search rebuilds it. */
         fun release() {
-            mainHandler.removeCallbacks(releaseExpired)
+            releaseExpired.cancel()
             cached = null
         }
 
@@ -552,33 +554,23 @@ internal class FileNameIndex(
             SnapshotLoadLog.loaded("File name index", index?.ids?.size ?: -1, startElapsed)
             val snapshot = Cached(index, SystemClock.elapsedRealtime(), generation)
             cached = snapshot
-            scheduleRelease()
+            releaseExpired.schedule()
             // Changes during the scan may be missing from it; pick them up with one more rebuild.
-            if (generation != changeGeneration.get()) scheduleRebuildAfterChange()
+            if (generation != changeGeneration.get()) rebuildAfterChange.schedule()
             return index
         }
 
-        // An expired index is never reused, so free it when it expires rather than at the next
-        // search. One timer for the newest snapshot; replaced indexes become collectable at once.
-        private fun scheduleRelease() {
-            mainHandler.removeCallbacks(releaseExpired)
-            mainHandler.postDelayed(releaseExpired, MAX_AGE_MILLIS)
-        }
 
         private fun releaseIfExpired() {
             val snapshot = cached ?: return
             val age = SystemClock.elapsedRealtime() - snapshot.loadedAtElapsedMillis
             if (age in 0 until MAX_AGE_MILLIS) {
-                mainHandler.postDelayed(releaseExpired, MAX_AGE_MILLIS - age)
+                releaseExpired.schedule(MAX_AGE_MILLIS - age)
             } else if (cached === snapshot) {
                 cached = null
             }
         }
 
-        private fun scheduleRebuildAfterChange() {
-            mainHandler.removeCallbacks(rebuildAfterChange)
-            mainHandler.postDelayed(rebuildAfterChange, CHANGE_REBUILD_DELAY_MILLIS)
-        }
 
         /** The cached index if it is within its TTL, even when MediaStore changed since. */
         private fun usableOrNull(): Cached? {
@@ -640,7 +632,7 @@ internal class FileNameIndex(
                 object : ContentObserver(Handler(Looper.getMainLooper())) {
                     override fun onChange(selfChange: Boolean) {
                         changeGeneration.incrementAndGet()
-                        scheduleRebuildAfterChange()
+                        rebuildAfterChange.schedule()
                     }
                 }
             val registered =
@@ -669,18 +661,6 @@ internal class FileNameIndex(
             if (allPresent) return true
             return containsIgnoringSeparators(name, compactQuery)
         }
-
-        private fun secondaryScore(
-            id: Long,
-            recentFileScoresById: Map<Long, Int>,
-            fileOpenCountsById: Map<Long, Int>,
-            signal: SecondaryRankingSignal,
-        ): Int =
-            when (signal) {
-                SecondaryRankingSignal.RECENCY -> recentFileScoresById[id] ?: 0
-                SecondaryRankingSignal.MOST_OPENED -> fileOpenCountsById[id] ?: 0
-                SecondaryRankingSignal.NONE -> 0
-            }
 
         private fun isFileNameSeparator(char: Char): Boolean =
             char == ' ' || char == '-' || char == '_' || char == '.'

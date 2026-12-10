@@ -273,44 +273,13 @@ class FuzzyAppSearchStrategy(
         searchAliases: List<String>,
         nickname: String?,
         initials: List<String>,
-    ): String? {
-        val hasNickname = !nickname.isNullOrBlank()
-        if (searchAliases.isEmpty() && !hasNickname && initials.isEmpty()) return null
-        val builder = StringBuilder()
-        for (i in 0 until searchAliases.size) {
-            val alias = searchAliases[i]
-            if (alias.isNotBlank()) {
-                if (builder.isNotEmpty()) builder.append(' ')
-                builder.append(alias)
-            }
-        }
-        if (hasNickname) {
-            if (!NicknameUtils.hasMultiple(nickname)) {
-                val trimmed = nickname!!.trim()
-                if (trimmed.isNotEmpty()) {
-                    if (builder.isNotEmpty()) builder.append(' ')
-                    builder.append(trimmed)
-                }
-            } else {
-                val aliases = NicknameUtils.split(nickname)
-                for (i in 0 until aliases.size) {
-                    val alias = aliases[i]
-                    if (alias.isNotBlank()) {
-                        if (builder.isNotEmpty()) builder.append(' ')
-                        builder.append(alias)
-                    }
-                }
-            }
-        }
-        for (i in 0 until initials.size) {
-            val initial = initials[i]
-            if (initial.isNotBlank()) {
-                if (builder.isNotEmpty()) builder.append(' ')
-                builder.append(initial)
-            }
-        }
-        return if (builder.isEmpty()) null else builder.toString()
-    }
+    ): String? =
+        searchAliases.asSequence()
+            .plus(NicknameUtils.split(nickname).asSequence())
+            .plus(initials.asSequence())
+            .filter { it.isNotBlank() }
+            .joinToString(separator = " ")
+            .ifBlank { null }
 
     private fun computeSubsequenceScore(
         preparedQuery: PreparedAppFuzzyQuery,
