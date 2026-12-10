@@ -95,6 +95,7 @@ android {
                 "ru",
                 "te",
                 "tr",
+                "uk",
                 "zh-rCN",
             )
     }

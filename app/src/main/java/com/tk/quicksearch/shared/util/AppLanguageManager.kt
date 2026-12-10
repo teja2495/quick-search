@@ -38,6 +38,7 @@ object AppLanguageManager {
             "ko",
             "it",
             "pl",
+            "uk",
             "nl",
             "el",
         )

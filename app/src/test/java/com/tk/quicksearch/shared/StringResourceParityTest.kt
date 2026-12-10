@@ -155,7 +155,7 @@ class StringResourceParityTest {
             }.toSet()
 
     private companion object {
-        const val EXPECTED_LOCALE_COUNT = 17
+        const val EXPECTED_LOCALE_COUNT = 18
         val RESOURCE_TAGS = setOf("string", "plurals", "string-array")
 
         /** Quantities each locale's grammar needs for integer counts (CLDR plural rules). */
@@ -178,6 +178,7 @@ class StringResourceParityTest {
                 "ru" to setOf("one", "few", "many", "other"),
                 "te" to setOf("one", "other"),
                 "tr" to setOf("one", "other"),
+                "uk" to setOf("one", "few", "many", "other"),
                 "zh-rCN" to setOf("other"),
             )
         val FORMAT_ARG = Regex("""%(?:(\d+)\$)?[-#+0,(]*\d*(?:\.\d+)?([a-zA-Z%])""")

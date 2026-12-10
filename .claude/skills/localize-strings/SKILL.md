@@ -5,7 +5,7 @@ description: Add, change, rename, or remove user-facing strings in Quick Search 
 
 # Localize strings
 
-The app ships English plus one locale per `values-*/strings.xml` folder (ar, de, el, es, fr, hi, in, it, ja, ko, nl, pl, pt-rBR, ru, te, tr, zh-rCN). Every translatable key must exist in all of them with the same format arguments, and every `<plurals>` needs the quantities its language uses.
+The app ships English plus one locale per `values-*/strings.xml` folder (ar, de, el, es, fr, hi, in, it, ja, ko, nl, pl, pt-rBR, ru, te, tr, uk, zh-rCN). Every translatable key must exist in all of them with the same format arguments, and every `<plurals>` needs the quantities its language uses.
 
 Use `scripts/add_strings.py` to edit string and plural keys across existing locales. It writes all files or nothing.
 
@@ -47,7 +47,7 @@ Required quantities per locale are the `PLURAL_QUANTITIES` table in `scripts/che
 
 - `one`/`other`: en, de, el, es, fr, hi, it, nl, pt-rBR, te, tr.
 - `other` only: in, ja, ko, zh-rCN.
-- `one`/`few`/`many`/`other`: ru, pl. Russian: 1, 21 → `one` (день); 2–4 → `few` (дня); 5–20, 0 → `many` (дней); `other` is for fractions and usually matches `few`.
+- `one`/`few`/`many`/`other`: pl, ru, uk. Russian/Ukrainian: 1, 21 → `one` (день); 2–4 → `few` (дня / дні); 5–20, 0 → `many` (дней / днів); `other` is for fractions and usually matches `few`.
 - `zero`/`one`/`two`/`few`/`many`/`other`: ar. 2 is the dual (يومان), 3–10 take the plural (أيام), 11–99 the accusative singular (يومًا), 100+ and `other` the singular (يوم). The `one` and `two` items may drop `%d` and spell the number out (مرة واحدة, مرتان); every other item, and `other` in all locales, keeps every format argument.
 - Abbreviated units (`%d min`, `%d ч`) still need every quantity, with the same text in each.
 
