@@ -181,13 +181,15 @@ class DeviceSettingsSearchHandler(
         enableFuzzyMatching: Boolean = false,
         resultLimit: Int = DEVICE_SETTINGS_RESULT_LIMIT,
     ): List<DeviceSetting> {
-        val rawNicknameMatches =
-            userPreferences.findSettingsWithMatchingNickname(queryContext.normalizedQuery)
-        val nicknameMatches =
-            if (rawNicknameMatches.isEmpty() || excludedIds.isEmpty()) {
-                rawNicknameMatches
+        // Direct nickname matching already happens inside searchPrepared via nicknameCache;
+        // matchingNicknameIds only needs trigger matches that wouldn't otherwise match title/nickname.
+        val rawTriggerMatches =
+            userPreferences.findSettingsWithMatchingTrigger(queryContext.normalizedQuery)
+        val triggerMatches =
+            if (rawTriggerMatches.isEmpty() || excludedIds.isEmpty()) {
+                rawTriggerMatches
             } else {
-                rawNicknameMatches.filterNotTo(HashSet(rawNicknameMatches.size)) { excludedIds.contains(it) }
+                rawTriggerMatches.filterNotTo(HashSet(rawTriggerMatches.size)) { excludedIds.contains(it) }
             }
 
         val nicknameCache = userPreferences.getAllSettingNicknames()
@@ -196,7 +198,7 @@ class DeviceSettingsSearchHandler(
             preparedCatalog = catalog.preparedCatalog,
             queryContext = queryContext,
             excludedIds = excludedIds,
-            matchingNicknameIds = nicknameMatches,
+            matchingNicknameIds = triggerMatches,
             nicknameCache = nicknameCache,
             recentSettingScores = recentSettingScores,
             settingOpenCounts = settingOpenCounts,

@@ -175,18 +175,8 @@ class FileSearchHandler(
             return (filteredExact + recentFiltered).distinctBy { it.uri.toString() }
         }
 
-        // Pre-fetch nicknames for all candidates so search() can apply them during
-        // ranking — avoids a second pass in UnifiedSearchHandler for display-name matches.
+        // Pass the cached file nickname map directly without allocating a per-search copy.
         val allNicknames = userPreferences.getAllFileNicknames()
-        val fileNicknames =
-            if (allNicknames.isEmpty()) {
-                emptyMap()
-            } else {
-                exactCandidates.associate { file ->
-                    val uri = file.uri.toString()
-                    uri to allNicknames[uri]
-                }
-            }
 
         return FileSearchAlgorithm.search(
             fullList = exactCandidates,
@@ -198,7 +188,7 @@ class FileSearchHandler(
             folderBlacklistPatterns = folderBlacklistPatterns,
             showFolders = showFolders,
             showSystemFiles = showSystemFiles,
-            fileNicknames = fileNicknames,
+            fileNicknames = allNicknames,
             recentFileScores = recentFileScores,
             fileOpenCounts = fileOpenCounts,
             secondaryRankingSignal = secondaryRankingSignal,

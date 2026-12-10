@@ -220,10 +220,19 @@ internal fun PersistentSearchBar(
             detectedCustomToolId = detectedCustomToolId,
             detectedTaskerIntentId = detectedTaskerIntentId,
         )
+    val activePrefixAliases =
+        remember(shortcutCodes, shortcutEnabled) {
+            buildSet {
+                for ((id, code) in shortcutCodes) {
+                    if (code.isNotBlank() && shortcutEnabled[id] != false) {
+                        addAll(splitAliasCodes(code))
+                    }
+                }
+            }
+        }
     val aliasOutputTransformation =
         rememberAliasHighlightOutputTransformation(
-            shortcutCodes = shortcutCodes,
-            shortcutEnabled = shortcutEnabled,
+            activeShortcutAliases = activePrefixAliases,
             triggerWords = triggerWords,
             isAliasSuffixEnabled = isAliasSuffixEnabled && !isAliasDetected,
             highlightColor = AppColors.LinkColor.readableOn(contrastBackground),
@@ -239,14 +248,6 @@ internal fun PersistentSearchBar(
             detectedShortcutTarget != null -> LeadingIconState.Shortcut(detectedShortcutTarget)
             detectedAliasSearchSection != null -> LeadingIconState.Section(detectedAliasSearchSection)
             else -> LeadingIconState.Search
-        }
-    val activePrefixAliases =
-        remember(shortcutCodes, shortcutEnabled) {
-            shortcutCodes.entries
-                .asSequence()
-                .filter { (id, code) -> code.isNotBlank() && (shortcutEnabled[id] != false) }
-                .flatMap { (_, code) -> splitAliasCodes(code) }
-                .toSet()
         }
 
     // Local text field state maintains cursor position even when state query changes from voice

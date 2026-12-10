@@ -15,12 +15,13 @@ object AppShortcutSearchPolicy {
         query: SearchQueryContext,
         textCache: SearchTextCache? = null,
     ): Int {
-        var best =
-            minOf(
-                SearchRankingUtils.calculateMatchPriority(prepared.preparedDisplayName, query),
-                SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache),
-            )
+        var best = SearchRankingUtils.calculateMatchPriority(prepared.preparedDisplayName, query)
         if (best == SearchRankingUtils.PRIORITY_STARTS_WITH) return best
+
+        if (!nickname.isNullOrBlank()) {
+            val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache)
+            if (nicknamePriority < best) best = nicknamePriority
+        }
 
         val appLabelPriority = SearchRankingUtils.calculateMatchPriority(prepared.preparedAppLabel, query)
         if (appLabelPriority < best) {
@@ -43,7 +44,8 @@ object AppShortcutSearchPolicy {
         if (!nickname.isNullOrBlank()) {
             val aliases = NicknameUtils.split(nickname)
             val appLabel = prepared.shortcut.appLabel
-            for (alias in aliases) {
+            for (i in aliases.indices) {
+                val alias = aliases[i]
                 val p1 =
                     SearchRankingUtils.calculateMatchPriority(
                         prepareText("$alias $appLabel", textCache),

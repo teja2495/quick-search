@@ -255,6 +255,9 @@ object SearchRankingUtils {
         if (normalizedQuery.isBlank()) return PRIORITY_NO_MATCH
 
         val primaryPriority = calculateMatchPriority(primaryText, normalizedQuery, queryTokens, compactQuery)
+        if (primaryPriority == PRIORITY_STARTS_WITH || nickname.isNullOrBlank()) {
+            return primaryPriority
+        }
         val nicknamePriority =
             bestNicknamePriority(nickname) { alias ->
                 val preparedAlias = SearchTextNormalizer.prepareForSearch(alias)
@@ -277,14 +280,15 @@ object SearchRankingUtils {
         if (query.normalizedQuery.isBlank()) return PRIORITY_NO_MATCH
 
         val primaryPriority = calculateMatchPriority(primaryText, query)
+        if (primaryPriority == PRIORITY_STARTS_WITH || nickname == null) {
+            return primaryPriority
+        }
         val nicknamePriority =
-            nickname?.let {
-                if (isExactNicknameMatch(it, query.normalizedQuery, query.compactQuery)) {
-                    PRIORITY_NICKNAME_STARTS_WITH
-                } else {
-                    toNicknamePriority(calculateMatchPriority(it, query))
-                }
-            } ?: PRIORITY_NO_MATCH
+            if (isExactNicknameMatch(nickname, query.normalizedQuery, query.compactQuery)) {
+                PRIORITY_NICKNAME_STARTS_WITH
+            } else {
+                toNicknamePriority(calculateMatchPriority(nickname, query))
+            }
         return minOf(primaryPriority, nicknamePriority)
     }
 
@@ -336,7 +340,16 @@ object SearchRankingUtils {
     ): Int {
         if (nickname.isNullOrBlank()) return PRIORITY_NO_MATCH
         if (!NicknameUtils.hasMultiple(nickname)) return score(nickname)
-        return NicknameUtils.split(nickname).minOfOrNull(score) ?: PRIORITY_NO_MATCH
+        val aliases = NicknameUtils.split(nickname)
+        var best = PRIORITY_NO_MATCH
+        for (i in aliases.indices) {
+            val priority = score(aliases[i])
+            if (priority < best) {
+                best = priority
+                if (best == PRIORITY_NICKNAME_STARTS_WITH) break
+            }
+        }
+        return best
     }
 
     /**

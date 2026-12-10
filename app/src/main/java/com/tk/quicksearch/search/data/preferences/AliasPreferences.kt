@@ -1,9 +1,9 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
-import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
+import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.searchEngines.getDefaultShortcutCode
 
 open class AliasPreferences(
@@ -11,26 +11,22 @@ open class AliasPreferences(
 ) : BasePreferences(context) {
     private val customizationStore = SearchCustomizationStore(context)
 
-    fun getAliasCode(engine: SearchEngine): String {
-        val aliasKey = "${BasePreferences.KEY_ALIAS_CODE_PREFIX}${engine.name}"
-        val defaultCode = engine.getDefaultShortcutCode()
-        val aliasValue = customizationStore.getString(aliasKey)
-        if (aliasValue != null) {
-            val normalizedAlias = normalizeShortcutCodeInput(aliasValue)
-            return if (normalizedAlias.isEmpty()) {
-                ""
-            } else if (isValidGeneralAliasCode(normalizedAlias)) {
-                if (aliasValue != normalizedAlias) {
-                    customizationStore.putString(aliasKey, normalizedAlias)
-                }
-                normalizedAlias
-            } else {
-                customizationStore.putString(aliasKey, null)
-                ""
-            }
-        }
+    private val index: AliasIndex get() = AliasIndexCache.get(customizationStore)
 
-        return defaultCode
+    fun getAliasCode(engine: SearchEngine): String {
+        val current = index
+        val targetId = engine.name
+        val rawValue = current.rawByTargetId[targetId] ?: return engine.getDefaultShortcutCode()
+        if (rawValue.isEmpty()) return ""
+        val validNormalized = current.validWordsById[targetId]
+        if (validNormalized != null) {
+            if (rawValue != validNormalized) {
+                customizationStore.putString("${BasePreferences.KEY_ALIAS_CODE_PREFIX}$targetId", validNormalized)
+            }
+            return validNormalized
+        }
+        customizationStore.putString("${BasePreferences.KEY_ALIAS_CODE_PREFIX}$targetId", null)
+        return ""
     }
 
     fun setAliasCode(
@@ -50,33 +46,19 @@ open class AliasPreferences(
     }
 
     fun getAliasCode(targetId: String): String? {
-        val aliasKey = "${BasePreferences.KEY_ALIAS_CODE_PREFIX}$targetId"
-        val storedCode = customizationStore.getString(aliasKey) ?: return null
-        if (storedCode.isEmpty()) return ""
-        val normalizedCode = normalizeShortcutCodeInput(storedCode)
-        if (customizationStore.getString(aliasKey).isNullOrEmpty() && isValidGeneralAliasCode(normalizedCode)) {
-            customizationStore.putString(aliasKey, normalizedCode)
-        }
-        return if (isValidGeneralAliasCode(normalizedCode)) {
-            normalizedCode
-        } else {
-            customizationStore.putString(aliasKey, null)
-            null
-        }
+        val current = index
+        val rawValue = current.rawByTargetId[targetId] ?: return null
+        if (rawValue.isEmpty()) return ""
+        val validNormalized = current.validWordsById[targetId]
+        if (validNormalized != null) return validNormalized
+        customizationStore.putString("${BasePreferences.KEY_ALIAS_CODE_PREFIX}$targetId", null)
+        return null
     }
 
     fun getAliasCodeAllowSingleChar(targetId: String): String? {
-        val aliasKey = "${BasePreferences.KEY_ALIAS_CODE_PREFIX}$targetId"
-        val storedCode = customizationStore.getString(aliasKey) ?: return null
-        val normalizedCode = normalizeShortcutCodeInput(storedCode)
-        if (customizationStore.getString(aliasKey).isNullOrEmpty() && normalizedCode.isNotEmpty()) {
-            customizationStore.putString(aliasKey, normalizedCode)
-        }
-        return if (normalizedCode.isNotEmpty()) {
-            normalizedCode
-        } else {
-            null
-        }
+        val current = index
+        if (targetId !in current.rawByTargetId) return null
+        return current.validWordsById[targetId]
     }
 
     fun setAliasCode(
@@ -116,14 +98,56 @@ open class AliasPreferences(
     fun getAllAliasCodes(): Map<SearchEngine, String> =
         SearchEngine.values().associateWith { getAliasCode(it) }
 
-    fun getAllAliasWordsById(): Map<String, String> =
-        customizationStore.snapshot().mapNotNull { (key, value) ->
-            if (!key.startsWith(BasePreferences.KEY_ALIAS_CODE_PREFIX)) return@mapNotNull null
-            val normalized = normalizeShortcutCodeInput(value as? String ?: return@mapNotNull null)
-            if (isValidGeneralAliasCode(normalized)) {
-                key.removePrefix(BasePreferences.KEY_ALIAS_CODE_PREFIX) to normalized
-            } else {
-                null
+    fun getAllAliasWordsById(): Map<String, String> = index.validWordsById
+
+    private class AliasIndex(
+        val version: Long,
+        val source: Any,
+        val rawByTargetId: Map<String, String>,
+        val validWordsById: Map<String, String>,
+    )
+
+    private object AliasIndexCache {
+        private val lock = Any()
+
+        @Volatile
+        private var index: AliasIndex? = null
+
+        fun get(store: SearchCustomizationStore): AliasIndex {
+            val current = index
+            if (current != null && isCurrent(current, store)) return current
+            return synchronized(lock) {
+                index?.takeIf { isCurrent(it, store) }
+                    ?: build(store).also { index = it }
             }
-        }.toMap()
+        }
+
+        private fun isCurrent(
+            index: AliasIndex,
+            store: SearchCustomizationStore,
+        ): Boolean = index.version == SearchCustomizationStore.version && index.source === store.preferencesIdentity
+
+        private fun build(store: SearchCustomizationStore): AliasIndex {
+            val version = SearchCustomizationStore.version
+            val rawByTargetId = HashMap<String, String>()
+            val validWordsById = HashMap<String, String>()
+            for ((key, value) in store.rawSnapshot()) {
+                if (value !is String || !key.startsWith(BasePreferences.KEY_ALIAS_CODE_PREFIX)) continue
+                val targetId = key.removePrefix(BasePreferences.KEY_ALIAS_CODE_PREFIX)
+                rawByTargetId[targetId] = value
+                if (value.isNotEmpty()) {
+                    val normalized = normalizeShortcutCodeInput(value)
+                    if (isValidGeneralAliasCode(normalized)) {
+                        validWordsById[targetId] = normalized
+                    }
+                }
+            }
+            return AliasIndex(
+                version = version,
+                source = store.preferencesIdentity,
+                rawByTargetId = rawByTargetId,
+                validWordsById = validWordsById,
+            )
+        }
+    }
 }

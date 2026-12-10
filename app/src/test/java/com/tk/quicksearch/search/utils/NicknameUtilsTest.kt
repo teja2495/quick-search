@@ -29,4 +29,15 @@ class NicknameUtilsTest {
         assertNull(NicknameUtils.normalizeInput(", ,"))
         assertNull(NicknameUtils.normalizeInput("  "))
     }
+
+    @Test
+    fun searchTextReplacesCommaSeparatorsWithSpaces() {
+        assertEquals("tv", NicknameUtils.searchText("tv"))
+        assertEquals("tv", NicknameUtils.searchText(" tv "))
+        assertEquals("tv remote", NicknameUtils.searchText(" tv , remote , tv "))
+        assertEquals(",", NicknameUtils.searchText(" , "))
+        assertNull(NicknameUtils.searchText(", ,"))
+        assertNull(NicknameUtils.searchText("   "))
+        assertNull(NicknameUtils.searchText(null))
+    }
 }

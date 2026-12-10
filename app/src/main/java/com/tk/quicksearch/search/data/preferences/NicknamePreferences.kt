@@ -68,6 +68,9 @@ class NicknamePreferences(
 
     fun getAllFileNicknames(): Map<String, String> = index.files
 
+    /** File nicknames pre-indexed by MediaStore ID, computed once per customization write. */
+    fun getAllFileNicknamesById(): Map<Long, String> = index.filesByMediaStoreId
+
     fun getFileNickname(uri: String): String? = index.files[uri]
 
     fun setFileNickname(
@@ -128,24 +131,32 @@ class NicknamePreferences(
     ): Set<K> {
         if (nicknames.isEmpty()) return emptySet()
         val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query).trim()
-        if (normalizedQuery.isBlank()) return emptySet()
+        if (normalizedQuery.isEmpty()) return emptySet()
         val compactQuery = SearchTextNormalizer.removeSearchWhitespace(normalizedQuery)
 
-        val matching = mutableSetOf<K>()
+        var matching: HashSet<K>? = null
         for ((id, nickname) in nicknames) {
-            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) matching.add(id)
+            if (nicknameMatchesQuery(nickname, normalizedQuery, compactQuery)) {
+                (matching ?: HashSet<K>(4).also { matching = it }).add(id)
+            }
         }
-        return matching
+        return matching ?: emptySet()
     }
 
     private fun nicknameMatchesQuery(
         nickname: String,
         normalizedQuery: String,
         compactQuery: String,
-    ): Boolean =
-        normalizedAliases(nickname).any { alias ->
-            alias.normalized.contains(normalizedQuery) || alias.compact.contains(compactQuery)
+    ): Boolean {
+        val aliases = normalizedAliases(nickname)
+        for (i in aliases.indices) {
+            val alias = aliases[i]
+            if (alias.normalized.contains(normalizedQuery) || alias.compact.contains(compactQuery)) {
+                return true
+            }
         }
+        return false
+    }
 
     private class NormalizedAlias(
         val normalized: String,
@@ -160,6 +171,7 @@ class NicknamePreferences(
         val appShortcuts: Map<String, String>,
         val contacts: Map<Long, String>,
         val files: Map<String, String>,
+        val filesByMediaStoreId: Map<Long, String>,
         val settings: Map<String, String>,
         val calendarEvents: Map<Long, String>,
     ) {
@@ -198,9 +210,10 @@ class NicknamePreferences(
             val appShortcuts = HashMap<String, String>()
             val contacts = HashMap<Long, String>()
             val files = HashMap<String, String>()
+            val filesByMediaStoreId = HashMap<Long, String>()
             val settings = HashMap<String, String>()
             val calendarEvents = HashMap<Long, String>()
-            for ((key, value) in store.snapshot()) {
+            for ((key, value) in store.rawSnapshot()) {
                 if (value !is String) continue
                 when {
                     // The shortcut prefix extends the app prefix, so check it first.
@@ -215,8 +228,13 @@ class NicknamePreferences(
                             contacts[it] = value
                         }
 
-                    key.startsWith(BasePreferences.KEY_NICKNAME_FILE_PREFIX) ->
-                        files[key.removePrefix(BasePreferences.KEY_NICKNAME_FILE_PREFIX)] = value
+                    key.startsWith(BasePreferences.KEY_NICKNAME_FILE_PREFIX) -> {
+                        val uri = key.removePrefix(BasePreferences.KEY_NICKNAME_FILE_PREFIX)
+                        files[uri] = value
+                        com.tk.quicksearch.search.data.FileSearchRepository.parseMediaStoreFileId(uri)?.let { id ->
+                            filesByMediaStoreId[id] = value
+                        }
+                    }
 
                     key.startsWith(BasePreferences.KEY_NICKNAME_SETTING_PREFIX) ->
                         settings[key.removePrefix(BasePreferences.KEY_NICKNAME_SETTING_PREFIX)] = value
@@ -234,6 +252,7 @@ class NicknamePreferences(
                 appShortcuts = appShortcuts,
                 contacts = contacts,
                 files = files,
+                filesByMediaStoreId = filesByMediaStoreId,
                 settings = settings,
                 calendarEvents = calendarEvents,
             )

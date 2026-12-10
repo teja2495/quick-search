@@ -22,12 +22,17 @@ data class PreparedSearchText(
  */
 class SearchTextCache {
     private val entries = ConcurrentHashMap<String, PreparedSearchText>()
+    private val fuzzyEntries = ConcurrentHashMap<String, FuzzyMatcher.PreparedText>()
 
     fun prepare(text: String): PreparedSearchText =
         entries.computeIfAbsent(text, SearchTextNormalizer::prepareForSearch)
 
+    fun prepareFuzzy(normalizedText: String): FuzzyMatcher.PreparedText =
+        fuzzyEntries.computeIfAbsent(normalizedText, FuzzyMatcher::prepareText)
+
     fun clear() {
         entries.clear()
+        fuzzyEntries.clear()
     }
 }
 

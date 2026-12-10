@@ -27,6 +27,9 @@ internal class SearchCustomizationStore private constructor(context: Context, up
 
     fun snapshot(): Map<String, *> = indexedPrefs.all.filterKeys { it != KEY_SCHEMA_VERSION }
 
+    /** Unfiltered backing snapshot for internal index builders that already filter by key prefix. */
+    fun rawSnapshot(): Map<String, *> = indexedPrefs.all
+
     fun registerChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         indexedPrefs.registerOnSharedPreferenceChangeListener(listener)
     }
@@ -52,9 +55,16 @@ internal class SearchCustomizationStore private constructor(context: Context, up
     }
 
     private fun upgradeDualWrittenIndex() {
-        if (indexedPrefs.getInt(KEY_SCHEMA_VERSION, 0) != DUAL_WRITTEN_SCHEMA) return
+        if (upgradedPreferences === indexedPrefs) return
+        if (indexedPrefs.getInt(KEY_SCHEMA_VERSION, 0) != DUAL_WRITTEN_SCHEMA) {
+            upgradedPreferences = indexedPrefs
+            return
+        }
         synchronized(migrationLock) {
-            if (indexedPrefs.getInt(KEY_SCHEMA_VERSION, 0) != DUAL_WRITTEN_SCHEMA) return
+            if (indexedPrefs.getInt(KEY_SCHEMA_VERSION, 0) != DUAL_WRITTEN_SCHEMA) {
+                upgradedPreferences = indexedPrefs
+                return
+            }
             // Schema 1 dual-wrote both files, so the index already holds the current values;
             // only copy what it lacks, then drop the legacy copies.
             val legacyKeys = legacyPrefs.all.filterKeys(::isIndexedKey)
@@ -63,6 +73,7 @@ internal class SearchCustomizationStore private constructor(context: Context, up
                 if (value is String && !indexedPrefs.contains(key)) indexEditor.putString(key, value)
             }
             if (!indexEditor.putInt(KEY_SCHEMA_VERSION, SCHEMA_VERSION).commit()) return
+            upgradedPreferences = indexedPrefs
             markChanged()
             if (legacyKeys.isNotEmpty()) {
                 legacyPrefs.edit().apply { legacyKeys.keys.forEach(::remove) }.commit()
@@ -77,6 +88,9 @@ internal class SearchCustomizationStore private constructor(context: Context, up
         private const val SCHEMA_VERSION = 2
         private val migrationLock = Any()
         private val writeVersion = AtomicLong()
+
+        @Volatile
+        private var upgradedPreferences: Any? = null
 
         /**
          * Process-wide count of writes to the index. Every write goes through this class, so

@@ -54,4 +54,20 @@ class AliasParserTest {
         assertNull(AliasParser.detectSuffixAlias("cats x ", aliases))
         assertNull(AliasParser.detectSuffixAlias(" ", aliases))
     }
+
+    @Test
+    fun `suffix alias collapses tabs and mixed whitespace and supports non-ascii aliases`() {
+        val unicodeAliases = mapOf("café" to "coffee", "g" to "google")
+
+        val tabMatch = AliasParser.detectSuffixAlias("  hello\t\tworld   G ", unicodeAliases)
+        assertEquals("google", tabMatch?.target)
+        assertEquals("hello world", tabMatch?.queryWithoutAlias)
+
+        val unicodeMatch = AliasParser.detectSuffixAlias("iced latte CAFÉ", unicodeAliases, requireTrailingSpace = false)
+        assertEquals("coffee", unicodeMatch?.target)
+        assertEquals("iced latte", unicodeMatch?.queryWithoutAlias)
+
+        assertNull(AliasParser.detectPrefixAlias("g cats", emptyMap<String, String>()))
+        assertNull(AliasParser.detectSuffixAlias("cats g ", emptyMap<String, String>()))
+    }
 }

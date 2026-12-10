@@ -86,6 +86,8 @@ class AliasHandler(
             )
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
+        private val FEATURE_ALIAS_DEFINITIONS_BY_ID: Map<String, FeatureAliasDefinition> =
+            FEATURE_ALIAS_DEFINITIONS.associateBy { it.featureId }
         val SEARCH_SECTION_ALIAS_IDS = SearchSectionRegistry.searchSectionAliasIds
 
         // File types the Files alias filter chips offer; each alias opens Files with that chip selected.
@@ -144,71 +146,73 @@ class AliasHandler(
             searchTargetsProvider().ifEmpty {
                 SearchEngine.values().map { SearchTarget.Engine(it) }
             }
-        aliasCodes =
-            targets.associate { target ->
-                val id = target.getId()
-                val code =
-                    when (target) {
-                        is SearchTarget.Engine -> {
-                            userPreferences.getAliasCode(target.engine)
-                        }
+        val codesBuilder = HashMap<String, String>(targets.size + TOOL_ALIAS_IDS.size + 16)
+        val enabledBuilder = HashMap<String, Boolean>(targets.size + TOOL_ALIAS_IDS.size + 16)
 
-                        is SearchTarget.Browser -> {
-                            userPreferences.getAliasCode(id).orEmpty()
-                        }
-
-                        is SearchTarget.Custom -> {
-                            userPreferences.getAliasCode(id).orEmpty()
-                        }
-                    }
-                id to code
-            }
-        aliasEnabled =
-            targets.associate { target ->
-                val id = target.getId()
-                val enabled = aliasCodes[id].orEmpty().isNotEmpty()
-                id to enabled
-            }
-        TOOL_ALIAS_IDS.forEach(::loadToolAlias)
-        loadCustomToolAliases()
-        loadTaskerIntentAliases()
-
-        (SEARCH_SECTION_ALIAS_IDS + FILE_TYPE_ALIAS_IDS.values).forEach { sectionAliasId ->
-            val aliasCode = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
-            aliasCodes =
-                aliasCodes.toMutableMap().apply {
-                    put(sectionAliasId, aliasCode)
+        for (target in targets) {
+            val id = target.getId()
+            val code =
+                when (target) {
+                    is SearchTarget.Engine -> userPreferences.getAliasCode(target.engine)
+                    is SearchTarget.Browser -> userPreferences.getAliasCode(id).orEmpty()
+                    is SearchTarget.Custom -> userPreferences.getAliasCode(id).orEmpty()
                 }
-            aliasEnabled =
-                aliasEnabled.toMutableMap().apply {
-                    put(sectionAliasId, aliasCode.isNotEmpty())
-                }
+            codesBuilder[id] = code
+            enabledBuilder[id] = code.isNotEmpty()
         }
+
+        TOOL_ALIAS_IDS.forEach { loadToolAlias(it, codesBuilder, enabledBuilder) }
+        loadCustomToolAliases(codesBuilder, enabledBuilder)
+        loadTaskerIntentAliases(codesBuilder, enabledBuilder)
+
+        for (sectionAliasId in SEARCH_SECTION_ALIAS_IDS) {
+            val aliasCode = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
+            codesBuilder[sectionAliasId] = aliasCode
+            enabledBuilder[sectionAliasId] = aliasCode.isNotEmpty()
+        }
+        for (fileTypeAliasId in FILE_TYPE_ALIAS_IDS.values) {
+            val aliasCode = userPreferences.getAliasCodeAllowSingleChar(fileTypeAliasId).orEmpty()
+            codesBuilder[fileTypeAliasId] = aliasCode
+            enabledBuilder[fileTypeAliasId] = aliasCode.isNotEmpty()
+        }
+
+        aliasCodes = codesBuilder
+        aliasEnabled = enabledBuilder
     }
 
-    private fun loadCustomToolAliases() {
+    private fun loadCustomToolAliases(
+        codesBuilder: MutableMap<String, String>,
+        enabledBuilder: MutableMap<String, Boolean>,
+    ) {
         val customTools = userPreferences.getCustomTools()
         val disabledCustomTools = userPreferences.getDisabledCustomTools()
         customTools.forEach { tool ->
             if (tool.id in disabledCustomTools) return@forEach
             val alias = userPreferences.getAliasCode(tool.id).orEmpty().trim()
             val normalized = if (isValidGeneralAliasCode(alias)) normalizeShortcutCodeInput(alias) else ""
-            aliasCodes = aliasCodes.toMutableMap().apply { put(tool.id, normalized) }
-            aliasEnabled = aliasEnabled.toMutableMap().apply { put(tool.id, normalized.isNotEmpty()) }
+            codesBuilder[tool.id] = normalized
+            enabledBuilder[tool.id] = normalized.isNotEmpty()
         }
     }
 
-    private fun loadTaskerIntentAliases() {
+    private fun loadTaskerIntentAliases(
+        codesBuilder: MutableMap<String, String>,
+        enabledBuilder: MutableMap<String, Boolean>,
+    ) {
         if (!taskerInstalled) return
         userPreferences.getTaskerIntentTools().forEach { tool ->
             val alias = userPreferences.getAliasCode(tool.id).orEmpty().trim()
             val normalized = if (isValidGeneralAliasCode(alias)) normalizeShortcutCodeInput(alias) else ""
-            aliasCodes = aliasCodes.toMutableMap().apply { put(tool.id, normalized) }
-            aliasEnabled = aliasEnabled.toMutableMap().apply { put(tool.id, normalized.isNotEmpty()) }
+            codesBuilder[tool.id] = normalized
+            enabledBuilder[tool.id] = normalized.isNotEmpty()
         }
     }
 
-    private fun loadToolAlias(toolAliasId: String) {
+    private fun loadToolAlias(
+        toolAliasId: String,
+        codesBuilder: MutableMap<String, String>,
+        enabledBuilder: MutableMap<String, Boolean>,
+    ) {
         val storedAlias = userPreferences.getAliasCode(toolAliasId)
         val persistedAlias =
             storedAlias
@@ -227,14 +231,8 @@ class AliasHandler(
         } else if (persistedAlias != normalizedAlias && normalizedAlias.isNotEmpty()) {
             userPreferences.setAliasCodeAllowSingleChar(toolAliasId, normalizedAlias)
         }
-        aliasCodes =
-            aliasCodes.toMutableMap().apply {
-                put(toolAliasId, normalizedAlias)
-            }
-        aliasEnabled =
-            aliasEnabled.toMutableMap().apply {
-                put(toolAliasId, normalizedAlias.isNotEmpty())
-            }
+        codesBuilder[toolAliasId] = normalizedAlias
+        enabledBuilder[toolAliasId] = normalizedAlias.isNotEmpty()
     }
 
     private fun ensureInitialized() {
@@ -374,16 +372,27 @@ class AliasHandler(
     }
 
     fun getFeatureAliasDefinition(featureId: String): FeatureAliasDefinition? =
-        FEATURE_ALIAS_DEFINITIONS.firstOrNull { it.featureId == featureId }
+        FEATURE_ALIAS_DEFINITIONS_BY_ID[featureId]
 
     fun detectAliasAtStart(query: String): Pair<String, AliasTarget>? {
-        if (query.isBlank()) return null
         // A leading alias needs a word followed by whitespace; skip building the table otherwise.
-        if (query.trimStart().none { it.isWhitespace() }) return null
+        if (!hasWhitespaceAfterFirstToken(query)) return null
         ensureInitialized()
 
         val match = AliasParser.detectPrefixAlias(query, leadingAliases()) ?: return null
         return Pair(match.queryWithoutAlias, match.target)
+    }
+
+    private fun hasWhitespaceAfterFirstToken(query: String): Boolean {
+        val len = query.length
+        var i = 0
+        while (i < len && query[i].isWhitespace()) i++
+        if (i == len) return false
+        while (i < len) {
+            if (query[i].isWhitespace()) return true
+            i++
+        }
+        return false
     }
 
     private fun leadingAliases(): Map<String, AliasTarget> {
@@ -395,9 +404,9 @@ class AliasHandler(
         cachedPrefixAliases?.let { cached ->
             if (cached.matches(targets, codes, enabled, hasLlmApiKey, tasker)) return cached.aliases
         }
-        val aliases = mutableMapOf<String, AliasTarget>()
-        collectLeadingSearchTargetAliases(aliases, targets, hasLlmApiKey)
-        collectLeadingFeatureAliases(aliases)
+        val aliases = HashMap<String, AliasTarget>(codes.size + 16)
+        collectLeadingSearchTargetAliases(aliases, targets, codes, enabled, hasLlmApiKey)
+        collectLeadingFeatureAliases(aliases, codes)
         collectLeadingSectionAliases(aliases, codes, enabled)
         collectLeadingCustomToolAliases(aliases, codes, enabled)
         collectLeadingTaskerIntentAliases(aliases, codes, enabled, tasker)
@@ -407,11 +416,12 @@ class AliasHandler(
 
     /** Detects any alias typed as the last word of the query (Alias after Query). */
     fun detectAliasAtEnd(query: String): Pair<String, AliasTarget>? {
-        if (query.isBlank()) return null
+        val len = query.length
+        if (len == 0) return null
         if (!userPreferences.isAliasSuffixEnabled()) return null
         val requireTrailingSpace = userPreferences.isAliasTriggerAfterSpaceEnabled()
         // The parser needs this trailing space too; skip building the table without it.
-        if (requireTrailingSpace && !query.last().isWhitespace()) return null
+        if (requireTrailingSpace && !query[len - 1].isWhitespace()) return null
         ensureInitialized()
 
         // Trailing aliases use the same table as leading ones, so every alias works at either end.
@@ -426,6 +436,8 @@ class AliasHandler(
     private fun collectLeadingSearchTargetAliases(
         aliases: MutableMap<String, AliasTarget>,
         targetsSnapshot: List<SearchTarget>,
+        codes: Map<String, String>,
+        enabled: Map<String, Boolean>,
         hasLlmApiKey: Boolean,
     ) {
         val targets =
@@ -439,16 +451,30 @@ class AliasHandler(
             ) {
                 continue
             }
-            if (!isAliasEnabled(target)) continue
+            val id = target.getId()
+            val code =
+                codes[id]
+                    ?: when (target) {
+                        is SearchTarget.Engine -> userPreferences.getAliasCode(target.engine)
+                        is SearchTarget.Browser -> userPreferences.getAliasCode(id).orEmpty()
+                        is SearchTarget.Custom -> userPreferences.getAliasCode(id).orEmpty()
+                    }
+            if (enabled[id] == false || code.isEmpty()) continue
 
-            splitAliasCodes(getAlias(target)).forEach { aliases[it] = AliasTarget.Search(target) }
+            splitAliasCodes(code).forEach { aliases[it] = AliasTarget.Search(target) }
         }
     }
 
-    private fun collectLeadingFeatureAliases(aliases: MutableMap<String, AliasTarget>) {
+    private fun collectLeadingFeatureAliases(
+        aliases: MutableMap<String, AliasTarget>,
+        codes: Map<String, String>,
+    ) {
         TOOL_ALIAS_IDS.forEach { featureAliasId ->
-            splitAliasCodes(getAlias(featureAliasId)).forEach {
-                aliases[it] = AliasTarget.Feature(featureAliasId)
+            val code = codes[featureAliasId] ?: userPreferences.getAliasCode(featureAliasId).orEmpty()
+            if (code.isNotEmpty()) {
+                splitAliasCodes(code).forEach {
+                    aliases[it] = AliasTarget.Feature(featureAliasId)
+                }
             }
         }
     }

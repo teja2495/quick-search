@@ -271,7 +271,7 @@ internal object ContactSearchSnapshot {
             if (hasExcluded && contactId in excludedContactIds) continue
 
             var priority = SearchRankingUtils.calculateMatchPriority(entry.preparedPrimaryName, queryContext)
-            if (hasNicknames) {
+            if (hasNicknames && priority > SearchRankingUtils.PRIORITY_STARTS_WITH) {
                 val nickname = contactNicknames[contactId]
                 if (nickname != null) {
                     val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, textCache)
@@ -337,7 +337,7 @@ internal object ContactSearchSnapshot {
             inspectedCandidates++
             val nickname = if (hasNicknames) contactNicknames[contactId] else null
             val preparedNickname = nickname?.let { textCache.prepare(it) }
-            val fuzzyNickname = preparedNickname?.let { FuzzyMatcher.prepareText(it.normalized) }
+            val fuzzyNickname = preparedNickname?.let { textCache.prepareFuzzy(it.normalized) }
             val fuzzyScore =
                 FuzzyMatcher.score(
                     query = preparedQuery,

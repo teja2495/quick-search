@@ -363,7 +363,7 @@ object AppShortcutSearchAlgorithm {
                             entry.fuzzyAppLabel
                         } else {
                             val supportingText = "${entry.shortcut.appLabel} $nickname"
-                            FuzzyMatcher.prepareText(textCache.prepare(supportingText).normalized)
+                            textCache.prepareFuzzy(textCache.prepare(supportingText).normalized)
                         }
                     val fuzzyScore =
                         FuzzyMatcher.score(

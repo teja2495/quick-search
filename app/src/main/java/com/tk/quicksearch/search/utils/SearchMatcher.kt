@@ -83,25 +83,14 @@ class CachedSearchMatcher(
         nickname: String?,
     ): Int {
         val prepared = textCache.prepare(primaryText)
-        val effectiveNickname = nickname?.takeIf { it.isNotBlank() }
-        // A nickname may hold several comma-separated aliases; score each and keep the best.
-        if (effectiveNickname == null || !NicknameUtils.hasMultiple(effectiveNickname)) {
-            return SearchRankingUtils.calculateMatchPriorityWithNickname(
-                primaryText = prepared,
-                nickname = effectiveNickname?.let(textCache::prepare),
-                query = query,
-            )
+        val primaryPriority = SearchRankingUtils.calculateMatchPriority(prepared, query)
+        if (primaryPriority == SearchRankingUtils.PRIORITY_STARTS_WITH || nickname.isNullOrBlank()) {
+            return primaryPriority
         }
-        return NicknameUtils
-            .split(effectiveNickname)
-            .minOfOrNull { alias ->
-                SearchRankingUtils.calculateMatchPriorityWithNickname(
-                    primaryText = prepared,
-                    nickname = textCache.prepare(alias),
-                    query = query,
-                )
-            }
-            ?: SearchRankingUtils.calculateMatchPriority(prepared, query)
+        return minOf(
+            primaryPriority,
+            SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache),
+        )
     }
 
     override fun matchAny(

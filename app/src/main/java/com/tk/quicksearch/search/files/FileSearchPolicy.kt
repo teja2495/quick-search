@@ -98,7 +98,9 @@ object FileSearchPolicy {
                 queryTokens = preparedQuery.queryTokens,
                 compactQuery = preparedQuery.compactQuery,
             )
-        if (nickname.isNullOrBlank()) return primaryPriority
+        if (primaryPriority == SearchRankingUtils.PRIORITY_STARTS_WITH || nickname.isNullOrBlank()) {
+            return primaryPriority
+        }
 
         // File normalization turns commas into spaces, so split the aliases before normalizing.
         val aliases = NicknameUtils.split(nickname)
@@ -126,7 +128,10 @@ object FileSearchPolicy {
                         base + 1
                     }
                 }
-            if (aliasPriority < best) best = aliasPriority
+            if (aliasPriority < best) {
+                best = aliasPriority
+                if (best == 2) break
+            }
         }
         return best
     }

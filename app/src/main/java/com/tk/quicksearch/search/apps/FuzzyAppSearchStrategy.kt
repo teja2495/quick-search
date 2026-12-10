@@ -231,13 +231,7 @@ class FuzzyAppSearchStrategy(
         }
         if (initials.any { it.contains(tokenLower) }) return true
 
-        val alternateNames =
-            searchAliases.asSequence()
-                .plus(NicknameUtils.split(nickname).asSequence())
-                .plus(initials.asSequence())
-                .filter { it.isNotBlank() }
-                .joinToString(separator = " ")
-                .ifBlank { null }
+        val alternateNames = buildAlternateNames(searchAliases, nickname, initials)
         val policy = preparedToken.policy
         if (!policy.enabled) return false
         val score = computeScore(preparedToken, appName, alternateNames)
@@ -273,13 +267,24 @@ class FuzzyAppSearchStrategy(
         searchAliases: List<String>,
         nickname: String?,
         initials: List<String>,
-    ): String? =
-        searchAliases.asSequence()
-            .plus(NicknameUtils.split(nickname).asSequence())
-            .plus(initials.asSequence())
-            .filter { it.isNotBlank() }
-            .joinToString(separator = " ")
-            .ifBlank { null }
+    ): String? {
+        val nickParts = NicknameUtils.split(nickname)
+        if (searchAliases.isEmpty() && nickParts.isEmpty() && initials.isEmpty()) return null
+        val sb = StringBuilder()
+        fun appendAll(items: List<String>) {
+            for (i in items.indices) {
+                val item = items[i]
+                if (item.isNotBlank()) {
+                    if (sb.isNotEmpty()) sb.append(' ')
+                    sb.append(item)
+                }
+            }
+        }
+        appendAll(searchAliases)
+        appendAll(nickParts)
+        appendAll(initials)
+        return if (sb.isEmpty()) null else sb.toString()
+    }
 
     private fun computeSubsequenceScore(
         preparedQuery: PreparedAppFuzzyQuery,

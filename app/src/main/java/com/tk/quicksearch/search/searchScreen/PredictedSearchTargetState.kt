@@ -85,25 +85,30 @@ internal fun rememberPredictedSearchTargetState(
                     )
                 }
             }
-    val suffixAliasMatchIgnoringTrailingSpace =
+    val suffixAliasTargets =
             remember(
-                    state.query,
                     state.isAliasSuffixEnabled,
                     enabledTargets,
                     state.shortcutCodes,
                     state.shortcutEnabled,
             ) {
                 if (!state.isAliasSuffixEnabled) {
-                    null
+                    emptyMap()
                 } else {
-                    detectSuffixSearchTargetAlias(
-                            query = state.query,
+                    buildSuffixSearchTargetAliases(
                             enabledTargets = enabledTargets,
                             shortcutCodes = state.shortcutCodes,
                             shortcutEnabled = state.shortcutEnabled,
-                            requireTrailingSpace = false,
                     )
                 }
+            }
+    val suffixAliasMatchIgnoringTrailingSpace =
+            remember(state.query, suffixAliasTargets) {
+                detectSuffixSearchTargetAlias(
+                        query = state.query,
+                        aliases = suffixAliasTargets,
+                        requireTrailingSpace = false,
+                )
             }
     val hasSuffixAliasKeywordAtQueryEnd = suffixAliasMatchIgnoringTrailingSpace != null
     val isOtherSearchResultVisible =

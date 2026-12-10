@@ -270,13 +270,13 @@ internal fun SearchScreenContent(
     val isWeatherAliasMode = state.isWeatherAliasMode
     val activeCustomTool = state.detectedCustomToolId?.let { id -> state.customTools.find { it.id == id } }
     val activeTaskerIntent = state.detectedTaskerIntentId?.let { id -> state.taskerIntentTools.find { it.id == id } }
-    val triggerWords by
-            produceState<Collection<String>>(
-                    initialValue = emptyList(),
+    val triggerLookup by
+            produceState(
+                    initialValue = PreparedTriggerLookup.EMPTY,
                     getAllTriggerWordsById,
                     state.nicknameUpdateVersion,
             ) {
-                value = withContext(Dispatchers.IO) { getAllTriggerWordsById().values.toList() }
+                value = withContext(Dispatchers.IO) { PreparedTriggerLookup.from(getAllTriggerWordsById()) }
             }
 
     val searchHintText = rememberSearchHint(state)
@@ -486,13 +486,13 @@ internal fun SearchScreenContent(
             settingsParams = settingsParams,
             notesParams = notesParams,
             getAllContactActionTriggers = getAllContactActionTriggers,
-            triggerWords = triggerWords,
+            triggerLookup = triggerLookup,
             onContactActionTrigger = onContactActionTrigger,
             onAppClick = onAppClick,
         )
     }
 
-    AutoOpenMatchingTrigger(state, renderingState, triggerWords, openMatchingTrigger)
+    AutoOpenMatchingTrigger(state, renderingState, triggerLookup, openMatchingTrigger)
 
     val searchBarGeometry = rememberSearchBarGeometry(
         state = state,
@@ -524,7 +524,7 @@ internal fun SearchScreenContent(
                 enabledTargets = enabledTargets,
                 shortcutCodes = state.shortcutCodes,
                 shortcutEnabled = state.shortcutEnabled,
-                triggerWords = triggerWords,
+                triggerWords = triggerLookup.words,
                 isAliasSuffixEnabled = state.isAliasSuffixEnabled,
                 shouldUseNumberKeyboard = numberPad?.isRequested ?: (manuallySwitchedToNumberKeyboard || isCalculatorMode),
                 detectedShortcutTarget = state.detectedShortcutTarget,

@@ -72,6 +72,8 @@ internal class FileNameIndex(
 
     // Lazily cached PreparedSearchText for display names ranked by exact file search.
     private val preparedDisplayNames = ConcurrentHashMap<String, PreparedSearchText>()
+    private val preparedNicknameAliases = ConcurrentHashMap<String, PreparedSearchText>()
+    private val preparedFuzzyNicknames = ConcurrentHashMap<String, FuzzyMatcher.PreparedText>()
 
     private fun preparedDisplayName(normalizedName: String): PreparedSearchText {
         preparedDisplayNames[normalizedName]?.let { return it }
@@ -80,6 +82,26 @@ internal class FileNameIndex(
         }
         return FileSearchPolicy.prepareNormalizedDisplayName(normalizedName).also {
             preparedDisplayNames[normalizedName] = it
+        }
+    }
+
+    private fun preparedNicknameAlias(alias: String): PreparedSearchText {
+        preparedNicknameAliases[alias]?.let { return it }
+        if (preparedNicknameAliases.size >= PREPARED_NICKNAME_CACHE_MAX_ENTRIES) {
+            preparedNicknameAliases.clear()
+        }
+        return SearchTextNormalizer
+            .prepareNormalizedForSearch(FileSearchTextNormalizer.normalizeForFileSearch(alias))
+            .also { preparedNicknameAliases[alias] = it }
+    }
+
+    private fun preparedFuzzyNickname(nickname: String): FuzzyMatcher.PreparedText {
+        preparedFuzzyNicknames[nickname]?.let { return it }
+        if (preparedFuzzyNicknames.size >= PREPARED_NICKNAME_CACHE_MAX_ENTRIES) {
+            preparedFuzzyNicknames.clear()
+        }
+        return FuzzyMatcher.prepareText(SearchTextNormalizer.normalizeForSearch(nickname)).also {
+            preparedFuzzyNicknames[nickname] = it
         }
     }
 
@@ -197,6 +219,7 @@ internal class FileNameIndex(
                     preparedName = preparedDisplayName(normalizedName),
                     nickname = nickname,
                     preparedQuery = preparedFileQuery,
+                    prepareAlias = ::preparedNicknameAlias,
                 )
             if (!SearchRankingUtils.isOtherMatch(priority)) {
                 scored.add(ScoredIndex(id = id, normalizedName = normalizedName, score = priority))
@@ -279,8 +302,7 @@ internal class FileNameIndex(
             val normalizedName = normalizedNames[index]
             val preparedTarget = recentFuzzyPreparedAt(index)
             val nickname = if (hasNicknames) nicknamesById[id] else null
-            val normalizedNickname = nickname?.let(SearchTextNormalizer::normalizeForSearch)
-            val preparedNickname = normalizedNickname?.let(FuzzyMatcher::prepareText)
+            val preparedNickname = nickname?.let(::preparedFuzzyNickname)
 
             val score =
                 FuzzyMatcher.score(
@@ -386,6 +408,7 @@ internal class FileNameIndex(
         private const val MAX_AGE_MILLIS = 10L * 60L * 1000L
         private const val RECENT_FUZZY_CACHE_MAX = 500
         private const val PREPARED_NAME_CACHE_MAX_ENTRIES = 2_000
+        private const val PREPARED_NICKNAME_CACHE_MAX_ENTRIES = 512
 
         // Camera bursts, downloads, and syncs notify MediaStore many times in a row; rebuild once.
         private const val CHANGE_REBUILD_DELAY_MILLIS = 3_000L

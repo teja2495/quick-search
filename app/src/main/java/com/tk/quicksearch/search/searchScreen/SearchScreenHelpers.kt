@@ -165,6 +165,25 @@ private fun AppsSectionParams.activeHomeSuggestionTab(): AppSuggestionTabType? {
         ?: visibleTabs.firstOrNull()
 }
 
+internal fun buildSuffixSearchTargetAliases(
+    enabledTargets: List<SearchTarget>,
+    shortcutCodes: Map<String, String>,
+    shortcutEnabled: Map<String, Boolean>,
+): Map<String, SearchTarget> {
+    if (enabledTargets.isEmpty()) return emptyMap()
+    val aliases = HashMap<String, SearchTarget>(enabledTargets.size * 2)
+    for (i in enabledTargets.indices) {
+        val target = enabledTargets[i]
+        val targetId = target.getId()
+        if (shortcutEnabled[targetId] != true) continue
+        val raw = shortcutCodes[targetId]
+        if (raw.isNullOrEmpty()) continue
+        val codes = splitAliasCodes(raw)
+        for (j in codes.indices) aliases[codes[j]] = target
+    }
+    return aliases
+}
+
 internal fun detectSuffixSearchTargetAlias(
     query: String,
     enabledTargets: List<SearchTarget>,
@@ -173,23 +192,22 @@ internal fun detectSuffixSearchTargetAlias(
     requireTrailingSpace: Boolean,
 ): Pair<String, SearchTarget>? {
     if (query.isBlank()) return null
+    val aliases = buildSuffixSearchTargetAliases(enabledTargets, shortcutCodes, shortcutEnabled)
+    return detectSuffixSearchTargetAlias(query, aliases, requireTrailingSpace)
+}
 
-    val aliases = mutableMapOf<String, SearchTarget>()
-    enabledTargets.forEach { target ->
-        val targetId = target.getId()
-        if (shortcutEnabled[targetId] != true) return@forEach
-
-        splitAliasCodes(shortcutCodes[targetId].orEmpty()).forEach { aliases[it] = target }
-    }
-    if (aliases.isEmpty()) return null
-
+internal fun detectSuffixSearchTargetAlias(
+    query: String,
+    aliases: Map<String, SearchTarget>,
+    requireTrailingSpace: Boolean,
+): Pair<String, SearchTarget>? {
+    if (query.isBlank() || aliases.isEmpty()) return null
     val match =
         AliasParser.detectSuffixAlias(
             query = query,
             aliases = aliases,
             requireTrailingSpace = requireTrailingSpace,
         ) ?: return null
-
     return match.queryWithoutAlias to match.target
 }
 

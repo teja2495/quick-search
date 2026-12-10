@@ -15,19 +15,18 @@ object AppSearchPolicy {
         query: SearchQueryContext,
         textCache: SearchTextCache? = null,
     ): Int {
-        var bestTextPriority =
-            minOf(
-                SearchRankingUtils.calculateMatchPriority(prepared.preparedName, query),
-                SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache),
-            )
-        if (bestTextPriority != SearchRankingUtils.PRIORITY_STARTS_WITH) {
-            val aliases = prepared.preparedAliases
-            for (i in 0 until aliases.size) {
-                val aliasPriority = SearchRankingUtils.calculateMatchPriority(aliases[i], query)
-                if (aliasPriority < bestTextPriority) {
-                    bestTextPriority = aliasPriority
-                    if (bestTextPriority == SearchRankingUtils.PRIORITY_STARTS_WITH) break
-                }
+        var bestTextPriority = SearchRankingUtils.calculateMatchPriority(prepared.preparedName, query)
+        if (bestTextPriority == SearchRankingUtils.PRIORITY_STARTS_WITH) return bestTextPriority
+        if (!nickname.isNullOrBlank()) {
+            val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache)
+            if (nicknamePriority < bestTextPriority) bestTextPriority = nicknamePriority
+        }
+        val aliases = prepared.preparedAliases
+        for (i in 0 until aliases.size) {
+            val aliasPriority = SearchRankingUtils.calculateMatchPriority(aliases[i], query)
+            if (aliasPriority < bestTextPriority) {
+                bestTextPriority = aliasPriority
+                if (bestTextPriority == SearchRankingUtils.PRIORITY_STARTS_WITH) break
             }
         }
         if (hasMatch(bestTextPriority)) return bestTextPriority

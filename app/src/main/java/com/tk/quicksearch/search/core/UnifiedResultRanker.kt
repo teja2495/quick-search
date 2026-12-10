@@ -102,16 +102,13 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                 // Names repeat across keystrokes, so reuse their normalized forms from the snapshot cache.
                 val textCache = ContactSearchSnapshot.textCache
                 val contactMatcher = CachedSearchMatcher(textCache)
-                val contactNicknames =
-                        distinctContacts.associate { contact ->
-                                contact.contactId to
-                                        userPreferences.getContactNickname(contact.contactId)
-                        }
+                val contactNicknames = userPreferences.getAllContactNicknames()
+                val hasContactNicknames = contactNicknames.isNotEmpty()
 
                 val exactMatches =
                         distinctContacts
                         .mapNotNull { contact: ContactInfo ->
-                                val nickname = contactNicknames[contact.contactId]
+                                val nickname = if (hasContactNicknames) contactNicknames[contact.contactId] else null
                                 val priority =
                                         ContactSearchPolicy.matchPriority(
                                                 displayName = contact.displayName,
@@ -157,14 +154,14 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                                 .mapNotNull { contact ->
                                         val preparedName = textCache.prepare(contact.displayName)
                                         val normalizedName = preparedName.normalized
-                                        val nickname = contactNicknames[contact.contactId]
+                                        val nickname = if (hasContactNicknames) contactNicknames[contact.contactId] else null
                                         val normalizedNickname =
                                                 nickname?.let { textCache.prepare(it).normalized }
                                         val fuzzyScore =
                                                 FuzzyMatcher.score(
                                                         query = preparedFuzzyQuery,
-                                                        primaryTarget = FuzzyMatcher.prepareText(normalizedName),
-                                                        secondaryTarget = normalizedNickname?.let(FuzzyMatcher::prepareText),
+                                                        primaryTarget = textCache.prepareFuzzy(normalizedName),
+                                                        secondaryTarget = normalizedNickname?.let(textCache::prepareFuzzy),
                                                         maxEditDistance = fuzzyMaxEditDistance,
                                                 )
                                         if (fuzzyScore < fuzzyMinScore) {
@@ -235,6 +232,7 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                                                                 preparedName = prepareFileDisplayName(file.displayName),
                                                                 nickname = nickname,
                                                                 preparedQuery = preparedFileQuery,
+                                                                prepareAlias = ::prepareFileDisplayName,
                                                         )
                                                 if (!DefaultSearchMatcher.isMatch(priority)) {
                                                         null
@@ -345,10 +343,12 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                 if (events.isEmpty()) return emptyList()
 
                 val distinctEvents = events.distinctBy { it.eventId }
+                val calendarNicknames = userPreferences.getAllCalendarEventNicknames()
+                val hasCalendarNicknames = calendarNicknames.isNotEmpty()
                 val now = System.currentTimeMillis()
                 return distinctEvents
                         .mapNotNull { event ->
-                                val nickname = userPreferences.getCalendarEventNickname(event.eventId)
+                                val nickname = if (hasCalendarNicknames) calendarNicknames[event.eventId] else null
                                 val priority =
                                         com.tk.quicksearch.search.utils.SearchRankingUtils
                                                 .calculateMatchPriorityWithNickname(
@@ -356,6 +356,7 @@ internal class UnifiedResultRanker(private val userPreferences: UserAppPreferenc
                                                         nickname = nickname,
                                                         normalizedQuery = queryContext.normalizedQuery,
                                                         queryTokens = queryContext.tokens,
+                                                        compactQuery = queryContext.compactQuery,
                                                 )
                                 if (com.tk.quicksearch.search.utils.SearchRankingUtils.isOtherMatch(priority)) {
                                         null

@@ -525,6 +525,7 @@ internal fun appTopMatchPriority(
         prepared = PreparedAppSearchData.from(app, textCache),
         nickname = nickname,
         query = query,
+        textCache = textCache,
     )
 
 internal fun appShortcutTopMatchPriority(

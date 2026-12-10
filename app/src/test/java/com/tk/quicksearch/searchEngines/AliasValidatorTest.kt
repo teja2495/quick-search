@@ -47,4 +47,18 @@ class AliasValidatorTest {
         assertTrue(AliasValidator.hasTriggerAliasConflict("x,Café", listOf("mail,cafe")))
         assertFalse(AliasValidator.hasTriggerAliasConflict("x,y", listOf("mail,cafe")))
     }
+
+    @Test
+    fun isValidGeneralAliasCodeMatchesSplitAliasCodesEdgeCases() {
+        assertFalse(AliasValidator.isValidGeneralAliasCode(""))
+        assertFalse(AliasValidator.isValidGeneralAliasCode("   "))
+        assertFalse(AliasValidator.isValidGeneralAliasCode(", ,"))
+        assertTrue(AliasValidator.isValidGeneralAliasCode(","))
+        assertTrue(AliasValidator.isValidGeneralAliasCode(" , "))
+        assertTrue(AliasValidator.isValidGeneralAliasCode(",,"))
+        assertTrue(AliasValidator.isValidGeneralAliasCode("a,"))
+        assertTrue(AliasValidator.isValidGeneralAliasCode("  Café  "))
+        assertEquals(emptyList<String>(), AliasValidator.splitAliasCodes(", ,"))
+        assertEquals(listOf("café", "tea"), AliasValidator.splitAliasCodes(" Café , tea , CAFÉ "))
+    }
 }

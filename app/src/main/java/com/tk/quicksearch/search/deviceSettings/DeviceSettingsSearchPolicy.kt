@@ -107,26 +107,13 @@ object DeviceSettingsSearchPolicy {
         nickname: String?,
         textCache: SearchTextCache,
     ): Int {
-        val effectiveNickname = nickname?.takeIf { it.isNotBlank() }
-        if (effectiveNickname == null) {
-            return SearchRankingUtils.calculateMatchPriority(preparedTitle, query)
+        val primaryPriority = SearchRankingUtils.calculateMatchPriority(preparedTitle, query)
+        if (primaryPriority == SearchRankingUtils.PRIORITY_STARTS_WITH || nickname.isNullOrBlank()) {
+            return primaryPriority
         }
-        if (!NicknameUtils.hasMultiple(effectiveNickname)) {
-            return SearchRankingUtils.calculateMatchPriorityWithNickname(
-                primaryText = preparedTitle,
-                nickname = textCache.prepare(effectiveNickname),
-                query = query,
-            )
-        }
-        return NicknameUtils
-            .split(effectiveNickname)
-            .minOfOrNull { alias ->
-                SearchRankingUtils.calculateMatchPriorityWithNickname(
-                    primaryText = preparedTitle,
-                    nickname = textCache.prepare(alias),
-                    query = query,
-                )
-            }
-            ?: SearchRankingUtils.calculateMatchPriority(preparedTitle, query)
+        return minOf(
+            primaryPriority,
+            SearchRankingUtils.calculateNicknamePriority(nickname, query, textCache),
+        )
     }
 }

@@ -208,7 +208,7 @@ object DeviceSettingsSearchAlgorithm {
                                 nicknameNormalized.isEmpty() -> entry.baseSupportingNormalized
                                 else -> "${entry.baseSupportingNormalized} $nicknameNormalized"
                             }.takeIf { it.isNotEmpty() }
-                        supportingPrepared = supportingNormalized?.let(FuzzyMatcher::prepareText)
+                        supportingPrepared = supportingNormalized?.let(textCache::prepareFuzzy)
                     }
 
                     val fuzzyScore =

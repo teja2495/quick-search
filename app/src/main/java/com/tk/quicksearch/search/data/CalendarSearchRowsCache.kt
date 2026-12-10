@@ -225,7 +225,7 @@ internal object CalendarSearchRowsCache {
             val hasExcluded = excludedEventIds.isNotEmpty()
             val hasNicknames = calendarNicknames.isNotEmpty()
             val scored = ArrayList<ScoredCalendarEvent>(16)
-            var matchedIds: HashSet<Long>? = null
+            var inspectedNicknameIds: HashSet<Long>? = null
 
             for (i in candidates.indices) {
                 if ((i and 63) == 0) ensureActive()
@@ -237,15 +237,16 @@ internal object CalendarSearchRowsCache {
                 if (hasNicknames) {
                     val nickname = calendarNicknames[eventId]
                     if (nickname != null) {
-                        val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, nicknameTexts)
-                        if (nicknamePriority < priority) priority = nicknamePriority
+                        (inspectedNicknameIds ?: HashSet<Long>().also { inspectedNicknameIds = it }).add(eventId)
+                        if (priority > SearchRankingUtils.PRIORITY_STARTS_WITH) {
+                            val nicknamePriority =
+                                SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, nicknameTexts)
+                            if (nicknamePriority < priority) priority = nicknamePriority
+                        }
                     }
                 }
                 if (!SearchRankingUtils.isOtherMatch(priority)) {
                     scored.add(ScoredCalendarEvent(candidate.event, candidate.lowerTitle, priority))
-                    if (hasNicknames) {
-                        (matchedIds ?: HashSet<Long>().also { matchedIds = it }).add(eventId)
-                    }
                 }
             }
 
@@ -257,7 +258,7 @@ internal object CalendarSearchRowsCache {
                     for ((eventId, nickname) in calendarNicknames) {
                         if (eventId <= 0L) continue
                         if (hasExcluded && eventId in excludedEventIds) continue
-                        if (matchedIds != null && eventId in matchedIds) continue
+                        if (inspectedNicknameIds != null && eventId in inspectedNicknameIds) continue
                         val nicknamePriority = SearchRankingUtils.calculateNicknamePriority(nickname, queryContext, nicknameTexts)
                         if (!SearchRankingUtils.isOtherMatch(nicknamePriority)) {
                             (missing ?: ArrayList<Pair<Long, Int>>(4).also { missing = it })

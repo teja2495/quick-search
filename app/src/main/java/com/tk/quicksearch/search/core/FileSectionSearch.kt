@@ -205,8 +205,7 @@ internal class FileSectionSearch(
                 extension = request.extensionQuery?.extension,
             )
 
-        val allFileNicknames = userPreferences.getAllFileNicknames()
-        val nicknamesById = mapStringKeysToIds(allFileNicknames)
+        val nicknamesById = userPreferences.getAllFileNicknamesById()
         val recentScoresById = mapStringKeysToIds(request.recencyIndex.fileScores)
         val openCountsById = mapStringKeysToIds(request.recencyIndex.fileOpenCounts)
         val preparedFileQuery = FileSearchPolicy.prepareQuery(request.queryContext)

@@ -1,11 +1,12 @@
 package com.tk.quicksearch.search.noted
 
-import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
-import com.tk.quicksearch.shared.ui.components.AppMessages
 import android.content.Context
 import android.os.SystemClock
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.AliasPreferences
+import com.tk.quicksearch.search.data.preferences.SearchCustomizationStore
+import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,11 +25,14 @@ internal abstract class NotedEndAlias(
     /** Used until the user saves or clears an alias; a cleared alias stays cleared. */
     private val defaultAlias: String,
 ) {
-    @Volatile
-    private var alias: String? = null
+    private class CachedAlias(
+        val storeVersion: Long,
+        val raw: String,
+        val codes: Set<String>,
+    )
 
     @Volatile
-    private var loaded = false
+    private var cached: CachedAlias? = null
 
     protected abstract val addedMessage: Int
     protected abstract val failedMessage: Int
@@ -36,17 +40,20 @@ internal abstract class NotedEndAlias(
     /** Hands [text] to Noted. Returns whether Noted took it. */
     protected abstract suspend fun send(repository: NotedRepository, text: String): Boolean
 
-    /**
-     * The saved alias, [defaultAlias] when never set, or "" when cleared. Read once and then served
-     * from memory: every keystroke checks it.
-     */
-    fun get(context: Context): String {
-        if (!loaded) {
-            alias = AliasPreferences(context).getAliasCode(aliasTargetId) ?: defaultAlias
-            loaded = true
-        }
-        return alias.orEmpty()
+    private fun currentAlias(context: Context): CachedAlias {
+        val version = SearchCustomizationStore.version
+        val existing = cached
+        if (existing != null && existing.storeVersion == version) return existing
+        val loaded = AliasPreferences(context).getAliasCode(aliasTargetId) ?: defaultAlias
+        val codes = splitAliasCodes(loaded).toSet()
+        return CachedAlias(version, loaded, codes).also { cached = it }
     }
+
+    /**
+     * The saved alias, [defaultAlias] when never set, or "" when cleared. Cached per customization
+     * store version so every keystroke reads from memory while still reflecting imports.
+     */
+    fun get(context: Context): String = currentAlias(context).raw
 
     /**
      * The alias keyed by [aliasTargetId] while the Noted Integration toggle is on, for alias and
@@ -61,9 +68,8 @@ internal abstract class NotedEndAlias(
     fun set(context: Context, code: String) {
         val preferences = AliasPreferences(context)
         preferences.setAliasCode(aliasTargetId, code)
-        // Read back the normalized code the preferences stored.
-        alias = preferences.getAliasCode(aliasTargetId).orEmpty()
-        loaded = true
+        val stored = preferences.getAliasCode(aliasTargetId).orEmpty()
+        cached = CachedAlias(SearchCustomizationStore.version, stored, splitAliasCodes(stored).toSet())
     }
 
     /**
@@ -75,8 +81,27 @@ internal abstract class NotedEndAlias(
      * last keystroke is unacknowledged, so an immediate clear would be dropped as a stale echo.
      */
     fun sendIfTriggered(context: Context, query: String, onAdded: () -> Unit) {
-        val text = textBeforeAlias(context, query) ?: return
         if (!NotedIntegration.isEnabled(context)) return
+        val text = textBeforeAlias(context, query) ?: return
+        dispatchSend(context, text, onAdded)
+    }
+
+    internal fun sendIfTriggeredPrechecked(
+        context: Context,
+        query: String,
+        lastWordLower: String,
+        lastWordStart: Int,
+        onAdded: () -> Unit,
+    ): Boolean {
+        val codes = currentAlias(context).codes
+        if (codes.isEmpty() || lastWordLower !in codes) return false
+        val text = query.substring(0, lastWordStart).trim()
+        if (text.isEmpty()) return false
+        dispatchSend(context, text, onAdded)
+        return true
+    }
+
+    private fun dispatchSend(context: Context, text: String, onAdded: () -> Unit) {
         val appContext = context.applicationContext
         val startedAt = SystemClock.uptimeMillis()
         scope.launch {
@@ -91,20 +116,25 @@ internal abstract class NotedEndAlias(
 
     /** The text before the alias when [query] ends with it after other text, or null. Keeps line breaks. */
     private fun textBeforeAlias(context: Context, query: String): String? {
-        val aliases = splitAliasCodes(get(context))
-        if (aliases.isEmpty()) return null
-        val trimmed = query.trimEnd()
-        val lastWordStart = trimmed.indexOfLast { it.isWhitespace() } + 1
-        if (lastWordStart == 0 || trimmed.substring(lastWordStart).lowercase(Locale.getDefault()) !in aliases) return null
-        return trimmed.substring(0, lastWordStart).trim().takeIf { it.isNotEmpty() }
+        val codes = currentAlias(context).codes
+        if (codes.isEmpty()) return null
+        val bounds = findTrailingWord(query) ?: return null
+        val lastWordLower = lowercaseSlice(query, bounds.wordStart, bounds.wordEnd)
+        if (lastWordLower !in codes) return null
+        return query.substring(0, bounds.wordStart).trim().takeIf { it.isNotEmpty() }
     }
+
+    private class TrailingWordBounds(
+        val wordStart: Int,
+        val wordEnd: Int,
+    )
 
     companion object {
         private const val MIN_CLEAR_DELAY_MS = 100L
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
         /** Every Noted end alias, in the order their pills show. */
-        val all: List<NotedEndAlias> get() = listOf(NotedQuickNoteAlias, NotedTaskAlias)
+        val all: List<NotedEndAlias> = listOf(NotedQuickNoteAlias, NotedTaskAlias)
 
         /** [activeAliasById] of every Noted alias. */
         fun activeAliasesById(context: Context): Map<String, String> =
@@ -112,7 +142,49 @@ internal abstract class NotedEndAlias(
 
         /** Runs [sendIfTriggered] for each alias; at most one matches the query's last word. */
         fun sendIfTriggered(context: Context, query: String, onAdded: () -> Unit) {
-            all.forEach { it.sendIfTriggered(context, query, onAdded) }
+            if (!NotedIntegration.isEnabled(context)) return
+            val bounds = findTrailingWord(query) ?: return
+            val lastWordLower = lowercaseSlice(query, bounds.wordStart, bounds.wordEnd)
+            for (i in all.indices) {
+                if (all[i].sendIfTriggeredPrechecked(context, query, lastWordLower, bounds.wordStart, onAdded)) {
+                    return
+                }
+            }
+        }
+
+        private fun findTrailingWord(query: String): TrailingWordBounds? {
+            var end = query.length - 1
+            while (end >= 0 && query[end].isWhitespace()) end--
+            if (end < 0) return null
+            var start = end
+            while (start > 0 && !query[start - 1].isWhitespace()) start--
+            if (start == 0) return null
+            // Ensure there is non-whitespace text before the trailing word.
+            var hasPrefixText = false
+            for (i in 0 until start) {
+                if (!query[i].isWhitespace()) {
+                    hasPrefixText = true
+                    break
+                }
+            }
+            if (!hasPrefixText) return null
+            return TrailingWordBounds(start, end + 1)
+        }
+
+        private fun lowercaseSlice(source: String, start: Int, end: Int): String {
+            var hasUpperAscii = false
+            for (i in start until end) {
+                val ch = source[i]
+                if (ch >= '\u0080') return source.substring(start, end).lowercase(Locale.getDefault())
+                if (ch in 'A'..'Z') hasUpperAscii = true
+            }
+            if (!hasUpperAscii) return source.substring(start, end)
+            val chars = CharArray(end - start)
+            for (i in start until end) {
+                val ch = source[i]
+                chars[i - start] = if (ch in 'A'..'Z') (ch.code + 32).toChar() else ch
+            }
+            return String(chars)
         }
     }
 }

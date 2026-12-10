@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import android.content.SharedPreferences
 import com.tk.quicksearch.search.core.CustomSearchEngine
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.data.assets.ManagedAssetStore
@@ -18,6 +19,30 @@ class SearchEnginePreferences(
         const val ONE_ROW = 1
         const val TWO_ROWS = 2
         private val customEnginesLock = Any()
+        private val aliasFlagCacheLock = Any()
+
+        @Volatile
+        private var cachedAliasFlags: AliasFlagsCache? = null
+
+        // Strong reference so SharedPreferences doesn't GC the listener; invalidates on restore/edits.
+        private val aliasFlagChangeListener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == null ||
+                    key == BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED ||
+                    key == BasePreferences.KEY_ALIAS_TRIGGER_AFTER_SPACE
+                ) {
+                    cachedAliasFlags = null
+                }
+            }
+
+        @Volatile
+        private var listenerRegisteredOn: SharedPreferences? = null
+
+        private class AliasFlagsCache(
+            val source: SharedPreferences,
+            val suffixEnabled: Boolean,
+            val triggerAfterSpaceEnabled: Boolean,
+        )
 
         /**
          * A blank stored `browserPackage` is "Default browser" (a null package). Versions 4.0 to 5.3
@@ -72,18 +97,36 @@ class SearchEnginePreferences(
             .apply()
     }
 
-    fun isAliasSuffixEnabled(): Boolean =
-        getBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, false)
+    private fun aliasFlags(): AliasFlagsCache {
+        val current = cachedAliasFlags
+        if (current != null && current.source === prefs) return current
+        return synchronized(aliasFlagCacheLock) {
+            val rechecked = cachedAliasFlags
+            if (rechecked != null && rechecked.source === prefs) return@synchronized rechecked
+            if (listenerRegisteredOn !== prefs) {
+                prefs.registerOnSharedPreferenceChangeListener(aliasFlagChangeListener)
+                listenerRegisteredOn = prefs
+            }
+            AliasFlagsCache(
+                source = prefs,
+                suffixEnabled = getBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, false),
+                triggerAfterSpaceEnabled = getBooleanPref(BasePreferences.KEY_ALIAS_TRIGGER_AFTER_SPACE, true),
+            ).also { cachedAliasFlags = it }
+        }
+    }
+
+    fun isAliasSuffixEnabled(): Boolean = aliasFlags().suffixEnabled
 
     fun setAliasSuffixEnabled(enabled: Boolean) {
         setBooleanPref(BasePreferences.KEY_SEARCH_ENGINE_ALIAS_SUFFIX_ENABLED, enabled)
+        cachedAliasFlags = null
     }
 
-    fun isAliasTriggerAfterSpaceEnabled(): Boolean =
-        getBooleanPref(BasePreferences.KEY_ALIAS_TRIGGER_AFTER_SPACE, true)
+    fun isAliasTriggerAfterSpaceEnabled(): Boolean = aliasFlags().triggerAfterSpaceEnabled
 
     fun setAliasTriggerAfterSpaceEnabled(enabled: Boolean) {
         setBooleanPref(BasePreferences.KEY_ALIAS_TRIGGER_AFTER_SPACE, enabled)
+        cachedAliasFlags = null
     }
 
     /**
