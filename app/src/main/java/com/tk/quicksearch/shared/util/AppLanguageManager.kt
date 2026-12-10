@@ -28,6 +28,7 @@ object AppLanguageManager {
             "es",
             "ar",
             "fr",
+            "bn",
             "pt-BR",
             "ru",
             "id",

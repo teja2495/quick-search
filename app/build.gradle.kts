@@ -79,6 +79,7 @@ android {
             listOf(
                 "en",
                 "ar",
+                "bn",
                 "de",
                 "el",
                 "es",
