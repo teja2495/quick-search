@@ -281,7 +281,22 @@ fun SearchEngineIconsSection(
                     animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedEasing),
                     label = "overlayEngineStripCorners",
                 )
-            val pillShape = remember(cardFraction) { PillToCardShape(cardFraction, OverlayEngineCardCornerRadius) }
+            // A second engine row must not make the pill rounder: keep the one-row pill's corners.
+            val itemsPerRow = calculateItemsPerRow()
+            val showsEngineRows = !((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction)
+            val extraRowHeight =
+                if (showsEngineRows && compactRowCount >= 2 &&
+                    enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT &&
+                    enabledEngines.size > itemsPerRow
+                ) {
+                    SearchEngineSectionConstants.ICON_SIZE + SearchEngineSectionConstants.ROW_SPACING
+                } else {
+                    0.dp
+                }
+            val pillShape =
+                remember(cardFraction, extraRowHeight) {
+                    PillToCardShape(cardFraction, OverlayEngineCardCornerRadius, extraRowHeight)
+                }
             Surface(
                 modifier =
                     modifier
@@ -704,20 +719,28 @@ private val OverlayEngineCardCornerRadius = SearchBarStyle.DEFAULT_CORNER_RADIUS
 
 /**
  * A full pill at [cardFraction] 0, easing to [cardCornerRadius] corners at 1, whatever its height.
+ * [extraRowHeight] is height beyond the first engine row (a second row), left out of the pill
+ * radius so two rows keep the one-row pill's corners.
  */
 private class PillToCardShape(
     private val cardFraction: Float,
     private val cardCornerRadius: Dp,
+    private val extraRowHeight: Dp = 0.dp,
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val pillRadius = size.minDimension / 2f
+        val extraRowPx = with(density) { extraRowHeight.toPx() }
+        val pillRadius = ((size.height - extraRowPx).coerceAtLeast(0f) / 2f).coerceAtMost(size.width / 2f)
         val cardRadius = with(density) { cardCornerRadius.toPx() }.coerceAtMost(pillRadius)
         val radius = pillRadius + (cardRadius - pillRadius) * cardFraction
         return Outline.Rounded(RoundRect(size.toRect(), CornerRadius(radius)))
     }
 
     override fun equals(other: Any?): Boolean =
-        other is PillToCardShape && other.cardFraction == cardFraction && other.cardCornerRadius == cardCornerRadius
+        other is PillToCardShape &&
+            other.cardFraction == cardFraction &&
+            other.cardCornerRadius == cardCornerRadius &&
+            other.extraRowHeight == extraRowHeight
 
-    override fun hashCode(): Int = 31 * cardFraction.hashCode() + cardCornerRadius.hashCode()
+    override fun hashCode(): Int =
+        31 * (31 * cardFraction.hashCode() + cardCornerRadius.hashCode()) + extraRowHeight.hashCode()
 }
