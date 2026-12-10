@@ -636,6 +636,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
             nickname: String?,
     ) = nicknamePreferences.setFileNickname(uri, nickname)
 
+    fun getAllSettingNicknames(): Map<String, String> = nicknamePreferences.getAllSettingNicknames()
+
     fun getSettingNickname(id: String): String? = nicknamePreferences.getSettingNickname(id)
 
     fun setSettingNickname(

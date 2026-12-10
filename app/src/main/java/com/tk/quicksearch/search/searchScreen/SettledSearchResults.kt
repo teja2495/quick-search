@@ -63,6 +63,21 @@ internal class StableTopMatchesBuffer {
     private var activeQuery = ""
     private var state = SettledTopMatchesState()
 
+    /**
+     * True only when [displayedValue] will actually consume freshly ranked matches for [query].
+     * Callers use this to skip ranking intermediate partial emissions before settle/deadline.
+     */
+    fun needsMatches(
+        query: String,
+        isSearchRefreshing: Boolean,
+        deadlineReached: Boolean,
+    ): Boolean {
+        if (query.isBlank()) return false
+        if (!isSearchRefreshing) return true
+        val isReadyForQuery = query == activeQuery && state.isReady
+        return !isReadyForQuery && deadlineReached
+    }
+
     fun displayedValue(
         query: String,
         currentMatches: List<TopMatchItem>,
@@ -86,15 +101,44 @@ internal class StableTopMatchesBuffer {
         }
 
         if (!state.isReady && (!isSearchRefreshing || deadlineReached)) {
-            state = SettledTopMatchesState(currentMatches.take(limit), isReady = true)
+            val nextMatches = if (currentMatches.size <= limit) currentMatches else currentMatches.take(limit)
+            state = SettledTopMatchesState(nextMatches, isReady = true)
         } else if (state.isReady && !isSearchRefreshing) {
             // The deadline may be reached before slower sources (notably ContactsProvider) return.
             // Once every local search has settled, adopt the final ranked set so a late, stronger
             // match can replace an early result even when the deadline snapshot was already full.
-            state = SettledTopMatchesState(currentMatches.take(limit), isReady = true)
+            val nextMatches = if (currentMatches.size <= limit) currentMatches else currentMatches.take(limit)
+            if (state.matches !== nextMatches) {
+                state = SettledTopMatchesState(nextMatches, isReady = true)
+            }
         }
         return state
     }
+}
+
+@Composable
+internal fun rememberTopMatchDeadlineReached(
+    query: String,
+    isSearchRefreshing: Boolean,
+    isProviderSearchRefreshing: Boolean,
+    enabled: Boolean = true,
+): Boolean {
+    var elapsedMs by remember(query) { mutableStateOf(0L) }
+    LaunchedEffect(query, isSearchRefreshing, enabled) {
+        if (!enabled || query.isBlank() || !isSearchRefreshing) return@LaunchedEffect
+        if (elapsedMs < TOP_MATCH_SETTLE_DEADLINE_MS) {
+            delay(TOP_MATCH_SETTLE_DEADLINE_MS - elapsedMs)
+            elapsedMs = TOP_MATCH_SETTLE_DEADLINE_MS
+        }
+        if (elapsedMs < TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS) {
+            delay(TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS - elapsedMs)
+            elapsedMs = TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS
+        }
+    }
+    val deadlineMs =
+        if (isProviderSearchRefreshing) TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS
+        else TOP_MATCH_SETTLE_DEADLINE_MS
+    return elapsedMs >= deadlineMs
 }
 
 @Composable
@@ -105,24 +149,18 @@ internal fun rememberSettledTopMatches(
     isProviderSearchRefreshing: Boolean,
     limit: Int,
 ): SettledTopMatchesState {
-    var elapsedMs by remember(query) { mutableStateOf(0L) }
-    LaunchedEffect(query) {
-        if (query.isNotBlank()) {
-            delay(TOP_MATCH_SETTLE_DEADLINE_MS)
-            elapsedMs = TOP_MATCH_SETTLE_DEADLINE_MS
-            delay(TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS - TOP_MATCH_SETTLE_DEADLINE_MS)
-            elapsedMs = TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS
-        }
-    }
-    val deadlineMs =
-        if (isProviderSearchRefreshing) TOP_MATCH_PROVIDER_SETTLE_DEADLINE_MS
-        else TOP_MATCH_SETTLE_DEADLINE_MS
+    val deadlineReached =
+        rememberTopMatchDeadlineReached(
+            query = query,
+            isSearchRefreshing = isSearchRefreshing,
+            isProviderSearchRefreshing = isProviderSearchRefreshing,
+        )
     return remember { StableTopMatchesBuffer() }
         .displayedValue(
             query = query,
             currentMatches = currentMatches,
             isSearchRefreshing = isSearchRefreshing,
-            deadlineReached = elapsedMs >= deadlineMs,
+            deadlineReached = deadlineReached,
             limit = limit,
         )
 }

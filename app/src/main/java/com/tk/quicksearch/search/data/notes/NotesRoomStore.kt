@@ -12,41 +12,82 @@ class NotesRoomStore(context: Context) {
     private val appContext = context.applicationContext
     private val dao = NotesDatabase.get(appContext).notesDao()
 
-    fun getAll(): List<NoteInfo> = onDatabaseThread {
-        dao.getAll().map(NoteEntity::toModel)
+    fun getAll(): List<NoteInfo> {
+        cachedNotes?.let { return it }
+        return onDatabaseThread { loadCacheLocked() }
     }
 
-    fun getById(noteId: Long): NoteInfo? = onDatabaseThread {
-        dao.getById(noteId)?.toModel()
+    fun getById(noteId: Long): NoteInfo? {
+        cachedNotesById?.let { return it[noteId] }
+        return onDatabaseThread { loadCacheLocked() }.firstOrNull { it.noteId == noteId }
     }
 
     fun getByIds(noteIds: Collection<Long>): List<NoteInfo> {
         if (noteIds.isEmpty()) return emptyList()
+        cachedNotesById?.let { byId ->
+            return noteIds.mapNotNull(byId::get)
+        }
         return onDatabaseThread {
-            dao.getByIds(noteIds).map(NoteEntity::toModel)
+            loadCacheLocked()
+            val byId = cachedNotesById.orEmpty()
+            noteIds.mapNotNull(byId::get)
         }
     }
 
     fun replaceAll(notes: List<NoteInfo>) = onDatabaseThread {
         dao.replaceAll(notes.map(NoteInfo::toEntity))
+        setCacheLocked(notes.toList())
     }
 
     /** Inserts [note] or replaces the stored note with its id, leaving every other row alone. */
     fun upsert(note: NoteInfo) = onDatabaseThread {
         dao.upsert(note.toEntity())
+        val existing = cachedNotes
+        if (existing != null) {
+            val updated = ArrayList<NoteInfo>(existing.size + 1)
+            var replaced = false
+            for (item in existing) {
+                if (item.noteId == note.noteId) {
+                    updated.add(note)
+                    replaced = true
+                } else {
+                    updated.add(item)
+                }
+            }
+            if (!replaced) updated.add(note)
+            setCacheLocked(updated)
+        }
     }
 
     fun deleteById(noteId: Long) = onDatabaseThread {
         dao.deleteById(noteId)
+        val existing = cachedNotes
+        if (existing != null) {
+            setCacheLocked(existing.filterNot { it.noteId == noteId })
+        }
     }
 
     /** The highest stored note id, or null when there are no notes. */
-    fun maxNoteId(): Long? = onDatabaseThread {
-        dao.maxNoteId()
+    fun maxNoteId(): Long? {
+        cachedNotes?.let { notes -> return notes.maxOfOrNull(NoteInfo::noteId) }
+        return onDatabaseThread { dao.maxNoteId() }
     }
 
-    fun hasAny(): Boolean = onDatabaseThread {
-        dao.hasAny()
+    fun hasAny(): Boolean {
+        cachedNotes?.let { return it.isNotEmpty() }
+        return onDatabaseThread { dao.hasAny() }
+    }
+
+    private fun loadCacheLocked(): List<NoteInfo> {
+        cachedNotes?.let { return it }
+        val loaded = dao.getAll().map(NoteEntity::toModel)
+        setCacheLocked(loaded)
+        return loaded
+    }
+
+    private fun setCacheLocked(notes: List<NoteInfo>) {
+        cachedNotesById = notes.associateBy(NoteInfo::noteId)
+        cachedNotes = notes
     }
 
     private fun <T> onDatabaseThread(block: () -> T): T =
@@ -86,6 +127,8 @@ class NotesRoomStore(context: Context) {
                 }
             }.toString()
 
+        @Volatile private var cachedNotes: List<NoteInfo>? = null
+        @Volatile private var cachedNotesById: Map<Long, NoteInfo>? = null
         private var checkedLegacySnapshot = false
         private const val DB_THREAD_PREFIX = "notes-store"
         private val databaseExecutor =

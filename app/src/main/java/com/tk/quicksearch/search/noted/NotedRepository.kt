@@ -7,6 +7,7 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.util.Log
+import com.tk.quicksearch.search.data.withQueryCancellation
 import com.tk.quicksearch.search.models.NotedItem
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import kotlinx.coroutines.CoroutineScope
@@ -30,8 +31,16 @@ class NotedRepository(
                 .appendQueryParameter(NotedIntegration.LIMIT_PARAM, NotedIntegration.FETCH_LIMIT.toString())
                 .build()
         // Noted orders by last edit; put better title matches first, keeping that order within a tier.
+        val rankingQuery = SearchRankingUtils.prepareRankingQuery(trimmed)
         return queryItems(uri, "search")
-            .sortedBy { SearchRankingUtils.calculateMatchPriority(it.title, trimmed) }
+            .sortedBy {
+                SearchRankingUtils.calculateMatchPriority(
+                    text = it.title,
+                    normalizedQuery = rankingQuery.normalizedQuery,
+                    queryTokens = rankingQuery.queryTokens,
+                    compactQuery = rankingQuery.compactQuery,
+                )
+            }
             .take(NotedIntegration.RESULT_LIMIT)
     }
 
@@ -155,8 +164,22 @@ class NotedRepository(
     private suspend fun queryItems(uri: Uri, label: String): List<NotedItem> {
         if (!NotedIntegration.ensureChecked(appContext)) return emptyList()
         return withContext(Dispatchers.IO) {
-            guarded(label, emptyList()) {
-                appContext.contentResolver.query(uri, null, null, null, null)?.use(::readItems).orEmpty()
+            withQueryCancellation { signal ->
+                try {
+                    appContext.contentResolver
+                        .query(uri, null, null, null, null, signal)
+                        ?.use(::readItems)
+                        .orEmpty()
+                } catch (e: android.os.OperationCanceledException) {
+                    throw e
+                } catch (e: SecurityException) {
+                    NotedIntegration.refresh(appContext)
+                    Log.w(TAG, "Noted $label denied", e)
+                    emptyList()
+                } catch (e: RuntimeException) {
+                    Log.w(TAG, "Noted $label failed", e)
+                    emptyList()
+                }
             }
         }
     }

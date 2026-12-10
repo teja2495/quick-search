@@ -49,11 +49,15 @@ internal fun rememberTopMatchSubmission(
     isSearchHistoryExpanded: Boolean,
 ): TopMatchSubmission {
     val isLocalSearchRefreshing =
-            shouldDeferTopMatchesForLocalSearch(
-                    query = state.query,
-                    isAppSearchInProgress = state.isAppSearchInProgress,
-                    isSecondarySearchInProgress = state.isSecondarySearchInProgress,
-            )
+            state.topMatchesEnabled &&
+                    shouldDeferTopMatchesForLocalSearch(
+                            query = state.query,
+                            isAppSearchInProgress = state.isAppSearchInProgress,
+                            isSecondarySearchInProgress = state.isSecondarySearchInProgress,
+                            secondarySearchSectionsInProgress = state.secondarySearchSectionsInProgress,
+                            topMatchesSectionOrder = state.topMatchesSectionOrder,
+                            disabledTopMatchesSections = state.disabledTopMatchesSections,
+                    )
     // The settled state is what the results area shows; ranking from it keeps the submit target
     // and the highlighted row in step while sections refresh.
     val regularRenderingState =
@@ -93,6 +97,28 @@ internal fun rememberTopMatchSubmission(
                     bookmarksParams = com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams.current,
                     notedParams = com.tk.quicksearch.search.noted.LocalNotedSectionParams.current,
             )
+    // Contact and file lookups debounce longer than the normal Top Matches deadline.
+    val isProviderSearchRefreshing =
+        state.topMatchesEnabled && state.secondarySearchSectionsInProgress.any { section ->
+            (section == SearchSection.CONTACTS || section == SearchSection.FILES) &&
+                section in state.topMatchesSectionOrder &&
+                section !in state.disabledTopMatchesSections
+        }
+    val topMatchesDeadlineReached =
+            rememberTopMatchDeadlineReached(
+                    query = state.query,
+                    isSearchRefreshing = isLocalSearchRefreshing,
+                    isProviderSearchRefreshing = isProviderSearchRefreshing,
+                    enabled = state.topMatchesEnabled,
+            )
+    val topMatchesBuffer = remember { StableTopMatchesBuffer() }
+    val shouldComputeTopMatches =
+            state.topMatchesEnabled &&
+                    topMatchesBuffer.needsMatches(
+                            query = state.query,
+                            isSearchRefreshing = isLocalSearchRefreshing,
+                            deadlineReached = topMatchesDeadlineReached,
+                    )
     val currentTopMatchesForSubmit =
             rememberTopMatches(
                     query = state.query,
@@ -104,6 +130,7 @@ internal fun rememberTopMatchSubmission(
                     disabledTopMatchesSections = state.disabledTopMatchesSections,
                     secondaryRankingSignal = state.secondaryRankingSignal,
                     filterStaleCandidates = isLocalSearchRefreshing,
+                    enabled = shouldComputeTopMatches,
                     otherSearchItemIds =
                         remember(state.query, state.pinnedNonAppItemOrder, state.screenTimeState) {
                             OtherSearchItemRegistry.visibleSearchItemIds(
@@ -113,19 +140,12 @@ internal fun rememberTopMatchSubmission(
                             )
                         },
                 )
-    // Contact and file lookups debounce longer than the normal Top Matches deadline.
-    val isProviderSearchRefreshing =
-        state.topMatchesEnabled && state.secondarySearchSectionsInProgress.any { section ->
-            (section == SearchSection.CONTACTS || section == SearchSection.FILES) &&
-                section in state.topMatchesSectionOrder &&
-                section !in state.disabledTopMatchesSections
-        }
     val settledTopMatchesForSubmit =
-            rememberSettledTopMatches(
+            topMatchesBuffer.displayedValue(
                     query = state.query,
                     currentMatches = currentTopMatchesForSubmit,
                     isSearchRefreshing = isLocalSearchRefreshing,
-                    isProviderSearchRefreshing = isProviderSearchRefreshing,
+                    deadlineReached = topMatchesDeadlineReached,
                     limit = state.topMatchesLimit,
             )
     val topMatchesForSubmit = settledTopMatchesForSubmit.matches

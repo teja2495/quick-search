@@ -650,12 +650,7 @@ internal class SearchQueryCoordinator(
                 webSuggestions = if (willFetchWebSuggestions) state.webSuggestions else emptyList(),
                 webSuggestionsLoading = false,
                 isAppSearchInProgress = shouldRunAppSearch,
-                isSecondarySearchInProgress =
-                    if (shouldRunSecondarySearchBatch) {
-                        state.isSecondarySearchInProgress
-                    } else {
-                        false
-                    },
+                isSecondarySearchInProgress = shouldRunSecondarySearchBatch,
                 secondarySearchSectionsInProgress =
                     if (shouldRunSecondarySearchBatch) {
                         state.secondarySearchSectionsInProgress

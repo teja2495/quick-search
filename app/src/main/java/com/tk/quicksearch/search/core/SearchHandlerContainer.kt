@@ -30,6 +30,7 @@ import com.tk.quicksearch.search.deviceSettings.DeviceSettingsRepository
 import com.tk.quicksearch.search.deviceSettings.DeviceSettingsSearchHandler
 import com.tk.quicksearch.search.files.FileManagementHandler
 import com.tk.quicksearch.search.files.FileSearchHandler
+import com.tk.quicksearch.search.noted.NotedIntegration
 import com.tk.quicksearch.search.webSuggestions.WebSuggestionHandler
 import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.SearchEngineManager
@@ -61,6 +62,7 @@ internal class SearchHandlerContainer(
     private val searchOperations: SearchOperations,
     private val startupDispatcher: CoroutineDispatcher,
     private val updateUiState: ((SearchUiState) -> SearchUiState) -> Unit,
+    private val updateResultsState: ((SearchResultsState) -> SearchResultsState) -> Unit,
     private val updateConfigState: ((SearchUiConfigState) -> SearchUiConfigState) -> Unit,
     private val refreshSecondarySearches: () -> Unit,
     private val refreshAppShortcutsState: () -> Unit,
@@ -284,6 +286,8 @@ internal class SearchHandlerContainer(
             sectionManager = sectionManager,
             uiStateUpdater = updateUiState,
             currentStateProvider = currentStateProvider,
+            resultsStateUpdater = updateResultsState,
+            isNotedAvailable = { NotedIntegration.isAvailable },
         )
     }
 
@@ -295,10 +299,16 @@ internal class SearchHandlerContainer(
 
     /**
      * Loads the contacts search snapshot ahead of the first contact query. Skipped on low-RAM
-     * devices, where the snapshot is only built once contacts are actually searched. Call on IO.
+     * devices, or when Contacts is disabled in both regular search and Top Matches. Call on IO.
      */
     fun prewarmContactSearch() {
-        if (isLowRamDevice || SearchSection.CONTACTS in sectionManager.disabledSections) return
+        if (isLowRamDevice) return
+        val enabledInResults = SearchSection.CONTACTS !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                SearchSection.CONTACTS !in userPreferences.getDisabledTopMatchesSections() &&
+                SearchSection.CONTACTS in userPreferences.getTopMatchesSectionOrder()
+        if (!enabledInResults && !enabledInTopMatches) return
         contactRepository.prewarmSearchSnapshot()
     }
 

@@ -1,11 +1,15 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.other.OtherSearchItemId
+import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
+import com.tk.quicksearch.search.utils.SearchTextCache
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TopMatchesRankingTest {
@@ -289,6 +293,114 @@ class TopMatchesRankingTest {
             )
 
         assertFalse(SearchRankingUtils.isOtherMatch(priority))
+    }
+
+    @Test
+    fun topMatchesDeferralIgnoresNonTopMatchesSections() {
+        val topMatchesOrder = listOf(SearchSection.APPS, SearchSection.SETTINGS)
+
+        assertFalse(
+            shouldDeferTopMatchesForLocalSearch(
+                query = "wifi",
+                isAppSearchInProgress = false,
+                isSecondarySearchInProgress = true,
+                secondarySearchSectionsInProgress = setOf(SearchSection.FILES, SearchSection.NOTED),
+                topMatchesSectionOrder = topMatchesOrder,
+                disabledTopMatchesSections = emptySet(),
+            ),
+        )
+        assertTrue(
+            shouldDeferTopMatchesForLocalSearch(
+                query = "wifi",
+                isAppSearchInProgress = false,
+                isSecondarySearchInProgress = true,
+                secondarySearchSectionsInProgress = setOf(SearchSection.SETTINGS, SearchSection.FILES),
+                topMatchesSectionOrder = topMatchesOrder,
+                disabledTopMatchesSections = emptySet(),
+            ),
+        )
+        assertFalse(
+            shouldDeferTopMatchesForLocalSearch(
+                query = "wifi",
+                isAppSearchInProgress = true,
+                isSecondarySearchInProgress = false,
+                secondarySearchSectionsInProgress = emptySet(),
+                topMatchesSectionOrder = topMatchesOrder,
+                disabledTopMatchesSections = setOf(SearchSection.APPS),
+            ),
+        )
+        assertTrue(
+            shouldDeferTopMatchesForLocalSearch(
+                query = "wifi",
+                isAppSearchInProgress = false,
+                isSecondarySearchInProgress = true,
+                secondarySearchSectionsInProgress = emptySet(),
+                topMatchesSectionOrder = topMatchesOrder,
+                disabledTopMatchesSections = emptySet(),
+            ),
+        )
+    }
+
+    @Test
+    fun stableTopMatchesBufferNeedsMatchesOnlyWhenConsumed() {
+        val buffer = StableTopMatchesBuffer()
+        val match = topMatch("Settings", priority = 1, secondaryScore = 0L, index = 0)
+
+        assertFalse(buffer.needsMatches(query = "set", isSearchRefreshing = true, deadlineReached = false))
+        assertTrue(buffer.needsMatches(query = "set", isSearchRefreshing = true, deadlineReached = true))
+
+        buffer.displayedValue(
+            query = "set",
+            currentMatches = listOf(match),
+            isSearchRefreshing = true,
+            deadlineReached = true,
+            limit = 3,
+        )
+
+        // Once the deadline snapshot is latched, intermediate refreshing frames do not need re-ranking.
+        assertFalse(buffer.needsMatches(query = "set", isSearchRefreshing = true, deadlineReached = true))
+        // When local search finishes, the final settled set is requested once.
+        assertTrue(buffer.needsMatches(query = "set", isSearchRefreshing = false, deadlineReached = true))
+    }
+
+    @Test
+    fun rankTopMatchesBoundedSelectionMatchesFullSortOrder() {
+        val candidates =
+            listOf(
+                topMatch("p3-low", priority = 3, secondaryScore = 1L, sectionOrder = 0, index = 0),
+                topMatch("p1-s2-o1-i0", priority = 1, secondaryScore = 2L, sectionOrder = 1, index = 0),
+                topMatch("p1-s2-o0-i1", priority = 1, secondaryScore = 2L, sectionOrder = 0, index = 1),
+                topMatch("p1-s5-o2-i0", priority = 1, secondaryScore = 5L, sectionOrder = 2, index = 0),
+                topMatch("p1-s2-o0-i0", priority = 1, secondaryScore = 2L, sectionOrder = 0, index = 0),
+                topMatch("p2-s9-o0-i0", priority = 2, secondaryScore = 9L, sectionOrder = 0, index = 0),
+            )
+
+        val expectedOrder =
+            candidates
+                .sortedWith(
+                    compareBy<TopMatchItem> { it.priority }
+                        .thenByDescending { it.secondaryScore }
+                        .thenBy { it.sectionOrder }
+                        .thenBy { it.index },
+                )
+                .take(4)
+
+        assertEquals(expectedOrder, rankTopMatches(candidates, limit = 4))
+    }
+
+    @Test
+    fun cachedSearchMatcherBlankNicknameMatchesRankingUtils() {
+        val matcher = CachedSearchMatcher(SearchTextCache())
+        val query = SearchQueryContext.fromRawQuery("wifi")
+
+        assertEquals(
+            SearchRankingUtils.calculateMatchPriorityWithNickname("Wi-Fi", "", "wifi"),
+            matcher.match(primaryText = "Wi-Fi", query = query, nickname = ""),
+        )
+        assertEquals(
+            SearchRankingUtils.calculateMatchPriorityWithNickname("Settings", "net, wifi", "wifi"),
+            matcher.match(primaryText = "Settings", query = query, nickname = "net, wifi"),
+        )
     }
 
     private fun topMatch(

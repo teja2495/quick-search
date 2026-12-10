@@ -228,10 +228,21 @@ internal fun rememberTopMatches(
     secondaryRankingSignal: SecondaryRankingSignal,
     otherSearchItemIds: List<OtherSearchItemId> = emptyList(),
     filterStaleCandidates: Boolean = false,
+    enabled: Boolean = true,
 ): List<TopMatchItem> {
-    val inputs = topMatchInputs(renderingState, context, params)
     val textCache = remember { SearchTextCache() }
     val matcher = remember(textCache) { CachedSearchMatcher(textCache) }
+    if (query.isBlank() || limit <= 0) {
+        remember(query, limit) {
+            textCache.clear()
+            Unit
+        }
+        return emptyList()
+    }
+    if (!enabled) {
+        return emptyList()
+    }
+    val inputs = topMatchInputs(renderingState, context, params)
     return remember(
         query,
         inputs,
@@ -242,27 +253,22 @@ internal fun rememberTopMatches(
         otherSearchItemIds,
         filterStaleCandidates,
     ) {
-        if (query.isBlank() || limit <= 0) {
-            textCache.clear()
-            emptyList()
-        } else {
-            buildTopMatches(
-                query = query,
-                inputs = inputs,
-                limit = limit,
-                topMatchesSectionOrder = topMatchesSectionOrder,
-                disabledTopMatchesSections = disabledTopMatchesSections,
-                secondaryRankingSignal = secondaryRankingSignal,
-                otherSearchItemIds = otherSearchItemIds,
-                filterStaleCandidates = filterStaleCandidates,
-                matcher = matcher,
-                textCache = textCache,
-            )
-        }
+        buildTopMatches(
+            query = query,
+            inputs = inputs,
+            limit = limit,
+            topMatchesSectionOrder = topMatchesSectionOrder,
+            disabledTopMatchesSections = disabledTopMatchesSections,
+            secondaryRankingSignal = secondaryRankingSignal,
+            otherSearchItemIds = otherSearchItemIds,
+            filterStaleCandidates = filterStaleCandidates,
+            matcher = matcher,
+            textCache = textCache,
+        )
     }
 }
 
-private fun buildTopMatches(
+internal fun buildTopMatches(
     query: String,
     inputs: TopMatchInputs,
     limit: Int,
@@ -274,24 +280,23 @@ private fun buildTopMatches(
     matcher: SearchMatcher = DefaultSearchMatcher,
     textCache: SearchTextCache? = null,
 ): List<TopMatchItem> {
-    val sectionOrder =
-        topMatchesSectionOrder.mapIndexed { index, section -> section to index }.toMap()
-    fun order(section: SearchSection): Int = sectionOrder[section] ?: Int.MAX_VALUE
+    if (limit <= 0) return emptyList()
+    val sectionOrderByOrdinal = IntArray(SearchSection.entries.size) { Int.MAX_VALUE }
+    topMatchesSectionOrder.forEachIndexed { index, section ->
+        sectionOrderByOrdinal[section.ordinal] = index
+    }
+    fun order(section: SearchSection): Int = sectionOrderByOrdinal[section.ordinal]
     fun isTopMatchesSectionEnabled(section: SearchSection): Boolean =
-        section !in disabledTopMatchesSections && section in sectionOrder
-    // Normalize the query once; the raw-query overload would redo it for every candidate.
-    val rankingQuery = SearchRankingUtils.prepareRankingQuery(query)
-    fun priority(text: String, nickname: String? = null): Int =
-        SearchRankingUtils.calculateMatchPriorityWithNickname(text, nickname, rankingQuery)
+        section !in disabledTopMatchesSections && sectionOrderByOrdinal[section.ordinal] != Int.MAX_VALUE
     val queryContext = SearchQueryContext.fromRawQuery(query)
     val recencyIndex = inputs.recencyIndex
 
-    val matches = mutableListOf<TopMatchItem>()
+    val matches = ArrayList<TopMatchItem>(32)
     otherSearchItemIds.forEachIndexed { index, itemId ->
         matches +=
             TopMatchItem.Other(
                 itemId = itemId,
-                priority = otherSearchItemMatchPriority(itemId, query),
+                priority = otherSearchItemMatchPriority(itemId, queryContext, matcher),
                 sectionOrder = Int.MAX_VALUE,
                 secondaryScore = 0L,
                 index = index,
@@ -307,6 +312,7 @@ private fun buildTopMatches(
                             app = topApp,
                             nickname = inputs.getAppNickname?.invoke(topApp.launchCountKey()),
                             query = queryContext,
+                            textCache = textCache,
                         ),
                     sectionOrder = order(SearchSection.APPS),
                     secondaryScore =
@@ -320,6 +326,7 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.APP_SHORTCUTS)) {
+        val shortcutOrder = order(SearchSection.APP_SHORTCUTS)
         inputs.appShortcuts.forEachIndexed { index, shortcut ->
             val id = shortcutKey(shortcut)
             matches += TopMatchItem.AppShortcut(
@@ -330,7 +337,7 @@ private fun buildTopMatches(
                     query = queryContext,
                     textCache = textCache,
                 ),
-                sectionOrder = order(SearchSection.APP_SHORTCUTS),
+                sectionOrder = shortcutOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.appShortcutScores[id],
@@ -341,6 +348,7 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.CONTACTS)) {
+        val contactOrder = order(SearchSection.CONTACTS)
         inputs.contacts.forEachIndexed { index, contact ->
             matches += TopMatchItem.Contact(
                 contact = contact,
@@ -349,7 +357,7 @@ private fun buildTopMatches(
                     query = queryContext,
                     nickname = inputs.getContactNickname(contact.contactId),
                 ),
-                sectionOrder = order(SearchSection.CONTACTS),
+                sectionOrder = contactOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.contactScores[contact.contactId],
@@ -360,6 +368,7 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.FILES)) {
+        val fileOrder = order(SearchSection.FILES)
         inputs.files.forEachIndexed { index, file ->
             val uri = file.uri.toString()
             matches += TopMatchItem.File(
@@ -369,7 +378,7 @@ private fun buildTopMatches(
                     query = queryContext,
                     nickname = inputs.getFileNickname(uri),
                 ),
-                sectionOrder = order(SearchSection.FILES),
+                sectionOrder = fileOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.fileScores[uri],
@@ -380,14 +389,16 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.SETTINGS)) {
+        val settingOrder = order(SearchSection.SETTINGS)
         inputs.settings.forEachIndexed { index, setting ->
             matches += TopMatchItem.Setting(
                 setting = setting,
-                priority = priority(
-                    setting.title,
-                    inputs.getSettingNickname?.invoke(setting.id),
+                priority = matcher.match(
+                    primaryText = setting.title,
+                    query = queryContext,
+                    nickname = inputs.getSettingNickname?.invoke(setting.id),
                 ),
-                sectionOrder = order(SearchSection.SETTINGS),
+                sectionOrder = settingOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.settingScores[setting.id],
@@ -398,11 +409,12 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.APP_SETTINGS)) {
+        val appSettingOrder = order(SearchSection.APP_SETTINGS)
         inputs.appSettings.forEachIndexed { index, setting ->
             matches += TopMatchItem.AppSetting(
                 setting = setting,
-                priority = priority(setting.title),
-                sectionOrder = order(SearchSection.APP_SETTINGS),
+                priority = matcher.match(primaryText = setting.title, query = queryContext),
+                sectionOrder = appSettingOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.appSettingScores[setting.id],
@@ -413,6 +425,7 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.CALENDAR)) {
+        val calendarOrder = order(SearchSection.CALENDAR)
         inputs.calendarEvents.forEachIndexed { index, event ->
             matches += TopMatchItem.Calendar(
                 event = event,
@@ -421,7 +434,7 @@ private fun buildTopMatches(
                     query = queryContext,
                     nickname = inputs.getEventNickname?.invoke(event.eventId),
                 ),
-                sectionOrder = order(SearchSection.CALENDAR),
+                sectionOrder = calendarOrder,
                 secondaryScore = topMatchSecondaryScore(
                     secondaryRankingSignal,
                     recencyScore = recencyIndex.calendarLastOpenedTimes[event.eventId] ?: 0L,
@@ -432,11 +445,12 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.REMINDERS)) {
+        val reminderOrder = order(SearchSection.REMINDERS)
         inputs.reminders.forEachIndexed { index, reminder ->
             matches += TopMatchItem.Reminder(
                 reminder = reminder,
-                priority = priority(reminder.title),
-                sectionOrder = order(SearchSection.REMINDERS),
+                priority = matcher.match(primaryText = reminder.title, query = queryContext),
+                sectionOrder = reminderOrder,
                 // No open history; `index` keeps the repository's soonest-first order.
                 secondaryScore = 0L,
                 index = index,
@@ -444,37 +458,42 @@ private fun buildTopMatches(
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.BOOKMARKS)) {
+        val bookmarkOrder = order(SearchSection.BOOKMARKS)
         inputs.bookmarks.forEachIndexed { index, bookmark ->
             matches += TopMatchItem.Bookmark(
                 bookmark = bookmark,
                 // The site's domain counts like a nickname, one step below a name match.
-                priority = priority(bookmark.name, BookmarkUrls.displayHost(bookmark.url)),
-                sectionOrder = order(SearchSection.BOOKMARKS),
+                priority = matcher.match(
+                    primaryText = bookmark.name,
+                    query = queryContext,
+                    nickname = BookmarkUrls.displayHost(bookmark.url),
+                ),
+                sectionOrder = bookmarkOrder,
                 secondaryScore = 0L,
                 index = index,
             )
         }
     }
     if (isTopMatchesSectionEnabled(SearchSection.NOTED)) {
+        val notedOrder = order(SearchSection.NOTED)
         inputs.noted.forEachIndexed { index, item ->
             matches += TopMatchItem.Noted(
                 item = item,
-                priority = priority(item.title),
-                sectionOrder = order(SearchSection.NOTED),
+                priority = matcher.match(primaryText = item.title, query = queryContext),
+                sectionOrder = notedOrder,
                 // No open history; `index` keeps Noted's most-recently-updated-first order.
                 secondaryScore = 0L,
                 index = index,
             )
         }
     }
-    if (
-            isTopMatchesSectionEnabled(SearchSection.NOTES)
-    ) {
+    if (isTopMatchesSectionEnabled(SearchSection.NOTES)) {
+        val noteOrder = order(SearchSection.NOTES)
         inputs.notes.forEachIndexed { index, note ->
             matches += TopMatchItem.Note(
                 note = note,
-                priority = priority(note.title),
-                sectionOrder = order(SearchSection.NOTES),
+                priority = matcher.match(primaryText = note.title, query = queryContext),
+                sectionOrder = noteOrder,
                 secondaryScore = secondaryScore(
                     secondaryRankingSignal,
                     recencyIndex.noteScores[note.noteId],
@@ -495,9 +514,10 @@ internal fun appTopMatchPriority(
     app: AppInfo,
     nickname: String?,
     query: SearchQueryContext,
+    textCache: SearchTextCache? = null,
 ): Int =
     AppSearchPolicy.matchPriority(
-        prepared = PreparedAppSearchData.from(app),
+        prepared = PreparedAppSearchData.from(app, textCache),
         nickname = nickname,
         query = query,
     )
@@ -529,22 +549,59 @@ internal fun otherSearchItemMatchPriority(
     itemId: OtherSearchItemId,
     query: String,
 ): Int =
+    otherSearchItemMatchPriority(
+        itemId = itemId,
+        queryContext = SearchQueryContext.fromRawQuery(query),
+        matcher = DefaultSearchMatcher,
+    )
+
+private fun otherSearchItemMatchPriority(
+    itemId: OtherSearchItemId,
+    queryContext: SearchQueryContext,
+    matcher: SearchMatcher,
+): Int =
     OtherSearchItemRegistry.searchTerms(itemId).minOf { searchTerm ->
-        SearchRankingUtils.calculateMatchPriority(searchTerm, query)
+        matcher.match(primaryText = searchTerm, query = queryContext)
     }
 
 internal fun rankTopMatches(
     matches: List<TopMatchItem>,
     limit: Int,
-): List<TopMatchItem> =
-    matches
-        .sortedWith(
-            compareBy<TopMatchItem> { it.priority }
-                .thenByDescending { it.secondaryScore }
-                .thenBy { it.sectionOrder }
-                .thenBy { it.index },
-        )
-        .take(limit)
+): List<TopMatchItem> {
+    if (limit <= 0 || matches.isEmpty()) return emptyList()
+    if (matches.size == 1) return matches
+    if (limit >= matches.size) {
+        return matches.sortedWith(TOP_MATCH_COMPARATOR)
+    }
+    // Maintain only the top `limit` entries in sorted order so large candidate sets avoid a full sort.
+    val top = ArrayList<TopMatchItem>(limit)
+    for (candidate in matches) {
+        if (top.size == limit && compareTopMatchItems(candidate, top[limit - 1]) >= 0) {
+            continue
+        }
+        var insertIndex = top.size
+        while (insertIndex > 0 && compareTopMatchItems(candidate, top[insertIndex - 1]) < 0) {
+            insertIndex--
+        }
+        if (top.size == limit) {
+            top.removeAt(limit - 1)
+        }
+        top.add(insertIndex, candidate)
+    }
+    return top
+}
+
+private val TOP_MATCH_COMPARATOR = Comparator<TopMatchItem> { a, b -> compareTopMatchItems(a, b) }
+
+private fun compareTopMatchItems(
+    a: TopMatchItem,
+    b: TopMatchItem,
+): Int {
+    if (a.priority != b.priority) return a.priority.compareTo(b.priority)
+    if (a.secondaryScore != b.secondaryScore) return b.secondaryScore.compareTo(a.secondaryScore)
+    if (a.sectionOrder != b.sectionOrder) return a.sectionOrder.compareTo(b.sectionOrder)
+    return a.index.compareTo(b.index)
+}
 
 internal fun topMatchSecondaryScore(
     signal: SecondaryRankingSignal,
@@ -564,6 +621,27 @@ internal fun shouldDeferTopMatchesForLocalSearch(
 ): Boolean =
     query.isNotBlank() &&
         (isAppSearchInProgress || isSecondarySearchInProgress)
+
+internal fun shouldDeferTopMatchesForLocalSearch(
+    query: String,
+    isAppSearchInProgress: Boolean,
+    isSecondarySearchInProgress: Boolean,
+    secondarySearchSectionsInProgress: Set<SearchSection>,
+    topMatchesSectionOrder: List<SearchSection>,
+    disabledTopMatchesSections: Set<SearchSection>,
+): Boolean {
+    if (query.isBlank()) return false
+    val appsEnabledInTopMatches =
+        SearchSection.APPS in topMatchesSectionOrder &&
+            SearchSection.APPS !in disabledTopMatchesSections
+    if (appsEnabledInTopMatches && isAppSearchInProgress) return true
+    if (!isSecondarySearchInProgress) return false
+    // Before pending sections are populated, wait conservatively so Top Matches doesn't settle early.
+    if (secondarySearchSectionsInProgress.isEmpty()) return true
+    return secondarySearchSectionsInProgress.any { section ->
+        section in topMatchesSectionOrder && section !in disabledTopMatchesSections
+    }
+}
 
 private fun secondaryScore(
     signal: SecondaryRankingSignal,

@@ -7,6 +7,8 @@ import com.tk.quicksearch.search.data.preferences.ReminderPreferences
 import com.tk.quicksearch.search.glance.GlanceTiming
 import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.noted.NotedGlanceTasks
+import com.tk.quicksearch.search.utils.PreparedSearchText
+import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.shared.time.ScheduleRepeat
@@ -44,20 +46,23 @@ class ReminderRepository(context: Context) {
         includePastReminders: Boolean,
         resultLimit: Int = Int.MAX_VALUE,
     ): List<ReminderInfo> {
-        val normalizedQuery = SearchTextNormalizer.normalizeForSearch(query.trim())
-        if (normalizedQuery.isBlank()) return emptyList()
+        val queryContext = SearchQueryContext.fromRawQuery(query)
+        if (queryContext.normalizedQuery.isBlank()) return emptyList()
         val today = LocalDate.now(ZoneId.systemDefault())
-        return readReminders()
-            .asSequence()
-            .filter { includePastReminders || isVisibleWhenPastHidden(it, today) }
-            .mapNotNull { reminder ->
-                val priority = SearchRankingUtils.calculateMatchPriority(reminder.title, normalizedQuery)
-                if (SearchRankingUtils.isOtherMatch(priority)) null else reminder to priority
+        val indexed = readIndexedReminders()
+        val matches = ArrayList<Pair<ReminderInfo, Int>>(minOf(indexed.size, resultLimit))
+        for (entry in indexed) {
+            val reminder = entry.reminder
+            if (!includePastReminders && !isVisibleWhenPastHidden(reminder, today)) continue
+            val priority = SearchRankingUtils.calculateMatchPriority(entry.preparedTitle, queryContext)
+            if (!SearchRankingUtils.isOtherMatch(priority)) {
+                matches.add(reminder to priority)
             }
-            .sortedWith(compareBy<Pair<ReminderInfo, Int>> { it.second }.thenBy { it.first.dueMillis })
-            .take(resultLimit)
-            .map { it.first }
-            .toList()
+        }
+        if (matches.isEmpty()) return emptyList()
+        matches.sortWith(compareBy<Pair<ReminderInfo, Int>> { it.second }.thenBy { it.first.dueMillis })
+        val takeCount = minOf(resultLimit, matches.size)
+        return List(takeCount) { matches[it].first }
     }
 
     /**
@@ -322,6 +327,22 @@ class ReminderRepository(context: Context) {
         return parseReminders(raw).also { parsedCache = raw to it }
     }
 
+    private fun readIndexedReminders(): List<IndexedReminder> {
+        val reminders = readReminders()
+        indexedCache?.let { (cachedReminders, indexed) ->
+            if (cachedReminders === reminders) return indexed
+        }
+        val indexed =
+            reminders.map { reminder ->
+                IndexedReminder(
+                    reminder = reminder,
+                    preparedTitle = SearchTextNormalizer.prepareForSearch(reminder.title),
+                )
+            }
+        indexedCache = reminders to indexed
+        return indexed
+    }
+
     private fun writeReminders(reminders: List<ReminderInfo>) {
         preferences.setRemindersJson(serializeReminders(reminders))
     }
@@ -332,8 +353,14 @@ class ReminderRepository(context: Context) {
         /** Most reminders a regular search returns; the collapsed card shows only the first. */
         const val SEARCH_RESULT_LIMIT = 25
 
+        private class IndexedReminder(
+            val reminder: ReminderInfo,
+            val preparedTitle: PreparedSearchText,
+        )
+
         /** The last reminders JSON read and its parsed reminders, shared by every repository. */
         @Volatile private var parsedCache: Pair<String, List<ReminderInfo>>? = null
+        @Volatile private var indexedCache: Pair<List<ReminderInfo>, List<IndexedReminder>>? = null
 
         /** When [reminder] joins At a Glance: from the morning for an undated one, else ahead of its time. */
         fun glanceVisibleFromMillis(reminder: ReminderInfo): Long =

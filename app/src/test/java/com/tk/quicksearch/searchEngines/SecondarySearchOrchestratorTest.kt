@@ -237,10 +237,108 @@ class SecondarySearchOrchestratorTest {
         )
     }
 
+    @Test
+    fun `notes and reminders search without artificial debounce delay`() = runTest {
+        val harness = Harness(this)
+
+        harness.search("test")
+        advanceUntilIdle()
+
+        assertTrue(harness.dataSource.sectionDelays.single().isEmpty())
+    }
+
+    @Test
+    fun `noted section is skipped when Noted app is unavailable`() = runTest {
+        val harness =
+            Harness(
+                scope = this,
+                disabledSections = allSecondarySections - SearchSection.NOTED,
+                initialState =
+                    SearchUiState(
+                        topMatchesEnabled = true,
+                        topMatchesSectionOrder = listOf(SearchSection.NOTED),
+                    ),
+                isNotedAvailable = { false },
+            )
+
+        harness.search("note")
+        advanceUntilIdle()
+
+        assertTrue(harness.dataSource.queries.isEmpty())
+        assertFalse(harness.state.isSecondarySearchInProgress)
+    }
+
+    @Test
+    fun `top matches sections flush immediately without waiting for slower non-top-matches sections`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var state =
+            SearchUiState(
+                query = "rem",
+                hasFilePermission = true,
+                topMatchesEnabled = true,
+                topMatchesSectionOrder = listOf(SearchSection.REMINDERS),
+            )
+        var stateUpdates = 0
+        val dataSource =
+            object : SecondarySearchDataSource {
+                override suspend fun performSearch(
+                    query: String,
+                    enabledFileTypes: Set<FileType>,
+                    sectionSearchConfig: Map<SearchSection, UnifiedSectionSearchConfig>,
+                    showFolders: Boolean,
+                    showSystemFiles: Boolean,
+                    aliasSection: SearchSection?,
+                    sectionSearchDelayMillis: Map<SearchSection, Long>,
+                    onSectionResult: suspend (
+                        result: UnifiedSectionSearchResult,
+                        recencyIndex: RecentResultRankingUtils.RecencyIndex,
+                    ) -> Unit,
+                ): UnifiedSearchResults {
+                    val recency = RecentResultRankingUtils.RecencyIndex()
+                    val rem = listOf(reminder("Remember milk"))
+                    onSectionResult(UnifiedSectionSearchResult.Reminders(rem), recency)
+                    delay(100)
+                    onSectionResult(UnifiedSectionSearchResult.Files(emptyList()), recency)
+                    return UnifiedSearchResults(reminderResults = rem, recencyIndex = recency)
+                }
+            }
+        val orchestrator =
+            SecondarySearchOrchestrator(
+                scope = this,
+                unifiedSearchHandler = dataSource,
+                webSuggestionHandler = FakeWebSuggestions,
+                sectionManager =
+                    FixedDisabledSections(
+                        allSecondarySections - SearchSection.REMINDERS - SearchSection.FILES,
+                    ),
+                uiStateUpdater = { transform ->
+                    stateUpdates++
+                    state = transform(state)
+                },
+                currentStateProvider = { state },
+                workerDispatcher = dispatcher,
+                mainDispatcher = dispatcher,
+                mainThreadChecker = { true },
+            )
+
+        orchestrator.performSecondarySearches("rem")
+        runCurrent()
+
+        // Reminder result must already be visible at t=0 before the 100ms file search finishes.
+        assertEquals(listOf("Remember milk"), state.reminderResults.map { it.title })
+        assertEquals(setOf(SearchSection.FILES), state.secondarySearchSectionsInProgress)
+        assertTrue(stateUpdates >= 2)
+
+        advanceUntilIdle()
+        assertFalse(state.isSecondarySearchInProgress)
+        assertTrue(state.secondarySearchSectionsInProgress.isEmpty())
+    }
+
     private class Harness(
         scope: TestScope,
         disabledSections: Set<SearchSection> = emptySet(),
         initialState: SearchUiState = SearchUiState(),
+        isNotedAvailable: () -> Boolean = { true },
         responder: suspend (String) -> UnifiedSearchResults = { UnifiedSearchResults() },
     ) {
         var state = initialState
@@ -257,6 +355,7 @@ class SecondarySearchOrchestratorTest {
                 workerDispatcher = dispatcher,
                 mainDispatcher = dispatcher,
                 mainThreadChecker = { true },
+                isNotedAvailable = isNotedAvailable,
             )
 
         fun search(query: String) {
@@ -279,6 +378,7 @@ class SecondarySearchOrchestratorTest {
         val aliasSections = mutableListOf<SearchSection?>()
         val fileTypeFilters = mutableListOf<Set<FileType>>()
         val folderVisibility = mutableListOf<Boolean>()
+        val sectionDelays = mutableListOf<Map<SearchSection, Long>>()
 
         override suspend fun performSearch(
             query: String,
@@ -298,6 +398,7 @@ class SecondarySearchOrchestratorTest {
             aliasSections += aliasSection
             fileTypeFilters += enabledFileTypes
             folderVisibility += showFolders
+            sectionDelays += sectionSearchDelayMillis
             val results = responder(query)
             sectionSearchConfig.filterValues { it.shouldSearch }.keys.forEach { section ->
                 val result =

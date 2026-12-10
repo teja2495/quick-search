@@ -159,10 +159,7 @@ class DeviceSettingsSearchHandler(
                 .filterNot { excludedIds.contains(it) }
                 .toSet()
 
-        val nicknameCache =
-            availableSettings.associate { shortcut ->
-                shortcut.id to userPreferences.getSettingNickname(shortcut.id)
-            }
+        val nicknameCache = userPreferences.getAllSettingNicknames()
 
         return DeviceSettingsSearchAlgorithm.search(
             fullList = availableSettings,

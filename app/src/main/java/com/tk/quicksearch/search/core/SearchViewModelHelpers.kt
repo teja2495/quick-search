@@ -146,12 +146,16 @@ internal fun SearchViewModel.refreshScreenTimeResult(query: String) {
             )
         ) {
             screenTimeSearchJob?.cancel()
-            updateResultsState { it.copy(screenTimeState = ScreenTimeState.Hidden) }
+            if (_resultsState.value.screenTimeState != ScreenTimeState.Hidden) {
+                updateResultsState { it.copy(screenTimeState = ScreenTimeState.Hidden) }
+            }
             return
         }
         if (!com.tk.quicksearch.search.utils.PermissionUtils.hasUsageStatsPermission(appContext)) {
             screenTimeSearchJob?.cancel()
-            updateResultsState { it.copy(screenTimeState = ScreenTimeState.Hidden) }
+            if (_resultsState.value.screenTimeState != ScreenTimeState.Hidden) {
+                updateResultsState { it.copy(screenTimeState = ScreenTimeState.Hidden) }
+            }
             return
         }
         val currentState = _resultsState.value.screenTimeState
