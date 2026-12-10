@@ -41,6 +41,7 @@ object AppLanguageManager {
             "vi",
             "ko",
             "it",
+            "th",
             "pl",
             "uk",
             "nl",

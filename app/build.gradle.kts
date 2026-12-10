@@ -96,6 +96,7 @@ android {
                 "ru",
                 "ta",
                 "te",
+                "th",
                 "tr",
                 "uk",
                 "ur",
