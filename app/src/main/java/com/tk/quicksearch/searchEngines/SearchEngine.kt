@@ -57,6 +57,7 @@ enum class SearchEngine(
         defaultShortcutCode = "gmi",
         homeUrl = "https://gemini.google.com/app",
         appPackages = listOf(PackageConstants.GEMINI_PACKAGE_NAME),
+        alwaysOpensApp = true,
         nativeLaunch = SearchEngineIntents::openGemini,
     ),
     PERPLEXITY(
@@ -73,6 +74,7 @@ enum class SearchEngine(
         defaultShortcutCode = "gpl",
         homeUrl = "https://play.google.com/store/apps",
         appPackages = listOf(PackageConstants.GOOGLE_PLAY_PACKAGE),
+        alwaysOpensApp = true,
     ),
     FDROID(
         drawableResId = R.drawable.fdroid,
@@ -98,6 +100,7 @@ enum class SearchEngine(
         urlTemplate = "https://maps.google.com/?q=%s",
         defaultShortcutCode = "mps",
         appPackages = listOf(PackageConstants.GOOGLE_MAPS_PACKAGE),
+        alwaysOpensApp = true,
     ),
     WAZE(
         drawableResId = R.drawable.waze,
@@ -126,6 +129,7 @@ enum class SearchEngine(
         homeUrl = "https://www.reddit.com",
         appPackages = listOf(PackageConstants.REDDIT_PACKAGE),
         defaultDisableIfAppMissing = true,
+        alwaysOpensApp = true,
     ),
     AMAZON(
         drawableResId = R.drawable.amazon,

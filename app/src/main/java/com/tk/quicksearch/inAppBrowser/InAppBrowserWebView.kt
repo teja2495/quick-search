@@ -12,6 +12,7 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -35,6 +36,9 @@ internal fun createBrowserWebView(
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
 ): WebView =
     WebView(context).apply {
+        // AndroidView defaults to WRAP_CONTENT, and a wrap-content WebView reports 100vh as 0, so
+        // pages sized to the screen (X's sign-in sheet, Grok's dialogs) collapse and draw nothing.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         setOnTouchListener(
             PullDownToCloseTouchListener(
                 dispatcher = sheetScrollDispatcher,
@@ -83,6 +87,9 @@ internal fun createBrowserWebView(
                 ): Boolean {
                     val target = request.url
                     if (target.isWebUrl()) return false
+                    // Pages like Google Maps send themselves to their app with a script, without a
+                    // tap. Like Chrome, stay on the page then; leaving needs the user's tap.
+                    if (!request.hasGesture()) return true
                     // tel:, mailto:, market:, intent: and app links go to the app that handles them.
                     openNonWebLink(view, target)
                     return true

@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.tk.quicksearch.app.navigation.excludeFromPageSwipe
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -211,6 +212,10 @@ fun SearchEngineIconsSection(
         }
     } else {
         val compactTopDividerColor = compactTopDividerColor(showWallpaperBackground)
+        // When the engines scroll sideways, the whole strip (padding included) belongs to that
+        // scroll: a drag starting anywhere on it never becomes a Home page swipe.
+        val engineRowScrolls = enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT
+        val sectionModifier = if (engineRowScrolls) modifier.excludeFromPageSwipe() else modifier
         val sectionContent: @Composable ColumnScope.() -> Unit = {
             if ((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction) {
                 AnimatedVisibility(
@@ -266,7 +271,7 @@ fun SearchEngineIconsSection(
                 style = insetCardStyle ?: rememberInsetCardStyle(SearchBarStyle(), showWallpaperBackground),
                 overlap = insetOverlap,
                 fullBleedFraction = insetFullBleedFraction,
-                modifier = modifier,
+                modifier = sectionModifier,
                 content = sectionContent,
             )
         } else if (LocalOverlayCards.current) {
@@ -299,7 +304,7 @@ fun SearchEngineIconsSection(
                 }
             Surface(
                 modifier =
-                    modifier
+                    sectionModifier
                         .padding(bottom = DesignTokens.SpacingSmall)
                         .overlayCard(pillShape),
                 // The pill takes the overlay cards' tone from overlayCard, as the search bar does.
@@ -318,7 +323,7 @@ fun SearchEngineIconsSection(
             }
         } else {
             Surface(
-                modifier = modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
+                modifier = sectionModifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
                 color = backgroundColor,
                 shape = RectangleShape,
             ) {

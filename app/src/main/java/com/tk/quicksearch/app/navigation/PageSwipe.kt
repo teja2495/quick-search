@@ -30,9 +30,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
@@ -437,6 +439,8 @@ internal suspend fun PointerInputScope.detectHorizontalDominantDrag(
     onDragCancel: () -> Unit,
 ) = awaitEachGesture {
     val down = awaitFirstDown(requireUnconsumed = false)
+    // A touch that went down on a horizontal scroller (see excludeFromPageSwipe) belongs to it.
+    if (PageSwipeExclusion.isExcluded(down)) return@awaitEachGesture
     val touchSlop = viewConfiguration.touchSlop
     var moved = Offset.Zero
     val start: PointerInputChange
@@ -444,7 +448,11 @@ internal suspend fun PointerInputScope.detectHorizontalDominantDrag(
         val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
         if (change.changedToUpIgnoreConsumed() || change.isConsumed) return@awaitEachGesture
         moved += change.positionChange()
-        if (moved.getDistance() >= touchSlop) {
+        // Measure slop on each axis, not the combined distance: horizontal scrollers below (the
+        // compact search engine row) count only x movement, and they must cross slop and consume
+        // the drag before this does, or a slightly diagonal scroll turns into a page swipe.
+        if (abs(moved.y) >= touchSlop && abs(moved.y) >= abs(moved.x)) return@awaitEachGesture
+        if (abs(moved.x) >= touchSlop) {
             if (abs(moved.x) <= abs(moved.y)) return@awaitEachGesture
             start = change
             break
@@ -460,3 +468,33 @@ internal suspend fun PointerInputScope.detectHorizontalDominantDrag(
         }
     if (completed) onDragEnd() else onDragCancel()
 }
+
+/**
+ * Holds the touch that last went down inside an [excludeFromPageSwipe] area. Descendants see the
+ * down event in the Main pass before the page swipe detector above them, so the mark is in place
+ * by the time [detectHorizontalDominantDrag] checks it.
+ */
+private object PageSwipeExclusion {
+    private var pointerId: PointerId? = null
+    private var downUptimeMillis = -1L
+
+    fun mark(down: PointerInputChange) {
+        pointerId = down.id
+        downUptimeMillis = down.uptimeMillis
+    }
+
+    fun isExcluded(down: PointerInputChange): Boolean =
+        down.id == pointerId && down.uptimeMillis == downUptimeMillis
+}
+
+/**
+ * Keeps root page swipes from starting on touches that begin anywhere in this element, so a
+ * horizontal scroller (the compact search engine row) and its surrounding padding can be dragged
+ * freely without the drag turning into a page swipe.
+ */
+internal fun Modifier.excludeFromPageSwipe(): Modifier =
+    pointerInput(Unit) {
+        awaitEachGesture {
+            PageSwipeExclusion.mark(awaitFirstDown(requireUnconsumed = false))
+        }
+    }
