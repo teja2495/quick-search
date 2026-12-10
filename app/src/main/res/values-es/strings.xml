@@ -2,12 +2,12 @@
     <!-- ============================================================================
          App &amp; Search Entry
          ============================================================================ -->
-    <string name="direct_answer_contact_name">Respuesta de AI</string>
+    <string name="direct_answer_contact_name">Respuesta de IA</string>
     <string name="direct_search_enter_query">Por favor, introduce un término de búsqueda.</string>
     <string name="direct_search_ask_follow_up">Hacer otra pregunta</string>
     <string name="direct_search_follow_up_hint">Escribe una pregunta de seguimiento</string>
-    <string name="direct_search_error_generic">No se pudo obtener la respuesta de la AI. Inténtalo de nuevo.</string>
-    <string name="direct_search_error_no_key">Añade una clave API en los ajustes (AI Provider) para obtener respuestas de AI.</string>
+    <string name="direct_search_error_generic">No se pudo obtener la respuesta de la IA. Inténtalo de nuevo.</string>
+    <string name="direct_search_error_no_key">Añade una clave API en los ajustes (Proveedor de IA) para obtener respuestas de IA.</string>
     <string name="quick_search_help_action">Preguntar a Quick Search</string>
     <string name="quick_search_help_no_api_key">Necesitas configurar una clave API para obtener respuestas</string>
     <string name="quick_search_help_contact_developer">Contactar al desarrollador</string>
@@ -193,7 +193,7 @@
     <string name="alias_trigger_after_space">Activar tras espacio</string>
     <string name="common_action_add">Añadir</string>
     <string name="common_action_clear">Borrar</string>
-    <string name="common_ai_provider">AI Provider</string>
+    <string name="common_ai_provider">Proveedor de IA</string>
     <string name="common_api_key_setup">Configuración de clave API</string>
     <string name="common_close">Cerrar</string>
     <string name="common_custom">Personalizado</string>
@@ -221,7 +221,7 @@
     <string name="dialog_delete">Eliminar</string>
     <string name="dialog_direct_dial_change_later">Puedes cambiar esto en cualquier momento desde los Ajustes.</string>
     <string name="dialog_direct_dial_option_dialer">Abrir teclado de marcación</string>
-    <string name="dialog_direct_dial_option_dialer_desc">Revisa el número en el teléfono antes de llamar.</string>
+    <string name="dialog_direct_dial_option_dialer_desc">Revisa el número en el marcador antes de llamar.</string>
     <string name="dialog_direct_dial_option_direct">Llamar directamente</string>
     <string name="dialog_direct_dial_option_direct_desc">Realiza la llamada de inmediato (requiere permiso de llamada).</string>
     <string name="dialog_direct_dial_title">Elige cómo llamar</string>
@@ -321,9 +321,9 @@
     <string name="search_section_device_settings_toggle_title">Buscar en ajustes del dispositivo</string>
     <string name="search_section_files_toggle_desc">Activa o desactiva la búsqueda de archivos</string>
     <string name="search_section_files_toggle_title">Buscar archivos</string>
-    <string name="search_section_reminders_toggle_desc">Activar o desactivar la búsqueda de recordatorios</string>
+    <string name="search_section_reminders_toggle_desc">Activa o desactiva la búsqueda de recordatorios</string>
     <string name="search_section_reminders_toggle_title">Búsqueda de recordatorios</string>
-    <string name="search_section_bookmarks_toggle_desc">Activar o desactivar la búsqueda de marcadores</string>
+    <string name="search_section_bookmarks_toggle_desc">Activa o desactiva la búsqueda de marcadores</string>
     <string name="search_section_bookmarks_toggle_title">Búsqueda de marcadores</string>
     <string name="search_section_notes_toggle_desc">Activa o desactiva la búsqueda de notas</string>
     <string name="search_section_notes_toggle_title">Buscar notas</string>
@@ -861,7 +861,7 @@
     <string name="settings_compact_pinned_contact_labels_checkbox_label">Mostrar etiquetas</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_title">Accesos directos fijados en la cuadrícula de apps</string>
     <string name="settings_pinned_app_shortcuts_in_app_grid_desc">Muestra los accesos directos de apps fijados en la cuadrícula de apps junto con las apps.</string>
-    <string name="settings_more_options_desc">Opciones de personalización misceláneas</string>
+    <string name="settings_more_options_desc">Otras opciones de personalización</string>
     <string name="settings_more_options_title">Más opciones</string>
     <string name="settings_overlay_assistant_setup_now">Configurar ahora</string>
     <string name="settings_overlay_assistant_tip">Consejo: Configura esta app como tu asistente digital para abrir la barra superpuesta desde cualquier lugar.</string>
@@ -894,7 +894,7 @@
     <string name="settings_show_app_labels_desc">Muestra los nombres de las apps en sugerencias y resultados</string>
     <string name="settings_show_app_labels_title">Etiquetas de app</string>
     <string name="settings_themed_icons_desc">Adapta el color de los iconos de las apps para que coincidan con tu tema</string>
-    <string name="settings_themed_icons_title">Iconos con tema estilizado</string>
+    <string name="settings_themed_icons_title">Iconos temáticos</string>
     <string name="settings_tools_desc">Calculadora, conversor de unidades, diccionario y más</string>
     <string name="settings_tools_info_examples_header">Aquí tienes algunos ejemplos de lo que puedes preguntar en la barra de búsqueda</string>
     <string name="settings_tools_title">Herramientas</string>
@@ -1007,7 +1007,7 @@
     <string name="settings_add_search_engine_error_required">Por favor, introduce una plantilla de URL.</string>
     <string name="settings_alias_label">Alias:</string>
     <string name="settings_amazon_domain_label">Dominio:</string>
-    <string name="settings_api_key_setup_desc">Configura las claves API para acceder a los modelos del AI Provider correspondiente.</string>
+    <string name="settings_api_key_setup_desc">Configura las claves API para acceder a los modelos del proveedor de IA correspondiente.</string>
     <string name="settings_api_key_setup_nav_desc">Añade o elimina claves API de los proveedores</string>
     <string name="settings_configure_api_key_title">Configurar clave API</string>
     <string name="settings_custom_provider_base_url_hint">Ejemplo: https://openrouter.ai/api/v1</string>
@@ -1015,7 +1015,7 @@
     <string name="custom_provider_models_load_failed">No se pudieron cargar los modelos de este proveedor: %1$s</string>
     <string name="settings_custom_provider_advanced_payload_desc">Se fusiona en cada solicitud enviada a través de este proveedor.</string>
     <string name="settings_custom_provider_advanced_payload_error">Introduce un objeto JSON válido.</string>
-    <string name="settings_custom_provider_advanced_payload_title">Carga útil de solicitud avanzada</string>
+    <string name="settings_custom_provider_advanced_payload_title">Payload de solicitud avanzado</string>
     <string name="settings_free_api_key_tip_description">Pasos para obtener una clave API de Gemini gratis.</string>
     <string name="settings_open_free_api_key_guide">Abrir guía de clave API gratis</string>
     <string name="settings_direct_search_grounding_label">Búsqueda web</string>
@@ -1024,15 +1024,15 @@
     <string name="settings_select_model">Seleccionar modelo</string>
     <string name="ai_error_selected_model_unavailable">El modelo seleccionado no está disponible. Elige otro modelo en los ajustes.</string>
     <string name="settings_direct_search_personal_context">Contexto personal</string>
-    <string name="settings_direct_search_personal_context_hint">Añade cualquier contexto que quieras que la AI utilice al generar respuestas.</string>
+    <string name="settings_direct_search_personal_context_hint">Añade cualquier contexto que quieras que la IA utilice al generar respuestas.</string>
     <string name="settings_direct_search_personal_context_unsupported">El contexto personal no está disponible para este modelo.</string>
-    <string name="settings_direct_search_setup_nav_title">Búsqueda con AI</string>
-    <string name="settings_ai_search_setup_title">Configurar búsqueda con AI</string>
-    <string name="settings_ai_search_setup_desc">Añade una clave API para obtener respuestas de AI sin salir de la app</string>
+    <string name="settings_direct_search_setup_nav_title">Búsqueda con IA</string>
+    <string name="settings_ai_search_setup_title">Configurar búsqueda con IA</string>
+    <string name="settings_ai_search_setup_desc">Añade una clave API para obtener respuestas de IA sin salir de la app</string>
     <string name="settings_direct_search_thinking_label">Razonamiento</string>
     <string name="settings_edit_search_engine_dialog_title">Editar motor de búsqueda</string>
-    <string name="settings_gemini_api_config_desc">Configura tu AI Provider para la búsqueda y herramientas asistidas por AI</string>
-    <string name="settings_gemini_api_desc">Configurar AI Provider</string>
+    <string name="settings_gemini_api_config_desc">Configura tu proveedor de IA para la búsqueda y herramientas asistidas por IA</string>
+    <string name="settings_gemini_api_desc">Configurar proveedor de IA</string>
     <string name="settings_gemini_api_key_paste_hint">Toca para pegar la clave</string>
     <string name="settings_api_key_clipboard_empty">El portapapeles está vacío</string>
     <string name="settings_tavily_mode_always">Siempre</string>
@@ -1065,7 +1065,7 @@
     <string name="settings_search_engine_display_compact_desc">Siempre visible sobre el teclado en forma de lista horizontal</string>
     <string name="settings_search_engine_display_compact_title">Compacto</string>
     <string name="settings_search_engine_display_inline_desc">Se muestra en forma de tarjetas en el área de resultados al buscar</string>
-    <string name="settings_search_engine_display_inline_title">Integrado (Inline)</string>
+    <string name="settings_search_engine_display_inline_title">Integrado</string>
     <string name="settings_search_engine_display_title">Estilo de motores de búsqueda</string>
     <string name="settings_search_engines_desc">Gestiona y reordena los motores de búsqueda</string>
     <string name="settings_search_engines_more_search_engines">Más motores de búsqueda</string>
@@ -1085,7 +1085,7 @@
     <string name="action_restart">Reiniciar</string>
     <string name="release_notes_title">Notas de la versión de Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Notas de la versión de Quick Search</string>
-    <string name="settings_backup_export_api_key_warning_message">Procede bajo tu propio riesgo. Las claves API exportadas no están encriptadas y cualquier persona con acceso al archivo de respaldo podría verlas.</string>
+    <string name="settings_backup_export_api_key_warning_message">Procede bajo tu propio riesgo. Las claves API exportadas no están cifradas y cualquier persona con acceso al archivo de copia de seguridad podría verlas.</string>
     <string name="settings_backup_export_button">Exportar</string>
     <string name="settings_backup_export_title">Exportar ajustes</string>
     <string name="settings_backup_export_desc">Guarda tus ajustes en un archivo de copia de seguridad</string>
@@ -1098,7 +1098,7 @@
     <string name="auto_backup_frequency_every_3_days">Cada 3 días</string>
     <string name="auto_backup_choose_folder">Elegir carpeta</string>
     <string name="auto_backup_folder_title">Carpeta de copias</string>
-    <string name="auto_backup_kept_backups_title">Copias que se conservan</string>
+    <string name="auto_backup_kept_backups_title">Copias a conservar</string>
     <string name="auto_backup_status_last_backup">Última copia %1$s</string>
     <string name="auto_backup_status_pending">Primera copia pendiente</string>
     <string name="auto_backup_status_failed">Falló la última copia</string>
@@ -1135,7 +1135,7 @@
     <string name="currency_converter_rates_unavailable">No se pudieron obtener los tipos de cambio. Inténtalo de nuevo.</string>
     <string name="currency_converter_unsupported_currency">%1$s no es compatible</string>
     <string name="currency_converter_check_rates_on_google">Consultar tipos en Google</string>
-    <string name="currency_converter_requires_gemini_key">Requiere una clave API de un AI Provider</string>
+    <string name="currency_converter_requires_gemini_key">Requiere una clave API de un proveedor de IA</string>
     <string name="currency_converter_toggle_desc">Ejemplo: 100 USD to INR</string>
     <string name="currency_converter_toggle_title">Conversor de divisas</string>
     <string name="set_alarm_action_label">Poner alarma</string>
@@ -1198,11 +1198,11 @@
          ============================================================================ -->
     <string name="home_screen_widget_error">No se pudo solicitar el widget. Inténtalo de nuevo.</string>
     <string name="home_screen_widget_not_supported">Fijar widgets directamente no es compatible con esta versión de Android. Añádelo desde la lista de widgets de tu pantalla de inicio.</string>
-    <string name="quick_settings_tile_added">Panel de Quick Search añadido</string>
-    <string name="quick_settings_tile_already_added">El panel de Quick Search ya está añadido</string>
-    <string name="quick_settings_tile_error">No se pudo solicitar el panel de Ajustes rápidos. Inténtalo de nuevo.</string>
-    <string name="quick_settings_tile_not_added">Panel no añadido</string>
-    <string name="quick_settings_tile_not_supported">La solicitud directa de paneles no es compatible con esta versión de Android. Usa el modo de edición de los Ajustes rápidos para añadirlo.</string>
+    <string name="quick_settings_tile_added">Mosaico de Quick Search añadido</string>
+    <string name="quick_settings_tile_already_added">El mosaico de Quick Search ya está añadido</string>
+    <string name="quick_settings_tile_error">No se pudo solicitar el mosaico de Ajustes rápidos. Inténtalo de nuevo.</string>
+    <string name="quick_settings_tile_not_added">Mosaico no añadido</string>
+    <string name="quick_settings_tile_not_supported">La solicitud directa de mosaicos no es compatible con esta versión de Android. Usa el modo de edición de los Ajustes rápidos para añadirlo.</string>
     <string name="shortcut_voice_search_disabled_message">El acceso directo de Búsqueda por voz no está disponible.</string>
     <string name="shortcut_voice_search_long_label">Abrir Búsqueda por voz</string>
     <string name="shortcut_voice_search_short_label">Búsqueda por voz</string>
@@ -1282,7 +1282,7 @@
     <string name="widget_settings_title">Widget de búsqueda</string>
     <string name="widget_slider_border">Grosor del borde</string>
     <string name="widget_slider_icon_size">Tamaño del icono</string>
-    <string name="widget_slider_internal_padding">Margen exterior (Padding)</string>
+    <string name="widget_slider_internal_padding">Margen exterior</string>
     <string name="widget_slider_internal_padding_horizontal">Horizontal</string>
     <string name="widget_slider_internal_padding_vertical">Vertical</string>
     <string name="widget_slider_radius">Radio de las esquinas</string>
@@ -1351,7 +1351,7 @@
     <string name="setup_action_start">¡Empezar a buscar!</string>
     <string name="setup_final_title">¡Casi listo!</string>
     <string name="setup_import_backup_found_subtitle">¿Quieres restaurar tus ajustes desde este archivo?</string>
-    <string name="setup_import_backup_found_title">Archivo de respaldo encontrado</string>
+    <string name="setup_import_backup_found_title">Archivo de copia de seguridad encontrado</string>
     <string name="setup_import_button">Importar ajustes</string>
     <string name="setup_import_description_subtitle">Importa tus ajustes de Quick Search usando un archivo de copia de seguridad que hayas exportado previamente.</string>
     <string name="setup_import_description_title">¿Tienes una copia de seguridad?</string>
@@ -1376,7 +1376,7 @@
     <string name="in_app_browser_block_ads">Bloquear anuncios</string>
     <string name="in_app_browser_desktop_mode">Modo escritorio</string>
     <string name="open_with_engine">Abrir con %1$s</string>
-    <string name="search_engine_ai_mode">Modo AI</string>
+    <string name="search_engine_ai_mode">Modo IA</string>
     <string name="search_engine_brave">Brave Search</string>
     <string name="search_engine_custom">Búsqueda personalizada</string>
     <string name="search_engine_google_drive">Google Drive</string>
@@ -1414,8 +1414,8 @@
     <string name="settings_custom_tool_delete_button">Eliminar herramienta</string>
     <string name="settings_custom_tool_editor_title">Herramienta personalizada</string>
     <string name="settings_custom_tool_name_label">Nombre de la herramienta</string>
-    <string name="settings_custom_tool_prompt_hint">Describe lo que hace esta herramienta. Este prompt servirá de guía para la AI cuando se active.\n\nUsa {time} para incluir la fecha y hora actuales en el prompt.</string>
-    <string name="settings_custom_tool_prompt_label">System Prompt</string>
+    <string name="settings_custom_tool_prompt_hint">Describe lo que hace esta herramienta. Esta instrucción servirá de guía para la IA cuando se active.\n\nUsa {time} para incluir la fecha y hora actuales en la instrucción.</string>
+    <string name="settings_custom_tool_prompt_label">Instrucción del sistema</string>
     <string name="settings_excluded_items_clear_all">Mostrar todos los elementos</string>
     <string name="settings_excluded_items_clear_all_confirmation">¿Seguro que quieres borrar todos los elementos ocultos? Esta acción no se puede deshacer.</string>
     <string name="settings_excluded_items_desc">Ver y gestionar los elementos que has ocultado</string>
@@ -1528,7 +1528,7 @@
     <string name="reminders_empty">Aún no hay recordatorios</string>
     <string name="settings_reminders_view_all_desc">Ver todos los recordatorios</string>
     <string name="action_expand_more_bookmarks">Más marcadores</string>
-    <string name="settings_bookmarks_view_all_desc">Administra tus marcadores de sitios web</string>
+    <string name="settings_bookmarks_view_all_desc">Gestiona tus marcadores de sitios web</string>
     <string name="bookmarks_empty">Aún no hay marcadores</string>
     <string name="bookmarks_no_matches">No hay marcadores que coincidan</string>
     <string name="bookmarks_import_title">Importar marcadores</string>

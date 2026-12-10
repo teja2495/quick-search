@@ -21,8 +21,8 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Apps**: Smart ranking that tolerates typos and matches acronyms (`yt` → YouTube) and nicknames. Long-press an app for its shortcuts.
 - **App Shortcuts**: Launch app shortcuts, custom deep links, and Tasker tasks alongside app results.
 - **Contacts**: Call or text, with multi-number support and WhatsApp, Telegram, Signal, and Google Meet actions. Long-press actions to customize them or add them to Home.
-- **Files**: Search device files and folders.
-- **Calendar Events**: Search your calendar events.
+- **Files**: Search device files and folders, with app icons shown for APK files.
+- **Calendar Events**: Search your calendar events, and check off today's events in At a Glance.
 - **Notes**: Write and search notes, plus a Quick Note in the Widgets Panel.
 - **Bookmarks**: Save any website or link and find it from search. Import Chrome desktop bookmarks from an exported HTML file.
 - **Reminders**: Create reminders in plain language, e.g. `Laundry in 2 hrs`, and search them later.
@@ -30,15 +30,16 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Device & App Settings**: Jump straight to Android settings or Quick Search settings.
 - **Screen Time**: Search `Screen Time` to check daily phone usage.
 - **Top Matches**: See the best result across all categories, with configurable categories and priority.
-- **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps. Drag one pinned app onto another to create a folder.
-- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage, and uninstall several at once.
+- **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps. Drag one pinned app onto another to create a folder. Pinned contacts show in a grid you can drag to reorder.
+- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage; exclude apps; and uninstall several at once.
 - **Search History**: Switch between recent queries and recently opened results.
-- **Aliases & Triggers**: Prefix a query with an alias to target a section, engine, or tool, with as many aliases as you like. Long-press any result to set trigger words that open it automatically.
+- **Aliases & Triggers**: Type an alias before or after a query to target a section, engine, tool, or file type, with as many aliases as you like. Long-press any result to set trigger words that open it automatically.
 
 ### 🌐 Web & AI
 - **30 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser.
 - **Web Suggestions**: Suggestions as you type, with a configurable count.
-- **AI Search**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, and OpenCode, or any OpenAI-compatible provider. Add a Tavily key for web results on models without built-in search.
+- **In-App Browser**: Open results in a built-in browser drawer with ad blocking (allow ads per site), desktop mode, and quick hand-off to your default browser.
+- **AI Search**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
 - **Custom AI Tools**: Build your own AI-powered tools (requires an API key).
 
 ### 🧰 Tools
@@ -52,8 +53,8 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 
 ### 🏠 Launcher & Home
 - **Set as Launcher**: Use Quick Search as your home screen, with app lock, Android Private Space support, more system app shortcuts, and customizable swipe and double-tap gestures.
-- **At a Glance**: Today's events, reminders, alarms and timers, media controls, missed and ongoing calls, OTP codes, weather, battery and device status, app notifications, and AI-powered Custom Info. Also available as a widget for any launcher.
-- **Widgets Panel**: Swipe right to open a side panel for any Android widget, with multiple pages, widget stacks, and folders, and pin widgets to Home. Works with or without Quick Search as your launcher.
+- **At a Glance**: Today's events, reminders, alarms and timers, media controls, missed and ongoing calls, OTP codes, weather, battery and device status, app notifications, and AI-powered Custom Info. Act on and reply to app notifications right from Home. Also available as a widget for any launcher.
+- **Widgets Panel**: Swipe right to open a side panel for any Android widget, with multiple reorderable pages, widget stacks, and folders, and pin widgets to Home. Works with or without Quick Search as your launcher.
 - **Home Screen Widgets**: Search, custom buttons, media controls, note, countdown, reminders, world clock, and At a Glance widgets with extensive customization.
 - **More Ways to Launch**: Default assistant, Quick Settings tile, overlay mode over other apps, system-wide edge swipe, notch gestures (tap the camera cutout), and a floating button.
 - **SpeedBump**: Add a short delay before chosen apps open to break habitual opening, even when launched from other launchers.
@@ -61,8 +62,9 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 ### 🎨 Customization
 - **Themes**: Mono, Forest, Aurora, and Sunset themes; Material You; custom accent colors; AMOLED black.
 - **Backgrounds**: Use your wallpaper or any image, with transparency and blur controls.
-- **Layout**: Compact card-less layout, bottom search bar, in-app voice search, font size, system font, adjustable icon corners, and themed icons.
+- **Layout**: Compact card-less layout, bottom search bar, in-app voice search (optionally always in English), font size, system font, adjustable icon corners, and themed icons.
 - **Backup & Restore**: Import/export settings, scheduled auto-backups to a folder you pick, plus automatic Android backup.
+- **Languages**: Available in 24 languages, including Arabic, Bengali, Chinese, German, Hindi, Japanese, Korean, Spanish, Tamil, Telugu, Thai, Ukrainian, Urdu, and Vietnamese.
 
 [View all features](app/src/main/assets/FEATURES.md)
 
@@ -125,6 +127,7 @@ app/src/main/java/com/tk/quicksearch/
 ├── search/               # Search core, data/preferences, result types, search screen UI
 ├── searchEngines/        # Web search engines, aliases, secondary search
 ├── tools/                # Calculator, unit/date tools, alarms, AI Search, Tasker
+├── inAppBrowser/         # In-app browser drawer (WebView) and ad blocking
 ├── settings/             # Settings screens and navigation
 ├── widgetsPanel/         # Widgets Panel and Home widgets
 ├── widgets/              # Glance home-screen widgets
