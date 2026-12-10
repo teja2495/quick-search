@@ -420,9 +420,10 @@ private fun buildTopMatches(
         inputs.calendarEvents.forEachIndexed { index, event ->
             matches += TopMatchItem.Calendar(
                 event = event,
-                priority = priority(
-                    event.title,
-                    inputs.getEventNickname?.invoke(event.eventId),
+                priority = matcher.match(
+                    primaryText = event.title,
+                    query = queryContext,
+                    nickname = inputs.getEventNickname?.invoke(event.eventId),
                 ),
                 sectionOrder = order(SearchSection.CALENDAR),
                 secondaryScore = topMatchSecondaryScore(

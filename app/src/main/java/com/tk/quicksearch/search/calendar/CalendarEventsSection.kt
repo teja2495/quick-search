@@ -7,6 +7,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,14 +22,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
@@ -65,6 +71,8 @@ import kotlinx.coroutines.delay
 import com.tk.quicksearch.shared.util.hapticConfirm
 
 private const val ROW_MIN_HEIGHT_DP = 52
+private const val EXPANDED_ROWS_PAGE_SIZE = 30
+private val EXPANDED_ROWS_PREFETCH_DISTANCE = 600.dp
 
 /** Matches the done check on reminder rows in At a Glance. */
 private val GlanceDoneButtonSize = 28.dp
@@ -126,19 +134,28 @@ fun CalendarEventsSection(
         )
         return
     }
-    val pendingDone = rememberPendingDoneCalendarEvents(events, onArchiveTodayEvent, onUndoArchiveTodayEvent)
+    val pendingDone =
+        if (isHomeScreenMode) {
+            rememberPendingDoneCalendarEvents(events, onArchiveTodayEvent, onUndoArchiveTodayEvent)
+        } else {
+            null
+        }
     @Suppress("NAME_SHADOWING")
-    val events = pendingDone.events
+    val events = pendingDone?.events ?: events
     if (events.isEmpty()) return
 
-    val effectiveCollapsedEvents = remember(collapsedEvents, events) {
-        collapsedEvents
-            ?.mapNotNull { collapsedEvent ->
-                events.firstOrNull { it.eventId == collapsedEvent.eventId }
+    val effectiveCollapsedEvents =
+        if (collapsedEvents == null) {
+            events
+        } else {
+            remember(collapsedEvents, events) {
+                collapsedEvents
+                    .mapNotNull { collapsedEvent ->
+                        events.firstOrNull { it.eventId == collapsedEvent.eventId }
+                    }
+                    .sortedBy { it.startMillis }
             }
-            ?.sortedBy { it.startMillis }
-            ?: events
-    }
+        }
     val lifecycleOwner = LocalLifecycleOwner.current
     // Only the Home card filters by the current time; search results don't need the ticker.
     val nowMillis by produceState(initialValue = System.currentTimeMillis(), isHomeScreenMode) {
@@ -171,6 +188,14 @@ fun CalendarEventsSection(
     val overlayCardColor = LocalOverlayResultCardColor.current
     val scrollState = rememberScrollState()
     val shouldUseInternalScroll = isExpanded && allowInternalScroll
+    val useProgressiveExpandedRows = shouldUseInternalScroll && !isHomeScreenMode
+    val expandedRowCount =
+        rememberProgressiveCalendarRowCount(
+            events = events,
+            scrollState = scrollState,
+            enabled = useProgressiveExpandedRows,
+        )
+    val dateTimeFormatters = rememberCalendarDateTimeFormatters()
 
     ExpandableResultsCard(
         resultCount = events.size,
@@ -189,7 +214,11 @@ fun CalendarEventsSection(
     ) { contentModifier, cardState ->
         val displayEvents =
             if (cardState.displayAsExpanded) {
-                events
+                if (useProgressiveExpandedRows && events.size > expandedRowCount) {
+                    events.take(expandedRowCount)
+                } else {
+                    events
+                }
             } else {
                 collapsedDisplayEvents
             }
@@ -237,9 +266,11 @@ fun CalendarEventsSection(
                 val rowEvents = rows?.map { it.event } ?: displayEvents
                 // Segment shapes count only the rows that are staying, so neighbors of a leaving
                 // row round their corners while it collapses; it keeps its place meanwhile.
-                val staying = rows?.map { it.visibility.targetState } ?: rowEvents.map { true }
-                val stayingCount = staying.count { it }
+                val staying = rows?.map { it.visibility.targetState }
+                val stayingCount = staying?.count { it } ?: 0
                 val trailingSegments = segmentCount - displayEvents.size - leadingGlanceSegment
+                val pendingDoneIds = pendingDone?.pendingDoneIds.orEmpty()
+                val markDone = pendingDone?.markDone ?: onArchiveTodayEvent
                 rowEvents.forEachIndexed { index, event ->
                     key(event.eventId) {
                         val isPredicted = predictedEventId != null && event.eventId == predictedEventId
@@ -251,10 +282,13 @@ fun CalendarEventsSection(
                                     index = index + leadingGlanceSegment,
                                     count = rowEvents.size + leadingGlanceSegment + trailingSegments,
                                     padCompactOuterEdges = isHomeScreenMode,
-                                    cornerIndex = rows?.let { staying.subList(0, index).count { it } + leadingGlanceSegment },
+                                    cornerIndex =
+                                        staying?.let { stayingList ->
+                                            stayingList.subList(0, index).count { it } + leadingGlanceSegment
+                                        },
                                     cornerCount =
-                                        rows?.let {
-                                            stayingCount + (if (staying[index]) 0 else 1) + leadingGlanceSegment + trailingSegments
+                                        staying?.let { stayingList ->
+                                            stayingCount + (if (stayingList[index]) 0 else 1) + leadingGlanceSegment + trailingSegments
                                         },
                                 ) {
                                     CalendarEventRow(
@@ -271,11 +305,12 @@ fun CalendarEventsSection(
                                         isPredicted = showPredictedOnRow,
                                         isHomescreenTodayEvent =
                                             isHomeScreenMode && !isPinned && !cardState.displayAsExpanded,
-                                        onArchive = pendingDone.markDone,
+                                        onArchive = markDone,
                                         showDoneOnlyMenu = isHomeScreenMode && !isPinned,
-                                        isPendingDone = event.eventId in pendingDone.pendingDoneIds,
-                                        onUndoDone = { pendingDone.undoDone(event) },
+                                        isPendingDone = event.eventId in pendingDoneIds,
+                                        onUndoDone = { pendingDone?.undoDone(event) },
                                         showPinnedItemMenu = showPinnedItemMenu,
+                                        dateTimeFormatters = dateTimeFormatters,
                                     )
                                 }
                                 if (index < rowEvents.lastIndex && !showPredictedOnRow) {
@@ -338,7 +373,9 @@ internal fun CalendarEventRow(
     /** Just marked done on Home: the row stays for a few seconds with an Undo button, like reminders. */
     isPendingDone: Boolean = false,
     onUndoDone: () -> Unit = {},
+    dateTimeFormatters: CalendarDateTimeFormatters? = null,
 ) {
+    val resolvedFormatters = dateTimeFormatters ?: rememberCalendarDateTimeFormatters()
     var showMenu by remember { mutableStateOf(false) }
     val rowView = androidx.compose.ui.platform.LocalView.current
     Row(
@@ -376,7 +413,6 @@ internal fun CalendarEventRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
         ) {
-            val recurrenceLabel = calendarRecurrenceLabel(recurrenceRule = event.recurrenceRule)
             Text(
                 text = rememberQueryHighlightedText(event.title),
                 style = MaterialTheme.typography.bodyLarge,
@@ -385,17 +421,18 @@ internal fun CalendarEventRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                text = if (isPendingDone) {
+            val subtitleText =
+                if (isPendingDone) {
                     stringResource(R.string.home_event_marked_done)
                 } else if (isHomescreenTodayEvent) {
-                    calendarHomeScheduleLabel(event)
+                    calendarHomeScheduleLabel(event, formatters = resolvedFormatters)
                 } else {
-                    listOfNotNull(
-                        formatCalendarEventDate(event),
-                        recurrenceLabel,
-                    ).joinToString(" \u00b7 ")
-                },
+                    val dateText = formatCalendarEventDate(event, formatters = resolvedFormatters)
+                    val recurrenceLabel = calendarRecurrenceLabel(recurrenceRule = event.recurrenceRule)
+                    if (recurrenceLabel != null) "$dateText \u00b7 $recurrenceLabel" else dateText
+                }
+            Text(
+                text = subtitleText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -574,4 +611,33 @@ internal fun CalendarEventRow(
             }
         }
     }
+}
+
+/** How many expanded calendar rows to compose; grows a page whenever the scroll nears the end. */
+@Composable
+private fun rememberProgressiveCalendarRowCount(
+    events: List<CalendarEventInfo>,
+    scrollState: ScrollState,
+    enabled: Boolean,
+): Int {
+    // A new result set starts from one page again; a re-emission of the same rows does not.
+    val rowCountState =
+        remember(events.size, events.firstOrNull()?.eventId) {
+            mutableIntStateOf(EXPANDED_ROWS_PAGE_SIZE)
+        }
+    var rowCount by rowCountState
+    val prefetchDistancePx = with(LocalDensity.current) { EXPANDED_ROWS_PREFETCH_DISTANCE.roundToPx() }
+    val latestEventCount by rememberUpdatedState(events.size)
+    LaunchedEffect(rowCountState, scrollState, enabled, prefetchDistancePx) {
+        if (!enabled) return@LaunchedEffect
+        snapshotFlow {
+            // Includes rowCount so a page that still leaves the viewport unfilled loads the next.
+            (scrollState.maxValue - scrollState.value <= prefetchDistancePx) to rowCount
+        }.collect { (isNearEnd, count) ->
+            if (isNearEnd && count < latestEventCount) {
+                rowCount = count + EXPANDED_ROWS_PAGE_SIZE
+            }
+        }
+    }
+    return if (enabled) rowCount.coerceAtMost(events.size) else events.size
 }

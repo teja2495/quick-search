@@ -317,6 +317,23 @@ internal class SearchHandlerContainer(
         fileRepository.prewarmSearchIndex()
     }
 
+    /**
+     * Starts loading the calendar search rows in the background ahead of the first calendar query.
+     * Skipped on low-RAM devices, or when Calendar is disabled in both regular search and Top Matches.
+     */
+    fun prewarmCalendarSearch() {
+        if (isLowRamDevice) return
+        val enabledInResults = SearchSection.CALENDAR !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                SearchSection.CALENDAR !in userPreferences.getDisabledTopMatchesSections() &&
+                SearchSection.CALENDAR in userPreferences.getTopMatchesSectionOrder()
+        if (!enabledInResults && !enabledInTopMatches) return
+        calendarRepository.prewarmSearchRows(
+            includePastEvents = userPreferences.getIncludePastCalendarEvents(),
+        )
+    }
+
     fun initializeServices(
         getPrimaryContactButton: () -> ContactButtonAction,
         getSecondaryContactButton: () -> ContactButtonAction,

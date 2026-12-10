@@ -388,6 +388,8 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun clearAllExcludedCalendarEvents(): Set<Long> = calendarPreferences.clearAllExcludedEvents()
 
+    fun getIncludePastCalendarEvents(): Boolean = calendarPreferences.getIncludePastEvents()
+
     fun getShowTodayEvents(): Boolean = calendarPreferences.getShowTodayEvents()
 
     fun setShowTodayEvents(show: Boolean) = calendarPreferences.setShowTodayEvents(show)
@@ -659,6 +661,9 @@ open class UserAppPreferencesCore(protected val context: Context) {
     /** Finds calendar event IDs that have nicknames matching the query. */
     fun findCalendarEventsWithMatchingNickname(query: String): Set<Long> =
             nicknamePreferences.findCalendarEventsWithMatchingNickname(query)
+
+    fun getAllCalendarEventNicknames(): Map<Long, String> =
+            nicknamePreferences.getAllCalendarEventNicknames()
 
     fun getCalendarEventNickname(eventId: Long): String? =
             nicknamePreferences.getCalendarEventNickname(eventId)

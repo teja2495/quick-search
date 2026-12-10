@@ -10,7 +10,6 @@ import com.tk.quicksearch.search.contacts.ContactSearchPolicy
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.prefetchShortcutIcons
 import com.tk.quicksearch.search.data.CalendarRepository
-import com.tk.quicksearch.search.data.preferences.CalendarPreferences
 import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.withQueryCancellation
@@ -93,11 +92,13 @@ class UnifiedSearchHandler(
         private val shortcutIconPrefetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val shortcutIconPrefetchLock = Any()
         private var shortcutIconPrefetchJob: Job? = null
-        private val calendarPreferences by lazy { CalendarPreferences(context) }
         private val reminderRepository by lazy { ReminderRepository(context) }
         private val bookmarkRepository by lazy { BookmarkRepository(context) }
         private val notedRepository by lazy { com.tk.quicksearch.search.noted.NotedRepository(context) }
         private val resultRanker = UnifiedResultRanker(userPreferences)
+        private val calendarSectionSearch by lazy {
+                CalendarSectionSearch(calendarRepository, userPreferences)
+        }
         private val contactSectionSearch by lazy {
                 ContactSectionSearch(context, isLowRamDevice, contactRepository, userPreferences)
         }
@@ -215,13 +216,6 @@ class UnifiedSearchHandler(
                                 if (aliasSection == SearchSection.APP_SHORTCUTS) ALIAS_CATALOG_RESULT_LIMIT
                                 else APP_SHORTCUT_RESULT_LIMIT
 
-                        // Defer per-section SharedPreferences reads until each section actually
-                        // runs (after its debounce) so zero-delay sections like APP_SHORTCUTS
-                        // start immediately and cancelled debounced sections skip those reads.
-                        val excludedCalendarEventIds by lazy(LazyThreadSafetyMode.NONE) {
-                                if (canSearchCalendar) userPreferences.getExcludedCalendarEventIds()
-                                else emptySet()
-                        }
                         val recencyIndex =
                                 userPreferences.getRecentResultRecencyIndex()
                         val secondaryRankingSignal = userPreferences.getSecondaryRankingSignal()
@@ -347,56 +341,22 @@ class UnifiedSearchHandler(
                                                                 },
                                                         ),
                                                 )
-                                                put(
-                                                        SearchSection.CALENDAR,
-                                                        SectionSearchSpec(
-                                                                section = SearchSection.CALENDAR,
-                                                                shouldSearch = canSearchCalendar,
-                                                                search = {
-                                                                        SectionSearchResultPayload.Calendar(
-                                                                                calendarRepository.searchFutureEventsByTitle(
-                                                                                        query =
-                                                                                                queryContext.normalizedQuery,
-                                                                                        limit =
-                                                                                                calendarResultLimit *
-                                                                                                        4,
-                                                                                        includePastEvents =
-                                                                                                calendarPreferences.getIncludePastEvents(),
-                                                                                ).filterNot {
-                                                                                        excludedCalendarEventIds.contains(
-                                                                                                it.eventId
-                                                                                        )
-                                                                                }
-                                                                        )
-                                                                },
-                                                                applyResult = { payload ->
-                                                                        if (payload is SectionSearchResultPayload.Calendar) {
-                                                                                val nicknameResults =
-                                                                                        findNicknameOnlyCalendarEvents(
-                                                                                                displayNameEvents = payload.results,
-                                                                                                queryContext = queryContext,
-                                                                                                canSearchCalendar = canSearchCalendar,
-                                                                                                excludedCalendarEventIds = excludedCalendarEventIds,
-                                                                                        )
-                                                                                calendarMatches =
-                                                                                        resultRanker.filterAndRankCalendarEvents(
-                                                                                                events = payload.results + nicknameResults,
-                                                                                                queryContext = queryContext,
-                                                                                                recencyIndex = recencyIndex,
-                                                                                                secondaryRankingSignal = secondaryRankingSignal,
-                                                                                                resultLimit = calendarResultLimit,
-                                                                                        )
-                                                                                UnifiedSectionSearchResult.Calendar(
-                                                                                        calendarMatches
-                                                                                )
-                                                                        } else {
-                                                                                UnifiedSectionSearchResult.Skipped(
-                                                                                        SearchSection.CALENDAR
-                                                                                )
-                                                                        }
-                                                                },
-                                                        ),
-                                                )
+                                                if (canSearchCalendar) {
+                                                        put(
+                                                                SearchSection.CALENDAR,
+                                                                calendarSectionSearch.sectionSpec(
+                                                                        shouldSearch = true,
+                                                                        request =
+                                                                                CalendarSectionSearch.Request(
+                                                                                        queryContext = queryContext,
+                                                                                        resultLimit = calendarResultLimit,
+                                                                                        recencyIndex = recencyIndex,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
+                                                                                ),
+                                                                        onResults = { calendarMatches = it },
+                                                                ),
+                                                        )
+                                                }
                                                 put(
                                                         SearchSection.APP_SETTINGS,
                                                         SectionSearchSpec(
@@ -660,34 +620,6 @@ class UnifiedSearchHandler(
                                 shortcutIconPrefetchScope.launch {
                                         prefetchShortcutIcons(context, targets, shortcutIconSizePx)
                                 }
-                }
-        }
-
-        private suspend fun findNicknameOnlyCalendarEvents(
-                displayNameEvents: List<CalendarEventInfo>,
-                queryContext: SearchQueryContext,
-                canSearchCalendar: Boolean,
-                excludedCalendarEventIds: Set<Long>,
-        ): List<CalendarEventInfo> {
-                if (!canSearchCalendar) return emptyList()
-
-                val nicknameMatchingEventIds =
-                        userPreferences.findCalendarEventsWithMatchingNickname(queryContext.normalizedQuery).filterNot {
-                                excludedCalendarEventIds.contains(it)
-                        }
-                if (nicknameMatchingEventIds.isEmpty()) return emptyList()
-
-                val displayNameMatchedIds = displayNameEvents.map { it.eventId }.toSet()
-                val nicknameOnlyIds =
-                        nicknameMatchingEventIds.filterNot { displayNameMatchedIds.contains(it) }
-
-                return if (nicknameOnlyIds.isNotEmpty()) {
-                        calendarRepository.getEventsByIdsForSearch(
-                                ids = nicknameOnlyIds.filter { it > 0L }.toSet(),
-                                includePastEvents = calendarPreferences.getIncludePastEvents(),
-                        )
-                } else {
-                        emptyList()
                 }
         }
 }

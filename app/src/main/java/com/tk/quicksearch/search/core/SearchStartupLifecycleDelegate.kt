@@ -400,7 +400,10 @@ internal class SearchStartupLifecycleDelegate(
 
             if (hasCalendar && refreshCalendarData) {
                 // This can run on main from onResume; the load reads the calendar provider.
-                scope.launch(Dispatchers.IO) { loadPinnedAndExcludedCalendarEvents() }
+                scope.launch(Dispatchers.IO) {
+                    loadPinnedAndExcludedCalendarEvents()
+                    handlersProvider().prewarmCalendarSearch()
+                }
             }
 
             sectionManager.refreshDisabledSections()
@@ -449,9 +452,10 @@ internal class SearchStartupLifecycleDelegate(
                 }
                 StartupTrace.mark("QS.Home.PinnedSettingsAvailable")
                 StartupTrace.mark("QS.Home.EnabledSectionsAvailable")
-                // After Home content is ready, so the first contact/file query skips the full load.
+                // After Home content is ready, so the first contact/file/calendar query skips the full load.
                 handlersProvider().prewarmContactSearch()
                 handlersProvider().prewarmFileSearch()
+                handlersProvider().prewarmCalendarSearch()
             }
 
             // Pinned shortcuts are part of the empty-query home surface. Restore the bounded

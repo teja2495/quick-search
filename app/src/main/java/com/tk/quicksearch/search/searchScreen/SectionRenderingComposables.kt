@@ -392,8 +392,11 @@ private fun renderCalendarSection(
     context: SectionRenderContext,
 ) {
     val calendarParams = params.calendarParams ?: return
+    val hasTodayCalendarEvents = context.todayCalendarEventsList.isNotEmpty()
     val lifecycleOwner = LocalLifecycleOwner.current
-    val nowMillis by produceState(initialValue = System.currentTimeMillis()) {
+    // Only Home's today card filters ended events by current time; search results don't need the ticker.
+    val nowMillis by produceState(initialValue = System.currentTimeMillis(), hasTodayCalendarEvents) {
+        if (!hasTodayCalendarEvents) return@produceState
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 value = System.currentTimeMillis()
@@ -402,7 +405,11 @@ private fun renderCalendarSection(
         }
     }
     val visibleTodayCalendarEvents =
-        context.todayCalendarEventsList.filter { event -> event.allDay || event.endMillis >= nowMillis }
+        if (hasTodayCalendarEvents) {
+            context.todayCalendarEventsList.filter { event -> event.allDay || event.endMillis >= nowMillis }
+        } else {
+            emptyList()
+        }
     val atAGlanceContent = context.atAGlanceContent
     if (context.isHomeScreenCalendarMode && visibleTodayCalendarEvents.isEmpty() && atAGlanceContent != null) {
         // Today's events have all ended, so the remaining At a Glance rows get a card of their own.

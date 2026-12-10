@@ -11,6 +11,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.CalendarEventInfo
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.shared.time.RelativeTimeFormatter
 import com.tk.quicksearch.shared.time.RelativeTimeStrings
 import com.tk.quicksearch.shared.time.RelativeTimeUnit
@@ -20,20 +21,47 @@ import java.time.ZoneId
 import java.time.format.TextStyle
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 private const val MILLIS_PER_MINUTE = 60_000L
+
+/**
+ * Shared date/time formatters hoisted above row loops so [DateFormat.getTimeFormat] (which reads
+ * system 12/24h settings and allocates a formatter) isn't called per row or per keystroke.
+ */
+class CalendarDateTimeFormatters internal constructor(
+    internal val dateFormat: SimpleDateFormat,
+    internal val timeFormat: java.text.DateFormat,
+)
+
+@Composable
+fun rememberCalendarDateTimeFormatters(): CalendarDateTimeFormatters {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val resumeRefreshKey = rememberResumeRefreshKey()
+    val timeZoneId = TimeZone.getDefault().id
+    return remember(context, configuration, resumeRefreshKey, timeZoneId) {
+        val locale = configuration.locales.takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+        CalendarDateTimeFormatters(
+            dateFormat = SimpleDateFormat("EEE, MMM d", locale),
+            timeFormat = DateFormat.getTimeFormat(context),
+        )
+    }
+}
 
 @Composable
 fun calendarHomeScheduleLabel(
     event: CalendarEventInfo,
     nowMillis: Long = System.currentTimeMillis(),
+    formatters: CalendarDateTimeFormatters = rememberCalendarDateTimeFormatters(),
 ): String {
     if (event.allDay) return stringResource(R.string.calendar_relative_today)
+    val startTimeText = remember(event.startMillis, formatters) { formatters.timeFormat.format(Date(event.startMillis)) }
     if (nowMillis in event.startMillis..event.endMillis) {
-        return "${formatCalendarEventStartTime(event.startMillis)} • ${stringResource(R.string.calendar_relative_now)}"
+        return "$startTimeText • ${stringResource(R.string.calendar_relative_now)}"
     }
 
-    return "${formatCalendarEventStartTime(event.startMillis)} • ${calendarRelativeTimeLabel(event.startMillis, nowMillis)}"
+    return "$startTimeText • ${calendarRelativeTimeLabel(event.startMillis, nowMillis)}"
 }
 
 fun isCalendarEventCurrentlyRelevant(
@@ -43,7 +71,7 @@ fun isCalendarEventCurrentlyRelevant(
     !event.allDay &&
         nowMillis in (event.startMillis - (15L * MILLIS_PER_MINUTE))..event.endMillis
 
-private enum class CalendarRecurrenceFrequency(
+internal enum class CalendarRecurrenceFrequency(
     @StringRes val repeatsSingularResId: Int,
     val repeatsPluralResId: Int,
 ) {
@@ -65,7 +93,7 @@ private enum class CalendarRecurrenceFrequency(
     ),
 }
 
-private data class CalendarRecurrenceInfo(
+internal data class CalendarRecurrenceInfo(
     val frequency: CalendarRecurrenceFrequency,
     val interval: Int,
 )
@@ -92,25 +120,26 @@ fun formatAbsoluteDate(millis: Long): String {
 }
 
 @Composable
-fun formatCalendarEventDate(event: CalendarEventInfo): String {
-    val context = LocalContext.current
-    val locale = Locale.getDefault()
-    val date = Date(event.startMillis)
-    val dateFormat = remember(locale) { SimpleDateFormat("EEE, MMM d", locale) }
-    val dateText = dateFormat.format(date)
-    return if (event.allDay) {
-        dateText
-    } else {
-        "$dateText • ${DateFormat.getTimeFormat(context).format(date)}"
+fun formatCalendarEventDate(
+    event: CalendarEventInfo,
+    formatters: CalendarDateTimeFormatters = rememberCalendarDateTimeFormatters(),
+): String =
+    remember(event.startMillis, event.allDay, formatters) {
+        val date = Date(event.startMillis)
+        val dateText = formatters.dateFormat.format(date)
+        if (event.allDay) {
+            dateText
+        } else {
+            "$dateText • ${formatters.timeFormat.format(date)}"
+        }
     }
-}
 
 @Composable
 fun calendarRecurrenceLabel(
     recurrenceRule: String?,
     instanceCount: Int = 1,
 ): String? {
-    val recurrenceInfo = parseRecurrenceRule(recurrenceRule)
+    val recurrenceInfo = remember(recurrenceRule) { parseRecurrenceRule(recurrenceRule) }
     if (recurrenceInfo == null) {
         return if (instanceCount > 1) {
             stringResource(R.string.calendar_repeats_generic)
@@ -157,15 +186,20 @@ fun calendarRelativeDateLabel(
     nowMillis: Long = System.currentTimeMillis(),
     endMillis: Long? = null,
 ): String {
-    // Read so the label follows locale changes, as stringResource does.
-    LocalConfiguration.current
-    return RelativeTimeFormatter.label(
-        date = Instant.ofEpochMilli(eventStartMillis),
-        hasTime = !isAllDay,
-        now = Instant.ofEpochMilli(nowMillis),
-        endDate = endMillis?.let(Instant::ofEpochMilli),
-        strings = ResourceRelativeTimeStrings(LocalContext.current.resources),
-    )
+    // Read so the label follows locale and timezone changes, as stringResource does.
+    val configuration = LocalConfiguration.current
+    val resources = LocalContext.current.resources
+    val timeZoneId = TimeZone.getDefault().id
+    val nowMinute = nowMillis / MILLIS_PER_MINUTE
+    return remember(eventStartMillis, isAllDay, endMillis, nowMinute, configuration, timeZoneId) {
+        RelativeTimeFormatter.label(
+            date = Instant.ofEpochMilli(eventStartMillis),
+            hasTime = !isAllDay,
+            now = Instant.ofEpochMilli(nowMillis),
+            endDate = endMillis?.let(Instant::ofEpochMilli),
+            strings = ResourceRelativeTimeStrings(resources),
+        )
+    }
 }
 
 @Composable
@@ -174,8 +208,12 @@ internal fun calendarRelativeTimeLabel(
     nowMillis: Long,
 ): String {
     // Read so the label follows locale changes, as stringResource does.
-    LocalConfiguration.current
-    return calendarRelativeTimeLabel(LocalContext.current.resources, eventStartMillis, nowMillis)
+    val configuration = LocalConfiguration.current
+    val resources = LocalContext.current.resources
+    val nowMinute = nowMillis / MILLIS_PER_MINUTE
+    return remember(eventStartMillis, nowMinute, configuration) {
+        calendarRelativeTimeLabel(resources, eventStartMillis, nowMillis)
+    }
 }
 
 /** "Now", "in 5 minutes" or "2 hours ago": whole minutes, or whole hours from an hour away. */
@@ -214,30 +252,36 @@ internal class ResourceRelativeTimeStrings(private val resources: Resources) : R
     override fun past(duration: String): String = resources.getString(R.string.calendar_relative_ago_format, duration)
 }
 
-@Composable
-private fun formatCalendarEventStartTime(startMillis: Long): String =
-    DateFormat.getTimeFormat(LocalContext.current).format(Date(startMillis))
-
-private fun parseRecurrenceRule(rule: String?): CalendarRecurrenceInfo? {
+internal fun parseRecurrenceRule(rule: String?): CalendarRecurrenceInfo? {
     if (rule.isNullOrBlank()) return null
 
-    val parts =
-        rule.split(";")
-            .mapNotNull { token ->
-                val keyValue = token.split("=", limit = 2)
-                if (keyValue.size != 2) return@mapNotNull null
-                keyValue[0].trim().uppercase(Locale.US) to keyValue[1].trim().uppercase(Locale.US)
-            }.toMap()
-
-    val frequency =
-        when (parts["FREQ"]) {
-            "DAILY" -> CalendarRecurrenceFrequency.DAILY
-            "WEEKLY" -> CalendarRecurrenceFrequency.WEEKLY
-            "MONTHLY" -> CalendarRecurrenceFrequency.MONTHLY
-            "YEARLY" -> CalendarRecurrenceFrequency.YEARLY
-            else -> return null
+    var frequency: CalendarRecurrenceFrequency? = null
+    var interval = 1
+    var start = 0
+    val length = rule.length
+    while (start < length) {
+        val nextSemi = rule.indexOf(';', start)
+        val end = if (nextSemi < 0) length else nextSemi
+        val eq = rule.indexOf('=', start)
+        if (eq in (start + 1) until end) {
+            val key = rule.substring(start, eq).trim()
+            if (key.equals("FREQ", ignoreCase = true)) {
+                val value = rule.substring(eq + 1, end).trim()
+                frequency =
+                    when {
+                        value.equals("DAILY", ignoreCase = true) -> CalendarRecurrenceFrequency.DAILY
+                        value.equals("WEEKLY", ignoreCase = true) -> CalendarRecurrenceFrequency.WEEKLY
+                        value.equals("MONTHLY", ignoreCase = true) -> CalendarRecurrenceFrequency.MONTHLY
+                        value.equals("YEARLY", ignoreCase = true) -> CalendarRecurrenceFrequency.YEARLY
+                        else -> null
+                    }
+            } else if (key.equals("INTERVAL", ignoreCase = true)) {
+                interval = rule.substring(eq + 1, end).trim().toIntOrNull() ?: 1
+            }
         }
+        start = end + 1
+    }
 
-    val interval = parts["INTERVAL"]?.toIntOrNull() ?: 1
-    return CalendarRecurrenceInfo(frequency = frequency, interval = interval)
+    val resolvedFrequency = frequency ?: return null
+    return CalendarRecurrenceInfo(frequency = resolvedFrequency, interval = interval)
 }
