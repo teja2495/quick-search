@@ -22,6 +22,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.ViewCompat
@@ -61,7 +62,16 @@ internal fun Modifier.safeDrawingPaddingIgnoringHostKeyboard(hostKeyboardOpen: B
             withTimeoutOrNull(HostKeyboardArrivalTimeoutMillis) {
                 snapshotFlow { ime.getBottom(density) > 0 }.first { it }
             }
-            snapshotFlow { ime.getBottom(density) == 0 }.first { it }
+            // The window can report the keyboard gone for a frame before its close animation
+            // starts, so it only counts as closed once it stays gone.
+            while (true) {
+                snapshotFlow { ime.getBottom(density) == 0 }.first { it }
+                val reappeared =
+                    withTimeoutOrNull(HostKeyboardSettleMillis) {
+                        snapshotFlow { ime.getBottom(density) > 0 }.first { it }
+                    }
+                if (reappeared == null) break
+            }
             ignoreKeyboard = false
         }
         return windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
@@ -108,7 +118,30 @@ internal fun DialogWindowIgnoresHostKeyboardEffect(hostKeyboardOpen: Boolean) {
     }
 }
 
+/**
+ * Suspends until the host's closing keyboard is mostly out of the way, so a popup can start its
+ * enter without the keyboard covering it. Gives up after a short wait, so a popup never waits long.
+ * For an edge-to-edge dialog window (`decorFitsSystemWindows = false`), where [ime] is delivered.
+ */
+internal suspend fun awaitHostKeyboardMostlyClosed(ime: WindowInsets, density: Density) {
+    withTimeoutOrNull(HostKeyboardEnterHoldMillis) {
+        val openHeight = snapshotFlow { ime.getBottom(density) }.first { it > 0 }
+        val threshold = (openHeight * HostKeyboardMostlyClosedFraction).toInt()
+        // Above zero, so the one-frame "gone" report before the close starts doesn't count.
+        snapshotFlow { ime.getBottom(density) }.first { it in 1..threshold }
+    }
+}
+
 private const val HostKeyboardArrivalTimeoutMillis = 500L
+
+/** How long the keyboard must stay gone before a popup stops leaving room for it. */
+private const val HostKeyboardSettleMillis = 100L
+
+/** Longest a popup holds its enter for the host's keyboard to close. */
+private const val HostKeyboardEnterHoldMillis = 350L
+
+/** Share of its height the closing keyboard may still cover when a popup starts to enter. */
+private const val HostKeyboardMostlyClosedFraction = 0.35f
 
 /** Upper bound in case the keyboard stays up for something other than the popup's own field. */
 private const val HostKeyboardCloseTimeoutMillis = 1_500L

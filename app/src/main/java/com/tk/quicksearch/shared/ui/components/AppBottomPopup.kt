@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -128,6 +129,12 @@ fun AppBottomPopup(
                 decorFitsSystemWindows = false,
             ),
     ) {
+        val enterProgress =
+            rememberPopupWindowEnterProgress(
+                fillWindow = true,
+                durationMillis = AppMotion.DurationStandard,
+                hostKeyboardOpen = hostKeyboardOpen,
+            )
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
@@ -146,6 +153,13 @@ fun AppBottomPopup(
                         .widthIn(max = DesignTokens.ItemMenuMaxWidth)
                         .fillMaxWidth()
                         .heightIn(max = maxHeight)
+                        // Slides up from the bottom as it opens, fading in over the first half so
+                        // it doesn't show through the navigation bar.
+                        .graphicsLayer {
+                            val progress = enterProgress.value
+                            translationY = (1f - progress) * size.height
+                            alpha = (progress * 2f).coerceAtMost(1f)
+                        }
                         .offset { IntOffset(0, offsetY.value.roundToInt()) }
                         .draggable(
                             orientation = Orientation.Vertical,
