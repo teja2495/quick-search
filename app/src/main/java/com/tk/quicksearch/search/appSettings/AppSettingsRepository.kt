@@ -176,22 +176,25 @@ class AppSettingsRepository(
             addPageShortcut(SettingsDetailType.FILES)
             BooleanSettings.entries.forEach { addBooleanSetting(it.setting) }
             addNavigation(
-                id = "app_settings_reload_apps",
-                titleRes = R.string.settings_refresh_apps_title,
-                destination = AppSettingsAction.RELOAD_APPS,
-                keywords = listOf("refresh apps"),
-            )
-            addNavigation(
-                id = "app_settings_reload_contacts",
-                titleRes = R.string.settings_refresh_contacts_title,
-                destination = AppSettingsAction.RELOAD_CONTACTS,
-                keywords = listOf("refresh contacts", "sync contacts"),
-            )
-            addNavigation(
-                id = "app_settings_reload_files",
-                titleRes = R.string.settings_refresh_files_title,
-                destination = AppSettingsAction.RELOAD_FILES,
-                keywords = listOf("refresh files"),
+                id = "app_settings_refresh_data",
+                titleRes = R.string.settings_refresh_data_title,
+                descriptionRes = R.string.settings_refresh_data_desc,
+                destination = AppSettingsAction.REFRESH_DATA,
+                keywords =
+                    listOf(
+                        "refresh apps",
+                        "refresh contacts",
+                        "refresh files",
+                        "refresh shortcuts",
+                        "refresh calendar",
+                        "refresh settings",
+                        "refresh notes",
+                        "refresh reminders",
+                        "refresh search engines",
+                        "refresh browsers",
+                        "sync contacts",
+                        "reload",
+                    ),
             )
             addPageShortcut(SettingsDetailType.DEVICE_SETTINGS)
             addPageShortcut(SettingsDetailType.EXCLUDED_ITEMS)

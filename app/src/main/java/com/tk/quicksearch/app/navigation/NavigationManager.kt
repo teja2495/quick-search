@@ -1,5 +1,6 @@
 package com.tk.quicksearch.app.navigation
 
+import com.tk.quicksearch.settings.settingsDetailScreen.RefreshDataDialogHost
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import android.Manifest
@@ -421,6 +422,7 @@ fun MainContent(
         onSearchScreen = currentScreen == AppScreen.Main,
         onFinished = searchViewModel::onSearchBarWelcomeAnimationCompleted,
     )
+    RefreshDataDialogHost(searchViewModel)
     }
 }
 
@@ -592,9 +594,7 @@ private fun NavigationContent(
                                                 onOpenSettingsDetail = { detailType ->
                                                     navigateToSettings(detailType)
                                                 },
-                                                onReloadApps = { viewModel.refreshApps(showToast = true) },
-                                                onReloadContacts = { viewModel.refreshContacts(showToast = true) },
-                                                onReloadFiles = { viewModel.refreshFiles(showToast = true) },
+                                                onRefreshData = viewModel::refreshAllData,
                                                 onSendFeedback = {
                                                     FeedbackUtils.launchFeedbackEmail(
                                                         context = context,

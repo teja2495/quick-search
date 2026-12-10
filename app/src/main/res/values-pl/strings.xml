@@ -402,8 +402,6 @@
     <string name="settings_app_uninstall_selected_format">Odinstaluj (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Wybierz aplikacje do odinstalowania</string>
     <string name="settings_manage_apps_desc">Zarządzaj swoimi aplikacjami</string>
-    <string name="settings_refresh_apps_disabled">Wyszukiwanie aplikacji jest wyłączone, nie można odświeżyć danych aplikacji</string>
-    <string name="settings_refresh_apps_title">Odśwież aplikacje</string>
     <string name="usage_permission_subtitle">Jeśli chcesz widzieć ostatnio używane aplikacje w sugestiach, przyznaj dostęp do danych o użyciu.</string>
     <string name="usage_permission_title">Przyznaj dostęp do danych o użyciu</string>
 
@@ -498,7 +496,6 @@
     <string name="contacts_action_next_number">Następny numer telefonu</string>
     <string name="contacts_action_previous_number">Poprzedni numer telefonu</string>
     <string name="contacts_no_methods_available">Brak dostępnych metod kontaktu</string>
-    <string name="contacts_refreshed_successfully">Pomyślnie odświeżono kontakty</string>
     <string name="contacts_section_permission_subtitle">Uprawnienie do kontaktów jest wymagane do wyszukiwania kontaktów</string>
     <string name="error_call_permission_required">To działanie wymaga uprawnienia do telefonu</string>
     <string name="error_google_meet_call_failed">Połączenie Google Meet nie powiodło się – aplikacja może nie obsługiwać tej metody</string>
@@ -557,7 +554,6 @@
     <string name="file_type_documents">Dokumenty</string>
     <string name="file_type_pictures">Obrazy</string>
     <string name="file_type_videos">Wideo</string>
-    <string name="files_refreshed_successfully">Pomyślnie odświeżono pliki</string>
     <string name="files_section_permission_subtitle">Uprawnienie do plików jest wymagane do wyszukiwania plików</string>
     <string name="settings_excluded_extensions_title">Ukryte rozszerzenia plików</string>
     <string name="settings_file_types_title">Pliki i foldery</string>
@@ -574,8 +570,6 @@
     <string name="settings_folders_toggle">Foldery</string>
     <string name="settings_file_previews_toggle">Podgląd plików</string>
     <string name="settings_file_previews_description">Podglądaj obrazy i pliki PDF przed ich otwarciem.</string>
-    <string name="settings_refresh_files_disabled">Wyszukiwanie plików jest wyłączone, nie można odświeżyć danych plików</string>
-    <string name="settings_refresh_files_title">Odśwież pliki</string>
     <string name="settings_system_files_toggle">Pliki systemowe</string>
 
     <!-- ============================================================================
@@ -908,10 +902,10 @@
     <string name="settings_permissions_title">Uprawnienia</string>
     <string name="settings_quick_settings_tile_desc">Dodaj Quick Search do kafelków szybkich ustawień.</string>
     <string name="settings_quick_settings_tile_title">Kafelek szybkich ustawień</string>
-    <string name="settings_refresh_contacts_disabled">Wyszukiwanie kontaktów jest wyłączone, nie można odświeżyć danych kontaktów</string>
-    <string name="settings_refresh_contacts_title">Odśwież kontakty</string>
-    <string name="settings_refresh_data_note">Dane są odświeżane automatycznie. Użyj tych przycisków, aby wymusić ręczne odświeżenie.</string>
     <string name="settings_refresh_data_title">Odśwież dane</string>
+    <string name="settings_refresh_data_desc">Wczytaj teraz ponownie wszystkie dane wyszukiwania</string>
+    <string name="settings_refresh_data_progress_title">Odświeżanie danych</string>
+    <string name="settings_refresh_data_done">Dane odświeżone</string>
     <string name="settings_scroll_to_top">Przewiń na górę</string>
     <string name="settings_search_hints_desc">Wyświetlaj zmieniające się przykładowe wyszukiwania na pasku wyszukiwania</string>
     <string name="settings_search_hints_title">Podpowiedzi wyszukiwania</string>

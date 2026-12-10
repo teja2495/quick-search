@@ -400,8 +400,6 @@
     <string name="settings_app_uninstall_selected_format">Gỡ cài đặt (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Chọn ứng dụng để gỡ cài đặt</string>
     <string name="settings_manage_apps_desc">Quản lý ứng dụng của bạn</string>
-    <string name="settings_refresh_apps_disabled">Tìm kiếm ứng dụng bị tắt, không thể làm mới dữ liệu ứng dụng</string>
-    <string name="settings_refresh_apps_title">Làm mới ứng dụng</string>
     <string name="usage_permission_subtitle">Nếu bạn muốn xem các ứng dụng được sử dụng gần đây của mình trong đề xuất, hãy cấp quyền truy cập sử dụng.</string>
     <string name="usage_permission_title">Cấp quyền truy cập sử dụng</string>
 
@@ -489,7 +487,6 @@
     <string name="contacts_action_next_number">Số điện thoại tiếp theo</string>
     <string name="contacts_action_previous_number">Số điện thoại trước</string>
     <string name="contacts_no_methods_available">Không có phương thức liên hệ nào</string>
-    <string name="contacts_refreshed_successfully">Đã làm mới danh bạ thành công</string>
     <string name="contacts_section_permission_subtitle">Cần có quyền liên hệ để thực hiện tìm kiếm liên hệ</string>
     <string name="error_call_permission_required">Cần quyền Điện thoại để thực hiện hành động này</string>
     <string name="error_google_meet_call_failed">Cuộc gọi Google Meet không thành công - ứng dụng có thể không hỗ trợ phương thức này</string>
@@ -545,7 +542,6 @@
     <string name="file_type_documents">Tài liệu</string>
     <string name="file_type_pictures">Hình ảnh</string>
     <string name="file_type_videos">Video</string>
-    <string name="files_refreshed_successfully">Đã làm mới tệp thành công</string>
     <string name="files_section_permission_subtitle">Cần có quyền truy cập tệp để thực hiện tìm kiếm tệp</string>
     <string name="settings_excluded_extensions_title">Phần mở rộng tệp ẩn</string>
     <string name="settings_file_types_title">Tệp &amp; Thư mục</string>
@@ -562,8 +558,6 @@
     <string name="settings_folders_toggle">Thư mục</string>
     <string name="settings_file_previews_toggle">Xem trước tệp</string>
     <string name="settings_file_previews_description">Xem trước hình ảnh và tệp PDF trước khi mở chúng.</string>
-    <string name="settings_refresh_files_disabled">Tìm kiếm tệp bị tắt, không thể làm mới dữ liệu tệp</string>
-    <string name="settings_refresh_files_title">Làm mới tệp</string>
     <string name="settings_system_files_toggle">Tệp hệ thống</string>
 
     <!-- ============================================================================
@@ -869,10 +863,10 @@
     <string name="settings_permissions_title">Quyền</string>
     <string name="settings_quick_settings_tile_desc">Thêm Quick Search vào ô Cài đặt nhanh.</string>
     <string name="settings_quick_settings_tile_title">Ô cài đặt nhanh</string>
-    <string name="settings_refresh_contacts_disabled">Tìm kiếm danh bạ bị tắt, không thể làm mới dữ liệu danh bạ</string>
-    <string name="settings_refresh_contacts_title">Làm mới danh bạ</string>
-    <string name="settings_refresh_data_note">Dữ liệu được làm mới tự động. Dùng các nút này để làm mới thủ công.</string>
     <string name="settings_refresh_data_title">Làm mới dữ liệu</string>
+    <string name="settings_refresh_data_desc">Tải lại toàn bộ dữ liệu tìm kiếm ngay</string>
+    <string name="settings_refresh_data_progress_title">Đang làm mới dữ liệu</string>
+    <string name="settings_refresh_data_done">Đã làm mới dữ liệu</string>
     <string name="settings_scroll_to_top">Cuộn lên trên cùng</string>
     <string name="settings_search_hints_desc">Lần lượt hiển thị các truy vấn mẫu trên thanh tìm kiếm</string>
     <string name="settings_search_hints_title">Gợi ý tìm kiếm</string>

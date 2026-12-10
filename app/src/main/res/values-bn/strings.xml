@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">আনইনস্টল করুন (%1$d)</string>
     <string name="all_apps_select_to_uninstall">আনইনস্টল করার জন্য অ্যাপ নির্বাচন করুন</string>
     <string name="settings_manage_apps_desc">আপনার অ্যাপ্লিকেশন পরিচালনা করুন</string>
-    <string name="settings_refresh_apps_disabled">অ্যাপ অনুসন্ধান বন্ধ আছে, অ্যাপের ডেটা রিফ্রেশ করা যাবে না</string>
-    <string name="settings_refresh_apps_title">অ্যাপ রিফ্রেশ করুন</string>
     <string name="usage_permission_subtitle">সাজেশনে সম্প্রতি ব্যবহৃত অ্যাপ দেখতে চাইলে ব্যবহার অ্যাক্সেস অনুমতি দিন।</string>
     <string name="usage_permission_title">ব্যবহার অ্যাক্সেস অনুমতি দিন</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">পরবর্তী ফোন নম্বর</string>
     <string name="contacts_action_previous_number">আগের ফোন নম্বর</string>
     <string name="contacts_no_methods_available">যোগাযোগের কোনো মাধ্যম উপলব্ধ নেই</string>
-    <string name="contacts_refreshed_successfully">পরিচিতিগুলি সফলভাবে রিফ্রেশ করা হয়েছে।</string>
     <string name="contacts_section_permission_subtitle">পরিচিতি অনুসন্ধান করার জন্য পরিচিতির অনুমতি প্রয়োজন</string>
     <string name="error_call_permission_required">কল করতে ফোনের অনুমতি দরকার</string>
     <string name="error_google_meet_call_failed">Google Meet কল ব্যর্থ হয়েছে - অ্যাপ এই পদ্ধতি সমর্থন নাও করতে পারে</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">ডকুমেন্টস</string>
     <string name="file_type_pictures">ছবি</string>
     <string name="file_type_videos">ভিডিও</string>
-    <string name="files_refreshed_successfully">ফাইলগুলি সফলভাবে রিফ্রেশ করা হয়েছে।</string>
     <string name="files_section_permission_subtitle">ফাইল অনুসন্ধান করার জন্য ফাইলের অনুমতি প্রয়োজন</string>
     <string name="settings_excluded_extensions_title">লুকানো ফাইল এক্সটেনশন</string>
     <string name="settings_file_types_title">ফাইল ও ফোল্ডার</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">ফোল্ডার</string>
     <string name="settings_file_previews_toggle">ফাইল প্রিভিউ</string>
     <string name="settings_file_previews_description">খোলার আগে ছবি ও PDF প্রিভিউ করুন।</string>
-    <string name="settings_refresh_files_disabled">ফাইল অনুসন্ধান বন্ধ আছে, ফাইলের ডেটা রিফ্রেশ করা যাবে না</string>
-    <string name="settings_refresh_files_title">ফাইল রিফ্রেশ করুন</string>
     <string name="settings_system_files_toggle">সিস্টেম ফাইল</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">অনুমতি</string>
     <string name="settings_quick_settings_tile_desc">দ্রুত সেটিংস টাইলগুলিতে Quick Search যোগ করুন।</string>
     <string name="settings_quick_settings_tile_title">দ্রুত সেটিংস টাইল</string>
-    <string name="settings_refresh_contacts_disabled">পরিচিতি অনুসন্ধান বন্ধ আছে, পরিচিতির ডেটা রিফ্রেশ করা যাবে না</string>
-    <string name="settings_refresh_contacts_title">পরিচিতি রিফ্রেশ করুন</string>
-    <string name="settings_refresh_data_note">ডেটা স্বয়ংক্রিয়ভাবে রিফ্রেশ হয়। ম্যানুয়ালি রিফ্রেশ করতে এই বোতামগুলি ব্যবহার করুন।</string>
     <string name="settings_refresh_data_title">ডেটা রিফ্রেশ করুন</string>
+    <string name="settings_refresh_data_desc">এখনই সব সার্চ ডেটা আবার লোড করুন</string>
+    <string name="settings_refresh_data_progress_title">ডেটা রিফ্রেশ হচ্ছে</string>
+    <string name="settings_refresh_data_done">ডেটা রিফ্রেশ হয়েছে</string>
     <string name="settings_scroll_to_top">উপরে স্ক্রোল করুন</string>
     <string name="settings_search_hints_desc">অনুসন্ধান বারে উদাহরণ অনুসন্ধানগুলি ঘোরান।</string>
     <string name="settings_search_hints_title">অনুসন্ধান ইঙ্গিত</string>

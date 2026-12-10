@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">제거(%1$d개)</string>
     <string name="all_apps_select_to_uninstall">제거할 앱 선택</string>
     <string name="settings_manage_apps_desc">내 앱 관리</string>
-    <string name="settings_refresh_apps_disabled">앱 검색이 꺼져 있어 앱 목록을 새로고침할 수 없습니다.</string>
-    <string name="settings_refresh_apps_title">앱 목록 새로고침</string>
     <string name="usage_permission_subtitle">추천 목록에 최근 사용한 앱을 표시하려면 사용 기록 접근을 허용하세요.</string>
     <string name="usage_permission_title">사용 기록 접근 허용</string>
 
@@ -488,7 +486,6 @@
     <string name="contacts_action_next_number">다음 전화번호</string>
     <string name="contacts_action_previous_number">이전 전화번호</string>
     <string name="contacts_no_methods_available">사용 가능한 연락 방법이 없습니다.</string>
-    <string name="contacts_refreshed_successfully">연락처를 새로고침했습니다.</string>
     <string name="contacts_section_permission_subtitle">연락처를 검색하려면 연락처 권한이 필요합니다.</string>
     <string name="error_call_permission_required">이 작업에는 전화 권한이 필요합니다.</string>
     <string name="error_google_meet_call_failed">Google Meet 통화에 실패했습니다. 앱에서 이 방식을 지원하지 않을 수 있습니다.</string>
@@ -544,7 +541,6 @@
     <string name="file_type_documents">문서</string>
     <string name="file_type_pictures">사진</string>
     <string name="file_type_videos">동영상</string>
-    <string name="files_refreshed_successfully">파일 목록을 새로고침했습니다.</string>
     <string name="files_section_permission_subtitle">파일을 검색하려면 파일 권한이 필요합니다.</string>
     <string name="settings_excluded_extensions_title">숨겨진 파일 확장자</string>
     <string name="settings_file_types_title">파일 및 폴더</string>
@@ -561,8 +557,6 @@
     <string name="settings_folders_toggle">폴더</string>
     <string name="settings_file_previews_toggle">파일 미리보기</string>
     <string name="settings_file_previews_description">이미지와 PDF를 열기 전에 미리 봅니다.</string>
-    <string name="settings_refresh_files_disabled">파일 검색이 꺼져 있어 파일 목록을 새로고침할 수 없습니다.</string>
-    <string name="settings_refresh_files_title">파일 목록 새로고침</string>
     <string name="settings_system_files_toggle">시스템 파일</string>
 
     <!-- ============================================================================
@@ -868,10 +862,10 @@
     <string name="settings_permissions_title">권한</string>
     <string name="settings_quick_settings_tile_desc">빠른 설정에 Quick Search 타일을 추가하세요.</string>
     <string name="settings_quick_settings_tile_title">빠른 설정 타일</string>
-    <string name="settings_refresh_contacts_disabled">연락처 검색이 꺼져 있어 연락처를 새로고침할 수 없습니다.</string>
-    <string name="settings_refresh_contacts_title">연락처 새로고침</string>
-    <string name="settings_refresh_data_note">데이터는 자동으로 새로고침됩니다. 바로 갱신하려면 아래 버튼을 사용하세요.</string>
     <string name="settings_refresh_data_title">데이터 새로고침</string>
+    <string name="settings_refresh_data_desc">모든 검색 데이터를 지금 다시 불러옵니다</string>
+    <string name="settings_refresh_data_progress_title">데이터 새로고침 중</string>
+    <string name="settings_refresh_data_done">데이터를 새로고침했습니다</string>
     <string name="settings_scroll_to_top">맨 위로 스크롤</string>
     <string name="settings_search_hints_desc">검색창에 검색 예시를 번갈아 표시</string>
     <string name="settings_search_hints_title">검색 힌트</string>

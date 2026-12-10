@@ -403,8 +403,6 @@
     <string name="settings_app_uninstall_selected_format">Удалить (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Выберите приложения для удаления</string>
     <string name="settings_manage_apps_desc">Управление вашими приложениями</string>
-    <string name="settings_refresh_apps_disabled">Поиск приложений отключен, невозможно обновить данные приложений</string>
-    <string name="settings_refresh_apps_title">Обновить приложения</string>
     <string name="usage_permission_subtitle">Если вы хотите видеть недавно использованные приложения в подсказках, предоставьте доступ к истории использования.</string>
     <string name="usage_permission_title">Доступ к истории использования</string>
 
@@ -495,7 +493,6 @@
     <string name="contacts_action_next_number">Следующий номер телефона</string>
     <string name="contacts_action_previous_number">Предыдущий номер телефона</string>
     <string name="contacts_no_methods_available">Нет доступных способов связи</string>
-    <string name="contacts_refreshed_successfully">Список контактов успешно обновлен</string>
     <string name="contacts_section_permission_subtitle">Для поиска по контактам требуется соответствующее разрешение</string>
     <string name="error_call_permission_required">Для этого действия требуется разрешение на совершение звонков</string>
     <string name="error_google_meet_call_failed">Сбой звонка в Google Meet — возможно, приложение не поддерживает этот метод</string>
@@ -554,7 +551,6 @@
     <string name="file_type_documents">Документы</string>
     <string name="file_type_pictures">Изображения</string>
     <string name="file_type_videos">Видео</string>
-    <string name="files_refreshed_successfully">Список файлов успешно обновлен</string>
     <string name="files_section_permission_subtitle">Для поиска файлов требуется соответствующее разрешение</string>
     <string name="settings_excluded_extensions_title">Скрытые расширения файлов</string>
     <string name="settings_file_types_title">Файлы и папки</string>
@@ -571,8 +567,6 @@
     <string name="settings_folders_toggle">Папки</string>
     <string name="settings_file_previews_toggle">Предпросмотр файлов</string>
     <string name="settings_file_previews_description">Предпросмотр изображений и PDF-файлов перед их открытием.</string>
-    <string name="settings_refresh_files_disabled">Поиск файлов отключен, невозможно обновить данные файлов</string>
-    <string name="settings_refresh_files_title">Обновить файлы</string>
     <string name="settings_system_files_toggle">Системные файлы</string>
 
     <!-- ============================================================================
@@ -905,10 +899,10 @@
     <string name="settings_permissions_title">Разрешения</string>
     <string name="settings_quick_settings_tile_desc">Добавить Quick Search в шторку быстрых настроек.</string>
     <string name="settings_quick_settings_tile_title">Плитка быстрых настроек</string>
-    <string name="settings_refresh_contacts_disabled">Поиск контактов отключен, невозможно обновить данные контактов</string>
-    <string name="settings_refresh_contacts_title">Обновить контакты</string>
-    <string name="settings_refresh_data_note">Данные обновляются автоматически. Используйте эти кнопки для принудительного обновления вручную.</string>
     <string name="settings_refresh_data_title">Обновление данных</string>
+    <string name="settings_refresh_data_desc">Перезагрузить все данные поиска сейчас</string>
+    <string name="settings_refresh_data_progress_title">Обновление данных…</string>
+    <string name="settings_refresh_data_done">Данные обновлены</string>
     <string name="settings_scroll_to_top">Прокрутить наверх</string>
     <string name="settings_search_hints_desc">Показывать сменяющиеся примеры запросов в поисковой строке</string>
     <string name="settings_search_hints_title">Подсказки при поиске</string>

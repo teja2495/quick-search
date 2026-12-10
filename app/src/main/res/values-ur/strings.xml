@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">اَن انسٹال کریں (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اَن انسٹال کرنے کے لیے ایپس کو منتخب کریں</string>
     <string name="settings_manage_apps_desc">اپنی ایپس کا نظم کریں</string>
-    <string name="settings_refresh_apps_disabled">ایپ کی تلاش غیر فعال ہے، ایپس کا ڈیٹا ریفریش نہیں کیا جا سکتا</string>
-    <string name="settings_refresh_apps_title">ایپس کو ریفریش کریں</string>
     <string name="usage_permission_subtitle">اگر آپ اپنی حال ہی میں استعمال شدہ ایپس کو تجاویز میں دیکھنا چاہتے ہیں تو استعمال تک رسائی دیں۔</string>
     <string name="usage_permission_title">استعمال تک رسائی فراہم کریں</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">اگلا فون نمبر</string>
     <string name="contacts_action_previous_number">پچھلا فون نمبر</string>
     <string name="contacts_no_methods_available">رابطے کے کوئی طریقے دستیاب نہیں ہیں</string>
-    <string name="contacts_refreshed_successfully">رابطے کامیابی کے ساتھ تازہ ہو گئے</string>
     <string name="contacts_section_permission_subtitle">رابطہ تلاش کرنے کے لیے رابطوں کی اجازت درکار ہے</string>
     <string name="error_call_permission_required">اس کارروائی کے لیے فون کی اجازت درکار ہے</string>
     <string name="error_google_meet_call_failed">Google Meet کال ناکام ہو گئی - ہو سکتا ہے ایپ اس طریقہ کو سپورٹ نہ کرے</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">دستاویزات</string>
     <string name="file_type_pictures">تصویریں</string>
     <string name="file_type_videos">ویڈیوز</string>
-    <string name="files_refreshed_successfully">فائلیں کامیابی کے ساتھ ریفریش ہو گئیں</string>
     <string name="files_section_permission_subtitle">فائل تلاش کرنے کے لیے فائلوں کی اجازت درکار ہے</string>
     <string name="settings_excluded_extensions_title">پوشیدہ فائل ایکسٹینشنز</string>
     <string name="settings_file_types_title">فائلیں اور فولڈرز</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">فولڈرز</string>
     <string name="settings_file_previews_toggle">فائل پیش نظارہ</string>
     <string name="settings_file_previews_description">تصاویر اور پی ڈی ایف کو کھولنے سے پہلے ان کا پیش نظارہ کریں۔</string>
-    <string name="settings_refresh_files_disabled">فائلوں کی تلاش غیر فعال ہے، فائلوں کا ڈیٹا ریفریش نہیں کیا جا سکتا</string>
-    <string name="settings_refresh_files_title">فائلوں کو ریفریش کریں</string>
     <string name="settings_system_files_toggle">سسٹم فائلز</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">اجازتیں</string>
     <string name="settings_quick_settings_tile_desc">Quick Search کو فوری ترتیبات کے ٹائلز میں شامل کریں۔</string>
     <string name="settings_quick_settings_tile_title">فوری ترتیبات کا ٹائل</string>
-    <string name="settings_refresh_contacts_disabled">رابطوں کی تلاش غیر فعال ہے، رابطوں کا ڈیٹا ریفریش نہیں کیا جا سکتا</string>
-    <string name="settings_refresh_contacts_title">رابطے ریفریش کریں</string>
-    <string name="settings_refresh_data_note">ڈیٹا خودکار طور پر ریفریش ہو جاتا ہے۔ دستی طور پر فوری ریفریش کرنے کے لیے یہ بٹن استعمال کریں۔</string>
     <string name="settings_refresh_data_title">ڈیٹا ریفریش کریں</string>
+    <string name="settings_refresh_data_desc">تمام تلاش کا ڈیٹا ابھی دوبارہ لوڈ کریں</string>
+    <string name="settings_refresh_data_progress_title">ڈیٹا ریفریش ہو رہا ہے</string>
+    <string name="settings_refresh_data_done">ڈیٹا ریفریش ہو گیا</string>
     <string name="settings_scroll_to_top">اوپر تک سکرول کریں</string>
     <string name="settings_search_hints_desc">تلاش کی پٹی میں باری باری مثالیں دکھائیں</string>
     <string name="settings_search_hints_title">تلاش کی تجاویز</string>

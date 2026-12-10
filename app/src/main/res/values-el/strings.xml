@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
     <string name="settings_manage_apps_desc">Διαχειριστείτε τις εφαρμογές σας</string>
-    <string name="settings_refresh_apps_disabled">Η αναζήτηση εφαρμογών είναι απενεργοποιημένη, αδυναμία ανανέωσης δεδομένων</string>
-    <string name="settings_refresh_apps_title">Ανανέωση εφαρμογών</string>
     <string name="usage_permission_subtitle">Αν θέλετε να βλέπετε τις πρόσφατα χρησιμοποιημένες εφαρμογές σας στις προτάσεις, χορηγήστε πρόσβαση στη χρήση.</string>
     <string name="usage_permission_title">Χορήγηση πρόσβασης στη χρήση</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Επόμενος αριθμός τηλεφώνου</string>
     <string name="contacts_action_previous_number">Προηγούμενος αριθμός τηλεφώνου</string>
     <string name="contacts_no_methods_available">Δεν υπάρχουν διαθέσιμοι τρόποι επικοινωνίας</string>
-    <string name="contacts_refreshed_successfully">Επιτυχής ανανέωση επαφών</string>
     <string name="contacts_section_permission_subtitle">Απαιτείται η άδεια επαφών για την εκτέλεση αναζήτησης επαφών</string>
     <string name="error_call_permission_required">Απαιτείται άδεια τηλεφώνου για αυτήν την ενέργεια</string>
     <string name="error_google_meet_call_failed">Η κλήση Google Meet απέτυχε - η εφαρμογή ενδέχεται να μην υποστηρίζει αυτή τη μέθοδο</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Έγγραφα</string>
     <string name="file_type_pictures">Εικόνες</string>
     <string name="file_type_videos">Βίντεο</string>
-    <string name="files_refreshed_successfully">Επιτυχής ανανέωση αρχείων</string>
     <string name="files_section_permission_subtitle">Απαιτείται η άδεια αρχείων για την εκτέλεση αναζήτησης αρχείων</string>
     <string name="settings_excluded_extensions_title">Κρυφές επεκτάσεις αρχείων</string>
     <string name="settings_file_types_title">Αρχεία &amp; Φάκελοι</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Φάκελοι</string>
     <string name="settings_file_previews_toggle">Προεπισκοπήσεις αρχείων</string>
     <string name="settings_file_previews_description">Προεπισκόπηση εικόνων και αρχείων PDF πριν από το άνοιγμά τους.</string>
-    <string name="settings_refresh_files_disabled">Η αναζήτηση αρχείων είναι απενεργοποιημένη, αδυναμία ανανέωσης δεδομένων</string>
-    <string name="settings_refresh_files_title">Ανανέωση αρχείων</string>
     <string name="settings_system_files_toggle">Αρχεία συστήματος</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">Άδειες</string>
     <string name="settings_quick_settings_tile_desc">Προσθήκη του Quick Search στα πλακίδια γρήγορων ρυθμίσεων.</string>
     <string name="settings_quick_settings_tile_title">Πλακίδιο γρήγορων ρυθμίσεων</string>
-    <string name="settings_refresh_contacts_disabled">Η αναζήτηση επαφών είναι απενεργοποιημένη, αδυναμία ανανέωσης δεδομένων</string>
-    <string name="settings_refresh_contacts_title">Ανανέωση επαφών</string>
-    <string name="settings_refresh_data_note">Τα δεδομένα ανανεώνονται αυτόματα. Χρησιμοποιήστε αυτά τα κουμπιά για αναγκαστική χειροκίνητη ανανέωση.</string>
     <string name="settings_refresh_data_title">Ανανέωση δεδομένων</string>
+    <string name="settings_refresh_data_desc">Επαναφόρτωση όλων των δεδομένων αναζήτησης τώρα</string>
+    <string name="settings_refresh_data_progress_title">Ανανέωση δεδομένων σε εξέλιξη</string>
+    <string name="settings_refresh_data_done">Τα δεδομένα ανανεώθηκαν</string>
     <string name="settings_scroll_to_top">Κύλιση στην κορυφή</string>
     <string name="settings_search_hints_desc">Εναλλαγή παραδειγμάτων αναζήτησης στη γραμμή αναζήτησης</string>
     <string name="settings_search_hints_title">Υποδείξεις αναζήτησης</string>

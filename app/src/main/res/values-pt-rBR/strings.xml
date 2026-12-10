@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Desinstalar (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Selecionar apps para desinstalar</string>
     <string name="settings_manage_apps_desc">Gerencie seus apps</string>
-    <string name="settings_refresh_apps_disabled">A pesquisa de apps está desativada, não é possível atualizar os dados dos apps</string>
-    <string name="settings_refresh_apps_title">Atualizar apps</string>
     <string name="usage_permission_subtitle">Se quiser ver seus apps usados recentemente nas sugestões, conceda a permissão de acesso ao uso.</string>
     <string name="usage_permission_title">Conceder acesso ao uso</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Próximo número de telefone</string>
     <string name="contacts_action_previous_number">Número de telefone anterior</string>
     <string name="contacts_no_methods_available">Nenhum método de contato disponível</string>
-    <string name="contacts_refreshed_successfully">Contatos atualizados com sucesso</string>
     <string name="contacts_section_permission_subtitle">A permissão de contatos é necessária para realizar a pesquisa de contatos</string>
     <string name="error_call_permission_required">A permissão de telefone é necessária para esta ação</string>
     <string name="error_google_meet_call_failed">Falha na chamada do Google Meet - o app pode não suportar este método</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Documentos</string>
     <string name="file_type_pictures">Imagens</string>
     <string name="file_type_videos">Vídeos</string>
-    <string name="files_refreshed_successfully">Arquivos atualizados com sucesso</string>
     <string name="files_section_permission_subtitle">A permissão de arquivos é necessária para realizar a pesquisa de arquivos</string>
     <string name="settings_excluded_extensions_title">Extensões de arquivo ocultas</string>
     <string name="settings_file_types_title">Arquivos e Pastas</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Pastas</string>
     <string name="settings_file_previews_toggle">Pré-visualização de arquivos</string>
     <string name="settings_file_previews_description">Visualizar imagens e PDFs antes de abri-los.</string>
-    <string name="settings_refresh_files_disabled">A pesquisa de arquivos está desativada, não é possível atualizar os dados dos arquivos</string>
-    <string name="settings_refresh_files_title">Atualizar arquivos</string>
     <string name="settings_system_files_toggle">Arquivos do sistema</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">Permissões</string>
     <string name="settings_quick_settings_tile_desc">Adicionar o Quick Search aos blocos de Configurações Rápidas.</string>
     <string name="settings_quick_settings_tile_title">Bloco de Configurações Rápidas</string>
-    <string name="settings_refresh_contacts_disabled">A pesquisa de contatos está desativada, não é possível atualizar os dados dos contatos</string>
-    <string name="settings_refresh_contacts_title">Atualizar contatos</string>
-    <string name="settings_refresh_data_note">Os dados são atualizados automaticamente. Use estes botões para forçar a atualização manual.</string>
     <string name="settings_refresh_data_title">Atualizar dados</string>
+    <string name="settings_refresh_data_desc">Recarregar todos os dados de pesquisa agora</string>
+    <string name="settings_refresh_data_progress_title">Atualizando dados</string>
+    <string name="settings_refresh_data_done">Dados atualizados</string>
     <string name="settings_scroll_to_top">Rolar para o topo</string>
     <string name="settings_search_hints_desc">Alternar exemplos de pesquisa na barra de pesquisa</string>
     <string name="settings_search_hints_title">Dicas de pesquisa</string>

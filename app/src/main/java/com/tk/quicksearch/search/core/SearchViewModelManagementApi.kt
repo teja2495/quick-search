@@ -39,10 +39,6 @@ internal interface SearchViewModelManagementApi {
     fun refreshApps(showToast: Boolean = false, forceUiUpdate: Boolean = false) =
         managementApiDelegate.refreshApps(showToast, forceUiUpdate)
 
-    fun refreshContacts(showToast: Boolean = false) = managementApiDelegate.refreshContacts(showToast)
-
-    fun refreshFiles(showToast: Boolean = false) = managementApiDelegate.refreshFiles(showToast)
-
     fun setDirectDialEnabled(enabled: Boolean, manual: Boolean = true) =
         managementApiDelegate.setDirectDialEnabled(enabled, manual)
 

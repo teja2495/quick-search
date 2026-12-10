@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Deinstallieren (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps zum Deinstallieren auswählen</string>
     <string name="settings_manage_apps_desc">Apps verwalten</string>
-    <string name="settings_refresh_apps_disabled">App-Suche ist deaktiviert, App-Daten können nicht aktualisiert werden</string>
-    <string name="settings_refresh_apps_title">Apps aktualisieren</string>
     <string name="usage_permission_subtitle">Wenn du deine zuletzt verwendeten Apps in Vorschlägen sehen möchtest, erteile Nutzungszugriff.</string>
     <string name="usage_permission_title">Nutzungszugriff erteilen</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Nächste Telefonnummer</string>
     <string name="contacts_action_previous_number">Vorherige Telefonnummer</string>
     <string name="contacts_no_methods_available">Keine Kontaktmethoden verfügbar</string>
-    <string name="contacts_refreshed_successfully">Kontakte erfolgreich aktualisiert</string>
     <string name="contacts_section_permission_subtitle">Kontaktberechtigung ist erforderlich, um Kontakte zu durchsuchen</string>
     <string name="error_call_permission_required">Telefonberechtigung ist für diese Aktion erforderlich</string>
     <string name="error_google_meet_call_failed">Google Meet-Anruf fehlgeschlagen – App unterstützt diese Methode möglicherweise nicht</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Dokumente</string>
     <string name="file_type_pictures">Bilder</string>
     <string name="file_type_videos">Videos</string>
-    <string name="files_refreshed_successfully">Dateien erfolgreich aktualisiert</string>
     <string name="files_section_permission_subtitle">Dateiberechtigung ist erforderlich, um Dateien zu durchsuchen</string>
     <string name="settings_excluded_extensions_title">Ausgeblendete Dateiendungen</string>
     <string name="settings_file_types_title">Dateien &amp; Ordner</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Ordner</string>
     <string name="settings_file_previews_toggle">Dateivorschau</string>
     <string name="settings_file_previews_description">Vorschau von Bildern und PDFs vor dem Öffnen anzeigen.</string>
-    <string name="settings_refresh_files_disabled">Dateisuche ist deaktiviert, Dateidaten können nicht aktualisiert werden</string>
-    <string name="settings_refresh_files_title">Dateien aktualisieren</string>
     <string name="settings_system_files_toggle">Systemdateien</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">Berechtigungen</string>
     <string name="settings_quick_settings_tile_desc">Quick Search zu den Schnelleinstellungs-Kacheln hinzufügen.</string>
     <string name="settings_quick_settings_tile_title">Schnelleinstellungs-Kachel</string>
-    <string name="settings_refresh_contacts_disabled">Kontaktsuche ist deaktiviert, Kontaktdaten können nicht aktualisiert werden</string>
-    <string name="settings_refresh_contacts_title">Kontakte aktualisieren</string>
-    <string name="settings_refresh_data_note">Daten werden automatisch aktualisiert. Mit diesen Schaltflächen kannst du die Aktualisierung manuell erzwingen.</string>
     <string name="settings_refresh_data_title">Daten aktualisieren</string>
+    <string name="settings_refresh_data_desc">Alle Suchdaten jetzt neu laden</string>
+    <string name="settings_refresh_data_progress_title">Daten werden aktualisiert</string>
+    <string name="settings_refresh_data_done">Daten aktualisiert</string>
     <string name="settings_scroll_to_top">Nach oben scrollen</string>
     <string name="settings_search_hints_desc">Wechselnde Beispielsuchen in der Suchleiste anzeigen</string>
     <string name="settings_search_hints_title">Suchhinweise</string>

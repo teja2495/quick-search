@@ -419,8 +419,6 @@
     <string name="settings_app_uninstall_selected_format">Uninstall (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Select apps to uninstall</string>
     <string name="settings_manage_apps_desc">Manage your apps</string>
-    <string name="settings_refresh_apps_disabled">App search is disabled, cannot refresh apps data</string>
-    <string name="settings_refresh_apps_title">Refresh Apps</string>
     <string name="usage_permission_subtitle">If you want to see your recently used apps in suggestions, grant usage access.</string>
     <string name="usage_permission_title">Grant usage access</string>
 
@@ -515,7 +513,6 @@
     <string name="contacts_action_next_number">Next phone number</string>
     <string name="contacts_action_previous_number">Previous phone number</string>
     <string name="contacts_no_methods_available">No contact methods available</string>
-    <string name="contacts_refreshed_successfully">Contacts refreshed successfully</string>
     <string name="contacts_section_permission_subtitle">Contacts permission is required to perform contact search</string>
     <string name="error_call_permission_required">Phone permission is required for this action</string>
     <string name="error_google_meet_call_failed">Google Meet call failed - app may not support this method</string>
@@ -573,7 +570,6 @@
     <string name="file_type_documents">Documents</string>
     <string name="file_type_pictures">Pictures</string>
     <string name="file_type_videos">Videos</string>
-    <string name="files_refreshed_successfully">Files refreshed successfully</string>
     <string name="files_section_permission_subtitle">Files permission is required to perform file search</string>
     <string name="settings_excluded_extensions_title">Hidden File Extensions</string>
     <string name="settings_file_types_title">Files &amp; Folders</string>
@@ -591,8 +587,6 @@
     <string name="settings_file_previews_toggle">File Previews</string>
     <string name="settings_file_previews_description">Preview images and PDFs before opening them.</string>
     <string name="file_preview_page_counter" translatable="false">%1$d / %2$d</string>
-    <string name="settings_refresh_files_disabled">Files search is disabled, cannot refresh files data</string>
-    <string name="settings_refresh_files_title">Refresh Files</string>
     <string name="settings_system_files_toggle">System Files</string>
 
     <!-- ============================================================================
@@ -911,10 +905,10 @@
     <string name="settings_permissions_title">Permissions</string>
     <string name="settings_quick_settings_tile_desc">Add Quick Search to Quick Settings tiles.</string>
     <string name="settings_quick_settings_tile_title">Quick Settings Tile</string>
-    <string name="settings_refresh_contacts_disabled">Contacts search is disabled, cannot refresh contacts data</string>
-    <string name="settings_refresh_contacts_title">Refresh Contacts</string>
-    <string name="settings_refresh_data_note">Data is refreshed automatically. Use these buttons to force refresh manually.</string>
     <string name="settings_refresh_data_title">Refresh Data</string>
+    <string name="settings_refresh_data_desc">Reload all search data now</string>
+    <string name="settings_refresh_data_progress_title">Refreshing Data</string>
+    <string name="settings_refresh_data_done">Data refreshed</string>
     <string name="settings_scroll_to_top">Scroll to top</string>
     <string name="settings_search_hints_desc">Rotate example searches in the search bar</string>
     <string name="settings_search_hints_title">Search Hints</string>

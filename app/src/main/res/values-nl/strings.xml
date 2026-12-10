@@ -400,8 +400,6 @@
     <string name="settings_app_uninstall_selected_format">Verwijderen (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps selecteren om te verwijderen</string>
     <string name="settings_manage_apps_desc">Beheer je apps</string>
-    <string name="settings_refresh_apps_disabled">App-zoeken is uitgeschakeld, kan app-gegevens niet vernieuwen</string>
-    <string name="settings_refresh_apps_title">Apps vernieuwen</string>
     <string name="usage_permission_subtitle">Als je je recent gebruikte apps in suggesties wilt zien, verleen dan toegang tot gebruiksstatistieken.</string>
     <string name="usage_permission_title">Toegang tot gebruiksstatistieken verlenen</string>
 
@@ -494,7 +492,6 @@
     <string name="contacts_action_next_number">Volgend telefoonnummer</string>
     <string name="contacts_action_previous_number">Vorig telefoonnummer</string>
     <string name="contacts_no_methods_available">Geen contactmethoden beschikbaar</string>
-    <string name="contacts_refreshed_successfully">Contacten succesvol vernieuwd</string>
     <string name="contacts_section_permission_subtitle">Contactmachtiging is vereist om contacten te doorzoeken</string>
     <string name="error_call_permission_required">Telefoonmachtiging is vereist voor deze actie</string>
     <string name="error_google_meet_call_failed">Google Meet-oproep mislukt – app ondersteunt deze methode mogelijk niet</string>
@@ -551,7 +548,6 @@
     <string name="file_type_documents">Documenten</string>
     <string name="file_type_pictures">Afbeeldingen</string>
     <string name="file_type_videos">Video\'s</string>
-    <string name="files_refreshed_successfully">Bestanden succesvol vernieuwd</string>
     <string name="files_section_permission_subtitle">Bestandsmachtiging is vereist om bestanden te doorzoeken</string>
     <string name="settings_excluded_extensions_title">Verborgen bestandsextensies</string>
     <string name="settings_file_types_title">Bestanden &amp; mappen</string>
@@ -568,8 +564,6 @@
     <string name="settings_folders_toggle">Mappen</string>
     <string name="settings_file_previews_toggle">Bestandsvoorbeelden</string>
     <string name="settings_file_previews_description">Bekijk een voorbeeld van afbeeldingen en pdf\'s voordat je ze opent.</string>
-    <string name="settings_refresh_files_disabled">Bestanden zoeken is uitgeschakeld, kan bestandsgegevens niet vernieuwen</string>
-    <string name="settings_refresh_files_title">Bestanden vernieuwen</string>
     <string name="settings_system_files_toggle">Systeembestanden</string>
 
     <!-- ============================================================================
@@ -884,10 +878,10 @@
     <string name="settings_permissions_title">Machtigingen</string>
     <string name="settings_quick_settings_tile_desc">Voeg Quick Search toe aan de Snelle instellingen-tegels.</string>
     <string name="settings_quick_settings_tile_title">Snelle instellingen-tegel</string>
-    <string name="settings_refresh_contacts_disabled">Contacten zoeken is uitgeschakeld, kan contactgegevens niet vernieuwen</string>
-    <string name="settings_refresh_contacts_title">Contacten vernieuwen</string>
-    <string name="settings_refresh_data_note">Gegevens worden automatisch vernieuwd. Gebruik deze knoppen om handmatig opnieuw te laden.</string>
     <string name="settings_refresh_data_title">Gegevens vernieuwen</string>
+    <string name="settings_refresh_data_desc">Alle zoekgegevens nu opnieuw laden</string>
+    <string name="settings_refresh_data_progress_title">Gegevens vernieuwen…</string>
+    <string name="settings_refresh_data_done">Gegevens vernieuwd</string>
     <string name="settings_scroll_to_top">Naar boven scrollen</string>
     <string name="settings_search_hints_desc">Wisselende voorbeeldzoekopdrachten in de zoekbalk tonen</string>
     <string name="settings_search_hints_title">Zoekhints</string>

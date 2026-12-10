@@ -15,9 +15,7 @@ private const val QUICK_SEARCH_DEVELOPMENT_URL = "https://github.com/teja2495/qu
 
 internal data class AppSettingsDestinationHandlers(
     val onOpenSettingsDetail: (SettingsDetailType) -> Unit,
-    val onReloadApps: () -> Unit,
-    val onReloadContacts: () -> Unit,
-    val onReloadFiles: () -> Unit,
+    val onRefreshData: () -> Unit,
     val onSendFeedback: () -> Unit,
     val onRateQuickSearch: () -> Unit,
     val onOpenDevelopmentPage: () -> Unit,

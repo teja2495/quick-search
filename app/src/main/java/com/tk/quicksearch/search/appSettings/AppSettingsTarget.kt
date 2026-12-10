@@ -18,9 +18,7 @@ sealed interface AppSettingsTarget {
 
 /** Actions whose callbacks are supplied by both the app and overlay hosts. */
 enum class AppSettingsAction(internal val perform: (AppSettingsDestinationHandlers) -> Unit) : AppSettingsTarget.Host {
-    RELOAD_APPS({ it.onReloadApps() }),
-    RELOAD_CONTACTS({ it.onReloadContacts() }),
-    RELOAD_FILES({ it.onReloadFiles() }),
+    REFRESH_DATA({ it.onRefreshData() }),
     SEND_FEEDBACK({ it.onSendFeedback() }),
     RATE_QUICK_SEARCH({ it.onRateQuickSearch() }),
     DEVELOPMENT({ it.onOpenDevelopmentPage() }),

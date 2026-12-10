@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Kaldır (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Kaldırılacak uygulamaları seçin</string>
     <string name="settings_manage_apps_desc">Uygulamalarını yönet</string>
-    <string name="settings_refresh_apps_disabled">Uygulama araması devre dışı, uygulama verileri yenilenemiyor</string>
-    <string name="settings_refresh_apps_title">Uygulamaları yenile</string>
     <string name="usage_permission_subtitle">Son kullanılan uygulamalarını önerilerde görmek istiyorsan kullanım erişimi izni ver.</string>
     <string name="usage_permission_title">Kullanım erişimi izni ver</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Sonraki telefon numarası</string>
     <string name="contacts_action_previous_number">Önceki telefon numarası</string>
     <string name="contacts_no_methods_available">Kullanılabilir iletişim yöntemi yok</string>
-    <string name="contacts_refreshed_successfully">Kişiler başarıyla yenilendi</string>
     <string name="contacts_section_permission_subtitle">Kişi araması yapabilmek için kişiler izni gereklidir</string>
     <string name="error_call_permission_required">Bu işlem için telefon izni gerekir</string>
     <string name="error_google_meet_call_failed">Google Meet araması başarısız oldu - uygulama bu yöntemi desteklemiyor olabilir</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Belgeler</string>
     <string name="file_type_pictures">Görseller</string>
     <string name="file_type_videos">Videolar</string>
-    <string name="files_refreshed_successfully">Dosyalar başarıyla yenilendi</string>
     <string name="files_section_permission_subtitle">Dosya araması yapabilmek için dosya izni gereklidir</string>
     <string name="settings_excluded_extensions_title">Gizlenen dosya uzantıları</string>
     <string name="settings_file_types_title">Dosyalar &amp; Klasörler</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Klasörler</string>
     <string name="settings_file_previews_toggle">Dosya önizlemeleri</string>
     <string name="settings_file_previews_description">Açmadan önce görselleri ve PDF\'leri önizleyin.</string>
-    <string name="settings_refresh_files_disabled">Dosya araması devre dışı, dosya verileri yenilenemiyor</string>
-    <string name="settings_refresh_files_title">Dosyaları yenile</string>
     <string name="settings_system_files_toggle">Sistem dosyaları</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">İzinler</string>
     <string name="settings_quick_settings_tile_desc">Hızlı Ayarlar paneline Quick Search ekle.</string>
     <string name="settings_quick_settings_tile_title">Hızlı ayarlar kutucuğu</string>
-    <string name="settings_refresh_contacts_disabled">Kişi araması devre dışı, kişi verileri yenilenemiyor</string>
-    <string name="settings_refresh_contacts_title">Kişileri yenile</string>
-    <string name="settings_refresh_data_note">Veriler otomatik olarak yenilenir. Manuel olarak yenilemeye zorlamak için bu butonları kullan.</string>
     <string name="settings_refresh_data_title">Verileri yenile</string>
+    <string name="settings_refresh_data_desc">Tüm arama verilerini şimdi yeniden yükle</string>
+    <string name="settings_refresh_data_progress_title">Veriler yenileniyor</string>
+    <string name="settings_refresh_data_done">Veriler yenilendi</string>
     <string name="settings_scroll_to_top">En üste kaydır</string>
     <string name="settings_search_hints_desc">Arama çubuğunda dönüşümlü örnek aramalar göster</string>
     <string name="settings_search_hints_title">Arama ipuçları</string>

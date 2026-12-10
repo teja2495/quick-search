@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Desinstalar (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Seleccionar aplicaciones para desinstalar</string>
     <string name="settings_manage_apps_desc">Gestiona tus aplicaciones</string>
-    <string name="settings_refresh_apps_disabled">La búsqueda de apps está desactivada; no se pueden actualizar los datos</string>
-    <string name="settings_refresh_apps_title">Actualizar aplicaciones</string>
     <string name="usage_permission_subtitle">Si quieres ver tus apps recientes en las sugerencias, concede el acceso al uso.</string>
     <string name="usage_permission_title">Conceder acceso al uso</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Siguiente número de teléfono</string>
     <string name="contacts_action_previous_number">Número de teléfono anterior</string>
     <string name="contacts_no_methods_available">No hay métodos de contacto disponibles</string>
-    <string name="contacts_refreshed_successfully">Contactos actualizados con éxito</string>
     <string name="contacts_section_permission_subtitle">Se requiere el permiso de contactos para realizar búsquedas de contactos</string>
     <string name="error_call_permission_required">Se requiere el permiso de teléfono para esta acción</string>
     <string name="error_google_meet_call_failed">Error en la llamada de Google Meet; es posible que la app no admita este método</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Documentos</string>
     <string name="file_type_pictures">Imágenes</string>
     <string name="file_type_videos">Vídeos</string>
-    <string name="files_refreshed_successfully">Archivos actualizados con éxito</string>
     <string name="files_section_permission_subtitle">Se requiere el permiso de archivos para realizar búsquedas de archivos</string>
     <string name="settings_excluded_extensions_title">Extensiones de archivo ocultas</string>
     <string name="settings_file_types_title">Archivos y carpetas</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Carpetas</string>
     <string name="settings_file_previews_toggle">Vista previa de archivos</string>
     <string name="settings_file_previews_description">Previsualizar imágenes y archivos PDF antes de abrirlos.</string>
-    <string name="settings_refresh_files_disabled">La búsqueda de archivos está desactivada; no se pueden actualizar los datos</string>
-    <string name="settings_refresh_files_title">Actualizar archivos</string>
     <string name="settings_system_files_toggle">Archivos del sistema</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">Permisos</string>
     <string name="settings_quick_settings_tile_desc">Añade Quick Search a los mosaicos de Ajustes rápidos.</string>
     <string name="settings_quick_settings_tile_title">Mosaico de Ajustes rápidos</string>
-    <string name="settings_refresh_contacts_disabled">La búsqueda de contactos está desactivada; no se pueden actualizar los datos</string>
-    <string name="settings_refresh_contacts_title">Actualizar contactos</string>
-    <string name="settings_refresh_data_note">Los datos se actualizan automáticamente. Usa estos botones para forzar una actualización manual.</string>
     <string name="settings_refresh_data_title">Actualizar datos</string>
+    <string name="settings_refresh_data_desc">Recargar ahora todos los datos de búsqueda</string>
+    <string name="settings_refresh_data_progress_title">Actualizando datos</string>
+    <string name="settings_refresh_data_done">Datos actualizados</string>
     <string name="settings_scroll_to_top">Desplazar hacia arriba</string>
     <string name="settings_search_hints_desc">Muestra búsquedas de ejemplo rotativas en la barra de búsqueda</string>
     <string name="settings_search_hints_title">Sugerencias de búsqueda</string>

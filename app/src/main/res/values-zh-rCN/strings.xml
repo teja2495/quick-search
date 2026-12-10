@@ -400,8 +400,6 @@
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
     <string name="settings_manage_apps_desc">管理您的应用</string>
-    <string name="settings_refresh_apps_disabled">应用搜索功能已被停用，无法刷新应用数据</string>
-    <string name="settings_refresh_apps_title">刷新应用</string>
     <string name="usage_permission_subtitle">如果您希望在建议中看到最近使用的应用，请授予使用情况访问权限。</string>
     <string name="usage_permission_title">授予使用情况访问权限</string>
 
@@ -489,7 +487,6 @@
     <string name="contacts_action_next_number">下一个电话号码</string>
     <string name="contacts_action_previous_number">上一个电话号码</string>
     <string name="contacts_no_methods_available">没有可用的联系方式</string>
-    <string name="contacts_refreshed_successfully">联系人数据刷新成功</string>
     <string name="contacts_section_permission_subtitle">需要通讯录权限才能执行联系人搜索</string>
     <string name="error_call_permission_required">此操作需要电话权限</string>
     <string name="error_google_meet_call_failed">Google Meet 呼叫失败 - 应用可能不支持此方式</string>
@@ -545,7 +542,6 @@
     <string name="file_type_documents">文档</string>
     <string name="file_type_pictures">图片</string>
     <string name="file_type_videos">视频</string>
-    <string name="files_refreshed_successfully">文件数据刷新成功</string>
     <string name="files_section_permission_subtitle">需要文件访问权限才能执行文件搜索</string>
     <string name="settings_excluded_extensions_title">已隐藏的文件扩展名</string>
     <string name="settings_file_types_title">文件与文件夹</string>
@@ -562,8 +558,6 @@
     <string name="settings_folders_toggle">文件夹</string>
     <string name="settings_file_previews_toggle">文件预览</string>
     <string name="settings_file_previews_description">打开图片和 PDF 文件前进行预览。</string>
-    <string name="settings_refresh_files_disabled">文件搜索功能已被停用，无法刷新文件数据</string>
-    <string name="settings_refresh_files_title">刷新文件</string>
     <string name="settings_system_files_toggle">系统文件</string>
 
     <!-- ============================================================================
@@ -869,10 +863,10 @@
     <string name="settings_permissions_title">权限管理</string>
     <string name="settings_quick_settings_tile_desc">将 Quick Search 添加到通知栏的快捷设置磁贴中。</string>
     <string name="settings_quick_settings_tile_title">快捷设置磁贴</string>
-    <string name="settings_refresh_contacts_disabled">联系人搜索功能已被停用，无法刷新联系人数据</string>
-    <string name="settings_refresh_contacts_title">刷新联系人</string>
-    <string name="settings_refresh_data_note">数据会自动刷新。您可以使用这些按钮执行手动强制刷新。</string>
     <string name="settings_refresh_data_title">刷新数据</string>
+    <string name="settings_refresh_data_desc">立即重新加载所有搜索数据</string>
+    <string name="settings_refresh_data_progress_title">正在刷新数据</string>
+    <string name="settings_refresh_data_done">数据已刷新</string>
     <string name="settings_scroll_to_top">滚动到顶部</string>
     <string name="settings_search_hints_desc">在搜索栏中轮播搜索示例</string>
     <string name="settings_search_hints_title">搜索提示语</string>

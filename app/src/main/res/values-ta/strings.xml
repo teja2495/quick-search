@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">நிறுவல் நீக்கு (%1$d)</string>
     <string name="all_apps_select_to_uninstall">நிறுவல் நீக்க பயன்பாடுகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="settings_manage_apps_desc">உங்கள் பயன்பாடுகளை நிர்வகிக்கவும்</string>
-    <string name="settings_refresh_apps_disabled">ஆப்ஸ் தேடல் முடக்கப்பட்டுள்ளது, ஆப்ஸ் தரவைப் புதுப்பிக்க முடியாது</string>
-    <string name="settings_refresh_apps_title">பயன்பாடுகளைப் புதுப்பிக்கவும்</string>
     <string name="usage_permission_subtitle">நீங்கள் சமீபத்தில் பயன்படுத்திய பயன்பாடுகளை பரிந்துரைகளில் பார்க்க விரும்பினால், பயன்பாட்டு அணுகலை வழங்கவும்.</string>
     <string name="usage_permission_title">பயன்பாட்டு அணுகலை வழங்கவும்</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">அடுத்த தொலைபேசி எண்</string>
     <string name="contacts_action_previous_number">முந்தைய தொலைபேசி எண்</string>
     <string name="contacts_no_methods_available">தொடர்பு முறைகள் இல்லை</string>
-    <string name="contacts_refreshed_successfully">தொடர்புகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன</string>
     <string name="contacts_section_permission_subtitle">தொடர்புத் தேடலைச் செய்ய, தொடர்புகளின் அனுமதி தேவை</string>
     <string name="error_call_permission_required">இந்த செயலுக்கு ஃபோன் அனுமதி தேவை</string>
     <string name="error_google_meet_call_failed">Google Meet அழைப்பு தோல்வியடைந்தது - இந்த முறையை ஆப்ஸ் ஆதரிக்காமல் போகலாம்</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">ஆவணங்கள்</string>
     <string name="file_type_pictures">படங்கள்</string>
     <string name="file_type_videos">வீடியோக்கள்</string>
-    <string name="files_refreshed_successfully">கோப்புகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன</string>
     <string name="files_section_permission_subtitle">கோப்புத் தேடலைச் செய்ய கோப்புகளின் அனுமதி தேவை</string>
     <string name="settings_excluded_extensions_title">மறைக்கப்பட்ட கோப்பு நீட்டிப்புகள்</string>
     <string name="settings_file_types_title">கோப்புகள் &amp; கோப்புறைகள்</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">கோப்புறைகள்</string>
     <string name="settings_file_previews_toggle">கோப்பு மாதிரிக்காட்சிகள்</string>
     <string name="settings_file_previews_description">படங்கள் மற்றும் PDFகளைத் திறப்பதற்கு முன் முன்னோட்டமிடுங்கள்.</string>
-    <string name="settings_refresh_files_disabled">கோப்புகள் தேடல் முடக்கப்பட்டுள்ளது, கோப்புகளின் தரவைப் புதுப்பிக்க முடியாது</string>
-    <string name="settings_refresh_files_title">கோப்புகளைப் புதுப்பிக்கவும்</string>
     <string name="settings_system_files_toggle">முறைமைக் கோப்புகள்</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">அனுமதிகள்</string>
     <string name="settings_quick_settings_tile_desc">விரைவு அமைப்புகள் டைல்களில் Quick Search ஐச் சேர்க்கவும்.</string>
     <string name="settings_quick_settings_tile_title">விரைவு அமைப்புகள் டைல்</string>
-    <string name="settings_refresh_contacts_disabled">தொடர்புகள் தேடல் முடக்கப்பட்டுள்ளது, தொடர்புகளின் தரவைப் புதுப்பிக்க முடியாது</string>
-    <string name="settings_refresh_contacts_title">தொடர்புகளைப் புதுப்பிக்கவும்</string>
-    <string name="settings_refresh_data_note">தரவு தானாகவே புதுப்பிக்கப்படும். கைமுறையாகப் புதுப்பிக்க இந்தப் பொத்தான்களைப் பயன்படுத்தவும்.</string>
     <string name="settings_refresh_data_title">தரவைப் புதுப்பிக்கவும்</string>
+    <string name="settings_refresh_data_desc">அனைத்து தேடல் தரவையும் இப்போது மீண்டும் ஏற்றவும்</string>
+    <string name="settings_refresh_data_progress_title">தரவு புதுப்பிக்கப்படுகிறது</string>
+    <string name="settings_refresh_data_done">தரவு புதுப்பிக்கப்பட்டது</string>
     <string name="settings_scroll_to_top">மேலே உருட்டவும்</string>
     <string name="settings_search_hints_desc">தேடல் பட்டியில் உதாரணத் தேடல்களைச் சுழற்று</string>
     <string name="settings_search_hints_title">தேடல் குறிப்புகள்</string>

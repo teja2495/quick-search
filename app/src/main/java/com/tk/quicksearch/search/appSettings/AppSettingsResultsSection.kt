@@ -423,9 +423,7 @@ internal fun AppSettingResultRow(
                 ),
             )
         } else {
-            val isReloadDestination = setting.destination == AppSettingsAction.RELOAD_APPS ||
-                setting.destination == AppSettingsAction.RELOAD_CONTACTS ||
-                setting.destination == AppSettingsAction.RELOAD_FILES
+            val isReloadDestination = setting.destination == AppSettingsAction.REFRESH_DATA
             Icon(
                 imageVector = if (isReloadDestination) MaterialSymbols.Refresh else MaterialSymbols.ChevronRight,
                 contentDescription = stringResource(R.string.desc_navigate_forward),

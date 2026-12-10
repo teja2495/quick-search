@@ -332,9 +332,7 @@ fun SettingsDetailRoute(
                                         userPreferences.setAssistantLaunchVoiceModeEnabled(enabled)
                                         assistantLaunchVoiceModeEnabled = enabled
                                     },
-                                    onRefreshApps = viewModel::refreshApps,
-                                    onRefreshContacts = viewModel::refreshContacts,
-                                    onRefreshFiles = viewModel::refreshFiles,
+                                    onRefreshAllData = viewModel::refreshAllData,
                                     onRequestUsagePermission = onRequestUsagePermission,
                                     onRequestContactPermission = onRequestContactPermission,
                                     onRequestFilePermission = onRequestFilePermission,

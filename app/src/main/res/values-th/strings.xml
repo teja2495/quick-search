@@ -381,8 +381,6 @@
     <string name="settings_app_uninstall_selected_format">ถอนการติดตั้ง (%1$d)</string>
     <string name="all_apps_select_to_uninstall">เลือกแอปที่จะถอนการติดตั้ง</string>
     <string name="settings_manage_apps_desc">จัดการแอปของคุณ</string>
-    <string name="settings_refresh_apps_disabled">การค้นหาแอปปิดอยู่ จึงรีเฟรชข้อมูลแอปไม่ได้</string>
-    <string name="settings_refresh_apps_title">รีเฟรชแอป</string>
     <string name="usage_permission_subtitle">หากต้องการเห็นแอปที่ใช้ล่าสุดในรายการแนะนำ ให้สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
     <string name="usage_permission_title">ให้สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
     <string name="error_shortcut_activity_not_exported">กิจกรรมที่พบไม่ได้ถูกเปิดให้แอปอื่นใช้</string>
@@ -462,7 +460,6 @@
     <string name="contacts_action_next_number">หมายเลขโทรศัพท์ถัดไป</string>
     <string name="contacts_action_previous_number">หมายเลขโทรศัพท์ก่อนหน้า</string>
     <string name="contacts_no_methods_available">ไม่มีช่องทางติดต่อ</string>
-    <string name="contacts_refreshed_successfully">รีเฟรชรายชื่อติดต่อเรียบร้อยแล้ว</string>
     <string name="contacts_section_permission_subtitle">ต้องใช้สิทธิ์รายชื่อติดต่อเพื่อค้นหารายชื่อติดต่อ</string>
     <string name="error_call_permission_required">ต้องใช้สิทธิ์โทรศัพท์สำหรับการดำเนินการนี้</string>
     <string name="error_google_meet_call_failed">โทรผ่าน Google Meet ไม่สำเร็จ แอปอาจไม่รองรับวิธีนี้</string>
@@ -514,7 +511,6 @@
     <string name="file_type_documents">เอกสาร</string>
     <string name="file_type_pictures">รูปภาพ</string>
     <string name="file_type_videos">วิดีโอ</string>
-    <string name="files_refreshed_successfully">รีเฟรชไฟล์เรียบร้อยแล้ว</string>
     <string name="files_section_permission_subtitle">ต้องใช้สิทธิ์ไฟล์เพื่อค้นหาไฟล์</string>
     <string name="settings_excluded_extensions_title">นามสกุลไฟล์ที่ซ่อน</string>
     <string name="settings_file_types_title">ไฟล์และโฟลเดอร์</string>
@@ -531,8 +527,6 @@
     <string name="settings_folders_toggle">โฟลเดอร์</string>
     <string name="settings_file_previews_toggle">ตัวอย่างไฟล์</string>
     <string name="settings_file_previews_description">ดูตัวอย่างรูปภาพและ PDF ก่อนเปิด</string>
-    <string name="settings_refresh_files_disabled">การค้นหาไฟล์ปิดอยู่ จึงรีเฟรชข้อมูลไฟล์ไม่ได้</string>
-    <string name="settings_refresh_files_title">รีเฟรชไฟล์</string>
     <string name="settings_system_files_toggle">ไฟล์ระบบ</string>
     <string name="calendar_create_event_name_hint">ชื่อกิจกรรม</string>
     <string name="calendar_create_event_select_date">เลือกวันที่</string>
@@ -818,10 +812,10 @@
     <string name="settings_permissions_title">สิทธิ์</string>
     <string name="settings_quick_settings_tile_desc">เพิ่ม Quick Search ลงในไทล์การตั้งค่าด่วน</string>
     <string name="settings_quick_settings_tile_title">ไทล์การตั้งค่าด่วน</string>
-    <string name="settings_refresh_contacts_disabled">การค้นหารายชื่อติดต่อปิดอยู่ จึงรีเฟรชข้อมูลรายชื่อติดต่อไม่ได้</string>
-    <string name="settings_refresh_contacts_title">รีเฟรชรายชื่อติดต่อ</string>
-    <string name="settings_refresh_data_note">ข้อมูลจะรีเฟรชโดยอัตโนมัติ ใช้ปุ่มเหล่านี้เพื่อบังคับรีเฟรชด้วยตนเอง</string>
     <string name="settings_refresh_data_title">รีเฟรชข้อมูล</string>
+    <string name="settings_refresh_data_desc">โหลดข้อมูลการค้นหาทั้งหมดใหม่ตอนนี้</string>
+    <string name="settings_refresh_data_progress_title">กำลังรีเฟรชข้อมูล</string>
+    <string name="settings_refresh_data_done">รีเฟรชข้อมูลแล้ว</string>
     <string name="settings_scroll_to_top">เลื่อนไปด้านบนสุด</string>
     <string name="settings_search_hints_desc">หมุนเวียนตัวอย่างการค้นหาในแถบค้นหา</string>
     <string name="settings_search_hints_title">คำแนะนำการค้นหา</string>

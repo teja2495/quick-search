@@ -400,8 +400,6 @@
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
     <string name="settings_manage_apps_desc">Kelola aplikasi Anda</string>
-    <string name="settings_refresh_apps_disabled">Pencarian aplikasi dinonaktifkan, tidak dapat memuat ulang data aplikasi</string>
-    <string name="settings_refresh_apps_title">Segarkan Aplikasi</string>
     <string name="usage_permission_subtitle">Jika Anda ingin melihat aplikasi yang baru saja digunakan dalam saran, berikan akses penggunaan.</string>
     <string name="usage_permission_title">Berikan akses penggunaan</string>
 
@@ -490,7 +488,6 @@
     <string name="contacts_action_next_number">Nomor telepon berikutnya</string>
     <string name="contacts_action_previous_number">Nomor telepon sebelumnya</string>
     <string name="contacts_no_methods_available">Tidak ada metode kontak yang tersedia</string>
-    <string name="contacts_refreshed_successfully">Kontak berhasil diperbarui</string>
     <string name="contacts_section_permission_subtitle">Izin kontak diperlukan untuk melakukan pencarian kontak</string>
     <string name="error_call_permission_required">Izin telepon diperlukan untuk tindakan ini</string>
     <string name="error_google_meet_call_failed">Panggilan Google Meet gagal - aplikasi mungkin tidak mendukung metode ini</string>
@@ -547,7 +544,6 @@
     <string name="file_type_documents">Dokumen</string>
     <string name="file_type_pictures">Gambar</string>
     <string name="file_type_videos">Video</string>
-    <string name="files_refreshed_successfully">File berhasil diperbarui</string>
     <string name="files_section_permission_subtitle">Izin file diperlukan untuk melakukan pencarian file</string>
     <string name="settings_excluded_extensions_title">Ekstensi File Tersembunyi</string>
     <string name="settings_file_types_title">File &amp; Folder</string>
@@ -564,8 +560,6 @@
     <string name="settings_folders_toggle">Folder</string>
     <string name="settings_file_previews_toggle">Pratinjau File</string>
     <string name="settings_file_previews_description">Pratinjau gambar dan PDF sebelum membukanya.</string>
-    <string name="settings_refresh_files_disabled">Pencarian file dinonaktifkan, tidak dapat memuat ulang data file</string>
-    <string name="settings_refresh_files_title">Segarkan File</string>
     <string name="settings_system_files_toggle">File Sistem</string>
 
     <!-- ============================================================================
@@ -880,10 +874,10 @@
     <string name="settings_permissions_title">Izin</string>
     <string name="settings_quick_settings_tile_desc">Tambahkan Quick Search ke kartu Pengaturan Cepat.</string>
     <string name="settings_quick_settings_tile_title">Kartu Pengaturan Cepat</string>
-    <string name="settings_refresh_contacts_disabled">Pencarian kontak dinonaktifkan, tidak dapat memuat ulang data kontak</string>
-    <string name="settings_refresh_contacts_title">Segarkan Kontak</string>
-    <string name="settings_refresh_data_note">Data diperbarui secara otomatis. Gunakan tombol ini untuk memuat ulang secara manual.</string>
     <string name="settings_refresh_data_title">Muat Ulang Data</string>
+    <string name="settings_refresh_data_desc">Muat ulang semua data pencarian sekarang</string>
+    <string name="settings_refresh_data_progress_title">Memuat ulang data</string>
+    <string name="settings_refresh_data_done">Data dimuat ulang</string>
     <string name="settings_scroll_to_top">Gulir ke atas</string>
     <string name="settings_search_hints_desc">Tampilkan contoh pencarian bergilir di bilah pencarian</string>
     <string name="settings_search_hints_title">Petunjuk Pencarian</string>

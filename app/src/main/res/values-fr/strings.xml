@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Désinstaller (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Sélectionner les applications à désinstaller</string>
     <string name="settings_manage_apps_desc">Gérer vos applications</string>
-    <string name="settings_refresh_apps_disabled">La recherche d\'applications est désactivée, impossible d\'actualiser les données</string>
-    <string name="settings_refresh_apps_title">Actualiser les applications</string>
     <string name="usage_permission_subtitle">Si vous souhaitez voir vos applications récemment utilisées dans les suggestions, accordez l\'accès aux données d\'utilisation.</string>
     <string name="usage_permission_title">Accorder l\'accès aux données d\'utilisation</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">Numéro de téléphone suivant</string>
     <string name="contacts_action_previous_number">Numéro de téléphone précédent</string>
     <string name="contacts_no_methods_available">Aucun moyen de contact disponible</string>
-    <string name="contacts_refreshed_successfully">Contacts actualisés avec succès</string>
     <string name="contacts_section_permission_subtitle">L\'autorisation d\'accès aux contacts est requise pour effectuer une recherche de contacts</string>
     <string name="error_call_permission_required">L\'autorisation Téléphone est requise pour cette action</string>
     <string name="error_google_meet_call_failed">L\'appel Google Meet a échoué - l\'application ne prend peut-être pas en charge cette méthode</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">Documents</string>
     <string name="file_type_pictures">Images</string>
     <string name="file_type_videos">Vidéos</string>
-    <string name="files_refreshed_successfully">Fichiers actualisés avec succès</string>
     <string name="files_section_permission_subtitle">L\'autorisation d\'accès aux fichiers est requise pour effectuer une recherche de fichiers</string>
     <string name="settings_excluded_extensions_title">Extensions de fichiers masquées</string>
     <string name="settings_file_types_title">Fichiers &amp; Dossiers</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">Dossiers</string>
     <string name="settings_file_previews_toggle">Aperçu des fichiers</string>
     <string name="settings_file_previews_description">Afficher un aperçu des images et des fichiers PDF avant de les ouvrir.</string>
-    <string name="settings_refresh_files_disabled">La recherche de fichiers est désactivée, impossible d\'actualiser les données</string>
-    <string name="settings_refresh_files_title">Actualiser les fichiers</string>
     <string name="settings_system_files_toggle">Fichiers système</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">Autorisations</string>
     <string name="settings_quick_settings_tile_desc">Ajouter Quick Search aux tuiles des paramètres rapides.</string>
     <string name="settings_quick_settings_tile_title">Tuile des paramètres rapides</string>
-    <string name="settings_refresh_contacts_disabled">La recherche de contacts est désactivée, impossible d\'actualiser les données</string>
-    <string name="settings_refresh_contacts_title">Actualiser les contacts</string>
-    <string name="settings_refresh_data_note">Les données sont actualisées automatiquement. Utilisez ces boutons pour forcer une actualisation manuelle.</string>
     <string name="settings_refresh_data_title">Actualiser les données</string>
+    <string name="settings_refresh_data_desc">Recharger maintenant toutes les données de recherche</string>
+    <string name="settings_refresh_data_progress_title">Actualisation des données</string>
+    <string name="settings_refresh_data_done">Données actualisées</string>
     <string name="settings_scroll_to_top">Faire défiler vers le haut</string>
     <string name="settings_search_hints_desc">Faire défiler des exemples de recherche dans la barre de recherche</string>
     <string name="settings_search_hints_title">Astuces de recherche</string>

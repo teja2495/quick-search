@@ -1,11 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.draw.clip
@@ -15,11 +10,8 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenCallbacks
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +22,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -53,7 +44,6 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
-import com.tk.quicksearch.shared.ui.components.AppTonalButton
 
 /**
  * The App Suggestions tabs as one connected group of checkboxes: large outer corners, small inner
@@ -197,121 +187,6 @@ private fun TopMatchesLimitSlider(
         isLastItem = false,
         showSwitch = false,
     )
-}
-
-/** Card with buttons that force a refresh of apps, contacts and files. */
-@Composable
-private fun RefreshDataCard(
-    onRefreshApps: (Boolean) -> Unit,
-    onRefreshContacts: (Boolean) -> Unit,
-    onRefreshFiles: (Boolean) -> Unit,
-    hasContactPermission: Boolean,
-    hasFilePermission: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    SegmentedTile(index = 0, count = 1, modifier = modifier) {
-        Column(
-            modifier = Modifier.padding(
-                horizontal = DesignTokens.SpacingXXLarge,
-                vertical = DesignTokens.SpacingXLarge,
-            ),
-            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-        ) {
-            Text(
-                text = stringResource(R.string.settings_refresh_data_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = stringResource(R.string.settings_refresh_data_note),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-            ) {
-                AppTonalButton(
-                    onClick = { onRefreshApps(true) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    contentPadding = PaddingValues(
-                        horizontal = DesignTokens.SpacingSmall,
-                        vertical = DesignTokens.SpacingMedium,
-                    ),
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                    ) {
-                        Icon(
-                            imageVector = MaterialSymbols.Apps,
-                            contentDescription = null,
-                            modifier = Modifier.size(DesignTokens.IconSizeSmall),
-                        )
-                        Text(
-                            text = stringResource(R.string.section_apps),
-                            style = MaterialTheme.typography.labelLarge,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                }
-                if (hasContactPermission) {
-                    AppTonalButton(
-                        onClick = { onRefreshContacts(true) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentPadding = PaddingValues(
-                            horizontal = DesignTokens.SpacingSmall,
-                            vertical = DesignTokens.SpacingMedium,
-                        ),
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                        ) {
-                            Icon(
-                                imageVector = MaterialSymbols.Contacts,
-                                contentDescription = null,
-                                modifier = Modifier.size(DesignTokens.IconSizeSmall),
-                            )
-                            Text(
-                                text = stringResource(R.string.contacts_action_button_contacts),
-                                style = MaterialTheme.typography.labelLarge,
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    }
-                }
-                if (hasFilePermission) {
-                    AppTonalButton(
-                        onClick = { onRefreshFiles(true) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentPadding = PaddingValues(
-                            horizontal = DesignTokens.SpacingSmall,
-                            vertical = DesignTokens.SpacingMedium,
-                        ),
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                        ) {
-                            Icon(
-                                imageVector = MaterialSymbols.InsertDriveFile,
-                                contentDescription = null,
-                                modifier = Modifier.size(DesignTokens.IconSizeSmall),
-                            )
-                            Text(
-                                text = stringResource(R.string.section_files),
-                                style = MaterialTheme.typography.labelLarge,
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
 }
 
 /** Search Results settings section that combines all search results related settings. */
@@ -557,12 +432,8 @@ fun SearchResultsSettingsSection(
             modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
         )
 
-        RefreshDataCard(
-            onRefreshApps = callbacks.onRefreshApps,
-            onRefreshContacts = callbacks.onRefreshContacts,
-            onRefreshFiles = callbacks.onRefreshFiles,
-            hasContactPermission = hasContactPermission,
-            hasFilePermission = hasFilePermission,
+        RefreshDataRow(
+            onRefreshAllData = callbacks.onRefreshAllData,
             modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
         )
     }

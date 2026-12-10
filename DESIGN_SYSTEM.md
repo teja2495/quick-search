@@ -153,6 +153,8 @@ Main `AppColors` groups:
   composing your own tile color. Never use `getSettingsCardContainerColor()` inside a drawer.
 - **Contact actions:** `ActionPhone`, `ActionSms`, `ActionSignal`, `ActionCustom`, `ActionView`.
 - **Widgets:** `Widget*` (RemoteViews, so not theme-aware).
+- **Blocking waits:** `BlockingScrim` (black at `ContentHighAlpha`, both themes) and
+  `OnBlockingScrim` (white) for the full-screen Refresh Data overlay.
 
 To change the default brand accent, edit `AppAccentLight`/`AppAccentDark` in `Color.kt`.
 
@@ -196,6 +198,10 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
 - **Full-window dialogs.** `HomeAddWidgetSheet`, `SpeedBumpOverlay`, and the onboarding
   `PermissionsScreen` use a raw Compose `Dialog` as a full-window host for custom layouts, not as
   a Material dialog, so they don't use `AppDialogSurface`.
+- **Full-screen blocking wait.** Refresh Data (`RefreshDataSettings.kt`) has no Material 3
+  pattern for "block the app until this finishes", so it covers the whole window with a raw
+  full-window `Dialog`: a `BlockingScrim` fading in, and a centered `AppLoadingIndicator` in a
+  `primaryContainer` circle with "Refreshing Data" below in `OnBlockingScrim`. Back and taps do nothing; it closes itself when the refresh ends.
 - **Filter chips are pills.** `AppFilterChip` uses `AppShapes.full` instead of Material's 8dp chip
   corners, to match the app's pill buttons.
 - **Inline editors.** The note editor (`NoteEditor.kt`), the Home quick note

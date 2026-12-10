@@ -1,5 +1,6 @@
 package com.tk.quicksearch.overlay
 
+import com.tk.quicksearch.settings.settingsDetailScreen.RefreshDataDialogHost
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -594,6 +595,8 @@ fun OverlayRoot(
                                         )
                                 }
                         }
+
+                        RefreshDataDialogHost(viewModel)
 
                         AppUndoSnackbarHost(
                                 hostState = overlaySnackbarHostState,

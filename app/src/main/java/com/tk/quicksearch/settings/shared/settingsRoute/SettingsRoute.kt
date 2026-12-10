@@ -314,27 +314,7 @@ fun SettingsRoute(
                     onToggleAssistantLaunchVoiceMode = { enabled ->
                         userPreferences.setAssistantLaunchVoiceModeEnabled(enabled)
                     },
-                    onRefreshApps = { showToast ->
-                        if (SearchSection.APPS in uiState.disabledSections) {
-                            AppMessages.show(context, R.string.settings_refresh_apps_disabled)
-                        } else {
-                            viewModel.refreshApps(showToast)
-                        }
-                    },
-                    onRefreshContacts = { showToast ->
-                        if (SearchSection.CONTACTS in uiState.disabledSections) {
-                            AppMessages.show(context, R.string.settings_refresh_contacts_disabled)
-                        } else {
-                            viewModel.refreshContacts(showToast)
-                        }
-                    },
-                    onRefreshFiles = { showToast ->
-                        if (SearchSection.FILES in uiState.disabledSections) {
-                            AppMessages.show(context, R.string.settings_refresh_files_disabled)
-                        } else {
-                            viewModel.refreshFiles(showToast)
-                        }
-                    },
+                    onRefreshAllData = viewModel::refreshAllData,
                     onRequestUsagePermission = onRequestUsagePermission,
                     onRequestContactPermission = onRequestContactPermission,
                     onRequestFilePermission = onRequestFilePermission,

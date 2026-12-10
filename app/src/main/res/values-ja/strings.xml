@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">アンインストール (%1$d)</string>
     <string name="all_apps_select_to_uninstall">アンインストールするアプリを選択</string>
     <string name="settings_manage_apps_desc">アプリを管理</string>
-    <string name="settings_refresh_apps_disabled">アプリ検索が無効になっているため、アプリデータを更新できません</string>
-    <string name="settings_refresh_apps_title">アプリを更新</string>
     <string name="usage_permission_subtitle">候補に最近使用したアプリを表示する場合は、使用状況へのアクセスを許可してください。</string>
     <string name="usage_permission_title">使用状況へのアクセスを許可</string>
 
@@ -493,7 +491,6 @@
     <string name="contacts_action_next_number">次の電話番号</string>
     <string name="contacts_action_previous_number">前の電話番号</string>
     <string name="contacts_no_methods_available">利用可能な連絡方法がありません</string>
-    <string name="contacts_refreshed_successfully">連絡先を正常に更新しました</string>
     <string name="contacts_section_permission_subtitle">連絡先検索を行うには連絡先へのアクセス権限が必要です</string>
     <string name="error_call_permission_required">この操作には電話の権限が必要です</string>
     <string name="error_google_meet_call_failed">Google Meetの通話に失敗しました - アプリが非対応の可能性があります</string>
@@ -549,7 +546,6 @@
     <string name="file_type_documents">ドキュメント</string>
     <string name="file_type_pictures">画像</string>
     <string name="file_type_videos">動画</string>
-    <string name="files_refreshed_successfully">ファイルを正常に更新しました</string>
     <string name="files_section_permission_subtitle">ファイル検索を行うにはファイルへのアクセス権限が必要です</string>
     <string name="settings_excluded_extensions_title">非表示のファイル拡張子</string>
     <string name="settings_file_types_title">ファイルとフォルダ</string>
@@ -566,8 +562,6 @@
     <string name="settings_folders_toggle">フォルダ</string>
     <string name="settings_file_previews_toggle">ファイルのプレビュー</string>
     <string name="settings_file_previews_description">画像やPDFを開く前にプレビューします。</string>
-    <string name="settings_refresh_files_disabled">ファイル検索が無効になっているため、ファイルデータを更新できません</string>
-    <string name="settings_refresh_files_title">ファイルを更新</string>
     <string name="settings_system_files_toggle">システムファイル</string>
 
     <!-- ============================================================================
@@ -882,10 +876,10 @@
     <string name="settings_permissions_title">権限</string>
     <string name="settings_quick_settings_tile_desc">クイック設定パネルにQuick Searchのタイルを追加します。</string>
     <string name="settings_quick_settings_tile_title">クイック設定タイル</string>
-    <string name="settings_refresh_contacts_disabled">連絡先検索が無効になっているため、連絡先データを更新できません</string>
-    <string name="settings_refresh_contacts_title">連絡先を更新</string>
-    <string name="settings_refresh_data_note">データは自動的に更新されます。手動で強制更新するにはこれらのボタンを使用してください。</string>
     <string name="settings_refresh_data_title">データを更新</string>
+    <string name="settings_refresh_data_desc">すべての検索データを今すぐ再読み込み</string>
+    <string name="settings_refresh_data_progress_title">データを更新中</string>
+    <string name="settings_refresh_data_done">データを更新しました</string>
     <string name="settings_scroll_to_top">一番上までスクロール</string>
     <string name="settings_search_hints_desc">検索バーに検索例を順番に表示</string>
     <string name="settings_search_hints_title">検索ヒント</string>

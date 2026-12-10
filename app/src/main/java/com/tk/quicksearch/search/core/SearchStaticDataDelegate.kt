@@ -14,6 +14,16 @@ import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.apps.invalidateAppIconCache
+import com.tk.quicksearch.search.apps.IconPackManager
+import com.tk.quicksearch.search.contacts.components.ContactImageCache
+import com.tk.quicksearch.search.data.CalendarSearchRowsCache
+import com.tk.quicksearch.search.data.NotesRepository
+import com.tk.quicksearch.search.data.appShortcutRepository.clearShortcutIconMemoryCache
+import com.tk.quicksearch.search.data.bookmarks.clearBookmarkFaviconMemoryCache
+import com.tk.quicksearch.search.deviceSettings.DeviceSettingsRepository
+import com.tk.quicksearch.search.files.clearFileThumbnailMemoryCache
+import com.tk.quicksearch.search.noted.NotedHiddenCalendarEvents
+import com.tk.quicksearch.search.noted.NotedIntegration
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -219,43 +229,89 @@ internal class SearchStaticDataDelegate(
         appSearchManager.refreshApps(showToast, forceUiUpdate = forceUiUpdate || showToast)
     }
 
-    fun refreshContacts(showToast: Boolean = false) {
-        scope.launch(Dispatchers.IO) {
-            contactRepository.refreshContactsProviderSnapshot()
-            pinningHandler.loadPinnedAndExcludedContacts()
-
-            val query = resultsStateProvider().query
-            if (query.isNotBlank()) {
-                secondarySearchOrchestrator.resetNoResultTracking()
-                secondarySearchOrchestrator.performSecondarySearches(query)
-            } else {
-                updateResultsState { it.copy(contactResults = emptyList()) }
-            }
-
-            if (showToast) {
-                withContext(Dispatchers.Main) {
-                    showToastRes(R.string.contacts_refreshed_successfully)
-                }
-            }
+    /** Reloads icon packs, the app catalog and its icons; returns once the catalog is published. */
+    suspend fun refreshAppsNow() {
+        handlersProvider().iconPackHandler.refreshIconPacks()
+        withContext(Dispatchers.Main) {
+            IconPackManager.clearAllCaches()
+            invalidateAppIconCache()
         }
+        withContext(Dispatchers.IO) { appSearchManager.refreshAppsNow(forceUiUpdate = true) }
     }
 
-    fun refreshFiles(showToast: Boolean = false) {
-        scope.launch(Dispatchers.IO) {
-            fileRepository.refreshFilesProviderSnapshot()
-            pinningHandler.loadPinnedAndExcludedFiles()
+    /**
+     * Re-reads app shortcuts from the system and drops their cached icons. The shortcut disk cache
+     * stays: it also holds the user's custom shortcuts, and the system read replaces the rest.
+     */
+    suspend fun refreshAppShortcutsNow() = withContext(Dispatchers.IO) {
+        clearShortcutIconMemoryCache()
+        appShortcutSearchHandler.refreshShortcutsFromSystem()
+        refreshAppShortcutsStateFromBackground()
+    }
 
-            val query = resultsStateProvider().query
-            if (query.isNotBlank()) {
-                secondarySearchOrchestrator.resetNoResultTracking()
-                secondarySearchOrchestrator.performSecondarySearches(query)
-            } else {
-                updateResultsState { it.copy(fileResults = emptyList()) }
-            }
+    /** Drops cached calendar rows (and Noted's hidden events) and reloads pinned and today's events. */
+    suspend fun refreshCalendarNow() = withContext(Dispatchers.IO) {
+        NotedHiddenCalendarEvents.invalidate()
+        CalendarSearchRowsCache.release()
+        loadPinnedAndExcludedCalendarEvents()
+        rerunSecondarySearchesOrClear { it.copy(calendarEvents = emptyList()) }
+    }
 
-            if (showToast) {
-                withContext(Dispatchers.Main) { showToastRes(R.string.files_refreshed_successfully) }
-            }
+    /** Rebuilds the device settings catalog, e.g. after a system update or a language change. */
+    suspend fun refreshDeviceSettingsNow() = withContext(Dispatchers.IO) {
+        DeviceSettingsRepository.clearCache()
+        settingsSearchHandler.loadShortcuts()
+        withContext(Dispatchers.Main) { refreshSettingsState() }
+    }
+
+    /** Drops the notes index and bookmark favicons, and reloads pinned notes and reminders. */
+    suspend fun refreshNotesAndRemindersNow(refreshNotes: () -> Unit) = withContext(Dispatchers.IO) {
+        NotesRepository.releaseSearchIndex()
+        clearBookmarkFaviconMemoryCache()
+        refreshNotes()
+        pinningHandler.refreshPinnedReminders()
+        rerunSecondarySearchesOrClear { it }
+    }
+
+    /** Re-checks installed browsers, app search engines and the default browser. */
+    suspend fun refreshSearchEnginesNow() = withContext(Dispatchers.IO) {
+        val searchEngineManager = handlersProvider().searchEngineManager
+        searchEngineManager.refreshDefaultBrowserPackage()
+        searchEngineManager.refreshBrowserTargetsNow()
+    }
+
+    /** Re-checks Noted and Tasker, rebuilds the Quick Search settings catalog, reloads recents. */
+    suspend fun refreshQuickSearchDataNow(context: android.content.Context) = withContext(Dispatchers.IO) {
+        NotedIntegration.refresh(context)
+        handlersProvider().aliasHandler.refreshTaskerInstalled()
+        handlersProvider().appSettingsSearchHandler.loadSettings()
+        withContext(Dispatchers.Main) { refreshRecentItems() }
+    }
+
+    /** Rebuilds the contacts snapshot, drops cached photos, and re-runs the current query. */
+    suspend fun refreshContactsNow() = withContext(Dispatchers.IO) {
+        // Photo URIs don't change when a contact's photo does, so cached photos would stay stale.
+        ContactImageCache.clear()
+        contactRepository.refreshContactsProviderSnapshot()
+        pinningHandler.loadPinnedAndExcludedContacts()
+        rerunSecondarySearchesOrClear { it.copy(contactResults = emptyList()) }
+    }
+
+    /** Rebuilds the file index, drops cached thumbnails, and re-runs the current query. */
+    suspend fun refreshFilesNow() = withContext(Dispatchers.IO) {
+        clearFileThumbnailMemoryCache()
+        fileRepository.refreshFilesProviderSnapshot()
+        pinningHandler.loadPinnedAndExcludedFiles()
+        rerunSecondarySearchesOrClear { it.copy(fileResults = emptyList()) }
+    }
+
+    private fun rerunSecondarySearchesOrClear(clear: (SearchResultsState) -> SearchResultsState) {
+        val query = resultsStateProvider().query
+        if (query.isNotBlank()) {
+            secondarySearchOrchestrator.resetNoResultTracking()
+            secondarySearchOrchestrator.performSecondarySearches(query)
+        } else {
+            updateResultsState(clear)
         }
     }
 

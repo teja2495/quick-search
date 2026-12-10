@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">అన్‌ఇన్‌స్టాల్ చేయి (%1$d)</string>
     <string name="all_apps_select_to_uninstall">అన్‌ఇన్‌స్టాల్ చేయడానికి యాప్‌లను ఎంచుకోండి</string>
     <string name="settings_manage_apps_desc">మీ యాప్‌లను నిర్వహించండి</string>
-    <string name="settings_refresh_apps_disabled">యాప్ శోధన నిలిపివేయబడింది, యాప్‌ల డేటాను రీఫ్రెష్ చేయడం సాధ్యపడదు</string>
-    <string name="settings_refresh_apps_title">యాప్‌లను రీఫ్రెష్ చేయి</string>
     <string name="usage_permission_subtitle">మీరు మీ ఇటీవల ఉపయోగించిన యాప్‌లను సూచనలలో చూడాలనుకుంటే, వినియోగ ప్రాప్యత అనుమతిని మంజూరు చేయండి.</string>
     <string name="usage_permission_title">వినియోగ ప్రాప్యతను మంజూరు చేయండి</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">తదుపరి ఫోన్ నంబర్</string>
     <string name="contacts_action_previous_number">మునుపటి ఫోన్ నంబర్</string>
     <string name="contacts_no_methods_available">పరిచయ పద్ధతులు ఏవీ అందుబాటులో లేవు</string>
-    <string name="contacts_refreshed_successfully">పరిచయాలు విజయవంతంగా రీఫ్రెష్ చేయబడ్డాయి</string>
     <string name="contacts_section_permission_subtitle">పరిచయాల శోధనను నిర్వహించడానికి పరిచయాల అనుమతి అవసరం</string>
     <string name="error_call_permission_required">ఈ చర్య కోసం ఫోన్ అనుమతి అవసరం</string>
     <string name="error_google_meet_call_failed">Google Meet కాల్ విఫలమైంది - యాప్ ఈ పద్ధతికి మద్దతు ఇవ్వకపోవచ్చు</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">పత్రాలు</string>
     <string name="file_type_pictures">చిత్రాలు</string>
     <string name="file_type_videos">వీడియోలు</string>
-    <string name="files_refreshed_successfully">ఫైళ్లు విజయవంతంగా రీఫ్రెష్ చేయబడ్డాయి</string>
     <string name="files_section_permission_subtitle">ఫైళ్ల శోధనను నిర్వహించడానికి ఫైళ్ల అనుమతి అవసరం</string>
     <string name="settings_excluded_extensions_title">దాచబడిన ఫైల్ ఎక్స్‌టెన్షన్‌లు</string>
     <string name="settings_file_types_title">ఫైళ్లు &amp; ఫోల్డర్‌లు</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">ఫోల్డర్‌లు</string>
     <string name="settings_file_previews_toggle">ఫైల్ ప్రివ్యూలు</string>
     <string name="settings_file_previews_description">చిత్రాలు మరియు PDFలను తెరవడానికి ముందు వాటిని ప్రివ్యూ చేయండి.</string>
-    <string name="settings_refresh_files_disabled">ఫైళ్ల శోధన నిలిపివేయబడింది, ఫైళ్ల డేటాను రీఫ్రెష్ చేయడం సాధ్యపడదు</string>
-    <string name="settings_refresh_files_title">ఫైళ్లను రీఫ్రెష్ చేయి</string>
     <string name="settings_system_files_toggle">సిస్టమ్ ఫైళ్లు</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">అనుమతులు</string>
     <string name="settings_quick_settings_tile_desc">త్వరిత సెట్టింగ్‌ల (Quick Settings) టైల్స్‌కు Quick Searchని జోడించండి.</string>
     <string name="settings_quick_settings_tile_title">త్వరిత సెట్టింగ్‌ల టైల్</string>
-    <string name="settings_refresh_contacts_disabled">పరిచయాల శోధన నిలిపివేయబడింది, పరిచయాల డేటాను రీఫ్రెష్ చేయడం సాధ్యపడదు</string>
-    <string name="settings_refresh_contacts_title">పరిచయాలను రీఫ్రెష్ చేయి</string>
-    <string name="settings_refresh_data_note">డేటా స్వయంచాలకంగా రీఫ్రెష్ చేయబడుతుంది. మాన్యువల్‌గా రీఫ్రెష్ చేయడానికి ఈ బటన్‌లను ఉపయోగించండి.</string>
     <string name="settings_refresh_data_title">డేటాను రీఫ్రెష్ చేయి</string>
+    <string name="settings_refresh_data_desc">మొత్తం శోధన డేటాను ఇప్పుడే మళ్లీ లోడ్ చేయి</string>
+    <string name="settings_refresh_data_progress_title">డేటా రీఫ్రెష్ అవుతోంది</string>
+    <string name="settings_refresh_data_done">డేటా రీఫ్రెష్ అయింది</string>
     <string name="settings_scroll_to_top">పైకి స్క్రోల్ చేయి</string>
     <string name="settings_search_hints_desc">శోధన బార్‌లో మారుతున్న శోధన ఉదాహరణలను చూపించు</string>
     <string name="settings_search_hints_title">శోధన సూచనలు</string>

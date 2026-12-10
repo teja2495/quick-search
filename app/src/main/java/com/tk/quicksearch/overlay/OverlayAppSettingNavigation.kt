@@ -30,9 +30,7 @@ internal fun handleOverlayAppSettingDestination(
                 onOpenSettingsDetail = { detailType ->
                     openOverlaySettingsDetail(context, detailType, onCloseRequested)
                 },
-                onReloadApps = { viewModel.refreshApps(showToast = true) },
-                onReloadContacts = { viewModel.refreshContacts(showToast = true) },
-                onReloadFiles = { viewModel.refreshFiles(showToast = true) },
+                onRefreshData = viewModel::refreshAllData,
                 onSendFeedback = {
                     FeedbackUtils.launchFeedbackEmail(context = context, feedbackText = null)
                     closeIfNeeded()

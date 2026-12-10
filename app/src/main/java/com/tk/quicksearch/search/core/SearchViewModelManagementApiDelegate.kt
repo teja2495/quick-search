@@ -88,14 +88,6 @@ class SearchViewModelManagementApiDelegate internal constructor(
         staticDataDelegate.refreshApps(showToast, forceUiUpdate)
     }
 
-    fun refreshContacts(showToast: Boolean) {
-        staticDataDelegate.refreshContacts(showToast)
-    }
-
-    fun refreshFiles(showToast: Boolean) {
-        staticDataDelegate.refreshFiles(showToast)
-    }
-
     fun setDirectDialEnabled(enabled: Boolean, manual: Boolean) {
         legacyPreferenceState.directDialEnabled = enabled
         legacyPreferenceState.hasSeenDirectDialChoice = true

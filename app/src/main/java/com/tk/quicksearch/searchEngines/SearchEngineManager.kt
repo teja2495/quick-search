@@ -16,6 +16,7 @@ import com.tk.quicksearch.shared.util.PackageConstants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -333,7 +334,15 @@ class SearchEngineManager(
     }
 
     fun refreshBrowserTargets() {
-        scope.launch(Dispatchers.IO) {
+        scope.launch(Dispatchers.IO) { refreshBrowserTargetsNow() }
+    }
+
+    /**
+     * Re-checks installed browsers and install-only search engines (for example YouTube), and
+     * returns once the updated search targets are published.
+     */
+    suspend fun refreshBrowserTargetsNow() {
+        withContext(Dispatchers.IO) {
             mutationMutex.withLock {
                 ensureInitializedLocked()
                 val hasLlmApiKey = userPreferences.hasAnyLlmApiKey()

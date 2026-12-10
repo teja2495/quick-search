@@ -429,6 +429,12 @@ object AppColors {
     val CustomImageEditButtonBackground: Color = Color.Black
     val CustomImageEditButtonIcon: Color = Color.White
 
+    /** Full-screen scrim behind a blocking wait (Refresh Data); dark in both themes. */
+    val BlockingScrim: Color = Color.Black.copy(alpha = ContentHighAlpha)
+
+    /** Text and indicator track on [BlockingScrim]. */
+    val OnBlockingScrim: Color = Color.White
+
     // ============================================================================
     // SEARCH FIELD WELCOME PALETTES
     // ============================================================================

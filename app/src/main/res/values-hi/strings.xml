@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">अनइंस्टॉल (%1$d)</string>
     <string name="all_apps_select_to_uninstall">अनइंस्टॉल करने के लिए ऐप्लिकेशन चुनें</string>
     <string name="settings_manage_apps_desc">अपने ऐप्स प्रबंधित करें</string>
-    <string name="settings_refresh_apps_disabled">ऐप खोज बंद है, ऐप्स डेटा रिफ्रेश नहीं किया जा सकता</string>
-    <string name="settings_refresh_apps_title">ऐप्स रिफ्रेश करें</string>
     <string name="usage_permission_subtitle">अगर आप सुझावों में हाल ही में उपयोग किए गए ऐप्स देखना चाहते हैं, तो उपयोग पहुंच दें।</string>
     <string name="usage_permission_title">उपयोग पहुंच दें</string>
 
@@ -491,7 +489,6 @@
     <string name="contacts_action_next_number">अगला फोन नंबर</string>
     <string name="contacts_action_previous_number">पिछला फोन नंबर</string>
     <string name="contacts_no_methods_available">कोई कॉन्टैक्ट तरीका उपलब्ध नहीं है</string>
-    <string name="contacts_refreshed_successfully">कॉन्टैक्ट्स सफलतापूर्वक रिफ्रेश हो गए</string>
     <string name="contacts_section_permission_subtitle">कॉन्टैक्ट खोज के लिए कॉन्टैक्ट अनुमति आवश्यक है</string>
     <string name="error_call_permission_required">इस क्रिया के लिए फोन अनुमति आवश्यक है</string>
     <string name="error_google_meet_call_failed">Google Meet कॉल विफल हुई - हो सकता है ऐप इस तरीके को सपोर्ट न करता हो</string>
@@ -548,7 +545,6 @@
     <string name="file_type_documents">दस्तावेज़</string>
     <string name="file_type_pictures">तस्वीरें</string>
     <string name="file_type_videos">वीडियो</string>
-    <string name="files_refreshed_successfully">फाइलें सफलतापूर्वक रिफ्रेश हो गईं</string>
     <string name="files_section_permission_subtitle">फाइल खोज के लिए फाइल अनुमति आवश्यक है</string>
     <string name="settings_excluded_extensions_title">छिपे हुए फाइल एक्सटेंशन्स</string>
     <string name="settings_file_types_title">फाइलें और फोल्डर्स</string>
@@ -565,8 +561,6 @@
     <string name="settings_folders_toggle">फोल्डर्स</string>
     <string name="settings_file_previews_toggle">फाइल पूर्वावलोकन</string>
     <string name="settings_file_previews_description">खोलने से पहले छवियों और पीडीएफ का पूर्वावलोकन करें।</string>
-    <string name="settings_refresh_files_disabled">फाइल खोज बंद है, फाइल डेटा रिफ्रेश नहीं किया जा सकता</string>
-    <string name="settings_refresh_files_title">फाइलें रिफ्रेश करें</string>
     <string name="settings_system_files_toggle">सिस्टम फाइलें</string>
 
     <!-- ============================================================================
@@ -881,10 +875,10 @@
     <string name="settings_permissions_title">अनुमतियां</string>
     <string name="settings_quick_settings_tile_desc">Quick Search को Quick Settings टाइल्स में जोड़ें।</string>
     <string name="settings_quick_settings_tile_title">Quick Settings टाइल</string>
-    <string name="settings_refresh_contacts_disabled">कॉन्टैक्ट खोज बंद है, कॉन्टैक्ट डेटा रिफ्रेश नहीं किया जा सकता</string>
-    <string name="settings_refresh_contacts_title">कॉन्टैक्ट्स रिफ्रेश करें</string>
-    <string name="settings_refresh_data_note">डेटा अपने आप रिफ्रेश होता है। मैन्युअल रूप से तुरंत रिफ्रेश करने के लिए इन बटनों का उपयोग करें।</string>
     <string name="settings_refresh_data_title">डेटा रिफ्रेश करें</string>
+    <string name="settings_refresh_data_desc">सभी खोज डेटा अभी फिर से लोड करें</string>
+    <string name="settings_refresh_data_progress_title">डेटा रिफ्रेश हो रहा है</string>
+    <string name="settings_refresh_data_done">डेटा रिफ्रेश हो गया</string>
     <string name="settings_scroll_to_top">ऊपर स्क्रॉल करें</string>
     <string name="settings_search_hints_desc">खोज बार में बदलते खोज उदाहरण दिखाएँ</string>
     <string name="settings_search_hints_title">खोज संकेत</string>

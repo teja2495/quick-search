@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Видалити (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Виберіть застосунки для видалення</string>
     <string name="settings_manage_apps_desc">Керуйте своїми застосунками</string>
-    <string name="settings_refresh_apps_disabled">Пошук застосунків вимкнено, неможливо оновити дані застосунків</string>
-    <string name="settings_refresh_apps_title">Оновити застосунки</string>
     <string name="usage_permission_subtitle">Надайте доступ до даних про використання, щоб бачити нещодавно відкриті застосунки в рекомендаціях.</string>
     <string name="usage_permission_title">Надати доступ до використання</string>
     <!-- ============================================================================
@@ -489,7 +487,6 @@
     <string name="contacts_action_next_number">Наступний номер телефону</string>
     <string name="contacts_action_previous_number">Попередній номер телефону</string>
     <string name="contacts_no_methods_available">Немає доступних методів зв\'язку</string>
-    <string name="contacts_refreshed_successfully">Контакти успішно оновлено</string>
     <string name="contacts_section_permission_subtitle">Для пошуку контактів потрібен дозвіл на контакти</string>
     <string name="error_call_permission_required">Для цієї дії потрібен дозвіл телефону</string>
     <string name="error_google_meet_call_failed">Помилка виклику Google Meet – застосунок може не підтримувати цей метод</string>
@@ -547,7 +544,6 @@
     <string name="file_type_documents">Документи</string>
     <string name="file_type_pictures">Зображення</string>
     <string name="file_type_videos">Відео</string>
-    <string name="files_refreshed_successfully">Файли успішно оновлено</string>
     <string name="files_section_permission_subtitle">Для пошуку файлів потрібен дозвіл на доступ до файлів</string>
     <string name="settings_excluded_extensions_title">Приховані розширення файлів</string>
     <string name="settings_file_types_title">Файли та папки</string>
@@ -564,8 +560,6 @@
     <string name="settings_folders_toggle">Папки</string>
     <string name="settings_file_previews_toggle">Попередній перегляд файлів</string>
     <string name="settings_file_previews_description">Попередній перегляд зображень і PDF-файлів перед їх відкриттям.</string>
-    <string name="settings_refresh_files_disabled">Пошук файлів вимкнено, неможливо оновити дані файлів</string>
-    <string name="settings_refresh_files_title">Оновити файли</string>
     <string name="settings_system_files_toggle">Системні файли</string>
     <!-- ============================================================================
          Calendar
@@ -893,10 +887,10 @@
     <string name="settings_permissions_title">Дозволи</string>
     <string name="settings_quick_settings_tile_desc">Додайте Quick Search до плиток швидкого налаштування.</string>
     <string name="settings_quick_settings_tile_title">Плитка швидких налаштувань</string>
-    <string name="settings_refresh_contacts_disabled">Пошук контактів вимкнено, неможливо оновити дані контактів</string>
-    <string name="settings_refresh_contacts_title">Оновити контакти</string>
-    <string name="settings_refresh_data_note">Дані оновлюються автоматично. Використовуйте ці кнопки, щоб примусово оновити вручну.</string>
     <string name="settings_refresh_data_title">Оновити дані</string>
+    <string name="settings_refresh_data_desc">Перезавантажити всі дані пошуку зараз</string>
+    <string name="settings_refresh_data_progress_title">Оновлення даних</string>
+    <string name="settings_refresh_data_done">Дані оновлено</string>
     <string name="settings_scroll_to_top">Прокрутіть до верху</string>
     <string name="settings_search_hints_desc">Показувати різні приклади запитів у рядку пошуку</string>
     <string name="settings_search_hints_title">Пошукові підказки</string>
