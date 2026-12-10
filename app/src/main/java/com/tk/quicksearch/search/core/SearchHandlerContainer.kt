@@ -290,9 +290,8 @@ internal class SearchHandlerContainer(
             unifiedSearchHandler = unifiedSearchHandler,
             webSuggestionHandler = webSuggestionHandler,
             sectionManager = sectionManager,
-            uiStateUpdater = updateUiState,
-            currentStateProvider = currentStateProvider,
             resultsStateUpdater = updateResultsState,
+            currentStateProvider = currentStateProvider,
             isNotedAvailable = { NotedIntegration.isAvailable },
         )
     }

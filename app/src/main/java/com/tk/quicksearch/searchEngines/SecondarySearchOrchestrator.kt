@@ -14,6 +14,7 @@ import com.tk.quicksearch.search.core.flushSecondarySearchIdle
 import com.tk.quicksearch.search.core.prepareForSecondarySearch
 import com.tk.quicksearch.search.core.withSecondarySectionResult
 import com.tk.quicksearch.search.core.withoutSecondaryResultsAndStaged
+import com.tk.quicksearch.search.core.withoutWebSuggestions
 import com.tk.quicksearch.search.files.FileExtensionQuery
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import kotlinx.coroutines.CoroutineScope
@@ -63,14 +64,13 @@ class SecondarySearchOrchestrator(
     private val unifiedSearchHandler: SecondarySearchDataSource,
     private val webSuggestionHandler: SecondaryWebSuggestionController,
     private val sectionManager: DisabledSearchSectionsProvider,
-    private val uiStateUpdater: ((SearchUiState) -> SearchUiState) -> Unit,
+    private val resultsStateUpdater: ((SearchResultsState) -> SearchResultsState) -> Unit,
     private val currentStateProvider: () -> SearchUiState,
     private val workerDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main.immediate,
     private val mainThreadChecker: () -> Boolean = {
         Looper.myLooper() == Looper.getMainLooper()
     },
-    private val resultsStateUpdater: (((SearchResultsState) -> SearchResultsState) -> Unit)? = null,
     private val isNotedAvailable: () -> Boolean = { true },
     private val partialFlushCoalesceMs: Long = PARTIAL_RESULTS_COALESCE_MS,
 ) {
@@ -172,10 +172,7 @@ class SecondarySearchOrchestrator(
                     withContext(mainDispatcher) {
                         if (version != queryVersion.get()) return@withContext
                         updateNoResultTracking(result.section, true, trimmedQuery, result.hasResults())
-                        updateSearchResults(
-                            onResults = { it.withSecondarySectionResult(result, recencyIndex) },
-                            onUiState = { it.withSecondarySectionResult(result, recencyIndex) },
-                        )
+                        resultsStateUpdater { it.withSecondarySectionResult(result, recencyIndex) }
                     }
                 }
             }
@@ -189,10 +186,7 @@ class SecondarySearchOrchestrator(
             clearNoResultTracking()
             lastQueryLength = 0
 
-            updateSearchResults(
-                onResults = { it.withoutSecondaryResultsAndStaged() },
-                onUiState = { it.withoutSecondaryResultsAndStaged() },
-            )
+            resultsStateUpdater { it.withoutSecondaryResultsAndStaged() }
             return
         }
 
@@ -242,10 +236,7 @@ class SecondarySearchOrchestrator(
             lastQueryLength = trimmedQuery.length
             // No secondary sections — flush any pending app results immediately so they
             // aren't held back waiting for a secondary search that will never complete.
-            updateSearchResults(
-                onResults = { it.flushSecondarySearchIdle() },
-                onUiState = { it.flushSecondarySearchIdle() },
-            )
+            resultsStateUpdater { it.flushSecondarySearchIdle() }
 
             searchJob =
                 scope.launch(workerDispatcher) {
@@ -266,18 +257,7 @@ class SecondarySearchOrchestrator(
                             )
                         } else {
                             webSuggestionHandler.cancelSuggestions()
-                            updateSearchResults(
-                                onResults = { state ->
-                                    if (state.webSuggestions.isEmpty() && !state.webSuggestionsLoading) {
-                                        state
-                                    } else {
-                                        state.copy(webSuggestions = emptyList(), webSuggestionsLoading = false)
-                                    }
-                                },
-                                onUiState = { state ->
-                                    state.copy(webSuggestions = emptyList(), webSuggestionsLoading = false)
-                                },
-                            )
+                            resultsStateUpdater { it.withoutWebSuggestions() }
                         }
                     }
                 }
@@ -288,10 +268,7 @@ class SecondarySearchOrchestrator(
         lastQueryLength = trimmedQuery.length
         val pendingSections =
             sectionSearchConfig.filterValues { it.shouldSearch }.keys
-        updateSearchResults(
-            onResults = { state -> state.prepareForSecondarySearch(pendingSections) },
-            onUiState = { state -> state.prepareForSecondarySearch(pendingSections) },
-        )
+        resultsStateUpdater { state -> state.prepareForSecondarySearch(pendingSections) }
 
         val topMatchesPendingSections =
             pendingSections.filterTo(mutableSetOf()) { section ->
@@ -306,34 +283,28 @@ class SecondarySearchOrchestrator(
                 val remainingTopMatchesSections = topMatchesPendingSections.toMutableSet()
                 var flushJob: Job? = null
 
+                // Takes the queued section results and records their no-result tracking. Main thread only.
+                fun drainPending(): List<Pair<UnifiedSectionSearchResult, RecentResultRankingUtils.RecencyIndex>> {
+                    val batch = synchronized(pendingLock) { pending.toList().also { pending.clear() } }
+                    batch.forEach { (item, _) ->
+                        updateNoResultTracking(
+                            section = item.section,
+                            shouldSearch = sectionSearchConfig[item.section]?.shouldSearch == true,
+                            query = trimmedQuery,
+                            hadResults = item.hasResults(),
+                        )
+                    }
+                    return batch
+                }
+
                 suspend fun flushPendingOnMain() {
                     withContext(mainDispatcher) {
                         if (currentVersion != queryVersion.get()) return@withContext
-                        val batch =
-                            synchronized(pendingLock) {
-                                if (pending.isEmpty()) return@withContext
-                                pending.toList().also { pending.clear() }
-                            }
-                        batch.forEach { (item, _) ->
-                            updateNoResultTracking(
-                                section = item.section,
-                                shouldSearch = sectionSearchConfig[item.section]?.shouldSearch == true,
-                                query = trimmedQuery,
-                                hadResults = item.hasResults(),
-                            )
+                        val batch = drainPending()
+                        if (batch.isEmpty()) return@withContext
+                        resultsStateUpdater { state ->
+                            batch.fold(state) { acc, (item, recency) -> acc.withSecondarySectionResult(item, recency) }
                         }
-                        updateSearchResults(
-                            onResults = { state ->
-                                batch.fold(state) { acc, (item, recency) ->
-                                    acc.withSecondarySectionResult(item, recency)
-                                }
-                            },
-                            onUiState = { state ->
-                                batch.fold(state) { acc, (item, recency) ->
-                                    acc.withSecondarySectionResult(item, recency)
-                                }
-                            },
-                        )
                     }
                 }
 
@@ -394,41 +365,18 @@ class SecondarySearchOrchestrator(
 
                 withContext(mainDispatcher) {
                     if (currentVersion == queryVersion.get()) {
-                        val remainingBatch =
-                            synchronized(pendingLock) {
-                                if (pending.isEmpty()) emptyList() else pending.toList().also { pending.clear() }
-                            }
-                        remainingBatch.forEach { (item, _) ->
-                            updateNoResultTracking(
-                                section = item.section,
-                                shouldSearch = sectionSearchConfig[item.section]?.shouldSearch == true,
-                                query = trimmedQuery,
-                                hadResults = item.hasResults(),
-                            )
-                        }
+                        val remainingBatch = drainPending()
                         if (!shouldFetchWebSuggestions) {
                             webSuggestionHandler.cancelSuggestions()
                         }
-                        updateSearchResults(
-                            onResults = { state ->
-                                remainingBatch
-                                    .fold(state) { acc, (item, recency) ->
-                                        acc.withSecondarySectionResult(item, recency)
-                                    }.finishSecondarySearch(
-                                        recencyIndex = unifiedResults.recencyIndex,
-                                        clearWebSuggestions = !shouldFetchWebSuggestions,
-                                    )
-                            },
-                            onUiState = { state ->
-                                remainingBatch
-                                    .fold(state) { acc, (item, recency) ->
-                                        acc.withSecondarySectionResult(item, recency)
-                                    }.finishSecondarySearch(
-                                        recencyIndex = unifiedResults.recencyIndex,
-                                        clearWebSuggestions = !shouldFetchWebSuggestions,
-                                    )
-                            },
-                        )
+                        resultsStateUpdater { state ->
+                            remainingBatch
+                                .fold(state) { acc, (item, recency) -> acc.withSecondarySectionResult(item, recency) }
+                                .finishSecondarySearch(
+                                    recencyIndex = unifiedResults.recencyIndex,
+                                    clearWebSuggestions = !shouldFetchWebSuggestions,
+                                )
+                        }
                     }
                 }
 
@@ -485,10 +433,7 @@ class SecondarySearchOrchestrator(
         val trimmedQuery = query.trim()
         if (trimmedQuery.isBlank()) {
             clearNoResultTracking()
-            updateSearchResults(
-                onResults = { it.withoutSecondaryResultsAndStaged().copy(webSuggestions = emptyList()) },
-                onUiState = { it.withoutSecondaryResultsAndStaged().copy(webSuggestions = emptyList()) },
-            )
+            resultsStateUpdater { it.withoutSecondaryResultsAndStaged().copy(webSuggestions = emptyList()) }
             return
         }
 
@@ -532,17 +477,11 @@ class SecondarySearchOrchestrator(
         val currentVersion = queryVersion.incrementAndGet()
         lastQueryLength = trimmedQuery.length
         if (!shouldRunTargetedSearch) {
-            updateSearchResults(
-                onResults = { it.flushSecondarySearchIdle().copy(webSuggestions = emptyList()) },
-                onUiState = { it.flushSecondarySearchIdle().copy(webSuggestions = emptyList()) },
-            )
+            resultsStateUpdater { it.flushSecondarySearchIdle().copy(webSuggestions = emptyList()) }
             return
         }
 
-        updateSearchResults(
-            onResults = { state -> state.prepareForSecondarySearch(setOf(section)) },
-            onUiState = { state -> state.prepareForSecondarySearch(setOf(section)) },
-        )
+        resultsStateUpdater { state -> state.prepareForSecondarySearch(setOf(section)) }
         searchJob =
             scope.launch(workerDispatcher) {
                 val unifiedResults =
@@ -565,20 +504,14 @@ class SecondarySearchOrchestrator(
                                     query = trimmedQuery,
                                     hadResults = result.hasResults(),
                                 )
-                                updateSearchResults(
-                                    onResults = { state -> state.withSecondarySectionResult(result, recencyIndex) },
-                                    onUiState = { state -> state.withSecondarySectionResult(result, recencyIndex) },
-                                )
+                                resultsStateUpdater { state -> state.withSecondarySectionResult(result, recencyIndex) }
                             }
                         },
                     )
 
                 withContext(mainDispatcher) {
                     if (currentVersion != queryVersion.get()) return@withContext
-                    updateSearchResults(
-                        onResults = { it.finishSecondarySearch(unifiedResults.recencyIndex, clearWebSuggestions = true) },
-                        onUiState = { it.finishSecondarySearch(unifiedResults.recencyIndex, clearWebSuggestions = true) },
-                    )
+                    resultsStateUpdater { it.finishSecondarySearch(unifiedResults.recencyIndex, clearWebSuggestions = true) }
                 }
             }
     }
@@ -620,10 +553,7 @@ class SecondarySearchOrchestrator(
         lastQueryLength = trimmedQuery.length
         // Web-suggestions-only path (search engine alias): secondary search is not
         // running, so flush any staged app results immediately.
-        updateSearchResults(
-            onResults = { it.flushSecondarySearchIdle() },
-            onUiState = { it.flushSecondarySearchIdle() },
-        )
+        resultsStateUpdater { it.flushSecondarySearchIdle() }
 
         searchJob =
             scope.launch(workerDispatcher) {
@@ -633,20 +563,9 @@ class SecondarySearchOrchestrator(
 
                 withContext(mainDispatcher) {
                     // Clear all other results
-                    updateSearchResults(
-                        onResults = { state ->
-                            state.withoutSecondaryResultsAndStaged().copy(
-                                searchResults = state.searchResults,
-                                webSuggestions = state.webSuggestions,
-                            )
-                        },
-                        onUiState = { state ->
-                            state.withoutSecondaryResultsAndStaged().copy(
-                                searchResults = state.searchResults,
-                                webSuggestions = state.webSuggestions,
-                            )
-                        },
-                    )
+                    resultsStateUpdater { state ->
+                        state.withoutSecondaryResultsAndStaged().copy(searchResults = state.searchResults)
+                    }
 
                     // Fetch web suggestions if enabled and query is long enough
                     val suggestionsEnabled = webSuggestionHandler.isEnabled
@@ -662,9 +581,7 @@ class SecondarySearchOrchestrator(
                         )
                     } else {
                         webSuggestionHandler.cancelSuggestions()
-                        uiStateUpdater {
-                            state -> state.copy(webSuggestions = emptyList(), webSuggestionsLoading = false)
-                        }
+                        resultsStateUpdater { it.withoutWebSuggestions() }
                     }
                 }
             }
@@ -674,18 +591,12 @@ class SecondarySearchOrchestrator(
         if (!isOnMainThread()) {
             scope.launch(mainDispatcher) {
                 searchJob?.cancel()
-                updateSearchResults(
-                    onResults = { it.flushSecondarySearchIdle() },
-                    onUiState = { it.flushSecondarySearchIdle() },
-                )
+                resultsStateUpdater { it.flushSecondarySearchIdle() }
             }
             return
         }
         searchJob?.cancel()
-        updateSearchResults(
-            onResults = { it.flushSecondarySearchIdle() },
-            onUiState = { it.flushSecondarySearchIdle() },
-        )
+        resultsStateUpdater { it.flushSecondarySearchIdle() }
     }
 
     private fun isOnMainThread(): Boolean = mainThreadChecker()
@@ -728,18 +639,6 @@ class SecondarySearchOrchestrator(
             clearNoResultTracking(section)
         } else {
             lastQueryWithNoResultsBySection[section] = query
-        }
-    }
-
-    private inline fun updateSearchResults(
-        crossinline onResults: (SearchResultsState) -> SearchResultsState,
-        crossinline onUiState: (SearchUiState) -> SearchUiState,
-    ) {
-        val fastUpdater = resultsStateUpdater
-        if (fastUpdater != null) {
-            fastUpdater { onResults(it) }
-        } else {
-            uiStateUpdater { onUiState(it) }
         }
     }
 

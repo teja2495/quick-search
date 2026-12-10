@@ -49,23 +49,7 @@ class ReminderRepository(context: Context) {
         readIndexedReminders()
     }
 
-    fun searchReminders(
-        query: String,
-        includePastReminders: Boolean,
-        resultLimit: Int = Int.MAX_VALUE,
-        ensureActive: () -> Unit = {},
-    ): List<ReminderInfo> =
-        searchReminders(
-            queryContext = SearchQueryContext.fromRawQuery(query),
-            includePastReminders = includePastReminders,
-            resultLimit = resultLimit,
-            ensureActive = ensureActive,
-        )
-
-    /**
-     * Variant of [searchReminders] reusing an already-prepared [SearchQueryContext] from the
-     * unified search pipeline so the query isn't normalized and tokenized again per section.
-     */
+    /** Reminders whose title matches [queryContext], best match first, soonest first within a match type. */
     fun searchReminders(
         queryContext: SearchQueryContext,
         includePastReminders: Boolean,
@@ -409,49 +393,19 @@ class ReminderRepository(context: Context) {
             if (queryContext.normalizedQuery.isBlank() || resultLimit <= 0 || indexed.isEmpty()) {
                 return emptyList()
             }
-            val bucketCap = minOf(resultLimit, 16)
-            val startsWith = ArrayList<ReminderInfo>(bucketCap)
-            val wordStartsWith = ArrayList<ReminderInfo>(bucketCap)
-            val contains = ArrayList<ReminderInfo>(bucketCap)
-
-            for (i in indexed.indices) {
-                if ((i and 31) == 0) ensureActive()
-                val entry = indexed[i]
-                val reminder = entry.reminder
-                if (minDate != null && reminder.date.isBefore(minDate)) continue
-                when (SearchRankingUtils.calculateMatchPriority(entry.preparedTitle, queryContext)) {
-                    SearchRankingUtils.PRIORITY_STARTS_WITH -> {
-                        startsWith.add(reminder)
-                        if (startsWith.size >= resultLimit) break
+            return SearchRankingUtils.takeBestMatchesInOrder(
+                items = indexed,
+                limit = resultLimit,
+                ensureActive = ensureActive,
+                priorityOf = { entry ->
+                    if (minDate != null && entry.reminder.date.isBefore(minDate)) {
+                        SearchRankingUtils.PRIORITY_NO_MATCH
+                    } else {
+                        SearchRankingUtils.calculateMatchPriority(entry.preparedTitle, queryContext)
                     }
-                    SearchRankingUtils.PRIORITY_WORD_STARTS_WITH -> {
-                        if (startsWith.size + wordStartsWith.size < resultLimit) {
-                            wordStartsWith.add(reminder)
-                        }
-                    }
-                    SearchRankingUtils.PRIORITY_CONTAINS -> {
-                        if (startsWith.size + wordStartsWith.size + contains.size < resultLimit) {
-                            contains.add(reminder)
-                        }
-                    }
-                }
-            }
-
-            val total = minOf(resultLimit, startsWith.size + wordStartsWith.size + contains.size)
-            if (total == 0) return emptyList()
-            val result = ArrayList<ReminderInfo>(total)
-            for (i in 0 until minOf(startsWith.size, total)) {
-                result.add(startsWith[i])
-            }
-            val remAfterStarts = total - result.size
-            for (i in 0 until minOf(wordStartsWith.size, remAfterStarts)) {
-                result.add(wordStartsWith[i])
-            }
-            val remAfterWord = total - result.size
-            for (i in 0 until minOf(contains.size, remAfterWord)) {
-                result.add(contains[i])
-            }
-            return result
+                },
+                resultOf = { it.reminder },
+            )
         }
 
         /** When [reminder] joins At a Glance: from the morning for an undated one, else ahead of its time. */

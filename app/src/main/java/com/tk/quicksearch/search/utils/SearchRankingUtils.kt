@@ -338,4 +338,36 @@ object SearchRankingUtils {
         if (!NicknameUtils.hasMultiple(nickname)) return score(nickname)
         return NicknameUtils.split(nickname).minOfOrNull(score) ?: PRIORITY_NO_MATCH
     }
+
+    /**
+     * Best [limit] matches of [items], which must already be in tie-break order: starts-with matches
+     * first, then word-starts-with, then contains, each keeping input order. Stops scanning once
+     * [limit] starts-with matches are found. [priorityOf] returns [PRIORITY_NO_MATCH] to skip an item.
+     */
+    internal inline fun <T, R> takeBestMatchesInOrder(
+        items: List<T>,
+        limit: Int,
+        ensureActive: () -> Unit,
+        priorityOf: (T) -> Int,
+        resultOf: (T) -> R,
+    ): List<R> {
+        val startsWith = ArrayList<R>()
+        val wordStartsWith = ArrayList<R>()
+        val contains = ArrayList<R>()
+        for (i in items.indices) {
+            if ((i and 31) == 0) ensureActive()
+            val item = items[i]
+            when (priorityOf(item)) {
+                PRIORITY_STARTS_WITH -> {
+                    startsWith.add(resultOf(item))
+                    if (startsWith.size >= limit) break
+                }
+                PRIORITY_WORD_STARTS_WITH ->
+                    if (startsWith.size + wordStartsWith.size < limit) wordStartsWith.add(resultOf(item))
+                PRIORITY_CONTAINS ->
+                    if (startsWith.size + wordStartsWith.size + contains.size < limit) contains.add(resultOf(item))
+            }
+        }
+        return (startsWith + wordStartsWith + contains).take(limit)
+    }
 }

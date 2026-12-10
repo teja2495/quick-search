@@ -1,7 +1,9 @@
 package com.tk.quicksearch.searchEngines
 
+import com.tk.quicksearch.search.core.SearchResultsState
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
+import com.tk.quicksearch.search.core.SearchStateExtractor
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.UnifiedSearchResults
 import com.tk.quicksearch.search.core.UnifiedSectionSearchResult
@@ -311,9 +313,9 @@ class SecondarySearchOrchestratorTest {
                     FixedDisabledSections(
                         allSecondarySections - SearchSection.REMINDERS - SearchSection.FILES,
                     ),
-                uiStateUpdater = { transform ->
+                resultsStateUpdater = { transform ->
                     stateUpdates++
-                    state = transform(state)
+                    state = state.withResults(transform)
                 },
                 currentStateProvider = { state },
                 workerDispatcher = dispatcher,
@@ -350,7 +352,7 @@ class SecondarySearchOrchestratorTest {
                 unifiedSearchHandler = dataSource,
                 webSuggestionHandler = FakeWebSuggestions,
                 sectionManager = FixedDisabledSections(disabledSections),
-                uiStateUpdater = { transform -> state = transform(state) },
+                resultsStateUpdater = { transform -> state = state.withResults(transform) },
                 currentStateProvider = { state },
                 workerDispatcher = dispatcher,
                 mainDispatcher = dispatcher,
@@ -471,3 +473,12 @@ class SecondarySearchOrchestratorTest {
             )
     }
 }
+
+/** Applies a results-only update the way SearchViewModel does, keeping the other sub-states. */
+private fun SearchUiState.withResults(transform: (SearchResultsState) -> SearchResultsState): SearchUiState =
+    SearchUiState(
+        results = transform(SearchStateExtractor.extractResultsState(this)),
+        permissions = SearchStateExtractor.extractPermissionState(this),
+        features = SearchStateExtractor.extractFeatureState(this),
+        config = SearchStateExtractor.extractConfigState(this),
+    )

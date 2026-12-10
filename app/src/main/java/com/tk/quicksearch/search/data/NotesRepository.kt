@@ -356,7 +356,7 @@ class NotesRepository(
                 val normalizedTitle = entry.normalizedTitle
                 val titleStartsWith = normalizedTitle.startsWith(normalizedQuery)
                 val titleContains = titleStartsWith || normalizedTitle.contains(normalizedQuery)
-                val triggerMatches = triggerMatchingIds.isNotEmpty() && triggerMatchingIds.contains(note.noteId)
+                val triggerMatches = note.noteId in triggerMatchingIds
                 // The body only decides the score when neither the trigger nor the title matched.
                 val bodyContains =
                     includeContent &&
@@ -377,23 +377,14 @@ class NotesRepository(
                 val boost =
                     when {
                         note.noteId == quickNoteId -> 50
-                        pinnedIds.isNotEmpty() && pinnedIds.contains(note.noteId) -> 20
+                        note.noteId in pinnedIds -> 20
                         else -> 0
                     }
-                val secondaryScore =
-                    if (secondaryLookup.isEmpty()) 0 else secondaryLookup[note.noteId] ?: 0
+                val secondaryScore = secondaryLookup[note.noteId] ?: 0
                 matches.add(ScoredNote(entry = entry, score = baseScore + boost, secondaryScore = secondaryScore))
             }
-            if (matches.isEmpty()) return emptyList()
-            if (matches.size > 1) {
-                matches.sortWith(scoredNoteComparator)
-            }
-            val takeCount = minOf(resultLimit, matches.size)
-            val result = ArrayList<NoteInfo>(takeCount)
-            for (i in 0 until takeCount) {
-                result.add(matches[i].entry.note)
-            }
-            return result
+            matches.sortWith(scoredNoteComparator)
+            return List(minOf(resultLimit, matches.size)) { matches[it].entry.note }
         }
     }
 }

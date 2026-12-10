@@ -4,13 +4,9 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.fuzzy.FuzzySearchPerformanceLogger
 import com.tk.quicksearch.search.fuzzy.FuzzySearchPolicyResolver
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
-import com.tk.quicksearch.search.utils.DefaultSearchMatcher
 import com.tk.quicksearch.search.utils.FuzzyMatcher
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
-import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
-import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.search.utils.SearchTokenCoveragePolicy
 
 private const val FUZZY_CANDIDATE_BUFFER_MULTIPLIER = 12
@@ -29,6 +25,7 @@ object AppSettingsSearchAlgorithm {
             )
         }
 
+    /** Prepares [fullList] and searches it; callers that search repeatedly should cache [prepareCatalog]. */
     fun search(
         fullList: List<AppSettingResult>,
         queryContext: SearchQueryContext,
@@ -38,68 +35,17 @@ object AppSettingsSearchAlgorithm {
         resultLimit: Int = 25,
         enableFuzzyMatching: Boolean = false,
         isLowRamDevice: Boolean = false,
-        matcher: SearchMatcher = DefaultSearchMatcher,
-        textCache: SearchTextCache = SearchTextCache(),
-    ): List<AppSettingResult> {
-        if (fullList.isEmpty()) return emptyList()
-        if (queryContext.normalizedQuery.isBlank()) return emptyList()
-
-        if (matcher === DefaultSearchMatcher || matcher is CachedSearchMatcher) {
-            return searchPrepared(
-                preparedCatalog = prepareCatalog(fullList),
-                queryContext = queryContext,
-                recentSettingScores = recentSettingScores,
-                settingOpenCounts = settingOpenCounts,
-                secondaryRankingSignal = secondaryRankingSignal,
-                resultLimit = resultLimit,
-                enableFuzzyMatching = enableFuzzyMatching,
-                isLowRamDevice = isLowRamDevice,
-            )
-        }
-
-        val exactMatches =
-            fullList
-                .asSequence()
-                .mapNotNull { setting ->
-                    val matchResult =
-                        AppSettingsSearchPolicy.evaluateMatch(
-                            setting = setting,
-                            query = queryContext,
-                            matcher = matcher,
-                        )
-                    if (!matchResult.hasMatch) return@mapNotNull null
-                    val priority = AppSettingsSearchPolicy.rankingPriority(matchResult)
-                    setting to priority
-                }.sortedWith(
-                    RecentResultRankingUtils.matchThenRecencyThenAlphabeticalComparator(
-                        recencyScores = recentSettingScores,
-                        openCounts = settingOpenCounts,
-                        secondaryRankingSignal = secondaryRankingSignal,
-                        keySelector = { it.id },
-                        labelSelector = { it.title },
-                    ),
-                ).take(resultLimit)
-                .map { it.first }
-                .toList()
-
-        if (!enableFuzzyMatching || exactMatches.size >= resultLimit) return exactMatches
-        val prepared = prepareCatalog(fullList)
-        val exactMatchIds = exactMatches.mapTo(HashSet(exactMatches.size)) { it.id }
-        val matchedByIndex =
-            BooleanArray(prepared.size) { idx -> exactMatchIds.contains(prepared[idx].setting.id) }
-        return appendFuzzyMatches(
-            preparedCatalog = prepared,
-            matchedByIndex = matchedByIndex,
-            exactMatches = exactMatches,
+    ): List<AppSettingResult> =
+        searchPrepared(
+            preparedCatalog = prepareCatalog(fullList),
             queryContext = queryContext,
             recentSettingScores = recentSettingScores,
             settingOpenCounts = settingOpenCounts,
             secondaryRankingSignal = secondaryRankingSignal,
             resultLimit = resultLimit,
+            enableFuzzyMatching = enableFuzzyMatching,
             isLowRamDevice = isLowRamDevice,
-            isVisible = { true },
         )
-    }
 
     fun searchPrepared(
         preparedCatalog: List<PreparedAppSettingData>,

@@ -204,7 +204,6 @@ class NotesRemindersBookmarksSearchOptimizationParityTest {
                     bookmark = bm,
                     name = SearchTextNormalizer.prepareForSearch(bm.name),
                     host = SearchTextNormalizer.prepareForSearch(BookmarkUrls.displayHost(bm.url)),
-                    sortName = bm.name.lowercase(locale),
                 )
             }
 
@@ -226,7 +225,7 @@ class NotesRemindersBookmarksSearchOptimizationParityTest {
                     if (SearchRankingUtils.isOtherMatch(priority)) null else entry to priority
                 }.sortedWith(
                     compareBy<Pair<BookmarkRepository.BookmarkSearchEntry, Int>> { it.second }
-                        .thenBy { it.first.sortName },
+                        .thenBy { it.first.bookmark.name.lowercase(locale) },
                 ).take(limit)
                 .map { it.first.bookmark }
         }
@@ -236,29 +235,16 @@ class NotesRemindersBookmarksSearchOptimizationParityTest {
             val queryContext = SearchQueryContext.fromRawQuery(query)
             for (limit in listOf(1, 2, 4, 25)) {
                 val expected = referenceSearch(query, limit)
-                val fastActual =
+                val actual =
                     BookmarkRepository.searchEntries(
                         entries = entries,
                         queryContext = queryContext,
                         resultLimit = limit,
-                        isPreSortedByName = true,
-                    )
-                val fallbackActual =
-                    BookmarkRepository.searchEntries(
-                        entries = entries,
-                        queryContext = queryContext,
-                        resultLimit = limit,
-                        isPreSortedByName = false,
                     )
                 assertEquals(
-                    "bookmarks fast parity query=$query limit=$limit",
+                    "bookmarks parity query=$query limit=$limit",
                     expected.map { it.bookmarkId },
-                    fastActual.map { it.bookmarkId },
-                )
-                assertEquals(
-                    "bookmarks fallback parity query=$query limit=$limit",
-                    expected.map { it.bookmarkId },
-                    fallbackActual.map { it.bookmarkId },
+                    actual.map { it.bookmarkId },
                 )
             }
         }
@@ -307,7 +293,6 @@ class NotesRemindersBookmarksSearchOptimizationParityTest {
                     bookmark = bm,
                     name = SearchTextNormalizer.prepareForSearch(bm.name),
                     host = SearchTextNormalizer.prepareForSearch(BookmarkUrls.displayHost(bm.url)),
-                    sortName = bm.name.lowercase(Locale.getDefault()),
                 )
             }
         var cancelledBookmarks = false
@@ -316,7 +301,6 @@ class NotesRemindersBookmarksSearchOptimizationParityTest {
                 entries = bookmarks,
                 queryContext = SearchQueryContext.fromRawQuery("site"),
                 resultLimit = 25,
-                isPreSortedByName = true,
                 ensureActive = { throw CancellationException("cancelled") },
             )
         } catch (_: CancellationException) {

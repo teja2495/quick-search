@@ -85,23 +85,8 @@ class BookmarkRepository(context: Context) {
     }
 
     /**
-     * Bookmarks whose name or host matches [query], best match first, at most [resultLimit]. Names
+     * Bookmarks whose name or host matches [queryContext], best match first, at most [resultLimit]. Names
      * and hosts are normalized once per bookmark list rather than on every keystroke.
-     */
-    fun search(
-        query: String,
-        resultLimit: Int = Int.MAX_VALUE,
-        ensureActive: () -> Unit = {},
-    ): List<BookmarkInfo> =
-        search(
-            queryContext = SearchQueryContext.fromRawQuery(query),
-            resultLimit = resultLimit,
-            ensureActive = ensureActive,
-        )
-
-    /**
-     * Variant of [search] reusing an already-prepared [SearchQueryContext] from the unified search
-     * pipeline so the query isn't normalized and tokenized again per section.
      */
     fun search(
         queryContext: SearchQueryContext,
@@ -109,12 +94,10 @@ class BookmarkRepository(context: Context) {
         ensureActive: () -> Unit = {},
     ): List<BookmarkInfo> {
         if (queryContext.normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
-        val index = indexOf(ensureLoaded())
         return searchEntries(
-            entries = index.searchEntries,
+            entries = indexOf(ensureLoaded()).searchEntries,
             queryContext = queryContext,
             resultLimit = resultLimit,
-            isPreSortedByName = index.isPreSortedByName && index.sortLocale == Locale.getDefault(),
             ensureActive = ensureActive,
         )
     }
@@ -359,7 +342,7 @@ class BookmarkRepository(context: Context) {
 
     private fun indexOf(bookmarks: List<BookmarkInfo>): BookmarkIndex =
         bookmarkIndex?.takeIf { it.source === bookmarks }
-            ?: BookmarkIndex(bookmarks, publishedSortLocale).also { bookmarkIndex = it }
+            ?: BookmarkIndex(bookmarks).also { bookmarkIndex = it }
 
     private fun ensureLoaded(): List<BookmarkInfo> {
         if (isLoaded) return bookmarksState.value
@@ -377,14 +360,8 @@ class BookmarkRepository(context: Context) {
     }
 
     private fun publish(bookmarks: List<BookmarkInfo>) {
-        val locale = Locale.getDefault()
-        val sorted =
-            bookmarks
-                .map { bookmark -> bookmark to bookmark.name.lowercase(locale) }
-                .sortedWith(compareBy({ it.second }, { it.first.bookmarkId }))
-                .map { it.first }
-        publishedSortLocale = locale
-        bookmarksState.value = sorted
+        bookmarksState.value =
+            bookmarks.sortedWith(compareBy({ it.name.lowercase(Locale.getDefault()) }, { it.bookmarkId }))
     }
 
     private fun <T> onDatabaseThread(block: () -> T): T =
@@ -403,23 +380,19 @@ class BookmarkRepository(context: Context) {
         val bookmark: BookmarkInfo,
         val name: PreparedSearchText,
         val host: PreparedSearchText,
-        val sortName: String,
     )
 
     /** Lookups derived from one published bookmark list, built on first use. */
     private class BookmarkIndex(
         val source: List<BookmarkInfo>,
-        val sortLocale: Locale,
     ) {
         val byId: Map<Long, BookmarkInfo> by lazy { source.associateBy { it.bookmarkId } }
-        val isPreSortedByName: Boolean = true
         val searchEntries: List<BookmarkSearchEntry> by lazy {
             source.map { bookmark ->
                 BookmarkSearchEntry(
                     bookmark = bookmark,
                     name = SearchTextNormalizer.prepareForSearch(bookmark.name),
                     host = SearchTextNormalizer.prepareForSearch(BookmarkUrls.displayHost(bookmark.url)),
-                    sortName = bookmark.name.lowercase(sortLocale),
                 )
             }
         }
@@ -439,86 +412,26 @@ class BookmarkRepository(context: Context) {
 
         @Volatile private var isLoaded = false
 
-        @Volatile private var publishedSortLocale: Locale = Locale.getDefault()
-
         @Volatile private var bookmarkIndex: BookmarkIndex? = null
 
+        /** [entries] are in published (name) order, so each match type keeps alphabetical order. */
         internal fun searchEntries(
             entries: List<BookmarkSearchEntry>,
             queryContext: SearchQueryContext,
             resultLimit: Int,
-            isPreSortedByName: Boolean,
             ensureActive: () -> Unit = {},
         ): List<BookmarkInfo> {
             val normalizedQuery = queryContext.normalizedQuery
-            if (normalizedQuery.isBlank() || resultLimit <= 0 || entries.isEmpty()) return emptyList()
+            if (normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
             val tokens = queryContext.tokens
             val compactQuery = queryContext.compactQuery
-
-            if (isPreSortedByName) {
-                val bucketCap = minOf(resultLimit, 16)
-                val startsWith = ArrayList<BookmarkInfo>(bucketCap)
-                val wordStartsWith = ArrayList<BookmarkInfo>(bucketCap)
-                val contains = ArrayList<BookmarkInfo>(bucketCap)
-
-                for (i in entries.indices) {
-                    if ((i and 31) == 0) ensureActive()
-                    val entry = entries[i]
+            return SearchRankingUtils.takeBestMatchesInOrder(
+                items = entries,
+                limit = resultLimit,
+                ensureActive = ensureActive,
+                priorityOf = { entry ->
                     val namePriority =
                         SearchRankingUtils.calculateMatchPriority(entry.name, normalizedQuery, tokens, compactQuery)
-                    val priority =
-                        if (namePriority == SearchRankingUtils.PRIORITY_STARTS_WITH) {
-                            namePriority
-                        } else {
-                            minOf(
-                                namePriority,
-                                SearchRankingUtils.calculateMatchPriority(entry.host, normalizedQuery, tokens, compactQuery),
-                            )
-                        }
-                    when (priority) {
-                        SearchRankingUtils.PRIORITY_STARTS_WITH -> {
-                            startsWith.add(entry.bookmark)
-                            if (startsWith.size >= resultLimit) break
-                        }
-                        SearchRankingUtils.PRIORITY_WORD_STARTS_WITH -> {
-                            if (startsWith.size + wordStartsWith.size < resultLimit) {
-                                wordStartsWith.add(entry.bookmark)
-                            }
-                        }
-                        SearchRankingUtils.PRIORITY_CONTAINS -> {
-                            if (startsWith.size + wordStartsWith.size + contains.size < resultLimit) {
-                                contains.add(entry.bookmark)
-                            }
-                        }
-                    }
-                }
-
-                val total = minOf(resultLimit, startsWith.size + wordStartsWith.size + contains.size)
-                if (total == 0) return emptyList()
-                val result = ArrayList<BookmarkInfo>(total)
-                for (i in 0 until minOf(startsWith.size, total)) {
-                    result.add(startsWith[i])
-                }
-                val remAfterStarts = total - result.size
-                for (i in 0 until minOf(wordStartsWith.size, remAfterStarts)) {
-                    result.add(wordStartsWith[i])
-                }
-                val remAfterWord = total - result.size
-                for (i in 0 until minOf(contains.size, remAfterWord)) {
-                    result.add(contains[i])
-                }
-                return result
-            }
-
-            // Fallback when system locale changed since the catalog was published.
-            val currentLocale = Locale.getDefault()
-            val matches = ArrayList<Pair<BookmarkSearchEntry, Int>>()
-            for (i in entries.indices) {
-                if ((i and 31) == 0) ensureActive()
-                val entry = entries[i]
-                val namePriority =
-                    SearchRankingUtils.calculateMatchPriority(entry.name, normalizedQuery, tokens, compactQuery)
-                val priority =
                     if (namePriority == SearchRankingUtils.PRIORITY_STARTS_WITH) {
                         namePriority
                     } else {
@@ -527,21 +440,9 @@ class BookmarkRepository(context: Context) {
                             SearchRankingUtils.calculateMatchPriority(entry.host, normalizedQuery, tokens, compactQuery),
                         )
                     }
-                if (!SearchRankingUtils.isOtherMatch(priority)) {
-                    matches.add(entry to priority)
-                }
-            }
-            if (matches.isEmpty()) return emptyList()
-            matches.sortWith(
-                compareBy<Pair<BookmarkSearchEntry, Int>> { it.second }
-                    .thenBy { it.first.bookmark.name.lowercase(currentLocale) },
+                },
+                resultOf = { it.bookmark },
             )
-            val takeCount = minOf(resultLimit, matches.size)
-            val result = ArrayList<BookmarkInfo>(takeCount)
-            for (i in 0 until takeCount) {
-                result.add(matches[i].first.bookmark)
-            }
-            return result
         }
 
         private val databaseExecutor =

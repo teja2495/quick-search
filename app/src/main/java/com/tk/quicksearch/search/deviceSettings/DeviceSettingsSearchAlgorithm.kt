@@ -4,12 +4,9 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.fuzzy.FuzzySearchPerformanceLogger
 import com.tk.quicksearch.search.fuzzy.FuzzySearchPolicyResolver
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
-import com.tk.quicksearch.search.utils.CachedSearchMatcher
-import com.tk.quicksearch.search.utils.DefaultSearchMatcher
 import com.tk.quicksearch.search.utils.FuzzyMatcher
 import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
-import com.tk.quicksearch.search.utils.SearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache
 import com.tk.quicksearch.search.utils.SearchTokenCoveragePolicy
@@ -20,41 +17,7 @@ object DeviceSettingsSearchAlgorithm {
     fun prepareCatalog(fullList: List<DeviceSetting>): List<PreparedDeviceSettingData> =
         fullList.map(::PreparedDeviceSettingData)
 
-    fun search(
-        fullList: List<DeviceSetting>,
-        query: String,
-        excludedIds: Set<String>,
-        matchingNicknameIds: Set<String>,
-        nicknameCache: Map<String, String?>,
-        recentSettingScores: Map<String, Int> = emptyMap(),
-        settingOpenCounts: Map<String, Int> = emptyMap(),
-        secondaryRankingSignal: SecondaryRankingSignal = SecondaryRankingSignal.DEFAULT,
-        resultLimit: Int = 25,
-        enableFuzzyMatching: Boolean = false,
-        isLowRamDevice: Boolean = false,
-        matcher: SearchMatcher = DefaultSearchMatcher,
-        textCache: SearchTextCache = SearchTextCache(),
-    ): List<DeviceSetting> {
-        if (fullList.isEmpty()) return emptyList()
-        val trimmed = query.trim()
-        if (trimmed.length < 2) return emptyList()
-        return search(
-            fullList = fullList,
-            queryContext = SearchQueryContext.fromRawQuery(trimmed),
-            excludedIds = excludedIds,
-            matchingNicknameIds = matchingNicknameIds,
-            nicknameCache = nicknameCache,
-            recentSettingScores = recentSettingScores,
-            settingOpenCounts = settingOpenCounts,
-            secondaryRankingSignal = secondaryRankingSignal,
-            resultLimit = resultLimit,
-            enableFuzzyMatching = enableFuzzyMatching,
-            isLowRamDevice = isLowRamDevice,
-            matcher = matcher,
-            textCache = textCache,
-        )
-    }
-
+    /** Prepares [fullList] and searches it; callers that search repeatedly should cache [prepareCatalog]. */
     fun search(
         fullList: List<DeviceSetting>,
         queryContext: SearchQueryContext,
@@ -67,81 +30,20 @@ object DeviceSettingsSearchAlgorithm {
         resultLimit: Int = 25,
         enableFuzzyMatching: Boolean = false,
         isLowRamDevice: Boolean = false,
-        matcher: SearchMatcher = DefaultSearchMatcher,
-        textCache: SearchTextCache = SearchTextCache(),
-    ): List<DeviceSetting> {
-        if (fullList.isEmpty()) return emptyList()
-        if (queryContext.normalizedQuery.isBlank()) return emptyList()
-
-        if (matcher === DefaultSearchMatcher || matcher is CachedSearchMatcher) {
-            return searchPrepared(
-                preparedCatalog = prepareCatalog(fullList),
-                queryContext = queryContext,
-                excludedIds = excludedIds,
-                matchingNicknameIds = matchingNicknameIds,
-                nicknameCache = nicknameCache,
-                recentSettingScores = recentSettingScores,
-                settingOpenCounts = settingOpenCounts,
-                secondaryRankingSignal = secondaryRankingSignal,
-                resultLimit = resultLimit,
-                enableFuzzyMatching = enableFuzzyMatching,
-                isLowRamDevice = isLowRamDevice,
-                textCache = textCache,
-            )
-        }
-
-        val settingsToSearch = fullList.filterNot { excludedIds.contains(it.id) }
-        val exactMatches =
-            settingsToSearch
-                .asSequence()
-                .mapNotNull { shortcut ->
-                    val matchResult =
-                        DeviceSettingsSearchPolicy.evaluateMatch(
-                            setting = shortcut,
-                            query = queryContext,
-                            matchingNicknameIds = matchingNicknameIds,
-                            nicknameCache = nicknameCache,
-                            matcher = matcher,
-                        )
-                    if (!matchResult.hasMatch) return@mapNotNull null
-
-                    val priority = DeviceSettingsSearchPolicy.rankingPriority(matchResult)
-                    shortcut to priority
-                }.sortedWith(
-                    RecentResultRankingUtils.matchThenRecencyThenAlphabeticalComparator(
-                        recencyScores = recentSettingScores,
-                        openCounts = settingOpenCounts,
-                        secondaryRankingSignal = secondaryRankingSignal,
-                        keySelector = { it.id },
-                        labelSelector = { it.title },
-                    ),
-                ).take(resultLimit)
-                .map { it.first }
-                .toList()
-
-        if (!enableFuzzyMatching || exactMatches.size >= resultLimit) return exactMatches
-        return appendFuzzyMatches(
-            preparedCatalog = prepareCatalog(settingsToSearch),
-            matchedByIndex =
-                BooleanArray(settingsToSearch.size).also { flags ->
-                    val exactMatchIds = exactMatches.mapTo(HashSet(exactMatches.size)) { it.id }
-                    for (i in settingsToSearch.indices) {
-                        if (exactMatchIds.contains(settingsToSearch[i].id)) flags[i] = true
-                    }
-                },
-            searchableCount = settingsToSearch.size,
-            excludedIds = emptySet(),
-            exactMatches = exactMatches,
+    ): List<DeviceSetting> =
+        searchPrepared(
+            preparedCatalog = prepareCatalog(fullList),
             queryContext = queryContext,
+            excludedIds = excludedIds,
+            matchingNicknameIds = matchingNicknameIds,
             nicknameCache = nicknameCache,
             recentSettingScores = recentSettingScores,
             settingOpenCounts = settingOpenCounts,
             secondaryRankingSignal = secondaryRankingSignal,
             resultLimit = resultLimit,
+            enableFuzzyMatching = enableFuzzyMatching,
             isLowRamDevice = isLowRamDevice,
-            textCache = textCache,
         )
-    }
 
     fun searchPrepared(
         preparedCatalog: List<PreparedDeviceSettingData>,
