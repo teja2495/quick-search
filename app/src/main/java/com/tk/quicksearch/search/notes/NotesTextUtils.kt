@@ -12,12 +12,9 @@ import com.tk.quicksearch.search.utils.SearchTextNormalizer
 
 internal object NotesTextUtils {
     private const val NOTE_LINK_ANNOTATION_TAG = "note_link"
-    private val multiWhitespaceRegex = Regex("""\s+""")
 
     fun toSearchablePlainText(text: String): String =
-        text
-            .replace(multiWhitespaceRegex, " ")
-            .trim()
+        toSearchablePlainTextSlice(text, 0, text.length)
 
     /**
      * First [maxLines] lines of [text], preserving line breaks. Normalizes `\r\n` and lone `\r` to `\n`.
@@ -27,10 +24,34 @@ internal object NotesTextUtils {
         maxLines: Int = 3,
     ): String {
         if (text.isEmpty() || maxLines <= 0) return ""
-        val normalized = text.replace("\r\n", "\n").replace('\r', '\n')
-        val lines = normalized.split('\n')
-        if (lines.size <= maxLines) return normalized.trimEnd()
-        return lines.take(maxLines).joinToString("\n")
+        val length = text.length
+        var linesCompleted = 0
+        var hasCr = false
+        var i = 0
+        while (i < length) {
+            val ch = text[i]
+            if (ch == '\r' || ch == '\n') {
+                if (ch == '\r') hasCr = true
+                linesCompleted++
+                if (linesCompleted == maxLines) {
+                    return if (!hasCr) {
+                        text.substring(0, i)
+                    } else {
+                        normalizeLineBreaks(text, 0, i)
+                    }
+                }
+                if (ch == '\r' && i + 1 < length && text[i + 1] == '\n') {
+                    i += 2
+                    continue
+                }
+            }
+            i++
+        }
+        return if (!hasCr) {
+            text.trimEnd()
+        } else {
+            normalizeLineBreaks(text, 0, length).trimEnd()
+        }
     }
 
     /** Returns the matching line with up to [contextLines] lines on either side. */
@@ -42,27 +63,155 @@ internal object NotesTextUtils {
         if (text.isEmpty() || query.isBlank() || contextLines < 0) return null
         val normalizedQuery = normalize(query)
         if (normalizedQuery.isEmpty()) return null
-        val normalizedBody = normalize(toSearchablePlainText(text))
-        if (!normalizedBody.contains(normalizedQuery)) return null
 
-        val normalizedText = text.replace("\r\n", "\n").replace('\r', '\n')
-        val lines = normalizedText.split('\n')
-        var matchedLine =
-            lines.indexOfFirst { line ->
-                normalize(toSearchablePlainText(line)).contains(normalizedQuery)
+        val length = text.length
+        var lineStarts = IntArray(16)
+        var lineEnds = IntArray(16)
+        var lineCount = 0
+
+        fun addLine(start: Int, end: Int) {
+            if (lineCount == lineStarts.size) {
+                lineStarts = lineStarts.copyOf(lineStarts.size * 2)
+                lineEnds = lineEnds.copyOf(lineEnds.size * 2)
             }
-        if (matchedLine < 0) {
-            val firstToken = normalizedQuery.substringBefore(' ')
-            matchedLine =
-                lines.indexOfFirst { line ->
-                    normalize(toSearchablePlainText(line)).contains(firstToken)
-                }
+            lineStarts[lineCount] = start
+            lineEnds[lineCount] = end
+            lineCount++
         }
-        if (matchedLine < 0) matchedLine = 0
+
+        // Advance line-by-line so an early match avoids scanning or normalizing the rest of the note.
+        var cursor = 0
+        var hasMoreLines = true
+        fun readNextLine(): Boolean {
+            if (!hasMoreLines) return false
+            val lineStart = cursor
+            var i = cursor
+            while (i < length) {
+                val ch = text[i]
+                if (ch == '\n') {
+                    addLine(lineStart, i)
+                    cursor = i + 1
+                    return true
+                }
+                if (ch == '\r') {
+                    addLine(lineStart, i)
+                    cursor = if (i + 1 < length && text[i + 1] == '\n') i + 2 else i + 1
+                    return true
+                }
+                i++
+            }
+            addLine(lineStart, length)
+            cursor = length
+            hasMoreLines = false
+            return true
+        }
+
+        var matchedLine = -1
+        while (readNextLine()) {
+            val idx = lineCount - 1
+            val linePlain = toSearchablePlainTextSlice(text, lineStarts[idx], lineEnds[idx])
+            if (linePlain.isNotEmpty() && normalize(linePlain).contains(normalizedQuery)) {
+                matchedLine = idx
+                break
+            }
+        }
+
+        if (matchedLine >= 0) {
+            // Read only the trailing context lines needed for the snippet.
+            repeat(contextLines) { readNextLine() }
+        } else {
+            // A space-free query cannot span a line break (breaks collapse to a single space).
+            if (!normalizedQuery.contains(' ')) return null
+            if (!normalize(toSearchablePlainText(text)).contains(normalizedQuery)) return null
+
+            val firstToken = normalizedQuery.substringBefore(' ')
+            matchedLine = 0
+            for (idx in 0 until lineCount) {
+                val linePlain = toSearchablePlainTextSlice(text, lineStarts[idx], lineEnds[idx])
+                if (linePlain.isNotEmpty() && normalize(linePlain).contains(firstToken)) {
+                    matchedLine = idx
+                    break
+                }
+            }
+        }
 
         val start = (matchedLine - contextLines).coerceAtLeast(0)
-        val endExclusive = (matchedLine + contextLines + 1).coerceAtMost(lines.size)
-        return lines.subList(start, endExclusive).joinToString("\n").trimEnd()
+        val endExclusive = (matchedLine + contextLines + 1).coerceAtMost(lineCount)
+        val builder = StringBuilder()
+        for (idx in start until endExclusive) {
+            if (idx > start) builder.append('\n')
+            builder.append(text, lineStarts[idx], lineEnds[idx])
+        }
+        return builder.toString().trimEnd()
+    }
+
+    private fun isRegexWhitespace(ch: Char): Boolean =
+        ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\u000B' || ch == '\u000C'
+
+    private fun toSearchablePlainTextSlice(
+        text: String,
+        rangeStart: Int,
+        rangeEnd: Int,
+    ): String {
+        var start = rangeStart
+        var end = rangeEnd
+        while (start < end && text[start].isWhitespace()) start++
+        while (end > start && text[end - 1].isWhitespace()) end--
+        if (start >= end) return ""
+
+        var needsCollapse = false
+        var prevSpace = false
+        for (i in start until end) {
+            val ch = text[i]
+            if (isRegexWhitespace(ch)) {
+                if (ch != ' ' || prevSpace) {
+                    needsCollapse = true
+                    break
+                }
+                prevSpace = true
+            } else {
+                prevSpace = false
+            }
+        }
+        if (!needsCollapse) {
+            return if (start == 0 && end == text.length) text else text.substring(start, end)
+        }
+
+        val builder = StringBuilder(end - start)
+        var inWs = false
+        for (i in start until end) {
+            val ch = text[i]
+            if (isRegexWhitespace(ch)) {
+                if (!inWs) {
+                    builder.append(' ')
+                    inWs = true
+                }
+            } else {
+                builder.append(ch)
+                inWs = false
+            }
+        }
+        return builder.toString()
+    }
+
+    private fun normalizeLineBreaks(
+        text: String,
+        start: Int,
+        end: Int,
+    ): String {
+        val builder = StringBuilder(end - start)
+        var i = start
+        while (i < end) {
+            val ch = text[i]
+            if (ch == '\r') {
+                builder.append('\n')
+                if (i + 1 < end && text[i + 1] == '\n') i++
+            } else {
+                builder.append(ch)
+            }
+            i++
+        }
+        return builder.toString()
     }
 
     fun normalize(value: String): String = SearchTextNormalizer.normalizeForSearch(value.trim())

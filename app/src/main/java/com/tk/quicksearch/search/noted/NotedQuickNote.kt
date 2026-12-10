@@ -28,9 +28,8 @@ internal object NotedQuickNoteMirror {
  * Drops Quick Search's Quick Note from note results while Noted Integration is on, since Noted's own
  * quick note is used instead. The note itself is kept, and still opens from swipe navigation and widgets.
  */
-internal fun List<NoteInfo>.withoutQuickNoteWhileNoted(notesRepository: NotesRepository): List<NoteInfo> =
-    if (NotedIntegration.isEnabled(notesRepository.appContext)) {
-        filterNot { notesRepository.isQuickNote(it.noteId) }
-    } else {
-        this
-    }
+internal fun List<NoteInfo>.withoutQuickNoteWhileNoted(notesRepository: NotesRepository): List<NoteInfo> {
+    if (isEmpty() || !NotedIntegration.isEnabled(notesRepository.appContext)) return this
+    val quickNoteId = notesRepository.getQuickNoteId()
+    return if (quickNoteId > 0L) filterNot { it.noteId == quickNoteId } else this
+}

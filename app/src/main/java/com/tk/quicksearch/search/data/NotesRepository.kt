@@ -56,6 +56,16 @@ class NotesRepository(
         return notesStore.getByIds(noteIds)
     }
 
+    /**
+     * Loads notes from Room, ensures the Quick Note exists, and builds the normalized title index
+     * ahead of the first keystroke. Safe to call from a background thread.
+     */
+    fun prewarmSearchIndex() {
+        ensureQuickNoteExists()
+        notesPreferences.getPinnedNoteIds()
+        indexedNotesFor(notesStore.getAll())
+    }
+
     fun searchNotes(
         query: String,
         recentNoteScores: Map<Long, Int> = emptyMap(),
@@ -63,57 +73,30 @@ class NotesRepository(
         secondaryRankingSignal: SecondaryRankingSignal = SecondaryRankingSignal.DEFAULT,
         includeContent: Boolean = false,
         resultLimit: Int = Int.MAX_VALUE,
+        normalizedQuery: String? = null,
+        ensureActive: () -> Unit = {},
     ): List<NoteInfo> {
         val quickNoteId = ensureQuickNoteExists().noteId
-        val normalizedQuery = NotesTextUtils.normalize(query)
-        if (normalizedQuery.isBlank()) return getAllNotes()
+        val resolvedNormalizedQuery = normalizedQuery ?: NotesTextUtils.normalize(query)
+        if (resolvedNormalizedQuery.isBlank()) return getAllNotes()
+        if (resultLimit <= 0) return emptyList()
 
         val pinnedIds = notesPreferences.getPinnedNoteIds()
         val triggerMatchingIds = triggerPreferences.findNotesWithMatchingTrigger(query)
         val indexedNotes = indexedNotesFor(notesStore.getAll())
-        val matches = ArrayList<Pair<IndexedNote, Int>>(minOf(indexedNotes.size, resultLimit))
-        for (entry in indexedNotes) {
-            val note = entry.note
-            val normalizedTitle = entry.normalizedTitle
-            val titleStartsWith = normalizedTitle.startsWith(normalizedQuery)
-            val titleContains = titleStartsWith || normalizedTitle.contains(normalizedQuery)
-            val triggerMatches = triggerMatchingIds.contains(note.noteId)
-            // The body only decides the score when neither the trigger nor the title matched.
-            val bodyContains =
-                includeContent &&
-                    !titleContains &&
-                    !triggerMatches &&
-                    NotesTextUtils.normalize(
-                        NotesTextUtils.toSearchablePlainText(note.markdownContent),
-                    ).contains(normalizedQuery)
-            if (!titleContains && !bodyContains && !triggerMatches) {
-                continue
-            }
-            val score =
-                when {
-                    triggerMatches -> 500
-                    titleStartsWith -> 400
-                    titleContains -> 300
-                    bodyContains -> 200
-                    else -> 0
-                } +
-                    if (note.noteId == quickNoteId) 50 else 0 +
-                    if (pinnedIds.contains(note.noteId)) 20 else 0
-            matches.add(entry to score)
-        }
-        if (matches.isEmpty()) return emptyList()
-        matches.sortWith(
-            compareByDescending<Pair<IndexedNote, Int>> { it.second }
-                .thenByDescending {
-                    when (secondaryRankingSignal) {
-                        SecondaryRankingSignal.RECENCY -> recentNoteScores[it.first.note.noteId] ?: 0
-                        SecondaryRankingSignal.MOST_OPENED -> noteOpenCounts[it.first.note.noteId] ?: 0
-                        SecondaryRankingSignal.NONE -> 0
-                    }
-                }.thenBy { it.first.lowercaseTitle },
+        return searchIndexedNotes(
+            indexedNotes = indexedNotes,
+            normalizedQuery = resolvedNormalizedQuery,
+            quickNoteId = quickNoteId,
+            pinnedIds = pinnedIds,
+            triggerMatchingIds = triggerMatchingIds,
+            recentNoteScores = recentNoteScores,
+            noteOpenCounts = noteOpenCounts,
+            secondaryRankingSignal = secondaryRankingSignal,
+            includeContent = includeContent,
+            resultLimit = resultLimit,
+            ensureActive = ensureActive,
         )
-        val takeCount = minOf(resultLimit, matches.size)
-        return List(takeCount) { matches[it].first.note }
     }
 
     fun createNote(
@@ -214,6 +197,8 @@ class NotesRepository(
 
     fun isQuickNote(noteId: Long): Boolean = noteId > 0L && notesPreferences.getQuickNoteId() == noteId
 
+    internal fun getQuickNoteId(): Long = notesPreferences.getQuickNoteId()
+
     private fun readNotes(): List<NoteInfo> {
         return notesStore.getAll().also { notes ->
             notes.maxOfOrNull(NoteInfo::noteId)?.let { notesPreferences.ensureNoteIdCounterAtLeast(it + 1L) }
@@ -273,26 +258,36 @@ class NotesRepository(
         return quickNote
     }
 
-    private class IndexedNote(
+    internal class IndexedNote(
         val note: NoteInfo,
         val normalizedTitle: String,
         val lowercaseTitle: String,
+    ) {
+        // Lazily computed only when alias content search actually inspects this note's body.
+        val normalizedBody: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
+            NotesTextUtils.normalize(NotesTextUtils.toSearchablePlainText(note.markdownContent))
+        }
+    }
+
+    private class ScoredNote(
+        val entry: IndexedNote,
+        val score: Int,
+        val secondaryScore: Int,
+    )
+
+    private class NotesSearchIndexCache(
+        val source: List<NoteInfo>,
+        val locale: Locale,
+        val indexed: List<IndexedNote>,
     )
 
     private fun indexedNotesFor(notes: List<NoteInfo>): List<IndexedNote> {
-        searchIndexCache?.let { (cachedSource, indexed) ->
-            if (cachedSource === notes) return indexed
-        }
         val locale = Locale.getDefault()
-        val indexed =
-            notes.map { note ->
-                IndexedNote(
-                    note = note,
-                    normalizedTitle = NotesTextUtils.normalize(note.title),
-                    lowercaseTitle = note.title.lowercase(locale),
-                )
-            }
-        searchIndexCache = notes to indexed
+        searchIndexCache?.let { cached ->
+            if (cached.source === notes && cached.locale == locale) return cached.indexed
+        }
+        val indexed = buildIndexedNotes(notes, locale)
+        searchIndexCache = NotesSearchIndexCache(source = notes, locale = locale, indexed = indexed)
         return indexed
     }
 
@@ -304,6 +299,101 @@ class NotesRepository(
         const val ALIAS_SEARCH_RESULT_LIMIT = 500
 
         @Volatile
-        private var searchIndexCache: Pair<List<NoteInfo>, List<IndexedNote>>? = null
+        private var searchIndexCache: NotesSearchIndexCache? = null
+
+        fun releaseSearchIndex() {
+            searchIndexCache = null
+        }
+
+        private val scoredNoteComparator =
+            Comparator<ScoredNote> { a, b ->
+                val scoreDiff = b.score.compareTo(a.score)
+                if (scoreDiff != 0) return@Comparator scoreDiff
+                val secondaryDiff = b.secondaryScore.compareTo(a.secondaryScore)
+                if (secondaryDiff != 0) return@Comparator secondaryDiff
+                a.entry.lowercaseTitle.compareTo(b.entry.lowercaseTitle)
+            }
+
+        internal fun buildIndexedNotes(
+            notes: List<NoteInfo>,
+            locale: Locale = Locale.getDefault(),
+        ): List<IndexedNote> =
+            notes.map { note ->
+                IndexedNote(
+                    note = note,
+                    normalizedTitle = NotesTextUtils.normalize(note.title),
+                    lowercaseTitle = note.title.lowercase(locale),
+                )
+            }
+
+        internal fun searchIndexedNotes(
+            indexedNotes: List<IndexedNote>,
+            normalizedQuery: String,
+            quickNoteId: Long,
+            pinnedIds: Set<Long>,
+            triggerMatchingIds: Set<Long>,
+            recentNoteScores: Map<Long, Int> = emptyMap(),
+            noteOpenCounts: Map<Long, Int> = emptyMap(),
+            secondaryRankingSignal: SecondaryRankingSignal = SecondaryRankingSignal.DEFAULT,
+            includeContent: Boolean = false,
+            resultLimit: Int = Int.MAX_VALUE,
+            ensureActive: () -> Unit = {},
+        ): List<NoteInfo> {
+            if (normalizedQuery.isBlank() || resultLimit <= 0 || indexedNotes.isEmpty()) {
+                return emptyList()
+            }
+            val secondaryLookup =
+                when (secondaryRankingSignal) {
+                    SecondaryRankingSignal.RECENCY -> recentNoteScores
+                    SecondaryRankingSignal.MOST_OPENED -> noteOpenCounts
+                    SecondaryRankingSignal.NONE -> emptyMap()
+                }
+            val matches = ArrayList<ScoredNote>(minOf(indexedNotes.size, resultLimit))
+            for (i in indexedNotes.indices) {
+                if ((i and 31) == 0) ensureActive()
+                val entry = indexedNotes[i]
+                val note = entry.note
+                val normalizedTitle = entry.normalizedTitle
+                val titleStartsWith = normalizedTitle.startsWith(normalizedQuery)
+                val titleContains = titleStartsWith || normalizedTitle.contains(normalizedQuery)
+                val triggerMatches = triggerMatchingIds.isNotEmpty() && triggerMatchingIds.contains(note.noteId)
+                // The body only decides the score when neither the trigger nor the title matched.
+                val bodyContains =
+                    includeContent &&
+                        !titleContains &&
+                        !triggerMatches &&
+                        entry.normalizedBody.contains(normalizedQuery)
+                if (!titleContains && !bodyContains && !triggerMatches) {
+                    continue
+                }
+                val baseScore =
+                    when {
+                        triggerMatches -> 500
+                        titleStartsWith -> 400
+                        titleContains -> 300
+                        bodyContains -> 200
+                        else -> 0
+                    }
+                val boost =
+                    when {
+                        note.noteId == quickNoteId -> 50
+                        pinnedIds.isNotEmpty() && pinnedIds.contains(note.noteId) -> 20
+                        else -> 0
+                    }
+                val secondaryScore =
+                    if (secondaryLookup.isEmpty()) 0 else secondaryLookup[note.noteId] ?: 0
+                matches.add(ScoredNote(entry = entry, score = baseScore + boost, secondaryScore = secondaryScore))
+            }
+            if (matches.isEmpty()) return emptyList()
+            if (matches.size > 1) {
+                matches.sortWith(scoredNoteComparator)
+            }
+            val takeCount = minOf(resultLimit, matches.size)
+            val result = ArrayList<NoteInfo>(takeCount)
+            for (i in 0 until takeCount) {
+                result.add(matches[i].entry.note)
+            }
+            return result
+        }
     }
 }

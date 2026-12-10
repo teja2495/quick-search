@@ -13,6 +13,7 @@ import com.tk.quicksearch.search.data.CalendarSearchRowsCache
 import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.FileNameIndex
 import com.tk.quicksearch.search.data.FileSearchRepository
+import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
@@ -81,6 +82,7 @@ object UiSurfaceMemoryManager {
             FileSearchRepository.releaseMemoryCaches()
             CalendarSearchRowsCache.release()
             ContactRepository.releaseMemoryCaches()
+            NotesRepository.releaseSearchIndex()
         }
     }
 }

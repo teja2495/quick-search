@@ -24,6 +24,7 @@ import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.data.ReminderRepository
+import com.tk.quicksearch.search.data.bookmarks.BookmarkRepository
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.deviceSettings.DeviceSettingsManagementHandler
 import com.tk.quicksearch.search.deviceSettings.DeviceSettingsRepository
@@ -262,6 +263,9 @@ internal class SearchHandlerContainer(
         )
     }
 
+    private val reminderRepository by lazy { ReminderRepository(appContext) }
+    private val bookmarkRepository by lazy { BookmarkRepository(appContext) }
+
     val unifiedSearchHandler by lazy {
         UnifiedSearchHandler(
             context = appContext,
@@ -275,6 +279,8 @@ internal class SearchHandlerContainer(
             appShortcutSearchHandler = appShortcutSearchHandler,
             fileSearchHandler = fileSearchHandler,
             searchOperations = searchOperations,
+            reminderRepository = reminderRepository,
+            bookmarkRepository = bookmarkRepository,
         )
     }
 
@@ -297,18 +303,50 @@ internal class SearchHandlerContainer(
     lateinit var contactActionHandler: ContactActionHandler
         private set
 
+    private fun shouldPrewarmSection(section: SearchSection): Boolean {
+        if (isLowRamDevice) return false
+        val enabledInResults = section !in sectionManager.disabledSections
+        val enabledInTopMatches =
+            userPreferences.isTopMatchesEnabled() &&
+                section !in userPreferences.getDisabledTopMatchesSections() &&
+                section in userPreferences.getTopMatchesSectionOrder()
+        return enabledInResults || enabledInTopMatches
+    }
+
+    /**
+     * Loads notes and builds the normalized note search index ahead of the first keystroke.
+     * Skipped on low-RAM devices, or when Notes is disabled in both regular search and Top Matches.
+     */
+    fun prewarmNoteSearch() {
+        if (!shouldPrewarmSection(SearchSection.NOTES)) return
+        notesRepository.prewarmSearchIndex()
+    }
+
+    /**
+     * Parses reminders and prepares their due-time search index ahead of the first keystroke.
+     * Skipped on low-RAM devices, or when Reminders is disabled in both regular search and Top Matches.
+     */
+    fun prewarmReminderSearch() {
+        if (!shouldPrewarmSection(SearchSection.REMINDERS)) return
+        reminderRepository.prewarmSearchIndex()
+    }
+
+    /**
+     * Loads bookmarks from Room and prepares their normalized search index ahead of the first
+     * keystroke. Skipped on low-RAM devices, or when Bookmarks is disabled in both regular search
+     * and Top Matches.
+     */
+    fun prewarmBookmarkSearch() {
+        if (!shouldPrewarmSection(SearchSection.BOOKMARKS)) return
+        bookmarkRepository.prewarmSearchIndex()
+    }
+
     /**
      * Loads the contacts search snapshot ahead of the first contact query. Skipped on low-RAM
      * devices, or when Contacts is disabled in both regular search and Top Matches. Call on IO.
      */
     fun prewarmContactSearch() {
-        if (isLowRamDevice) return
-        val enabledInResults = SearchSection.CONTACTS !in sectionManager.disabledSections
-        val enabledInTopMatches =
-            userPreferences.isTopMatchesEnabled() &&
-                SearchSection.CONTACTS !in userPreferences.getDisabledTopMatchesSections() &&
-                SearchSection.CONTACTS in userPreferences.getTopMatchesSectionOrder()
-        if (!enabledInResults && !enabledInTopMatches) return
+        if (!shouldPrewarmSection(SearchSection.CONTACTS)) return
         contactRepository.prewarmSearchSnapshot()
     }
 
@@ -317,13 +355,7 @@ internal class SearchHandlerContainer(
      * on low-RAM devices, or when Files is disabled in both regular search and Top Matches.
      */
     fun prewarmFileSearch() {
-        if (isLowRamDevice) return
-        val enabledInResults = SearchSection.FILES !in sectionManager.disabledSections
-        val enabledInTopMatches =
-            userPreferences.isTopMatchesEnabled() &&
-                SearchSection.FILES !in userPreferences.getDisabledTopMatchesSections() &&
-                SearchSection.FILES in userPreferences.getTopMatchesSectionOrder()
-        if (!enabledInResults && !enabledInTopMatches) return
+        if (!shouldPrewarmSection(SearchSection.FILES)) return
         fileRepository.prewarmSearchIndex()
     }
 
@@ -332,13 +364,7 @@ internal class SearchHandlerContainer(
      * Skipped on low-RAM devices, or when Calendar is disabled in both regular search and Top Matches.
      */
     fun prewarmCalendarSearch() {
-        if (isLowRamDevice) return
-        val enabledInResults = SearchSection.CALENDAR !in sectionManager.disabledSections
-        val enabledInTopMatches =
-            userPreferences.isTopMatchesEnabled() &&
-                SearchSection.CALENDAR !in userPreferences.getDisabledTopMatchesSections() &&
-                SearchSection.CALENDAR in userPreferences.getTopMatchesSectionOrder()
-        if (!enabledInResults && !enabledInTopMatches) return
+        if (!shouldPrewarmSection(SearchSection.CALENDAR)) return
         calendarRepository.prewarmSearchRows(
             includePastEvents = userPreferences.getIncludePastCalendarEvents(),
         )

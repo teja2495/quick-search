@@ -1,11 +1,25 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import android.content.SharedPreferences
+import java.util.concurrent.atomic.AtomicLong
 
 class NotesPreferences(
     context: Context,
 ) : BasePreferences(context) {
-    fun getPinnedNoteIds(): Set<Long> = getPinnedLongItems(BasePreferences.KEY_PINNED_NOTE_IDS)
+    init {
+        registerPinnedNotesListener(prefs)
+    }
+
+    fun getPinnedNoteIds(): Set<Long> {
+        val version = pinnedNoteIdsVersion.get()
+        cachedPinnedNoteIds?.let { (cachedVersion, ids) ->
+            if (cachedVersion == version) return ids
+        }
+        val parsed = getPinnedLongItems(BasePreferences.KEY_PINNED_NOTE_IDS)
+        cachedPinnedNoteIds = version to parsed
+        return parsed
+    }
 
     fun getPinnedNoteOrder(): List<Long> =
         getStringListPref(BasePreferences.KEY_PINNED_NOTE_ORDER).mapNotNull { it.toLongOrNull() }
@@ -16,14 +30,18 @@ class NotesPreferences(
         }
 
     fun pinNote(noteId: Long): Set<Long> =
-        pinLongItem(BasePreferences.KEY_PINNED_NOTE_IDS, noteId).also {
+        pinLongItem(BasePreferences.KEY_PINNED_NOTE_IDS, noteId).also { updated ->
+            val version = pinnedNoteIdsVersion.incrementAndGet()
+            cachedPinnedNoteIds = version to updated
             if (noteId !in getPinnedNoteOrder()) {
                 setPinnedNoteOrder(getPinnedNoteOrder() + noteId)
             }
         }
 
     fun unpinNote(noteId: Long): Set<Long> =
-        unpinLongItem(BasePreferences.KEY_PINNED_NOTE_IDS, noteId).also {
+        unpinLongItem(BasePreferences.KEY_PINNED_NOTE_IDS, noteId).also { updated ->
+            val version = pinnedNoteIdsVersion.incrementAndGet()
+            cachedPinnedNoteIds = version to updated
             setPinnedNoteOrder(getPinnedNoteOrder().filterNot { it == noteId })
         }
 
@@ -51,5 +69,31 @@ class NotesPreferences(
 
     fun setQuickNoteEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(BasePreferences.KEY_QUICK_NOTE_ENABLED, enabled).apply()
+    }
+
+    private companion object {
+        val pinnedNoteIdsVersion = AtomicLong()
+
+        @Volatile
+        var cachedPinnedNoteIds: Pair<Long, Set<Long>>? = null
+
+        val pinnedNotesListener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == null || key == BasePreferences.KEY_PINNED_NOTE_IDS) {
+                    pinnedNoteIdsVersion.incrementAndGet()
+                }
+            }
+
+        @Volatile
+        var listenerRegistered = false
+
+        fun registerPinnedNotesListener(prefs: SharedPreferences) {
+            if (listenerRegistered) return
+            synchronized(this) {
+                if (listenerRegistered) return
+                prefs.registerOnSharedPreferenceChangeListener(pinnedNotesListener)
+                listenerRegistered = true
+            }
+        }
     }
 }

@@ -121,12 +121,17 @@ class ReminderPreferences(
     fun setRequestedReminderPermissions() =
         setBooleanPref(BasePreferences.KEY_REMINDER_PERMISSIONS_REQUESTED, true)
 
-    private companion object {
-        const val KEY_HOME_SNOOZED_UNTIL = "home_snoozed_reminders"
-        const val KEY_HOME_HIDDEN_UNTIL = "home_hidden_reminders"
-        const val KEY_SHOW_TOMORROW_REMINDERS = "home_show_tomorrow_reminders"
-        const val KEY_USE_NOTED = "reminders_use_noted"
-        const val KEY_NOTED_HIDDEN_UNTIL = "home_hidden_noted_tasks"
-        const val KEY_PINNED_NOTED_ITEMS = "pinned_noted_items"
+    companion object {
+        internal fun isUseNotedEnabled(context: Context): Boolean =
+            context.applicationContext
+                .getSharedPreferences(BasePreferences.PREFS_NAME, Context.MODE_PRIVATE)
+                .getBoolean(KEY_USE_NOTED, false)
+
+        private const val KEY_HOME_SNOOZED_UNTIL = "home_snoozed_reminders"
+        private const val KEY_HOME_HIDDEN_UNTIL = "home_hidden_reminders"
+        private const val KEY_SHOW_TOMORROW_REMINDERS = "home_show_tomorrow_reminders"
+        private const val KEY_USE_NOTED = "reminders_use_noted"
+        private const val KEY_NOTED_HIDDEN_UNTIL = "home_hidden_noted_tasks"
+        private const val KEY_PINNED_NOTED_ITEMS = "pinned_noted_items"
     }
 }

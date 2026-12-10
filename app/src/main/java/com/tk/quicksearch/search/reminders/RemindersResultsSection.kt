@@ -10,7 +10,6 @@ import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
 import com.tk.quicksearch.reminders.ReminderRepeat
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
-import android.text.format.DateFormat
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +41,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.calendar.CalendarDateTimeFormatters
 import com.tk.quicksearch.search.calendar.calendarRelativeDateLabel
+import com.tk.quicksearch.search.calendar.rememberCalendarDateTimeFormatters
 import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.noted.NotedAppIcon
 import com.tk.quicksearch.search.noted.NotedLauncher
@@ -63,9 +64,8 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticConfirm
-import java.text.SimpleDateFormat
+import java.time.ZoneId
 import java.util.Date
-import java.util.Locale
 
 private const val ROW_MIN_HEIGHT_DP = 52
 
@@ -139,6 +139,7 @@ fun RemindersResultsSection(
                         ),
             ) {
                 val trailingSegments = segmentCount - displayReminders.size
+                val dateTimeFormatters = rememberCalendarDateTimeFormatters()
                 AnimatedResultRows(
                     items = displayReminders,
                     keyOf = { it.reminderId.toString() },
@@ -161,6 +162,7 @@ fun RemindersResultsSection(
                             onDelete = onDelete,
                             isPredicted = false,
                             showPinnedItemMenu = showPinnedItemMenu,
+                            dateTimeFormatters = dateTimeFormatters,
                         )
                         }
                         if (slot.dividerBelow) {
@@ -196,9 +198,11 @@ internal fun ReminderRow(
     onDelete: (ReminderInfo) -> Unit,
     isPredicted: Boolean,
     showPinnedItemMenu: Boolean = false,
+    dateTimeFormatters: CalendarDateTimeFormatters? = null,
 ) {
     val notedItem = reminder.notedItem
     val context = LocalContext.current
+    val resolvedFormatters = dateTimeFormatters ?: rememberCalendarDateTimeFormatters()
     var showMenu by remember { mutableStateOf(false) }
     val rowView = LocalView.current
     // A Noted task opens and completes in Noted; pinning and deleting are for Quick Search reminders.
@@ -242,7 +246,7 @@ internal fun ReminderRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = reminderScheduleLabel(reminder),
+                text = reminderScheduleLabel(reminder, resolvedFormatters),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -327,7 +331,23 @@ internal fun ReminderRow(
  */
 @Composable
 fun ReminderRelativeDateText(reminder: ReminderInfo) {
-    val isOverdue = reminder.isOverdue()
+    val timeZoneId = ZoneId.systemDefault().id
+    val overdueCutoffMillis =
+        remember(reminder.date, reminder.timeMinutes, timeZoneId) {
+            if (reminder.hasTime) {
+                reminder.dueMillis
+            } else {
+                reminder.date.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            }
+        }
+    val nowMillis = System.currentTimeMillis()
+    val isOverdue =
+        !reminder.isDone &&
+            if (reminder.hasTime) {
+                overdueCutoffMillis < nowMillis
+            } else {
+                nowMillis >= overdueCutoffMillis
+            }
     Row(
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
         verticalAlignment = Alignment.CenterVertically,
@@ -349,27 +369,32 @@ fun reminderOverdueColor(): Color = MaterialTheme.colorScheme.error.copy(alpha =
 
 /** Matches calendar events: "In 2 hours" for timed reminders, "Tomorrow" for time-less ones. */
 @Composable
-fun reminderRelativeDateLabel(reminder: ReminderInfo): String =
-    if (reminder.hasTime) {
-        calendarRelativeDateLabel(reminder.dueMillis, isAllDay = false)
-    } else {
-        calendarRelativeDateLabel(reminder.dayStartMillis)
-    }
+fun reminderRelativeDateLabel(reminder: ReminderInfo): String {
+    val timeZoneId = ZoneId.systemDefault().id
+    val targetMillis =
+        remember(reminder.date, reminder.timeMinutes, timeZoneId) {
+            if (reminder.hasTime) reminder.dueMillis else reminder.dayStartMillis
+        }
+    return calendarRelativeDateLabel(targetMillis, isAllDay = !reminder.hasTime)
+}
 
 /** "Fri, Sep 18 • 3:00 PM", or just the date for reminders without a time; "• Weekly" when it repeats. */
 @Composable
-fun reminderScheduleLabel(reminder: ReminderInfo): String {
+fun reminderScheduleLabel(
+    reminder: ReminderInfo,
+    formatters: CalendarDateTimeFormatters = rememberCalendarDateTimeFormatters(),
+): String {
     val context = LocalContext.current
-    val locale = Locale.getDefault()
-    val dateFormat = remember(locale) { SimpleDateFormat("EEE, MMM d", locale) }
-    val dateText = dateFormat.format(Date(reminder.dayStartMillis))
-    val schedule =
-        if (reminder.hasTime) {
-            "$dateText • ${DateFormat.getTimeFormat(context).format(Date(reminder.dueMillis))}"
-        } else {
-            dateText
-        }
-    return reminder.repeat?.let { "$schedule • ${ReminderRepeat.label(context.resources, it)}" } ?: schedule
+    return remember(reminder.date, reminder.timeMinutes, reminder.repeat, formatters) {
+        val dateText = formatters.dateFormat.format(Date(reminder.dayStartMillis))
+        val schedule =
+            if (reminder.hasTime) {
+                "$dateText • ${formatters.timeFormat.format(Date(reminder.dueMillis))}"
+            } else {
+                dateText
+            }
+        reminder.repeat?.let { "$schedule • ${ReminderRepeat.label(context.resources, it)}" } ?: schedule
+    }
 }
 
 /** Tick shown on done reminders, tinted like the row's secondary text. */

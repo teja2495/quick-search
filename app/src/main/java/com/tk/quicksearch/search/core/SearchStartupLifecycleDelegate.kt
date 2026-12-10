@@ -452,7 +452,11 @@ internal class SearchStartupLifecycleDelegate(
                 }
                 StartupTrace.mark("QS.Home.PinnedSettingsAvailable")
                 StartupTrace.mark("QS.Home.EnabledSectionsAvailable")
-                // After Home content is ready, so the first contact/file/calendar query skips the full load.
+                // After Home content is ready, warm local min-length-1 indexes first so keystroke #1
+                // skips DB/JSON loads, then warm the provider-backed min-length-2 sections.
+                handlersProvider().prewarmNoteSearch()
+                handlersProvider().prewarmReminderSearch()
+                handlersProvider().prewarmBookmarkSearch()
                 handlersProvider().prewarmContactSearch()
                 handlersProvider().prewarmFileSearch()
                 handlersProvider().prewarmCalendarSearch()

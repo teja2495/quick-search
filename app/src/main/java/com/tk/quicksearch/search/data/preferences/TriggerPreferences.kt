@@ -232,76 +232,86 @@ class TriggerPreferences(
         writeTrigger("${BasePreferences.KEY_TRIGGER_NOTE_PREFIX}$noteId", trigger)
 
     fun findContactsWithMatchingTrigger(query: String): Set<Long> =
-        findMatchingTriggerIds(
-            query = query,
-            prefix = BasePreferences.KEY_TRIGGER_CONTACT_PREFIX,
-            excludedPrefix = BasePreferences.KEY_TRIGGER_CONTACT_ACTION_PREFIX,
-            parseId = String::toLongOrNull,
-        ) + findMatchingTriggerIds(
-            query = query,
-            prefix = BasePreferences.KEY_TRIGGER_CONTACT_ACTION_PREFIX,
-            parseId = { id ->
-                val separatorIndex = id.indexOf(KEY_SEPARATOR)
-                if (separatorIndex <= 0) null else id.take(separatorIndex).toLongOrNull()
-            },
-        )
+        lookupTriggerWord(query, triggerWordIndex().contactIdsByWord)
 
     fun findFilesWithMatchingTrigger(query: String): Set<String> =
-        findMatchingTriggerIds(
-            query = query,
-            prefix = BasePreferences.KEY_TRIGGER_FILE_PREFIX,
-            parseId = { it },
-        )
+        lookupTriggerWord(query, triggerWordIndex().fileUrisByWord)
 
     fun findSettingsWithMatchingTrigger(query: String): Set<String> =
-        findMatchingTriggerIds(
-            query = query,
-            prefix = BasePreferences.KEY_TRIGGER_SETTING_PREFIX,
-            parseId = { it },
-        )
+        lookupTriggerWord(query, triggerWordIndex().settingIdsByWord)
 
     fun findNotesWithMatchingTrigger(query: String): Set<Long> =
-        findMatchingTriggerIds(
-            query = query,
-            prefix = BasePreferences.KEY_TRIGGER_NOTE_PREFIX,
-            parseId = String::toLongOrNull,
-        )
+        lookupTriggerWord(query, triggerWordIndex().noteIdsByWord)
 
-    private fun <T : Any> findMatchingTriggerIds(
+    private fun <T> lookupTriggerWord(
         query: String,
-        prefix: String,
-        excludedPrefix: String? = null,
-        parseId: (String) -> T?,
+        byWord: Map<String, Set<T>>,
     ): Set<T> {
+        if (byWord.isEmpty()) return emptySet()
         val normalizedQuery = normalizeWord(query)
         if (normalizedQuery.isBlank()) return emptySet()
-
-        return triggerWordIndex().mapNotNullTo(LinkedHashSet()) { (key, normalizedWord) ->
-            if (normalizedWord != normalizedQuery) return@mapNotNullTo null
-            if (!key.startsWith(prefix)) return@mapNotNullTo null
-            if (excludedPrefix != null && key.startsWith(excludedPrefix)) return@mapNotNullTo null
-            parseId(key.removePrefix(prefix))
-        }
+        return byWord[normalizedQuery].orEmpty()
     }
 
     /**
-     * Every stored trigger word as (preference key, normalized word); a key with several
-     * comma-separated words has one entry per word. Searches look triggers up on each
-     * query; this avoids copying the whole customization store (nicknames and aliases included)
-     * and re-normalizing every word each time. Rebuilt after any trigger write.
+     * Trigger words grouped by category and normalized word so every search keystroke does an O(1)
+     * map lookup with zero allocations (and skips query normalization entirely when a category has
+     * no triggers). Rebuilt after any trigger write.
      */
-    private fun triggerWordIndex(): List<Pair<String, String>> {
+    private fun triggerWordIndex(): TriggerWordIndex {
         // Read the version before the data so a concurrent write always forces a rebuild later.
         val version = triggerIndexVersion.get()
         cachedTriggerWordIndex?.let { (cachedVersion, index) ->
             if (cachedVersion == version) return index
         }
-        val index =
-            customizationStore.snapshot().flatMap { (key, value) ->
-                if (!key.startsWith(KEY_TRIGGER_COMMON_PREFIX)) return@flatMap emptyList()
-                val trigger = readTriggerValue(value) ?: return@flatMap emptyList()
-                normalizeWords(trigger.word).map { key to it }
+        val contactIds = HashMap<String, MutableSet<Long>>()
+        val fileUris = HashMap<String, MutableSet<String>>()
+        val settingIds = HashMap<String, MutableSet<String>>()
+        val noteIds = HashMap<String, MutableSet<Long>>()
+
+        for ((key, value) in customizationStore.snapshot()) {
+            if (!key.startsWith(KEY_TRIGGER_COMMON_PREFIX)) continue
+            val trigger = readTriggerValue(value) ?: continue
+            val words = normalizeWords(trigger.word)
+            if (words.isEmpty()) continue
+            when {
+                key.startsWith(BasePreferences.KEY_TRIGGER_CONTACT_ACTION_PREFIX) -> {
+                    val raw = key.removePrefix(BasePreferences.KEY_TRIGGER_CONTACT_ACTION_PREFIX)
+                    val separatorIndex = raw.indexOf(KEY_SEPARATOR)
+                    val id = if (separatorIndex <= 0) null else raw.take(separatorIndex).toLongOrNull()
+                    if (id != null) {
+                        for (word in words) contactIds.getOrPut(word) { LinkedHashSet() }.add(id)
+                    }
+                }
+                key.startsWith(BasePreferences.KEY_TRIGGER_CONTACT_PREFIX) -> {
+                    val id = key.removePrefix(BasePreferences.KEY_TRIGGER_CONTACT_PREFIX).toLongOrNull()
+                    if (id != null) {
+                        for (word in words) contactIds.getOrPut(word) { LinkedHashSet() }.add(id)
+                    }
+                }
+                key.startsWith(BasePreferences.KEY_TRIGGER_FILE_PREFIX) -> {
+                    val uri = key.removePrefix(BasePreferences.KEY_TRIGGER_FILE_PREFIX)
+                    for (word in words) fileUris.getOrPut(word) { LinkedHashSet() }.add(uri)
+                }
+                key.startsWith(BasePreferences.KEY_TRIGGER_SETTING_PREFIX) -> {
+                    val id = key.removePrefix(BasePreferences.KEY_TRIGGER_SETTING_PREFIX)
+                    for (word in words) settingIds.getOrPut(word) { LinkedHashSet() }.add(id)
+                }
+                key.startsWith(BasePreferences.KEY_TRIGGER_NOTE_PREFIX) -> {
+                    val id = key.removePrefix(BasePreferences.KEY_TRIGGER_NOTE_PREFIX).toLongOrNull()
+                    if (id != null) {
+                        for (word in words) noteIds.getOrPut(word) { LinkedHashSet() }.add(id)
+                    }
+                }
             }
+        }
+        val index =
+            TriggerWordIndex(
+                contactIdsByWord = contactIds,
+                fileUrisByWord = fileUris,
+                settingIdsByWord = settingIds,
+                noteIdsByWord = noteIds,
+            )
         cachedTriggerWordIndex = version to index
         return index
     }
@@ -314,6 +324,13 @@ class TriggerPreferences(
 
     private class ParsedTrigger(val trigger: ResultTrigger?)
 
+    private class TriggerWordIndex(
+        val contactIdsByWord: Map<String, Set<Long>>,
+        val fileUrisByWord: Map<String, Set<String>>,
+        val settingIdsByWord: Map<String, Set<String>>,
+        val noteIdsByWord: Map<String, Set<Long>>,
+    )
+
     private companion object {
         const val MAX_PARSED_TRIGGERS = 512
         val parsedTriggers = ConcurrentHashMap<String, ParsedTrigger>()
@@ -322,7 +339,7 @@ class TriggerPreferences(
         val triggerIndexVersion = AtomicLong()
 
         @Volatile
-        var cachedTriggerWordIndex: Pair<Long, List<Pair<String, String>>>? = null
+        var cachedTriggerWordIndex: Pair<Long, TriggerWordIndex>? = null
 
         fun invalidateTriggerWordIndex() {
             triggerIndexVersion.incrementAndGet()

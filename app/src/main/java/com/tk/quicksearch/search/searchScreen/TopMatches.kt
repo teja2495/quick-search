@@ -446,7 +446,12 @@ internal fun buildTopMatches(
     }
     if (isTopMatchesSectionEnabled(SearchSection.REMINDERS)) {
         val reminderOrder = order(SearchSection.REMINDERS)
-        inputs.reminders.forEachIndexed { index, reminder ->
+        // Repository results are already ordered by (priority, dueMillis) with secondaryScore = 0L,
+        // so when candidates are fresh for the current query, items past `limit` can never place.
+        val reminderCount =
+            if (filterStaleCandidates) inputs.reminders.size else minOf(inputs.reminders.size, limit)
+        for (index in 0 until reminderCount) {
+            val reminder = inputs.reminders[index]
             matches += TopMatchItem.Reminder(
                 reminder = reminder,
                 priority = matcher.match(primaryText = reminder.title, query = queryContext),

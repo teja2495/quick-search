@@ -41,28 +41,46 @@ class ReminderRepository(context: Context) {
         return readReminders().filter { it.reminderId in ids } + NotedGlanceTasks.byReminderIds(appContext, ids)
     }
 
+    /**
+     * Parses reminders JSON and prepares their normalized titles and due-time ordering ahead of
+     * the first keystroke. Safe to call from a background thread.
+     */
+    fun prewarmSearchIndex() {
+        readIndexedReminders()
+    }
+
     fun searchReminders(
         query: String,
         includePastReminders: Boolean,
         resultLimit: Int = Int.MAX_VALUE,
+        ensureActive: () -> Unit = {},
+    ): List<ReminderInfo> =
+        searchReminders(
+            queryContext = SearchQueryContext.fromRawQuery(query),
+            includePastReminders = includePastReminders,
+            resultLimit = resultLimit,
+            ensureActive = ensureActive,
+        )
+
+    /**
+     * Variant of [searchReminders] reusing an already-prepared [SearchQueryContext] from the
+     * unified search pipeline so the query isn't normalized and tokenized again per section.
+     */
+    fun searchReminders(
+        queryContext: SearchQueryContext,
+        includePastReminders: Boolean,
+        resultLimit: Int = Int.MAX_VALUE,
+        ensureActive: () -> Unit = {},
     ): List<ReminderInfo> {
-        val queryContext = SearchQueryContext.fromRawQuery(query)
-        if (queryContext.normalizedQuery.isBlank()) return emptyList()
-        val today = LocalDate.now(ZoneId.systemDefault())
-        val indexed = readIndexedReminders()
-        val matches = ArrayList<Pair<ReminderInfo, Int>>(minOf(indexed.size, resultLimit))
-        for (entry in indexed) {
-            val reminder = entry.reminder
-            if (!includePastReminders && !isVisibleWhenPastHidden(reminder, today)) continue
-            val priority = SearchRankingUtils.calculateMatchPriority(entry.preparedTitle, queryContext)
-            if (!SearchRankingUtils.isOtherMatch(priority)) {
-                matches.add(reminder to priority)
-            }
-        }
-        if (matches.isEmpty()) return emptyList()
-        matches.sortWith(compareBy<Pair<ReminderInfo, Int>> { it.second }.thenBy { it.first.dueMillis })
-        val takeCount = minOf(resultLimit, matches.size)
-        return List(takeCount) { matches[it].first }
+        if (queryContext.normalizedQuery.isBlank() || resultLimit <= 0) return emptyList()
+        val today = if (includePastReminders) null else LocalDate.now(ZoneId.systemDefault())
+        return searchIndexedReminders(
+            indexed = readIndexedReminders(),
+            queryContext = queryContext,
+            minDate = today,
+            resultLimit = resultLimit,
+            ensureActive = ensureActive,
+        )
     }
 
     /**
@@ -93,11 +111,18 @@ class ReminderRepository(context: Context) {
 
     /** Undone reminders from today onward, soonest first; shown for the Reminders alias with no query. */
     fun getUpcomingReminders(limit: Int): List<ReminderInfo> {
+        if (limit <= 0) return emptyList()
         val today = LocalDate.now(ZoneId.systemDefault())
-        return readReminders()
-            .filter { !it.isDone && !it.date.isBefore(today) }
-            .sortedBy { it.dueMillis }
-            .take(limit)
+        val indexed = readIndexedReminders()
+        val result = ArrayList<ReminderInfo>(minOf(limit, indexed.size))
+        for (entry in indexed) {
+            val reminder = entry.reminder
+            if (!reminder.isDone && !reminder.date.isBefore(today)) {
+                result.add(reminder)
+                if (result.size >= limit) break
+            }
+        }
+        return result
     }
 
     /** [getUpcomingReminders] with Noted's upcoming tasks mixed in while "Noted Integration" is on. */
@@ -291,9 +316,6 @@ class ReminderRepository(context: Context) {
 
     fun getIncludePastReminders(): Boolean = preferences.getIncludePastReminders()
 
-    private fun isVisibleWhenPastHidden(reminder: ReminderInfo, today: LocalDate): Boolean =
-        !reminder.date.isBefore(today)
-
     private fun updateOne(
         reminderId: Long,
         transform: (ReminderInfo) -> ReminderInfo,
@@ -329,17 +351,14 @@ class ReminderRepository(context: Context) {
 
     private fun readIndexedReminders(): List<IndexedReminder> {
         val reminders = readReminders()
-        indexedCache?.let { (cachedReminders, indexed) ->
-            if (cachedReminders === reminders) return indexed
-        }
-        val indexed =
-            reminders.map { reminder ->
-                IndexedReminder(
-                    reminder = reminder,
-                    preparedTitle = SearchTextNormalizer.prepareForSearch(reminder.title),
-                )
+        val zoneId = ZoneId.systemDefault().id
+        indexedCache?.let { cached ->
+            if (cached.reminders === reminders && cached.zoneId == zoneId) {
+                return cached.indexedByDueMillis
             }
-        indexedCache = reminders to indexed
+        }
+        val indexed = buildIndexedReminders(reminders)
+        indexedCache = IndexedRemindersCache(reminders = reminders, zoneId = zoneId, indexedByDueMillis = indexed)
         return indexed
     }
 
@@ -353,14 +372,87 @@ class ReminderRepository(context: Context) {
         /** Most reminders a regular search returns; the collapsed card shows only the first. */
         const val SEARCH_RESULT_LIMIT = 25
 
-        private class IndexedReminder(
+        internal class IndexedReminder(
             val reminder: ReminderInfo,
             val preparedTitle: PreparedSearchText,
+            val dueMillis: Long,
+        )
+
+        private class IndexedRemindersCache(
+            val reminders: List<ReminderInfo>,
+            val zoneId: String,
+            val indexedByDueMillis: List<IndexedReminder>,
         )
 
         /** The last reminders JSON read and its parsed reminders, shared by every repository. */
         @Volatile private var parsedCache: Pair<String, List<ReminderInfo>>? = null
-        @Volatile private var indexedCache: Pair<List<ReminderInfo>, List<IndexedReminder>>? = null
+        @Volatile private var indexedCache: IndexedRemindersCache? = null
+
+        internal fun buildIndexedReminders(reminders: List<ReminderInfo>): List<IndexedReminder> =
+            reminders
+                .map { reminder ->
+                    IndexedReminder(
+                        reminder = reminder,
+                        preparedTitle = SearchTextNormalizer.prepareForSearch(reminder.title),
+                        dueMillis = reminder.dueMillis,
+                    )
+                }
+                .sortedBy { it.dueMillis }
+
+        internal fun searchIndexedReminders(
+            indexed: List<IndexedReminder>,
+            queryContext: SearchQueryContext,
+            minDate: LocalDate?,
+            resultLimit: Int,
+            ensureActive: () -> Unit = {},
+        ): List<ReminderInfo> {
+            if (queryContext.normalizedQuery.isBlank() || resultLimit <= 0 || indexed.isEmpty()) {
+                return emptyList()
+            }
+            val bucketCap = minOf(resultLimit, 16)
+            val startsWith = ArrayList<ReminderInfo>(bucketCap)
+            val wordStartsWith = ArrayList<ReminderInfo>(bucketCap)
+            val contains = ArrayList<ReminderInfo>(bucketCap)
+
+            for (i in indexed.indices) {
+                if ((i and 31) == 0) ensureActive()
+                val entry = indexed[i]
+                val reminder = entry.reminder
+                if (minDate != null && reminder.date.isBefore(minDate)) continue
+                when (SearchRankingUtils.calculateMatchPriority(entry.preparedTitle, queryContext)) {
+                    SearchRankingUtils.PRIORITY_STARTS_WITH -> {
+                        startsWith.add(reminder)
+                        if (startsWith.size >= resultLimit) break
+                    }
+                    SearchRankingUtils.PRIORITY_WORD_STARTS_WITH -> {
+                        if (startsWith.size + wordStartsWith.size < resultLimit) {
+                            wordStartsWith.add(reminder)
+                        }
+                    }
+                    SearchRankingUtils.PRIORITY_CONTAINS -> {
+                        if (startsWith.size + wordStartsWith.size + contains.size < resultLimit) {
+                            contains.add(reminder)
+                        }
+                    }
+                }
+            }
+
+            val total = minOf(resultLimit, startsWith.size + wordStartsWith.size + contains.size)
+            if (total == 0) return emptyList()
+            val result = ArrayList<ReminderInfo>(total)
+            for (i in 0 until minOf(startsWith.size, total)) {
+                result.add(startsWith[i])
+            }
+            val remAfterStarts = total - result.size
+            for (i in 0 until minOf(wordStartsWith.size, remAfterStarts)) {
+                result.add(wordStartsWith[i])
+            }
+            val remAfterWord = total - result.size
+            for (i in 0 until minOf(contains.size, remAfterWord)) {
+                result.add(contains[i])
+            }
+            return result
+        }
 
         /** When [reminder] joins At a Glance: from the morning for an undated one, else ahead of its time. */
         fun glanceVisibleFromMillis(reminder: ReminderInfo): Long =

@@ -16,7 +16,7 @@ package com.tk.quicksearch.search.utils
 object SearchRankingUtils {
     internal const val PRIORITY_STARTS_WITH = 1
     private const val PRIORITY_NICKNAME_STARTS_WITH = 2
-    private const val PRIORITY_WORD_STARTS_WITH = 3
+    internal const val PRIORITY_WORD_STARTS_WITH = 3
     const val PRIORITY_CONTAINS = 5
     const val PRIORITY_NO_MATCH = 7
 

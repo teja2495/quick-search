@@ -100,7 +100,7 @@ object NotedIntegration {
      * and the Quick Note alias works. Noted search results only need [isAvailable].
      */
     fun isEnabled(context: Context): Boolean =
-        ensureChecked(context) && ReminderPreferences(context).isUseNotedEnabled()
+        ensureChecked(context) && ReminderPreferences.isUseNotedEnabled(context)
 
     private fun hasReadPermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, READ_PERMISSION) == PackageManager.PERMISSION_GRANTED

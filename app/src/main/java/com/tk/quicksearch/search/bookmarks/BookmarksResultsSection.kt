@@ -25,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -208,19 +207,18 @@ fun BookmarkFavicon(
         remember(bookmark.bookmarkId, bookmark.faviconVersion) {
             faviconStore.cachedBitmap(bookmark.bookmarkId, bookmark.faviconVersion)?.asImageBitmap()
         }
-    val favicon by
-        produceState<ImageBitmap?>(cachedFavicon, bookmark.bookmarkId, bookmark.faviconVersion) {
-            value =
-                when {
-                    !bookmark.hasFavicon -> null
-                    cachedFavicon != null -> cachedFavicon
-                    else ->
-                        withContext(Dispatchers.IO) {
-                            faviconStore
-                                .loadBitmap(bookmark.bookmarkId, bookmark.faviconVersion)
-                                ?.asImageBitmap()
-                        }
-                }
+    val favicon: ImageBitmap? =
+        if (!bookmark.hasFavicon || cachedFavicon != null) {
+            cachedFavicon
+        } else {
+            produceState<ImageBitmap?>(null, bookmark.bookmarkId, bookmark.faviconVersion) {
+                value =
+                    withContext(Dispatchers.IO) {
+                        faviconStore
+                            .loadBitmap(bookmark.bookmarkId, bookmark.faviconVersion)
+                            ?.asImageBitmap()
+                    }
+            }.value
         }
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         val bitmap = favicon

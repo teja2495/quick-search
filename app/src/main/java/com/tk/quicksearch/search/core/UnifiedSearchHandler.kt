@@ -31,6 +31,7 @@ import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.data.ReminderRepository
+import com.tk.quicksearch.search.data.bookmarks.BookmarkFaviconStore
 import com.tk.quicksearch.search.data.bookmarks.BookmarkRepository
 import com.tk.quicksearch.search.models.BookmarkInfo
 import com.tk.quicksearch.search.utils.DefaultSearchMatcher
@@ -68,6 +69,8 @@ class UnifiedSearchHandler(
         private val appShortcutSearchHandler: AppShortcutSearchHandler,
         private val fileSearchHandler: FileSearchHandler,
         private val searchOperations: SearchOperations,
+        private val reminderRepository: ReminderRepository = ReminderRepository(context),
+        private val bookmarkRepository: BookmarkRepository = BookmarkRepository(context),
 ) : SecondarySearchDataSource {
         companion object {
                 // Contacts, files, and calendar query content providers, so alias mode keeps a ceiling.
@@ -77,6 +80,7 @@ class UnifiedSearchHandler(
                 private const val ALIAS_CATALOG_RESULT_LIMIT = 1_000
                 private const val SHORTCUT_ICON_DP = 32f
                 private const val SHORTCUT_ICON_PREFETCH_COUNT = 6
+                private const val BOOKMARK_FAVICON_PREFETCH_COUNT = 6
                 private val CPU_BOUND_SECTIONS =
                         setOf(
                                 SearchSection.APP_SHORTCUTS,
@@ -92,8 +96,9 @@ class UnifiedSearchHandler(
         private val shortcutIconPrefetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val shortcutIconPrefetchLock = Any()
         private var shortcutIconPrefetchJob: Job? = null
-        private val reminderRepository by lazy { ReminderRepository(context) }
-        private val bookmarkRepository by lazy { BookmarkRepository(context) }
+        private val bookmarkFaviconStore by lazy { BookmarkFaviconStore(context) }
+        private val bookmarkFaviconPrefetchLock = Any()
+        private var bookmarkFaviconPrefetchJob: Job? = null
         private val notedRepository by lazy { com.tk.quicksearch.search.noted.NotedRepository(context) }
         private val resultRanker = UnifiedResultRanker(userPreferences)
         private val calendarSectionSearch by lazy {
@@ -400,14 +405,16 @@ class UnifiedSearchHandler(
                                                                 section = SearchSection.REMINDERS,
                                                                 shouldSearch = canSearchReminders,
                                                                 search = {
+                                                                        val coroutineContext = currentCoroutineContext()
                                                                         SectionSearchResultPayload.Reminders(
                                                                                 reminderRepository.searchReminders(
-                                                                                        query = trimmedQuery,
+                                                                                        queryContext = queryContext,
                                                                                         includePastReminders =
                                                                                                 userPreferences.getIncludePastReminders(),
                                                                                         resultLimit =
                                                                                                 if (aliasSection == SearchSection.REMINDERS) aliasResultLimit
                                                                                                 else ReminderRepository.SEARCH_RESULT_LIMIT,
+                                                                                        ensureActive = { coroutineContext.ensureActive() },
                                                                                 ),
                                                                         )
                                                                 },
@@ -432,18 +439,21 @@ class UnifiedSearchHandler(
                                                                 section = SearchSection.NOTES,
                                                                 shouldSearch = canSearchNotes,
                                                                 search = {
+                                                                        val coroutineContext = currentCoroutineContext()
                                                                         SectionSearchResultPayload.Notes(
                                                                                 notesRepository.searchNotes(
-                                                                                        trimmedQuery,
-                                                                                        recencyIndex.noteScores,
-                                                                                        recencyIndex.noteOpenCounts,
-                                                                                        secondaryRankingSignal,
+                                                                                        query = trimmedQuery,
+                                                                                        recentNoteScores = recencyIndex.noteScores,
+                                                                                        noteOpenCounts = recencyIndex.noteOpenCounts,
+                                                                                        secondaryRankingSignal = secondaryRankingSignal,
                                                                                         includeContent =
                                                                                                 aliasSection ==
                                                                                                         SearchSection.NOTES,
                                                                                         resultLimit =
                                                                                                 if (aliasSection == SearchSection.NOTES) aliasResultLimit
                                                                                                 else NotesRepository.SEARCH_RESULT_LIMIT,
+                                                                                        normalizedQuery = queryContext.normalizedQuery,
+                                                                                        ensureActive = { coroutineContext.ensureActive() },
                                                                                 ).withoutQuickNoteWhileNoted(notesRepository),
                                                                         )
                                                                 },
@@ -468,18 +478,21 @@ class UnifiedSearchHandler(
                                                                 section = SearchSection.BOOKMARKS,
                                                                 shouldSearch = canSearchBookmarks,
                                                                 search = {
+                                                                        val coroutineContext = currentCoroutineContext()
                                                                         SectionSearchResultPayload.Bookmarks(
                                                                                 bookmarkRepository.search(
-                                                                                        trimmedQuery,
+                                                                                        queryContext = queryContext,
                                                                                         resultLimit =
                                                                                                 if (aliasSection == SearchSection.BOOKMARKS) ALIAS_CATALOG_RESULT_LIMIT
                                                                                                 else BookmarkRepository.SEARCH_RESULT_LIMIT,
+                                                                                        ensureActive = { coroutineContext.ensureActive() },
                                                                                 ),
                                                                         )
                                                                 },
                                                                 applyResult = { payload ->
                                                                         if (payload is SectionSearchResultPayload.Bookmarks) {
                                                                                 bookmarkMatches = payload.results
+                                                                                scheduleBookmarkFaviconPrefetch(bookmarkMatches)
                                                                                 UnifiedSectionSearchResult.Bookmarks(bookmarkMatches)
                                                                         } else {
                                                                                 UnifiedSectionSearchResult.Skipped(SearchSection.BOOKMARKS)
@@ -619,6 +632,25 @@ class UnifiedSearchHandler(
                         shortcutIconPrefetchJob =
                                 shortcutIconPrefetchScope.launch {
                                         prefetchShortcutIcons(context, targets, shortcutIconSizePx)
+                                }
+                }
+        }
+
+        private fun scheduleBookmarkFaviconPrefetch(matches: List<BookmarkInfo>) {
+                if (isLowRamDevice || matches.isEmpty()) return
+                val targets =
+                        matches
+                                .take(BOOKMARK_FAVICON_PREFETCH_COUNT)
+                                .filter { it.hasFavicon && bookmarkFaviconStore.cachedBitmap(it.bookmarkId, it.faviconVersion) == null }
+                if (targets.isEmpty()) return
+                synchronized(bookmarkFaviconPrefetchLock) {
+                        bookmarkFaviconPrefetchJob?.cancel()
+                        bookmarkFaviconPrefetchJob =
+                                shortcutIconPrefetchScope.launch {
+                                        for (bookmark in targets) {
+                                                ensureActive()
+                                                bookmarkFaviconStore.loadBitmap(bookmark.bookmarkId, bookmark.faviconVersion)
+                                        }
                                 }
                 }
         }

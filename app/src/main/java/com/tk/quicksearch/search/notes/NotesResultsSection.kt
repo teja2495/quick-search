@@ -205,13 +205,6 @@ internal fun NoteRow(
     val context = LocalContext.current
     val query = LocalSearchResultQuery.current
     val title = note.title.ifBlank { stringResource(R.string.notes_untitled) }
-    val notificationAction =
-        CustomWidgetButtonAction.Note(
-            noteId = note.noteId,
-            title = title,
-            markdownContent = note.markdownContent,
-        )
-    val isPinnedToNotifications = PinnedNotifications.isPinned(context, notificationAction)
     val matchingPreview =
         remember(note.markdownContent, query) {
             NotesTextUtils.matchCenteredPreview(note.markdownContent, query)
@@ -309,6 +302,15 @@ internal fun NoteRow(
                         },
                     )
                 } else {
+                val notificationAction =
+                    remember(note.noteId, title, note.markdownContent) {
+                        CustomWidgetButtonAction.Note(
+                            noteId = note.noteId,
+                            title = title,
+                            markdownContent = note.markdownContent,
+                        )
+                    }
+                val isPinnedToNotifications = PinnedNotifications.isPinned(context, notificationAction)
                 AppDropdownMenuItem(
                     text = stringResource(if (isPinned) { R.string.action_unpin_app } else { R.string.action_pin_app }),
                     leadingIcon = {
