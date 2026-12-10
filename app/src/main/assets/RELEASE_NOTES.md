@@ -1,8 +1,8 @@
-- Overlay Mode redesign
-- The In-App browser to open search engines now opens in a drawer so that you can quickly close it.
-- Long press the AI search button to get answers from multiple AI models at the same time
-- Option to show multiple pinned contacts in one row (in Appearance settings)
-- Option to make search aliases work at the end of a query
-- Aliases for individual file types (in Files settings)
-- Option to hide the Open Keyboard button
-- Support for Korean
+- New Languages: Bengali, Tamil, Thai, Ukrainian, Urdu, and Vietnamese
+- New AI provider: OpenRouter
+- New web search provider for models: Keenable
+- Tweaked Overlay design
+- In-App Browser fixes and enhancements
+- Long press a search engine to open it in its app or the In-App Browser, whichever isn't the default
+- Reorder pages in the widget panel
+- Performance improvements and bug fixes

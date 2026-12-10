@@ -2,7 +2,7 @@
 
 This document highlights all the available features. It also includes details about hidden or non-obvious features that you might miss. Sections from **Overlay Mode** onward follow the order of the Settings screen (Tools settings are covered in the **Tools** section above).
 
-**Version**: 5.3 (Updated December 4, 2026)
+**Version**: 5.4 (Updated December 10, 2026)
 
 ### Search
 
@@ -27,7 +27,7 @@ This document highlights all the available features. It also includes details ab
 
 - **Multi-App Search** - Type a query, then tap any search engine card to search there. In compact mode, tap an engine icon in the bar above the keyboard.
 - **Browser Integration** - Installed browsers automatically appear as search engines.
-- **In-App Browser** - Open links inside Quick Search instead of an external browser. Search engine results open in the matching app when one handles the link, otherwise in the in-app browser; to use your default browser instead, set **Open search results in** to **Default Browser** in Search Engine settings.
+- **In-App Browser** - Open links inside Quick Search instead of an external browser. Search engine results open in the matching app when one handles the link, otherwise in the in-app browser; to use your default browser instead, set **Open results in** to **Default Browser** in Search Engine settings. Tap the menu button in the browser's toolbar to open the page in another browser, copy or share the link, turn on **Block Ads**, or switch to **Desktop Mode** to load the desktop version of a site.
 - **Supported Search Engines** (31 total): AI Search, Google, ChatGPT, Gemini, Perplexity, Grok, Google Maps, Waze, Google Drive, Google Photos, Google Play, Google Translate, Kagi, Kagi Assistant, Muse, YouTube, YouTube Music, Spotify, Reddit, Amazon, X (Twitter), Facebook Marketplace, Bing, DuckDuckGo, Brave, Startpage, You.com, AI Mode, Claude, Wikipedia, F-Droid. Waze, Kagi Assistant, and Muse require their apps to be installed.
 - **YouTube Searches in LibreTube or NewPipe** - The YouTube search engine opens YouTube links, so it can open in LibreTube, NewPipe, or another YouTube client. In Android's App Info for that client, open Set as default, turn on Open supported links, and check every link. Then do the opposite for the YouTube app: turn off Open supported links.
 - **AI Search** - Get AI answers directly in Quick Search once an AI provider is set up, and ask follow-up questions to continue the conversation. Long-press the AI Search button and choose **Search with Multiple Models** to get answers from several models at the same time.
@@ -135,7 +135,7 @@ Available when Quick Search is set as your launcher.
 ### Widgets
 
 - **Widgets Panel** - A side panel inside Quick Search for your home-screen widgets and Quick Note. You don't need to set Quick Search as your launcher; open it with a swipe gesture. Use the lock button to lock the layout so widgets can't be moved or resized by accident.
-- **Widgets Panel Pages** - Spread your widgets across multiple pages and swipe up or down to move between them. Drag a widget to the top or bottom edge to move it to the previous or next page, or drop it on **New Page** at the bottom of the last page to start a new one.
+- **Widgets Panel Pages** - Spread your widgets across multiple pages and swipe up or down to move between them. Drag a widget to the top or bottom edge to move it to the previous or next page, or drop it on **New Page** at the bottom of the last page to start a new one. To reorder whole pages, tap the more options button at the top of the Widgets Panel, choose **Reorder Pages**, and drag the pages into the order you want; the top page is shown first.
 - **Add Widgets to Home** - Long-press a widget in the Widgets Panel to pin it to Home, or long-press an empty area on Home and choose **Widgets** from the popup menu. Long-press a widget on Home to move it above or below other Home items, resize it, or remove it.
 - **Move Folders Between Home and the Widgets Panel** - Long-press a pinned folder on Home and select **Move to Widget Panel**. To move it back, long-press the folder in the Widgets Panel and select **Move to Home Screen**.
 - **Search Widget** - Tap to open Quick Search. Supports a mic button and up to 2 custom buttons.
@@ -183,7 +183,7 @@ Available when Quick Search is set as your launcher.
 - **Physical Keyboard Shortcuts** - Navigate results, open items, and perform actions with a physical keyboard.
 - **Keyboard Buttons** - When the keyboard is closed, tap the small **Open Keyboard** button to reopen it. When you type numbers, a **Number Keyboard** button appears; it opens Quick Search's built-in number pad, handy for the calculator. Hold the delete key to keep deleting, and tap **ABC** to switch back to letters.
 - **Remove History Items** - Long-press any search history item to remove it.
-- **Search Engine Long-Press** - Long-press any search engine icon or card (inline or compact) to jump to Search Engines settings, where you can manage engines, order, and aliases.
+- **Search Engine Long-Press** - Long-press a search engine icon or card (inline or compact) to open your search the other way: in the engine's app if a tap opens the In-App Browser, or in the In-App Browser if a tap opens the app. Long-press AI Search to search with multiple models.
 - **Contacts**
     - **Customize Actions** - Long-press the call or message button on a contact card to replace it with any action.
     - **Action Shortcuts & Triggers** - Open a contact and long-press any action (e.g. WhatsApp call) to add it to your home screen or give it a trigger.
@@ -198,7 +198,7 @@ Available when Quick Search is set as your launcher.
 
 ### Overlay Mode
 
-- **Overlay Mode** - Show the search bar over whatever app you're using, so you can search without leaving it. The overlay fits its content and blurs the app behind it.
+- **Overlay Mode** - Show the search bar over whatever app you're using, so you can search without leaving it. The overlay fits its content and blurs the app behind it. Change the overlay card's **Border Color** and **Border Thickness** in **Home and Result Cards** in Appearance settings.
 
 ---
 
@@ -294,7 +294,7 @@ The following pages open from Search Results settings.
 - **Enable & Reorder** - Turn search engines on or off and change their order.
 - **Aliases** - Set or edit each engine's alias.
 - **Alias after Query** - Turn off aliases at the end of a query, or choose whether a space is needed to trigger them.
-- **Open search results in** - Choose whether search engine results open in the **In-App Browser** or your **Default Browser**. Found in the **Search Engine Options** card.
+- **Open results in search engine app** - Choose **When installed** to open results in the search engine's app when you have it, or **Never** to always open them in a browser. Then choose whether the rest open in the **In-App Browser** or your **Default Browser**. Long-press a search engine to open a search the other way just once.
 - **Search Engine Style** - Choose between:
     - **Inline**: Search engines scroll with the results.
     - **Compact**: Search engines stay in one or two rows above the keyboard.
@@ -329,12 +329,12 @@ An optional Home section that shows useful information when it matters.
 
 ### AI Provider Settings
 
-- **AI Providers** - Add API keys for Gemini, OpenAI, Claude, Groq, Meta AI, and OpenCode, and switch between models anytime.
+- **AI Providers** - Add API keys for Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, and switch between models anytime. OpenRouter gives you access to models from many providers with a single key.
 - **Free Gemini API Key** - Tap **Get Free API Key** for a step-by-step guide. Gemini Flash Latest is the default model.
 - **Model Selection** - Choose a model. Gemma models don't support Google Search grounding or personal context.
 - **Grounding** - Let Gemini use Google Search for up-to-date answers.
 - **Personal Context** - Add details about yourself so answers are more relevant. Stored only on your device.
-- **Tavily Web Search** - Add a Tavily API key to give models without built-in web search access to the web, either only when needed or for every search.
+- **Web Search** - Add a Tavily or Keenable API key to give models without built-in web search access to the web. If you add both, choose which one to use in **Use for web search**, and use **When to search** to run it only when needed or for every search.
 - **Custom AI Providers** - Connect any OpenAI-compatible API, including self-hosted and third-party endpoints, by entering its base URL, API key, and model. Advanced users can supply a custom JSON payload for full control over request parameters.
 
 ---
@@ -401,7 +401,7 @@ See the status of each permission and grant it from here.
 
 ### Language
 
-- **App Language** - Use a different language in Quick Search than on your device. Available in Arabic, Chinese (Simplified), Dutch, English, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Telugu, and Turkish.
+- **App Language** - Use a different language in Quick Search than on your device. Available in Arabic, Bengali, Chinese (Simplified), Dutch, English, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, and Vietnamese.
 
 ---
 

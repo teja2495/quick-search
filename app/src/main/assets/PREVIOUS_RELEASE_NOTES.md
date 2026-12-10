@@ -1,3 +1,14 @@
+### Version 5.3
+
+- Overlay Mode redesign
+- The In-App browser to open search engines now opens in a drawer so that you can quickly close it.
+- Long press the AI search button to get answers from multiple AI models at the same time
+- Option to show multiple pinned contacts in one row (in Appearance settings)
+- Option to make search aliases work at the end of a query
+- Aliases for individual file types (in Files settings)
+- Option to hide the Open Keyboard button
+- Support for Korean
+
 ### Version 5.2
 
 - Weather results got an updated design, and they no longer need an API key. Try "Weather in Chicago"
