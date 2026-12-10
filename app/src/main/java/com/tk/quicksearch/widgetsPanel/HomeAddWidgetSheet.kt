@@ -43,24 +43,20 @@ internal fun HomeAddWidgetSheet(
     val appWidgetManager = remember(appContext) { AppWidgetManager.getInstance(appContext) }
     // Only allocates and releases ids; the Home widget stack does the hosting and listening.
     val appWidgetHost = remember(appContext) { AppWidgetHost(appContext, QUICK_SEARCH_WIDGET_HOST_ID) }
-    val preferences = remember(appContext) { WidgetsPanelPreferences(appContext) }
     val currentOnDismiss by rememberUpdatedState(onDismiss)
     val currentStackTarget by rememberUpdatedState(stackTarget)
     val requestAddWidget =
         rememberWidgetAddFlow(appWidgetHost) { appWidgetId, provider, columnSpan, rowSpan ->
             val ownerId = currentStackTarget?.first
-            if (ownerId != null && preferences.getWidgets().any { it.isOwner(ownerId, onHome = true) }) {
-                HomePinnedWidgetsStore.publish(
-                    preferences.addToStack(ownerId, appWidgetId, provider.provider, onHome = true),
-                )
+            if (ownerId != null && WidgetsPanelStore.hasOwner(appContext, ownerId, onHome = true)) {
+                WidgetsPanelStore.addToStack(appContext, ownerId, appWidgetId, provider.provider, onHome = true)
             } else {
-                HomePinnedWidgetsStore.publish(
-                    preferences.addHomeWidget(
-                        appWidgetId = appWidgetId,
-                        provider = provider.provider,
-                        columnSpan = columnSpan,
-                        rowSpan = rowSpan,
-                    ),
+                WidgetsPanelStore.addHomeWidget(
+                    context = appContext,
+                    appWidgetId = appWidgetId,
+                    provider = provider.provider,
+                    columnSpan = columnSpan,
+                    rowSpan = rowSpan,
                 )
                 // New widgets land below the app grid, which can be off screen on a long Home.
                 AppMessages.show(appContext, R.string.widget_pinned_to_home)
@@ -92,7 +88,6 @@ internal fun HomeStackReorderSheet(
     onOwnerChange: (Int?) -> Unit,
 ) {
     val appContext = LocalContext.current.applicationContext
-    val preferences = remember(appContext) { WidgetsPanelPreferences(appContext) }
     val owner = widgets.firstOrNull { it.appWidgetId == ownerId }?.takeIf { it.stack.isNotEmpty() }
     val currentOnOwnerChange by rememberUpdatedState(onOwnerChange)
     // The stack was removed or broken up while the drawer was open.
@@ -106,15 +101,14 @@ internal fun HomeStackReorderSheet(
             pageIds = owner.pageIds,
             appWidgetHost = host,
             onReorder = { ordered ->
-                HomePinnedWidgetsStore.publish(preferences.reorderStack(owner.appWidgetId, ordered, onHome = true))
+                WidgetsPanelStore.reorderStack(appContext, owner.appWidgetId, ordered, onHome = true)
                 onOwnerChange(ordered.first())
             },
             onRemove = { pageId ->
-                val next = preferences.removeStackPage(owner.appWidgetId, pageId, onHome = true)
+                val next = WidgetsPanelStore.removeStackPage(appContext, owner.appWidgetId, pageId, onHome = true)
                 // A Home widget saved before Home kept its own instances can share its id with a
                 // panel widget; that id stays bound while the panel shows it.
                 if (!isBuiltInPanelPage(pageId) && !next.referencesWidgetId(pageId)) host.deleteAppWidgetId(pageId)
-                HomePinnedWidgetsStore.publish(next)
                 // Removing the first page hands the stack to the next one; a stack left with one
                 // page is a plain widget, which closes the drawer.
                 onOwnerChange(

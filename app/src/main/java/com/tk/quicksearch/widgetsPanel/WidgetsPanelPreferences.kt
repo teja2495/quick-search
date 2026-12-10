@@ -173,7 +173,15 @@ data class StackedPanelWidget(
 
 /** Every hosted widget id in this panel item: the first page, then the stacked pages. */
 internal val PanelWidgetInfo.pageIds: List<Int>
-    get() = listOf(appWidgetId) + stack.map { it.appWidgetId }
+    get() =
+        if (stack.isEmpty()) {
+            listOf(appWidgetId)
+        } else {
+            buildList(stack.size + 1) {
+                add(appWidgetId)
+                stack.forEach { add(it.appWidgetId) }
+            }
+        }
 
 /** The panel item that shows [appWidgetId], as its first page or as a stacked page. */
 internal fun List<PanelWidgetInfo>.stackOwnerOf(appWidgetId: Int): PanelWidgetInfo? =

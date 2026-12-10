@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.app.PinnedShortcutRequests
 import com.tk.quicksearch.app.startup.StartupTrace
+import com.tk.quicksearch.widgetsPanel.WidgetsPanelStore
 import android.os.SystemClock
 
 internal fun SearchStartupLifecycleDelegate.onSettingsImported(
@@ -39,6 +40,8 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
     ) {
         scope.launch(Dispatchers.IO) {
             userPreferences.reloadNicknameCaches()
+            WidgetsPanelStore.invalidate()
+            WidgetsPanelStore.loadAndValidate(applicationProvider())
             val startupPrefs = userPreferences.getStartupPreferences()
 
             searchEngineManager.reloadFromPreferences()

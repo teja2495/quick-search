@@ -15,6 +15,8 @@ import com.tk.quicksearch.search.data.FileNameIndex
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.shared.util.WallpaperUtils
+import com.tk.quicksearch.widgetsPanel.WidgetPanelSnapshots
+import com.tk.quicksearch.widgetsPanel.WidgetPickerCatalogCache
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
@@ -77,6 +79,8 @@ object UiSurfaceMemoryManager {
         clearBookmarkFaviconMemoryCache()
         IconPackManager.clearAllCaches()
         ContactImageCache.clear()
+        WidgetPanelSnapshots.clearMemoryCache()
+        WidgetPickerCatalogCache.clearMemoryCaches()
         if (releaseSearchIndexes) {
             FileNameIndex.release()
             FileSearchRepository.releaseMemoryCaches()

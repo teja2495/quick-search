@@ -10,7 +10,6 @@ import androidx.compose.ui.platform.LocalView
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.preferences.HomeGesture
 import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchScreen.performHomeGesture
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import kotlinx.coroutines.Dispatchers
@@ -37,11 +36,10 @@ internal fun rememberWidgetPanelDoubleTap(
 ): (() -> Unit)? {
     val context = LocalContext.current
     val view = LocalView.current
-    val appContext = context.applicationContext
-    val setting by produceState<WidgetPanelDoubleTapSetting?>(null, appContext) {
+    val setting by produceState<WidgetPanelDoubleTapSetting?>(null, viewModel) {
         value =
             withContext(Dispatchers.IO) {
-                val preferences = UserAppPreferences(appContext)
+                val preferences = viewModel.userPreferences
                 WidgetPanelDoubleTapSetting(
                     action = preferences.actionFor(HomeGesture.DOUBLE_TAP),
                     customActionJson = preferences.customActionFor(HomeGesture.DOUBLE_TAP),

@@ -47,6 +47,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -77,9 +79,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
@@ -153,6 +158,18 @@ private const val WIDGET_EDIT_OVERLAY_INITIAL_SCALE = 0.94f
 private const val WIDGET_EDIT_OVERLAY_FADE_IN_MS = AppMotion.DurationExit
 private const val WIDGET_EDIT_OVERLAY_FADE_OUT_MS = AppMotion.DurationQuick
 
+/** Sizes a widget frame by reading animated dimensions in layout rather than recomposing each frame. */
+internal fun Modifier.animatedBoxSize(
+    width: State<Dp>,
+    height: State<Dp>,
+): Modifier =
+    layout { measurable, constraints ->
+        val w = constraints.constrainWidth(width.value.roundToPx().coerceAtLeast(0))
+        val h = constraints.constrainHeight(height.value.roundToPx().coerceAtLeast(0))
+        val placeable = measurable.measure(Constraints.fixed(w, h))
+        layout(w, h) { placeable.placeRelative(0, 0) }
+    }
+
 @Composable
 internal fun HostedWidget(
     appWidgetId: Int,
@@ -175,9 +192,9 @@ internal fun HostedWidget(
     val heightDp = height.value.toInt()
     val displayDensity = context.resources.displayMetrics.density
     val orientation = configuration.orientation
-    val displayOptions =
+    val optionsKey =
         remember(widthDp, heightDp, columnSpan, rowSpan, displayDensity, orientation) {
-            createDisplayedWidgetOptions(
+            DisplayedWidgetOptionsKey(
                 widthDp = widthDp,
                 heightDp = heightDp,
                 columnSpan = columnSpan,
@@ -187,12 +204,26 @@ internal fun HostedWidget(
             )
         }
 
+    // Verify/update AppWidgetManager options off the main thread and deduplicate at host level,
+    // so AndroidView.update never blocks composition/layout on Binder IPC and re-entering
+    // composition never re-queries unchanged widgets.
+    LaunchedEffect(appWidgetId, appWidgetHost, optionsKey) {
+        if (appWidgetHost.isOptionsSynced(appWidgetId, optionsKey)) return@LaunchedEffect
+        val displayOptions =
+            createDisplayedWidgetOptions(
+                widthDp = optionsKey.widthDp,
+                heightDp = optionsKey.heightDp,
+                columnSpan = optionsKey.columnSpan,
+                rowSpan = optionsKey.rowSpan,
+                density = optionsKey.density,
+                orientation = optionsKey.orientation,
+            )
+        appWidgetHost.syncOptionsIfNeeded(appWidgetId, optionsKey, displayOptions)
+    }
+
     // Lay the widget out at its target grid size, not the animated frame size: a per-frame size
     // re-measures the RemoteViews and re-sends options every frame, making providers like
     // Calendar rebuild mid-resize. The container clips while its frame animates to the target.
-    // AndroidView.update also runs for unrelated recompositions (focus, editing, content updates).
-    // Re-sending options there asks the provider to rebuild its RemoteViews again.
-    val appliedOptions = remember(appWidgetId, appWidgetHost) { arrayOfNulls<Bundle>(1) }
     Box(modifier = modifier.clipToBounds()) {
         AndroidView(
             factory = { ctx ->
@@ -205,15 +236,6 @@ internal fun HostedWidget(
             update = { hostView ->
                 if (hostView.layoutParams.width != widthPx || hostView.layoutParams.height != heightPx) {
                     hostView.layoutParams = ViewGroup.LayoutParams(widthPx, heightPx)
-                }
-                if (appliedOptions[0] !== displayOptions) {
-                    val currentOptions = appWidgetManager.getAppWidgetOptions(appWidgetId)
-                    if (!widgetOptionsMatch(currentOptions.asWidgetOptionValues(), displayOptions.asWidgetOptionValues())) {
-                        // The bundle already contains exact bounds and responsive sizes. Calling the
-                        // legacy updateAppWidgetSize afterward clears SIZES and triggers another update.
-                        appWidgetManager.updateAppWidgetOptions(appWidgetId, displayOptions)
-                    }
-                    appliedOptions[0] = displayOptions
                 }
             },
             modifier =
@@ -570,6 +592,3 @@ internal fun EdgeResizeHandle(
         )
     }
 }
-
-@Suppress("DEPRECATION")
-private fun Bundle.asWidgetOptionValues(): Map<String, Any?> = keySet().associateWith { get(it) }

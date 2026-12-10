@@ -45,6 +45,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -176,7 +178,6 @@ internal fun WidgetsPanelScreen(
     // False while the panel is kept composed off screen behind Home (PageSwipeController.composedPages).
     val pageActive = LocalRootPageActive.current
     val appWidgetManager = remember(appContext) { AppWidgetManager.getInstance(appContext) }
-    val preferences = remember(appContext) { WidgetsPanelPreferences(appContext) }
     val sharedWallpaper = LocalSharedPageWallpaper.current
     val backdropDrawnByHost = sharedWallpaper != null
     val wallpaperState = sharedWallpaper ?: SearchScreenWallpaperLogic(
@@ -194,10 +195,10 @@ internal fun WidgetsPanelScreen(
     val effectiveBackgroundSource =
         if (wallpaperState.usesMonoThemeFallback) BackgroundSource.THEME else uiState.backgroundSource
     val effectiveAppTheme = if (wallpaperState.usesMonoThemeFallback) AppTheme.MONOCHROME else uiState.appTheme
-    var widgets by remember(appContext) { mutableStateOf(emptyList<PanelWidgetInfo>()) }
+    val widgets by WidgetsPanelStore.allWidgets.collectAsState()
+    val layoutLocked by WidgetsPanelStore.layoutLocked.collectAsState()
     var isQuickNoteFocused by remember { mutableStateOf(false) }
     var editingWidgetId by remember { mutableStateOf<Int?>(null) }
-    var layoutLocked by remember(appContext) { mutableStateOf<Boolean?>(null) }
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var reorderStackOwnerId by rememberSaveable { mutableStateOf<Int?>(null) }
     var showPageReorder by rememberSaveable { mutableStateOf(false) }
@@ -208,8 +209,9 @@ internal fun WidgetsPanelScreen(
     }
     // An app-widget backup can restore Quick Search's layout metadata, but Android does not
     // restore the corresponding system-owned app-widget IDs. Keep those obsolete records from
-    // reserving invisible cells ahead of widgets added on this device.
-    var restoredWidgetIdsValidated by remember { mutableStateOf(false) }
+    // reserving invisible cells ahead of widgets added on this device. Already true when
+    // pre-warmed in the background after startup or when re-entering after Settings.
+    var restoredWidgetIdsValidated by remember { mutableStateOf(WidgetsPanelStore.isValidated) }
     // Keep the panel slide independent of third-party RemoteViews inflation.
     var showHostedWidgets by remember { mutableStateOf(false) }
     val panelScrollState = rememberScrollState()
@@ -220,8 +222,11 @@ internal fun WidgetsPanelScreen(
     var scrollViewportHeightPx by remember { mutableIntStateOf(0) }
     // Pages keep their height while the keyboard shrinks the viewport, so the layout doesn't reflow.
     val imeInsets = WindowInsets.ime
-    // Not read off screen, where Home's keyboard would recompose the panel every animation frame.
-    val imeBottomPx = if (pageActive) imeInsets.getBottom(density) else 0
+    // Derived so keyboard animation frames don't recompose the entire panel per frame; never read off screen.
+    val currentPageActive by rememberUpdatedState(pageActive)
+    val isImeVisible by remember(imeInsets, density) {
+        derivedStateOf { currentPageActive && imeInsets.getBottom(density) > 0 }
+    }
     // What imePadding takes from the viewport (the navigation bar inset is already consumed above it).
     val imeShrinkInsets = imeInsets.exclude(WindowInsets.navigationBars)
     // The picker's search keyboard must not shrink the pages: a widget added from it would be
@@ -230,21 +235,13 @@ internal fun WidgetsPanelScreen(
 
     fun persistWidgets(next: List<PanelWidgetInfo>) {
         if (next == widgets) return
-        widgets = next
-        preferences.setWidgets(next)
-        HomePinnedWidgetsStore.publish(next)
+        WidgetsPanelStore.setWidgets(appContext, next)
     }
 
-    /** Puts a widget just added to the panel on the page in view, or a new page, and shows it. */
-    fun placeNewPanelWidget(
-        added: List<PanelWidgetInfo>,
-        appWidgetId: Int,
-    ): List<PanelWidgetInfo> {
-        val placed = added.withNewPanelWidgetPlaced(appWidgetId, pager.targetPage, pager.pageRows)
-        if (placed != added) preferences.setWidgets(placed)
+    /** Animates to the page where a newly placed widget landed when it isn't the current page. */
+    fun scrollToPlacedWidget(placed: List<PanelWidgetInfo>, appWidgetId: Int) {
         val page = placed.firstOrNull { it.isInPanel && it.appWidgetId == appWidgetId }?.pageOrZero()
         if (page != null && page != pager.targetPage) scope.launch { pager.animateToPage(page) }
-        return placed
     }
 
     // Moves the widget (or stack) out of the panel onto Home; the panel and Home never share one.
@@ -274,32 +271,32 @@ internal fun WidgetsPanelScreen(
     fun removeStackPage(
         widget: PanelWidgetInfo,
         pageId: Int,
-    ) {
-        val next = preferences.removeStackPage(widget.appWidgetId, pageId)
+    ): List<PanelWidgetInfo> {
+        val next = WidgetsPanelStore.removeStackPage(appContext, widget.appWidgetId, pageId, onHome = false)
         // Home widgets saved before the panel and Home kept separate instances can still share
         // an id with a panel widget; that id stays bound while Home shows it.
         if (!isBuiltInPanelPage(pageId) && !next.referencesWidgetId(pageId)) appWidgetHost.deleteAppWidgetId(pageId)
-        persistWidgets(next)
+        return next
     }
 
     val requestAddWidget =
         rememberWidgetAddFlow(appWidgetHost) { appWidgetId, provider, columnSpan, rowSpan ->
             val ownerId = stackTarget?.first
-            widgets =
-                if (ownerId != null && widgets.any { it.isOwner(ownerId, onHome = false) }) {
-                    preferences.addToStack(ownerId, appWidgetId, provider.provider)
-                } else {
-                    placeNewPanelWidget(
-                        preferences.addWidget(
-                            appWidgetId = appWidgetId,
-                            provider = provider.provider,
-                            columnSpan = columnSpan,
-                            rowSpan = rowSpan,
-                        ),
-                        appWidgetId,
+            if (ownerId != null && widgets.any { it.isOwner(ownerId, onHome = false) }) {
+                WidgetsPanelStore.addToStack(appContext, ownerId, appWidgetId, provider.provider, onHome = false)
+            } else {
+                val placed =
+                    WidgetsPanelStore.addPanelWidget(
+                        context = appContext,
+                        appWidgetId = appWidgetId,
+                        provider = provider.provider,
+                        columnSpan = columnSpan,
+                        rowSpan = rowSpan,
+                        targetPage = pager.targetPage,
+                        pageRows = pager.pageRows,
                     )
-                }
-            HomePinnedWidgetsStore.publish(widgets)
+                scrollToPlacedWidget(placed, appWidgetId)
+            }
             editingWidgetId = null
             showPicker = false
             stackTarget = null
@@ -349,18 +346,10 @@ internal fun WidgetsPanelScreen(
     }
 
     LaunchedEffect(appWidgetHost) {
-        layoutLocked = withContext(Dispatchers.IO) { preferences.isLayoutLocked() }
-        val storedWidgets = withContext(Dispatchers.IO) { preferences.getWidgets() }
-        // A restored ActivityResult can add a widget while this snapshot is loading.
-        if (widgets.isEmpty()) widgets = storedWidgets
-        // The Quick Note is not a hosted widget, so it has no provider to validate.
-        val storedIds = storedWidgets.flatMapTo(HashSet()) { it.pageIds }.filterNotTo(HashSet(), ::isBuiltInPanelPage)
-        val invalidIds = storedIds - appWidgetHost.preloadProviderInfo(storedIds)
-        if (invalidIds.isNotEmpty()) {
-            invalidIds.forEach(appWidgetHost::removeSnapshot)
-            persistWidgets(widgets.dropUnboundPages(invalidIds))
+        if (!restoredWidgetIdsValidated) {
+            WidgetsPanelStore.loadAndValidate(appContext)
+            restoredWidgetIdsValidated = true
         }
-        restoredWidgetIdsValidated = true
     }
 
     // The Search page, which hosts the swipe action picker, is disposed while the panel is shown.
@@ -379,8 +368,8 @@ internal fun WidgetsPanelScreen(
     }
 
     // Rest on the page in view again after a resize, or after the keyboard scrolled a note into view.
-    LaunchedEffect(pager.pageHeightPx, imeBottomPx == 0) {
-        if (imeBottomPx == 0 && pager.pageHeightPx > 0 && pager.dragZones.isEmpty()) {
+    LaunchedEffect(pager.pageHeightPx, isImeVisible) {
+        if (!isImeVisible && pager.pageHeightPx > 0 && pager.dragZones.isEmpty()) {
             pager.animateToPage(pager.targetPage.coerceAtMost(pager.pageCount - 1))
         }
     }
@@ -504,8 +493,7 @@ internal fun WidgetsPanelScreen(
                     inEditMode = editingWidgetId != null,
                     layoutLocked = layoutLocked,
                     onLayoutLockChange = { locked ->
-                        layoutLocked = locked
-                        preferences.setLayoutLocked(locked)
+                        WidgetsPanelStore.setLayoutLocked(appContext, locked)
                         if (locked) {
                             appWidgetHost.cancelAllPendingLongPresses()
                             editingWidgetId = null
@@ -526,7 +514,21 @@ internal fun WidgetsPanelScreen(
                     onReorderPages = { showPageReorder = true }.takeIf { pager.pageCount > 1 },
                 )
 
-                val panelWidgets = widgets.filter { it.isInPanel }
+                val panelWidgets = remember(widgets) { widgets.filter { it.isInPanel } }
+                val folderAppearance =
+                    remember(
+                        uiState.selectedIconPackPackage,
+                        uiState.appIconShape,
+                        uiState.appIconSizeStep,
+                        uiState.showAppLabels,
+                        uiState.showWallpaperBackground,
+                    ) {
+                        uiState.panelFolderAppearance()
+                    }
+                val panelFolderTiles =
+                    remember(panelFolders, folderAppearance, folderActions) {
+                        folderActions?.let { PanelFolderTiles(panelFolders, folderAppearance, it) }
+                    }
                 val soloQuickNote =
                     panelWidgets.singleOrNull()?.takeIf { it.isQuickNoteWidget() && it.stack.isEmpty() }
                 if (soloQuickNote != null) {
@@ -555,8 +557,11 @@ internal fun WidgetsPanelScreen(
                             if (editingWidgetId == QUICK_NOTE_PANEL_WIDGET_ID) {
                                 QuickNoteEditOverlay(
                                     onRemove = {
-                                        persistWidgets(
-                                            preferences.removeStackPage(QUICK_NOTE_PANEL_WIDGET_ID, QUICK_NOTE_PANEL_WIDGET_ID),
+                                        WidgetsPanelStore.removeStackPage(
+                                            appContext,
+                                            QUICK_NOTE_PANEL_WIDGET_ID,
+                                            QUICK_NOTE_PANEL_WIDGET_ID,
+                                            onHome = false,
                                         )
                                         editingWidgetId = null
                                     },
@@ -657,7 +662,6 @@ internal fun WidgetsPanelScreen(
                                 showHostedWidgets = showHostedWidgets,
                                 appWidgetManager = appWidgetManager,
                                 appWidgetHost = appWidgetHost,
-                                widgetContentAvailable = appWidgetHost.widgetContentAvailable,
                                 editingWidgetId = editingWidgetId,
                                 layoutEditingEnabled = layoutLocked == false,
                                 density = density,
@@ -703,10 +707,7 @@ internal fun WidgetsPanelScreen(
                                     editingWidgetId = null
                                 },
                                 onPinWidgetToHome = ::moveWidgetToHome,
-                                folderTiles =
-                                    folderActions?.let {
-                                        PanelFolderTiles(panelFolders, uiState.panelFolderAppearance(), it)
-                                    },
+                                folderTiles = panelFolderTiles,
                                 modifier = Modifier.fillMaxWidth(),
                                 stackIndicatorRevealKey = stackIndicatorRevealKey,
                             )
@@ -740,13 +741,13 @@ internal fun WidgetsPanelScreen(
                     },
                     onAddQuickNote = {
                         val ownerId = stackTarget?.first
-                        persistWidgets(
-                            if (ownerId != null && widgets.any { it.isOwner(ownerId, onHome = false) }) {
-                                preferences.addQuickNoteToStack(ownerId)
-                            } else {
-                                placeNewPanelWidget(preferences.addQuickNote(), QUICK_NOTE_PANEL_WIDGET_ID)
-                            },
-                        )
+                        if (ownerId != null && widgets.any { it.isOwner(ownerId, onHome = false) }) {
+                            WidgetsPanelStore.addQuickNoteToStack(appContext, ownerId)
+                        } else {
+                            val placed =
+                                WidgetsPanelStore.addQuickNote(appContext, pager.targetPage, pager.pageRows)
+                            scrollToPlacedWidget(placed, QUICK_NOTE_PANEL_WIDGET_ID)
+                        }
                         editingWidgetId = null
                         showPicker = false
                         stackTarget = null
@@ -772,16 +773,16 @@ internal fun WidgetsPanelScreen(
                     pageIds = reorderOwner.pageIds,
                     appWidgetHost = appWidgetHost,
                     onReorder = { ordered ->
-                        persistWidgets(preferences.reorderStack(reorderOwner.appWidgetId, ordered))
+                        WidgetsPanelStore.reorderStack(appContext, reorderOwner.appWidgetId, ordered, onHome = false)
                         reorderStackOwnerId = ordered.first()
                     },
                     onRemove = { pageId ->
-                        removeStackPage(reorderOwner, pageId)
+                        val next = removeStackPage(reorderOwner, pageId)
                         // Removing the first page hands the stack to the next one. A stack left with
                         // one page is a plain widget, which closes the drawer below.
                         reorderStackOwnerId =
                             reorderOwner.pageIds.firstOrNull { it != pageId }
-                                ?.let { remaining -> widgets.filter { it.isInPanel }.stackOwnerOf(remaining)?.appWidgetId }
+                                ?.let { remaining -> next.filter { it.isInPanel }.stackOwnerOf(remaining)?.appWidgetId }
                     },
                     onDismiss = { reorderStackOwnerId = null },
                 )

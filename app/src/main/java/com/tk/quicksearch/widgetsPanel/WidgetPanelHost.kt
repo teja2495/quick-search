@@ -1,6 +1,5 @@
 package com.tk.quicksearch.widgetsPanel
 
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
@@ -10,6 +9,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Outline
 import android.os.Build
+import android.os.Bundle
 import android.os.Process
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
@@ -19,8 +19,9 @@ import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.RemoteViews
-import androidx.compose.runtime.snapshots.SnapshotStateMap
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.GraphicsContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -30,13 +31,27 @@ import com.tk.quicksearch.shared.util.MemoryDiagnostics
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asExecutor
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 
 private const val WIDGET_EDIT_LONG_PRESS_CONFIRMATION_MS = 100L
 
 // Matches AppShapes.widgetPanelCard used by the Quick Note card.
 private val widgetCornerRadiusDp = DesignTokens.WidgetPanelCornerRadius.value
+
+/** Key describing the displayed widget bounds/config options synced to [AppWidgetManager]. */
+internal data class DisplayedWidgetOptionsKey(
+    val widthDp: Int,
+    val heightDp: Int,
+    val columnSpan: Int,
+    val rowSpan: Int,
+    val density: Float,
+    val orientation: Int,
+)
 
 /**
  * Host that vends a host view capable of detecting long-press regardless of whether the widget's
@@ -59,10 +74,13 @@ internal class WidgetPanelHost(
     var onWidgetTouch: ((appWidgetId: Int) -> Boolean)? = null
 
     /**
-     * Whether each widget's provider has supplied content yet. Kept with the views, so a surface
-     * that shows its kept views again does not flash a loading placeholder over them.
+     * Per-widget readiness states, so one widget finishing inflation only recomposes its own slot
+     * instead of invalidating every widget on the page.
      */
-    val widgetContentAvailable: SnapshotStateMap<Int, Boolean> = mutableStateMapOf()
+    private val contentAvailableStates = ConcurrentHashMap<Int, MutableState<Boolean>>()
+
+    fun contentAvailableState(appWidgetId: Int): State<Boolean> =
+        contentAvailableStates.getOrPut(appWidgetId) { mutableStateOf(false) }
 
     /**
      * Provider for whether the surrounding scroll container is currently scrolling/flinging.
@@ -76,11 +94,11 @@ internal class WidgetPanelHost(
     /** The latest view made for each widget, kept while detached so showing it again reuses it. */
     private val viewsById = mutableMapOf<Int, WidgetPanelHostView>()
 
+    /** Last option configuration verified/applied to [AppWidgetManager] for each widget id. */
+    private val appliedOptionKeys = ConcurrentHashMap<Int, DisplayedWidgetOptionsKey>()
+
     private val appContext = context.applicationContext
     private val appWidgetManager = AppWidgetManager.getInstance(appContext)
-
-    /** Provider info by widget id; refreshed by the provider-change callbacks below. */
-    private val providerInfoCache = ConcurrentHashMap<Int, AppWidgetProviderInfo>()
 
     private var isLifecycleStarted = false
     private var isSuspended = false
@@ -91,14 +109,35 @@ internal class WidgetPanelHost(
      * main thread where a surface can wait for it.
      */
     fun providerInfo(appWidgetId: Int): AppWidgetProviderInfo? =
-        providerInfoCache[appWidgetId]
-            ?: appWidgetManager.getAppWidgetInfo(appWidgetId)?.also { providerInfoCache[appWidgetId] = it }
+        lookupProviderInfo(appWidgetManager, appWidgetId)
 
     /** Looks up [appWidgetIds] on a background thread; returns the ids that are still bound. */
     suspend fun preloadProviderInfo(appWidgetIds: Collection<Int>): Set<Int> =
+        preloadProviderInfo(appContext, appWidgetIds)
+
+    fun isOptionsSynced(appWidgetId: Int, key: DisplayedWidgetOptionsKey): Boolean =
+        appliedOptionKeys[appWidgetId] == key
+
+    /**
+     * Verifies and updates [AppWidgetManager] options off the main thread so [AndroidView.update]
+     * never blocks composition/layout on Binder IPC.
+     */
+    suspend fun syncOptionsIfNeeded(
+        appWidgetId: Int,
+        key: DisplayedWidgetOptionsKey,
+        desiredOptions: Bundle,
+    ) {
+        if (appliedOptionKeys[appWidgetId] == key) return
         withContext(Dispatchers.IO) {
-            appWidgetIds.filterTo(HashSet()) { providerInfo(it) != null }
+            val currentOptions = appWidgetManager.getAppWidgetOptions(appWidgetId)
+            if (!widgetOptionsMatch(currentOptions.asWidgetOptionValues(), desiredOptions.asWidgetOptionValues())) {
+                // The bundle already contains exact bounds and responsive sizes. Calling the
+                // legacy updateAppWidgetSize afterward clears SIZES and triggers another update.
+                appWidgetManager.updateAppWidgetOptions(appWidgetId, desiredOptions)
+            }
+            appliedOptionKeys[appWidgetId] = key
         }
+    }
 
     /**
      * Returns the host view for [appWidgetId]. A view this host made earlier that is no longer on
@@ -124,7 +163,12 @@ internal class WidgetPanelHost(
         }
         return createView(context, appWidgetId, info).also { view ->
             if (isPanelHost && info.profile == Process.myUserHandle()) {
-                (view as WidgetPanelHostView).startSnapshotCapture(appWidgetId, info.provider, graphicsContext)
+                (view as WidgetPanelHostView).startSnapshotCapture(
+                    appWidgetId = appWidgetId,
+                    provider = info.provider,
+                    graphicsContext = graphicsContext,
+                    isScrollInProgress = { isScrollInProgressProvider() },
+                )
             }
         }
     }
@@ -148,8 +192,9 @@ internal class WidgetPanelHost(
     override fun deleteAppWidgetId(appWidgetId: Int) {
         super.deleteAppWidgetId(appWidgetId)
         removeSnapshot(appWidgetId)
-        providerInfoCache.remove(appWidgetId)
-        widgetContentAvailable.remove(appWidgetId)
+        sharedProviderInfoCache.remove(appWidgetId)
+        appliedOptionKeys.remove(appWidgetId)
+        contentAvailableStates.remove(appWidgetId)
         viewsById.remove(appWidgetId)?.let { view -> if (!view.isAttachedToWindow) view.releaseCallbacks() }
     }
 
@@ -170,15 +215,17 @@ internal class WidgetPanelHost(
             view.onDragMove = { dx, dy -> onWidgetDragMove?.invoke(appWidgetId, dx, dy) }
             view.onDragEnd = { onWidgetDragEnd?.invoke(appWidgetId) }
             view.onTouchStarted = { onWidgetTouch?.invoke(appWidgetId) ?: false }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                view.setExecutor(widgetInflationExecutor)
+            }
             if (isPanelHost) {
                 viewsById[appWidgetId]?.stopSnapshotCapture()
-                widgetContentAvailable.remove(appWidgetId)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    view.setExecutor(panelInflationExecutor)
-                }
+                contentAvailableStates[appWidgetId]?.value = false
             }
             view.onContentChanged = { hasContent ->
-                if (viewsById[appWidgetId] === view) widgetContentAvailable[appWidgetId] = hasContent
+                if (viewsById[appWidgetId] === view) {
+                    contentAvailableStates.getOrPut(appWidgetId) { mutableStateOf(hasContent) }.value = hasContent
+                }
             }
             view.isScrollInProgressProvider = { isScrollInProgressProvider() }
             view.onDetached = {
@@ -193,12 +240,15 @@ internal class WidgetPanelHost(
         appWidgetId: Int,
         appWidget: AppWidgetProviderInfo,
     ) {
-        providerInfoCache[appWidgetId] = appWidget
+        sharedProviderInfoCache[appWidgetId] = CachedProviderInfo(appWidget)
+        appliedOptionKeys.remove(appWidgetId)
         super.onProviderChanged(appWidgetId, appWidget)
     }
 
     override fun onProvidersChanged() {
-        providerInfoCache.clear()
+        sharedProviderInfoCache.clear()
+        appliedOptionKeys.clear()
+        WidgetPickerCatalogCache.invalidate()
         super.onProvidersChanged()
     }
 
@@ -332,8 +382,8 @@ internal class WidgetPanelHost(
         liveViews.clear()
         viewsById.values.forEach { it.releaseCallbacks() }
         viewsById.clear()
-        providerInfoCache.clear()
-        widgetContentAvailable.clear()
+        appliedOptionKeys.clear()
+        contentAvailableStates.clear()
         isLifecycleStarted = false
         onWidgetLongPress = null
         onWidgetDragMove = null
@@ -346,13 +396,66 @@ internal class WidgetPanelHost(
         MemoryDiagnostics.widgetHostReleased()
     }
 
-    private companion object {
-        val panelInflationExecutor = Dispatchers.Default.limitedParallelism(2).asExecutor()
+    companion object {
+        private class CachedProviderInfo(val info: AppWidgetProviderInfo?)
+
+        /** Process-wide cache shared by both Home and panel hosts so no id is queried twice. */
+        private val sharedProviderInfoCache = ConcurrentHashMap<Int, CachedProviderInfo>()
+
+        @OptIn(ExperimentalCoroutinesApi::class)
+        internal val widgetInflationExecutor =
+            Dispatchers.Default.limitedParallelism(
+                Runtime.getRuntime().availableProcessors().coerceIn(2, 4),
+            ).asExecutor()
 
         // Main-thread only: hosts are created and released from composition effects.
-        val activeHosts = mutableListOf<WidgetPanelHost>()
+        private val activeHosts = mutableListOf<WidgetPanelHost>()
+
+        internal fun lookupProviderInfo(
+            manager: AppWidgetManager,
+            appWidgetId: Int,
+        ): AppWidgetProviderInfo? {
+            sharedProviderInfoCache[appWidgetId]?.let { return it.info }
+            val resolved = manager.getAppWidgetInfo(appWidgetId)
+            sharedProviderInfoCache[appWidgetId] = CachedProviderInfo(resolved)
+            return resolved
+        }
+
+        internal suspend fun preloadProviderInfo(
+            context: Context,
+            appWidgetIds: Collection<Int>,
+        ): Set<Int> {
+            if (appWidgetIds.isEmpty()) return emptySet()
+            val manager = AppWidgetManager.getInstance(context.applicationContext)
+            val missing = appWidgetIds.filter { !sharedProviderInfoCache.containsKey(it) }
+            if (missing.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    if (missing.size <= 3) {
+                        missing.forEach { id ->
+                            sharedProviderInfoCache[id] = CachedProviderInfo(manager.getAppWidgetInfo(id))
+                        }
+                    } else {
+                        coroutineScope {
+                            missing.map { id ->
+                                async {
+                                    sharedProviderInfoCache[id] = CachedProviderInfo(manager.getAppWidgetInfo(id))
+                                }
+                            }.awaitAll()
+                        }
+                    }
+                }
+            }
+            return appWidgetIds.filterTo(HashSet()) { sharedProviderInfoCache[it]?.info != null }
+        }
+
+        internal fun clearProviderInfoCache() {
+            sharedProviderInfoCache.clear()
+        }
     }
 }
+
+@Suppress("DEPRECATION")
+private fun Bundle.asWidgetOptionValues(): Map<String, Any?> = keySet().associateWith { get(it) }
 
 /**
  * Detects long-press at the parent level via `onInterceptTouchEvent`, then takes over the gesture
@@ -385,9 +488,21 @@ private class WidgetPanelHostView(
         }
     }
 
-    fun startSnapshotCapture(appWidgetId: Int, provider: ComponentName, graphicsContext: GraphicsContext) {
+    fun startSnapshotCapture(
+        appWidgetId: Int,
+        provider: ComponentName,
+        graphicsContext: GraphicsContext,
+        isScrollInProgress: () -> Boolean,
+    ) {
         snapshotCapture =
-            WidgetPanelSnapshots.Capture(this, { renderedContent() != null }, appWidgetId, provider, graphicsContext)
+            WidgetPanelSnapshots.Capture(
+                host = this,
+                hasContent = { renderedContent() != null },
+                isScrollInProgress = isScrollInProgress,
+                id = appWidgetId,
+                provider = provider,
+                graphicsContext = graphicsContext,
+            )
     }
 
     fun stopSnapshotCapture() {
@@ -440,7 +555,7 @@ private class WidgetPanelHostView(
         removeCallbacks(longPressRunnable)
         removeCallbacks(reportDrawnContent)
         stopSnapshotCapture()
-        if (isPanelHost && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) setExecutor(null)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) setExecutor(null)
         onLongPress = null
         isLongPressEnabled = { false }
         onDragMove = null

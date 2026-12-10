@@ -2,13 +2,18 @@ package com.tk.quicksearch.widgetsPanel
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.os.Process
+import android.os.SystemClock
+import android.os.UserHandle
+import android.util.DisplayMetrics
+import android.util.LruCache
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.RemoteViews
-import android.util.LruCache
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,52 +28,61 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextOverflow
-import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
-import com.tk.quicksearch.shared.ui.components.AppPickerDrawerSearch
-import com.tk.quicksearch.shared.ui.components.AppPickerDrawerMessage
-import com.tk.quicksearch.shared.ui.components.SegmentedTile
-import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.utils.UserHandleUtils
+import com.tk.quicksearch.shared.ui.components.AppButton
+import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
+import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
+import com.tk.quicksearch.shared.ui.components.AppPickerDrawerMessage
+import com.tk.quicksearch.shared.ui.components.AppPickerDrawerSearch
+import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
+import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.components.TonalIconBadge
-import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.theme.AppShapes
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import java.util.concurrent.Executors
+import kotlin.coroutines.coroutineContext
 
 private val WidgetPickerStageHeight = 176.dp
 
@@ -79,18 +93,89 @@ private fun widgetPickerTileColor() = AppColors.DrawerTileBackground
 private const val WIDGET_PREVIEW_FALLBACK_SIZE_PX = 96
 private const val MAX_WIDGET_PREVIEW_DIMENSION_PX = 1024
 private const val MAX_WIDGET_PREVIEW_PIXELS = 1_048_576
+private const val MAX_CACHED_PREVIEW_BYTES = 24 * 1024 * 1024
+private const val MAX_CACHED_APP_ICON_BYTES = 4 * 1024 * 1024
+private const val CATALOG_TTL_MS = 120_000L
 private val WidgetPickerIconSize = 56.dp
 private val WIDGET_PANEL_GRID_ROW_HEIGHT_DP = 80f
 private val WIDGET_PANEL_GRID_GAP_DP = 8f
 
-private data class WidgetPickerApp(
+@OptIn(ExperimentalCoroutinesApi::class)
+private val widgetPickerMetadataDispatcher = Dispatchers.IO.limitedParallelism(4)
+
+private val widgetPreviewInflationDispatcher =
+    Executors.newFixedThreadPool(
+        Runtime.getRuntime().availableProcessors().coerceIn(2, 4),
+    ) { runnable ->
+        Thread(runnable, "WidgetPreviewInflate").apply { isDaemon = true }
+    }.asCoroutineDispatcher()
+
+internal data class WidgetPickerApp(
     val packageName: String,
     val profileId: Int,
+    val profile: UserHandle,
     val appLabel: String,
-    val icon: ImageBitmap?,
+    val appLabelLower: String,
     val widgets: List<WidgetPickerProvider>,
 ) {
     val key: String = "$packageName:$profileId"
+}
+
+/** A provider with its label, resolved once while the list loads rather than on every draw. */
+internal data class WidgetPickerProvider(
+    val info: AppWidgetProviderInfo,
+    val label: String,
+    val labelLower: String,
+)
+
+/**
+ * Short-lived in-memory cache for the widget picker's provider catalog and app icons.
+ *
+ * Invalidated whenever installed widget providers change ([WidgetPanelHost.onProvidersChanged])
+ * and evicted on idle/memory pressure ([com.tk.quicksearch.app.UiSurfaceMemoryManager]).
+ */
+internal object WidgetPickerCatalogCache {
+    @Volatile
+    private var cachedApps: List<WidgetPickerApp>? = null
+
+    @Volatile
+    private var cachedAtMs: Long = 0L
+
+    private val appIcons =
+        object : LruCache<String, ImageBitmap>(MAX_CACHED_APP_ICON_BYTES) {
+            override fun sizeOf(key: String, value: ImageBitmap): Int =
+                (value.width * value.height * 4).coerceAtLeast(1)
+        }
+
+    fun getCatalog(): List<WidgetPickerApp>? {
+        val apps = cachedApps ?: return null
+        if (SystemClock.elapsedRealtime() - cachedAtMs > CATALOG_TTL_MS) {
+            cachedApps = null
+            return null
+        }
+        return apps
+    }
+
+    fun putCatalog(apps: List<WidgetPickerApp>) {
+        cachedApps = apps
+        cachedAtMs = SystemClock.elapsedRealtime()
+    }
+
+    fun getAppIcon(key: String): ImageBitmap? = appIcons.get(key)
+
+    fun putAppIcon(key: String, icon: ImageBitmap) {
+        appIcons.put(key, icon)
+    }
+
+    fun invalidate() {
+        cachedApps = null
+        cachedAtMs = 0L
+    }
+
+    fun clearMemoryCaches() {
+        invalidate()
+        appIcons.evictAll()
+    }
 }
 
 private class WidgetPickerSearch(
@@ -98,6 +183,18 @@ private class WidgetPickerSearch(
     /** Apps listed only because some of their widgets' names match; they show just those widgets. */
     val widgetMatchKeys: Set<String>,
 )
+
+private fun applyStackFit(
+    apps: List<WidgetPickerApp>,
+    stackFit: WidgetStackFit?,
+    density: Density,
+): List<WidgetPickerApp> {
+    if (stackFit == null) return apps
+    return apps.mapNotNull { app ->
+        val matching = app.widgets.filter { stackFit.fits(it.info, density) }
+        if (matching.isEmpty()) null else app.copy(widgets = matching)
+    }
+}
 
 /** Keeps apps whose name matches [query] whole, and narrows the rest to the widgets whose names do. */
 private fun filterWidgetPickerApps(
@@ -109,20 +206,14 @@ private fun filterWidgetPickerApps(
     val widgetMatchKeys = mutableSetOf<String>()
     val filtered =
         apps.mapNotNull { app ->
-            if (app.appLabel.lowercase().contains(normalizedQuery)) return@mapNotNull app
-            val matches = app.widgets.filter { it.label.lowercase().contains(normalizedQuery) }
+            if (app.appLabelLower.contains(normalizedQuery)) return@mapNotNull app
+            val matches = app.widgets.filter { it.labelLower.contains(normalizedQuery) }
             if (matches.isEmpty()) return@mapNotNull null
             widgetMatchKeys += app.key
             app.copy(widgets = matches)
         }
     return WidgetPickerSearch(filtered, widgetMatchKeys)
 }
-
-/** A provider with its label, resolved once while the list loads rather than on every draw. */
-private data class WidgetPickerProvider(
-    val info: AppWidgetProviderInfo,
-    val label: String,
-)
 
 /** A row's preview, loaded and scaled to the row off the main thread. */
 private data class WidgetPickerPreview(
@@ -152,7 +243,51 @@ private class WidgetPickerPreviewCache {
     fun clear() = cache.evictAll()
 }
 
-private const val MAX_CACHED_PREVIEW_BYTES = 24 * 1024 * 1024
+private suspend fun loadWidgetPickerCatalog(
+    appWidgetManager: AppWidgetManager,
+    packageManager: PackageManager,
+): List<WidgetPickerApp> =
+    withContext(widgetPickerMetadataDispatcher) {
+        val grouped =
+            appWidgetManager.installedProviders
+                .groupBy { it.provider.packageName to UserHandleUtils.getIdentifier(it.profile) }
+        coroutineScope {
+            grouped.entries
+                .map { (appKey, providers) ->
+                    async {
+                        coroutineContext.ensureActive()
+                        val (packageName, profileId) = appKey
+                        val appInfo =
+                            runCatching { packageManager.getApplicationInfo(packageName, 0) }
+                                .getOrNull()
+                        val appLabel =
+                            appInfo?.let { packageManager.getApplicationLabel(it).toString() }
+                                ?: packageName
+                        WidgetPickerApp(
+                            packageName = packageName,
+                            profileId = profileId,
+                            profile = providers.first().profile,
+                            appLabel = appLabel,
+                            appLabelLower = appLabel.lowercase(),
+                            widgets =
+                                providers
+                                    .map { provider ->
+                                        val label =
+                                            runCatching { provider.loadLabel(packageManager) }
+                                                .getOrNull()
+                                                .orEmpty()
+                                        WidgetPickerProvider(
+                                            info = provider,
+                                            label = label,
+                                            labelLower = label.lowercase(),
+                                        )
+                                    }.sortedBy { it.labelLower },
+                        )
+                    }
+                }.awaitAll()
+                .sortedBy { it.appLabelLower }
+        }
+    }
 
 @Composable
 internal fun WidgetPickerSheet(
@@ -169,51 +304,20 @@ internal fun WidgetPickerSheet(
     val density = LocalDensity.current
     val appIconSizePx = with(density) { DesignTokens.Spacing40.roundToPx() }
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
-    val apps by produceState<List<WidgetPickerApp>?>(initialValue = null, appWidgetManager, packageManager, stackFit) {
-        value =
-            withContext(Dispatchers.IO) {
-                appWidgetManager.installedProviders
-                    .filter { provider -> stackFit == null || stackFit.fits(provider, density) }
-                    .groupBy { it.provider.packageName to UserHandleUtils.getIdentifier(it.profile) }
-                    .map { (appKey, providers) ->
-                        val (packageName, profileId) = appKey
-                        val appInfo =
-                            runCatching { packageManager.getApplicationInfo(packageName, 0) }
-                                .getOrNull()
-                        val profile = providers.first().profile
-                        WidgetPickerApp(
-                            packageName = packageName,
-                            profileId = profileId,
-                            appLabel =
-                                appInfo
-                                    ?.let { packageManager.getApplicationLabel(it).toString() }
-                                    ?: packageName,
-                            // Badging makes a cloned/profile-specific app visibly distinct even
-                            // when Android gives both copies the same app label and package name.
-                            icon =
-                                appInfo
-                                    ?.let { runCatching { packageManager.getApplicationIcon(it) }.getOrNull() }
-                                    ?.let { icon ->
-                                        runCatching { packageManager.getUserBadgedIcon(icon, profile) }
-                                            .getOrDefault(icon)
-                                    }
-                                    // Kept as a bitmap at its drawn size, not the full drawable.
-                                    ?.let { icon -> rasterize(icon, appIconSizePx, appIconSizePx) },
-                            widgets =
-                                providers
-                                    .map { provider ->
-                                        WidgetPickerProvider(
-                                            info = provider,
-                                            label =
-                                                runCatching { provider.loadLabel(packageManager) }
-                                                    .getOrNull()
-                                                    .orEmpty(),
-                                        )
-                                    }.sortedBy { it.label.lowercase() },
-                        )
-                    }
-                    .sortedBy { it.appLabel.lowercase() }
-            }
+    val initialCatalog = remember { WidgetPickerCatalogCache.getCatalog() }
+    val initialApps =
+        remember(initialCatalog, stackFit, density) {
+            initialCatalog?.let { applyStackFit(it, stackFit, density) }
+        }
+    val apps by produceState(initialValue = initialApps, appWidgetManager, packageManager, stackFit) {
+        val cached = WidgetPickerCatalogCache.getCatalog()
+        if (cached != null) {
+            value = applyStackFit(cached, stackFit, density)
+            return@produceState
+        }
+        val loaded = loadWidgetPickerCatalog(appWidgetManager, packageManager)
+        WidgetPickerCatalogCache.putCatalog(loaded)
+        value = applyStackFit(loaded, stackFit, density)
     }
     val search = remember(apps, query.text) { filterWidgetPickerApps(apps.orEmpty(), query.text) }
     val filteredApps = search.apps
@@ -256,6 +360,7 @@ internal fun WidgetPickerSheet(
                     item(key = "app:${app.key}", contentType = "app") {
                         WidgetPickerAppHeader(
                             app = app,
+                            appIconSizePx = appIconSizePx,
                             isExpanded = isExpanded,
                             onToggleExpanded = {
                                 expandedApps = if (app.key in expandedApps) expandedApps - app.key else expandedApps + app.key
@@ -343,15 +448,42 @@ private fun QuickNotePickerRow(
 @Composable
 private fun WidgetPickerAppHeader(
     app: WidgetPickerApp,
+    appIconSizePx: Int,
     isExpanded: Boolean,
     onToggleExpanded: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val chevronRotation by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = AppMotion.defaultSpatial(),
-        label = "widgetPickerChevronRotation",
-    )
+    val context = LocalContext.current
+    val iconKey = remember(app.key, appIconSizePx) { "${app.key}:$appIconSizePx" }
+    val appIcon by produceState(WidgetPickerCatalogCache.getAppIcon(iconKey), iconKey) {
+        if (value != null) return@produceState
+        val loaded =
+            withContext(Dispatchers.IO) {
+                val pm = context.packageManager
+                val rawIcon =
+                    runCatching { pm.getApplicationIcon(app.packageName) }.getOrNull()
+                        ?: return@withContext null
+                // Badging makes a cloned/profile-specific app visibly distinct even when Android
+                // gives both copies the same app label and package name.
+                val badged =
+                    if (app.profile != Process.myUserHandle()) {
+                        runCatching { pm.getUserBadgedIcon(rawIcon, app.profile) }.getOrDefault(rawIcon)
+                    } else {
+                        rawIcon
+                    }
+                rasterize(badged, appIconSizePx, appIconSizePx)
+            }
+        if (loaded != null) {
+            WidgetPickerCatalogCache.putAppIcon(iconKey, loaded)
+            value = loaded
+        }
+    }
+    val chevronRotationState =
+        animateFloatAsState(
+            targetValue = if (isExpanded) 180f else 0f,
+            animationSpec = AppMotion.defaultSpatial(),
+            label = "widgetPickerChevronRotation",
+        )
     SegmentedTile(
         index = 0,
         count = if (isExpanded) app.widgets.size + 1 else 1,
@@ -364,7 +496,7 @@ private fun WidgetPickerAppHeader(
             description = stringResource(R.string.widgets_picker_widget_count, app.widgets.size),
             leading = {
                 BitmapImage(
-                    bitmap = app.icon,
+                    bitmap = appIcon,
                     contentDescription = null,
                     modifier = Modifier.size(DesignTokens.Spacing40).clip(AppShapes.full),
                 )
@@ -374,7 +506,7 @@ private fun WidgetPickerAppHeader(
                     imageVector = MaterialSymbols.ExpandMore,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.rotate(chevronRotation),
+                    modifier = Modifier.graphicsLayer { rotationZ = chevronRotationState.value },
                 )
             },
         )
@@ -407,20 +539,35 @@ private fun WidgetPickerRow(
         value =
             withContext(Dispatchers.IO) {
                 val previewImage =
-                    runCatching { provider.loadPreviewImage(context, densityDpi) }.getOrNull()
-                        ?: runCatching {
-                            provider.loadPreviewImage(context, android.util.DisplayMetrics.DENSITY_DEVICE_STABLE)
-                        }.getOrNull()
-                        ?: runCatching {
-                            provider.loadPreviewImage(context, android.util.DisplayMetrics.DENSITY_DEFAULT)
-                        }.getOrNull()
-                WidgetPickerPreview(
-                    image = previewImage?.let { rasterize(it, stageWidthPx, stageHeightPx) },
-                    icon =
+                    if (provider.previewImage != 0) {
+                        var loaded: Drawable? = null
+                        val densities =
+                            intArrayOf(
+                                densityDpi,
+                                DisplayMetrics.DENSITY_DEVICE_STABLE,
+                                DisplayMetrics.DENSITY_DEFAULT,
+                            )
+                        for (i in densities.indices) {
+                            val d = densities[i]
+                            if (i > 0 && (0 until i).any { densities[it] == d }) continue
+                            loaded = runCatching { provider.loadPreviewImage(context, d) }.getOrNull()
+                            if (loaded != null) break
+                        }
+                        loaded?.let { rasterize(it, stageWidthPx, stageHeightPx) }
+                    } else {
+                        null
+                    }
+                // Only decode the fallback icon when there is no preview image to display.
+                val icon =
+                    if (previewImage == null) {
                         runCatching { provider.loadIcon(context, densityDpi) }
                             .getOrNull()
-                            ?.let { rasterize(it, iconSizePx, iconSizePx) },
-                ).also { previewCache.put(previewKey, it) }
+                            ?.let { rasterize(it, iconSizePx, iconSizePx) }
+                    } else {
+                        null
+                    }
+                WidgetPickerPreview(image = previewImage, icon = icon)
+                    .also { previewCache.put(previewKey, it) }
             }
     }
     val previewLayoutRes = remember(provider) {
@@ -534,46 +681,65 @@ private fun WidgetRemoteViewsPreview(
     fallbackIcon: ImageBitmap?,
     modifier: Modifier = Modifier,
 ) {
-    AndroidView(
-        modifier = modifier,
-        factory = { ctx ->
-            val container =
-                FrameLayout(ctx).apply {
-                    layoutParams =
-                        ViewGroup.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                        )
-                }
-            val inflated =
+    val context = LocalContext.current
+    val inflatedState by produceState<Pair<Boolean, View?>>(
+        initialValue = false to null,
+        context,
+        packageName,
+        layoutRes,
+    ) {
+        val bgView =
+            withContext(widgetPreviewInflationDispatcher) {
                 runCatching {
-                    RemoteViews(packageName, layoutRes).apply(ctx, container)
+                    val parent = FrameLayout(context)
+                    RemoteViews(packageName, layoutRes).apply(context, parent)
                 }.getOrNull()
-            if (inflated != null) {
-                container.addView(
-                    inflated,
-                    FrameLayout.LayoutParams(
-                        FrameLayout.LayoutParams.MATCH_PARENT,
-                        FrameLayout.LayoutParams.MATCH_PARENT,
-                    ),
-                )
-            } else if (fallbackIcon != null) {
-                val iconView =
-                    ImageView(ctx).apply {
-                        setImageBitmap(fallbackIcon.asAndroidBitmap())
-                        scaleType = ImageView.ScaleType.FIT_CENTER
-                    }
-                container.addView(
-                    iconView,
-                    FrameLayout.LayoutParams(
-                        FrameLayout.LayoutParams.MATCH_PARENT,
-                        FrameLayout.LayoutParams.MATCH_PARENT,
-                    ),
-                )
             }
-            container
-        },
-    )
+        val finalView =
+            bgView ?: runCatching {
+                val parent = FrameLayout(context)
+                RemoteViews(packageName, layoutRes).apply(context, parent)
+            }.getOrNull()
+        value = true to finalView
+    }
+    if (!inflatedState.first) {
+        Box(modifier = modifier)
+        return
+    }
+    val inflated = inflatedState.second
+    if (inflated != null) {
+        key(inflated) {
+            AndroidView(
+                modifier = modifier,
+                factory = { ctx ->
+                    FrameLayout(ctx).apply {
+                        layoutParams =
+                            ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                            )
+                        (inflated.parent as? ViewGroup)?.removeView(inflated)
+                        addView(
+                            inflated,
+                            FrameLayout.LayoutParams(
+                                FrameLayout.LayoutParams.MATCH_PARENT,
+                                FrameLayout.LayoutParams.MATCH_PARENT,
+                            ),
+                        )
+                    }
+                },
+                onRelease = { container -> container.removeAllViews() },
+            )
+        }
+    } else if (fallbackIcon != null) {
+        BitmapImage(
+            bitmap = fallbackIcon,
+            contentDescription = null,
+            modifier = modifier,
+        )
+    } else {
+        Box(modifier = modifier)
+    }
 }
 
 @Composable

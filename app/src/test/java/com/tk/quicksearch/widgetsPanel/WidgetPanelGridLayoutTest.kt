@@ -331,4 +331,19 @@ class WidgetPanelGridLayoutTest {
         assertEquals(null, result.byId(3).panelPage)
         assertEquals(home, result.byId(4))
     }
+
+    @Test
+    fun `grid occupancy bitmask tracks collisions and grows beyond initial rows`() {
+        val occupancy = WidgetGridOccupancy(initialRows = 4)
+        assertTrue(occupancy.canPlace(column = 0, row = 0, columnSpan = 2, rowSpan = 2))
+        occupancy.mark(column = 0, row = 0, columnSpan = 2, rowSpan = 2)
+        assertEquals(false, occupancy.canPlace(column = 1, row = 1, columnSpan = 2, rowSpan = 2))
+        assertTrue(occupancy.canPlace(column = 2, row = 0, columnSpan = 2, rowSpan = 2))
+
+        // Row well past initial capacity triggers backing array growth.
+        assertTrue(occupancy.canPlace(column = 1, row = 40, columnSpan = 3, rowSpan = 2))
+        occupancy.mark(column = 1, row = 40, columnSpan = 3, rowSpan = 2)
+        assertEquals(false, occupancy.canPlace(column = 3, row = 41, columnSpan = 1, rowSpan = 1))
+        assertTrue(occupancy.canPlace(column = 0, row = 40, columnSpan = 1, rowSpan = 2))
+    }
 }

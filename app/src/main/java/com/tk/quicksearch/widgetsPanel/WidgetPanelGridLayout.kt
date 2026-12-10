@@ -73,7 +73,7 @@ internal fun resolveWidgetGridLayout(
     var carried = emptyList<PanelWidgetInfo>()
     var page = 0
     while (page <= lastStoredPage || carried.isNotEmpty()) {
-        val occupied = mutableSetOf<Pair<Int, Int>>()
+        val occupied = WidgetGridOccupancy()
         val native = byPage[page].orEmpty()
         val nextCarried = mutableListOf<PanelWidgetInfo>()
         (native + carried).forEachIndexed { index, widget ->
@@ -96,19 +96,19 @@ internal fun resolveWidgetGridLayout(
                     requestedColumn != null &&
                     requestedRow != null &&
                     requestedRow <= maxRow &&
-                    canPlace(occupied, requestedColumn, requestedRow, columnSpan, rowSpan)
+                    occupied.canPlace(requestedColumn, requestedRow, columnSpan, rowSpan)
                 ) {
                     requestedColumn to requestedRow
                 } else {
-                    findFirstAvailablePosition(occupied, columnSpan, rowSpan, maxRow)
+                    occupied.findFirstAvailablePosition(columnSpan, rowSpan, maxRow)
                         // Taller than a page: it gets an empty page to itself.
-                        ?: (0 to 0).takeIf { occupied.isEmpty() }
+                        ?: (0 to 0).takeIf { occupied.isEmpty }
                 }
             if (position == null) {
                 nextCarried += widget
                 return@forEachIndexed
             }
-            markOccupied(occupied, position.first, position.second, columnSpan, rowSpan)
+            occupied.mark(position.first, position.second, columnSpan, rowSpan)
             placedById[widget.appWidgetId] =
                 widget.copy(
                     column = position.first,
@@ -193,13 +193,12 @@ internal fun moveWidgetToCell(
     }
 
     val displacedIds = overlapping.mapTo(mutableSetOf()) { it.appWidgetId }
-    val occupied = mutableSetOf<Pair<Int, Int>>()
-    markOccupied(occupied, clampedTargetColumn, clampedTargetRow, columnSpan, rowSpan)
+    val occupied = WidgetGridOccupancy()
+    occupied.mark(clampedTargetColumn, clampedTargetRow, columnSpan, rowSpan)
     others
         .filterNot { it.appWidgetId in displacedIds }
         .forEach { item ->
-            markOccupied(
-                occupied,
+            occupied.mark(
                 item.column ?: 0,
                 item.rowOrZero(),
                 item.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN,
@@ -213,7 +212,7 @@ internal fun moveWidgetToCell(
         val itemRowSpan = item.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN
         val itemColumn = (item.column ?: 0).coerceIn(0, WIDGET_PANEL_GRID_COLUMNS - itemColumnSpan)
         val row = nearestFreeRow(occupied, itemColumn, item.rowOrZero(), itemColumnSpan, itemRowSpan)
-        markOccupied(occupied, itemColumn, row, itemColumnSpan, itemRowSpan)
+        occupied.mark(itemColumn, row, itemColumnSpan, itemRowSpan)
         placedById[item.appWidgetId] = item.copy(column = itemColumn, row = row)
     }
     val overflowsPage = placedById.values.any { it.appWidgetId != appWidgetId && it.bottomRow() > pageRows }
@@ -280,7 +279,7 @@ private fun reorderWithinColumns(
 
 /** The free row closest to [preferredRow] for a rect in [column]; upward wins a tie. */
 private fun nearestFreeRow(
-    occupied: Set<Pair<Int, Int>>,
+    occupied: WidgetGridOccupancy,
     column: Int,
     preferredRow: Int,
     columnSpan: Int,
@@ -289,9 +288,9 @@ private fun nearestFreeRow(
     var distance = 0
     while (true) {
         val up = preferredRow - distance
-        if (up >= 0 && canPlace(occupied, column, up, columnSpan, rowSpan)) return up
+        if (up >= 0 && occupied.canPlace(column, up, columnSpan, rowSpan)) return up
         val down = preferredRow + distance
-        if (distance > 0 && canPlace(occupied, column, down, columnSpan, rowSpan)) return down
+        if (distance > 0 && occupied.canPlace(column, down, columnSpan, rowSpan)) return down
         distance++
     }
 }
@@ -365,9 +364,8 @@ private fun cascadePushDown(
 ): List<PanelWidgetInfo> {
     val byId = widgets.associateBy { it.appWidgetId }.toMutableMap()
     val anchor = byId[anchorAppWidgetId] ?: return widgets
-    val occupied = mutableSetOf<Pair<Int, Int>>()
-    markOccupied(
-        occupied = occupied,
+    val occupied = WidgetGridOccupancy()
+    occupied.mark(
         column = anchor.column ?: 0,
         row = anchor.row ?: 0,
         columnSpan = anchor.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN,
@@ -384,10 +382,10 @@ private fun cascadePushDown(
         val rowSpan = widget.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN
         val col = widget.column ?: 0
         var row = widget.row ?: 0
-        while (!canPlace(occupied, col, row, colSpan, rowSpan)) {
+        while (!occupied.canPlace(col, row, colSpan, rowSpan)) {
             row++
         }
-        markOccupied(occupied, col, row, colSpan, rowSpan)
+        occupied.mark(col, row, colSpan, rowSpan)
         if (row != (widget.row ?: 0)) {
             byId[widget.appWidgetId] = widget.copy(row = row)
         }
@@ -526,50 +524,75 @@ private fun dpToGridSpan(
     return max(1, rawSpan)
 }
 
-/** First free slot whose top row is at most [maxRow], or null when there is none. */
-internal fun findFirstAvailablePosition(
-    occupied: Set<Pair<Int, Int>>,
-    columnSpan: Int,
-    rowSpan: Int,
-    maxRow: Int = Int.MAX_VALUE,
-): Pair<Int, Int>? {
-    var row = 0
-    while (row <= maxRow) {
-        for (column in 0..(WIDGET_PANEL_GRID_COLUMNS - columnSpan)) {
-            if (canPlace(occupied, column, row, columnSpan, rowSpan)) {
-                return column to row
+/**
+ * Allocation-free occupancy bitmask for the 4-column widget grid: each row uses 4 bits (one per
+ * column), avoiding per-cell [Pair] boxing and [HashSet] hashing during live drags and resizes.
+ */
+internal class WidgetGridOccupancy(initialRows: Int = 16) {
+    private var rowMasks = IntArray(initialRows)
+    private var occupiedAny = false
+
+    val isEmpty: Boolean get() = !occupiedAny
+
+    fun canPlace(
+        column: Int,
+        row: Int,
+        columnSpan: Int,
+        rowSpan: Int,
+    ): Boolean {
+        if (row < 0 || column < 0 || columnSpan <= 0 || rowSpan <= 0) return false
+        val colMask = ((1 shl columnSpan) - 1) shl column
+        val limit = minOf(row + rowSpan, rowMasks.size)
+        for (r in row until limit) {
+            if ((rowMasks[r] and colMask) != 0) return false
+        }
+        return true
+    }
+
+    fun mark(
+        column: Int,
+        row: Int,
+        columnSpan: Int,
+        rowSpan: Int,
+    ) {
+        if (row < 0 || column < 0 || columnSpan <= 0 || rowSpan <= 0) return
+        val endRow = row + rowSpan
+        if (endRow > rowMasks.size) {
+            var nextSize = rowMasks.size.coerceAtLeast(16)
+            while (nextSize < endRow) nextSize *= 2
+            rowMasks = rowMasks.copyOf(nextSize)
+        }
+        val colMask = ((1 shl columnSpan) - 1) shl column
+        for (r in row until endRow) {
+            rowMasks[r] = rowMasks[r] or colMask
+        }
+        occupiedAny = true
+    }
+
+    /** First free slot whose top row is at most [maxRow], or null when there is none. */
+    fun findFirstAvailablePosition(
+        columnSpan: Int,
+        rowSpan: Int,
+        maxRow: Int = Int.MAX_VALUE,
+    ): Pair<Int, Int>? {
+        val maxCol = WIDGET_PANEL_GRID_COLUMNS - columnSpan
+        var row = 0
+        while (row <= maxRow) {
+            if (row < rowMasks.size && rowMasks[row] == FULL_ROW_MASK) {
+                row++
+                continue
             }
+            for (column in 0..maxCol) {
+                if (canPlace(column, row, columnSpan, rowSpan)) {
+                    return column to row
+                }
+            }
+            row++
         }
-        row++
+        return null
     }
-    return null
-}
 
-internal fun canPlace(
-    occupied: Set<Pair<Int, Int>>,
-    column: Int,
-    row: Int,
-    columnSpan: Int,
-    rowSpan: Int,
-): Boolean {
-    for (occupiedColumn in column until column + columnSpan) {
-        for (occupiedRow in row until row + rowSpan) {
-            if ((occupiedColumn to occupiedRow) in occupied) return false
-        }
-    }
-    return true
-}
-
-internal fun markOccupied(
-    occupied: MutableSet<Pair<Int, Int>>,
-    column: Int,
-    row: Int,
-    columnSpan: Int,
-    rowSpan: Int,
-) {
-    for (occupiedColumn in column until column + columnSpan) {
-        for (occupiedRow in row until row + rowSpan) {
-            occupied += occupiedColumn to occupiedRow
-        }
+    private companion object {
+        const val FULL_ROW_MASK = (1 shl WIDGET_PANEL_GRID_COLUMNS) - 1
     }
 }

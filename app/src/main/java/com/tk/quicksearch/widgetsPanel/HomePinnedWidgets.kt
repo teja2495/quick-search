@@ -138,29 +138,17 @@ internal fun Modifier.homeWidgetEditTapGuard(guard: HomeWidgetEditGuard): Modifi
             }
         }
 
-/** Process-wide source of the widgets pinned to Home, shared by the widgets panel and Home. */
+/** Process-wide source of the widgets pinned to Home, backed by [WidgetsPanelStore]. */
 internal object HomePinnedWidgetsStore {
-    private val state = MutableStateFlow<List<PanelWidgetInfo>>(emptyList())
-    private val loaded = AtomicBoolean(false)
-
-    // Single-threaded so placement writes land in the order they were made.
-    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    private val persistScope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
-
-    val widgets: StateFlow<List<PanelWidgetInfo>> = state.asStateFlow()
+    val widgets: StateFlow<List<PanelWidgetInfo>> get() = WidgetsPanelStore.homeWidgets
 
     suspend fun load(context: Context) {
-        if (loaded.get()) return
-        val appContext = context.applicationContext
-        val stored = withContext(Dispatchers.IO) { WidgetsPanelPreferences(appContext).getWidgets() }
-        // A publish that landed while reading is newer than what was read.
-        if (loaded.compareAndSet(false, true)) state.value = stored.homePinned()
+        WidgetsPanelStore.loadAndValidate(context)
     }
 
     /** Publishes the full panel widget list after it was persisted. */
     fun publish(widgets: List<PanelWidgetInfo>) {
-        loaded.set(true)
-        state.value = widgets.homePinned()
+        WidgetsPanelStore.publish(widgets)
     }
 
     /** Applies the placements in memory right away and persists them off the main thread. */
@@ -168,23 +156,7 @@ internal object HomePinnedWidgetsStore {
         context: Context,
         placements: Map<Int, HomeWidgetPlacement?>,
     ) {
-        if (placements.isEmpty()) return
-        state.value =
-            state.value.mapNotNull { widget ->
-                if (widget.appWidgetId in placements) {
-                    placements[widget.appWidgetId]?.let { widget.copy(home = it) }
-                } else {
-                    widget
-                }
-            }
-        val appContext = context.applicationContext
-        persistScope.launch {
-            val orphanedIds = WidgetsPanelPreferences(appContext).setHomePlacements(placements)
-            if (orphanedIds.isNotEmpty()) {
-                val host = AppWidgetHost(appContext, QUICK_SEARCH_WIDGET_HOST_ID)
-                orphanedIds.forEach { runCatching { host.deleteAppWidgetId(it) } }
-            }
-        }
+        WidgetsPanelStore.updateHomePlacements(context, placements)
     }
 
     /** Moves a Home widget to the panel: drops it from Home right away and persists off the main thread. */
@@ -192,13 +164,8 @@ internal object HomePinnedWidgetsStore {
         context: Context,
         ownerId: Int,
     ) {
-        state.value = state.value.filterNot { it.appWidgetId == ownerId }
-        val appContext = context.applicationContext
-        persistScope.launch { WidgetsPanelPreferences(appContext).moveHomeWidgetToPanel(ownerId) }
+        WidgetsPanelStore.moveHomeWidgetToPanel(context, ownerId)
     }
-
-    private fun List<PanelWidgetInfo>.homePinned(): List<PanelWidgetInfo> =
-        filter { widget -> widget.isOnHome && widget.pageIds.any { !isQuickNotePage(it) } }
 }
 
 /**
@@ -482,9 +449,9 @@ internal fun HomePinnedWidgetItem(
         val width = cellWidth * home.columnSpan + gap * (home.columnSpan - 1)
         val height = rowHeight * home.rowSpan + gap * (home.rowSpan - 1)
         val x = (cellWidth + gap) * home.column
-        val animatedX by animateDpAsState(x, HomeWidgetLayoutMotion, label = "homeWidgetX")
-        val animatedWidth by animateDpAsState(width, HomeWidgetLayoutMotion, label = "homeWidgetWidth")
-        val animatedHeight by animateDpAsState(height, HomeWidgetLayoutMotion, label = "homeWidgetHeight")
+        val animatedXState = animateDpAsState(x, HomeWidgetLayoutMotion, label = "homeWidgetX")
+        val animatedWidthState = animateDpAsState(width, HomeWidgetLayoutMotion, label = "homeWidgetWidth")
+        val animatedHeightState = animateDpAsState(height, HomeWidgetLayoutMotion, label = "homeWidgetHeight")
 
         // Home clips its content at its side edges. A selected widget touching an edge shrinks
         // just enough, away from that edge, for its overhanging resize pill to stay visible. One
@@ -494,7 +461,7 @@ internal fun HomePinnedWidgetItem(
         val endInset =
             if (home.column + home.columnSpan >= WIDGET_PANEL_GRID_COLUMNS) WidgetResizeVisualShort / 2 else 0.dp
         val horizontalInset = startInset + endInset
-        val editScale by animateFloatAsState(
+        val editScaleState = animateFloatAsState(
             targetValue =
                 if (isEditing && horizontalInset > 0.dp && width > horizontalInset) {
                     (width - horizontalInset) / width
@@ -507,12 +474,13 @@ internal fun HomePinnedWidgetItem(
         Box(
             modifier =
                 Modifier
-                    .offset { IntOffset(x = animatedX.roundToPx(), y = 0) }
+                    .offset { IntOffset(x = animatedXState.value.roundToPx(), y = 0) }
                     .widgetEditAction(onEdit.takeUnless { isEditing })
-                    .size(width = animatedWidth, height = animatedHeight)
+                    .animatedBoxSize(animatedWidthState, animatedHeightState)
                     .graphicsLayer {
-                        scaleX = editScale
-                        scaleY = editScale
+                        val scale = editScaleState.value
+                        scaleX = scale
+                        scaleY = scale
                         transformOrigin = TransformOrigin(scalePivotX, 0.5f)
                     }
                     .onGloballyPositioned { coordinates -> onWidgetBoundsChanged(coordinates.boundsInWindow()) }

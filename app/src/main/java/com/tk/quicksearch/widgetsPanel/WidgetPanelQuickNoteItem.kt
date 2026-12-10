@@ -122,12 +122,13 @@ internal fun BoxScope.QuickNotePanelGridItem(
     val y = widgetPanelPageOffset(widget) + (rowHeight + gap) * row
     val animatedY by
         animateDpAsState(targetValue = y, animationSpec = WidgetLayoutMotion, label = "quickNoteWidgetY")
-    val animatedHeight by
+    val animatedHeightState =
         animateDpAsState(
             targetValue = height,
             animationSpec = WidgetLayoutMotion,
             label = "quickNoteWidgetHeight",
         )
+    val widthState = rememberUpdatedState(width)
     var totalDragX by remember { mutableFloatStateOf(0f) }
     var totalDragY by remember { mutableFloatStateOf(0f) }
     val editScale by animateFloatAsState(
@@ -139,7 +140,7 @@ internal fun BoxScope.QuickNotePanelGridItem(
     Box(
         modifier =
             Modifier
-                .size(width = width, height = animatedHeight)
+                .animatedBoxSize(widthState, animatedHeightState)
                 .offset {
                     IntOffset(
                         x = with(density) { x.roundToPx() },

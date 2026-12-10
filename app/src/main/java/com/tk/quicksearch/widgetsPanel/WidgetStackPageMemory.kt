@@ -42,6 +42,13 @@ internal object WidgetStackPageMemory {
         }
     }
 
+    fun invalidate() {
+        synchronized(this) {
+            viewed.clear()
+            loaded = false
+        }
+    }
+
     /** The page of [pageIds] last viewed, if any. */
     fun viewedPage(onHome: Boolean, pageIds: List<Int>): Int? = pageIds.firstOrNull { entry(onHome, it) in viewed }
 
@@ -54,7 +61,7 @@ internal object WidgetStackPageMemory {
         if (viewedPage(onHome, pageIds) == pageId) return
         pageIds.forEach { viewed.remove(entry(onHome, it)) }
         viewed.add(entry(onHome, pageId))
-        WidgetsPanelPreferences(context).setViewedStackPages(viewed.joinToString(SEPARATOR))
+        WidgetsPanelStore.saveViewedStackPages(context, viewed.joinToString(SEPARATOR))
     }
 
     private const val SEPARATOR = ","

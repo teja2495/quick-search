@@ -145,20 +145,19 @@ internal fun List<PanelWidgetInfo>.withNewPanelWidgetPlaced(
     val columnSpan = (added.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN).coerceIn(1, WIDGET_PANEL_GRID_COLUMNS)
     val rowSpan =
         (added.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN).coerceIn(1, WIDGET_PANEL_MAX_ROW_SPAN).coerceAtMost(pageRows)
-    val occupied = mutableSetOf<Pair<Int, Int>>()
+    val occupied = WidgetGridOccupancy()
     others.forEach { widget ->
         val column = widget.column ?: return@forEach
         val row = widget.row ?: return@forEach
         if (widget.pageOrZero() != page) return@forEach
-        markOccupied(
-            occupied,
+        occupied.mark(
             column,
             row,
             widget.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN,
             widget.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN,
         )
     }
-    val slot = findFirstAvailablePosition(occupied, columnSpan, rowSpan, maxRow = pageRows - rowSpan)
+    val slot = occupied.findFirstAvailablePosition(columnSpan, rowSpan, maxRow = pageRows - rowSpan)
     val placed =
         if (slot != null) {
             added.copy(panelPage = page.takeIf { it > 0 }, column = slot.first, row = slot.second)
@@ -189,20 +188,19 @@ internal fun List<PanelWidgetInfo>.withPanelWidgetMovedToPage(
         if (zone == WidgetPanelPageZone.NewPage) {
             null
         } else {
-            val occupied = mutableSetOf<Pair<Int, Int>>()
+            val occupied = WidgetGridOccupancy()
             forEach { widget ->
                 if (!widget.isInPanel || widget.appWidgetId == appWidgetId || widget.pageOrZero() != targetPage) {
                     return@forEach
                 }
-                markOccupied(
-                    occupied,
+                occupied.mark(
                     widget.column ?: return@forEach,
                     widget.row ?: return@forEach,
                     widget.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN,
                     widget.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN,
                 )
             }
-            findFirstAvailablePosition(occupied, columnSpan, rowSpan, maxRow = pageRows - rowSpan)
+            occupied.findFirstAvailablePosition(columnSpan, rowSpan, maxRow = pageRows - rowSpan)
         }
     // With no room, a fresh page takes the target page's place and later pages shift down.
     val insertedPage = if (slot == null) (if (zone == WidgetPanelPageZone.Previous) currentPage else targetPage) else null

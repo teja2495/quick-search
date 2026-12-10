@@ -18,9 +18,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -72,37 +75,40 @@ private fun WidgetPanelPageZoneStrip(
     hovered: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val visibility by
+    val visibilityState =
         animateFloatAsState(
             targetValue = if (visible) 1f else 0f,
             animationSpec = tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedEasing),
             label = "widgetPanelPageZoneVisibility",
         )
-    val glowAlpha by
+    val glowAlphaState =
         animateFloatAsState(
             targetValue = if (hovered) AppColors.ContentMutedAlpha else AppColors.TintEmphasisAlpha,
             label = "widgetPanelPageZoneGlow",
         )
-    val contentScale by
+    val contentScaleState =
         animateFloatAsState(
             targetValue = if (hovered) PageZoneHoveredScale else 1f,
             animationSpec = AppMotion.fastSpatial(),
             label = "widgetPanelPageZoneScale",
         )
-    if (visibility <= 0f) return
+    val isRendered by remember { derivedStateOf { visibilityState.value > 0f } }
+    if (!visible && !isRendered) return
     val color = homeTextColor()
     val atTop = zone == WidgetPanelPageZone.Previous
-    val glow = color.copy(alpha = glowAlpha)
     Box(
         modifier =
             modifier
                 .fillMaxWidth()
-                .graphicsLayer { alpha = visibility }
-                .background(
-                    Brush.verticalGradient(
-                        if (atTop) listOf(glow, Color.Transparent) else listOf(Color.Transparent, glow),
-                    ),
-                )
+                .graphicsLayer { alpha = visibilityState.value }
+                .drawBehind {
+                    val glow = color.copy(alpha = glowAlphaState.value)
+                    drawRect(
+                        Brush.verticalGradient(
+                            if (atTop) listOf(glow, Color.Transparent) else listOf(Color.Transparent, glow),
+                        ),
+                    )
+                }
                 .then(if (atTop) Modifier.statusBarsPadding() else Modifier)
                 .height(PageZoneHeight),
         contentAlignment = Alignment.Center,
@@ -112,8 +118,9 @@ private fun WidgetPanelPageZoneStrip(
                 Modifier
                     .height(DesignTokens.MinTouchTarget)
                     .graphicsLayer {
-                        scaleX = contentScale
-                        scaleY = contentScale
+                        val scale = contentScaleState.value
+                        scaleX = scale
+                        scaleY = scale
                     },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),

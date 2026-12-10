@@ -53,6 +53,9 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.performHapticFeedbackSafely
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
@@ -117,16 +120,23 @@ internal fun WidgetPanelPageReorderSheet(
     val previews by produceState(emptyMap<Int, PageItemPreview>(), itemKey, folderNames, quickNoteLabel) {
         value = withContext(Dispatchers.IO) {
             val packageManager = context.packageManager
-            placed.associate { widget ->
-                coroutineContext.ensureActive()
-                widget.appWidgetId to
-                    loadPreview(widget, folderNames, quickNoteLabel, maxTilePx) { id ->
-                        val info = appWidgetHost.providerInfo(id)
-                        val label = info?.let { runCatching { it.loadLabel(packageManager) }.getOrNull() }.orEmpty()
-                        val provider =
-                            info?.provider ?: widget.providerOf(id)
-                        label to provider?.let { WidgetPanelSnapshots.read(context, id, it) }
+            coroutineScope {
+                placed.map { widget ->
+                    async {
+                        coroutineContext.ensureActive()
+                        widget.appWidgetId to
+                            loadPreview(widget, folderNames, quickNoteLabel) { id ->
+                                val info = appWidgetHost.providerInfo(id)
+                                val label =
+                                    info?.let { runCatching { it.loadLabel(packageManager) }.getOrNull() }.orEmpty()
+                                val provider = info?.provider ?: widget.providerOf(id)
+                                label to
+                                    provider?.let {
+                                        WidgetPanelSnapshots.readThumbnail(context, id, it, maxTilePx, maxTilePx)
+                                    }
+                            }
                     }
+                }.awaitAll().toMap()
             }
         }
     }
@@ -237,12 +247,15 @@ internal fun WidgetPanelPageReorderSheet(
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 val names =
-                                    items
-                                        .sortedWith(compareBy({ it.row }, { it.column }))
-                                        .mapNotNull { previews[it.appWidgetId]?.label?.takeIf(String::isNotBlank) }
+                                    remember(items, previews) {
+                                        items
+                                            .sortedWith(compareBy({ it.row }, { it.column }))
+                                            .mapNotNull { previews[it.appWidgetId]?.label?.takeIf(String::isNotBlank) }
+                                            .joinToString()
+                                    }
                                 if (names.isNotEmpty()) {
                                     Text(
-                                        text = names.joinToString(),
+                                        text = names,
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 2,
@@ -328,14 +341,13 @@ private suspend fun loadPreview(
     widget: PanelWidgetInfo,
     folderNames: Map<String, String>,
     quickNoteLabel: String,
-    maxTilePx: Int,
-    loadWidget: suspend (id: Int) -> Pair<String, android.graphics.Bitmap?>,
+    loadWidget: suspend (id: Int) -> Pair<String, ImageBitmap?>,
 ): PageItemPreview {
     widget.panelFolderId?.let { folderId ->
         return PageItemPreview(folderNames[folderId].orEmpty(), image = null, icon = MaterialSymbols.Folder)
     }
     val shownId = WidgetStackPageMemory.viewedPage(onHome = false, widget.pageIds) ?: widget.appWidgetId
     if (isQuickNotePage(shownId)) return PageItemPreview(quickNoteLabel, image = null, icon = MaterialSymbols.EditNote)
-    val (label, snapshot) = loadWidget(shownId)
-    return PageItemPreview(label, snapshot?.let { fitThumbnail(it, maxTilePx, maxTilePx) }, MaterialSymbols.Widgets)
+    val (label, thumbnail) = loadWidget(shownId)
+    return PageItemPreview(label, thumbnail, MaterialSymbols.Widgets)
 }

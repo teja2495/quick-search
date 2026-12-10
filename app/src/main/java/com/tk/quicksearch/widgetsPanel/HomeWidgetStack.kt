@@ -154,6 +154,8 @@ private data class HomeWidgetDrag(
     // Placements when the drag began; each move re-slots the dragged widget among these, so rows
     // it passes through on the way are not left split.
     val startWidgets: List<PanelWidgetInfo>,
+    val startVisual: List<HomeLayoutEntry>,
+    val startOthers: List<HomeLayoutEntry>,
 )
 
 /**
@@ -213,7 +215,16 @@ internal fun HomeWidgetStack(
     val appliedLegacyGaps = remember { HashSet<Int>() }
 
     val displayWidgets = liveWidgets ?: widgets
-    val entries = homeLayoutEntries(layoutOrder, isReversed, if (showWidgets) displayWidgets else emptyList())
+    val entries =
+        remember(layoutOrder, isReversed, showWidgets, displayWidgets) {
+            homeLayoutEntries(layoutOrder, isReversed, if (showWidgets) displayWidgets else emptyList())
+        }
+    val placementsByKey =
+        remember(entries) {
+            entries
+                .filterIsInstance<HomeLayoutEntry.Widget>()
+                .associate { it.key to it.widget.home }
+        }
 
     val currentWidgets by rememberUpdatedState(widgets)
     val currentDisplayWidgets by rememberUpdatedState(displayWidgets)
@@ -364,6 +375,11 @@ internal fun HomeWidgetStack(
                         }
                     other.appWidgetId to distance
                 }.toMap()
+        val startVisual = homeLayoutEntries(currentLayoutOrder, currentIsReversed, currentDisplayWidgets)
+        val startOthers =
+            startVisual.filterNot {
+                it is HomeLayoutEntry.Widget && it.widget.appWidgetId == appWidgetId
+            }
         drag =
             HomeWidgetDrag(
                 appWidgetId = appWidgetId,
@@ -373,6 +389,8 @@ internal fun HomeWidgetStack(
                 startStackHeight = stackHeight,
                 startDistances = startDistances,
                 startWidgets = currentDisplayWidgets,
+                startVisual = startVisual,
+                startOthers = startOthers,
             )
         dragTargetIndex = -1
         draggedCurrentTop = startTop
@@ -388,7 +406,7 @@ internal fun HomeWidgetStack(
     ) {
         val active = drag ?: return
         dragOffsetY = totalDy
-        val visual = homeLayoutEntries(currentLayoutOrder, currentIsReversed, active.startWidgets)
+        val visual = active.startVisual
         val draggedHeight = bounds[active.appWidgetId]?.height ?: 0
         // Rounded like the layout rounds it, so widgets holding still don't drift by a pixel per step.
         val stepPx = with(density) { HomeWidgetGapStep.roundToPx().toFloat() }
@@ -398,10 +416,7 @@ internal fun HomeWidgetStack(
         val frameShift = if (currentIsReversed) active.startStackHeight - stackHeightPx[0] else 0f
         val fingerTop = active.startTop + totalDy
         val draggedCenter = fingerTop + draggedHeight / 2f
-        val others =
-            visual.filterNot {
-                it is HomeLayoutEntry.Widget && it.widget.appWidgetId == active.appWidgetId
-            }
+        val others = active.startOthers
         var targetIndex = others.size
         for ((index, entry) in others.withIndex()) {
             val entryBounds = bounds[entry.key] ?: continue
@@ -471,7 +486,7 @@ internal fun HomeWidgetStack(
             ) { widgetId ->
                 if (widgetId == active.appWidgetId) fingerDistance else active.startDistances[widgetId]
             }
-        liveWidgets =
+        val nextLiveWidgets =
             reordered.map { widget ->
                 val home = widget.home ?: return@map widget
                 val gapPx = gapsPx[widget.appWidgetId] ?: 0f
@@ -489,6 +504,9 @@ internal fun HomeWidgetStack(
                 val next = home.copy(gapSteps = gapSteps, offsetSteps = offsetSteps)
                 if (next == home) widget else widget.copy(home = next)
             }
+        if (nextLiveWidgets != liveWidgets) {
+            liveWidgets = nextLiveWidgets
+        }
     }
 
     fun resizePreview(
@@ -496,8 +514,18 @@ internal fun HomeWidgetStack(
         resize: WidgetGridResize,
     ) {
         isInteracting = true
+        val clampedRowSpan = resize.rowSpan.coerceIn(1, WIDGET_PANEL_MAX_ROW_SPAN)
+        val base = liveWidgets ?: currentWidgets
+        val currentTarget = base.firstOrNull { it.appWidgetId == appWidgetId }?.home
+        if (currentTarget != null &&
+            currentTarget.column == resize.column &&
+            currentTarget.columnSpan == resize.columnSpan &&
+            currentTarget.rowSpan == clampedRowSpan
+        ) {
+            return
+        }
         liveWidgets =
-            (liveWidgets ?: currentWidgets).map { widget ->
+            base.map { widget ->
                 val home = widget.home
                 if (widget.appWidgetId != appWidgetId || home == null) {
                     widget
@@ -507,7 +535,7 @@ internal fun HomeWidgetStack(
                             home.copy(
                                 column = resize.column,
                                 columnSpan = resize.columnSpan,
-                                rowSpan = resize.rowSpan.coerceIn(1, WIDGET_PANEL_MAX_ROW_SPAN),
+                                rowSpan = clampedRowSpan,
                             ),
                     )
                 }
@@ -711,10 +739,6 @@ internal fun HomeWidgetStack(
         val placeables = measurables.map { it.measure(childConstraints) }
         // Keyed rather than positional: a widget whose provider is gone composes nothing, so
         // entries and measured children don't line up.
-        val placementsByKey =
-            entries
-                .filterIsInstance<HomeLayoutEntry.Widget>()
-                .associate { it.key to it.widget.home }
         val widgetIds = measurables.map { it.layoutId as? Int }
         val stack =
             placeHomeStack(

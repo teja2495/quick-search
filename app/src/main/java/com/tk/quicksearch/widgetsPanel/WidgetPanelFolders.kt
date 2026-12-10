@@ -161,7 +161,7 @@ internal fun rememberPanelFolders(uiState: SearchUiState): Map<String, ResolvedA
     }
 
 /** Everything the panel grid needs to draw folder tiles. */
-internal class PanelFolderTiles(
+internal data class PanelFolderTiles(
     val folders: Map<String, ResolvedAppFolder>,
     val appearance: PanelFolderAppearance,
     val actions: WidgetPanelFolderActions,
@@ -228,8 +228,8 @@ internal fun BoxScope.FolderPanelGridItem(
         WidgetLayoutMotion,
         label = "folderTileY",
     )
-    val animatedWidth by animateDpAsState(width, WidgetLayoutMotion, label = "folderTileWidth")
-    val animatedHeight by animateDpAsState(height, WidgetLayoutMotion, label = "folderTileHeight")
+    val animatedWidthState = animateDpAsState(width, WidgetLayoutMotion, label = "folderTileWidth")
+    val animatedHeightState = animateDpAsState(height, WidgetLayoutMotion, label = "folderTileHeight")
     val editScale by animateFloatAsState(
         targetValue = if (isEditing) WIDGET_EDIT_LIFT_SCALE else 1f,
         animationSpec = AppMotion.defaultSpatial(),
@@ -299,7 +299,7 @@ internal fun BoxScope.FolderPanelGridItem(
     Box(
         modifier =
             Modifier
-                .size(width = animatedWidth, height = animatedHeight)
+                .animatedBoxSize(animatedWidthState, animatedHeightState)
                 .offset {
                     IntOffset(
                         x = with(density) { animatedX.roundToPx() },

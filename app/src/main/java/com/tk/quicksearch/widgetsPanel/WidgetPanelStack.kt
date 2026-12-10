@@ -2,7 +2,6 @@ package com.tk.quicksearch.widgetsPanel
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
-import android.graphics.Bitmap
 import android.os.Process
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
@@ -43,7 +42,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -148,7 +146,6 @@ internal fun BoxScope.WidgetPanelPageContent(
     providerInfo: AppWidgetProviderInfo,
     isNearViewport: Boolean,
     showHostedWidget: Boolean,
-    hasWidgetContent: Boolean,
     appWidgetManager: AppWidgetManager,
     appWidgetHost: WidgetPanelHost,
     width: Dp,
@@ -157,26 +154,31 @@ internal fun BoxScope.WidgetPanelPageContent(
     rowSpan: Int,
 ) {
     val context = LocalContext.current
+    val hasWidgetContent by appWidgetHost.contentAvailableState(appWidgetId)
     val showsLiveContent = showHostedWidget && hasWidgetContent
     val shouldReadSnapshot =
         isNearViewport && !showsLiveContent && providerInfo.profile == Process.myUserHandle()
-    var snapshot by remember(appWidgetId, providerInfo.provider, shouldReadSnapshot) {
-        mutableStateOf<Bitmap?>(null)
+    val cachedPreview =
+        remember(appWidgetId, providerInfo.provider, shouldReadSnapshot) {
+            if (shouldReadSnapshot) WidgetPanelSnapshots.getCached(appWidgetId, providerInfo.provider) else null
+        }
+    var preview by remember(appWidgetId, providerInfo.provider, shouldReadSnapshot) {
+        mutableStateOf(cachedPreview)
     }
     var snapshotPending by remember(appWidgetId, providerInfo.provider, shouldReadSnapshot) {
-        mutableStateOf(shouldReadSnapshot)
+        mutableStateOf(shouldReadSnapshot && cachedPreview == null)
     }
     LaunchedEffect(appWidgetId, providerInfo.provider, shouldReadSnapshot) {
-        if (shouldReadSnapshot) {
-            snapshot = WidgetPanelSnapshots.read(context.applicationContext, appWidgetId, providerInfo.provider)
+        if (shouldReadSnapshot && preview == null) {
+            preview = WidgetPanelSnapshots.read(context.applicationContext, appWidgetId, providerInfo.provider)
             snapshotPending = false
         }
     }
-    val preview = remember(snapshot) { snapshot?.asImageBitmap() }
 
-    if (preview != null) {
+    val currentPreview = preview
+    if (currentPreview != null) {
         Image(
-            bitmap = preview,
+            bitmap = currentPreview,
             contentDescription = null,
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.matchParentSize().clip(AppShapes.widgetPanelCard),

@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -99,7 +100,6 @@ internal fun WidgetPanelGrid(
     showHostedWidgets: Boolean,
     appWidgetManager: AppWidgetManager,
     appWidgetHost: WidgetPanelHost,
-    widgetContentAvailable: Map<Int, Boolean>,
     editingWidgetId: Int?,
     layoutEditingEnabled: Boolean,
     density: Density,
@@ -178,6 +178,7 @@ internal fun WidgetPanelGrid(
         var liveLayout by remember { mutableStateOf<List<PanelWidgetInfo>?>(null) }
         val displayLayout = liveLayout.takeIf { layoutEditingEnabled } ?: laidOut
         val movePreview = remember(laidOut) { WidgetMovePreview() }
+        val lastResizePreview = remember { arrayOfNulls<Pair<Int, WidgetGridResize>>(1) }
         var hostDragStart by remember { mutableStateOf<PanelWidgetInfo?>(null) }
         var quickNoteDragStart by remember { mutableStateOf<PanelWidgetInfo?>(null) }
         val scope = rememberCoroutineScope()
@@ -217,15 +218,17 @@ internal fun WidgetPanelGrid(
                 // Over a page zone the widget leaves the grid and reaches into the zone, one row past
                 // the page's edge; the rest of the page goes back to how it was. Dropping it there
                 // moves it to that page.
-                movePreview.update(appWidgetId, page, column, requestedRow.coerceIn(-1, maxRow + 1))
-                liveLayout =
-                    laidOut.map {
-                        if (it.appWidgetId == appWidgetId) {
-                            it.copy(column = column, row = requestedRow.coerceIn(-1, maxRow + 1))
-                        } else {
-                            it
+                val hoveredRow = requestedRow.coerceIn(-1, maxRow + 1)
+                if (movePreview.update(appWidgetId, page, column, hoveredRow)) {
+                    liveLayout =
+                        laidOut.map {
+                            if (it.appWidgetId == appWidgetId) {
+                                it.copy(column = column, row = hoveredRow)
+                            } else {
+                                it
+                            }
                         }
-                    }
+                }
                 return
             }
             val row = requestedRow.coerceIn(0, maxRow)
@@ -250,6 +253,7 @@ internal fun WidgetPanelGrid(
             val droppedId = movePreview.lastRequest?.first
             liveLayout = null
             movePreview.reset()
+            lastResizePreview[0] = null
             pager.clearDragZones()
             if (final == null) return
             val moved =
@@ -287,9 +291,13 @@ internal fun WidgetPanelGrid(
         }
 
         fun previewResize(appWidgetId: Int, resize: WidgetGridResize) {
+            val bounded = resize.withinPage(pageRows)
+            val request = appWidgetId to bounded
+            if (lastResizePreview[0] == request) return
+            lastResizePreview[0] = request
             liveLayout =
                 resolveWidgetGridLayout(
-                    resizeWidgetInGrid(liveLayout ?: laidOut, appWidgetId, resize.withinPage(pageRows), specs),
+                    resizeWidgetInGrid(liveLayout ?: laidOut, appWidgetId, bounded, specs),
                     specs,
                     pageRows,
                     compactPages = false,
@@ -297,9 +305,11 @@ internal fun WidgetPanelGrid(
         }
 
         // A tick when the dragged widget enters a page zone, where dropping it moves it there.
-        val hoveredZone = pager.hoveredZone
-        LaunchedEffect(hoveredZone) {
-            if (hoveredZone != null) hapticGestureThreshold(view, true)
+        LaunchedEffect(pager) {
+            snapshotFlow { pager.hoveredZone }
+                .collect { zone ->
+                    if (zone != null) hapticGestureThreshold(view, true)
+                }
         }
 
         val currentGridUnitWidthPx by rememberUpdatedState(gridUnitWidthPx)
@@ -417,7 +427,6 @@ internal fun WidgetPanelGrid(
                             showHostedWidget = canHost && (isNearViewport || isEditing),
                             appWidgetManager = appWidgetManager,
                             appWidgetHost = appWidgetHost,
-                            widgetContentAvailable = widgetContentAvailable,
                             isEditing = isEditing,
                             layoutEditingEnabled = layoutEditingEnabled,
                             cellWidth = cellWidth,
@@ -468,7 +477,6 @@ private fun BoxScope.WidgetPanelGridItem(
     showHostedWidget: Boolean,
     appWidgetManager: AppWidgetManager,
     appWidgetHost: WidgetPanelHost,
-    widgetContentAvailable: Map<Int, Boolean>,
     isEditing: Boolean,
     layoutEditingEnabled: Boolean,
     cellWidth: Dp,
@@ -508,9 +516,9 @@ private fun BoxScope.WidgetPanelGridItem(
     // resulting reflow feel continuous instead of snapping between row/column boundaries.
     val animatedX by animateDpAsState(targetValue = x, animationSpec = WidgetLayoutMotion, label = "widgetX")
     val animatedY by animateDpAsState(targetValue = y, animationSpec = WidgetLayoutMotion, label = "widgetY")
-    val animatedWidth by
+    val animatedWidthState =
         animateDpAsState(targetValue = width, animationSpec = WidgetLayoutMotion, label = "widgetWidth")
-    val animatedHeight by
+    val animatedHeightState =
         animateDpAsState(targetValue = height, animationSpec = WidgetLayoutMotion, label = "widgetHeight")
     val editScale by animateFloatAsState(
         targetValue = if (isEditing) WIDGET_EDIT_LIFT_SCALE else 1f,
@@ -571,7 +579,7 @@ private fun BoxScope.WidgetPanelGridItem(
     Box(
         modifier =
             Modifier
-                .size(width = animatedWidth, height = animatedHeight)
+                .animatedBoxSize(animatedWidthState, animatedHeightState)
                 .widgetEditAction(onEdit.takeIf { layoutEditingEnabled && !isEditing })
                 .offset {
                     IntOffset(
@@ -602,7 +610,6 @@ private fun BoxScope.WidgetPanelGridItem(
                     providerInfo = info,
                     isNearViewport = isNearViewport,
                     showHostedWidget = showHostedWidget,
-                    hasWidgetContent = widgetContentAvailable[id] == true,
                     appWidgetManager = appWidgetManager,
                     appWidgetHost = appWidgetHost,
                     width = width,

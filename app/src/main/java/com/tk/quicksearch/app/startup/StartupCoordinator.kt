@@ -17,6 +17,7 @@ import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
 import com.tk.quicksearch.searchEngines.AmazonRegionDetector
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.shared.util.MemoryDiagnostics
+import com.tk.quicksearch.widgetsPanel.WidgetsPanelStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -113,6 +114,9 @@ class StartupCoordinator(
         }
 
         scheduleBackgroundPreload()
+        lifecycleScope.launch(Dispatchers.IO) {
+            WidgetsPanelStore.warmInBackground(context)
+        }
         scheduleUpdateCheck()
 
         lifecycleScope.launch {

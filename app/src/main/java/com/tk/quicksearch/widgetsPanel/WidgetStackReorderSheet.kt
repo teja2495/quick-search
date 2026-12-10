@@ -53,6 +53,9 @@ import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.performHapticFeedbackSafely
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import sh.calvin.reorderable.ReorderableItem
@@ -100,28 +103,31 @@ internal fun WidgetStackReorderSheet(
     val rows by produceState(emptyMap<Int, StackPageRow>(), pageKey, quickNoteLabel, quickSearchLabel) {
         value = withContext(Dispatchers.IO) {
             val packageManager = context.packageManager
-            pageKey.mapNotNull { id ->
-                coroutineContext.ensureActive()
-                if (isQuickNotePage(id)) {
-                    return@mapNotNull id to
-                        StackPageRow(quickNoteLabel, quickSearchLabel, thumbnail = null, icon = MaterialSymbols.EditNote)
-                }
-                val info = appWidgetHost.providerInfo(id) ?: return@mapNotNull null
-                val label = runCatching { info.loadLabel(packageManager) }.getOrNull().orEmpty()
-                val appLabel =
-                    runCatching {
-                        packageManager.getApplicationLabel(
-                            packageManager.getApplicationInfo(info.provider.packageName, 0),
-                        ).toString()
-                    }.getOrDefault(info.provider.packageName)
-                val thumbnail =
-                    WidgetPanelSnapshots.read(context, id, info.provider)
-                        ?.let { fitThumbnail(it, thumbWidthPx, thumbHeightPx) }
-                        ?: runCatching { info.loadIcon(context, density.density.times(160).toInt()) }
-                            .getOrNull()
-                            ?.let { rasterize(it, thumbHeightPx, thumbHeightPx) }
-                id to StackPageRow(label.ifBlank { appLabel }, appLabel, thumbnail)
-            }.toMap()
+            coroutineScope {
+                pageKey.map { id ->
+                    async {
+                        coroutineContext.ensureActive()
+                        if (isQuickNotePage(id)) {
+                            return@async id to
+                                StackPageRow(quickNoteLabel, quickSearchLabel, thumbnail = null, icon = MaterialSymbols.EditNote)
+                        }
+                        val info = appWidgetHost.providerInfo(id) ?: return@async null
+                        val label = runCatching { info.loadLabel(packageManager) }.getOrNull().orEmpty()
+                        val appLabel =
+                            runCatching {
+                                packageManager.getApplicationLabel(
+                                    packageManager.getApplicationInfo(info.provider.packageName, 0),
+                                ).toString()
+                            }.getOrDefault(info.provider.packageName)
+                        val thumbnail =
+                            WidgetPanelSnapshots.readThumbnail(context, id, info.provider, thumbWidthPx, thumbHeightPx)
+                                ?: runCatching { info.loadIcon(context, density.density.times(160).toInt()) }
+                                    .getOrNull()
+                                    ?.let { rasterize(it, thumbHeightPx, thumbHeightPx) }
+                        id to StackPageRow(label.ifBlank { appLabel }, appLabel, thumbnail)
+                    }
+                }.awaitAll().filterNotNull().toMap()
+            }
         }
     }
 
