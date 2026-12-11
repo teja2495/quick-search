@@ -9,50 +9,13 @@ class LlmModelPickerFilterTest {
     private fun List<LlmTextModel>.ids() = map { it.id }.toSet()
 
     @Test
-    fun geminiKeepsAliasesLatestGemmaAndNewestFlashProFlashLite() {
-        val catalog =
-            models(
-                "gemini-2.5-flash",
-                "gemini-2.5-flash-lite",
-                "gemini-2.5-pro",
-                "gemini-3-flash-preview",
-                "gemini-3.1-flash-lite",
-                "gemini-3.1-flash-lite-preview",
-                "gemini-3.1-pro-preview",
-                "gemini-3.1-pro-preview-customtools",
-                "gemini-3.5-flash",
-                "gemini-3.5-flash-lite",
-                "gemini-3.8-flash",
-                "gemini-3.8-live",
-                "gemini-omni-flash-preview",
-                "gemini-flash-latest",
-                "gemini-flash-lite-latest",
-                "gemini-pro-latest",
-                "gemma-3-27b-it",
-                "gemma-3n-e4b-it",
-                "gemma-4-26b-a4b-it",
-                "gemma-4-31b-it",
-            )
-        assertEquals(
-            setOf(
-                "gemini-flash-latest",
-                "gemini-flash-lite-latest",
-                "gemini-pro-latest",
-                "gemma-4-26b-a4b-it",
-                "gemma-4-31b-it",
-                "gemini-3.8-flash",
-                "gemini-3.5-flash-lite",
-                "gemini-3.1-pro-preview",
-            ),
-            GeminiModelCatalog.pickerModels(catalog).ids(),
-        )
-    }
-
-    @Test
-    fun geminiKeepsLatestOfHydrogenCarbonNeonButNotArgon() {
+    fun geminiKeepsOnlyLatestHydrogenCarbonNeon() {
         val catalog =
             models(
                 "gemini-flash-latest",
+                "gemini-pro-latest",
+                "gemini-3.8-flash",
+                "gemma-4-31b-it",
                 "gemini-3-hydrogen",
                 "gemini-3.5-hydrogen-preview",
                 "gemini-3.5-hydrogen",
@@ -64,7 +27,6 @@ class LlmModelPickerFilterTest {
             )
         assertEquals(
             setOf(
-                "gemini-flash-latest",
                 "gemini-3.5-hydrogen",
                 "gemini-3-carbon-preview",
                 "gemini-3.1-neon-preview",
