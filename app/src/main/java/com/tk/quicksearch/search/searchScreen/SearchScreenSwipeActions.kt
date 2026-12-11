@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.searchScreen
 
+import androidx.compose.runtime.SideEffect
+import com.tk.quicksearch.overlay.LocalOverlaySwipeHandlers
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -207,6 +209,13 @@ internal fun rememberSearchScreenSwipeActions(
                 }
             }
         }
+
+    // In the overlay, swipes on the scrim around the cards run the same up/down actions.
+    val overlaySwipeHandlers = LocalOverlaySwipeHandlers.current
+    SideEffect {
+        overlaySwipeHandlers?.onSwipeUp = onLauncherSwipeUp
+        overlaySwipeHandlers?.onSwipeDown = onLauncherSwipeDown
+    }
 
     return SearchScreenSwipeActions(onLauncherSwipeUp, onLauncherSwipeDown, bottomBarSwipeModifier)
 }

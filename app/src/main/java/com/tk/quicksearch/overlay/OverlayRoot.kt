@@ -3,7 +3,6 @@ package com.tk.quicksearch.overlay
 import com.tk.quicksearch.settings.settingsDetailScreen.RefreshDataDialogHost
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.search.searchScreen.LocalPinnedGlanceOnly
 import com.tk.quicksearch.search.searchScreen.LocalOverlayCardWidth
@@ -185,18 +184,18 @@ fun OverlayRoot(
                 }
         }
 
+        val overlaySwipeHandlers = remember { OverlaySwipeHandlers() }
+
         BoxWithConstraints(
                         modifier =
                                 modifier
                                         .fillMaxSize()
-                                        // Tapping the scrim outside the card dismisses the overlay; the
-                                        // dismiss animation is the feedback, so a full-screen ripple is skipped.
-                                        .clickable(
-                                                role = Role.Button,
+                                        // Tapping the scrim outside the card dismisses the overlay (the
+                                        // dismiss animation is the feedback, so there is no ripple); a
+                                        // vertical swipe runs the swipe up/down action instead.
+                                        .overlayScrimGestures(
+                                                handlers = overlaySwipeHandlers,
                                                 onClickLabel = closeLabel,
-                                                interactionSource =
-                                                        remember { MutableInteractionSource() },
-                                                indication = null,
                                         ) { handleClose() },
                 ) {
                         val uiState = viewModel.uiState.collectAsState().value.forOverlayBackground()
@@ -347,6 +346,7 @@ fun OverlayRoot(
                                 Box(modifier = backgroundModifier.background(overlaySurfaceTones.card))
                         }
                         val overlaySearchRoute: @Composable (Modifier) -> Unit = { routeModifier ->
+                              CompositionLocalProvider(LocalOverlaySwipeHandlers provides overlaySwipeHandlers) {
                                 SearchRoute(
                                         modifier = routeModifier,
                                         viewModel = viewModel,
@@ -468,6 +468,7 @@ fun OverlayRoot(
                             )
                                         },
                                 )
+                              }
                         }
                         if (pinnedGlanceOnly) {
                                 val cardShape = remember(bubbleArrowCenterX) { OverlayBubbleShape(bubbleArrowCenterX) }

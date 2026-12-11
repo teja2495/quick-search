@@ -1,0 +1,9 @@
+- New Languages: Bengali, Tamil, Thai, Ukrainian, Urdu, and Vietnamese
+- New Widget: Calendar
+- New AI provider: OpenRouter
+- New web search provider for models: Keenable
+- Tweaked Overlay design
+- In-App Browser fixes and enhancements
+- Long press a search engine to open it in its app or the In-App Browser, whichever isn't the default
+- Reorder pages in the widget panel
+- Performance improvements and bug fixes
