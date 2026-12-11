@@ -1453,8 +1453,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s h</string>
     <string name="other_screen_time_today_title">Temps d’écran aujourd’hui</string>
     <string name="other_screen_time_hours_minutes">%1$d h %2$d min</string>
-    <string name="other_screen_time_permission_needed">Autorisation nécessaire</string>
-    <string name="other_screen_time_permission_action">Appuyez pour autoriser l’accès aux données d’utilisation</string>
+    <string name="other_screen_time_allow_access">Autoriser l’accès aux données d’utilisation</string>
     <string name="pin_notification_dialog_title">Épingler dans une notification</string>
     <string name="pin_notification_with_other_items">Épingler avec les autres éléments</string>
     <string name="pin_notification_separately">Épingler séparément</string>

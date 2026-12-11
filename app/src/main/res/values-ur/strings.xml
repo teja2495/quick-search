@@ -1462,8 +1462,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s گھنٹے</string>
     <string name="other_screen_time_today_title">آج کا اسکرین ٹائم</string>
     <string name="other_screen_time_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
-    <string name="other_screen_time_permission_needed">اجازت درکار ہے</string>
-    <string name="other_screen_time_permission_action">استعمال تک رسائی کی اجازت دینے کے لیے ٹیپ کریں</string>
+    <string name="other_screen_time_allow_access">استعمال تک رسائی کی اجازت دیں</string>
     <string name="pin_notification_dialog_title">اطلاع پر پن کریں</string>
     <string name="pin_notification_with_other_items">دیگر اشیاء کے ساتھ پن کریں</string>
     <string name="pin_notification_separately">الگ سے پن کریں</string>

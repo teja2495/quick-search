@@ -1470,8 +1470,7 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="app_menu_usage_hours_decimal">%1$s uur</string>
     <string name="other_screen_time_today_title">Schermtijd van vandaag</string>
     <string name="other_screen_time_hours_minutes">%1$d uur %2$d min.</string>
-    <string name="other_screen_time_permission_needed">Toestemming nodig</string>
-    <string name="other_screen_time_permission_action">Tik om toegang tot gebruiksstatistieken toe te staan</string>
+    <string name="other_screen_time_allow_access">Toegang tot gebruiksstatistieken toestaan</string>
     <string name="pin_notification_dialog_title">Aan meldingen vastmaken</string>
     <string name="pin_notification_with_other_items">Samen met andere items vastmaken</string>
     <string name="pin_notification_separately">Afzonderlijk vastmaken</string>

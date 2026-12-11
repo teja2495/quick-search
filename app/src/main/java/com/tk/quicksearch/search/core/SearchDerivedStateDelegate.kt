@@ -98,6 +98,13 @@ internal class SearchDerivedStateDelegate(
         setCachedAllSearchableApps(apps)
     }
 
+    /** The apps opened most from Quick Search, ignoring the suggestions setting. */
+    fun selectMostOpenedApps(limit: Int): List<AppInfo> =
+        appSuggestionSelector.selectMostUsedApps(
+            apps = appSearchManager.availableApps(),
+            limit = limit,
+        )
+
     fun refreshAppSuggestions(
         lastUpdated: Long? = null,
         isLoading: Boolean? = null,

@@ -1359,8 +1359,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s ชม.</string>
     <string name="other_screen_time_today_title">เวลาหน้าจอวันนี้</string>
     <string name="other_screen_time_hours_minutes">%1$d ชม. %2$d นาที</string>
-    <string name="other_screen_time_permission_needed">ต้องได้รับสิทธิ์</string>
-    <string name="other_screen_time_permission_action">แตะเพื่ออนุญาตการเข้าถึงข้อมูลการใช้งาน</string>
+    <string name="other_screen_time_allow_access">อนุญาตการเข้าถึงข้อมูลการใช้งาน</string>
     <string name="pin_notification_dialog_title">ปักหมุดในการแจ้งเตือน</string>
     <string name="pin_notification_with_other_items">ปักหมุดรวมกับรายการอื่น</string>
     <string name="pin_notification_separately">ปักหมุดแยกกัน</string>

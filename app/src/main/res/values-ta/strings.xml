@@ -1462,8 +1462,7 @@
     <string name="app_menu_usage_hours_decimal">%1$s மணி</string>
     <string name="other_screen_time_today_title">இன்றைய திரை நேரம்</string>
     <string name="other_screen_time_hours_minutes">%1$d மணி %2$d நிமிடம்</string>
-    <string name="other_screen_time_permission_needed">அனுமதி தேவை</string>
-    <string name="other_screen_time_permission_action">பயன்பாட்டு அணுகலை அனுமதிக்க தட்டவும்</string>
+    <string name="other_screen_time_allow_access">பயன்பாட்டு அணுகலை அனுமதி</string>
     <string name="pin_notification_dialog_title">அறிவிப்பில் பின்</string>
     <string name="pin_notification_with_other_items">மற்ற பொருட்களுடன் பின் செய்யவும்</string>
     <string name="pin_notification_separately">தனித்தனியாக பின் செய்யவும்</string>

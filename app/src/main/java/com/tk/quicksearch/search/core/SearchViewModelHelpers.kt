@@ -125,6 +125,8 @@ internal fun SearchViewModel.clearAllExcludedOtherItems() {
         refreshScreenTimeResult(_resultsState.value.query)
     }
 
+private const val SCREEN_TIME_PREVIEW_APP_COUNT = 3
+
 private fun SearchViewModel.isScreenTimeExcluded(): Boolean =
         OtherSearchItemRegistry.isExcluded(
             OtherSearchItemId.SCREEN_TIME,
@@ -154,9 +156,30 @@ internal fun SearchViewModel.refreshScreenTimeResult(query: String) {
         if (!com.tk.quicksearch.search.utils.PermissionUtils.hasUsageStatsPermission(appContext)) {
             screenTimeSearchJob?.cancel()
             hasScreenTimeResultForCurrentSearch = false
-            if (_resultsState.value.screenTimeState != ScreenTimeState.PermissionRequired) {
-                updateResultsState { it.copy(screenTimeState = ScreenTimeState.PermissionRequired) }
+            if (_resultsState.value.screenTimeState !is ScreenTimeState.PermissionRequired) {
+                updateResultsState { it.copy(screenTimeState = ScreenTimeState.PermissionRequired()) }
             }
+            screenTimeSearchJob =
+                viewModelScope.launch(Dispatchers.Default) {
+                    val mostOpenedApps =
+                        derivedStateDelegate
+                            .selectMostOpenedApps(limit = SCREEN_TIME_PREVIEW_APP_COUNT)
+                            .map { app ->
+                                ScreenTimeAppUsage(
+                                    packageName = app.packageName,
+                                    appName = app.appName,
+                                    durationMillis = 0L,
+                                )
+                            }
+                    updateResultsState { current ->
+                        val state = current.screenTimeState
+                        if (state is ScreenTimeState.PermissionRequired && state.mostOpenedApps != mostOpenedApps) {
+                            current.copy(screenTimeState = ScreenTimeState.PermissionRequired(mostOpenedApps))
+                        } else {
+                            current
+                        }
+                    }
+                }
             return
         }
         val currentState = _resultsState.value.screenTimeState
