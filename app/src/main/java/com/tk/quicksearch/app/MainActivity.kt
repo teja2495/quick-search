@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -395,8 +396,9 @@ open class MainActivity : FragmentActivity() {
                     uiState.backgroundSource ==
                     com.tk.quicksearch.search.core.BackgroundSource.SYSTEM_WALLPAPER
             SideEffect { updateSystemWallpaperWindowFlag(showsSystemWallpaperBackdrop) }
-            // Every page here (Home, settings, notes) draws the same background, so the bars
-            // follow the wallpaper or custom image when one is applied, and the theme otherwise.
+            // Home and the widgets panel show the wallpaper or custom image, so the bars follow it
+            // there. Settings and setup pages cover it with an opaque background, so they follow
+            // the theme.
             val themeIsDark = uiState.appThemeMode.isDarkTheme()
             val backgroundIsDark =
                 rememberBackgroundIsDark(
@@ -404,7 +406,8 @@ open class MainActivity : FragmentActivity() {
                     customImageUri = uiState.customImageUri,
                     systemWallpaperShown = showsSystemWallpaperBackdrop,
                 )
-            val useDarkSystemBars = backgroundIsDark ?: themeIsDark
+            var wallpaperCovered by remember { mutableStateOf(false) }
+            val useDarkSystemBars = backgroundIsDark?.takeUnless { wallpaperCovered } ?: themeIsDark
             SideEffect { setSystemBarsDark(useDarkSystemBars) }
             QuickSearchTheme(
                 fontScaleMultiplier = uiState.fontScaleMultiplier,
@@ -505,6 +508,7 @@ open class MainActivity : FragmentActivity() {
                             }
                             finish()
                         },
+                        onWallpaperCoveredChange = { wallpaperCovered = it },
                     )
                 }
             }

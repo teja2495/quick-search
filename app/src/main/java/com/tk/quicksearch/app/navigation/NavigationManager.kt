@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -76,32 +77,7 @@ import com.tk.quicksearch.shared.ui.components.AppMessageSnackbarHost
 import com.tk.quicksearch.shared.ui.components.LocalSegmentedItemModifier
 import com.tk.quicksearch.onboarding.welcomeExitItem
 
-enum class RootDestination {
-    WidgetsPanel,
-    Search,
-    Settings,
-}
-
 internal const val NAVIGATION_ANIMATION_DURATION_MS = AppMotion.DurationShort
-
-data class NavigationRequest(
-    val destination: RootDestination,
-    val settingsDetailType: SettingsDetailType? = null,
-    val settingsImportUri: String? = null,
-    // Unique per request: an equal follow-up set before the handled reset recomposes would
-    // otherwise leave the LaunchedEffect key unchanged and never be consumed (e.g. Home ignored).
-    val requestId: Long = nextNavigationRequestId.incrementAndGet(),
-)
-
-private val nextNavigationRequestId = java.util.concurrent.atomic.AtomicLong()
-
-enum class AppScreen {
-    Permissions,
-    ImportSettings,
-    SearchEngineSetup,
-    FinalSetup,
-    Main,
-}
 
 @Composable
 fun MainContent(
@@ -116,6 +92,7 @@ fun MainContent(
     onNavigationRequestHandled: () -> Unit = {},
     returnToOverlay: Boolean = false,
     onFinishActivity: () -> Unit = {},
+    onWallpaperCoveredChange: (Boolean) -> Unit = {},
 ) {
     var currentScreen by remember {
         mutableStateOf(
@@ -139,6 +116,10 @@ fun MainContent(
         mutableStateOf(navigationRequest?.settingsImportUri)
     }
     var previousSettingsDetailType by remember { mutableStateOf<SettingsDetailType?>(null) }
+    // Setup pages and Settings draw opaque backgrounds, so the system bars should follow the theme.
+    var settingsCoversWallpaper by remember { mutableStateOf(false) }
+    val wallpaperCovered = currentScreen != AppScreen.Main || settingsCoversWallpaper
+    SideEffect { onWallpaperCoveredChange(wallpaperCovered) }
 
     LaunchedEffect(navigationRequest) {
         navigationRequest?.let { request ->
@@ -219,6 +200,7 @@ fun MainContent(
             onSearchBackPressed = onSearchBackPressed,
             returnToOverlay = returnToOverlay,
             onFinishActivity = onFinishActivity,
+            onSettingsCoversWallpaperChange = { settingsCoversWallpaper = it },
         )
     }
     AnimatedContent(
@@ -440,6 +422,7 @@ private fun NavigationContent(
     onSearchBackPressed: () -> Unit,
     returnToOverlay: Boolean,
     onFinishActivity: () -> Unit,
+    onSettingsCoversWallpaperChange: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
@@ -487,11 +470,14 @@ private fun NavigationContent(
     val widgetsPanelHost = rememberWidgetsPanelHost()
     val homeWidgetHost = com.tk.quicksearch.widgetsPanel.rememberHomeWidgetHost()
     Box(modifier = Modifier.fillMaxSize()) {
+        val coveredBySettings =
+            pageSwipeController.settled == RootDestination.Settings && pageSwipeController.target == null
+        SideEffect { onSettingsCoversWallpaperChange(coveredBySettings) }
         // Keep the backdrop warm across Settings unless the system requests memory.
         val wallpaper = rememberSharedPageWallpaper(
             state = uiState,
             viewModel = viewModel,
-            coveredBySettings = pageSwipeController.settled == RootDestination.Settings && pageSwipeController.target == null,
+            coveredBySettings = coveredBySettings,
         )
         SharedPageBackdrop(
             state = uiState,
