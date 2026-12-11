@@ -1091,6 +1091,7 @@
     <string name="settings_open_search_results_use_app_title">Open results in search engine app</string>
     <string name="settings_open_search_results_use_app_when_installed">When installed</string>
     <string name="settings_open_search_results_use_app_never">Never</string>
+    <string name="settings_open_search_results_use_app_never_desc">Some of them that can\'t be opened in a browser still open in their app.</string>
     <string name="settings_open_search_results_otherwise_title">Otherwise open in</string>
     <string name="settings_open_search_results_open_in_title">Open results in</string>
     <string name="settings_search_results_use_app_toggle">Open Search Results in the Engine\'s App</string>

@@ -1051,6 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Abrir resultados no app do mecanismo de pesquisa</string>
     <string name="settings_open_search_results_use_app_when_installed">Se instalado</string>
     <string name="settings_open_search_results_use_app_never">Nunca</string>
+    <string name="settings_open_search_results_use_app_never_desc">Alguns que não podem ser abertos no navegador ainda abrem no próprio app.</string>
     <string name="settings_open_search_results_otherwise_title">Caso contrário, abrir em</string>
     <string name="settings_open_search_results_open_in_title">Abrir resultados em</string>
     <string name="settings_search_results_use_app_toggle">Abrir resultados da pesquisa no app do mecanismo</string>

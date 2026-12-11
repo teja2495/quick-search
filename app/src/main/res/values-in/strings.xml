@@ -1048,6 +1048,7 @@
     <string name="settings_open_search_results_use_app_title">Buka hasil di aplikasi mesin pencari</string>
     <string name="settings_open_search_results_use_app_when_installed">Jika terpasang</string>
     <string name="settings_open_search_results_use_app_never">Tidak pernah</string>
+    <string name="settings_open_search_results_use_app_never_desc">Beberapa yang tidak bisa dibuka di browser tetap terbuka di aplikasinya.</string>
     <string name="settings_open_search_results_otherwise_title">Jika tidak, buka di</string>
     <string name="settings_open_search_results_open_in_title">Buka hasil di</string>
     <string name="settings_search_results_use_app_toggle">Buka hasil pencarian di aplikasi mesin</string>

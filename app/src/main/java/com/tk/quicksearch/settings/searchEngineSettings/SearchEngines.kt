@@ -25,8 +25,28 @@ import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
-import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
+import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
+import com.tk.quicksearch.shared.ui.components.TonalIconBadge
+import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
+import com.tk.quicksearch.shared.ui.components.AppSelectableDropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.ripple
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalContext
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.shared.ui.components.TipBanner
+import com.tk.quicksearch.shared.ui.theme.AppMotion
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.DpOffset
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
@@ -187,69 +207,151 @@ fun setOpenSearchResultsOptions(
     )
 }
 
-/** Where search results open. Always shown, not collapsible, with no section title. */
+/** Where search results open: two rows, each showing its value and opening a menu of choices. */
 @Composable
 private fun SearchEngineOptionsCard(
     openResultsOptions: OpenSearchResultsOptions,
     onSetOpenResultsOptions: (OpenSearchResultsOptions) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val options = openResultsOptions
+    val context = LocalContext.current
+    // Shown right after choosing "Never" until it has been dismissed NeverHintMaxDismissals times.
+    var showNeverHint by remember { mutableStateOf(false) }
     SegmentedGroup(modifier = modifier) {
-        OpenSearchResultsInTile(
-            options = openResultsOptions,
-            onChange = onSetOpenResultsOptions,
+        OpenResultsMenuTile(
+            title = stringResource(R.string.settings_open_search_results_use_app_title),
+            icon = MaterialSymbols.Apps,
+            choices =
+                listOf(
+                    ChoiceOption(true, stringResource(R.string.settings_open_search_results_use_app_when_installed)),
+                    ChoiceOption(false, stringResource(R.string.settings_open_search_results_use_app_never)),
+                ),
+            selected = options.useApp,
+            onSelect = { useApp ->
+                onSetOpenResultsOptions(options.copy(useApp = useApp))
+                showNeverHint =
+                    if (useApp) {
+                        false
+                    } else {
+                        UserAppPreferences(context).getOpenResultsNeverHintDismissCount() < NeverHintMaxDismissals
+                    }
+            },
+            // App-only engines (installOnly / alwaysOpensApp) ignore "Never".
+            hint = stringResource(R.string.settings_open_search_results_use_app_never_desc),
+            hintVisible = showNeverHint && !options.useApp,
+            onDismissHint = {
+                showNeverHint = false
+                val preferences = UserAppPreferences(context)
+                preferences.setOpenResultsNeverHintDismissCount(preferences.getOpenResultsNeverHintDismissCount() + 1)
+            },
             index = 0,
-            count = 1,
+            count = 2,
+        )
+        OpenResultsMenuTile(
+            // The browser is a fallback only while the app is used when installed.
+            title =
+                stringResource(
+                    if (options.useApp) {
+                        R.string.settings_open_search_results_otherwise_title
+                    } else {
+                        R.string.settings_open_search_results_open_in_title
+                    },
+                ),
+            icon = MaterialSymbols.Public,
+            choices =
+                listOf(
+                    ChoiceOption(true, stringResource(R.string.browser_in_app_name)),
+                    ChoiceOption(false, stringResource(R.string.settings_search_engine_browser_default)),
+                ),
+            selected = options.inAppBrowser,
+            onSelect = { onSetOpenResultsOptions(options.copy(inAppBrowser = it)) },
+            index = 1,
+            count = 2,
         )
     }
 }
 
-/** Two choices: open results in the engine's app, and which browser otherwise. */
+private const val NeverHintMaxDismissals = 2
+
+/**
+ * A tappable list row whose supporting text is the current choice; tapping it opens a
+ * single-choice menu anchored to the row (Material 3 list item + menu). An optional dismissible
+ * [hint] expands inside the tile, below the row; only the row opens the menu.
+ */
 @Composable
-private fun OpenSearchResultsInTile(
-    options: OpenSearchResultsOptions,
-    onChange: (OpenSearchResultsOptions) -> Unit,
+private fun OpenResultsMenuTile(
+    title: String,
+    icon: ImageVector,
+    choices: List<ChoiceOption<Boolean>>,
+    selected: Boolean,
+    onSelect: (Boolean) -> Unit,
     index: Int,
     count: Int,
+    hint: String? = null,
+    hintVisible: Boolean = false,
+    onDismissHint: () -> Unit = {},
 ) {
-    SegmentedTile(index = index, count = count) {
-        SegmentedTileContent {
-            Text(
-                text = stringResource(R.string.settings_open_search_results_use_app_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            ConnectedChoiceGroup(
-                options =
-                    listOf(
-                        ChoiceOption(true, stringResource(R.string.settings_open_search_results_use_app_when_installed)),
-                        ChoiceOption(false, stringResource(R.string.settings_open_search_results_use_app_never)),
-                    ),
-                selected = options.useApp,
-                onSelect = { onChange(options.copy(useApp = it)) },
-            )
-            Text(
-                // The browser is a fallback only while the app is used when installed.
-                text =
-                    stringResource(
-                        if (options.useApp) {
-                            R.string.settings_open_search_results_otherwise_title
-                        } else {
-                            R.string.settings_open_search_results_open_in_title
-                        },
-                    ),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            ConnectedChoiceGroup(
-                options =
-                    listOf(
-                        ChoiceOption(true, stringResource(R.string.browser_in_app_name)),
-                        ChoiceOption(false, stringResource(R.string.settings_search_engine_browser_default)),
-                    ),
-                selected = options.inAppBrowser,
-                onSelect = { onChange(options.copy(inAppBrowser = it)) },
-            )
+    var menuExpanded by remember { mutableStateOf(false) }
+    val value = choices.firstOrNull { it.value == selected }?.label.orEmpty()
+    val interactionSource = remember { MutableInteractionSource() }
+    SegmentedTile(index = index, count = count, interactionSource = interactionSource) {
+        Column {
+            Box {
+                SegmentedTileRow(
+                    title = title,
+                    description = value,
+                    modifier =
+                        Modifier.clickable(
+                            role = Role.Button,
+                            interactionSource = interactionSource,
+                            indication = ripple(),
+                            onClick = { menuExpanded = true },
+                        ),
+                    leading = { TonalIconBadge(icon = icon) },
+                    trailing = {
+                        Icon(
+                            imageVector = MaterialSymbols.ExpandMore,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
+                )
+                AppDropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false },
+                    offset = DpOffset(DesignTokens.SpacingLarge, 0.dp),
+                ) {
+                    choices.forEach { choice ->
+                        AppSelectableDropdownMenuItem(
+                            text = choice.label,
+                            selected = choice.value == selected,
+                            onClick = {
+                                menuExpanded = false
+                                if (choice.value != selected) onSelect(choice.value)
+                            },
+                        )
+                    }
+                }
+            }
+            if (hint != null) {
+                AnimatedVisibility(
+                    visible = hintVisible,
+                    enter = expandVertically(AppMotion.fastSpatial()) + fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)),
+                    exit = shrinkVertically(AppMotion.fastSpatial()) + fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)),
+                ) {
+                    TipBanner(
+                        text = hint,
+                        onDismiss = onDismissHint,
+                        modifier =
+                            Modifier.padding(
+                                start = DesignTokens.SpacingLarge,
+                                end = DesignTokens.SpacingLarge,
+                                bottom = DesignTokens.SpacingLarge,
+                            ),
+                    )
+                }
+            }
         }
     }
 }

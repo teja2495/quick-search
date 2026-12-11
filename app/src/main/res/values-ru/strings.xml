@@ -1079,6 +1079,7 @@
     <string name="settings_open_search_results_use_app_title">Открывать результаты в приложении поисковика</string>
     <string name="settings_open_search_results_use_app_when_installed">Если установлено</string>
     <string name="settings_open_search_results_use_app_never">Никогда</string>
+    <string name="settings_open_search_results_use_app_never_desc">Некоторые, которые нельзя открыть в браузере, всё равно откроются в своём приложении.</string>
     <string name="settings_open_search_results_otherwise_title">Иначе открывать в</string>
     <string name="settings_open_search_results_open_in_title">Открывать результаты в</string>
     <string name="settings_search_results_use_app_toggle">Открывать результаты поиска в приложении поисковика</string>

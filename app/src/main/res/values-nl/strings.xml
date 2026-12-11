@@ -1057,6 +1057,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_open_search_results_use_app_title">Resultaten openen in de app van de zoekmachine</string>
     <string name="settings_open_search_results_use_app_when_installed">Indien geïnstalleerd</string>
     <string name="settings_open_search_results_use_app_never">Nooit</string>
+    <string name="settings_open_search_results_use_app_never_desc">Sommige die niet in een browser kunnen worden geopend, openen nog steeds in hun app.</string>
     <string name="settings_open_search_results_otherwise_title">Anders openen in</string>
     <string name="settings_open_search_results_open_in_title">Resultaten openen in</string>
     <string name="settings_search_results_use_app_toggle">Zoekresultaten openen in de app van de zoekmachine</string>

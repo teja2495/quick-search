@@ -1051,6 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">سرچ انجن ایپ میں نتائج کھولیں</string>
     <string name="settings_open_search_results_use_app_when_installed">انسٹال ہونے پر</string>
     <string name="settings_open_search_results_use_app_never">کبھی نہیں</string>
+    <string name="settings_open_search_results_use_app_never_desc">جو براؤزر میں نہیں کھل سکتے، ان میں سے کچھ پھر بھی اپنی ایپ میں کھلیں گے۔</string>
     <string name="settings_open_search_results_otherwise_title">ورنہ اس میں کھولیں</string>
     <string name="settings_open_search_results_open_in_title">نتائج اس میں کھولیں</string>
     <string name="settings_search_results_use_app_toggle">انجن کی ایپ میں تلاش کے نتائج کھولیں</string>

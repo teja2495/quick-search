@@ -1036,6 +1036,7 @@
     <string name="settings_open_search_results_use_app_title">검색 엔진 앱에서 결과 열기</string>
     <string name="settings_open_search_results_use_app_when_installed">설치된 경우</string>
     <string name="settings_open_search_results_use_app_never">사용 안 함</string>
+    <string name="settings_open_search_results_use_app_never_desc">브라우저에서 열 수 없는 일부는 계속 해당 앱에서 열립니다.</string>
     <string name="settings_open_search_results_otherwise_title">그 외에는 다음에서 열기</string>
     <string name="settings_open_search_results_open_in_title">결과 열기 위치</string>
     <string name="settings_search_results_use_app_toggle">검색 엔진 앱에서 검색 결과 열기</string>

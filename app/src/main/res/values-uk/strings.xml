@@ -1066,6 +1066,7 @@
     <string name="settings_open_search_results_use_app_title">Відкрити результати в застосунку пошукової системи</string>
     <string name="settings_open_search_results_use_app_when_installed">При встановленні</string>
     <string name="settings_open_search_results_use_app_never">Ніколи</string>
+    <string name="settings_open_search_results_use_app_never_desc">Деякі, які не можна відкрити в браузері, усе одно відкриватимуться у своєму застосунку.</string>
     <string name="settings_open_search_results_otherwise_title">Інакше відкрити в</string>
     <string name="settings_open_search_results_open_in_title">Відкрити результати в</string>
     <string name="settings_search_results_use_app_toggle">Відкривати результати пошуку в застосунку пошукової системи</string>

@@ -1107,6 +1107,7 @@
     <string name="settings_open_search_results_use_app_title">فتح النتائج في تطبيق محرك البحث</string>
     <string name="settings_open_search_results_use_app_when_installed">عند التثبيت</string>
     <string name="settings_open_search_results_use_app_never">أبدًا</string>
+    <string name="settings_open_search_results_use_app_never_desc">بعضها لا يمكن فتحه في المتصفح، لذا سيظل يفتح في تطبيقه.</string>
     <string name="settings_open_search_results_otherwise_title">وإلا فافتح في</string>
     <string name="settings_open_search_results_open_in_title">فتح النتائج في</string>
     <string name="settings_search_results_use_app_toggle">فتح نتائج البحث في تطبيق المحرك</string>

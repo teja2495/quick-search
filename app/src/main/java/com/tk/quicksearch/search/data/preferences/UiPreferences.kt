@@ -513,6 +513,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_HAS_SEEN_OVERLAY_ASSISTANT_TIP = "has_seen_overlay_assistant_tip"
         const val KEY_HAS_SEEN_SETTINGS_SEARCH_TIP = "has_seen_settings_search_tip"
         const val KEY_HAS_SEEN_APP_MENU_DETAILS_HINT = "has_seen_app_menu_details_hint"
+        const val KEY_OPEN_RESULTS_NEVER_HINT_DISMISS_COUNT = "open_results_never_hint_dismiss_count"
         // Section preferences keys
         const val KEY_DISABLED_SECTIONS = "disabled_sections"
 

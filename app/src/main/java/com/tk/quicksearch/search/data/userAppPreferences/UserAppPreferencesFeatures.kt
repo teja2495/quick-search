@@ -602,6 +602,11 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setHasSeenSettingsSearchTip(seen: Boolean) =
             uiPreferences.setHasSeenSettingsSearchTip(seen)
 
+    fun getOpenResultsNeverHintDismissCount(): Int = uiPreferences.getOpenResultsNeverHintDismissCount()
+
+    fun setOpenResultsNeverHintDismissCount(count: Int) =
+            uiPreferences.setOpenResultsNeverHintDismissCount(count)
+
     fun hasSeenAppMenuDetailsHint(): Boolean = uiPreferences.hasSeenAppMenuDetailsHint()
 
     fun setHasSeenAppMenuDetailsHint(seen: Boolean) =

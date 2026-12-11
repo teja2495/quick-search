@@ -279,6 +279,16 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
                 .apply()
     }
 
+    fun getOpenResultsNeverHintDismissCount(): Int =
+            firstLaunchPrefs.getInt(UiPreferences.KEY_OPEN_RESULTS_NEVER_HINT_DISMISS_COUNT, 0)
+
+    fun setOpenResultsNeverHintDismissCount(count: Int) {
+        firstLaunchPrefs
+                .edit()
+                .putInt(UiPreferences.KEY_OPEN_RESULTS_NEVER_HINT_DISMISS_COUNT, count)
+                .apply()
+    }
+
     fun hasSeenAppMenuDetailsHint(): Boolean =
             firstLaunchPrefs.getBoolean(UiPreferences.KEY_HAS_SEEN_APP_MENU_DETAILS_HINT, false)
 

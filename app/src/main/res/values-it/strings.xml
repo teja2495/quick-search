@@ -1051,6 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Apri i risultati nell’app del motore di ricerca</string>
     <string name="settings_open_search_results_use_app_when_installed">Se installata</string>
     <string name="settings_open_search_results_use_app_never">Mai</string>
+    <string name="settings_open_search_results_use_app_never_desc">Alcuni che non si possono aprire nel browser si aprono comunque nella loro app.</string>
     <string name="settings_open_search_results_otherwise_title">Altrimenti apri in</string>
     <string name="settings_open_search_results_open_in_title">Apri i risultati in</string>
     <string name="settings_search_results_use_app_toggle">Apri i risultati di ricerca nell’app del motore</string>
