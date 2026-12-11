@@ -24,6 +24,8 @@ enum class SearchEngine(
     val defaultDisableIfAppMissing: Boolean = false,
     /** Opens its app when installed even with "Use the engine's app" set to Never, like [installOnly] engines. */
     val alwaysOpensApp: Boolean = false,
+    /** With the In-App browser selected, opens in Chrome Custom Tabs instead of the browser drawer. */
+    val usesCustomTabs: Boolean = false,
     val iconColorPolicy: SearchEngineIconColorPolicy = SearchEngineIconColorPolicy.NONE,
     internal val nativeLaunch: ((Application, String) -> Unit)? = null,
 ) {
@@ -130,6 +132,7 @@ enum class SearchEngine(
         appPackages = listOf(PackageConstants.REDDIT_PACKAGE),
         defaultDisableIfAppMissing = true,
         alwaysOpensApp = true,
+        usesCustomTabs = true,
     ),
     AMAZON(
         drawableResId = R.drawable.amazon,
