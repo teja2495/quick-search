@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launcher picker preview and initial layout; mirrors CalendarWidget's one-month look (the Note
-     widget's theme-aware card) with grey bars standing in for dates. -->
+     widget's theme-aware card) with the live month name and grey bars standing in for dates. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -8,13 +8,22 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <FrameLayout
-        android:layout_width="64dp"
-        android:layout_height="10dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginVertical="8dp"
-        android:alpha="0.5"
-        android:background="@drawable/widget_note_placeholder_line" />
+    <!-- A static layout can't lay out the dates, but TextClock keeps the month name current. -->
+    <TextClock
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="4dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:format12Hour="LLLL"
+        android:format24Hour="LLLL"
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:textColor="@color/widget_note_placeholder_content"
+        android:textSize="22sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
