@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">دکھاتا ہے کہ تاریخ مقرر کرنے کے بعد سے کتنا وقت گزر چکا ہے۔</string>
     <string name="widget_world_clock_widget_title">ورلڈ کلاک ویجیٹ</string>
     <string name="widget_reminders_widget_title">یاد دہانی ویجیٹ</string>
+    <string name="widget_calendar_widget_title">کیلنڈر ویجیٹ</string>
+    <string name="widget_calendar_previous_month">پچھلا مہینہ</string>
+    <string name="widget_calendar_next_month">اگلا مہینہ</string>
+    <string name="widget_calendar_new_event">نیا ایونٹ</string>
+    <string name="widget_calendar_open_failed">کیلنڈر نہیں کھل سکا</string>
+    <string name="widget_calendar_no_events_today">آج کوئی ایونٹ نہیں</string>
+    <string name="widget_calendar_app_title">کیلنڈر ایپ</string>
     <string name="widget_reminders_empty">کوئی آنے والی یاد دہانی نہیں</string>
     <string name="widget_reminders_show_today_tomorrow">آج اور کل کے لیے آنے والی یاد دہانیاں دکھائیں</string>
     <plurals name="widget_reminders_show_next_days">

@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">আপনি যখন তারিখ সেট করেছেন তখন থেকে কত সময় কেটে গেছে তা দেখায়।</string>
     <string name="widget_world_clock_widget_title">বিশ্ব ঘড়ি উইজেট</string>
     <string name="widget_reminders_widget_title">রিমাইন্ডার উইজেট</string>
+    <string name="widget_calendar_widget_title">ক্যালেন্ডার উইজেট</string>
+    <string name="widget_calendar_previous_month">আগের মাস</string>
+    <string name="widget_calendar_next_month">পরের মাস</string>
+    <string name="widget_calendar_new_event">নতুন ইভেন্ট</string>
+    <string name="widget_calendar_open_failed">ক্যালেন্ডার খোলা যায়নি</string>
+    <string name="widget_calendar_no_events_today">আজ কোনো ইভেন্ট নেই</string>
+    <string name="widget_calendar_app_title">ক্যালেন্ডার অ্যাপ</string>
     <string name="widget_reminders_empty">কোনো আসন্ন রিমাইন্ডার নেই</string>
     <string name="widget_reminders_show_today_tomorrow">আজকের এবং আগামীকালের জন্য আসন্ন রিমাইন্ডারগুলি দেখান।</string>
     <plurals name="widget_reminders_show_next_days">

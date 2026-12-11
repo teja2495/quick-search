@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">Zeigt, wie viel der Zeit seit dem Festlegen des Datums vergangen ist.</string>
     <string name="widget_world_clock_widget_title">Weltuhr-Widget</string>
     <string name="widget_reminders_widget_title">Erinnerungs-Widget</string>
+    <string name="widget_calendar_widget_title">Kalender-Widget</string>
+    <string name="widget_calendar_previous_month">Vorheriger Monat</string>
+    <string name="widget_calendar_next_month">Nächster Monat</string>
+    <string name="widget_calendar_new_event">Neuer Termin</string>
+    <string name="widget_calendar_open_failed">Kalender kann nicht geöffnet werden</string>
+    <string name="widget_calendar_no_events_today">Heute keine Termine</string>
+    <string name="widget_calendar_app_title">Kalender-App</string>
     <string name="widget_reminders_empty">Keine anstehenden Erinnerungen</string>
     <string name="widget_reminders_show_today_tomorrow">Anstehende Erinnerungen für heute und morgen anzeigen</string>
     <plurals name="widget_reminders_show_next_days">

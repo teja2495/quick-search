@@ -94,7 +94,7 @@ private data class CalendarEventGroup(
     val instances: List<CalendarEventInfo>,
 )
 
-private data class CalendarAppTarget(
+internal data class CalendarAppTarget(
     val packageName: String,
     val label: String,
 )
@@ -356,18 +356,20 @@ fun CalendarEventsSettingsSection(
     }
 }
 
+/** Picks the calendar app events open with; null is the system's choice. */
 @Composable
 internal fun DefaultCalendarDialog(
     selectedPackageName: String?,
     onCalendarSelected: (String?) -> Unit,
     onDismiss: () -> Unit,
+    title: String = stringResource(R.string.settings_calendar_default_title),
 ) {
     val context = LocalContext.current
     val calendarApps by produceState(initialValue = emptyList(), context) {
         value = withContext(Dispatchers.IO) { discoverCalendarApps(context) }
     }
     AppPickerDrawer(
-        title = stringResource(R.string.settings_calendar_default_title),
+        title = title,
         onDismiss = onDismiss,
     ) {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(AppPickerDrawerRowSpacing)) {
@@ -391,7 +393,8 @@ internal fun DefaultCalendarDialog(
     }
 }
 
-private fun discoverCalendarApps(context: android.content.Context): List<CalendarAppTarget> {
+/** Apps that can show a calendar event, by label. Blocking; call off the main thread. */
+internal fun discoverCalendarApps(context: android.content.Context): List<CalendarAppTarget> {
     val intent =
         Intent(Intent.ACTION_VIEW).setDataAndType(
             CalendarContract.Events.CONTENT_URI,

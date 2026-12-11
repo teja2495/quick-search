@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher picker preview and initial layout; mirrors CalendarWidget's one-month look (the Note
+     widget's theme-aware card) with grey bars standing in for dates. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_note_placeholder_background"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <FrameLayout
+        android:layout_width="64dp"
+        android:layout_height="10dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginVertical="8dp"
+        android:alpha="0.5"
+        android:background="@drawable/widget_note_placeholder_line" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:alpha="0.25"
+                android:background="@drawable/widget_note_placeholder_line" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

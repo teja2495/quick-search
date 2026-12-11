@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">Mostra quanto do tempo desde que você definiu a data já passou.</string>
     <string name="widget_world_clock_widget_title">Widget de relógio mundial</string>
     <string name="widget_reminders_widget_title">Widget de lembretes</string>
+    <string name="widget_calendar_widget_title">Widget de agenda</string>
+    <string name="widget_calendar_previous_month">Mês anterior</string>
+    <string name="widget_calendar_next_month">Próximo mês</string>
+    <string name="widget_calendar_new_event">Novo evento</string>
+    <string name="widget_calendar_open_failed">Não foi possível abrir a agenda</string>
+    <string name="widget_calendar_no_events_today">Nenhum evento hoje</string>
+    <string name="widget_calendar_app_title">App de agenda</string>
     <string name="widget_reminders_empty">Nenhum lembrete próximo</string>
     <string name="widget_reminders_show_today_tomorrow">Mostrar próximos lembretes de hoje e amanhã</string>
     <plurals name="widget_reminders_show_next_days">

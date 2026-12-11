@@ -1291,6 +1291,13 @@
     <string name="widget_countdown_progress_hint">Shows how much of the time from when you set the date has passed.</string>
     <string name="widget_world_clock_widget_title">World Clock Widget</string>
     <string name="widget_reminders_widget_title">Reminders Widget</string>
+    <string name="widget_calendar_widget_title">Calendar Widget</string>
+    <string name="widget_calendar_previous_month">Previous month</string>
+    <string name="widget_calendar_next_month">Next month</string>
+    <string name="widget_calendar_new_event">New event</string>
+    <string name="widget_calendar_open_failed">Unable to open calendar</string>
+    <string name="widget_calendar_no_events_today">No events today</string>
+    <string name="widget_calendar_app_title">Calendar app</string>
     <string name="widget_reminders_empty">No upcoming reminders</string>
     <string name="widget_reminders_show_today_tomorrow">Show upcoming reminders for today and tomorrow</string>
     <plurals name="widget_reminders_show_next_days">

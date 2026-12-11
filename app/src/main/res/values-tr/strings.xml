@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">Tarihi belirlediğinizden bu yana geçen sürenin oranını gösterir.</string>
     <string name="widget_world_clock_widget_title">Dünya Saati Widget\'ı</string>
     <string name="widget_reminders_widget_title">Hatırlatıcılar Widget\'ı</string>
+    <string name="widget_calendar_widget_title">Takvim Widget\'ı</string>
+    <string name="widget_calendar_previous_month">Önceki ay</string>
+    <string name="widget_calendar_next_month">Sonraki ay</string>
+    <string name="widget_calendar_new_event">Yeni etkinlik</string>
+    <string name="widget_calendar_open_failed">Takvim açılamadı</string>
+    <string name="widget_calendar_no_events_today">Bugün etkinlik yok</string>
+    <string name="widget_calendar_app_title">Takvim uygulaması</string>
     <string name="widget_reminders_empty">Yaklaşan hatırlatıcı yok</string>
     <string name="widget_reminders_show_today_tomorrow">Bugün ve yarın için yaklaşan anımsatıcıları göster</string>
     <plurals name="widget_reminders_show_next_days">

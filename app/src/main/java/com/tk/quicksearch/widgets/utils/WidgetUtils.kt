@@ -17,7 +17,9 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val MediaPlaybackRevisionKey = longPreferencesKey("media_playback_revision")
@@ -113,6 +115,25 @@ suspend fun refreshRemindersWidgets(context: Context) = refreshBuiltInWidget(con
 
 /** Fire-and-forget [refreshRemindersWidgets], e.g. after a reminder is added, edited or marked done. */
 fun requestRemindersWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.REMINDERS)
+
+suspend fun refreshCalendarWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.CALENDAR)
+
+private var calendarRefreshJob: Job? = null
+
+/** Waits before redrawing Calendar widgets, since a calendar sync reports many changes in a burst. */
+private const val CALENDAR_REFRESH_DEBOUNCE_MILLIS = 2_000L
+
+/** Debounced, fire-and-forget [refreshCalendarWidgets], e.g. when the calendar provider reports a change. */
+@Synchronized
+fun requestCalendarWidgetsRefresh(context: Context) {
+    val appContext = context.applicationContext
+    calendarRefreshJob?.cancel()
+    calendarRefreshJob =
+        widgetRefreshScope.launch {
+            delay(CALENDAR_REFRESH_DEBOUNCE_MILLIS)
+            requestBuiltInWidgetRefresh(appContext, BuiltInWidget.CALENDAR)
+        }
+}
 
 /** Redraws [definition]'s placed widgets in the background; does nothing when none are placed. */
 private fun requestBuiltInWidgetRefresh(

@@ -1237,6 +1237,13 @@
     <string name="widget_countdown_progress_hint">Hiển thị bao nhiêu thời gian kể từ khi bạn đặt ngày đã trôi qua.</string>
     <string name="widget_world_clock_widget_title">Tiện ích đồng hồ thế giới</string>
     <string name="widget_reminders_widget_title">Tiện ích nhắc nhở</string>
+    <string name="widget_calendar_widget_title">Tiện ích lịch</string>
+    <string name="widget_calendar_previous_month">Tháng trước</string>
+    <string name="widget_calendar_next_month">Tháng sau</string>
+    <string name="widget_calendar_new_event">Sự kiện mới</string>
+    <string name="widget_calendar_open_failed">Không thể mở lịch</string>
+    <string name="widget_calendar_no_events_today">Không có sự kiện nào hôm nay</string>
+    <string name="widget_calendar_app_title">Ứng dụng lịch</string>
     <string name="widget_reminders_empty">Không có lời nhắc sắp tới</string>
     <string name="widget_reminders_show_today_tomorrow">Hiển thị lời nhắc sắp tới cho hôm nay và ngày mai</string>
     <plurals name="widget_reminders_show_next_days">

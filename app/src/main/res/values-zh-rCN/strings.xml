@@ -1237,6 +1237,13 @@
     <string name="widget_countdown_progress_hint">显示自设定日期以来已过去的时间比例。</string>
     <string name="widget_world_clock_widget_title">世界时钟小部件</string>
     <string name="widget_reminders_widget_title">提醒小部件</string>
+    <string name="widget_calendar_widget_title">日历小部件</string>
+    <string name="widget_calendar_previous_month">上个月</string>
+    <string name="widget_calendar_next_month">下个月</string>
+    <string name="widget_calendar_new_event">新建日程</string>
+    <string name="widget_calendar_open_failed">无法打开日历</string>
+    <string name="widget_calendar_no_events_today">今天没有日程</string>
+    <string name="widget_calendar_app_title">日历应用</string>
     <string name="widget_reminders_empty">没有即将到来的提醒</string>
     <string name="widget_reminders_show_today_tomorrow">显示今天和明天即将到来的提醒</string>
     <plurals name="widget_reminders_show_next_days">

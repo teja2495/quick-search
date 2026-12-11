@@ -1263,6 +1263,13 @@
     <string name="widget_countdown_progress_hint">Показує, скільки часу минуло з моменту встановлення дати.</string>
     <string name="widget_world_clock_widget_title">Віджет світового часу</string>
     <string name="widget_reminders_widget_title">Віджет нагадувань</string>
+    <string name="widget_calendar_widget_title">Віджет календаря</string>
+    <string name="widget_calendar_previous_month">Попередній місяць</string>
+    <string name="widget_calendar_next_month">Наступний місяць</string>
+    <string name="widget_calendar_new_event">Нова подія</string>
+    <string name="widget_calendar_open_failed">Не вдалося відкрити календар</string>
+    <string name="widget_calendar_no_events_today">Сьогодні немає подій</string>
+    <string name="widget_calendar_app_title">Застосунок календаря</string>
     <string name="widget_reminders_empty">Немає майбутніх нагадувань</string>
     <string name="widget_reminders_show_today_tomorrow">Показати майбутні нагадування на сьогодні та завтра</string>
     <plurals name="widget_reminders_show_next_days">

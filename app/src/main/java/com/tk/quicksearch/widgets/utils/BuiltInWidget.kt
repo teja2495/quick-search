@@ -8,6 +8,9 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidget
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetReceiver
+import com.tk.quicksearch.widgets.calendarWidget.CalendarWidget
+import com.tk.quicksearch.widgets.calendarWidget.CalendarWidgetConfigContent
+import com.tk.quicksearch.widgets.calendarWidget.CalendarWidgetReceiver
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomButtonsWidgetReceiver
 import com.tk.quicksearch.widgets.mediaControlsWidget.MediaControlsWidget
 import com.tk.quicksearch.widgets.mediaControlsWidget.MediaControlsWidgetReceiver
@@ -79,6 +82,12 @@ internal enum class BuiltInWidget(
         ::RemindersWidget,
         { RemindersWidget.DEFAULT_SIZE },
         configure = { id, save, cancel -> RemindersWidgetConfigContent(id, save, cancel) },
+    ),
+    CALENDAR(
+        CalendarWidgetReceiver::class.java,
+        ::CalendarWidget,
+        { CalendarWidget.DEFAULT_SIZE },
+        configure = { id, save, cancel -> CalendarWidgetConfigContent(id, save, cancel) },
     ),
     AT_A_GLANCE(
         AtAGlanceWidgetReceiver::class.java,

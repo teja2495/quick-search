@@ -1279,6 +1279,13 @@
     <string name="widget_countdown_progress_hint">Показывает, какая часть времени прошла с момента выбора даты.</string>
     <string name="widget_world_clock_widget_title">Виджет мировых часов</string>
     <string name="widget_reminders_widget_title">Виджет напоминаний</string>
+    <string name="widget_calendar_widget_title">Виджет календаря</string>
+    <string name="widget_calendar_previous_month">Предыдущий месяц</string>
+    <string name="widget_calendar_next_month">Следующий месяц</string>
+    <string name="widget_calendar_new_event">Новое событие</string>
+    <string name="widget_calendar_open_failed">Не удалось открыть календарь</string>
+    <string name="widget_calendar_no_events_today">Сегодня нет событий</string>
+    <string name="widget_calendar_app_title">Приложение календаря</string>
     <string name="widget_reminders_empty">Нет предстоящих напоминаний</string>
     <string name="widget_reminders_show_today_tomorrow">Показывать предстоящие напоминания на сегодня и завтра</string>
     <plurals name="widget_reminders_show_next_days">

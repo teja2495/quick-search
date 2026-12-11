@@ -1170,6 +1170,13 @@
     <string name="widget_countdown_progress_hint">แสดงสัดส่วนของเวลาที่ผ่านไปนับตั้งแต่คุณตั้งวันที่</string>
     <string name="widget_world_clock_widget_title">วิดเจ็ตนาฬิกาโลก</string>
     <string name="widget_reminders_widget_title">วิดเจ็ตการช่วยเตือน</string>
+    <string name="widget_calendar_widget_title">วิดเจ็ตปฏิทิน</string>
+    <string name="widget_calendar_previous_month">เดือนก่อนหน้า</string>
+    <string name="widget_calendar_next_month">เดือนถัดไป</string>
+    <string name="widget_calendar_new_event">กิจกรรมใหม่</string>
+    <string name="widget_calendar_open_failed">ไม่สามารถเปิดปฏิทินได้</string>
+    <string name="widget_calendar_no_events_today">ไม่มีกิจกรรมวันนี้</string>
+    <string name="widget_calendar_app_title">แอปปฏิทิน</string>
     <string name="widget_reminders_empty">ไม่มีการช่วยเตือนที่กำลังจะถึง</string>
     <string name="widget_reminders_show_today_tomorrow">แสดงการช่วยเตือนที่กำลังจะถึงของวันนี้และพรุ่งนี้</string>
     <plurals name="widget_reminders_show_next_days">

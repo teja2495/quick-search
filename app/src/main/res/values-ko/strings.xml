@@ -1236,6 +1236,13 @@
     <string name="widget_countdown_progress_hint">날짜를 설정한 시점부터 목표 날짜까지의 시간 중 얼마나 지났는지 표시합니다.</string>
     <string name="widget_world_clock_widget_title">세계 시계 위젯</string>
     <string name="widget_reminders_widget_title">리마인더 위젯</string>
+    <string name="widget_calendar_widget_title">캘린더 위젯</string>
+    <string name="widget_calendar_previous_month">이전 달</string>
+    <string name="widget_calendar_next_month">다음 달</string>
+    <string name="widget_calendar_new_event">새 일정</string>
+    <string name="widget_calendar_open_failed">캘린더를 열 수 없습니다</string>
+    <string name="widget_calendar_no_events_today">오늘 일정 없음</string>
+    <string name="widget_calendar_app_title">캘린더 앱</string>
     <string name="widget_reminders_empty">예정된 리마인더가 없습니다.</string>
     <string name="widget_reminders_show_today_tomorrow">오늘과 내일의 예정된 리마인더 표시</string>
     <plurals name="widget_reminders_show_next_days">

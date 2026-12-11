@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">మీరు తేదీని సెట్ చేసినప్పటి నుండి ఎంత సమయం గడిచిందో చూపిస్తుంది.</string>
     <string name="widget_world_clock_widget_title">ప్రపంచ గడియారం విడ్జెట్</string>
     <string name="widget_reminders_widget_title">రిమైండర్‌ల విడ్జెట్</string>
+    <string name="widget_calendar_widget_title">క్యాలెండర్ విడ్జెట్</string>
+    <string name="widget_calendar_previous_month">మునుపటి నెల</string>
+    <string name="widget_calendar_next_month">తదుపరి నెల</string>
+    <string name="widget_calendar_new_event">కొత్త ఈవెంట్</string>
+    <string name="widget_calendar_open_failed">క్యాలెండర్‌ను తెరవడం సాధ్యం కాలేదు</string>
+    <string name="widget_calendar_no_events_today">ఈరోజు ఈవెంట్‌లు లేవు</string>
+    <string name="widget_calendar_app_title">క్యాలెండర్ యాప్</string>
     <string name="widget_reminders_empty">రాబోయే రిమైండర్‌లు లేవు</string>
     <string name="widget_reminders_show_today_tomorrow">ఈరోజు మరియు రేపటి రాబోయే రిమైండర్‌లు చూపించు</string>
     <plurals name="widget_reminders_show_next_days">

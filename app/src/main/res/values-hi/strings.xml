@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">दिखाता है कि तारीख सेट करने के बाद से कितना समय बीत चुका है।</string>
     <string name="widget_world_clock_widget_title">विश्व घड़ी विजेट</string>
     <string name="widget_reminders_widget_title">रिमाइंडर विजेट</string>
+    <string name="widget_calendar_widget_title">कैलेंडर विजेट</string>
+    <string name="widget_calendar_previous_month">पिछला महीना</string>
+    <string name="widget_calendar_next_month">अगला महीना</string>
+    <string name="widget_calendar_new_event">नया इवेंट</string>
+    <string name="widget_calendar_open_failed">कैलेंडर नहीं खोला जा सका</string>
+    <string name="widget_calendar_no_events_today">आज कोई इवेंट नहीं</string>
+    <string name="widget_calendar_app_title">कैलेंडर ऐप</string>
     <string name="widget_reminders_empty">कोई आगामी रिमाइंडर नहीं</string>
     <string name="widget_reminders_show_today_tomorrow">आज और कल के आगामी रिमाइंडर दिखाएं</string>
     <plurals name="widget_reminders_show_next_days">

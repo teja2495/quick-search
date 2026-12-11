@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">Indique la part du temps écoulée depuis que vous avez choisi la date.</string>
     <string name="widget_world_clock_widget_title">Widget d\'horloge mondiale</string>
     <string name="widget_reminders_widget_title">Widget de rappels</string>
+    <string name="widget_calendar_widget_title">Widget d\'agenda</string>
+    <string name="widget_calendar_previous_month">Mois précédent</string>
+    <string name="widget_calendar_next_month">Mois suivant</string>
+    <string name="widget_calendar_new_event">Nouvel événement</string>
+    <string name="widget_calendar_open_failed">Impossible d\'ouvrir l\'agenda</string>
+    <string name="widget_calendar_no_events_today">Aucun événement aujourd\'hui</string>
+    <string name="widget_calendar_app_title">Application d\'agenda</string>
     <string name="widget_reminders_empty">Aucun rappel à venir</string>
     <string name="widget_reminders_show_today_tomorrow">Afficher les rappels à venir pour aujourd\'hui et demain</string>
     <plurals name="widget_reminders_show_next_days">

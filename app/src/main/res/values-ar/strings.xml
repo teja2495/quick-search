@@ -1307,6 +1307,13 @@
     <string name="widget_countdown_progress_hint">يعرض مقدار ما مضى من الوقت منذ تعيين التاريخ.</string>
     <string name="widget_world_clock_widget_title">أداة الساعة العالمية</string>
     <string name="widget_reminders_widget_title">أداة التذكيرات</string>
+    <string name="widget_calendar_widget_title">أداة التقويم</string>
+    <string name="widget_calendar_previous_month">الشهر السابق</string>
+    <string name="widget_calendar_next_month">الشهر التالي</string>
+    <string name="widget_calendar_new_event">حدث جديد</string>
+    <string name="widget_calendar_open_failed">تعذّر فتح التقويم</string>
+    <string name="widget_calendar_no_events_today">لا توجد أحداث اليوم</string>
+    <string name="widget_calendar_app_title">تطبيق التقويم</string>
     <string name="widget_reminders_empty">لا توجد تذكيرات قادمة</string>
     <string name="widget_reminders_show_today_tomorrow">عرض التذكيرات القادمة لليوم وغدًا</string>
     <plurals name="widget_reminders_show_next_days">

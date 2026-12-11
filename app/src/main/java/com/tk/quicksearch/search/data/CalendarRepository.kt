@@ -16,6 +16,7 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.noted.NotedHiddenCalendarEvents
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
+import com.tk.quicksearch.widgets.utils.requestCalendarWidgetsRefresh
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -242,6 +243,7 @@ class CalendarRepository(
             object : ContentObserver(Handler(Looper.getMainLooper())) {
                 override fun onChange(selfChange: Boolean) {
                     CalendarSearchRowsCache.markChanged()
+                    requestCalendarWidgetsRefresh(context.applicationContext)
                 }
             }
         val registered =
@@ -396,6 +398,50 @@ class CalendarRepository(
                 )
             }
             .sortedBy { it.startMillis }
+    }
+
+    /**
+     * Instances that overlap the days from [firstDay] through [lastDay], all-day and timed, earliest
+     * first; all-day times are local midnights. For the Calendar widget's month grid.
+     */
+    fun getEventsBetween(
+        firstDay: LocalDate,
+        lastDay: LocalDate,
+        limit: Int,
+    ): List<CalendarEventInfo> {
+        if (limit <= 0 || lastDay.isBefore(firstDay) || !hasPermission()) return emptyList()
+        val zoneId = ZoneId.systemDefault()
+        val start = firstDay.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val end = lastDay.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
+        // All-day instances are stored at UTC midnight, so widen the window to both boundaries.
+        val queryStart = minOf(start, firstDay.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val queryEnd = maxOf(end, lastDay.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()) - 1
+        return queryInstancesInWindow(queryStart, queryEnd, limit, null)
+            .filter { it.startMillis < end && (it.endMillis > start || it.startMillis >= start) }
+            .sortedBy { it.startMillis }
+    }
+
+    /** Each event's display color (its own color, else its calendar's), as ARGB. */
+    fun getEventDisplayColors(eventIds: Set<Long>): Map<Long, Int> {
+        if (eventIds.isEmpty() || !hasPermission()) return emptyMap()
+        val colors = HashMap<Long, Int>(eventIds.size)
+        runCatching {
+            contentResolver
+                .query(
+                    CalendarContract.Events.CONTENT_URI,
+                    arrayOf(CalendarContract.Events._ID, CalendarContract.Events.DISPLAY_COLOR),
+                    "${CalendarContract.Events._ID} IN (${eventIds.joinToString(",")})",
+                    null,
+                    null,
+                )?.use { cursor ->
+                    val idIndex = cursor.getColumnIndexOrThrow(CalendarContract.Events._ID)
+                    val colorIndex = cursor.getColumnIndexOrThrow(CalendarContract.Events.DISPLAY_COLOR)
+                    while (cursor.moveToNext()) {
+                        if (!cursor.isNull(colorIndex)) colors[cursor.getLong(idIndex)] = cursor.getInt(colorIndex)
+                    }
+                }
+        }.onFailure { Log.w(TAG, "Event color query failed", it) }
+        return colors
     }
 
     fun getEventInstancesAroundNow(limit: Int = 2000): List<CalendarEventInfo> {

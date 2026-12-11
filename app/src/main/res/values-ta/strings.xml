@@ -1251,6 +1251,13 @@
     <string name="widget_countdown_progress_hint">நீங்கள் தேதியை அமைத்ததில் இருந்து எவ்வளவு நேரம் கடந்துவிட்டது என்பதைக் காட்டுகிறது.</string>
     <string name="widget_world_clock_widget_title">உலக கடிகார விட்ஜெட்</string>
     <string name="widget_reminders_widget_title">நினைவூட்டல்கள் விட்ஜெட்</string>
+    <string name="widget_calendar_widget_title">நாள்காட்டி விட்ஜெட்</string>
+    <string name="widget_calendar_previous_month">முந்தைய மாதம்</string>
+    <string name="widget_calendar_next_month">அடுத்த மாதம்</string>
+    <string name="widget_calendar_new_event">புதிய நிகழ்வு</string>
+    <string name="widget_calendar_open_failed">நாள்காட்டியைத் திறக்க முடியவில்லை</string>
+    <string name="widget_calendar_no_events_today">இன்று நிகழ்வுகள் இல்லை</string>
+    <string name="widget_calendar_app_title">நாள்காட்டி ஆப்ஸ்</string>
     <string name="widget_reminders_empty">வரவிருக்கும் நினைவூட்டல்கள் இல்லை</string>
     <string name="widget_reminders_show_today_tomorrow">இன்றும் நாளையும் வரவிருக்கும் நினைவூட்டல்களைக் காட்டு</string>
     <plurals name="widget_reminders_show_next_days">

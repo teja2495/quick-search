@@ -1248,6 +1248,13 @@
     <string name="widget_countdown_progress_hint">Menampilkan seberapa banyak waktu yang telah berlalu sejak Anda menetapkan tanggal.</string>
     <string name="widget_world_clock_widget_title">Widget Jam Dunia</string>
     <string name="widget_reminders_widget_title">Widget Pengingat</string>
+    <string name="widget_calendar_widget_title">Widget Kalender</string>
+    <string name="widget_calendar_previous_month">Bulan sebelumnya</string>
+    <string name="widget_calendar_next_month">Bulan berikutnya</string>
+    <string name="widget_calendar_new_event">Acara baru</string>
+    <string name="widget_calendar_open_failed">Tidak dapat membuka kalender</string>
+    <string name="widget_calendar_no_events_today">Tidak ada acara hari ini</string>
+    <string name="widget_calendar_app_title">Aplikasi kalender</string>
     <string name="widget_reminders_empty">Tidak ada pengingat mendatang</string>
     <string name="widget_reminders_show_today_tomorrow">Tampilkan pengingat mendatang untuk hari ini dan besok</string>
     <plurals name="widget_reminders_show_next_days">
