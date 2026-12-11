@@ -220,7 +220,8 @@ class SearchViewModelNavigationApiDelegate internal constructor(
         if (detectedTarget != null) {
             navigationHandler().openSearchTarget(suggestion.trim(), detectedTarget)
         } else {
-            onQueryChange(suggestion)
+            // Trailing space lets the user keep typing right after the applied suggestion.
+            onQueryChange(suggestion.trimEnd() + " ")
         }
         // Treat a suggestion tap like any other query update so the applied text can
         // immediately fetch and display its own suggestions.
