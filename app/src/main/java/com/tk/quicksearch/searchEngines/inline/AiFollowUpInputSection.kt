@@ -63,6 +63,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
+import com.tk.quicksearch.shared.ui.components.dialogTextFieldColors
+import androidx.compose.ui.graphics.Color
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.getId
@@ -113,10 +115,13 @@ internal fun AiFollowUpInputSection(
                     .fillMaxWidth()
                     .padding(
                         horizontal = SearchEngineSectionConstants.HORIZONTAL_PADDING,
-                        vertical = SearchEngineSectionConstants.VERTICAL_PADDING,
+                        // The unfilled field's 56dp min height already gives the text room.
+                        vertical = DesignTokens.SpacingXSmall,
                     )
                     .focusRequester(focusRequester),
-            label = stringResource(R.string.direct_search_follow_up_hint),
+            // Borderless, unfilled field with a hint instead of a floating label.
+            label = null,
+            placeholder = { Text(stringResource(R.string.direct_search_follow_up_hint)) },
             trailingIcon = {
                 AppIconButton(
                     onClick = submit,
@@ -133,6 +138,14 @@ internal fun AiFollowUpInputSection(
             shape = AppShapes.inlineInput,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
             keyboardActions = KeyboardActions(onSend = { submit() }),
+            colors =
+                dialogTextFieldColors(unfocusedIndicatorColor = Color.Transparent).copy(
+                    focusedIndicatorColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
         )
     }
     if (useInsetContainer) {

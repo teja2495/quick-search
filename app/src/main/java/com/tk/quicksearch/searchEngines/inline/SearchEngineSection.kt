@@ -278,17 +278,20 @@ fun SearchEngineIconsSection(
             // The overlay floats the strip as a pill, as wide as its cards, with the cards' gap below
             // it (to the bottom search bar or the keyboard). Its edge stands in for the top hairline.
             // Once the hosted quick-action row (Number Keyboard, Call, …) shows below the engines,
-            // the corners ease to the compact engine + bottom search bar card's radius.
+            // the corners ease to the compact engine + bottom search bar card's radius. The tool action
+            // row (Ask follow up, …) below the engines does the same, so the taller strip doesn't
+            // round into a huge pill.
             var footerShown by remember { mutableStateOf(false) }
+            val showsEngineRows = !((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction)
+            val toolRowBelowEngines = showsEngineRows && hasToolAction
             val cardFraction by
                 animateFloatAsState(
-                    targetValue = if (footerShown) 1f else 0f,
+                    targetValue = if (footerShown || toolRowBelowEngines) 1f else 0f,
                     animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedEasing),
                     label = "overlayEngineStripCorners",
                 )
             // A second engine row must not make the pill rounder: keep the one-row pill's corners.
             val itemsPerRow = calculateItemsPerRow()
-            val showsEngineRows = !((showOnlyToolAction || enabledEngines.isEmpty()) && hasToolAction)
             val extraRowHeight =
                 if (showsEngineRows && compactRowCount >= 2 &&
                     enabledEngines.size > EVENLY_SPACED_ENGINE_MAX_COUNT &&

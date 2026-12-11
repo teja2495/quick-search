@@ -141,7 +141,14 @@ internal fun OverlaySplitLayout(
                             shape = AppShapes.extraLarge
                             clip = true
                         }
-                        .padding(top = DesignTokens.SpacingMedium, start = DesignTokens.SpacingXLarge, end = DesignTokens.SpacingXLarge),
+                        // Equal inset on every side (content brings 12dp of its own at the bottom),
+                        // so an inner card's corners sit concentric with the results card's.
+                        .padding(
+                            top = DesignTokens.SpacingXLarge,
+                            bottom = DesignTokens.SpacingSmall,
+                            start = DesignTokens.SpacingXLarge,
+                            end = DesignTokens.SpacingXLarge,
+                        ),
             ) {
                 content(Modifier.fillMaxWidth().onSizeChanged { contentHeightPx = it.height })
             }
