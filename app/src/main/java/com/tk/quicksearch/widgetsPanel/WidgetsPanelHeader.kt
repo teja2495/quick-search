@@ -64,7 +64,7 @@ internal fun WidgetsPanelHeader(
     onLayoutLockChange: (Boolean) -> Unit,
     onAddWidget: () -> Unit,
     onExitEditMode: () -> Unit,
-    /** Shows Reorder Pages in the overflow menu; null with only one page. */
+    /** Shows the overflow menu (Lock, Reorder Pages); null with only one page, which puts Lock beside Add. */
     onReorderPages: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
@@ -137,6 +137,15 @@ internal fun WidgetsPanelHeader(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
                     ) {
+                        // With a single page the overflow would hold only Lock, so it sits here instead.
+                        if (onReorderPages == null) {
+                            WidgetLayoutLockButton(
+                                locked = false,
+                                actionColors = actionColors,
+                                enabled = layoutLocked == false,
+                                onCheckedChange = onLayoutLockChange,
+                            )
+                        }
                         AppIconButton(
                             onClick = onAddWidget,
                             tooltip = stringResource(R.string.common_action_add),
@@ -151,12 +160,14 @@ internal fun WidgetsPanelHeader(
                                 modifier = Modifier.size(DesignTokens.IconSize),
                             )
                         }
-                        WidgetsPanelOverflowMenu(
-                            enabled = layoutLocked == false,
-                            actionColors = actionColors,
-                            onLockLayout = { onLayoutLockChange(true) },
-                            onReorderPages = onReorderPages,
-                        )
+                        onReorderPages?.let { reorder ->
+                            WidgetsPanelOverflowMenu(
+                                enabled = layoutLocked == false,
+                                actionColors = actionColors,
+                                onLockLayout = { onLayoutLockChange(true) },
+                                onReorderPages = reorder,
+                            )
+                        }
                     }
             }
         }
@@ -165,13 +176,13 @@ internal fun WidgetsPanelHeader(
 
 private enum class WidgetsPanelHeaderMode { Editing, Locked, Unlocked }
 
-/** The header's overflow: Lock layout, and Reorder Pages when the panel has more than one page. */
+/** The header's overflow, shown only when the panel has more than one page: Lock layout and Reorder Pages. */
 @Composable
 private fun WidgetsPanelOverflowMenu(
     enabled: Boolean,
     actionColors: IconButtonColors,
     onLockLayout: () -> Unit,
-    onReorderPages: (() -> Unit)?,
+    onReorderPages: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val moreLabel = stringResource(R.string.settings_more_options_title)
@@ -199,16 +210,14 @@ private fun WidgetsPanelOverflowMenu(
                     onLockLayout()
                 },
             )
-            onReorderPages?.let { onClick ->
-                AppDropdownMenuItem(
-                    text = stringResource(R.string.widgets_panel_reorder_pages),
-                    icon = MaterialSymbols.Reorder,
-                    onClick = {
-                        expanded = false
-                        onClick()
-                    },
-                )
-            }
+            AppDropdownMenuItem(
+                text = stringResource(R.string.widgets_panel_reorder_pages),
+                icon = MaterialSymbols.Reorder,
+                onClick = {
+                    expanded = false
+                    onReorderPages()
+                },
+            )
         }
     }
 }
@@ -219,6 +228,7 @@ private fun WidgetLayoutLockButton(
     locked: Boolean,
     actionColors: IconButtonColors,
     onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) {
     val lockLabel = stringResource(R.string.widgets_panel_lock_layout)
     val tooltip = if (locked) stringResource(R.string.widgets_panel_unlock_layout) else lockLabel
@@ -230,12 +240,15 @@ private fun WidgetLayoutLockButton(
         FilledTonalIconToggleButton(
             checked = locked,
             onCheckedChange = onCheckedChange,
+            enabled = enabled,
             modifier = Modifier.minimumInteractiveComponentSize().size(DesignTokens.Spacing40),
             colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
                 containerColor = actionColors.containerColor,
                 contentColor = actionColors.contentColor,
                 checkedContainerColor = actionColors.containerColor,
                 checkedContentColor = actionColors.contentColor,
+                disabledContainerColor = actionColors.disabledContainerColor,
+                disabledContentColor = actionColors.disabledContentColor,
             ),
         ) {
             Icon(
