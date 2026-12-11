@@ -1,4 +1,5 @@
 - New Languages: Bengali, Tamil, Thai, Ukrainian, Urdu, and Vietnamese
+- New Widget: Calendar
 - New AI provider: OpenRouter
 - New web search provider for models: Keenable
 - Tweaked Overlay design
