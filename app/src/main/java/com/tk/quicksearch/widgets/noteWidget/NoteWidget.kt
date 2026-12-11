@@ -38,8 +38,8 @@ import androidx.glance.color.ColorProvider as DayNightColorProvider
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.notes.NotesRoomStore
 import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
-import com.tk.quicksearch.widgets.customButtonsWidget.WidgetActionActivity
+import com.tk.quicksearch.overlay.OverlayModeController
+import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity
 import com.tk.quicksearch.widgets.utils.WidgetBitmapUtils
 import com.tk.quicksearch.widgets.utils.WidgetLayoutUtils
@@ -202,11 +202,18 @@ class NoteWidget : GlanceAppWidget() {
         appWidgetId: Int,
     ): Action =
         if (note != null) {
+            // Straight to MainActivity, not through WidgetActionActivity: that trampoline shares
+            // MainActivity's task, so when Quick Search was still in the background its old task
+            // came forward on the search screen instead of the note. CLEAR_TASK starts the editor
+            // fresh rather than showing the old task's screen and then sliding to the note.
             actionStartActivity(
-                WidgetActionActivity.createIntent(
-                    context,
-                    CustomWidgetButtonAction.Note(noteId = note.noteId, title = note.title),
-                ),
+                OverlayModeController.createMainActivityIntent(
+                    context = context,
+                    openSettings = true,
+                    settingsDetailType = SettingsDetailType.NOTE_EDITOR,
+                    noteId = note.noteId,
+                    returnToOverlay = false,
+                ).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK),
             )
         } else {
             actionStartActivity(

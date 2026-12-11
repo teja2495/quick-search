@@ -4,6 +4,7 @@ import com.tk.quicksearch.settings.calendarSettings.CalendarEventsBottomBar
 import com.tk.quicksearch.settings.calendarSettings.CalendarEventsHeaderMenu
 import com.tk.quicksearch.settings.calendarSettings.CalendarEventsSettingsSection
 import com.tk.quicksearch.settings.notesSettings.NoteEditor
+import com.tk.quicksearch.settings.notesSettings.rememberNoteEditorRequestKey
 import com.tk.quicksearch.settings.notesSettings.NoteEditorToolbarState
 import com.tk.quicksearch.settings.notesSettings.NotesNavigationMemory
 import com.tk.quicksearch.settings.notesSettings.NotesSettingsBottomBar
@@ -37,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -404,21 +406,23 @@ internal fun SettingsNestedDetailScreen(
                             )
                 )
             } else if (detailType == SettingsDetailType.NOTE_EDITOR) {
-                NoteEditor(
-                    onNavigateToNotes = { onNavigateToDetail(SettingsDetailType.NOTES) },
-                    onNavigateToSearch = onNavigateToSearch,
-                    onToolbarState = { noteEditorToolbar = it },
-                    hideTopBar = hideNoteEditorAppBar,
-                    modifier =
-                        Modifier
-                            .settingsContentWidth()
-                            .fillMaxHeight()
-                            .align(androidx.compose.ui.Alignment.CenterHorizontally)
-                            .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
-                            )
-                )
+                key(rememberNoteEditorRequestKey()) {
+                    NoteEditor(
+                        onNavigateToNotes = { onNavigateToDetail(SettingsDetailType.NOTES) },
+                        onNavigateToSearch = onNavigateToSearch,
+                        onToolbarState = { noteEditorToolbar = it },
+                        hideTopBar = hideNoteEditorAppBar,
+                        modifier =
+                            Modifier
+                                .settingsContentWidth()
+                                .fillMaxHeight()
+                                .align(androidx.compose.ui.Alignment.CenterHorizontally)
+                                .padding(
+                                    start = DesignTokens.ContentHorizontalPadding,
+                                    end = DesignTokens.ContentHorizontalPadding,
+                                )
+                    )
+                }
             } else {
                 Column(
                     modifier =

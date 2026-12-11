@@ -73,24 +73,46 @@ object OverlayModeController {
         // Query the overlay had when it was left, typed back in when the user returns to it.
         overlayReturnQuery: String? = null,
     ) {
-        val intent =
-            Intent(context, MainActivity::class.java).apply {
-                action =
-                    if (openSettings || openWidgetsPanel) {
-                        Intent.ACTION_MAIN
-                    } else {
-                        MainActivity.ACTION_OPEN_FULL_SCREEN
-                    }
-                putExtra(EXTRA_FORCE_NORMAL_LAUNCH, true)
-                putExtra(EXTRA_OPEN_SETTINGS, openSettings)
-                putExtra(EXTRA_OPEN_WIDGETS_PANEL, openWidgetsPanel)
-                putExtra(EXTRA_RETURN_TO_OVERLAY, returnToOverlay)
-                overlayReturnQuery?.takeIf { it.isNotBlank() }?.let { putExtra(EXTRA_OVERLAY_RETURN_QUERY, it) }
-                settingsDetailType?.let { putExtra(EXTRA_OPEN_SETTINGS_DETAIL, it.name) }
-                noteId?.let { putExtra(EXTRA_OPEN_NOTE_ID, it) }
-                initialQuery?.takeIf { it.isNotBlank() }?.let { putExtra("query", it) }
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }
-        context.startActivity(intent)
+        context.startActivity(
+            createMainActivityIntent(
+                context = context,
+                openSettings = openSettings,
+                settingsDetailType = settingsDetailType,
+                noteId = noteId,
+                initialQuery = initialQuery,
+                openWidgetsPanel = openWidgetsPanel,
+                returnToOverlay = returnToOverlay,
+                overlayReturnQuery = overlayReturnQuery,
+            ),
+        )
     }
+
+    /** The intent [openMainActivity] starts, for surfaces that launch it through a PendingIntent. */
+    fun createMainActivityIntent(
+        context: Context,
+        openSettings: Boolean = false,
+        settingsDetailType: SettingsDetailType? = null,
+        noteId: Long? = null,
+        initialQuery: String? = null,
+        openWidgetsPanel: Boolean = false,
+        returnToOverlay: Boolean = true,
+        overlayReturnQuery: String? = null,
+    ): Intent =
+        Intent(context, MainActivity::class.java).apply {
+            action =
+                if (openSettings || openWidgetsPanel) {
+                    Intent.ACTION_MAIN
+                } else {
+                    MainActivity.ACTION_OPEN_FULL_SCREEN
+                }
+            putExtra(EXTRA_FORCE_NORMAL_LAUNCH, true)
+            putExtra(EXTRA_OPEN_SETTINGS, openSettings)
+            putExtra(EXTRA_OPEN_WIDGETS_PANEL, openWidgetsPanel)
+            putExtra(EXTRA_RETURN_TO_OVERLAY, returnToOverlay)
+            overlayReturnQuery?.takeIf { it.isNotBlank() }?.let { putExtra(EXTRA_OVERLAY_RETURN_QUERY, it) }
+            settingsDetailType?.let { putExtra(EXTRA_OPEN_SETTINGS_DETAIL, it.name) }
+            noteId?.let { putExtra(EXTRA_OPEN_NOTE_ID, it) }
+            initialQuery?.takeIf { it.isNotBlank() }?.let { putExtra("query", it) }
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
 }
