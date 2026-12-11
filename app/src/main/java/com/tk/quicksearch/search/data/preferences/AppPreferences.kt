@@ -11,6 +11,8 @@ class AppPreferences(
 ) : BasePreferences(context) {
     private val launchCountsPrefs: SharedPreferences =
         appContext.getSharedPreferences(LAUNCH_COUNTS_PREFS_NAME, Context.MODE_PRIVATE)
+    private val profileLaunchTimesPrefs: SharedPreferences =
+        appContext.getSharedPreferences(PROFILE_LAUNCH_TIMES_PREFS_NAME, Context.MODE_PRIVATE)
 
 
     // ============================================================================
@@ -172,6 +174,21 @@ class AppPreferences(
     private fun launchCountKey(packageName: String, userHandleId: Int?): String =
         if (userHandleId == null) packageName else "$packageName:$userHandleId"
 
+    /**
+     * Records when a work-profile (or other non-current-profile) app was last launched from Quick
+     * Search. Usage Access only reports Quick Search's own profile, so these are the only
+     * last-used times available for apps in other profiles.
+     */
+    fun recordOtherProfileAppLaunch(
+        launchCountKey: String,
+        launchedAtMillis: Long = System.currentTimeMillis(),
+    ) {
+        profileLaunchTimesPrefs.edit().putLong(launchCountKey, launchedAtMillis).apply()
+    }
+
+    fun getOtherProfileAppLaunchTimes(): Map<String, Long> =
+        profileLaunchTimesPrefs.all.mapNotNull { (key, value) -> (value as? Long)?.let { key to it } }.toMap()
+
     fun getAllAppLaunchCounts(): Map<String, Int> =
         launchCountsPrefs.all
             .mapValues { it.value as? Int ?: 0 }
@@ -215,6 +232,7 @@ class AppPreferences(
 
     companion object {
         private const val LAUNCH_COUNTS_PREFS_NAME = "app_launch_counts"
+        const val PROFILE_LAUNCH_TIMES_PREFS_NAME = "profile_app_launch_times"
         private const val MAX_RECENT_APP_LAUNCHES = 10
         private const val SYSTEM_DEFAULT_ICON_OVERRIDE_VALUE = "__system_default__"
     }

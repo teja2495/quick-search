@@ -162,6 +162,7 @@ class AppSearchManager(
                 includeNonLaunchableApps = userPreferences.shouldIncludeNonLaunchableAppsInSearch(),
                 includeArchivedApps = userPreferences.shouldIncludeArchivedAppsInSearch(),
                 launchCounts = launchCounts,
+                otherProfileLaunchTimes = userPreferences.getOtherProfileAppLaunchTimes(),
             )
         }
             .onSuccess { apps ->
@@ -285,6 +286,7 @@ class AppSearchManager(
         return repository.refreshUsageMetadata(
             apps = current,
             launchCounts = userPreferences.getAllAppLaunchCounts(),
+            otherProfileLaunchTimes = userPreferences.getOtherProfileAppLaunchTimes(),
         )
     }
 

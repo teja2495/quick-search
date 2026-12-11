@@ -1,13 +1,11 @@
 package com.tk.quicksearch.search.apps
 
-import com.tk.quicksearch.search.data.AppsRepository
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.AppInfo
 import java.util.Calendar
 import java.util.Locale
 
 internal class AppSuggestionSelector(
-    private val repository: AppsRepository,
     private val userPreferences: UserAppPreferences,
 ) {
     fun selectSuggestedApps(
@@ -21,11 +19,11 @@ internal class AppSuggestionSelector(
 
         val (recentInstallStart, recentInstallEnd) = getRecentInstallWindow()
         val recentInstalls =
-            repository.extractRecentlyInstalledApps(apps, recentInstallStart, recentInstallEnd)
+            extractRecentlyInstalledApps(apps, recentInstallStart, recentInstallEnd)
 
         val suggestions =
             if (hasUsagePermission) {
-                repository.getRecentlyOpenedApps(apps)
+                sortByLastUsed(apps)
             } else {
                 val appByKey = apps.associateBy { it.launchCountKey() }
                 val recentlyOpened =
@@ -77,8 +75,7 @@ internal class AppSuggestionSelector(
         apps: List<AppInfo>,
         limit: Int,
     ): List<AppInfo> =
-        repository
-            .getRecentlyOpenedApps(apps)
+        sortByLastUsed(apps)
             .filter { it.lastUsedTime > 0L }
             .take(limit)
 
@@ -109,6 +106,18 @@ internal class AppSuggestionSelector(
             .sortedByDescending { app -> maxOf(app.firstInstallTime, app.lastUpdateTime) }
             .take(limit)
     }
+
+    private fun sortByLastUsed(apps: List<AppInfo>): List<AppInfo> = apps.sortedByDescending { it.lastUsedTime }
+
+    /** Apps installed within the window, newest first. */
+    private fun extractRecentlyInstalledApps(
+        apps: List<AppInfo>,
+        windowStartMillis: Long,
+        windowEndMillis: Long,
+    ): List<AppInfo> =
+        apps
+            .filter { it.firstInstallTime in windowStartMillis until windowEndMillis }
+            .sortedByDescending { it.firstInstallTime }
 
     private fun getRecentInstallWindow(): Pair<Long, Long> {
         val calendar = Calendar.getInstance()

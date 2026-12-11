@@ -114,6 +114,9 @@ class NavigationHandler(
         }
         userPreferences.incrementAppLaunchCount(appInfo.packageName, appInfo.userHandleId)
         userPreferences.addRecentAppLaunch(appInfo.launchCountKey())
+        if (appInfo.userHandleId != null) {
+            userPreferences.recordOtherProfileAppLaunch(appInfo.launchCountKey())
+        }
         if (clearSearchSurfaceAfterLaunch) {
             onClearQuery()
         }

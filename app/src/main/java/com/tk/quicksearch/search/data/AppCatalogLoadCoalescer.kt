@@ -33,6 +33,7 @@ internal object AppCatalogLoadCoalescer {
         val includeNonLaunchableApps: Boolean,
         val includeArchivedApps: Boolean,
         val launchCounts: Map<String, Int>,
+        val otherProfileLaunchTimes: Map<String, Long> = emptyMap(),
     )
 
     /** Marks earlier results stale; called for every recorded catalog change or cache clear. */

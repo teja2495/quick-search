@@ -188,6 +188,11 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getAllAppLaunchCounts(): Map<String, Int> = appPreferences.getAllAppLaunchCounts()
 
+    fun recordOtherProfileAppLaunch(launchCountKey: String) =
+        appPreferences.recordOtherProfileAppLaunch(launchCountKey)
+
+    fun getOtherProfileAppLaunchTimes(): Map<String, Long> = appPreferences.getOtherProfileAppLaunchTimes()
+
     fun getRecentAppLaunches(): List<String> = appPreferences.getRecentAppLaunches()
 
     fun setRecentAppLaunches(packageNames: List<String>): List<String> =

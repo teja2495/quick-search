@@ -260,18 +260,25 @@ class AppsRepository(
      * @param includeNonLaunchableApps Whether to include packages without a launch activity
      * @param includeArchivedApps Whether to include apps archived by the system (Android 15+)
      * @param launchCounts Map of package name to local launch count
+     * @param otherProfileLaunchTimes Last launch time per work-profile app key, from Quick Search
      * @return Apps sorted by usage and name
      */
     suspend fun loadLaunchableApps(
         includeNonLaunchableApps: Boolean = false,
         includeArchivedApps: Boolean = true,
         launchCounts: Map<String, Int> = emptyMap(),
+        otherProfileLaunchTimes: Map<String, Long> = emptyMap(),
     ): List<AppInfo> {
         val sortedApps =
             AppCatalogLoadCoalescer.load(
-                AppCatalogLoadCoalescer.LoadKey(includeNonLaunchableApps, includeArchivedApps, launchCounts),
+                AppCatalogLoadCoalescer.LoadKey(
+                    includeNonLaunchableApps,
+                    includeArchivedApps,
+                    launchCounts,
+                    otherProfileLaunchTimes,
+                ),
             ) {
-                buildLaunchableApps(includeNonLaunchableApps, includeArchivedApps, launchCounts)
+                buildLaunchableApps(includeNonLaunchableApps, includeArchivedApps, launchCounts, otherProfileLaunchTimes)
             }
         appCatalogInvalidated = false
         appCache.clearCatalogInvalidation()
@@ -282,6 +289,7 @@ class AppsRepository(
         includeNonLaunchableApps: Boolean,
         includeArchivedApps: Boolean,
         launchCounts: Map<String, Int>,
+        otherProfileLaunchTimes: Map<String, Long>,
     ): List<AppInfo> {
         val startedAtElapsedMs = SystemClock.elapsedRealtime()
         val isEnglishLocale = isCurrentLocaleEnglish()
@@ -325,7 +333,7 @@ class AppsRepository(
                 emptyList()
             }
         val nonLaunchableAppsLoadedAtElapsedMs = SystemClock.elapsedRealtime()
-        val apps = launchableApps + nonLaunchableApps
+        val apps = applyOtherProfileUsage(launchableApps + nonLaunchableApps, otherProfileLaunchTimes, launchCounts)
 
         // LauncherApps can briefly return a removed package immediately after an uninstall.
         // Keep removal tombstones authoritative for this reconciliation so the stale entry is
@@ -359,17 +367,10 @@ class AppsRepository(
         return sortedApps
     }
 
-    /**
-     * Returns all recently opened apps sorted by last used timestamp.
-     */
-    fun getRecentlyOpenedApps(apps: List<AppInfo>): List<AppInfo> {
-        if (apps.isEmpty()) return emptyList()
-        return apps.sortedByDescending { it.lastUsedTime }
-    }
-
     fun refreshUsageMetadata(
         apps: List<AppInfo>,
         launchCounts: Map<String, Int>,
+        otherProfileLaunchTimes: Map<String, Long> = emptyMap(),
     ): List<AppInfo> {
         if (apps.isEmpty()) return apps
 
@@ -378,7 +379,7 @@ class AppsRepository(
         if (!usageRefreshTracker.shouldRunFullRefresh(nowElapsedMs, nowWallMs)) {
             val lastUsedByPackage = usageRefreshTracker.readLastUsedSinceLastRefresh(nowWallMs)
             if (lastUsedByPackage != null) {
-                val updatedApps = applyLastUsedTimes(apps, lastUsedByPackage)
+                val updatedApps = applyLastUsedTimes(apps, lastUsedByPackage, otherProfileLaunchTimes)
                 val removedAppKeys = appCache.removedAppKeys()
                 if (updatedApps === apps && removedAppKeys.isEmpty()) return apps
                 val availableApps = filterRemovedApps(updatedApps, removedAppKeys)
@@ -403,27 +404,13 @@ class AppsRepository(
                             localLaunchCount = launchCounts[app.launchCountKey()] ?: app.launchCount,
                         ),
                 )
-            }
+            }.let { applyOtherProfileUsage(it, otherProfileLaunchTimes, launchCounts) }
         val removedAppKeys = appCache.removedAppKeys()
         val availableApps = filterRemovedApps(refreshedApps, removedAppKeys)
         if (availableApps != apps || removedAppKeys.isNotEmpty()) {
             appCache.saveApps(availableApps, catalogReconciled = false)
         }
         return availableApps
-    }
-
-    /**
-     * Returns apps installed within the provided time window, sorted by install time (newest first).
-     */
-    fun extractRecentlyInstalledApps(
-        apps: List<AppInfo>,
-        windowStartMillis: Long,
-        windowEndMillis: Long,
-    ): List<AppInfo> {
-        if (apps.isEmpty()) return emptyList()
-        return apps
-            .filter { it.firstInstallTime in windowStartMillis until windowEndMillis }
-            .sortedByDescending { it.firstInstallTime }
     }
 
     // ==================== Private Helpers ====================

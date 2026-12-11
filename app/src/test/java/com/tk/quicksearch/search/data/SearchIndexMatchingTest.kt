@@ -362,6 +362,34 @@ class SearchIndexMatchingTest {
         assertEquals(listOf(300L, 500L), updated.map { it.lastUsedTime })
     }
 
+    @Test
+    fun workProfileAppsUseQuickSearchLaunchesInsteadOfPersonalUsage() {
+        val personal = app("mail", lastUsed = 900L).copy(launchCount = 7, totalTimeInForeground = 50L)
+        val work = personal.copy(userHandleId = 10)
+        val workOnly = app("crm", lastUsed = 900L).copy(userHandleId = 10)
+
+        val result =
+            applyOtherProfileUsage(
+                listOf(personal, work, workOnly),
+                otherProfileLaunchTimes = mapOf("crm:10" to 400L),
+                launchCounts = mapOf("mail:10" to 2),
+            )
+
+        assertSame(personal, result[0])
+        assertEquals(listOf(0L, 400L), result.drop(1).map { it.lastUsedTime })
+        assertEquals(listOf(2, 0), result.drop(1).map { it.launchCount })
+        assertEquals(0L, result[1].totalTimeInForeground)
+    }
+
+    @Test
+    fun lastUsedRefreshKeepsPersonalEventsOffWorkProfileApps() {
+        val apps = listOf(app("mail", lastUsed = 100L), app("mail", lastUsed = 100L).copy(userHandleId = 10))
+
+        val updated = applyLastUsedTimes(apps, mapOf("mail" to 300L), mapOf("mail:10" to 200L))
+
+        assertEquals(listOf(300L, 200L), updated.map { it.lastUsedTime })
+    }
+
     private fun ids(contacts: List<ContactInfo>) = contacts.map { it.contactId }
 
     private fun entry(

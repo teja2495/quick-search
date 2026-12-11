@@ -20,6 +20,7 @@
     <exclude domain="sharedpref" path="encrypted_user_preferences.xml"/>
     <!-- Exclude app launch counts and statistics -->
     <exclude domain="sharedpref" path="app_launch_counts.xml"/>
+    <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
     <!-- Exclude captured notification contents -->
     <exclude domain="database" path="notification_history.db"/>
 </full-backup-content>

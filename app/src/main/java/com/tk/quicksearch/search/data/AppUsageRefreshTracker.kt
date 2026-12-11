@@ -67,16 +67,25 @@ internal class AppUsageRefreshTracker(
     }
 }
 
-/** Returns [apps] itself when no app has a newer last-used time, so callers can skip publishing. */
+/**
+ * Returns [apps] itself when no app has a newer last-used time, so callers can skip publishing.
+ * Apps in other profiles only take times from [otherProfileLaunchTimes] (see [applyOtherProfileUsage]).
+ */
 internal fun applyLastUsedTimes(
     apps: List<AppInfo>,
     lastUsedByPackage: Map<String, Long>,
+    otherProfileLaunchTimes: Map<String, Long> = emptyMap(),
 ): List<AppInfo> {
-    if (lastUsedByPackage.isEmpty()) return apps
+    if (lastUsedByPackage.isEmpty() && otherProfileLaunchTimes.isEmpty()) return apps
     var changed = false
     val updated =
         apps.map { app ->
-            val lastUsed = lastUsedByPackage[app.packageName]
+            val lastUsed =
+                if (app.userHandleId == null) {
+                    lastUsedByPackage[app.packageName]
+                } else {
+                    otherProfileLaunchTimes[app.launchCountKey()]
+                }
             if (lastUsed != null && lastUsed > app.lastUsedTime) {
                 changed = true
                 app.copy(lastUsedTime = lastUsed)
@@ -85,4 +94,30 @@ internal fun applyLastUsedTimes(
             }
         }
     return if (changed) updated else apps
+}
+
+/**
+ * Usage Access only reports Quick Search's own profile, keyed by package name, so a work-profile
+ * app would otherwise look unused, or inherit the personal copy's usage when both are installed.
+ * Apps in other profiles instead take their last-used time from Quick Search's own launches and
+ * their launch count from the local counts; their foreground time is unknown.
+ */
+internal fun applyOtherProfileUsage(
+    apps: List<AppInfo>,
+    otherProfileLaunchTimes: Map<String, Long>,
+    launchCounts: Map<String, Int>,
+): List<AppInfo> {
+    if (apps.none { it.userHandleId != null }) return apps
+    return apps.map { app ->
+        if (app.userHandleId == null) {
+            app
+        } else {
+            val key = app.launchCountKey()
+            app.copy(
+                lastUsedTime = otherProfileLaunchTimes[key] ?: 0L,
+                totalTimeInForeground = 0L,
+                launchCount = launchCounts[key] ?: 0,
+            )
+        }
+    }
 }
