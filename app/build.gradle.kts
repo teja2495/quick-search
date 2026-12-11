@@ -162,7 +162,6 @@ dependencies {
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.profileinstaller)
     implementation(libs.material.color.utilities)
-    implementation(libs.androidx.security.crypto)
     implementation(libs.okhttp)
     "standardImplementation"(libs.play.review.ktx)
     "standardImplementation"(libs.play.app.update)

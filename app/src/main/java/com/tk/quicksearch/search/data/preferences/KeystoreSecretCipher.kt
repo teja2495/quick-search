@@ -85,7 +85,7 @@ internal class KeystoreSecretCipher private constructor(
             return KeystoreSecretCipher(key)
         }
 
-        /** Removes a Keystore entry; used to drop the old security-crypto master key after migration. */
+        /** Removes a Keystore entry; used to drop the old security-crypto master key. */
         fun deleteKeystoreEntry(alias: String) {
             runCatching {
                 KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }.deleteEntry(alias)

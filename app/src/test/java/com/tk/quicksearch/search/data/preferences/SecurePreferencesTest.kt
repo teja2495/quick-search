@@ -31,6 +31,7 @@ class SecurePreferencesTest {
     private val backing = InMemorySharedPreferences()
     private val cipher = FakeSecretCipher()
     private val store = SecurePreferences(backing, cipher, logError = {})
+    private val INTERNAL_KEY = SecurePreferences.INTERNAL_KEY_PREFIX + "internal_flag"
 
     @Test
     fun storesOnlyCiphertextAndReadsBackPlainText() {
@@ -74,11 +75,11 @@ class SecurePreferencesTest {
 
     @Test
     fun internalKeysAreHiddenFromCallers() {
-        backing.values[LegacySecretsMigration.MIGRATED_FLAG_KEY] = true
+        backing.values[INTERNAL_KEY] = true
         store.edit().putString("a", "1").apply()
 
         assertEquals(mapOf("a" to "1"), store.all)
-        assertFalse(store.contains(LegacySecretsMigration.MIGRATED_FLAG_KEY))
+        assertFalse(store.contains(INTERNAL_KEY))
         assertTrue(store.contains("a"))
     }
 }

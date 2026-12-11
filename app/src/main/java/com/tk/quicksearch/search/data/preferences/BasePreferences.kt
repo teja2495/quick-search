@@ -399,7 +399,7 @@ abstract class BasePreferences(
         const val FIRST_LAUNCH_PREFS_NAME = "first_launch_state"
         const val TIMING_PREFS_NAME = "app_timing_state"
         const val SESSION_PREFS_NAME = "app_session_state"
-        // Old androidx.security-crypto store; read only to migrate existing secrets.
+        // Old androidx.security-crypto store; only deleted if still present.
         const val ENCRYPTED_PREFS_NAME = "encrypted_user_preferences"
         const val SECURE_PREFS_NAME = "secure_user_preferences"
 

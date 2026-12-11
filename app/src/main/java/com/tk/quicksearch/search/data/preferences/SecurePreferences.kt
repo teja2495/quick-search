@@ -158,7 +158,7 @@ internal class SecurePreferences(
     }
 }
 
-/** Process-wide entry point for the encrypted store; migrates the old security-crypto store on first open. */
+/** Process-wide entry point for the encrypted store; deletes any leftover security-crypto store on first open. */
 internal object SecurePreferencesStore {
     private const val TAG = "SecurePreferences"
 
@@ -179,17 +179,8 @@ internal object SecurePreferencesStore {
                             Context.MODE_PRIVATE,
                         )
                     val store = SecurePreferences(backing, KeystoreSecretCipher.getOrCreate())
-                    val outcome =
-                        LegacySecretsMigration.run(
-                            flagStore = backing,
-                            target = store,
-                            legacyExists = LegacyEncryptedPreferences.exists(appContext),
-                            openLegacy = { LegacyEncryptedPreferences.open(appContext) },
-                            deleteLegacy = { LegacyEncryptedPreferences.delete(appContext) },
-                        )
-                    if (outcome == LegacySecretsMigration.Outcome.RETRY_LATER) {
-                        Log.w(TAG, "Legacy encrypted preferences not migrated yet; will retry")
-                    }
+                    runCatching { LegacySecretsCleanup.run(appContext) }
+                        .onFailure { Log.w(TAG, "Failed to delete legacy encrypted preferences", it) }
                     store
                 }.onFailure { Log.e(TAG, "Failed to open secure preferences", it) }
                     .getOrNull()
