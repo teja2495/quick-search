@@ -5,6 +5,7 @@ internal object SearchStateExtractor {
         SearchResultsState(
             query = s.query,
             recentApps = s.recentApps,
+            keyboardRecentApps = s.keyboardRecentApps,
             newOrUpdatedApps = s.newOrUpdatedApps,
             mostUsedApps = s.mostUsedApps,
             searchResults = s.searchResults,

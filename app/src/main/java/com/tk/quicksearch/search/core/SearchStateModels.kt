@@ -38,6 +38,8 @@ data class SearchResultsState(
         val query: String = "",
         // App results (updated by refreshDerivedState on each query change)
         val recentApps: List<AppInfo> = emptyList(),
+        // Recents for the keyboard-open grid; filled even when app suggestions are turned off.
+        val keyboardRecentApps: List<AppInfo> = emptyList(),
         val newOrUpdatedApps: List<AppInfo> = emptyList(),
         val mostUsedApps: List<AppInfo> = emptyList(),
         val searchResults: List<AppInfo> = emptyList(),

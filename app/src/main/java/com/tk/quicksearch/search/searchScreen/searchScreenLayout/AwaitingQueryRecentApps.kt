@@ -118,7 +118,7 @@ private val RecentsOnlyTabs = setOf(AppSuggestionTabType.RECENTS)
  * Independent of the Home suggestion tab settings: this is its own surface, not the Recents tab.
  */
 internal fun shouldShowAwaitingQueryRecentApps(appsParams: AppsSectionParams): Boolean =
-    appsParams.hasUsagePermission && appsParams.pinnedAndRecentApps.isNotEmpty()
+    appsParams.hasUsagePermission && appsParams.keyboardRecentApps.isNotEmpty()
 
 /**
  * The app grid shown in place of Home while the keyboard is open with an empty query and
@@ -129,7 +129,7 @@ internal fun AwaitingQueryRecentApps(
     appsParams: AppsSectionParams,
     modifier: Modifier = Modifier,
 ) {
-    val recentApps = appsParams.pinnedAndRecentApps
+    val recentApps = appsParams.keyboardRecentApps
     AppGridView(
         apps = recentApps,
         allApps = appsParams.allApps,

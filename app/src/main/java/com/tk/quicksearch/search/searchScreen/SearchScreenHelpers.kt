@@ -368,6 +368,8 @@ data class AppsSectionParams(
      */
     val allAppsDrawerApps: List<AppInfo>,
     val pinnedAndRecentApps: List<AppInfo>,
+    /** Recents for the keyboard-open grid, available even with app suggestions off. */
+    val keyboardRecentApps: List<AppInfo> = emptyList(),
     val pinnedApps: List<AppInfo>,
     val newOrUpdatedApps: List<AppInfo>,
     val mostUsedApps: List<AppInfo>,

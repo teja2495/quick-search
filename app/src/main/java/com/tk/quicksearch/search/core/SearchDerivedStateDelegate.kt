@@ -192,6 +192,18 @@ internal class SearchDerivedStateDelegate(
                 suggestionsEnabled = suggestionsEnabled,
             )
 
+        // The keyboard-open recents grid doesn't depend on the app suggestions setting.
+        val keyboardRecents =
+            when {
+                suggestionsEnabled -> recents
+                hasUsagePermission ->
+                    appSuggestionSelector.selectRecentlyOpenedApps(
+                        apps = visibleAppList,
+                        limit = getGridItemCount(),
+                    )
+                else -> emptyList()
+            }
+
         val query = currentResultsState.query
         val trimmedQuery = query.trim()
 
@@ -229,6 +241,7 @@ internal class SearchDerivedStateDelegate(
             state.copy(
                 allApps = apps,
                 recentApps = recents,
+                keyboardRecentApps = keyboardRecents,
                 newOrUpdatedApps = newOrUpdatedApps,
                 mostUsedApps = mostUsedApps,
                 // The query may have changed while this ran; keep the newer query's own results.

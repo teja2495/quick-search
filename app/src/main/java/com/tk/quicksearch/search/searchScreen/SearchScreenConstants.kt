@@ -45,6 +45,7 @@ internal data class DerivedState(
     val visibleAppLimit: Int,
     val displayApps: List<AppInfo>,
     val pinnedAndRecentApps: List<AppInfo>,
+    val keyboardRecentApps: List<AppInfo>,
     val newOrUpdatedApps: List<AppInfo>,
     val mostUsedApps: List<AppInfo>,
     val pinnedPackageNames: Set<String>,
@@ -122,6 +123,10 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
     val pinnedAndRecentApps =
         remember(state.recentApps, state.pinnedApps, visibleAppLimit) {
             state.recentApps.take(visibleAppLimit)
+        }
+    val keyboardRecentApps =
+        remember(state.keyboardRecentApps, visibleAppLimit) {
+            state.keyboardRecentApps.take(visibleAppLimit)
         }
     val newOrUpdatedApps =
         remember(state.newOrUpdatedApps, visibleAppLimit) {
@@ -264,6 +269,7 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
         visibleAppLimit = visibleAppLimit,
         displayApps = displayApps,
         pinnedAndRecentApps = pinnedAndRecentApps,
+        keyboardRecentApps = keyboardRecentApps,
         newOrUpdatedApps = newOrUpdatedApps,
         mostUsedApps = mostUsedApps,
         pinnedPackageNames = pinnedPackageNames,

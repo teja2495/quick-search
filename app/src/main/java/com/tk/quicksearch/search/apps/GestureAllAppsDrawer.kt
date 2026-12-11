@@ -101,7 +101,7 @@ internal fun GestureAllAppsDrawer(
         onRestored = { restoreKeyboard = false },
         searchFocusRequester = searchFocusRequester,
     )
-    if (!isOpen || params == null) return
+    if (!isOpen) return
     if (!rememberHostKeyboardClosed(onKeyboardWasOpen = { restoreKeyboard = true })) return
     AppFolderAwareAllAppsDrawer(
         apps = params.allAppsDrawerApps,

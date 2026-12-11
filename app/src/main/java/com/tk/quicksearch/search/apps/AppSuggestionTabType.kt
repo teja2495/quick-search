@@ -11,6 +11,9 @@ enum class AppSuggestionTabType {
         val DefaultEnabledTabs: Set<AppSuggestionTabType> =
             setOf(NEW_UPDATED, PINNED, RECENTS, MOST_USED)
 
+        /** Tabs the user can uncheck in settings; Pinned is always on. */
+        val CheckableTabs: Set<AppSuggestionTabType> = setOf(RECENTS, MOST_USED, NEW_UPDATED)
+
         fun parseEnabledTabs(rawValues: Set<*>?): Set<AppSuggestionTabType> {
             if (rawValues == null) return DefaultEnabledTabs
             val tabs =

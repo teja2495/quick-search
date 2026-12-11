@@ -190,6 +190,7 @@ data class SearchUiState(
         val searchEnginesState: SearchEnginesVisibility = SearchEnginesVisibility.Hidden,
         // App results
         val recentApps: List<AppInfo> = emptyList(),
+        val keyboardRecentApps: List<AppInfo> = emptyList(),
         val newOrUpdatedApps: List<AppInfo> = emptyList(),
         val mostUsedApps: List<AppInfo> = emptyList(),
         val searchResults: List<AppInfo> = emptyList(),
@@ -459,6 +460,7 @@ fun SearchUiState(
                 // ── SearchResultsState ────────────────────────────────────────────
                 query = results.query,
                 recentApps = results.recentApps,
+                keyboardRecentApps = results.keyboardRecentApps,
                 newOrUpdatedApps = results.newOrUpdatedApps,
                 mostUsedApps = results.mostUsedApps,
                 searchResults = results.searchResults,

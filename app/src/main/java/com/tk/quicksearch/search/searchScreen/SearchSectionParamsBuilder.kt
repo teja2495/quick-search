@@ -527,7 +527,7 @@ internal fun buildSectionParams(
         }
     val appsParams =
         remember(
-            derivedState.displayApps, derivedState.pinnedAndRecentApps, state.pinnedApps,
+            derivedState.displayApps, derivedState.pinnedAndRecentApps, derivedState.keyboardRecentApps, state.pinnedApps,
             derivedState.newOrUpdatedApps, derivedState.mostUsedApps, state.allAppShortcuts,
             derivedState.isSearching, state.hasUsagePermission, state.selectedAppSuggestionTab,
             state.appSuggestionsEnabled, state.enabledAppSuggestionTabs, derivedState.hasAppResults,
@@ -548,6 +548,7 @@ internal fun buildSectionParams(
                 allApps = allSuggestionApps,
                 allAppsDrawerApps = allAppsDrawerApps,
                 pinnedAndRecentApps = derivedState.pinnedAndRecentApps,
+                keyboardRecentApps = derivedState.keyboardRecentApps,
                 pinnedApps = state.pinnedApps,
                 newOrUpdatedApps = derivedState.newOrUpdatedApps,
                 mostUsedApps = derivedState.mostUsedApps,

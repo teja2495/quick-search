@@ -146,6 +146,11 @@ internal class SearchPreferencesDelegate(
     }
 
     fun setAppSuggestionsEnabled(enabled: Boolean) {
+        // Turning suggestions back on with every tab unchecked would show nothing; start from Recents.
+        if (enabled) scope.launch(Dispatchers.IO) {
+            val tabs = userPreferences.getEnabledAppSuggestionTabs()
+            if (tabs.none { it in AppSuggestionTabType.CheckableTabs }) setAppSuggestionTabEnabled(AppSuggestionTabType.RECENTS, true)
+        }
         updateBooleanPreference(
             value = enabled,
             preferenceSetter = userPreferences::setAppSuggestionsEnabled,
@@ -246,6 +251,10 @@ internal class SearchPreferencesDelegate(
                     }
                 }
             userPreferences.setEnabledAppSuggestionTabs(updatedTabs)
+            // Unchecking the last tab turns app suggestions off rather than leaving an empty section.
+            if (!enabled && updatedTabs.none { it in AppSuggestionTabType.CheckableTabs }) {
+                setAppSuggestionsEnabled(false)
+            }
             updateConfigState { state ->
                 val selectedTab =
                     state.selectedAppSuggestionTab.takeIf { it in updatedTabs }
