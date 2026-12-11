@@ -1037,7 +1037,7 @@
     <string name="settings_open_search_results_use_app_title">Mở kết quả trong ứng dụng công cụ tìm kiếm</string>
     <string name="settings_open_search_results_use_app_when_installed">Khi cài đặt</string>
     <string name="settings_open_search_results_use_app_never">Không bao giờ</string>
-    <string name="settings_open_search_results_use_app_never_desc">Một số không thể mở trong trình duyệt vẫn mở trong ứng dụng của chúng.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Một số công cụ tìm kiếm, như Gemini, vẫn mở trong ứng dụng của chúng.</string>
     <string name="settings_open_search_results_otherwise_title">Nếu không, mở bằng</string>
     <string name="settings_open_search_results_open_in_title">Mở kết quả trong</string>
     <string name="settings_search_results_use_app_toggle">Mở Kết quả Tìm kiếm trong Ứng dụng của Công cụ</string>

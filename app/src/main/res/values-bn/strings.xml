@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">সার্চ ইঞ্জিন অ্যাপে ফলাফল খুলুন</string>
     <string name="settings_open_search_results_use_app_when_installed">ইনস্টল করা হলে</string>
     <string name="settings_open_search_results_use_app_never">কখনই না</string>
-    <string name="settings_open_search_results_use_app_never_desc">যেগুলো ব্রাউজারে খোলা যায় না, সেগুলোর কিছু তাদের অ্যাপেই খুলবে।</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini-এর মতো কিছু সার্চ ইঞ্জিন এখনও তাদের অ্যাপে খোলে।</string>
     <string name="settings_open_search_results_otherwise_title">অন্যথায় যেখানে খুলবে</string>
     <string name="settings_open_search_results_open_in_title">ফলাফল যেখানে খুলবে</string>
     <string name="settings_search_results_use_app_toggle">ইঞ্জিনের অ্যাপে অনুসন্ধান ফলাফল খুলুন</string>

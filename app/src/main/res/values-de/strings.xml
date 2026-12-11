@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Ergebnisse in der App der Suchmaschine öffnen</string>
     <string name="settings_open_search_results_use_app_when_installed">Wenn installiert</string>
     <string name="settings_open_search_results_use_app_never">Nie</string>
-    <string name="settings_open_search_results_use_app_never_desc">Einige, die sich nicht im Browser öffnen lassen, öffnen sich weiterhin in ihrer App.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Einige Suchmaschinen wie Gemini öffnen sich weiterhin in ihrer App.</string>
     <string name="settings_open_search_results_otherwise_title">Andernfalls öffnen in</string>
     <string name="settings_open_search_results_open_in_title">Ergebnisse öffnen in</string>
     <string name="settings_search_results_use_app_toggle">Suchergebnisse in der App der Suchmaschine öffnen</string>

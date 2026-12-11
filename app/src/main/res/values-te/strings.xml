@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">ఫలితాలను సెర్చ్ ఇంజిన్ యాప్‌లో తెరవండి</string>
     <string name="settings_open_search_results_use_app_when_installed">ఇన్‌స్టాల్ అయితే</string>
     <string name="settings_open_search_results_use_app_never">ఎప్పుడూ వద్దు</string>
-    <string name="settings_open_search_results_use_app_never_desc">బ్రౌజర్‌లో తెరవలేని కొన్ని ఇప్పటికీ వాటి యాప్‌లోనే తెరుచుకుంటాయి.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini వంటి కొన్ని సెర్చ్ ఇంజిన్‌లు ఇప్పటికీ వాటి యాప్‌లలోనే తెరుచుకుంటాయి.</string>
     <string name="settings_open_search_results_otherwise_title">లేకపోతే ఇందులో తెరవండి</string>
     <string name="settings_open_search_results_open_in_title">ఫలితాలను ఇందులో తెరవండి</string>
     <string name="settings_search_results_use_app_toggle">శోధన ఫలితాలను ఇంజిన్ యాప్‌లో తెరవండి</string>

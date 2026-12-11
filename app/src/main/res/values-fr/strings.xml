@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Ouvrir les résultats dans l’app du moteur de recherche</string>
     <string name="settings_open_search_results_use_app_when_installed">Si installée</string>
     <string name="settings_open_search_results_use_app_never">Jamais</string>
-    <string name="settings_open_search_results_use_app_never_desc">Certains qui ne peuvent pas s\'ouvrir dans un navigateur s\'ouvrent quand même dans leur appli.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Certains moteurs de recherche, comme Gemini, s\'ouvrent quand même dans leur appli.</string>
     <string name="settings_open_search_results_otherwise_title">Sinon, ouvrir dans</string>
     <string name="settings_open_search_results_open_in_title">Ouvrir les résultats dans</string>
     <string name="settings_search_results_use_app_toggle">Ouvrir les résultats de recherche dans l’app du moteur</string>

@@ -1037,7 +1037,7 @@
     <string name="settings_open_search_results_use_app_title">在搜索引擎应用中打开结果</string>
     <string name="settings_open_search_results_use_app_when_installed">已安装时</string>
     <string name="settings_open_search_results_use_app_never">从不</string>
-    <string name="settings_open_search_results_use_app_never_desc">部分无法在浏览器中打开的仍会在其应用中打开。</string>
+    <string name="settings_open_search_results_use_app_never_desc">部分搜索引擎（如 Gemini）仍会在各自的应用中打开。</string>
     <string name="settings_open_search_results_otherwise_title">否则在以下位置打开</string>
     <string name="settings_open_search_results_open_in_title">在以下位置打开结果</string>
     <string name="settings_search_results_use_app_toggle">在搜索引擎的应用中打开搜索结果</string>

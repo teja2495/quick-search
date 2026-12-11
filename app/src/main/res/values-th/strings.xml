@@ -982,7 +982,7 @@
     <string name="settings_open_search_results_use_app_title">เปิดผลลัพธ์ในแอปของเครื่องมือค้นหา</string>
     <string name="settings_open_search_results_use_app_when_installed">เมื่อติดตั้งแล้ว</string>
     <string name="settings_open_search_results_use_app_never">ไม่เลย</string>
-    <string name="settings_open_search_results_use_app_never_desc">บางรายการที่เปิดในเบราว์เซอร์ไม่ได้ จะยังคงเปิดในแอปของตัวเอง</string>
+    <string name="settings_open_search_results_use_app_never_desc">เครื่องมือค้นหาบางตัว เช่น Gemini ยังคงเปิดในแอปของตัวเอง</string>
     <string name="settings_open_search_results_otherwise_title">มิฉะนั้นให้เปิดใน</string>
     <string name="settings_open_search_results_open_in_title">เปิดผลลัพธ์ใน</string>
     <string name="settings_search_results_use_app_toggle">เปิดผลการค้นหาในแอปของเครื่องมือค้นหา</string>

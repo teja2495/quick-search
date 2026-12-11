@@ -41,6 +41,7 @@ import androidx.compose.ui.window.PopupProperties
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 
 /** A three-dot button anchored to a dropdown. Menu items can dismiss it when selected. */
 @Composable
@@ -65,10 +66,17 @@ fun AppOverflowMenu(content: @Composable ColumnScope.(dismiss: () -> Unit) -> Un
 object AppDropdownMenuDefaults {
     /**
      * The menu surface. Material's default (`surfaceContainerLow`) nearly matches the drawers and
-     * sheets menus open over, so menus sit on the highest container with a level-3 shadow instead.
+     * sheets menus open over, so dark menus sit on the highest container with a level-3 shadow
+     * instead. Light menus use the lowest (white): the app's light scheme keeps Material's baseline
+     * containers, whose highest is a lavender grey that clashes with the accent pill.
      */
     val containerColor: Color
-        @Composable get() = MaterialTheme.colorScheme.surfaceContainerHighest
+        @Composable get() =
+            if (LocalAppIsDarkTheme.current) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLowest
+            }
 }
 
 /**

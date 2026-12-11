@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Sonuçları arama motoru uygulamasında aç</string>
     <string name="settings_open_search_results_use_app_when_installed">Yüklüyse</string>
     <string name="settings_open_search_results_use_app_never">Asla</string>
-    <string name="settings_open_search_results_use_app_never_desc">Tarayıcıda açılamayan bazıları yine de kendi uygulamasında açılır.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini gibi bazı arama motorları yine de kendi uygulamalarında açılır.</string>
     <string name="settings_open_search_results_otherwise_title">Aksi halde şurada aç</string>
     <string name="settings_open_search_results_open_in_title">Sonuçları şurada aç</string>
     <string name="settings_search_results_use_app_toggle">Arama sonuçlarını motorun uygulamasında aç</string>

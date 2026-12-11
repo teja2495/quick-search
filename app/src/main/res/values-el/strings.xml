@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">Άνοιγμα αποτελεσμάτων στην εφαρμογή της μηχανής αναζήτησης</string>
     <string name="settings_open_search_results_use_app_when_installed">Όταν είναι εγκατεστημένη</string>
     <string name="settings_open_search_results_use_app_never">Ποτέ</string>
-    <string name="settings_open_search_results_use_app_never_desc">Ορισμένες που δεν ανοίγουν σε πρόγραμμα περιήγησης ανοίγουν ακόμα στην εφαρμογή τους.</string>
+    <string name="settings_open_search_results_use_app_never_desc">Ορισμένες μηχανές αναζήτησης, όπως το Gemini, εξακολουθούν να ανοίγουν στις εφαρμογές τους.</string>
     <string name="settings_open_search_results_otherwise_title">Διαφορετικά άνοιγμα σε</string>
     <string name="settings_open_search_results_open_in_title">Άνοιγμα αποτελεσμάτων σε</string>
     <string name="settings_search_results_use_app_toggle">Άνοιγμα αποτελεσμάτων αναζήτησης στην εφαρμογή της μηχανής</string>

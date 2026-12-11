@@ -1051,7 +1051,7 @@
     <string name="settings_open_search_results_use_app_title">परिणाम सर्च इंजन ऐप में खोलें</string>
     <string name="settings_open_search_results_use_app_when_installed">इंस्टॉल होने पर</string>
     <string name="settings_open_search_results_use_app_never">कभी नहीं</string>
-    <string name="settings_open_search_results_use_app_never_desc">जो ब्राउज़र में नहीं खुल सकते, उनमें से कुछ फिर भी अपने ऐप में खुलेंगे।</string>
+    <string name="settings_open_search_results_use_app_never_desc">Gemini जैसे कुछ सर्च इंजन अब भी अपने ऐप में खुलते हैं।</string>
     <string name="settings_open_search_results_otherwise_title">वरना इसमें खोलें</string>
     <string name="settings_open_search_results_open_in_title">परिणाम इसमें खोलें</string>
     <string name="settings_search_results_use_app_toggle">खोज परिणाम इंजन के ऐप में खोलें</string>
