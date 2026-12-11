@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">ایپ کے مکمل نام دکھائیں</string>
     <string name="full_app_names_toggle_desc">نتائج میں ایپس کے لمبے نام کاٹنے کی بجائے اگلی سطر میں دکھائیں</string>
     <string name="full_app_names_checkbox_label">پورے نام دکھائیں</string>
-    <string name="app_suggestions_usage_access_link">استعمال تک رسائی کی اجازت</string>
-    <string name="app_suggestions_usage_access_tip">مزید مناسب تجاویز دیکھنے کے لیے استعمال تک رسائی کی اجازت دیں</string>
     <string name="clear_query_toggle_desc">ایپ کھلنے پر پچھلی تلاش کی عبارت خودکار طور پر صاف کریں</string>
     <string name="clear_query_toggle_title">تلاش کی عبارت صاف کریں</string>
     <string name="more_results_title">مزید نتائج</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">آپ کا ڈیٹا ڈیوائس پر رہتا ہے</string>
     <string name="permissions_trust_open_source">مکمل طور پر اوپن سورس</string>
     <string name="permissions_trust_view_code">کوڈ دیکھیں</string>
-    <string name="permissions_usage_desc">تجاویز میں حال ہی میں استعمال کی گئی ایپس دکھانے کے لیے درکار ہے۔</string>
+    <string name="permissions_usage_desc">یہ دکھانے کے لیے درکار ہے کہ آج آپ نے اپنی ایپس کتنی دیر استعمال کیں۔</string>
     <string name="setup_action_next">اگلا</string>
     <string name="setup_action_skip_permissions">اجازتیں دیے بغیر جاری رکھیں</string>
     <string name="setup_action_start">تلاش شروع کریں!</string>
@@ -1464,6 +1462,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s گھنٹے</string>
     <string name="other_screen_time_today_title">آج کا اسکرین ٹائم</string>
     <string name="other_screen_time_hours_minutes">%1$d گھنٹے %2$d منٹ</string>
+    <string name="other_screen_time_permission_needed">اجازت درکار ہے</string>
+    <string name="other_screen_time_permission_action">استعمال تک رسائی کی اجازت دینے کے لیے ٹیپ کریں</string>
     <string name="pin_notification_dialog_title">اطلاع پر پن کریں</string>
     <string name="pin_notification_with_other_items">دیگر اشیاء کے ساتھ پن کریں</string>
     <string name="pin_notification_separately">الگ سے پن کریں</string>

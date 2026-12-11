@@ -528,7 +528,6 @@ private fun TopMatchAppGrid(
         mostUsedApps = emptyList(),
         appShortcuts = params.appShortcuts,
         isSearching = true,
-        hasUsagePermission = params.hasUsagePermission,
         selectedSuggestionTab = params.selectedSuggestionTab,
         enabledSuggestionTabs = params.enabledSuggestionTabs,
         onSuggestionTabSelected = params.onSuggestionTabSelected,

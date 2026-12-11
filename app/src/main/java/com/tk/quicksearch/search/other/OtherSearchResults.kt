@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.other
 
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,7 +39,9 @@ import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlighte
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
+import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 @Composable
@@ -82,13 +87,16 @@ internal fun ScreenTimeResultCard(
     modifier: Modifier = Modifier,
 ) {
     var showPinMenu by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val needsPermission = state == ScreenTimeState.PermissionRequired
 
     Box(
         modifier =
             modifier
                 .fillMaxWidth()
                 .combinedClickable(
-                    onClick = {},
+                    onClickLabel = if (needsPermission) stringResource(R.string.settings_shortcut_usage_access) else null,
+                    onClick = { if (needsPermission) PermissionHelper.launchUsageAccessRequest(context) },
                     onLongClickLabel = stringResource(R.string.desc_show_options),
                     onLongClick = { showPinMenu = true },
                 ),
@@ -97,58 +105,63 @@ internal fun ScreenTimeResultCard(
             modifier = Modifier.fillMaxWidth(),
             showWallpaperBackground = showWallpaperBackground,
         ) {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = DesignTokens.SpacingLarge,
-                            vertical = DesignTokens.SpacingMedium,
-                        ),
-                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-                ) {
-                    Text(
-                        text =
-                            rememberQueryHighlightedText(
-                                stringResource(R.string.other_screen_time_today_title),
+            if (needsPermission) {
+                ScreenTimePermissionContent()
+            } else {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                horizontal = DesignTokens.SpacingLarge,
+                                vertical = DesignTokens.SpacingMedium,
                             ),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.ContentHighAlpha),
-                        maxLines = 2,
-                    )
-                    when (state) {
-                        is ScreenTimeState.Available ->
-                            Text(
-                                text = formatScreenTime(state.durationMillis),
-                                style = MaterialTheme.typography.headlineSmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                            )
-                        ScreenTimeState.Hidden,
-                        ScreenTimeState.Loading,
-                        -> Unit
-                    }
-                }
-
-                if (state is ScreenTimeState.Available && state.topApps.isNotEmpty()) {
-                    VerticalDivider(
-                        modifier = Modifier.height(100.dp),
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintLightAlpha),
-                    )
+                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(
-                        modifier = Modifier.weight(1.15f),
-                        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
                     ) {
-                        state.topApps.forEach { app ->
-                            ScreenTimeAppUsageRow(
-                                app = app,
-                                iconPackPackage = iconPackPackage,
-                            )
+                        Text(
+                            text =
+                                rememberQueryHighlightedText(
+                                    stringResource(R.string.other_screen_time_today_title),
+                                ),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.ContentHighAlpha),
+                            maxLines = 2,
+                        )
+                        when (state) {
+                            is ScreenTimeState.Available ->
+                                Text(
+                                    text = formatScreenTime(state.durationMillis),
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                )
+                            ScreenTimeState.Hidden,
+                            ScreenTimeState.Loading,
+                            ScreenTimeState.PermissionRequired,
+                            -> Unit
+                        }
+                    }
+
+                    if (state is ScreenTimeState.Available && state.topApps.isNotEmpty()) {
+                        VerticalDivider(
+                            modifier = Modifier.height(100.dp),
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintLightAlpha),
+                        )
+                        Column(
+                            modifier = Modifier.weight(1.15f),
+                            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+                        ) {
+                            state.topApps.forEach { app ->
+                                ScreenTimeAppUsageRow(
+                                    app = app,
+                                    iconPackPackage = iconPackPackage,
+                                )
+                            }
                         }
                     }
                 }
@@ -185,6 +198,67 @@ internal fun ScreenTimeResultCard(
                 },
             )
         }
+    }
+}
+
+/** Card body while Usage Access is missing: the whole card opens its settings page. */
+@Composable
+private fun ScreenTimePermissionContent() {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = DesignTokens.SpacingLarge,
+                    vertical = DesignTokens.SpacingMedium,
+                ),
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(DesignTokens.MinTouchTarget)
+                    .clip(AppShapes.full)
+                    .background(AppColors.AccentTintTonal),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = MaterialSymbols.Lock,
+                contentDescription = null,
+                tint = AppColors.Accent,
+                modifier = Modifier.size(DesignTokens.IconSize),
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(DesignTokens.TextColumnSpacing),
+        ) {
+            Text(
+                text = rememberQueryHighlightedText(stringResource(R.string.other_screen_time_today_title)),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.ContentHighAlpha),
+                maxLines = 2,
+            )
+            Text(
+                text = stringResource(R.string.other_screen_time_permission_needed),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(R.string.other_screen_time_permission_action),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(
+            imageVector = MaterialSymbols.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(DesignTokens.IconSize),
+        )
     }
 }
 

@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">முழு ஆப்ஸ் பெயர்களையும் காட்டு</string>
     <string name="full_app_names_toggle_desc">பயன்பாட்டின் முடிவுகளில் நீளமான பயன்பாட்டுப் பெயர்களை துண்டிப்பதற்குப் பதிலாக மடிக்கவும்</string>
     <string name="full_app_names_checkbox_label">முழுப் பெயர்களைக் காட்டு</string>
-    <string name="app_suggestions_usage_access_link">பயன்பாட்டு அணுகல் அனுமதி</string>
-    <string name="app_suggestions_usage_access_tip">மேலும் பொருத்தமான பரிந்துரைகளைப் பார்க்க, பயன்பாட்டு அணுகல் அனுமதியை வழங்கவும்</string>
     <string name="clear_query_toggle_desc">பயன்பாட்டைத் திறக்கும்போது முந்தைய தேடல் உரையைத் தானாக அழி</string>
     <string name="clear_query_toggle_title">தேடல் உரையை அழி</string>
     <string name="more_results_title">மேலும் முடிவுகள்</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">உங்கள் தரவு சாதனத்தில் இருக்கும்</string>
     <string name="permissions_trust_open_source">முழுமையாக திறந்த மூலமாகும்</string>
     <string name="permissions_trust_view_code">குறியீட்டைப் பார்க்கவும்</string>
-    <string name="permissions_usage_desc">நீங்கள் சமீபத்தில் பயன்படுத்திய பயன்பாடுகளைப் பரிந்துரைகளில் காட்ட இது தேவை.</string>
+    <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்ட இது தேவை.</string>
     <string name="setup_action_next">அடுத்து</string>
     <string name="setup_action_skip_permissions">அனுமதி இல்லாமல் தொடரவும்</string>
     <string name="setup_action_start">தேடத் தொடங்கு!</string>
@@ -1464,6 +1462,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s மணி</string>
     <string name="other_screen_time_today_title">இன்றைய திரை நேரம்</string>
     <string name="other_screen_time_hours_minutes">%1$d மணி %2$d நிமிடம்</string>
+    <string name="other_screen_time_permission_needed">அனுமதி தேவை</string>
+    <string name="other_screen_time_permission_action">பயன்பாட்டு அணுகலை அனுமதிக்க தட்டவும்</string>
     <string name="pin_notification_dialog_title">அறிவிப்பில் பின்</string>
     <string name="pin_notification_with_other_items">மற்ற பொருட்களுடன் பின் செய்யவும்</string>
     <string name="pin_notification_separately">தனித்தனியாக பின் செய்யவும்</string>

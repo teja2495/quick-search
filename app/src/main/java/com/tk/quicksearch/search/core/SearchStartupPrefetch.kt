@@ -35,7 +35,7 @@ internal fun SearchStartupLifecycleDelegate.startStartupBackgroundPrefetch(): St
         StartupPrefetchBundle(
             usageMetadata =
                 scope.async(Dispatchers.IO) {
-                    if (appSearchManager.cachedApps.isNotEmpty() && permissionStateProvider().hasUsagePermission) {
+                    if (appSearchManager.cachedApps.isNotEmpty()) {
                         appSearchManager.prefetchUsageMetadata()
                     } else {
                         null

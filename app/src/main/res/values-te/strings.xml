@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">యాప్ పూర్తి పేర్లను చూపించు</string>
     <string name="full_app_names_toggle_desc">యాప్ ఫలితాల్లో పొడవైన యాప్ పేర్లను కత్తిరించకుండా తదుపరి పంక్తికి చూపించు</string>
     <string name="full_app_names_checkbox_label">పూర్తి పేర్లు చూపించు</string>
-    <string name="app_suggestions_usage_access_link">వినియోగ ప్రాప్యత అనుమతి</string>
-    <string name="app_suggestions_usage_access_tip">మరింత తగిన సూచనలను చూడటానికి వినియోగ ప్రాప్యత అనుమతిని మంజూరు చేయండి</string>
     <string name="clear_query_toggle_desc">యాప్ ప్రారంభమైనప్పుడు మునుపటి శోధనను స్వయంచాలకంగా క్లియర్ చేయి</string>
     <string name="clear_query_toggle_title">శోధనను క్లియర్ చేయి</string>
     <string name="more_results_title">మరిన్ని ఫలితాలు</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">మీ డేటా పరికరంలోనే ఉంటుంది</string>
     <string name="permissions_trust_open_source">పూర్తిగా ఓపెన్ సోర్స్</string>
     <string name="permissions_trust_view_code">కోడ్ చూడండి</string>
-    <string name="permissions_usage_desc">మీరు ఇటీవల ఉపయోగించిన యాప్‌లను సూచనలలో చూపించడానికి అవసరం.</string>
+    <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి అవసరం.</string>
     <string name="setup_action_next">తదుపరి</string>
     <string name="setup_action_skip_permissions">అనుమతులు లేకుండా కొనసాగించు</string>
     <string name="setup_action_start">శోధించడం ప్రారంభించండి!</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s గం.</string>
     <string name="other_screen_time_today_title">ఈ రోజు స్క్రీన్ టైమ్</string>
     <string name="other_screen_time_hours_minutes">%1$d గం %2$d నిమి</string>
+    <string name="other_screen_time_permission_needed">అనుమతి అవసరం</string>
+    <string name="other_screen_time_permission_action">వినియోగ ప్రాప్యతను అనుమతించడానికి నొక్కండి</string>
     <string name="pin_notification_dialog_title">నోటిఫికేషన్‌లో పిన్ చేయి</string>
     <string name="pin_notification_with_other_items">ఇతర అంశాలతో పాటు పిన్ చేయి</string>
     <string name="pin_notification_separately">విడిగా పిన్ చేయి</string>

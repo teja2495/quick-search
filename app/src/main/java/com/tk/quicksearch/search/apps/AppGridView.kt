@@ -53,7 +53,6 @@ fun AppGridView(
         mostUsedApps: List<AppInfo>,
         appShortcuts: List<StaticShortcut>,
         isSearching: Boolean,
-        hasUsagePermission: Boolean,
         selectedSuggestionTab: AppSuggestionTabType,
         enabledSuggestionTabs: Set<AppSuggestionTabType>,
         onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
@@ -149,7 +148,6 @@ fun AppGridView(
             pinnedApps.isNotEmpty() || pinnedGridShortcuts.isNotEmpty() || pinnedFolders.isNotEmpty()
     val suggestionTabs =
             remember(
-                    hasUsagePermission,
                     isSearching,
                     newUpdatedTitle,
                     pinnedTitle,
@@ -188,35 +186,21 @@ fun AppGridView(
                     } else {
                         mostUsedApps
                     }
-                if (hasUsagePermission) {
-                    buildList {
-                        if (AppSuggestionTabType.NEW_UPDATED in enabledSuggestionTabs) {
-                            add(AppSuggestionTab(AppSuggestionTabType.NEW_UPDATED, newUpdatedTitle, newOrUpdatedApps))
-                        }
-                        if (
-                            hasPinnedGridItems &&
-                                AppSuggestionTabType.PINNED in enabledSuggestionTabs
-                        ) {
-                            add(AppSuggestionTab(AppSuggestionTabType.PINNED, pinnedTitle, pinnedApps))
-                        }
-                        if (AppSuggestionTabType.RECENTS in enabledSuggestionTabs) {
-                            add(AppSuggestionTab(AppSuggestionTabType.RECENTS, recentsTitle, recentsApps))
-                        }
-                        if (AppSuggestionTabType.MOST_USED in enabledSuggestionTabs) {
-                            add(AppSuggestionTab(AppSuggestionTabType.MOST_USED, mostUsedTitle, mostUsedAppsWithPinned))
-                        }
+                buildList {
+                    if (AppSuggestionTabType.NEW_UPDATED in enabledSuggestionTabs) {
+                        add(AppSuggestionTab(AppSuggestionTabType.NEW_UPDATED, newUpdatedTitle, newOrUpdatedApps))
                     }
-                } else {
-                    buildList {
-                        if (
-                            hasPinnedGridItems &&
-                                AppSuggestionTabType.PINNED in enabledSuggestionTabs
-                        ) {
-                            add(AppSuggestionTab(AppSuggestionTabType.PINNED, pinnedTitle, pinnedApps))
-                        }
-                        if (AppSuggestionTabType.RECENTS in enabledSuggestionTabs) {
-                            add(AppSuggestionTab(AppSuggestionTabType.RECENTS, recentsTitle, recentsApps))
-                        }
+                    if (
+                        hasPinnedGridItems &&
+                            AppSuggestionTabType.PINNED in enabledSuggestionTabs
+                    ) {
+                        add(AppSuggestionTab(AppSuggestionTabType.PINNED, pinnedTitle, pinnedApps))
+                    }
+                    if (AppSuggestionTabType.RECENTS in enabledSuggestionTabs) {
+                        add(AppSuggestionTab(AppSuggestionTabType.RECENTS, recentsTitle, recentsApps))
+                    }
+                    if (AppSuggestionTabType.MOST_USED in enabledSuggestionTabs) {
+                        add(AppSuggestionTab(AppSuggestionTabType.MOST_USED, mostUsedTitle, mostUsedAppsWithPinned))
                     }
                 }
             }

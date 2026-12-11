@@ -153,8 +153,9 @@ internal fun SearchViewModel.refreshScreenTimeResult(query: String) {
         }
         if (!com.tk.quicksearch.search.utils.PermissionUtils.hasUsageStatsPermission(appContext)) {
             screenTimeSearchJob?.cancel()
-            if (_resultsState.value.screenTimeState != ScreenTimeState.Hidden) {
-                updateResultsState { it.copy(screenTimeState = ScreenTimeState.Hidden) }
+            hasScreenTimeResultForCurrentSearch = false
+            if (_resultsState.value.screenTimeState != ScreenTimeState.PermissionRequired) {
+                updateResultsState { it.copy(screenTimeState = ScreenTimeState.PermissionRequired) }
             }
             return
         }
@@ -276,10 +277,4 @@ internal fun SearchViewModel.saveStartupSurfaceSnapshotAsync(
 internal fun SearchViewModel.extractSuggestedApps(
             apps: List<AppInfo>,
             limit: Int,
-            hasUsagePermission: Boolean,
-    ): List<AppInfo> =
-            appSuggestionSelector.selectSuggestedApps(
-                    apps = apps,
-                    limit = limit,
-                    hasUsagePermission = hasUsagePermission,
-            )
+    ): List<AppInfo> = appSuggestionSelector.selectRecentlyOpenedApps(apps = apps, limit = limit)

@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Εμφάνιση πλήρων ονομάτων εφαρμογών</string>
     <string name="full_app_names_toggle_desc">Αναδίπλωση μεγάλων ονομάτων εφαρμογών στα αποτελέσματα αντί για περικοπή</string>
     <string name="full_app_names_checkbox_label">Εμφάνιση πλήρων ονομάτων</string>
-    <string name="app_suggestions_usage_access_link">άδεια πρόσβασης στη χρήση</string>
-    <string name="app_suggestions_usage_access_tip">Χορηγήστε την άδεια πρόσβασης στη χρήση για να βλέπετε πιο κατάλληλες προτάσεις</string>
     <string name="clear_query_toggle_desc">Αυτόματος καθαρισμός του παλιού ερωτήματος κατά την εκκίνηση της εφαρμογής</string>
     <string name="clear_query_toggle_title">Καθαρισμός ερωτήματος</string>
     <string name="more_results_title">Περισσότερα αποτελέσματα</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
     <string name="permissions_trust_view_code">Προβολή κώδικα</string>
-    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση των πρόσφατα χρησιμοποιημένων εφαρμογών σας στις προτάσεις.</string>
+    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα.</string>
     <string name="setup_action_next">Επόμενο</string>
     <string name="setup_action_skip_permissions">Συνέχεια χωρίς άδειες</string>
     <string name="setup_action_start">Έναρξη αναζήτησης!</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s ώρ.</string>
     <string name="other_screen_time_today_title">Σημερινός χρόνος οθόνης</string>
     <string name="other_screen_time_hours_minutes">%1$d ώ. %2$d λ.</string>
+    <string name="other_screen_time_permission_needed">Απαιτείται άδεια</string>
+    <string name="other_screen_time_permission_action">Πατήστε για να επιτρέψετε την πρόσβαση στη χρήση</string>
     <string name="pin_notification_dialog_title">Καρφίτσωμα σε ειδοποίηση</string>
     <string name="pin_notification_with_other_items">Καρφίτσωμα μαζί με άλλα στοιχεία</string>
     <string name="pin_notification_separately">Καρφίτσωμα ξεχωριστά</string>

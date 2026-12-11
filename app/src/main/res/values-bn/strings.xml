@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">সম্পূর্ণ অ্যাপের নাম দেখান</string>
     <string name="full_app_names_toggle_desc">ফলাফলে অ্যাপের নাম লম্বা হলে পরের লাইনে পুরো নাম দেখান</string>
     <string name="full_app_names_checkbox_label">পুরো নাম দেখান</string>
-    <string name="app_suggestions_usage_access_link">ব্যবহার অ্যাক্সেস অনুমতি</string>
-    <string name="app_suggestions_usage_access_tip">আরও উপযুক্ত সাজেশন দেখতে ব্যবহার অ্যাক্সেস অনুমতি দিন</string>
     <string name="clear_query_toggle_desc">অ্যাপটি চালু হলে স্বয়ংক্রিয়ভাবে পুরানো অনুসন্ধানের লেখা সাফ করুন</string>
     <string name="clear_query_toggle_title">অনুসন্ধানের লেখা মুছুন</string>
     <string name="more_results_title">আরও ফলাফল</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">আপনার ডেটা ডিভাইসে থাকে</string>
     <string name="permissions_trust_open_source">সম্পূর্ণ ওপেন সোর্স</string>
     <string name="permissions_trust_view_code">কোড দেখুন</string>
-    <string name="permissions_usage_desc">সম্প্রতি ব্যবহার করা অ্যাপ সাজেশনে দেখাতে এই অনুমতি দরকার।</string>
+    <string name="permissions_usage_desc">আজ আপনি অ্যাপগুলো কতক্ষণ ব্যবহার করেছেন তা দেখাতে এই অনুমতি দরকার।</string>
     <string name="setup_action_next">পরবর্তী</string>
     <string name="setup_action_skip_permissions">অনুমতি ছাড়াই চালিয়ে যান</string>
     <string name="setup_action_start">অনুসন্ধান শুরু করুন!</string>
@@ -1464,6 +1462,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s ঘণ্টা</string>
     <string name="other_screen_time_today_title">আজকের স্ক্রিন টাইম</string>
     <string name="other_screen_time_hours_minutes">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="other_screen_time_permission_needed">অনুমতি দরকার</string>
+    <string name="other_screen_time_permission_action">ব্যবহার অ্যাক্সেসের অনুমতি দিতে ট্যাপ করুন</string>
     <string name="pin_notification_dialog_title">বিজ্ঞপ্তিতে পিন করুন</string>
     <string name="pin_notification_with_other_items">অন্যান্য আইটেমের সাথে পিন করুন</string>
     <string name="pin_notification_separately">আলাদাভাবে পিন করুন</string>

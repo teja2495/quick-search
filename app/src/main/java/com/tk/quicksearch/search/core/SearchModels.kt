@@ -201,6 +201,8 @@ enum class WeatherStatus {
 sealed interface ScreenTimeState {
         data object Hidden : ScreenTimeState
         data object Loading : ScreenTimeState
+        /** Usage Access isn't granted: the card asks for it instead of showing a time. */
+        data object PermissionRequired : ScreenTimeState
         data class Available(
                 val durationMillis: Long,
                 val topApps: List<ScreenTimeAppUsage>,

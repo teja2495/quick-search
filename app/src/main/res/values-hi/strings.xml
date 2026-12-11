@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">ऐप के पूरे नाम दिखाएं</string>
     <string name="full_app_names_toggle_desc">ऐप परिणामों में लंबे ऐप नामों को काटने के बजाय अगली पंक्ति में दिखाएं</string>
     <string name="full_app_names_checkbox_label">पूरे नाम दिखाएँ</string>
-    <string name="app_suggestions_usage_access_link">उपयोग पहुंच अनुमति</string>
-    <string name="app_suggestions_usage_access_tip">अधिक उपयुक्त सुझाव देखने के लिए उपयोग पहुंच अनुमति दें</string>
     <string name="clear_query_toggle_desc">ऐप खुलने पर पुरानी क्वेरी अपने आप साफ करें</string>
     <string name="clear_query_toggle_title">क्वेरी साफ करें</string>
     <string name="more_results_title">और परिणाम</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">आपका डेटा डिवाइस पर ही रहता है</string>
     <string name="permissions_trust_open_source">पूरी तरह ओपन सोर्स</string>
     <string name="permissions_trust_view_code">कोड देखें</string>
-    <string name="permissions_usage_desc">सुझावों में हाल ही में उपयोग किए गए ऐप्स दिखाने के लिए आवश्यक।</string>
+    <string name="permissions_usage_desc">आज आपने अपने ऐप्स कितनी देर इस्तेमाल किए, यह दिखाने के लिए आवश्यक।</string>
     <string name="setup_action_next">आगे</string>
     <string name="setup_action_skip_permissions">अनुमतियों के बिना जारी रखें</string>
     <string name="setup_action_start">खोज शुरू करें!</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s घंटे</string>
     <string name="other_screen_time_today_title">आज का स्क्रीन टाइम</string>
     <string name="other_screen_time_hours_minutes">%1$d घंटा %2$d मिनट</string>
+    <string name="other_screen_time_permission_needed">अनुमति चाहिए</string>
+    <string name="other_screen_time_permission_action">उपयोग पहुंच की अनुमति देने के लिए टैप करें</string>
     <string name="pin_notification_dialog_title">सूचना में पिन करें</string>
     <string name="pin_notification_with_other_items">अन्य आइटम के साथ पिन करें</string>
     <string name="pin_notification_separately">अलग से पिन करें</string>

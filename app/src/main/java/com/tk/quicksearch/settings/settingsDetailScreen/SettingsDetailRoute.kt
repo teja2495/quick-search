@@ -398,7 +398,6 @@ fun SettingsDetailRoute(
                 state = resolvedState,
                 callbacks = callbacks,
                 detailType = detailType,
-                hasUsagePermission = uiState.hasUsagePermission,
                 isDefaultAssistant = isDefaultAssistant,
                 assistantLaunchVoiceModeEnabled = assistantLaunchVoiceModeEnabled,
                 disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,

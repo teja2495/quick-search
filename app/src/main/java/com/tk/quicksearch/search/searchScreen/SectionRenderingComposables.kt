@@ -219,7 +219,6 @@ private fun renderAppsSection(
                 mostUsedApps = appsParams.mostUsedApps,
                 appShortcuts = appsParams.appShortcuts,
                 isSearching = appsParams.isSearching,
-                hasUsagePermission = appsParams.hasUsagePermission,
                 selectedSuggestionTab = appsParams.selectedSuggestionTab,
                 enabledSuggestionTabs = appsParams.enabledSuggestionTabs,
                 onSuggestionTabSelected = appsParams.onSuggestionTabSelected,

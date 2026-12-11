@@ -79,7 +79,6 @@ internal fun SettingsDetailLevel1Screen(
     state: SettingsScreenState,
     callbacks: SettingsScreenCallbacks,
     detailType: SettingsDetailType,
-    hasUsagePermission: Boolean,
     isDefaultAssistant: Boolean,
     assistantLaunchVoiceModeEnabled: Boolean,
     disabledSearchEnginesExpanded: Boolean = true,
@@ -242,7 +241,6 @@ internal fun SettingsDetailLevel1Screen(
                         SearchResultsSettingsSection(
                             state = state,
                             callbacks = callbacks,
-                            hasUsagePermission = hasUsagePermission,
                             hasContactPermission = PermissionUtils.hasContactsPermission(context),
                             hasFilePermission = PermissionHelper.checkFilesPermission(context),
                             hasCalendarPermission = PermissionUtils.hasCalendarPermission(context),

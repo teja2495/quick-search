@@ -303,8 +303,6 @@
     <string name="full_app_names_toggle_title">Show Full App Names</string>
     <string name="full_app_names_toggle_desc">Wrap long app names in app results instead of cutting them off</string>
     <string name="full_app_names_checkbox_label">Show full names</string>
-    <string name="app_suggestions_usage_access_link">usage access permission</string>
-    <string name="app_suggestions_usage_access_tip">Grant usage access permission to see more appropriate suggestions</string>
     <string name="clear_query_toggle_desc">Automatically clear old query when the app launches</string>
     <string name="clear_query_toggle_title">Clear Query</string>
     <string name="more_results_title">More Results</string>
@@ -1388,7 +1386,7 @@
     <string name="permissions_trust_on_device">Your data stays on the device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
     <string name="permissions_trust_view_code">View Code</string>
-    <string name="permissions_usage_desc">Needed to show your recently used apps in suggestions.</string>
+    <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today.</string>
     <string name="setup_action_next">Next</string>
     <string name="setup_action_skip_permissions">Continue without permissions</string>
     <string name="setup_action_start">Start Searching!</string>
@@ -1519,6 +1517,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s hrs</string>
     <string name="other_screen_time_today_title">Today\'s Screen Time</string>
     <string name="other_screen_time_hours_minutes">%1$d hr %2$d min</string>
+    <string name="other_screen_time_permission_needed">Permission needed</string>
+    <string name="other_screen_time_permission_action">Tap to allow Usage Access</string>
     <string name="pin_notification_dialog_title">Pin to Notification</string>
     <string name="pin_notification_with_other_items">Pin along with other items</string>
     <string name="pin_notification_separately">Pin separately</string>

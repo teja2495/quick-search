@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data
 
 import android.os.SystemClock
+import com.tk.quicksearch.search.data.preferences.AppLaunchStats
 import com.tk.quicksearch.search.models.AppInfo
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -32,8 +33,7 @@ internal object AppCatalogLoadCoalescer {
     data class LoadKey(
         val includeNonLaunchableApps: Boolean,
         val includeArchivedApps: Boolean,
-        val launchCounts: Map<String, Int>,
-        val otherProfileLaunchTimes: Map<String, Long> = emptyMap(),
+        val launchStats: Map<String, AppLaunchStats>,
     )
 
     /** Marks earlier results stale; called for every recorded catalog change or cache clear. */

@@ -18,6 +18,7 @@
         <!-- Exclude app launch counts and statistics -->
         <exclude domain="sharedpref" path="app_launch_counts.xml"/>
         <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
+        <exclude domain="sharedpref" path="app_launch_history.xml"/>
         <!-- Exclude captured notification contents -->
         <exclude domain="database" path="notification_history.db"/>
     </cloud-backup>
@@ -35,6 +36,7 @@
         <!-- Exclude app launch counts and statistics -->
         <exclude domain="sharedpref" path="app_launch_counts.xml"/>
         <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
+        <exclude domain="sharedpref" path="app_launch_history.xml"/>
         <!-- Exclude captured notification contents -->
         <exclude domain="database" path="notification_history.db"/>
     </device-transfer>

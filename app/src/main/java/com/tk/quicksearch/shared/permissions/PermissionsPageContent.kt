@@ -65,6 +65,8 @@ internal fun PermissionsPageContent(
                     listModifier
                 },
             internalScrollEnabled = isOnboarding,
+            // Usage Access only adds screen time, so onboarding doesn't ask for it.
+            showUsagePermission = !isOnboarding,
             showCallingPermission = !isOnboarding,
             showNotificationsPermission = !isOnboarding,
             showAccessibilityPermission = !isOnboarding,

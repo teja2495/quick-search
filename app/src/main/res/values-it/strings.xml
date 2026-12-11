@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Mostra nomi completi delle app</string>
     <string name="full_app_names_toggle_desc">Manda a capo i nomi lunghi delle app nei risultati invece di troncarli</string>
     <string name="full_app_names_checkbox_label">Mostra nomi completi</string>
-    <string name="app_suggestions_usage_access_link">autorizzazione di accesso ai dati di utilizzo</string>
-    <string name="app_suggestions_usage_access_tip">Concedi l\u2019autorizzazione di accesso ai dati di utilizzo per vedere suggerimenti più pertinenti</string>
     <string name="clear_query_toggle_desc">Cancella automaticamente la query precedente all\u2019avvio dell\u2019app</string>
     <string name="clear_query_toggle_title">Cancella query</string>
     <string name="more_results_title">Altri risultati</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">I tuoi dati restano sul dispositivo</string>
     <string name="permissions_trust_open_source">Completamente open source</string>
     <string name="permissions_trust_view_code">Vedi codice</string>
-    <string name="permissions_usage_desc">Richiesta per mostrare le app usate di recente nei suggerimenti.</string>
+    <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi.</string>
     <string name="setup_action_next">Avanti</string>
     <string name="setup_action_skip_permissions">Continua senza autorizzazioni</string>
     <string name="setup_action_start">Inizia a cercare!</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s h</string>
     <string name="other_screen_time_today_title">Tempo di utilizzo di oggi</string>
     <string name="other_screen_time_hours_minutes">%1$d h %2$d min</string>
+    <string name="other_screen_time_permission_needed">Autorizzazione necessaria</string>
+    <string name="other_screen_time_permission_action">Tocca per consentire l’accesso dati utilizzo</string>
     <string name="pin_notification_dialog_title">Fissa nella notifica</string>
     <string name="pin_notification_with_other_items">Fissa insieme agli altri elementi</string>
     <string name="pin_notification_separately">Fissa separatamente</string>

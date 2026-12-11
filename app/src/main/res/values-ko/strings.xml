@@ -288,8 +288,6 @@
     <string name="full_app_names_toggle_title">앱 이름 전체 표시</string>
     <string name="full_app_names_toggle_desc">검색 결과에서 긴 앱 이름을 줄바꿈하여 표시</string>
     <string name="full_app_names_checkbox_label">전체 이름 표시</string>
-    <string name="app_suggestions_usage_access_link">사용 기록 접근 권한</string>
-    <string name="app_suggestions_usage_access_tip">더 적절한 추천을 받으려면 사용 기록 접근 권한을 허용하세요.</string>
     <string name="clear_query_toggle_desc">앱을 실행할 때 이전 검색어 자동으로 지우기</string>
     <string name="clear_query_toggle_title">검색어 지우기</string>
     <string name="more_results_title">결과 더보기</string>
@@ -1331,7 +1329,7 @@
     <string name="permissions_trust_on_device">데이터는 기기에 보관</string>
     <string name="permissions_trust_open_source">전체 소스 코드 공개</string>
     <string name="permissions_trust_view_code">코드 보기</string>
-    <string name="permissions_usage_desc">추천에 최근 사용한 앱을 표시하는 데 필요합니다.</string>
+    <string name="permissions_usage_desc">오늘 앱을 사용한 시간을 표시하는 데 필요합니다.</string>
     <string name="setup_action_next">다음</string>
     <string name="setup_action_skip_permissions">권한 없이 계속</string>
     <string name="setup_action_start">검색 시작!</string>
@@ -1445,6 +1443,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s시간</string>
     <string name="other_screen_time_today_title">오늘의 화면 사용 시간</string>
     <string name="other_screen_time_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="other_screen_time_permission_needed">권한 필요</string>
+    <string name="other_screen_time_permission_action">눌러서 사용 기록 접근 허용</string>
     <string name="pin_notification_dialog_title">알림에 고정</string>
     <string name="pin_notification_with_other_items">다른 항목과 함께 고정</string>
     <string name="pin_notification_separately">별도로 고정</string>

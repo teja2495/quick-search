@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Показывать полные названия приложений</string>
     <string name="full_app_names_toggle_desc">Переносить длинные названия приложений в результатах вместо обрезки</string>
     <string name="full_app_names_checkbox_label">Показывать полные названия</string>
-    <string name="app_suggestions_usage_access_link">доступ к истории использования</string>
-    <string name="app_suggestions_usage_access_tip">Предоставьте доступ к истории использования, чтобы видеть более точные рекомендации</string>
     <string name="clear_query_toggle_desc">Автоматически очищать старый запрос при запуске приложения</string>
     <string name="clear_query_toggle_title">Очищать запрос</string>
     <string name="more_results_title">Другие результаты</string>
@@ -1377,7 +1375,7 @@
     <string name="permissions_trust_on_device">Ваши данные остаются на устройстве</string>
     <string name="permissions_trust_open_source">Полностью открытый исходный код</string>
     <string name="permissions_trust_view_code">Смотреть код</string>
-    <string name="permissions_usage_desc">Требуется для отображения недавно использованных приложений в подсказках.</string>
+    <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями.</string>
     <string name="setup_action_next">Далее</string>
     <string name="setup_action_skip_permissions">Продолжить без разрешений</string>
     <string name="setup_action_start">Начать поиск!</string>
@@ -1500,6 +1498,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s ч</string>
     <string name="other_screen_time_today_title">Экранное время сегодня</string>
     <string name="other_screen_time_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="other_screen_time_permission_needed">Нужно разрешение</string>
+    <string name="other_screen_time_permission_action">Нажмите, чтобы разрешить доступ к истории использования</string>
     <string name="pin_notification_dialog_title">Закрепить в уведомлении</string>
     <string name="pin_notification_with_other_items">Закрепить вместе с другими элементами</string>
     <string name="pin_notification_separately">Закрепить отдельно</string>

@@ -35,7 +35,7 @@ import com.tk.quicksearch.shared.ui.components.AppTextButton
 
 /**
  * Main permissions screen that allows users to grant optional permissions for enhanced functionality.
- * Displays cards for usage access, contacts, and files permissions with toggle controls.
+ * Displays cards for contacts, files, calendar and notification access with toggle controls.
  * Shows a reminder dialog if user tries to continue without granting all permissions.
  *
  * @param onPermissionsComplete Callback invoked when user wants to proceed (with or without permissions)
@@ -53,7 +53,7 @@ fun PermissionsScreen(
 
     val hasAnyGrantedPermission =
         with(permissionStates) {
-            listOf(usage, contacts, files, calendar, notificationAccess)
+            listOf(contacts, files, calendar, notificationAccess)
                 .any { it.isGranted }
         }
 
@@ -92,8 +92,7 @@ fun PermissionsScreen(
                 ),
             onClick = {
                 val hasUngrantedPermissions =
-                    !permissionStates.usage.isGranted ||
-                        !permissionStates.contacts.isGranted ||
+                    !permissionStates.contacts.isGranted ||
                         !permissionStates.files.isGranted ||
                         !permissionStates.calendar.isGranted ||
                         !permissionStates.notificationAccess.isGranted
@@ -113,7 +112,6 @@ fun PermissionsScreen(
     // Permission reminder dialog
     if (showPermissionReminderDialog) {
         PermissionReminderDialog(
-            usagePermissionState = permissionStates.usage,
             contactsPermissionState = permissionStates.contacts,
             filesPermissionState = permissionStates.files,
             calendarPermissionState = permissionStates.calendar,
@@ -132,7 +130,6 @@ fun PermissionsScreen(
  */
 @Composable
 private fun PermissionReminderDialog(
-    usagePermissionState: PermissionState,
     contactsPermissionState: PermissionState,
     filesPermissionState: PermissionState,
     calendarPermissionState: PermissionState,
@@ -142,7 +139,6 @@ private fun PermissionReminderDialog(
 ) {
     val permissionsList =
         listOfNotNull(
-            stringResource(R.string.settings_shortcut_usage_access).takeIf { !usagePermissionState.isGranted },
             stringResource(R.string.contacts_action_button_contacts).takeIf { !contactsPermissionState.isGranted },
             stringResource(R.string.permissions_files_title).takeIf { !filesPermissionState.isGranted },
             stringResource(R.string.settings_calendar_permission_title).takeIf { !calendarPermissionState.isGranted },

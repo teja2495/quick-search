@@ -194,7 +194,6 @@ private fun TopMatchesLimitSlider(
 fun SearchResultsSettingsSection(
     state: SettingsScreenState,
     callbacks: SettingsScreenCallbacks,
-    hasUsagePermission: Boolean,
     hasContactPermission: Boolean,
     hasFilePermission: Boolean,
     hasCalendarPermission: Boolean,
@@ -336,7 +335,6 @@ fun SearchResultsSettingsSection(
         SearchOptionsCard(
             appSuggestionsEnabled = state.appSuggestionsEnabled,
             enabledAppSuggestionTabs = state.enabledAppSuggestionTabs,
-            hasUsagePermission = hasUsagePermission,
             onAppSuggestionsToggle = { enabled ->
                 callbacks.onApplySettingsCommand(
                     SettingsCommand.Toggle(
@@ -350,7 +348,6 @@ fun SearchResultsSettingsSection(
                     SettingsCommand.AppSuggestionTabEnabled(tab = tab, enabled = enabled),
                 )
             },
-            onRequestUsagePermission = callbacks.onRequestUsagePermission,
             webSuggestionsEnabled = state.webSuggestionsEnabled,
             onWebSuggestionsToggle = { enabled ->
                 callbacks.onApplySettingsCommand(

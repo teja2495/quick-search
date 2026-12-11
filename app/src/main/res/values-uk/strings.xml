@@ -286,8 +286,6 @@
     <string name="full_app_names_toggle_title">Показати повні назви застосунків</string>
     <string name="full_app_names_toggle_desc">Переносити довгі назви застосунків у результатах, а не обрізати їх</string>
     <string name="full_app_names_checkbox_label">Показати повні назви</string>
-    <string name="app_suggestions_usage_access_link">дозвіл на доступ до використання</string>
-    <string name="app_suggestions_usage_access_tip">Надайте дозвіл на доступ до використання, щоб бачити точніші пропозиції</string>
     <string name="clear_query_toggle_desc">Автоматично очищати попередній запит під час запуску застосунку</string>
     <string name="clear_query_toggle_title">Очистити запит</string>
     <string name="more_results_title">Більше результатів</string>
@@ -1360,7 +1358,7 @@
     <string name="permissions_trust_on_device">Ваші дані залишаються на пристрої</string>
     <string name="permissions_trust_open_source">Повністю відкритий код</string>
     <string name="permissions_trust_view_code">Переглянути код</string>
-    <string name="permissions_usage_desc">Потрібен, щоб відобразити в пропозиціях нещодавно використані застосунки.</string>
+    <string name="permissions_usage_desc">Потрібен, щоб показувати, скільки часу ви сьогодні користувалися застосунками.</string>
     <string name="setup_action_next">Далі</string>
     <string name="setup_action_skip_permissions">Продовжити без дозволів</string>
     <string name="setup_action_start">Почніть пошук!</string>
@@ -1481,6 +1479,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s год</string>
     <string name="other_screen_time_today_title">Сьогоднішній екранний час</string>
     <string name="other_screen_time_hours_minutes">%1$d год %2$d хв</string>
+    <string name="other_screen_time_permission_needed">Потрібен дозвіл</string>
+    <string name="other_screen_time_permission_action">Торкніться, щоб дозволити доступ до використання</string>
     <string name="pin_notification_dialog_title">Закріпити в сповіщенні</string>
     <string name="pin_notification_with_other_items">Закріпити разом з іншими елементами</string>
     <string name="pin_notification_separately">Прикріпити окремо</string>

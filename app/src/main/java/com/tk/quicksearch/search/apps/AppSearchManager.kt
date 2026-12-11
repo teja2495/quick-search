@@ -155,14 +155,13 @@ class AppSearchManager(
             onLoadingStateChanged(true, null)
         }
 
-        val launchCounts = userPreferences.getAllAppLaunchCounts()
+        val launchStats = userPreferences.getAppLaunchStats()
         val launchCountsLoadedAtElapsedMs = SystemClock.elapsedRealtime()
         runCatching {
             repository.loadLaunchableApps(
                 includeNonLaunchableApps = userPreferences.shouldIncludeNonLaunchableAppsInSearch(),
                 includeArchivedApps = userPreferences.shouldIncludeArchivedAppsInSearch(),
-                launchCounts = launchCounts,
-                otherProfileLaunchTimes = userPreferences.getOtherProfileAppLaunchTimes(),
+                launchStats = launchStats,
             )
         }
             .onSuccess { apps ->
@@ -285,8 +284,7 @@ class AppSearchManager(
         if (current.isEmpty()) return null
         return repository.refreshUsageMetadata(
             apps = current,
-            launchCounts = userPreferences.getAllAppLaunchCounts(),
-            otherProfileLaunchTimes = userPreferences.getOtherProfileAppLaunchTimes(),
+            launchStats = userPreferences.getAppLaunchStats(),
         )
     }
 

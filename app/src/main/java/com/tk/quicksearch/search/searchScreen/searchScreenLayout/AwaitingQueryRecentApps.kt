@@ -114,11 +114,11 @@ private val SwapEnter = tween<Float>(AppMotion.DurationStandard, delayMillis = A
 private val RecentsOnlyTabs = setOf(AppSuggestionTabType.RECENTS)
 
 /**
- * Usage access gives a real recents list; without it there is nothing worth showing here.
- * Independent of the Home suggestion tab settings: this is its own surface, not the Recents tab.
+ * Shown once something has been opened from Quick Search. Independent of the Home suggestion tab
+ * settings: this is its own surface, not the Recents tab.
  */
 internal fun shouldShowAwaitingQueryRecentApps(appsParams: AppsSectionParams): Boolean =
-    appsParams.hasUsagePermission && appsParams.keyboardRecentApps.isNotEmpty()
+    appsParams.keyboardRecentApps.isNotEmpty()
 
 /**
  * The app grid shown in place of Home while the keyboard is open with an empty query and
@@ -139,7 +139,6 @@ internal fun AwaitingQueryRecentApps(
         mostUsedApps = emptyList(),
         appShortcuts = appsParams.appShortcuts,
         isSearching = false,
-        hasUsagePermission = appsParams.hasUsagePermission,
         selectedSuggestionTab = AppSuggestionTabType.RECENTS,
         enabledSuggestionTabs = RecentsOnlyTabs,
         // Keep the user's saved Home tab untouched.

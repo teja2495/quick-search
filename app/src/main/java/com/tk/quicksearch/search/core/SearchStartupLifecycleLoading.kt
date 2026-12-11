@@ -75,11 +75,7 @@ internal fun SearchStartupLifecycleDelegate.startPackageChangeMonitoring() {
     }
 
 internal fun SearchStartupLifecycleDelegate.refreshAppUsageMetadata() {
-        if (!permissionStateProvider().hasUsagePermission) {
-            refreshAppSuggestions()
-            return
-        }
-
+        // Recents and Most Used come from Quick Search's own launches, so this runs without Usage Access.
         appUsageRefreshJob?.cancel()
         appUsageRefreshJob =
             scope.launch(startupDispatcher) {
@@ -190,7 +186,7 @@ internal suspend fun SearchStartupLifecycleDelegate.loadCacheAndMinimalPrefs() {
             if (userPreferences.areAppSuggestionsEnabled()) {
                 // Icons for the fresh order the later usage refresh settles on (mostly cache hits).
                 val visibleApps =
-                    selectSuggestedApps(cachedAppsList, getGridItemCount(), hasUsagePermission)
+                    selectSuggestedApps(cachedAppsList, getGridItemCount())
                 prefetchAppIconRequests(
                     context = applicationProvider(),
                     requests = visibleApps.map { AppIconRequest(it.packageName, it.userHandleId) },

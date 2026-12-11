@@ -74,6 +74,7 @@ fun PermissionsCardSection(
     internalScrollEnabled: Boolean = false,
     segmented: Boolean = false,
     showItemIcons: Boolean = true,
+    showUsagePermission: Boolean = true,
     showCalendarPermission: Boolean = true,
     showCallingPermission: Boolean = true,
     showNotificationsPermission: Boolean = true,
@@ -276,24 +277,7 @@ fun PermissionsCardSection(
 
     val items =
         buildList {
-            add(
-                PermissionCardItem(
-                    title = texts.usageTitle,
-                    icon = MaterialSymbols.History,
-                    description = texts.usageDescription,
-                    permissionState = usagePermissionState,
-                    isMandatory = false,
-                    onToggleChange = { enabled ->
-                        if (enabled && !usagePermissionState.isGranted) {
-                            usagePermissionState = usagePermissionState.copy(isEnabled = true)
-                            PermissionHelper.launchUsageAccessRequest(context)
-                            onRequestUsagePermission()
-                        }
-                    },
-                    onGrantedClick = { PermissionHelper.launchUsageAccessRequest(context) },
-                ),
-            )
-            addAll(runtimeRows(RuntimePermissionRow.Position.AFTER_USAGE))
+            addAll(runtimeRows(RuntimePermissionRow.Position.FIRST))
             add(
                 PermissionCardItem(
                     title = texts.filesTitle,
@@ -337,6 +321,25 @@ fun PermissionsCardSection(
                         onGrantedClick = {
                             LockScreenAccessibilityService.openAccessibilitySettings(context)
                         },
+                    ),
+                )
+            }
+            if (showUsagePermission) {
+                add(
+                    PermissionCardItem(
+                        title = texts.usageTitle,
+                        icon = MaterialSymbols.History,
+                        description = texts.usageDescription,
+                        permissionState = usagePermissionState,
+                        isMandatory = false,
+                        onToggleChange = { enabled ->
+                            if (enabled && !usagePermissionState.isGranted) {
+                                usagePermissionState = usagePermissionState.copy(isEnabled = true)
+                                PermissionHelper.launchUsageAccessRequest(context)
+                                onRequestUsagePermission()
+                            }
+                        },
+                        onGrantedClick = { PermissionHelper.launchUsageAccessRequest(context) },
                     ),
                 )
             }

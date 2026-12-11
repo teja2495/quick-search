@@ -162,7 +162,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val publishPrefetchedRecentItems: (ComputedRecentItems) -> Unit,
     internal val awaitRecentItemsReady: suspend () -> Unit,
     internal val getGridItemCount: () -> Int,
-    internal val selectSuggestedApps: (List<AppInfo>, Int, Boolean) -> List<AppInfo>,
+    internal val selectSuggestedApps: (List<AppInfo>, Int) -> List<AppInfo>,
     internal val shouldShowSearchBarWelcome: () -> Boolean,
     internal val loadApps: suspend () -> Unit,
     internal val loadSettingsShortcuts: () -> Unit,

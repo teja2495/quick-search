@@ -22,7 +22,7 @@ internal enum class RuntimePermissionRow(
 ) {
     CONTACTS(
         Manifest.permission.READ_CONTACTS,
-        Position.AFTER_USAGE,
+        Position.FIRST,
         { _, texts -> texts.contactsTitle },
         { _, texts -> texts.contactsDescription },
         { MaterialSymbols.Contacts },
@@ -56,7 +56,7 @@ internal enum class RuntimePermissionRow(
     ),
     ;
 
-    enum class Position { AFTER_USAGE, AFTER_FILES, AFTER_ACCESSIBILITY, LAST }
+    enum class Position { FIRST, AFTER_FILES, AFTER_ACCESSIBILITY, LAST }
 
     fun isGranted(context: Context): Boolean =
         check?.invoke(context) ?: (

@@ -83,10 +83,8 @@ private fun recentQueriesDisplayCountForOptionIndex(index: Int): Int =
 internal fun SearchOptionsCard(
     appSuggestionsEnabled: Boolean,
     enabledAppSuggestionTabs: Set<AppSuggestionTabType>,
-    hasUsagePermission: Boolean,
     onAppSuggestionsToggle: (Boolean) -> Unit,
     onAppSuggestionTabEnabledChange: (AppSuggestionTabType, Boolean) -> Unit,
-    onRequestUsagePermission: () -> Unit,
     webSuggestionsEnabled: Boolean,
     onWebSuggestionsToggle: (Boolean) -> Unit,
     webSuggestionsCount: Int,
@@ -122,18 +120,12 @@ internal fun SearchOptionsCard(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
-    var appSuggestionsTipDismissed by rememberSaveable { mutableStateOf(false) }
     var lastWebStep by remember { mutableStateOf(webSuggestionsCount) }
     var lastRecentQueriesDisplayCount by remember { mutableStateOf(recentQueriesDisplayCount) }
     val context = LocalContext.current
     var pinnedNotificationItems by remember { mutableStateOf(PinnedNotifications.pinnedItems(context)) }
     var showPinnedNotificationItemsDialog by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(appSuggestionsEnabled) {
-        if (!appSuggestionsEnabled) {
-            appSuggestionsTipDismissed = false
-        }
-    }
     LaunchedEffect(webSuggestionsEnabled) {
         if (!webSuggestionsEnabled) {
             lastWebStep = webSuggestionsCount
@@ -253,11 +245,6 @@ internal fun SearchOptionsCard(
                         checked = appSuggestionsEnabled,
                         onCheckedChange = onAppSuggestionsToggle,
                         leadingIcon = MaterialSymbols.Apps,
-                        showTipBanner = appSuggestionsEnabled && !hasUsagePermission && !appSuggestionsTipDismissed,
-                        tipBannerText = stringResource(R.string.app_suggestions_usage_access_tip),
-                        tipBannerLinkText = stringResource(R.string.app_suggestions_usage_access_link),
-                        onTipBannerLinkClick = onRequestUsagePermission,
-                        onTipBannerDismiss = { appSuggestionsTipDismissed = true },
                         showDivider = false,
                     )
                     SettingsRevealVisibility(visible = appSuggestionsEnabled) {

@@ -79,7 +79,7 @@ object OtherSearchItemRegistry {
         pinnedItemOrder: List<String>,
         state: ScreenTimeState,
     ): Boolean {
-        if (state !is ScreenTimeState.Available) return false
+        if (state !is ScreenTimeState.Available && state != ScreenTimeState.PermissionRequired) return false
         return if (query.isBlank()) {
             isPinned(OtherSearchItemId.SCREEN_TIME, pinnedItemOrder)
         } else {

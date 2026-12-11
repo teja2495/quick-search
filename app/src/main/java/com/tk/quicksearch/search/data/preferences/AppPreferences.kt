@@ -13,6 +13,8 @@ class AppPreferences(
         appContext.getSharedPreferences(LAUNCH_COUNTS_PREFS_NAME, Context.MODE_PRIVATE)
     private val profileLaunchTimesPrefs: SharedPreferences =
         appContext.getSharedPreferences(PROFILE_LAUNCH_TIMES_PREFS_NAME, Context.MODE_PRIVATE)
+    private val launchHistoryPrefs: SharedPreferences =
+        appContext.getSharedPreferences(LAUNCH_HISTORY_PREFS_NAME, Context.MODE_PRIVATE)
 
 
     // ============================================================================
@@ -174,66 +176,60 @@ class AppPreferences(
     private fun launchCountKey(packageName: String, userHandleId: Int?): String =
         if (userHandleId == null) packageName else "$packageName:$userHandleId"
 
-    /**
-     * Records when a work-profile (or other non-current-profile) app was last launched from Quick
-     * Search. Usage Access only reports Quick Search's own profile, so these are the only
-     * last-used times available for apps in other profiles.
-     */
-    fun recordOtherProfileAppLaunch(
-        launchCountKey: String,
-        launchedAtMillis: Long = System.currentTimeMillis(),
-    ) {
-        profileLaunchTimesPrefs.edit().putLong(launchCountKey, launchedAtMillis).apply()
-    }
-
-    fun getOtherProfileAppLaunchTimes(): Map<String, Long> =
-        profileLaunchTimesPrefs.all.mapNotNull { (key, value) -> (value as? Long)?.let { key to it } }.toMap()
-
     fun getAllAppLaunchCounts(): Map<String, Int> =
         launchCountsPrefs.all
             .mapValues { it.value as? Int ?: 0 }
 
-    fun getRecentAppLaunches(): List<String> =
-        com.tk.quicksearch.search.data.preferences.PreferenceUtils
-            .getStringListPref(sessionPrefs, BasePreferences.KEY_RECENT_APP_LAUNCHES)
-
-    fun setRecentAppLaunches(packageNames: List<String>): List<String> {
-        val trimmed = packageNames.take(MAX_RECENT_APP_LAUNCHES)
-        com.tk.quicksearch.search.data.preferences.PreferenceUtils.setStringListPref(
-            sessionPrefs,
-            BasePreferences.KEY_RECENT_APP_LAUNCHES,
-            trimmed,
-        )
-        return trimmed
+    /** Records an app opened from Quick Search, keyed by its launch count key. */
+    @Synchronized
+    fun recordAppLaunch(
+        launchCountKey: String,
+        launchedAtMillis: Long = System.currentTimeMillis(),
+    ) {
+        migrateLaunchHistoryIfNeeded(launchedAtMillis)
+        val existing = AppLaunchHistory.decode(launchHistoryPrefs.getString(launchCountKey, null))
+        val updated = AppLaunchHistory.record(existing, launchedAtMillis)
+        launchHistoryPrefs.edit().putString(launchCountKey, AppLaunchHistory.encode(updated)).apply()
     }
 
-    fun addRecentAppLaunch(
-        packageName: String,
-        maxSize: Int = MAX_RECENT_APP_LAUNCHES,
-    ): List<String> {
-        val current =
-            com.tk.quicksearch.search.data.preferences.PreferenceUtils
-                .getStringListPref(
-                    sessionPrefs,
-                    BasePreferences.KEY_RECENT_APP_LAUNCHES,
-                ).toMutableList()
-        current.remove(packageName)
-        current.add(0, packageName)
-        if (current.size > maxSize) {
-            current.subList(maxSize, current.size).clear()
-        }
-        com.tk.quicksearch.search.data.preferences.PreferenceUtils.setStringListPref(
-            sessionPrefs,
-            BasePreferences.KEY_RECENT_APP_LAUNCHES,
-            current,
-        )
-        return current
+    /** Launch stats per launch count key for apps opened from Quick Search. */
+    @Synchronized
+    fun getAppLaunchStats(nowMillis: Long = System.currentTimeMillis()): Map<String, AppLaunchStats> {
+        migrateLaunchHistoryIfNeeded(nowMillis)
+        return launchHistoryPrefs.all.mapNotNull { (key, value) ->
+            if (key == KEY_LAUNCH_HISTORY_MIGRATED) return@mapNotNull null
+            AppLaunchHistory.stats(AppLaunchHistory.decode(value as? String), nowMillis)?.let { key to it }
+        }.toMap()
+    }
+
+    /**
+     * Seeds the history once from the data kept before it existed: the real launch times of
+     * other-profile apps, and the order of the recently launched list. That list has no times, so
+     * its apps get placeholder times just before the counting window: they keep their Recents
+     * order without counting toward Most Used.
+     */
+    private fun migrateLaunchHistoryIfNeeded(nowMillis: Long) {
+        if (launchHistoryPrefs.getBoolean(KEY_LAUNCH_HISTORY_MIGRATED, false)) return
+        val seeded = LinkedHashMap<String, Long>()
+        profileLaunchTimesPrefs.all.forEach { (key, value) -> (value as? Long)?.let { seeded[key] = it } }
+        val placeholderStart = nowMillis - AppLaunchHistory.WINDOW_MS - PLACEHOLDER_LAUNCH_SPACING_MS
+        PreferenceUtils
+            .getStringListPref(sessionPrefs, BasePreferences.KEY_RECENT_APP_LAUNCHES)
+            .forEachIndexed { index, key ->
+                if (key !in seeded) seeded[key] = placeholderStart - index * PLACEHOLDER_LAUNCH_SPACING_MS
+            }
+        launchHistoryPrefs.edit().apply {
+            seeded.forEach { (key, time) -> putString(key, AppLaunchHistory.encode(listOf(time))) }
+            putBoolean(KEY_LAUNCH_HISTORY_MIGRATED, true)
+        }.apply()
     }
 
     companion object {
         private const val LAUNCH_COUNTS_PREFS_NAME = "app_launch_counts"
         const val PROFILE_LAUNCH_TIMES_PREFS_NAME = "profile_app_launch_times"
-        private const val MAX_RECENT_APP_LAUNCHES = 10
+        const val LAUNCH_HISTORY_PREFS_NAME = "app_launch_history"
+        private const val KEY_LAUNCH_HISTORY_MIGRATED = "__migrated_v1"
+        private const val PLACEHOLDER_LAUNCH_SPACING_MS = 60_000L
         private const val SYSTEM_DEFAULT_ICON_OVERRIDE_VALUE = "__system_default__"
     }
 

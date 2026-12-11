@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Afficher les noms complets des apps</string>
     <string name="full_app_names_toggle_desc">Afficher les noms d’apps longs sur plusieurs lignes dans les résultats au lieu de les tronquer</string>
     <string name="full_app_names_checkbox_label">Afficher les noms complets</string>
-    <string name="app_suggestions_usage_access_link">l\'autorisation d\'accès aux données d\'utilisation</string>
-    <string name="app_suggestions_usage_access_tip">Accordez l\'accès aux données d\'utilisation pour voir des suggestions plus pertinentes</string>
     <string name="clear_query_toggle_desc">Effacer automatiquement l\'ancienne recherche au lancement de l\'application</string>
     <string name="clear_query_toggle_title">Effacer la recherche</string>
     <string name="more_results_title">Plus de résultats</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">Vos données restent sur l\'appareil</string>
     <string name="permissions_trust_open_source">Entièrement open source</string>
     <string name="permissions_trust_view_code">Voir le code</string>
-    <string name="permissions_usage_desc">Requis pour afficher vos applications récemment utilisées dans les suggestions.</string>
+    <string name="permissions_usage_desc">Requis pour afficher combien de temps vous avez utilisé vos applications aujourd’hui.</string>
     <string name="setup_action_next">Suivant</string>
     <string name="setup_action_skip_permissions">Continuer sans autorisations</string>
     <string name="setup_action_start">Lancer la recherche !</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s h</string>
     <string name="other_screen_time_today_title">Temps d’écran aujourd’hui</string>
     <string name="other_screen_time_hours_minutes">%1$d h %2$d min</string>
+    <string name="other_screen_time_permission_needed">Autorisation nécessaire</string>
+    <string name="other_screen_time_permission_action">Appuyez pour autoriser l’accès aux données d’utilisation</string>
     <string name="pin_notification_dialog_title">Épingler dans une notification</string>
     <string name="pin_notification_with_other_items">Épingler avec les autres éléments</string>
     <string name="pin_notification_separately">Épingler séparément</string>

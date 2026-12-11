@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Hiển thị tên ứng dụng đầy đủ</string>
     <string name="full_app_names_toggle_desc">Cho phép tên dài xuống dòng trong kết quả ứng dụng thay vì bị cắt ngắn</string>
     <string name="full_app_names_checkbox_label">Hiển thị tên đầy đủ</string>
-    <string name="app_suggestions_usage_access_link">quyền truy cập sử dụng</string>
-    <string name="app_suggestions_usage_access_tip">Cấp quyền truy cập sử dụng để xem thêm gợi ý phù hợp</string>
     <string name="clear_query_toggle_desc">Tự động xóa truy vấn cũ khi ứng dụng khởi chạy</string>
     <string name="clear_query_toggle_title">Xóa truy vấn</string>
     <string name="more_results_title">Kết quả khác</string>
@@ -1332,7 +1330,7 @@
     <string name="permissions_trust_on_device">Dữ liệu của bạn được lưu trên thiết bị</string>
     <string name="permissions_trust_open_source">Nguồn mở hoàn toàn</string>
     <string name="permissions_trust_view_code">Xem mã nguồn</string>
-    <string name="permissions_usage_desc">Cần thiết để hiển thị các ứng dụng được sử dụng gần đây của bạn trong đề xuất.</string>
+    <string name="permissions_usage_desc">Cần thiết để hiển thị thời gian bạn đã dùng ứng dụng hôm nay.</string>
     <string name="setup_action_next">Tiếp theo</string>
     <string name="setup_action_skip_permissions">Tiếp tục mà không có quyền</string>
     <string name="setup_action_start">Bắt đầu tìm kiếm!</string>
@@ -1446,6 +1444,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s giờ</string>
     <string name="other_screen_time_today_title">Thời gian sử dụng màn hình hôm nay</string>
     <string name="other_screen_time_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="other_screen_time_permission_needed">Cần cấp quyền</string>
+    <string name="other_screen_time_permission_action">Nhấn để cấp quyền truy cập sử dụng</string>
     <string name="pin_notification_dialog_title">Ghim vào thông báo</string>
     <string name="pin_notification_with_other_items">Ghim cùng các mục khác</string>
     <string name="pin_notification_separately">Ghim riêng</string>

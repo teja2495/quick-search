@@ -178,6 +178,7 @@ object SettingsBackupManager {
             BasePreferences.SECURE_PREFS_NAME,
             "app_launch_counts",
             AppPreferences.PROFILE_LAUNCH_TIMES_PREFS_NAME,
+            AppPreferences.LAUNCH_HISTORY_PREFS_NAME,
             // The folder grant belongs to this device, so the schedule never travels in a backup.
             AutoBackupStore.PREFS_NAME,
         )

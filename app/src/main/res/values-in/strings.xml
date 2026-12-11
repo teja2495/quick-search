@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Tampilkan nama aplikasi lengkap</string>
     <string name="full_app_names_toggle_desc">Tampilkan nama aplikasi panjang dalam beberapa baris di hasil aplikasi alih-alih memotongnya</string>
     <string name="full_app_names_checkbox_label">Tampilkan nama lengkap</string>
-    <string name="app_suggestions_usage_access_link">izin akses penggunaan</string>
-    <string name="app_suggestions_usage_access_tip">Berikan izin akses penggunaan untuk melihat saran yang lebih sesuai</string>
     <string name="clear_query_toggle_desc">Hapus kueri lama secara otomatis saat aplikasi dibuka</string>
     <string name="clear_query_toggle_title">Hapus Kueri</string>
     <string name="more_results_title">Hasil Lainnya</string>
@@ -1343,7 +1341,7 @@
     <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
     <string name="permissions_trust_view_code">Lihat Kode</string>
-    <string name="permissions_usage_desc">Diperlukan untuk menampilkan aplikasi yang baru saja digunakan dalam saran.</string>
+    <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini.</string>
     <string name="setup_action_next">Berikutnya</string>
     <string name="setup_action_skip_permissions">Lanjutkan tanpa izin</string>
     <string name="setup_action_start">Mulai Mencari!</string>
@@ -1451,6 +1449,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s jam</string>
     <string name="other_screen_time_today_title">Waktu Layar Hari Ini</string>
     <string name="other_screen_time_hours_minutes">%1$d jam %2$d mnt</string>
+    <string name="other_screen_time_permission_needed">Izin diperlukan</string>
+    <string name="other_screen_time_permission_action">Ketuk untuk mengizinkan Akses Penggunaan</string>
     <string name="pin_notification_dialog_title">Sematkan ke Notifikasi</string>
     <string name="pin_notification_with_other_items">Sematkan bersama item lain</string>
     <string name="pin_notification_separately">Sematkan secara terpisah</string>

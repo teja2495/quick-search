@@ -274,8 +274,6 @@
     <string name="full_app_names_toggle_title">แสดงชื่อแอปแบบเต็ม</string>
     <string name="full_app_names_toggle_desc">ตัดบรรทัดชื่อแอปที่ยาวในผลลัพธ์แอปแทนการตัดทอน</string>
     <string name="full_app_names_checkbox_label">แสดงชื่อเต็ม</string>
-    <string name="app_suggestions_usage_access_link">สิทธิ์การเข้าถึงข้อมูลการใช้งาน</string>
-    <string name="app_suggestions_usage_access_tip">ให้สิทธิ์การเข้าถึงข้อมูลการใช้งานเพื่อดูคำแนะนำที่เหมาะสมยิ่งขึ้น</string>
     <string name="clear_query_toggle_desc">ล้างคำค้นหาเดิมโดยอัตโนมัติเมื่อเปิดแอป</string>
     <string name="clear_query_toggle_title">ล้างคำค้นหา</string>
     <string name="more_results_title">ผลลัพธ์เพิ่มเติม</string>
@@ -1261,7 +1259,7 @@
     <string name="permissions_trust_on_device">ข้อมูลของคุณอยู่บนอุปกรณ์เท่านั้น</string>
     <string name="permissions_trust_open_source">โอเพนซอร์สทั้งหมด</string>
     <string name="permissions_trust_view_code">ดูโค้ด</string>
-    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงแอปที่ใช้ล่าสุดในรายการแนะนำ</string>
+    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้</string>
     <string name="setup_action_next">ถัดไป</string>
     <string name="setup_action_skip_permissions">ดำเนินการต่อโดยไม่ให้สิทธิ์</string>
     <string name="setup_action_start">เริ่มค้นหาเลย!</string>
@@ -1361,6 +1359,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s ชม.</string>
     <string name="other_screen_time_today_title">เวลาหน้าจอวันนี้</string>
     <string name="other_screen_time_hours_minutes">%1$d ชม. %2$d นาที</string>
+    <string name="other_screen_time_permission_needed">ต้องได้รับสิทธิ์</string>
+    <string name="other_screen_time_permission_action">แตะเพื่ออนุญาตการเข้าถึงข้อมูลการใช้งาน</string>
     <string name="pin_notification_dialog_title">ปักหมุดในการแจ้งเตือน</string>
     <string name="pin_notification_with_other_items">ปักหมุดรวมกับรายการอื่น</string>
     <string name="pin_notification_separately">ปักหมุดแยกกัน</string>

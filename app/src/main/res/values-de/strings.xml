@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">Vollständige App-Namen anzeigen</string>
     <string name="full_app_names_toggle_desc">Lange App-Namen in App-Ergebnissen umbrechen statt abzuschneiden</string>
     <string name="full_app_names_checkbox_label">Vollständige Namen anzeigen</string>
-    <string name="app_suggestions_usage_access_link">Nutzungszugriffsberechtigung</string>
-    <string name="app_suggestions_usage_access_tip">Nutzungszugriff erteilen, um passendere Vorschläge zu sehen</string>
     <string name="clear_query_toggle_desc">Vorherige Suchanfrage beim Start der App automatisch löschen</string>
     <string name="clear_query_toggle_title">Anfrage löschen</string>
     <string name="more_results_title">Weitere Ergebnisse</string>
@@ -1347,7 +1345,7 @@
     <string name="permissions_trust_on_device">Deine Daten bleiben auf dem Gerät</string>
     <string name="permissions_trust_open_source">Vollständig Open Source</string>
     <string name="permissions_trust_view_code">Code ansehen</string>
-    <string name="permissions_usage_desc">Erforderlich, um zuletzt verwendete Apps in Vorschlägen anzuzeigen.</string>
+    <string name="permissions_usage_desc">Erforderlich, um anzuzeigen, wie lange du deine Apps heute genutzt hast.</string>
     <string name="setup_action_next">Weiter</string>
     <string name="setup_action_skip_permissions">Ohne Berechtigungen fortfahren</string>
     <string name="setup_action_start">Suche starten!</string>
@@ -1455,6 +1453,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s Std.</string>
     <string name="other_screen_time_today_title">Heutige Bildschirmzeit</string>
     <string name="other_screen_time_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="other_screen_time_permission_needed">Berechtigung erforderlich</string>
+    <string name="other_screen_time_permission_action">Tippen, um Nutzungszugriff zu erlauben</string>
     <string name="pin_notification_dialog_title">In Benachrichtigung anheften</string>
     <string name="pin_notification_with_other_items">Mit anderen Elementen anheften</string>
     <string name="pin_notification_separately">Separat anheften</string>

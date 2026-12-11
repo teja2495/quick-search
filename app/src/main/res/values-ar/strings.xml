@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">عرض أسماء التطبيقات كاملة</string>
     <string name="full_app_names_toggle_desc">التفاف أسماء التطبيقات الطويلة في نتائج التطبيقات بدلاً من قصّها</string>
     <string name="full_app_names_checkbox_label">إظهار الأسماء الكاملة</string>
-    <string name="app_suggestions_usage_access_link">إذن الوصول إلى بيانات الاستخدام</string>
-    <string name="app_suggestions_usage_access_tip">امنح إذن الوصول إلى بيانات الاستخدام للحصول على اقتراحات أكثر ملاءمة</string>
     <string name="clear_query_toggle_desc">مسح عبارة البحث السابقة تلقائياً عند تشغيل التطبيق</string>
     <string name="clear_query_toggle_title">مسح عبارة البحث</string>
     <string name="more_results_title">المزيد من النتائج</string>
@@ -1407,7 +1405,7 @@
     <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
     <string name="permissions_trust_view_code">عرض الكود</string>
-    <string name="permissions_usage_desc">مطلوب لعرض تطبيقاتك المستخدمة مؤخراً في قسم الاقتراحات.</string>
+    <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم.</string>
     <string name="setup_action_next">التالي</string>
     <string name="setup_action_skip_permissions">المتابعة بدون أذونات</string>
     <string name="setup_action_start">ابدأ البحث الآن!</string>
@@ -1536,6 +1534,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s س</string>
     <string name="other_screen_time_today_title">وقت استخدام الشاشة اليوم</string>
     <string name="other_screen_time_hours_minutes">%1$d س %2$d د</string>
+    <string name="other_screen_time_permission_needed">يلزم منح إذن</string>
+    <string name="other_screen_time_permission_action">انقر للسماح بإذن الوصول إلى بيانات الاستخدام</string>
     <string name="pin_notification_dialog_title">تثبيت في الإشعارات</string>
     <string name="pin_notification_with_other_items">تثبيت مع العناصر الأخرى</string>
     <string name="pin_notification_separately">تثبيت بشكل منفصل</string>

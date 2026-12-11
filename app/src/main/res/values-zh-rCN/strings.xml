@@ -289,8 +289,6 @@
     <string name="full_app_names_toggle_title">显示完整应用名称</string>
     <string name="full_app_names_toggle_desc">在应用结果中换行显示较长的应用名称，而不是截断</string>
     <string name="full_app_names_checkbox_label">显示完整名称</string>
-    <string name="app_suggestions_usage_access_link">使用情况访问权限</string>
-    <string name="app_suggestions_usage_access_tip">授予使用情况访问权限以获取更精准的应用建议</string>
     <string name="clear_query_toggle_desc">应用启动时自动清除上次的查询内容</string>
     <string name="clear_query_toggle_title">清除查询内容</string>
     <string name="more_results_title">更多结果</string>
@@ -1332,7 +1330,7 @@
     <string name="permissions_trust_on_device">您的数据只保留在设备上</string>
     <string name="permissions_trust_open_source">完全开源</string>
     <string name="permissions_trust_view_code">查看代码</string>
-    <string name="permissions_usage_desc">用于在智能建议面板中优先展示您近期最常使用或新运行的应用。</string>
+    <string name="permissions_usage_desc">用于显示您今天使用各个应用的时长。</string>
     <string name="setup_action_next">下一步</string>
     <string name="setup_action_skip_permissions">不授予权限，继续</string>
     <string name="setup_action_start">开始搜索！</string>
@@ -1440,6 +1438,8 @@
     <string name="app_menu_usage_hours_decimal">%1$s 小时</string>
     <string name="other_screen_time_today_title">今日屏幕使用时间</string>
     <string name="other_screen_time_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="other_screen_time_permission_needed">需要权限</string>
+    <string name="other_screen_time_permission_action">点按以允许使用情况访问权限</string>
     <string name="pin_notification_dialog_title">固定到通知</string>
     <string name="pin_notification_with_other_items">与其他项目一起固定</string>
     <string name="pin_notification_separately">单独固定</string>
