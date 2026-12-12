@@ -11,6 +11,7 @@ import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
+import com.tk.quicksearch.tools.aiSearch.CustomOpenAiCompatibleLlmProvider
 import com.tk.quicksearch.tools.aiSearch.LlmModelCatalogCache
 import com.tk.quicksearch.tools.aiSearch.LlmTextModel
 import com.tk.quicksearch.tools.aiSearch.resolveModelSelectionOrDefault
@@ -267,6 +268,13 @@ internal suspend fun SearchPreferencesDelegate.showCustomProviderModelsError(err
         withContext(Dispatchers.Main) {
             AppMessages.show(app, app.getString(R.string.custom_provider_models_load_failed, detail), long = true)
         }
+    }
+
+/** Lets the user allow a custom provider on a local server before its models are loaded. */
+internal suspend fun SearchPreferencesDelegate.requestLocalNetworkAccess(providerId: AiSearchLlmProviderId) {
+        val app = applicationProvider()
+        (AiSearchLlmProviderRegistry.get(providerId, app) as? CustomOpenAiCompatibleLlmProvider)
+            ?.requestLocalNetworkAccess(app)
     }
 
 internal suspend fun SearchPreferencesDelegate.fetchAvailableModels(

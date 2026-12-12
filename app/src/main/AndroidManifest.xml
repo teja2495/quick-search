@@ -20,6 +20,10 @@
     <!-- At a Glance Wi-Fi sign-in row: reads the default network's captive portal capability -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Android 17+: pages on the local network in the in-app browser, and AI providers on a local
+         server. Requested only when one of those is used. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
     <!-- Haptic Feedback -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />

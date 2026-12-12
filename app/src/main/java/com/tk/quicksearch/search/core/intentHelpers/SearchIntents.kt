@@ -19,6 +19,7 @@ import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
 import com.tk.quicksearch.searchEngines.buildSearchUrl
 import com.tk.quicksearch.searchEngines.getDisplayNameResId
 import com.tk.quicksearch.searchEngines.resolveDefaultBrowserPackage
+import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import java.util.Locale
 
 /** Search and URL opening intents. */
@@ -398,19 +399,27 @@ internal object SearchIntents {
         return tryStartIntent(context, intent)
     }
 
+    /** Opens [url] in a Custom Tab, for pages the in-app browser drawer can't load itself. */
+    fun openInCustomTab(
+        context: Application,
+        url: String,
+    ) = openUrlInCustomTabsOrFallback(context, url, onShowToast = null, skipBrowserDrawer = true)
+
     private fun openUrlInCustomTabsOrFallback(
         context: Application,
         url: String,
         onShowToast: ((Int, String?) -> Unit)?,
         skipBrowserDrawer: Boolean = false,
     ) {
-        // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen.
-        if (!skipBrowserDrawer && InAppBrowserRequests.open(url)) return
+        // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen or
+        // the page is on the local network and the user denied access to it; the browser has its own.
+        val skipDrawer = skipBrowserDrawer || LocalNetworkAccess.isDeniedFor(context, url)
+        if (!skipDrawer && InAppBrowserRequests.open(url)) return
 
         // Skipping the drawer, pin the tab to a Custom Tabs browser so an app that verified the link
         // (Reddit) can't take it over.
         val customTabsPackage =
-            if (skipBrowserDrawer) runCatching { CustomTabsClient.getPackageName(context, null) }.getOrNull() else null
+            if (skipDrawer) runCatching { CustomTabsClient.getPackageName(context, null) }.getOrNull() else null
         try {
             val customTabsIntent = CustomTabsIntent.Builder().build().apply {
                 customTabsPackage?.let { intent.setPackage(it) }

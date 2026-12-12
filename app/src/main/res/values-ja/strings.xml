@@ -1007,6 +1007,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_custom_provider_base_url_hint">例: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">ベースURL</string>
     <string name="custom_provider_models_load_failed">このプロバイダーからモデルを読み込めませんでした: %1$s</string>
+    <string name="error_local_network_permission">このローカルサーバーに接続するには、Androidの設定でQuick Searchに「付近のデバイス」を許可してください。</string>
     <string name="settings_custom_provider_advanced_payload_desc">このプロバイダー経由で送信される各リクエストに結合されます。</string>
     <string name="settings_custom_provider_advanced_payload_error">有効なJSONオブジェクトを入力してください。</string>
     <string name="settings_custom_provider_advanced_payload_title">高度なリクエストペイロード</string>

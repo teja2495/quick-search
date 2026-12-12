@@ -936,6 +936,7 @@
     <string name="settings_custom_provider_base_url_hint">ตัวอย่าง: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">ไม่สามารถโหลดโมเดลจากผู้ให้บริการนี้ได้: %1$s</string>
+    <string name="error_local_network_permission">อนุญาตอุปกรณ์ที่อยู่ใกล้เคียงให้ Quick Search ในการตั้งค่า Android เพื่อเข้าถึงเซิร์ฟเวอร์ภายในนี้</string>
     <string name="settings_custom_provider_advanced_payload_desc">ผสานเข้ากับทุกคำขอที่ส่งผ่านผู้ให้บริการนี้</string>
     <string name="settings_custom_provider_advanced_payload_error">ป้อนออบเจ็กต์ JSON ที่ถูกต้อง</string>
     <string name="settings_custom_provider_advanced_payload_title">เพย์โหลดคำขอขั้นสูง</string>

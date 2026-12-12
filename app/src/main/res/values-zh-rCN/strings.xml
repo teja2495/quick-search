@@ -991,6 +991,7 @@
     <string name="settings_custom_provider_base_url_hint">例如：https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">接口根地址 (Base URL)</string>
     <string name="custom_provider_models_load_failed">无法从此提供商加载模型：%1$s</string>
+    <string name="error_local_network_permission">请在 Android 设置中为 Quick Search 允许“附近的设备”，以访问此本地服务器。</string>
     <string name="settings_custom_provider_advanced_payload_desc">合并到通过此提供商发送的每个请求中。</string>
     <string name="settings_custom_provider_advanced_payload_error">请输入有效的 JSON 对象。</string>
     <string name="settings_custom_provider_advanced_payload_title">高级请求负载</string>

@@ -1005,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">উদাহরণ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">বেস URL</string>
     <string name="custom_provider_models_load_failed">এই প্রদানকারী থেকে মডেলগুলি লোড করা যায়নি: %1$s।</string>
+    <string name="error_local_network_permission">এই স্থানীয় সার্ভারে পৌঁছাতে Android সেটিংসে Quick Search-কে কাছাকাছি ডিভাইসের অনুমতি দিন।</string>
     <string name="settings_custom_provider_advanced_payload_desc">এই প্রদানকারীর মাধ্যমে পাঠানো প্রতিটি অনুরোধে একত্রিত করা হয়েছে।</string>
     <string name="settings_custom_provider_advanced_payload_error">একটি বৈধ JSON অবজেক্ট লিখুন।</string>
     <string name="settings_custom_provider_advanced_payload_title">উন্নত অনুরোধ পেলোড</string>

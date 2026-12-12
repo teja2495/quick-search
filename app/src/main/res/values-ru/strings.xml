@@ -1033,6 +1033,7 @@
     <string name="settings_custom_provider_base_url_hint">Пример: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовый URL</string>
     <string name="custom_provider_models_load_failed">Не удалось загрузить модели этого провайдера: %1$s</string>
+    <string name="error_local_network_permission">Чтобы подключиться к этому локальному серверу, разрешите Quick Search доступ «Устройства поблизости» в настройках Android.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Объединяется с каждым запросом, отправленным через этого провайдера.</string>
     <string name="settings_custom_provider_advanced_payload_error">Введите допустимый объект JSON.</string>
     <string name="settings_custom_provider_advanced_payload_title">Расширенная полезная нагрузка запроса</string>

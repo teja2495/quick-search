@@ -1005,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">Örnek: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Temel URL</string>
     <string name="custom_provider_models_load_failed">Bu sağlayıcıdan modeller yüklenemedi: %1$s</string>
+    <string name="error_local_network_permission">Bu yerel sunucuya erişmek için Android ayarlarında Quick Search\'e Yakındaki cihazlar iznini verin.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Bu sağlayıcı aracılığıyla gönderilen her isteğe birleştirilir.</string>
     <string name="settings_custom_provider_advanced_payload_error">Geçerli bir JSON nesnesi girin.</string>
     <string name="settings_custom_provider_advanced_payload_title">Gelişmiş İstek Yükü</string>

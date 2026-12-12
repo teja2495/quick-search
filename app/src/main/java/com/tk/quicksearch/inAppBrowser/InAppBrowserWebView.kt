@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
@@ -23,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.unit.Velocity
+import com.tk.quicksearch.shared.localNetwork.LocalNetworkAddresses
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -34,6 +36,7 @@ internal fun createBrowserWebView(
     desktopMode: Boolean,
     onProgress: (Int) -> Unit,
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
+    onLocalNetworkBlocked: (url: String) -> Unit,
 ): WebView =
     WebView(context).apply {
         // AndroidView defaults to WRAP_CONTENT, and a wrap-content WebView reports 100vh as 0, so
@@ -102,6 +105,20 @@ internal fun createBrowserWebView(
                 ) {
                     InAppBrowserAdBlocker.hostOf(url)?.let { pageHost = it }
                     onPageChanged(url, view.canGoBack())
+                }
+
+                override fun onReceivedError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    error: WebResourceError,
+                ) {
+                    // A submitted form can't be replayed as a link, so leave its error on screen.
+                    if (request.isForMainFrame &&
+                        request.method.equals("GET", ignoreCase = true) &&
+                        LocalNetworkAddresses.isBlockedError(error.description)
+                    ) {
+                        onLocalNetworkBlocked(request.url.toString())
+                    }
                 }
 
                 override fun doUpdateVisitedHistory(

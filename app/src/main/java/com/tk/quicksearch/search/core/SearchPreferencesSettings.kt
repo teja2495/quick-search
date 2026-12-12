@@ -347,6 +347,7 @@ internal fun SearchPreferencesDelegate.setLlmApiKey(
 
                 val providerModels =
                     if (hasKey) {
+                        requestLocalNetworkAccess(providerId)
                         fetchAvailableModels(providerId, apiKey.orEmpty()).getOrDefault(emptyList())
                     } else {
                         emptyList()
@@ -413,6 +414,7 @@ internal fun SearchPreferencesDelegate.addCustomLlmProvider(
                 aiSearchHandler.setLlmApiKey(providerId, provider.apiKey)
                 aiSearchHandler.activateIfPreferred(providerId)
 
+                requestLocalNetworkAccess(providerId)
                 val modelsResult = fetchAvailableModels(providerId, provider.apiKey)
                 modelsResult.exceptionOrNull()?.let { error ->
                     showCustomProviderModelsError(error)

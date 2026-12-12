@@ -990,6 +990,7 @@
     <string name="settings_custom_provider_base_url_hint">예: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">기본 URL</string>
     <string name="custom_provider_models_load_failed">이 제공업체의 모델을 불러오지 못했습니다. %1$s</string>
+    <string name="error_local_network_permission">이 로컬 서버에 연결하려면 Android 설정에서 Quick Search에 근처 기기를 허용하세요.</string>
     <string name="settings_custom_provider_advanced_payload_desc">이 제공업체에 보내는 모든 요청에 포함됩니다.</string>
     <string name="settings_custom_provider_advanced_payload_error">유효한 JSON 객체를 입력하세요.</string>
     <string name="settings_custom_provider_advanced_payload_title">고급 요청 페이로드</string>

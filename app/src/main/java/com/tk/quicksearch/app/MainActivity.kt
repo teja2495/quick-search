@@ -422,6 +422,7 @@ open class MainActivity : FragmentActivity() {
             ) {
                 com.tk.quicksearch.reminders.ReminderEditorHost()
                 com.tk.quicksearch.inAppBrowser.InAppBrowserHost()
+                com.tk.quicksearch.shared.localNetwork.LocalNetworkPermissionHost()
                 Box(
                     modifier =
                         Modifier

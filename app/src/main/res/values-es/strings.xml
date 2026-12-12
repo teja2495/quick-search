@@ -1005,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">Ejemplo: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL base</string>
     <string name="custom_provider_models_load_failed">No se pudieron cargar los modelos de este proveedor: %1$s</string>
+    <string name="error_local_network_permission">Permite Dispositivos cercanos para Quick Search en los ajustes de Android para acceder a este servidor local.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Se fusiona en cada solicitud enviada a través de este proveedor.</string>
     <string name="settings_custom_provider_advanced_payload_error">Introduce un objeto JSON válido.</string>
     <string name="settings_custom_provider_advanced_payload_title">Payload de solicitud avanzado</string>

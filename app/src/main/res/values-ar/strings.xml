@@ -1061,6 +1061,7 @@
     <string name="settings_custom_provider_base_url_hint">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">الرابط الأساسي (Base URL)</string>
     <string name="custom_provider_models_load_failed">تعذّر تحميل النماذج من هذا المزوّد: %1$s</string>
+    <string name="error_local_network_permission">اسمح بإذن الأجهزة المجاورة لتطبيق Quick Search من إعدادات Android للوصول إلى هذا الخادم المحلي.</string>
     <string name="settings_custom_provider_advanced_payload_desc">يتم دمجها في كل طلب يتم إرساله عبر هذا الموفر.</string>
     <string name="settings_custom_provider_advanced_payload_error">أدخل كائن JSON صالحًا.</string>
     <string name="settings_custom_provider_advanced_payload_title">حمولة الطلب المتقدمة</string>

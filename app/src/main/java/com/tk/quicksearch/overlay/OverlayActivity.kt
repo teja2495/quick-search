@@ -209,6 +209,7 @@ class OverlayActivity : FragmentActivity() {
             ) {
                 com.tk.quicksearch.reminders.ReminderEditorHost()
                 com.tk.quicksearch.inAppBrowser.InAppBrowserHost()
+                com.tk.quicksearch.shared.localNetwork.LocalNetworkPermissionHost()
                 Box(
                     modifier = Modifier.fillMaxSize().background(Color.Transparent),
                 ) {

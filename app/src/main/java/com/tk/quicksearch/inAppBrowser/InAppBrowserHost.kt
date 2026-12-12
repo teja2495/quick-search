@@ -1,5 +1,6 @@
 package com.tk.quicksearch.inAppBrowser
 
+import android.app.Application
 import android.net.Uri
 import android.view.ContextThemeWrapper
 import android.webkit.CookieManager
@@ -64,6 +65,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.core.intentHelpers.SearchIntents
+import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
 import com.tk.quicksearch.shared.ui.components.AppCheckboxDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppIconButton
@@ -140,6 +143,8 @@ private fun InAppBrowserDrawer(
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { InAppBrowserAdBlocker.ensureLoaded(appContext) }
     }
+    // A local page waits for the user's answer to the local network prompt.
+    var networkReady by remember { mutableStateOf(!LocalNetworkAccess.isNeededFor(appContext, url)) }
     val adAllowedSites by InAppBrowserAdBlocker.allowedSites.collectAsState()
     val pageHost = remember(pageUrl) { InAppBrowserAdBlocker.hostOf(pageUrl) }
     val adsBlocked = pageHost?.let { InAppBrowserAdBlocker.isBlockingOn(it, adAllowedSites) }
@@ -171,6 +176,15 @@ private fun InAppBrowserDrawer(
     ) { dismiss ->
         val context = LocalContext.current
         BackHandler(enabled = canGoBack) { webView?.goBack() }
+        LaunchedEffect(sheetSettled) {
+            if (!sheetSettled || networkReady) return@LaunchedEffect
+            if (LocalNetworkAccess.request(appContext)) {
+                networkReady = true
+            } else {
+                SearchIntents.openInCustomTab(appContext as Application, url)
+                dismiss()
+            }
+        }
         // Feeds a pull down at the top of the page into the sheet's own drag handling.
         val sheetScrollDispatcher = remember { NestedScrollDispatcher() }
         val noOpConnection = remember { object : NestedScrollConnection {} }
@@ -212,7 +226,7 @@ private fun InAppBrowserDrawer(
 
             Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
                 // Until the sheet settles, the empty box holds the page's place.
-                if (sheetSettled) {
+                if (sheetSettled && networkReady) {
                     AndroidView(
                         modifier =
                             Modifier
@@ -241,6 +255,20 @@ private fun InAppBrowserDrawer(
                                     if (newUrl != pageUrl) toolbarScroll.reset()
                                     pageUrl = newUrl
                                     canGoBack = back
+                                },
+                                onLocalNetworkBlocked = { blockedUrl ->
+                                    // With access already granted, reloading would fail the same way.
+                                    if (LocalNetworkAccess.isMissing(appContext)) {
+                                        scope.launch {
+                                            if (LocalNetworkAccess.request(appContext)) {
+                                                webView?.loadUrl(blockedUrl)
+                                            } else {
+                                                SearchIntents.openInCustomTab(appContext as Application, blockedUrl)
+                                                // Keep the drawer when there's an earlier page to return to.
+                                                if (!canGoBack) dismiss()
+                                            }
+                                        }
+                                    }
                                 },
                             ).also { view ->
                                 view.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->

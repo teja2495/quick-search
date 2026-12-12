@@ -1041,6 +1041,7 @@
     <string name="settings_custom_provider_base_url_hint">Example: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">Couldn\'t load models from this provider: %1$s</string>
+    <string name="error_local_network_permission">Allow Nearby devices for Quick Search in Android settings to reach this local server.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Merged into each request sent through this provider.</string>
     <string name="settings_custom_provider_advanced_payload_error">Enter a valid JSON object.</string>
     <string name="settings_custom_provider_advanced_payload_hint" translatable="false">Example: { \"tools\": [{ \"type\": \"openrouter:web_search\" }] }</string>

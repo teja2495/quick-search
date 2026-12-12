@@ -1005,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">எடுத்துக்காட்டு: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">அடிப்படை URL</string>
     <string name="custom_provider_models_load_failed">இந்த வழங்குநரிடமிருந்து மாதிரிகளை ஏற்ற முடியவில்லை: %1$s</string>
+    <string name="error_local_network_permission">இந்த உள்ளூர் சேவையகத்தை அணுக, Android அமைப்புகளில் Quick Search-க்கு அருகிலுள்ள சாதனங்களை அனுமதிக்கவும்.</string>
     <string name="settings_custom_provider_advanced_payload_desc">இந்த வழங்குநர் மூலம் அனுப்பப்படும் ஒவ்வொரு கோரிக்கையிலும் இணைக்கப்பட்டது.</string>
     <string name="settings_custom_provider_advanced_payload_error">சரியான JSON பொருளை உள்ளிடவும்.</string>
     <string name="settings_custom_provider_advanced_payload_title">மேம்பட்ட கோரிக்கை பேலோட்</string>

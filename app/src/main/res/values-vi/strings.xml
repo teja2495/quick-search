@@ -991,6 +991,7 @@
     <string name="settings_custom_provider_base_url_hint">Ví dụ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL cơ sở</string>
     <string name="custom_provider_models_load_failed">Không thể tải mô hình từ nhà cung cấp này: %1$s</string>
+    <string name="error_local_network_permission">Cho phép Thiết bị ở gần cho Quick Search trong cài đặt Android để truy cập máy chủ cục bộ này.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Được hợp nhất vào từng yêu cầu được gửi qua nhà cung cấp này.</string>
     <string name="settings_custom_provider_advanced_payload_error">Nhập một đối tượng JSON hợp lệ.</string>
     <string name="settings_custom_provider_advanced_payload_title">Tải trọng yêu cầu nâng cao</string>

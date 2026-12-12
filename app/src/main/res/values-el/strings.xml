@@ -1005,6 +1005,7 @@
     <string name="settings_custom_provider_base_url_hint">Παράδειγμα: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Βασικό URL</string>
     <string name="custom_provider_models_load_failed">Δεν ήταν δυνατή η φόρτωση μοντέλων από αυτόν τον πάροχο: %1$s</string>
+    <string name="error_local_network_permission">Επιτρέψτε τις Συσκευές σε κοντινή απόσταση για το Quick Search στις ρυθμίσεις Android για πρόσβαση σε αυτόν τον τοπικό διακομιστή.</string>
     <string name="settings_custom_provider_advanced_payload_desc">Συγχωνεύεται σε κάθε αίτημα που αποστέλλεται μέσω αυτού του παρόχου.</string>
     <string name="settings_custom_provider_advanced_payload_error">Εισαγάγετε ένα έγκυρο αντικείμενο JSON.</string>
     <string name="settings_custom_provider_advanced_payload_title">Προηγμένο Ωφέλιμο Φορτίο Αιτήματος</string>

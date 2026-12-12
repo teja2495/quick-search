@@ -1,7 +1,10 @@
 package com.tk.quicksearch.tools.aiSearch
 
 import android.content.Context
+import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
+import java.io.IOException
 
 data class CustomLlmProviderConfig(
     val id: String,
@@ -33,6 +36,15 @@ class CustomOpenAiCompatibleLlmProvider(
             )
         }.orEmpty()
 
+    /** Asks for local network access when this provider's server needs it. False means it's blocked. */
+    suspend fun requestLocalNetworkAccess(context: Context): Boolean {
+        val baseUrl = config?.baseUrl ?: return true
+        return !LocalNetworkAccess.isNeededForServer(context, baseUrl) || LocalNetworkAccess.request(context)
+    }
+
+    private fun localNetworkError(context: Context) =
+        IOException(context.getString(R.string.error_local_network_permission))
+
     override suspend fun fetchAvailableTextModels(
         apiKey: String,
         context: Context,
@@ -40,6 +52,10 @@ class CustomOpenAiCompatibleLlmProvider(
         val providerConfig =
             config
                 ?: return Result.failure(IllegalStateException("Custom provider is no longer available"))
+        // Also runs in background refreshes, so this only reports missing access and never asks.
+        if (LocalNetworkAccess.isNeededForServer(context, providerConfig.baseUrl)) {
+            return Result.failure(localNetworkError(context))
+        }
         return OpenAiClient
             .fetchAvailableTextModels(
                 apiKey = apiKey,
@@ -68,6 +84,7 @@ class CustomOpenAiCompatibleLlmProvider(
         val providerConfig =
             config
                 ?: return Result.failure(IllegalStateException("Custom provider is no longer available"))
+        if (!requestLocalNetworkAccess(context)) return Result.failure(localNetworkError(context))
         val client =
             OpenAiClient(
                 apiKey = apiKey,
