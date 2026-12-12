@@ -130,6 +130,9 @@ internal fun TopMatchesSection(
                             !segmented -> 0.dp
                             index == 0 -> if (showHeader) DesignTokens.SpacingXSmall else 0.dp
                             segment != null && segment.first > 0 -> DesignTokens.SegmentedListGap
+                            // Ends the overlay's results card; paired with overlayAppGridBottomTrim.
+                            reverseOrder && item is TopMatchItem.AppGrid && item == displayedMatches.last() &&
+                                params.appsParams?.isOverlayPresentation == true -> DesignTokens.SpacingSmall
                             else -> DesignTokens.SpacingXSmall
                         }
                     if (topGap > 0.dp) Spacer(modifier = Modifier.height(topGap))

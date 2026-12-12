@@ -23,6 +23,9 @@ private val ContentItemSpacing = DesignTokens.SpacingMedium
  * Lays out the search content in [layoutOrder], with top matches first (or last when
  * [isReversed]) and the deferred search history after the items. When Home widgets are pinned the
  * items go through [HomeWidgetStack], which interleaves the widgets.
+ *
+ * [endsWithOverlayAppGrid] evens out the space around an app grid that ends the overlay's results;
+ * a grid shown as a top match sits closer to the row above it than the Apps section does.
  */
 @Composable
 internal fun ContentLayoutColumn(
@@ -31,6 +34,7 @@ internal fun ContentLayoutColumn(
     showTopMatchesSection: Boolean,
     showHomeWidgets: Boolean,
     isOverlayPresentation: Boolean,
+    endsWithOverlayAppGrid: Boolean,
     isScrollInProgress: () -> Boolean,
     modifier: Modifier,
     topMatches: @Composable () -> Unit,
@@ -80,16 +84,27 @@ internal fun ContentLayoutColumn(
     // The overlay's results card wraps this content, so a section that lays out with no height
     // (several do while their data loads) must not add a gap: the card would visibly grow by it.
     if (isOverlayPresentation) {
-        SpacedNonEmptyColumn(spacing = ContentItemSpacing, modifier = modifier, content = items)
+        SpacedNonEmptyColumn(
+            spacing = ContentItemSpacing,
+            bottomTrim = { shownCount ->
+                if (endsWithOverlayAppGrid) overlayAppGridBottomTrim(isTopMatch = showTopMatchesSection, hasResultsAbove = shownCount > 1) else 0.dp
+            },
+            modifier = modifier,
+            content = items,
+        )
     } else {
         Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(ContentItemSpacing)) { items() }
     }
 }
 
-/** A top-aligned column that puts [spacing] only between children that have height. */
+/**
+ * A top-aligned column that puts [spacing] only between children that have height. [bottomTrim] gets
+ * the number of those children and returns how much of the last one's bottom padding not to count.
+ */
 @Composable
 private fun SpacedNonEmptyColumn(
     spacing: Dp,
+    bottomTrim: (shownCount: Int) -> Dp,
     modifier: Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -98,7 +113,11 @@ private fun SpacedNonEmptyColumn(
         val placeables = measurables.map { it.measure(childConstraints) }
         val spacingPx = spacing.roundToPx()
         val shown = placeables.filter { it.height > 0 }
-        val contentHeight = shown.sumOf { it.height } + spacingPx * (shown.size - 1).coerceAtLeast(0)
+        val contentHeight =
+            (
+                shown.sumOf { it.height } + spacingPx * (shown.size - 1).coerceAtLeast(0) -
+                    bottomTrim(shown.size).roundToPx()
+            ).coerceAtLeast(0)
         val width = constraints.constrainWidth(placeables.maxOfOrNull { it.width } ?: 0)
         layout(width, constraints.constrainHeight(contentHeight)) {
             var y = 0

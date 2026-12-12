@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -742,6 +743,9 @@ internal fun ContentLayout(
                 !hidePinnedAndAppsWhenSearchHistoryExpanded &&
                 !isHomeCalendarExpanded,
         isOverlayPresentation = isOverlayPresentation,
+        endsWithOverlayAppGrid =
+            isOverlayPresentation && isReversed && hasQuery && !isExpanded && LocalSearchCardLayoutEnabled.current &&
+                bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
         isScrollInProgress = isScrollInProgress,
         modifier = contentModifier,
         topMatches = { renderTopMatches() },

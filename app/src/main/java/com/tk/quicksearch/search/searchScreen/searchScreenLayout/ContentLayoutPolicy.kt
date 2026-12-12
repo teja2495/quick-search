@@ -13,6 +13,7 @@ import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.searchScreen.TopMatchItem
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 internal fun homeLayoutOrder(
     baseLayoutOrder: List<ItemPriorityConfig.ItemType>,
@@ -59,24 +60,46 @@ internal fun bottomAnchoredResultsGap(
 ): Dp {
     if (resultCardGap == 0.dp) return 0.dp
     val endsWithAppGrid =
-        if (showTopMatchesSection) {
-            // Reversed top matches place their first match last.
-            topMatches.firstOrNull() is TopMatchItem.AppGrid
-        } else {
-            // The error banner and other-result cards are the only items below the apps section.
-            rendersAppsSection &&
-                state.screenState !is ScreenVisibilityState.Error &&
-                (
-                    state.topMatchesEnabled ||
-                        !OtherSearchItemRegistry.hasVisibleResult(
-                            query = state.query,
-                            pinnedItemOrder = state.pinnedNonAppItemOrder,
-                            screenTimeState = state.screenTimeState,
-                        )
-                )
-        }
+        bottomAnchoredResultsEndWithAppGrid(state, showTopMatchesSection, topMatches, rendersAppsSection)
     return if (endsWithAppGrid) 0.dp else resultCardGap
 }
+
+/** Whether the app grid is the last item of bottom-anchored search results. */
+internal fun bottomAnchoredResultsEndWithAppGrid(
+    state: SearchUiState,
+    showTopMatchesSection: Boolean,
+    topMatches: List<TopMatchItem>,
+    rendersAppsSection: Boolean,
+): Boolean =
+    if (showTopMatchesSection) {
+        // Reversed top matches place their first match last.
+        topMatches.firstOrNull() is TopMatchItem.AppGrid
+    } else {
+        // The error banner and other-result cards are the only items below the apps section.
+        rendersAppsSection &&
+            state.screenState !is ScreenVisibilityState.Error &&
+            (
+                state.topMatchesEnabled ||
+                    !OtherSearchItemRegistry.hasVisibleResult(
+                        query = state.query,
+                        pinnedItemOrder = state.pinnedNonAppItemOrder,
+                        screenTimeState = state.screenTimeState,
+                    )
+            )
+    }
+
+/**
+ * How much to pull up the bottom edge of the overlay's results card when the app grid is the last
+ * item in it, so the grid looks centered between what's above it and the card's edge. The tiles'
+ * bottom padding stacks on the card's inset below the grid; above it there is only the stack spacing
+ * plus the empty space around the icon (about 9dp). A grid alone in the card is already even.
+ */
+internal fun overlayAppGridBottomTrim(isTopMatch: Boolean, hasResultsAbove: Boolean): Dp =
+    when {
+        isTopMatch -> DesignTokens.SpacingMedium
+        hasResultsAbove -> DesignTokens.SpacingSmall
+        else -> 0.dp
+    }
 
 /**
  * Whether Home shows its Search History section (the RECENT_QUERIES layout item). Alias modes
