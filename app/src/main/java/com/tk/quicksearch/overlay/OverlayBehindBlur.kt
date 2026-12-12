@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import java.util.function.Consumer
 
 /** Blur applied to the app behind the overlay, in dp. */
-private const val BEHIND_BLUR_RADIUS_DP = 28
+private const val BEHIND_BLUR_RADIUS_DP = 12
 
 /**
  * Blurs the app behind the overlay's window (Android 12+), so the floating cards don't compete with
