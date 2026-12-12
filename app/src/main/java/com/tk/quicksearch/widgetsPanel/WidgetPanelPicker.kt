@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -320,7 +321,11 @@ internal fun WidgetPickerSheet(
         value = applyStackFit(loaded, stackFit, density)
     }
     val search = remember(apps, query.text) { filterWidgetPickerApps(apps.orEmpty(), query.text) }
-    val filteredApps = search.apps
+    // Quick Search's own widgets lead the list, set apart from other apps by a divider.
+    val (ownApps, otherApps) =
+        remember(search) {
+            search.apps.partition { it.packageName == context.packageName && it.profile == Process.myUserHandle() }
+        }
     var expandedApps by rememberSaveable { mutableStateOf(setOf<String>()) }
     val previewCache = remember { WidgetPickerPreviewCache() }
     DisposableEffect(previewCache) { onDispose { previewCache.clear() } }
@@ -351,10 +356,7 @@ internal fun WidgetPickerSheet(
             // An app's widgets are their own lazy items, so expanding an app with hundreds of
             // widgets only composes (and loads previews for) the rows on screen.
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                if (showQuickNote) {
-                    item(key = "quick_note", contentType = "quick_note") { QuickNotePickerRow(onClick = onAddQuickNote) }
-                }
-                filteredApps.forEachIndexed { appIndex, app ->
+                fun appItems(app: WidgetPickerApp, isFirst: Boolean) {
                     // Apps found by a widget name open on their matches; a tap still collapses them.
                     val isExpanded = (app.key in expandedApps) != (app.key in search.widgetMatchKeys)
                     item(key = "app:${app.key}", contentType = "app") {
@@ -368,7 +370,7 @@ internal fun WidgetPickerSheet(
                             modifier =
                                 Modifier
                                     .animateItem()
-                                    .padding(top = if (appIndex > 0 || showQuickNote) DesignTokens.SpacingMedium else 0.dp),
+                                    .padding(top = if (isFirst) 0.dp else DesignTokens.SpacingMedium),
                         )
                     }
                     if (isExpanded) {
@@ -393,7 +395,31 @@ internal fun WidgetPickerSheet(
                         }
                     }
                 }
-                if (filteredApps.isEmpty() && !showQuickNote) {
+                ownApps.forEachIndexed { index, app -> appItems(app, isFirst = index == 0) }
+                if (showQuickNote) {
+                    item(key = "quick_note", contentType = "quick_note") {
+                        QuickNotePickerRow(
+                            onClick = onAddQuickNote,
+                            modifier =
+                                Modifier
+                                    .animateItem()
+                                    .padding(top = if (ownApps.isEmpty()) 0.dp else DesignTokens.SpacingMedium),
+                        )
+                    }
+                }
+                val hasOwnItems = ownApps.isNotEmpty() || showQuickNote
+                if (hasOwnItems && otherApps.isNotEmpty()) {
+                    item(key = "own_divider", contentType = "divider") {
+                        // The next tile adds its own top gap, so the space above and below matches.
+                        Box(
+                            Modifier.animateItem().fillMaxWidth()
+                                .padding(top = DesignTokens.SpacingXLarge, bottom = DesignTokens.SpacingSmall),
+                            contentAlignment = Alignment.Center,
+                        ) { HorizontalDivider(Modifier.fillMaxWidth(0.65f), color = AppColors.SettingsDivider) }
+                    }
+                }
+                otherApps.forEachIndexed { index, app -> appItems(app, isFirst = index == 0 && !hasOwnItems) }
+                if (search.apps.isEmpty() && !showQuickNote) {
                     item {
                         AppPickerDrawerMessage(
                             text =
