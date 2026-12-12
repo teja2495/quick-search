@@ -98,14 +98,7 @@ internal fun submitSearchBarAction(
                         return true // keep keyboard open
                     }
 
-                    // The app grid is the primary result surface. Done follows its visible
-                    // ordering before considering the cross-section Top Matches fallback.
-                    val firstApp = firstSubmittableGridApp
-                    if (firstApp != null) {
-                        onAppClick(firstApp)
-                        return false
-                    }
-
+                    // Top Matches show above everything else, so Done opens the highlighted match.
                     if (shouldSubmitTopMatch) {
                         openTopMatch(
                                 item = topMatchesForSubmit.getOrNull(selectedTopMatchIndex ?: 0) ?: topMatchesForSubmit.first(),
@@ -113,6 +106,13 @@ internal fun submitSearchBarAction(
                         )?.let { keepKeyboardOpen ->
                             return keepKeyboardOpen
                         }
+                    }
+
+                    // Without settled Top Matches, the app grid is the primary result surface.
+                    val firstApp = firstSubmittableGridApp
+                    if (firstApp != null) {
+                        onAppClick(firstApp)
+                        return false
                     }
 
                     val trimmedQuery = state.query.trim()
