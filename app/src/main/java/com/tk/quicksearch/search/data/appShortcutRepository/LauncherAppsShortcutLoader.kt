@@ -123,7 +123,7 @@ fun loadShortcutsViaLauncherApps(
                 if (pkg !in labelCache) {
                     val label =
                         kotlin.runCatching {
-                            packageManager.getApplicationLabel(activityInfo.applicationInfo)?.toString()
+                            packageManager.getApplicationLabel(activityInfo.applicationInfo).toString()
                         }.getOrNull()
                     if (!label.isNullOrBlank()) {
                         labelCache[pkg] = label

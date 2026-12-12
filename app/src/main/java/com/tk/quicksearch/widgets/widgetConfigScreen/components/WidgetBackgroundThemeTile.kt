@@ -154,7 +154,7 @@ internal fun WidgetBackgroundThemeTile(
             )
             ThemeColorOptionChip(
                 modifier = Modifier.weight(1f),
-                color = if (isCustomSelected) state.backgroundColor?.let(::Color) else null,
+                color = if (isCustomSelected) Color(state.backgroundColor) else null,
                 selected = isCustomSelected,
                 onClick = { showCustomColorDialog = true },
                 label = stringResource(R.string.common_custom),

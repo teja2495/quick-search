@@ -186,7 +186,7 @@ class FileSearchRepository(
                     filesById[id] = cached
                 } else {
                     if (missingIds == null) missingIds = ArrayList(ids.size - i)
-                    missingIds!!.add(id)
+                    missingIds.add(id)
                 }
             }
         }
