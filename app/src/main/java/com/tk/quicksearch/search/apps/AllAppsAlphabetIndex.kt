@@ -80,12 +80,15 @@ internal fun AllAppsAlphabetIndex(
         modifier: Modifier = Modifier,
         /** Shifts the index this far past the container's end edge, into its padding. */
         endOutset: Dp = 0.dp,
+        /** Grid items before the first of [apps], such as folders. */
+        leadingItemCount: Int = 0,
 ) {
     val firstIndexByLetter =
             remember(apps) { firstIndexBySeekLetter(apps.map { it.appName }) }
     val currentFirstIndexByLetter = rememberUpdatedState(firstIndexByLetter)
+    val currentLeadingItemCount by rememberUpdatedState(leadingItemCount)
     val visibleLetter by remember(apps) {
-        derivedStateOf { apps.getOrNull(gridState.firstVisibleItemIndex)?.let { appSeekLetter(it.appName) } }
+        derivedStateOf { apps.getOrNull((gridState.firstVisibleItemIndex - currentLeadingItemCount).coerceAtLeast(0))?.let { appSeekLetter(it.appName) } }
     }
     // The tapped letter stays highlighted even when the list can't scroll that far (the last
     // letters near the end), until the user scrolls the grid by hand.
@@ -111,7 +114,7 @@ internal fun AllAppsAlphabetIndex(
         if (selectedLetter == letter) return
         selectedLetter = letter
         val index = indexForSeekLetter(letter, currentFirstIndexByLetter.value) ?: return
-        coroutineScope.launch { gridState.scrollToItem(index) }
+        coroutineScope.launch { gridState.scrollToItem(currentLeadingItemCount + index) }
     }
 
     val highlightedLetter = selectedLetter ?: visibleLetter

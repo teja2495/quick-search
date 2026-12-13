@@ -6,13 +6,22 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Preferences for Pinned-tab app folders, stored as one JSON array.
+ * Preferences for the Pinned tab's and the All Apps drawer's app folders, each stored as one JSON array.
  */
 class FolderPreferences(
     context: Context,
 ) : BasePreferences(context) {
-    fun getAppFolders(): List<AppFolder> {
-        val stored = prefs.getString(BasePreferences.KEY_APP_FOLDERS, null)
+    fun getAppFolders(): List<AppFolder> = getFolders(BasePreferences.KEY_APP_FOLDERS)
+
+    fun setAppFolders(folders: List<AppFolder>) = setFolders(BasePreferences.KEY_APP_FOLDERS, folders)
+
+    fun getAllAppsFolders(): List<AppFolder> = getFolders(BasePreferences.KEY_ALL_APPS_FOLDERS)
+
+    fun setAllAppsFolders(folders: List<AppFolder>) =
+        setFolders(BasePreferences.KEY_ALL_APPS_FOLDERS, folders)
+
+    private fun getFolders(key: String): List<AppFolder> {
+        val stored = prefs.getString(key, null)
         if (stored.isNullOrBlank()) return emptyList()
         val jsonArray = runCatching { JSONArray(stored) }.getOrNull() ?: return emptyList()
         return buildList {
@@ -39,9 +48,12 @@ class FolderPreferences(
         }.distinctBy { it.id }
     }
 
-    fun setAppFolders(folders: List<AppFolder>) {
+    private fun setFolders(
+        key: String,
+        folders: List<AppFolder>,
+    ) {
         if (folders.isEmpty()) {
-            prefs.edit().remove(BasePreferences.KEY_APP_FOLDERS).apply()
+            prefs.edit().remove(key).apply()
             return
         }
         val jsonArray = JSONArray()
@@ -57,7 +69,7 @@ class FolderPreferences(
                     },
             )
         }
-        prefs.edit().putString(BasePreferences.KEY_APP_FOLDERS, jsonArray.toString()).apply()
+        prefs.edit().putString(key, jsonArray.toString()).apply()
     }
 
     private companion object {

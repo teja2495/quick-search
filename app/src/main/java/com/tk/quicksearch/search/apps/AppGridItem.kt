@@ -150,7 +150,7 @@ internal fun AppGridItem(
                 animateFloatAsState(
                         targetValue =
                                 when {
-                                    showDraggedPresentation && fadeMergeSource -> 0.35f
+                                    showDraggedPresentation && fadeMergeSource -> FullFolderMergeSourceAlpha
                                     showDraggedPresentation -> DraggedPinnedAppAlpha
                                     else -> 1f
                                 },

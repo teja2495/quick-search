@@ -145,7 +145,7 @@ internal fun AppShortcutGridItem(
     val dragAlpha by animateFloatAsState(
             targetValue =
                     when {
-                        showDraggedPresentation && fadeMergeSource -> 0.35f
+                        showDraggedPresentation && fadeMergeSource -> FullFolderMergeSourceAlpha
                         showDraggedPresentation -> DraggedPinnedAppAlpha
                         else -> 1f
                     },

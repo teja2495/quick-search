@@ -270,6 +270,12 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   `displaySmall`, pointing at it, with a level-3 shadow. Letter rows are shorter than 48dp, which a
   dense index needs; dragging along the column covers the gap. Other sorts and search results keep
   `LazyGridVerticalScrollbar`.
+- **All Apps folders.** Material 3 has no launcher folder pattern. The All Apps drawer groups apps the
+  way the Pinned tab does, with the same shared pieces (`FolderMergeState`, `FolderGridItem`,
+  `AppFolderPopup`): hold an app and rest it on another to make a folder. The drawer's folders are its own
+  (`AllAppsFoldersState`) and don't affect Home. They show only under the name sort, before the
+  sorted apps in either direction; other sorts, searching, and selecting apps to uninstall list every app
+  individually. The drawer always opens sorted by name.
 - **Loading.** Every indeterminate wait uses `AppLoadingIndicator`, Material 3 Expressive's
   `LoadingIndicator`, which is still experimental in material3 1.5 (the wrapper holds the opt-in).
   Information cards (AI answers, weather, dictionary, currency, world clock) pair it with shimmering

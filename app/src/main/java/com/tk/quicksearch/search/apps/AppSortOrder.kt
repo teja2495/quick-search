@@ -22,12 +22,6 @@ internal enum class AppSortOption(
     USAGE(R.string.settings_app_sort_usage, defaultAscending = false, requiresUsagePermission = true),
     INSTALLATION_DATE(R.string.settings_app_info_install_date, defaultAscending = false),
     LAST_UPDATE(R.string.settings_app_info_last_update, defaultAscending = false),
-    ;
-
-    companion object {
-        /** Reads a saved [name]; unknown or removed orders give null. */
-        fun fromSavedName(name: String?): AppSortOption? = entries.firstOrNull { it.name == name }
-    }
 }
 
 /** Whether this order reads [AppSortMetadata], which costs a package lookup per app. */

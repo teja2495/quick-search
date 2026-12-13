@@ -414,6 +414,7 @@ abstract class BasePreferences(
         const val KEY_PINNED_NON_APP_ITEM_ORDER = "pinned_non_app_item_order"
         const val KEY_EXCLUDED_OTHER_ITEMS = "excluded_other_items"
         const val KEY_APP_FOLDERS = "app_folders"
+        const val KEY_ALL_APPS_FOLDERS = "all_apps_folders"
 
         // Contact preferences keys
         const val KEY_PINNED_CONTACT_IDS = "pinned_contact_ids"

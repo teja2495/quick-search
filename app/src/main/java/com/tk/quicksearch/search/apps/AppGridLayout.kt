@@ -47,7 +47,9 @@ import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.getAppGridColumns
 import com.tk.quicksearch.search.folders.FolderGridItem
+import com.tk.quicksearch.search.folders.FolderPreviewSlotCount
 import com.tk.quicksearch.search.folders.ResolvedAppFolder
+import com.tk.quicksearch.search.folders.rememberFolderMergeState
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -106,29 +108,19 @@ internal fun AppGrid(
         displayedSourceEntries = entries
         displayedEntries = entries
     }
-    // Item the dragged one is resting on; merging arms once it has stayed still there for the
-    // dwell, so sliding across an item's center doesn't merge.
-    var mergeCandidate by remember { mutableStateOf<MergeCandidate?>(null) }
-    var isMergeArmed by remember { mutableStateOf(false) }
+    val mergeState = rememberFolderMergeState()
     var pendingReorder by remember { mutableStateOf<PendingReorder?>(null) }
     // The dragged item is over [dropTarget], so dropping it hands it over.
     var isOverDropTarget by remember { mutableStateOf(false) }
     val gridCoordinatesHolder = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val view = LocalView.current
-    LaunchedEffect(mergeCandidate) {
-        isMergeArmed = false
-        if (mergeCandidate == null) return@LaunchedEffect
-        delay(FolderMergeDwellMillis)
-        isMergeArmed = true
-        hapticToggle(view)()
-    }
-    val armedMergeTargetKey = mergeCandidate?.key?.takeIf { isMergeArmed }
+    val armedMergeTargetKey = mergeState.armedTargetKey
     val isArmedMergeTargetFolderFull =
             (displayedEntries.firstOrNull { it.key == armedMergeTargetKey } as? AppGridEntry.Folder)
                     ?.folder
                     ?.members
                     ?.size
-                    ?.let { it >= 4 } == true
+                    ?.let { it >= FolderPreviewSlotCount } == true
     var measuredItemHeightPx by remember { mutableStateOf(0f) }
     val maxVisibleColumns = getAppGridColumns(phoneColumnOverride)
     val columns =
@@ -395,7 +387,7 @@ internal fun AppGrid(
                     appsInVisualGridOrder(displayedEntries, columns, oneHandedMode)
                             .indexOfFirst { it.key == entry.key }
             if (index >= 0) {
-                mergeCandidate = null
+                mergeState.clear()
                 pendingReorder = null
                 dragState =
                         PinnedAppDragState(
@@ -430,7 +422,7 @@ internal fun AppGrid(
                     if (isOver) hapticToggle(view)()
                 }
                 if (isOver) {
-                    mergeCandidate = null
+                    mergeState.clear()
                     pendingReorder = null
                     return@handleDrag
                 }
@@ -443,41 +435,16 @@ internal fun AppGrid(
                     onMergeEntries != null && visualEntries[currentIndex] !is AppGridEntry.Folder
             val hitKey =
                     visualEntries.getOrNull(hit.index)?.takeIf { it !is AppGridEntry.Gap }?.key
-            val mergeZoneFraction =
-                    if (hitKey != null && hitKey == mergeCandidate?.key) {
-                        FolderMergeStayZoneFraction
-                    } else {
-                        FolderMergeEnterZoneFraction
-                    }
             if (
                 canMerge &&
                     hitKey != null &&
                     hit.index != currentIndex &&
-                    hit.isInMergeZone(mergeZoneFraction)
+                    mergeState.update(hitKey, hit, Offset(updatedState.offsetX, updatedState.offsetY))
             ) {
                 pendingReorder = null
-                val candidate = mergeCandidate
-                val stillResting =
-                        candidate != null &&
-                                candidate.key == hitKey &&
-                                (
-                                    isMergeArmed ||
-                                        (
-                                            abs(updatedState.offsetX - candidate.anchorX) <= reorderRestSlopPx &&
-                                                abs(updatedState.offsetY - candidate.anchorY) <= reorderRestSlopPx
-                                        )
-                                )
-                if (!stillResting) {
-                    mergeCandidate =
-                            MergeCandidate(
-                                    key = hitKey,
-                                    anchorX = updatedState.offsetX,
-                                    anchorY = updatedState.offsetY,
-                            )
-                }
                 return@handleDrag
             }
-            mergeCandidate = null
+            mergeState.clear()
             when {
                 hit.index == currentIndex -> pendingReorder = null
                 canMerge -> {
@@ -503,14 +470,13 @@ internal fun AppGrid(
             if (!reorderPinnedApps) return@handleEnd
             val state = dragState
             val mergeTarget =
-                    armedMergeTargetKey
+                    mergeState.armedTargetKey
                             ?.takeIf { completed }
                             ?.let { key -> displayedEntries.firstOrNull { it.key == key } }
             val draggedEntry = state?.let { displayedEntries.firstOrNull { it.key == state.key } }
             val pendingIndex = pendingReorder?.index
             val droppedOnTarget = completed && isOverDropTarget
-            mergeCandidate = null
-            isMergeArmed = false
+            mergeState.clear()
             pendingReorder = null
             isOverDropTarget = false
             dropTarget?.onHoverChange(false)

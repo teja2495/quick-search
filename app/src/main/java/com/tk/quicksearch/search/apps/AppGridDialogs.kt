@@ -37,33 +37,21 @@ import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.AppSortControls
 import com.tk.quicksearch.shared.ui.components.SortRowIconButtonSize
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import com.tk.quicksearch.search.apps.swipeGestures.appSwipeGestures
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -81,23 +69,17 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import com.tk.quicksearch.search.apps.notificationDots.AppNotificationBadge
 import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
 import com.tk.quicksearch.search.apps.privateSpace.privateSpaceItems
 import com.tk.quicksearch.search.apps.privateSpace.rememberPrivateSpaceController
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.shared.ui.components.AppButton
@@ -109,10 +91,20 @@ import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.getAppGridColumns
 import com.tk.quicksearch.shared.util.hapticConfirm
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.AbsoluteAlignment
+import com.tk.quicksearch.search.folders.AllAppsFoldersState
+import com.tk.quicksearch.search.folders.AppFolderMember
+import com.tk.quicksearch.search.folders.FolderGridItem
+import com.tk.quicksearch.search.folders.FolderPreviewSlotCount
+import com.tk.quicksearch.search.folders.appFolderMemberKey
+import com.tk.quicksearch.search.folders.folderIdFromGridKey
+import com.tk.quicksearch.search.folders.resolveAppFolders
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun AllAppsDrawer(
@@ -142,16 +134,20 @@ internal fun AllAppsDrawer(
 ) {
     val context = LocalContext.current
     val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
-    var selectedSort by remember(preferences) { mutableStateOf<Pair<AppSortOption, Boolean>?>(null) }
+    // Not saved: the drawer always opens sorted by name.
+    var selectedSort by remember { mutableStateOf(AppSortOption.NAME to AppSortOption.NAME.defaultAscending) }
+    var isLoaded by remember(preferences) { mutableStateOf(false) }
     var showPrivateSpaceApps by remember(preferences) { mutableStateOf(true) }
+    val folderState = remember(preferences) { AllAppsFoldersState(save = preferences::setAllAppsFolders) }
     LaunchedEffect(preferences) {
-        selectedSort = withContext(Dispatchers.IO) {
-            val uiPreferences = preferences.uiPreferences
-            showPrivateSpaceApps = uiPreferences.isAllAppsPrivateSpaceShown()
-            uiPreferences.getAllAppsSortOption() to uiPreferences.isAllAppsSortAscending()
+        withContext(Dispatchers.IO) {
+            folderState.load(preferences.getAllAppsFolders())
+            showPrivateSpaceApps = preferences.uiPreferences.isAllAppsPrivateSpaceShown()
         }
+        isLoaded = true
     }
-    val (selectedSortOption, isSortAscending) = selectedSort ?: return
+    if (!isLoaded) return
+    val (selectedSortOption, isSortAscending) = selectedSort
     val sortOptions = remember(hasUsagePermission) { availableAppSortOptions(hasUsagePermission) }
     val sortOption = selectedSortOption.takeIf { it in sortOptions } ?: AppSortOption.NAME
     val view = LocalView.current
@@ -221,7 +217,42 @@ internal fun AllAppsDrawer(
                 }
             }
         }
+    // Folders belong to the name sort, where they come first in either direction. Other sorts,
+    // searching, and picking apps to uninstall list every app on its own. Reads the order of the
+    // list on screen, so folders come and go together with it while the grid is faded out.
+    val isSortedByName = sortedApps.second.first == AppSortOption.NAME
+    val folders = remember(folderState.folders, apps) { resolveAppFolders(folderState.folders, apps, emptyList(), emptySet()) }
+    val shownFolders = if (isSortedByName && normalizedQuery.isEmpty() && !isSelecting) folders else emptyList()
+    val gridApps =
+        remember(displayedApps, shownFolders) {
+            val memberKeys = shownFolders.flatMapTo(HashSet()) { folder -> folder.members.map { it.memberKey } }
+            if (memberKeys.isEmpty()) displayedApps else displayedApps.filterNot { appFolderMemberKey(it) in memberKeys }
+        }
+    var openFolderId by remember { mutableStateOf<String?>(null) }
     val gridState = rememberLazyGridState()
+    val coroutineScope = rememberCoroutineScope()
+    val dragTargetKeys =
+        remember(gridApps, shownFolders) {
+            gridApps.mapTo(HashSet()) { it.launchCountKey() }.apply { shownFolders.forEach { add(it.folder.gridKey) } }
+        }
+    val folderDrag =
+        rememberAllAppsFolderDragState(gridState, dragTargetKeys) { dragged, targetKey ->
+            val draggedKey = dragged.launchCountKey()
+            val folderId = folderIdFromGridKey(targetKey)
+            if (folderId != null) {
+                folderState.actions.onAddToFolder(folderId, draggedKey, emptyList())
+            } else {
+                // The new folder joins the others at the top; scroll there to show it.
+                val newFolderIndex = shownFolders.size
+                folderState.actions.onCreateFolder(targetKey, draggedKey, emptyList())
+                coroutineScope.launch {
+                    withFrameNanos {}
+                    gridState.animateScrollToItem(newFolderIndex)
+                }
+            }
+        }
+    val mergeTargetKey = folderDrag.merge.armedTargetKey
+    val onOpenFolder: (String) -> Unit = { openFolderId = it }
     // Material fade through: the old order fades out, the list swaps and returns to the top while
     // hidden, then the new order fades and settles in.
     val gridReveal = remember { Animatable(1f) }
@@ -334,15 +365,12 @@ internal fun AllAppsDrawer(
                             optionLabel = { stringResource(it.labelResId) },
                             onOptionSelected = {
                                 hapticConfirm(view)()
-                                preferences.uiPreferences.setAllAppsSortOption(it)
-                                preferences.uiPreferences.setAllAppsSortAscending(it.defaultAscending)
                                 selectedSort = it to it.defaultAscending
                             },
                             isAscending = isSortAscending,
                             onAscendingChange = {
                                 hapticConfirm(view)()
-                                preferences.uiPreferences.setAllAppsSortAscending(it)
-                                selectedSort = selectedSort?.copy(second = it)
+                                selectedSort = selectedSort.copy(second = it)
                             },
                         ) {
                             val searchLabel = stringResource(R.string.common_search)
@@ -422,7 +450,7 @@ internal fun AllAppsDrawer(
         ) {
             LazyVerticalGrid(
                     state = gridState,
-                    columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = 4)),
+                    columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = AllAppsPhoneColumns)),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(
                         bottom = if (!isSelecting) 0.dp else SelectionToolbarAreaHeight,
@@ -431,7 +459,28 @@ internal fun AllAppsDrawer(
                     verticalArrangement = Arrangement.spacedBy(AllAppsDialogRowSpacing),
             ) {
                 items(
-                        items = displayedApps,
+                        items = shownFolders,
+                        key = { folder -> folder.folder.gridKey },
+                ) { folder ->
+                    val isMergeTarget = folder.folder.gridKey == mergeTargetKey
+                    FolderGridItem(
+                            // Lines the tile up with the app tiles, which pad their tap area.
+                            modifier = Modifier.padding(top = DesignTokens.SpacingXSmall),
+                            folder = folder,
+                            onClick = { onOpenFolder(folder.id) },
+                            onDelete = { folderState.actions.onDeleteFolder(folder.id, emptyList()) },
+                            iconPackPackage = iconPackPackage,
+                            showLabel = true,
+                            isOverlayPresentation = false,
+                            appIconSizeStep = appIconSizeStep,
+                            appIconShape = appIconShape,
+                            showWallpaperBackground = false,
+                            isMergeTarget = isMergeTarget,
+                            mergePreviewMember = folderDrag.app?.let { AppFolderMember.App(it) }.takeIf { isMergeTarget },
+                    )
+                }
+                items(
+                        items = gridApps,
                         key = { app -> app.launchCountKey() },
                 ) { app ->
                     // Results slide into place as the query narrows them; sorting keeps its fade.
@@ -457,6 +506,14 @@ internal fun AllAppsDrawer(
                                 selectedForUninstall = if (isSelecting) app.launchCountKey() in currentSelection else null,
                                 uninstallSelectionEnabled = app.launchCountKey() in uninstallableApps && !batchUninstall.isBusy,
                                 shortcuts = shortcutsByPackage[app.packageName].orEmpty(),
+                                drag =
+                                        AllAppsTileDrag(
+                                                onStart = { folderDrag.start(app) },
+                                                onDrag = folderDrag::dragBy,
+                                                onEnd = folderDrag::end,
+                                        ).takeIf { isSortedByName && !isSearching },
+                                isDragged = folderDrag.app?.launchCountKey() == app.launchCountKey(),
+                                isMergeTarget = app.launchCountKey() == mergeTargetKey,
                                 appActions =
                                         AppActions(
                                                 onClick = { onAppClick(app) },
@@ -519,11 +576,22 @@ internal fun AllAppsDrawer(
                     )
                 }
             }
+            AllAppsDraggedTile(
+                    state = folderDrag,
+                    isMergeTargetFull =
+                            (shownFolders.firstOrNull { it.folder.gridKey == mergeTargetKey }?.members?.size ?: 0) >=
+                                    FolderPreviewSlotCount,
+                    appIconSizeStep = appIconSizeStep,
+                    iconPackPackage = iconPackPackage,
+                    appIconShape = appIconShape,
+                    modifier = Modifier.align(AbsoluteAlignment.TopLeft),
+            )
             // Letters only make sense for the alphabetical order; other orders keep the scrollbar.
             if (sortOption == AppSortOption.NAME && normalizedQuery.isEmpty()) {
                 AllAppsAlphabetIndex(
-                        apps = displayedApps,
+                        apps = gridApps,
                         gridState = gridState,
+                        leadingItemCount = shownFolders.size,
                         modifier = Modifier.align(Alignment.CenterEnd),
                         endOutset = DesignTokens.ContentHorizontalPadding - DesignTokens.SpacingXSmall,
                 )
@@ -618,7 +686,39 @@ internal fun AllAppsDrawer(
             }
         }
     }
+    AppFolderPopup(
+            openFolderId = openFolderId,
+            folders = folders,
+            actions = folderState.actions,
+            orderKeys = { emptyList() },
+            onClose = { openFolderId = null },
+            onAppClick = onAppClick,
+            onAppShortcutClick = onAppShortcutClick,
+            onAppInfoClick = onAppInfoClick,
+            onUninstallClick = onUninstallClick,
+            onHideApp = onHideApp,
+            onDisableAppShortcut = onDisableAppShortcut,
+            onPinApp = onPinApp,
+            onUnpinApp = onUnpinApp,
+            onNicknameClick = onNicknameClick,
+            onTriggerClick = onTriggerClick,
+            onOpenInSplitScreen = onOpenInSplitScreen,
+            getAppNickname = getAppNickname,
+            getAppTrigger = getAppTrigger,
+            pinnedPackageNames = pinnedPackageNames,
+            shortcutsByPackage = shortcutsByPackage,
+            shortcutActions = null,
+            phoneColumnOverride = AllAppsPhoneColumns,
+            appIconSizeStep = appIconSizeStep,
+            iconPackPackage = iconPackPackage,
+            appIconShape = appIconShape,
+            // The drawer always shows full-color icons.
+            themedIconsEnabled = false,
+            notificationBadges = notificationBadges,
+    )
 }
+
+private const val AllAppsPhoneColumns = 4
 
 /** Grid scale at the start of the sort fade-through; it grows to full size as it fades in. */
 private const val SortRevealStartScale = 0.96f
@@ -632,154 +732,3 @@ private const val SelectionActionsStartScale = 0.8f
 
 /** Scale the incoming header row grows from as the sort and search rows swap. */
 private const val HeaderSwapStartScale = 0.92f
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-internal fun AllAppsDialogGridItem(
-        app: AppInfo,
-        appIconSizeStep: Int,
-        iconPackPackage: String?,
-        appIconShape: AppIconShape,
-        notificationBadges: NotificationBadges,
-        onClick: () -> Unit,
-        shortcuts: List<StaticShortcut> = emptyList(),
-        // Null for apps without an options menu or swipe gestures (Private Space).
-        appActions: AppActions? = null,
-        appState: AppState? = null,
-        selectedForUninstall: Boolean? = null,
-        uninstallSelectionEnabled: Boolean = false,
-) {
-    val view = LocalView.current
-    val context = LocalContext.current
-    var showOptions by remember { mutableStateOf(false) }
-    val sizeScale = remember(appIconSizeStep) { UiPreferences.appIconSizeScale(appIconSizeStep) }
-    val iconSize = remember(sizeScale) { RegularAppIconSize * sizeScale }
-    val iconSurfaceSize = remember(sizeScale) { AllAppsDialogIconSurfaceSize * sizeScale }
-    val isSelecting = selectedForUninstall != null
-    val isSelected = selectedForUninstall == true
-    val colors = MaterialTheme.colorScheme
-    val tileColor by animateColorAsState(
-        targetValue = if (isSelected) colors.secondaryContainer else colors.secondaryContainer.copy(alpha = 0f),
-        animationSpec = AppMotion.fastSpatial(),
-        label = "uninstallTileColor",
-    )
-    val iconScale by animateFloatAsState(
-        targetValue = if (isSelected) SelectedAppIconScale else 1f,
-        animationSpec = AppMotion.fastSpatial(),
-        label = "uninstallIconScale",
-    )
-    val handleClick = {
-        hapticConfirm(view)()
-        onClick()
-    }
-    val interactionModifier =
-        if (selectedForUninstall != null) {
-            Modifier
-                .heightIn(min = DesignTokens.MinTouchTarget)
-                .clip(AppShapes.large)
-                .background(tileColor)
-                // Apps that can't be uninstalled (system apps) fade out of the selection.
-                .alpha(if (uninstallSelectionEnabled) 1f else AppColors.DisabledContentAlpha)
-                .toggleable(
-                    value = selectedForUninstall,
-                    enabled = uninstallSelectionEnabled,
-                    role = Role.Checkbox,
-                    onValueChange = { handleClick() },
-                )
-        } else {
-            Modifier.combinedClickable(
-                role = Role.Button,
-                onClick = handleClick,
-                onLongClickLabel = stringResource(R.string.desc_show_options),
-                onLongClick =
-                    if (app.isArchived || appActions == null || appState == null) null
-                    else ({ showOptions = true }),
-            )
-        }
-    val iconResult =
-            rememberAppIcon(
-                    packageName = app.packageName,
-                    iconPackPackage = iconPackPackage,
-                    userHandleId = app.userHandleId,
-                    forceCircularMask = appIconShape == AppIconShape.CIRCLE,
-            )
-    Box(
-            modifier =
-                    Modifier
-                            .fillMaxWidth()
-                            .wrapContentHeight(),
-            contentAlignment = Alignment.TopCenter,
-    ) {
-        Column(
-                modifier =
-                        Modifier
-                                .fillMaxWidth()
-                                .then(interactionModifier)
-                                .padding(
-                                        horizontal = DesignTokens.SpacingXSmall,
-                                        vertical = DesignTokens.SpacingXSmall,
-                                ),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
-        ) {
-            Box(
-                    modifier =
-                            Modifier.size(iconSurfaceSize).then(
-                                    if (appActions != null && !isSelecting) Modifier.appSwipeGestures(app) else Modifier,
-                            ),
-                    contentAlignment = Alignment.Center,
-            ) {
-                iconResult.bitmap?.let { icon ->
-                    Image(
-                            bitmap = icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(iconSize).scale(iconScale),
-                    )
-                } ?: Icon(
-                        imageVector = MaterialSymbols.Android,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(iconSize).scale(iconScale),
-                )
-                if (!isSelecting) {
-                    AppNotificationBadge(count = notificationBadges.countFor(app), showCount = notificationBadges.showCount)
-                } else if (uninstallSelectionEnabled) {
-                    UninstallSelectionBadge(selected = isSelected, tileColor = tileColor)
-                }
-            }
-            Text(
-                    text = app.appName,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (isSelected) colors.onSecondaryContainer else colors.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center,
-            )
-        }
-
-        if (isSelecting || appActions == null || appState == null) return@Box
-        AppItemDropdownMenu(
-                expanded = showOptions,
-                onDismiss = { showOptions = false },
-                isPinned = appState.isPinned,
-                showUninstall = appState.showUninstall,
-                hasNickname = appState.hasNickname,
-                hasTrigger = appState.hasTrigger,
-                shortcuts = shortcuts,
-                appInfo = app,
-                iconPackPackage = iconPackPackage,
-                appIconShape = appIconShape,
-                onShortcutClick = appActions.onShortcutClick,
-                onAppInfoClick = appActions.onAppInfoClick,
-                onHideApp = appActions.onHideApp,
-                onDisableShortcut = appActions.onDisableAppShortcut,
-                onPinApp = appActions.onPinApp,
-                onUnpinApp = appActions.onUnpinApp,
-                onUninstallClick = appActions.onUninstallClick,
-                onNicknameClick = appActions.onNicknameClick,
-                onTriggerClick = appActions.onTriggerClick,
-                onAddToHome = appActions.onAddToHome,
-                onOpenInSplitScreen = appActions.onOpenInSplitScreen,
-        )
-    }
-}

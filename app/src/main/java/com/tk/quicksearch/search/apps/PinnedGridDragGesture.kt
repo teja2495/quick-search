@@ -31,6 +31,8 @@ import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 // Holding a pinned tile still this long, from touch down, picks it up: it can then drag, or opens
 // its options menu when released without moving.
 private const val HoldMillis = 300L
+// Holding it still this long, from touch down, opens the menu without waiting for the finger to lift.
+private const val HoldMenuMillis = 1_000L
 
 private enum class PressOutcome {
     RELEASED,
@@ -54,10 +56,11 @@ private suspend fun AwaitPointerEventScope.awaitPressOutcome(down: PointerInputC
 
 /**
  * Gestures for a reorderable pinned grid tile: tap clicks, and holding it still for [HoldMillis]
- * picks it up. Moving it after that drags the tile, while releasing it without moving opens its
- * options menu; moving before then does nothing. [onPinnedDragEnd] receives whether the drag ended with the
+ * picks it up. Moving it after that drags the tile. Releasing it without moving, or holding it still
+ * for [HoldMenuMillis], opens its options menu; moving before the pick-up does nothing. [onPinnedDragEnd] receives whether the drag ended with the
  * finger lifting, rather than being cancelled. [onHoldChange] reports the tile being held, from the
- * hold until the finger lifts, including any drag. Returns [Modifier] when dragging is disabled.
+ * hold until the finger lifts, including any drag. [ignoreConsumedDown] skips presses a parent has
+ * already used, such as a tap that stops a fling. Returns [Modifier] when dragging is disabled.
  */
 @Composable
 internal fun rememberPinnedGridDragModifier(
@@ -69,6 +72,7 @@ internal fun rememberPinnedGridDragModifier(
         onPinnedDrag: ((Float, Float) -> Unit)?,
         onPinnedDragEnd: ((Boolean) -> Unit)?,
         onHoldChange: ((Boolean) -> Unit)? = null,
+        ignoreConsumedDown: Boolean = false,
 ): Modifier {
     val view = LocalView.current
     val editGuard = LocalHomeWidgetEditGuard.current
@@ -95,6 +99,7 @@ internal fun rememberPinnedGridDragModifier(
     }.onGloballyPositioned { coordinatesHolder[0] = it }.pointerInput(key) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
+            if (ignoreConsumedDown && down.isConsumed) return@awaitEachGesture
             down.consume()
             val pressOutcome = withTimeoutOrNull(HoldMillis) { awaitPressOutcome(down) }
             when (pressOutcome) {
@@ -113,18 +118,30 @@ internal fun rememberPinnedGridDragModifier(
             val heldGuard = editGuard
             heldGuard?.onPinnedTileHeldChange(true)
             try {
+                var heldStill = true
                 val drag =
-                        awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
-                                ?: run {
-                                    val released =
-                                            currentEvent.changes.any {
-                                                it.id == down.id && it.changedToUp()
-                                            }
-                                    currentEvent.changes.forEach { it.consume() }
-                                    // Lifted without moving opens the menu; a cancel doesn't.
-                                    if (released) currentShowOptions()
-                                    return@awaitEachGesture
-                                }
+                        withTimeoutOrNull(HoldMenuMillis - HoldMillis) {
+                            awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                                    .also { heldStill = false }
+                        }
+                if (drag == null) {
+                    if (heldStill) {
+                        hapticConfirm(view)()
+                        currentHoldChange?.invoke(false)
+                        currentShowOptions()
+                        // The menu is open: the rest of this press does nothing.
+                        do {
+                            val event = awaitPointerEvent()
+                            event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
+                        return@awaitEachGesture
+                    }
+                    val released = currentEvent.changes.any { it.id == down.id && it.changedToUp() }
+                    currentEvent.changes.forEach { it.consume() }
+                    // Lifted without moving opens the menu; a cancel doesn't.
+                    if (released) currentShowOptions()
+                    return@awaitEachGesture
+                }
                 currentLocalDraggingChange(true)
                 currentPinnedDragStart?.invoke()
                 var completed = false

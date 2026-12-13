@@ -36,7 +36,6 @@ import com.tk.quicksearch.shared.util.getAppGridColumns
 import com.tk.quicksearch.search.folders.AppFolder
 import com.tk.quicksearch.search.folders.AppFolderMember
 import com.tk.quicksearch.search.folders.AppGridFolderActions
-import com.tk.quicksearch.search.folders.FolderContentsPopup
 import com.tk.quicksearch.search.folders.appFolderMemberKey
 import com.tk.quicksearch.search.folders.homeFolders
 import com.tk.quicksearch.search.folders.ResolvedAppFolder
@@ -582,103 +581,36 @@ fun AppGridView(
         }
     }
 
-    val openFolder = openFolderId?.let { id -> pinnedFolders.firstOrNull { it.id == id } }
-    LaunchedEffect(openFolder == null) {
-        // Closed for good once the folder is gone, e.g. after its last item is removed.
-        if (openFolder == null) openFolderId = null
-    }
-    if (openFolder != null && folderActions != null) {
-        FolderContentsPopup(
-                folder = openFolder,
+    if (folderActions != null) {
+        AppFolderPopup(
+                openFolderId = openFolderId,
+                folders = pinnedFolders,
                 actions = folderActions,
-                onDismiss = { openFolderId = null },
-        ) { removeZone, dismiss ->
-            val memberEntries =
-                    remember(openFolder.members) {
-                        openFolder.members.map { member ->
-                            when (member) {
-                                is AppFolderMember.App -> AppGridEntry.App(member.app)
-                                is AppFolderMember.Shortcut -> AppGridEntry.Shortcut(member.shortcut)
-                            }
-                        }
-                    }
-            // Members count as pinned: their menus offer "Unpin", which takes them out of the
-            // folder and the Pinned tab.
-            val memberAppKeys =
-                    remember(openFolder.members) {
-                        openFolder.members.mapNotNullTo(HashSet()) { member ->
-                            (member as? AppFolderMember.App)?.app?.launchCountKey()
-                        }
-                    }
-            val unpinMember: (String) -> Unit = { memberKey ->
-                folderActions.onUnpinFromFolder(openFolder.id, memberKey, pinnedTabOrderKeys())
-            }
-            AppGrid(
-                    entries = memberEntries,
-                    shortcutActions =
-                            pinnedGridShortcutActions?.copy(
-                                    onTogglePin = { shortcut ->
-                                        unpinMember(appFolderMemberKey(shortcut))
-                                    },
-                            ),
-                    isSearching = false,
-                    onAppClick = { app ->
-                        dismiss()
-                        onAppClick(app)
-                    },
-                    onAppShortcutClick = { shortcut ->
-                        dismiss()
-                        onAppShortcutClick(shortcut)
-                    },
-                    onAppInfoClick = onAppInfoClick,
-                    onUninstallClick = onUninstallClick,
-                    onHideApp = onHideAppIncludingFolders,
-                    onDisableAppShortcut = onDisableAppShortcut,
-                    onPinApp = onPinApp,
-                    onUnpinApp = { app -> unpinMember(appFolderMemberKey(app)) },
-                    onReorderPinnedEntries = { entries ->
-                        folderActions.onReorderFolder(
-                                openFolder.id,
-                                entries.mapNotNull { it.folderMemberKey() },
-                        )
-                    },
-                    onNicknameClick = onNicknameClick,
-                    onTriggerClick = onTriggerClick,
-                    onOpenInSplitScreen = onOpenInSplitScreen,
-                    getAppNickname = getAppNickname,
-                    getAppTrigger = getAppTrigger,
-                    pinnedPackageNames = memberAppKeys,
-                    shortcutsByPackage = shortcutsByPackage,
-                    phoneColumnOverride = phoneColumnOverride,
-                    appIconSizeStep = appIconSizeStep,
-                    iconPackPackage = iconPackPackage,
-                    showAppLabels = true,
-                    oneHandedMode = false,
-                    isOverlayPresentation = false,
-                    predictedTarget = null,
-                    suppressTopResultIndicator = true,
-                    appIconShape = appIconShape,
-                    themedIconsEnabled = themedIconsEnabled,
-                    notificationBadges = notificationBadges,
-                    reorderPinnedApps = true,
-                    // Dropping a member on the popup's remove zone takes it out of the folder.
-                    // The popup stays open unless that empties the folder.
-                    dropTarget =
-                            AppGridDropTarget(
-                                    contains = removeZone::contains,
-                                    onActiveChange = { removeZone.isActive = it },
-                                    onHoverChange = { removeZone.isHovered = it },
-                                    onDrop = { entry ->
-                                        entry.folderMemberKey()?.let { memberKey ->
-                                            folderActions.onRemoveFromFolder(
-                                                    openFolder.id,
-                                                    memberKey,
-                                                    pinnedTabOrderKeys(),
-                                            )
-                                        }
-                                    },
-                            ),
-            )
-        }
+                orderKeys = pinnedTabOrderKeys,
+                onClose = { openFolderId = null },
+                onAppClick = onAppClick,
+                onAppShortcutClick = onAppShortcutClick,
+                onAppInfoClick = onAppInfoClick,
+                onUninstallClick = onUninstallClick,
+                onHideApp = onHideAppIncludingFolders,
+                onDisableAppShortcut = onDisableAppShortcut,
+                onPinApp = onPinApp,
+                // Members count as pinned: "Unpin" takes them out of the folder and the Pinned tab.
+                onUnpinApp = onUnpinAppIncludingFolders,
+                onNicknameClick = onNicknameClick,
+                onTriggerClick = onTriggerClick,
+                onOpenInSplitScreen = onOpenInSplitScreen,
+                getAppNickname = getAppNickname,
+                getAppTrigger = getAppTrigger,
+                pinnedPackageNames = effectivePinnedPackageNames,
+                shortcutsByPackage = shortcutsByPackage,
+                shortcutActions = pinnedGridShortcutActions,
+                phoneColumnOverride = phoneColumnOverride,
+                appIconSizeStep = appIconSizeStep,
+                iconPackPackage = iconPackPackage,
+                appIconShape = appIconShape,
+                themedIconsEnabled = themedIconsEnabled,
+                notificationBadges = notificationBadges,
+        )
     }
 }

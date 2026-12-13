@@ -37,6 +37,8 @@ internal const val AppGridPressedScale = 0.94f
 internal const val DraggedPinnedAppScale = 1.08f
 internal const val DraggedPinnedAppAlpha = 0.92f
 internal const val MergeSourcePinnedAppScale = 0.92f
+// Dragged item over a folder whose preview is already full, so the folder shows through.
+internal const val FullFolderMergeSourceAlpha = 0.35f
 // How long a dragged item must rest on another item's center before a drop creates a folder.
 internal const val FolderMergeDwellMillis = 200L
 // While merging is possible, reorders wait for the dragged item to rest this long on another

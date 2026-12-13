@@ -382,6 +382,12 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setAppFolders(folders: List<com.tk.quicksearch.search.folders.AppFolder>) =
             folderPreferences.setAppFolders(folders)
 
+    fun getAllAppsFolders(): List<com.tk.quicksearch.search.folders.AppFolder> =
+            folderPreferences.getAllAppsFolders()
+
+    fun setAllAppsFolders(folders: List<com.tk.quicksearch.search.folders.AppFolder>) =
+            folderPreferences.setAllAppsFolders(folders)
+
     fun getDisabledTopMatchesSections(): Set<SearchSection> =
             uiPreferences.getDisabledTopMatchesSections()
 

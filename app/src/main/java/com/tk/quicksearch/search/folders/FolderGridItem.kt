@@ -79,7 +79,7 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
-private const val FolderPreviewSlotCount = 4
+internal const val FolderPreviewSlotCount = 4
 // Four icons in a 2×2 grid whose corners just fit inside the round backdrop.
 private const val FolderPreviewIconScale = 0.34f
 private const val FolderPreviewGapScale = 0.03f

@@ -54,8 +54,7 @@ class FolderManager(
                 id = UUID.randomUUID().toString(),
                 memberKeys = listOf(targetMember, draggedMember),
             )
-        val folders = userPreferences.getAppFolders().map { it.withoutMembers(folder.memberKeys) }
-        saveFolders(folders + folder)
+        saveFolders(userPreferences.getAppFolders().withNewFolder(folder))
         unpinMember(targetMember)
         unpinMember(draggedMember)
         commitOrder(orderAfterCreatingFolder(orderKeys, targetKey, draggedKey, folder.gridKey))
@@ -70,15 +69,7 @@ class FolderManager(
         val draggedMember = gridKeyToMemberKey(draggedKey) ?: return
         val folders = userPreferences.getAppFolders()
         if (folders.none { it.id == folderId }) return
-        saveFolders(
-            folders.map { folder ->
-                if (folder.id == folderId) {
-                    folder.copy(memberKeys = (folder.memberKeys - draggedMember) + draggedMember)
-                } else {
-                    folder.withoutMembers(listOf(draggedMember))
-                }
-            },
-        )
+        saveFolders(folders.withMemberAdded(folderId, draggedMember))
         unpinMember(draggedMember)
         commitOrder(orderKeys.filterNot { it == draggedKey })
     }
@@ -97,17 +88,10 @@ class FolderManager(
         val folders = userPreferences.getAppFolders()
         val folder = folders.firstOrNull { it.id == folderId } ?: return
         if (memberKey !in folder.memberKeys) return
-        val remainingMembers = folder.memberKeys - memberKey
         val restoredMembers =
             membersRestoredAfterRemoval(folder.memberKeys, memberKey, repin)
         val folderRemoved = restoredMembers != null
-        saveFolders(
-            if (folderRemoved) {
-                folders.filterNot { it.id == folderId }
-            } else {
-                folders.map { if (it.id == folderId) it.copy(memberKeys = remainingMembers) else it }
-            },
-        )
+        saveFolders(folders.withMemberRemoved(folderId, memberKey))
         if (folderRemoved) {
             val restoredGridKeys =
                 restoredMembers.orEmpty().filter(::pinMember).mapNotNull(::memberKeyToGridKey)
@@ -132,7 +116,7 @@ class FolderManager(
     ) {
         val folders = userPreferences.getAppFolders()
         val folder = folders.firstOrNull { it.id == folderId } ?: return
-        saveFolders(folders.filterNot { it.id == folderId })
+        saveFolders(folders.withoutFolder(folderId))
         val restoredGridKeys =
             folder.memberKeys.filter(::pinMember).mapNotNull(::memberKeyToGridKey)
         commitOrder(orderAfterDeletingFolder(orderKeys, folder.gridKey, restoredGridKeys))
@@ -163,7 +147,7 @@ class FolderManager(
     fun deleteWidgetsPanelFolder(folderId: String) {
         val folders = userPreferences.getAppFolders()
         val folder = folders.firstOrNull { it.id == folderId && it.inWidgetsPanel } ?: return
-        saveFolders(folders.filterNot { it.id == folderId })
+        saveFolders(folders.withoutFolder(folderId))
         val restoredGridKeys =
             folder.memberKeys.filter(::pinMember).mapNotNull(::memberKeyToGridKey)
         // Without a saved order, newly pinned items already go last.
@@ -180,20 +164,17 @@ class FolderManager(
         memberKeys: List<String>,
     ) {
         val folders = userPreferences.getAppFolders()
-        val folder = folders.firstOrNull { it.id == folderId } ?: return
-        val reordered = reorderedFolderMembers(folder.memberKeys, memberKeys)
-        if (reordered == folder.memberKeys) return
-        saveFolders(folders.map { if (it.id == folderId) it.copy(memberKeys = reordered) else it })
+        val updated = folders.withMembersReordered(folderId, memberKeys)
+        if (updated != folders) saveFolders(updated)
     }
 
     fun renameFolder(
         folderId: String,
         name: String,
     ) {
-        val trimmedName = name.trim()
         val folders = userPreferences.getAppFolders()
-        if (folders.none { it.id == folderId && it.name != trimmedName }) return
-        saveFolders(folders.map { if (it.id == folderId) it.copy(name = trimmedName) else it })
+        val updated = folders.withFolderRenamed(folderId, name)
+        if (updated != folders) saveFolders(updated)
     }
 
     fun setFolderColor(
@@ -201,8 +182,8 @@ class FolderManager(
         color: Int?,
     ) {
         val folders = userPreferences.getAppFolders()
-        if (folders.none { it.id == folderId && it.color != color }) return
-        saveFolders(folders.map { if (it.id == folderId) it.copy(color = color) else it })
+        val updated = folders.withFolderColor(folderId, color)
+        if (updated != folders) saveFolders(updated)
     }
 
     /**
@@ -326,9 +307,6 @@ class FolderManager(
             distinctOrder.mapNotNull { shortcutsByGridKey[it] },
         )
     }
-
-    private fun AppFolder.withoutMembers(keys: List<String>): AppFolder =
-        if (memberKeys.none { it in keys }) this else copy(memberKeys = memberKeys - keys.toSet())
 
     private data class FolderAvailability(
         val folders: List<AppFolder>,
