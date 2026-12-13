@@ -59,6 +59,8 @@ fun AppearanceSettingsSection(
         onToggleBottomSearchBar: (Boolean) -> Unit,
         compactLayoutEnabled: Boolean,
         onToggleCompactLayout: (Boolean) -> Unit,
+        showSectionTitles: Boolean,
+        onToggleShowSectionTitles: (Boolean) -> Unit,
         unifiedPinnedItemsEnabled: Boolean,
         onToggleUnifiedPinnedItems: (Boolean) -> Unit,
         homePinnedSectionOrder: List<SearchSection>,
@@ -337,12 +339,29 @@ fun AppearanceSettingsSection(
                     }
                     layoutToggles.forEach { (titleRes, descRes, toggle) ->
                         tile(key = titleRes) {
-                            SettingsToggleRow(
-                                    title = stringResource(titleRes),
-                                    subtitle = stringResource(descRes),
-                                    checked = toggle.first,
-                                    onCheckedChange = toggle.second,
-                            )
+                            Column {
+                                SettingsToggleRow(
+                                        title = stringResource(titleRes),
+                                        subtitle = stringResource(descRes),
+                                        checked = toggle.first,
+                                        onCheckedChange = toggle.second,
+                                )
+                                if (titleRes == R.string.settings_compact_layout_title) {
+                                    SettingsRevealVisibility(visible = compactLayoutEnabled) {
+                                        SettingsNestedCheckbox(
+                                                label = stringResource(R.string.settings_show_section_titles),
+                                                checked = showSectionTitles,
+                                                onCheckedChange = onToggleShowSectionTitles,
+                                                modifier =
+                                                        Modifier.padding(
+                                                                start = SegmentedTileToggleHorizontalPadding,
+                                                                end = SegmentedTileToggleHorizontalPadding,
+                                                                bottom = SegmentedTileContentPadding,
+                                                        ),
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

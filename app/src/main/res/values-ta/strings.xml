@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">தேடல் குறிப்புகள், விசைப்பலகையைத் திறத்தல் போன்றவை.</string>
     <string name="settings_calendar_options_card_desc">நிகழ்வுகளைத் திறக்கும் ஆப்ஸ், கடந்த கால நிகழ்வுகள் போன்றவை.</string>
     <string name="settings_compact_layout_desc">முகப்பிலும் தேடலிலும் அட்டைகளை மறைத்து, ஒரே திரையில் கூடுதல் உள்ளடக்கத்தைக் காட்டு</string>
+    <string name="settings_show_section_titles">முகப்பில் பிரிவுத் தலைப்புகளைக் காட்டு</string>
     <string name="settings_cache_cleared_toast">தற்காலிக சேமிப்பு அழிக்கப்பட்டது. பயன்பாட்டு அட்டவணையை மீண்டும் உருவாக்குகிறது…</string>
     <string name="settings_circular_app_icons_desc">பயன்பாட்டு ஐகான்களின் மூலை ஆரத்தை மாற்றவும்</string>
     <string name="settings_circular_app_icons_title">வட்டப் பயன்பாட்டு ஐகான்கள்</string>

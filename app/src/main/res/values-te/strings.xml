@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
+    <string name="settings_show_section_titles">హోమ్‌లో విభాగాల శీర్షికలను చూపించు</string>
     <string name="settings_cache_cleared_toast">కాష్ క్లియర్ చేయబడింది. యాప్ ఇండెక్స్ పునర్నిర్మించబడుతోంది\u2026</string>
     <string name="settings_circular_app_icons_desc">యాప్ ఐకాన్‌ల మూలల వక్రతను మార్చండి</string>
     <string name="settings_circular_app_icons_title">గుండ్రటి యాప్ ఐకాన్‌లు</string>

@@ -324,7 +324,7 @@ fun SearchHistorySection(
                 }
 
                 if (showClearAllHistory) {
-                    ResultSegment(index = segmentCount - 1, count = segmentCount, padCompactOuterEdges = true) {
+                    ResultSegment(index = segmentCount - 1, count = segmentCount) {
                         ClearAllHistoryRow(onClick = { showClearAllConfirmation = true })
                     }
                 }

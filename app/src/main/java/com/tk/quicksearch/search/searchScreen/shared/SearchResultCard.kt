@@ -49,6 +49,12 @@ import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 internal val LocalSearchCardLayoutEnabled = compositionLocalOf { true }
 
 /**
+ * False when Compact Layout is on with Show Section Titles off: Home sections (At a Glance, Pinned,
+ * Search History) drop their titles and always show their content, since nothing is left to expand them.
+ */
+internal val LocalHomeSectionTitlesVisible = compositionLocalOf { true }
+
+/**
  * Vertical spacing between sibling cards in the enclosing list. Flat cards (compact layout) overlap
  * each neighbour by half of it, so their bottom dividers sit exactly between two cards' content.
  */
@@ -342,14 +348,14 @@ private fun Modifier.cardlessContentInset(slotEdges: EdgeDistances, rowBleed: Dp
     }
 
 /**
- * Flat cards have no edges, so each one draws a hairline along its bottom edge (where it meets the
- * next card, or closes the list after the last one), across the full screen width like the row
- * dividers inside sections.
+ * Flat cards have no edges, so each one draws a hairline centered on its bottom edge (where it meets
+ * the next card, or closes the list after the last one), across the full screen width like the row
+ * dividers inside sections. Centered, it takes the same space from the cards on both sides of it.
  */
 private fun Modifier.cardlessSectionDivider(color: Color): Modifier =
     drawWithContent {
         drawContent()
         val stroke = DesignTokens.BorderWidth.toPx()
-        val y = size.height - stroke / 2
+        val y = size.height
         drawLine(color, Offset(0f, y), Offset(size.width, y), strokeWidth = stroke)
     }

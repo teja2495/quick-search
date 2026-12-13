@@ -749,6 +749,7 @@
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
+    <string name="settings_show_section_titles">홈에 섹션 제목 표시</string>
     <string name="settings_cache_cleared_toast">캐시를 지웠습니다. 앱 색인을 다시 만드는 중…</string>
     <string name="settings_circular_app_icons_desc">앱 아이콘 모서리의 둥글기 변경</string>
     <string name="settings_circular_app_icons_title">원형 앱 아이콘</string>

@@ -750,6 +750,7 @@
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
+    <string name="settings_show_section_titles">Hiện tiêu đề các phần trong Trang chủ</string>
     <string name="settings_cache_cleared_toast">Đã xóa bộ nhớ đệm. Đang xây dựng lại chỉ mục ứng dụng…</string>
     <string name="settings_circular_app_icons_desc">Thay đổi bán kính góc của biểu tượng ứng dụng</string>
     <string name="settings_circular_app_icons_title">Biểu tượng ứng dụng hình tròn</string>

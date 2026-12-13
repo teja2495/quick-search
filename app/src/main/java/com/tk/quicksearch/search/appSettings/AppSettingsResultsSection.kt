@@ -280,7 +280,7 @@ internal fun AppSettingResultRow(
         Modifier.fillMaxWidth()
             .heightIn(min = ROW_MIN_HEIGHT.dp)
             .topPredictedRowContainer(isTopPredicted = isPredicted)
-            .padding(vertical = resultRowVerticalPadding(DesignTokens.SpacingLarge))
+            .padding(vertical = resultRowVerticalPadding(if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingMedium))
             .then(rowActionModifier)
 
     Row(

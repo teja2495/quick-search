@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>
+    <string name="settings_show_section_titles">হোমে বিভাগের শিরোনাম দেখান</string>
     <string name="settings_cache_cleared_toast">ক্যাশে সাফ করা হয়েছে। অ্যাপ সূচক পুনর্নির্মাণ করা হচ্ছে…</string>
     <string name="settings_circular_app_icons_desc">অ্যাপ আইকনগুলির কোণার ব্যাসার্ধ পরিবর্তন করুন</string>
     <string name="settings_circular_app_icons_title">সার্কুলার অ্যাপ আইকন</string>

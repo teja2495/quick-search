@@ -28,6 +28,7 @@ enum class AppSettingVisibilityRule {
     AMOLED_THEME,
     ASSISTANT_VOICE_MODE,
     OPEN_KEYBOARD_BUTTON,
+    HOME_SECTION_TITLES,
     OVERLAY_TRANSPARENCY,
 }
 

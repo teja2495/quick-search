@@ -750,6 +750,7 @@
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>
+    <string name="settings_show_section_titles">在主屏幕显示分区标题</string>
     <string name="settings_cache_cleared_toast">缓存已清除。正在重新构建应用索引\u2026</string>
     <string name="settings_circular_app_icons_desc">更改应用图标的圆角半径</string>
     <string name="settings_circular_app_icons_title">圆形应用图标</string>

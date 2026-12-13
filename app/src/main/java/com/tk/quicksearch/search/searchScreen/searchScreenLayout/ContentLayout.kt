@@ -728,7 +728,7 @@ internal fun ContentLayout(
             rendersAppsSection = rendersAppsSection,
         )
     val contentModifier =
-        modifier.padding(bottom = bottomGap).reversedListTopDivider(isReversed, effectiveShowWallpaperBackground)
+        modifier.padding(bottom = bottomGap).reversedListEdgeDividers(isReversed, effectiveShowWallpaperBackground)
 
     ContentLayoutColumn(
         layoutOrder = finalLayoutOrder,

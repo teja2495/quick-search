@@ -762,6 +762,7 @@
     <string name="settings_more_options_search_card_desc">Arama ipuçları, klavyeyi açma vb.</string>
     <string name="settings_calendar_options_card_desc">Etkinlikleri şununla aç, geçmiş etkinlikler vb.</string>
     <string name="settings_compact_layout_desc">Ekrana daha fazla içerik sığması için Ana ekran ve Aramada kartsız düzen</string>
+    <string name="settings_show_section_titles">Ana Ekranda Bölüm Başlıklarını Göster</string>
     <string name="settings_cache_cleared_toast">Önbellek temizlendi. Uygulama dizini yeniden oluşturuluyor\u2026</string>
     <string name="settings_circular_app_icons_desc">Uygulama simgelerinin köşe yarıçapını değiştir</string>
     <string name="settings_circular_app_icons_title">Yuvarlak uygulama simgeleri</string>

@@ -321,6 +321,17 @@ internal fun SettingsDetailLevel1Screen(
                                     ),
                                 )
                             },
+                            showSectionTitles =
+                                com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting
+                                    .valueIn(state.booleanSettings),
+                            onToggleShowSectionTitles = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(
+                                        com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting,
+                                        enabled,
+                                    ),
+                                )
+                            },
                             unifiedPinnedItemsEnabled = state.unifiedPinnedItemsEnabled,
                             onToggleUnifiedPinnedItems = { enabled ->
                                 callbacks.onApplySettingsCommand(

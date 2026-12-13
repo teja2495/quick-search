@@ -90,6 +90,16 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("contacts", "pinned", "grid", "names", "labels"),
         ),
     ),
+    /** Only applies, and only shows, while Compact Layout is on. */
+    HOME_SECTION_TITLES(
+        BooleanSetting(
+            preferenceKey = "compact_layout_section_titles",
+            defaultValue = true,
+            searchId = "app_toggle_compact_layout_section_titles",
+            titleRes = R.string.settings_show_section_titles,
+            keywords = listOf("compact", "layout", "home", "header", "at a glance", "pinned"),
+        ),
+    ),
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>

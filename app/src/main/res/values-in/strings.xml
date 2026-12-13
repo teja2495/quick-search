@@ -761,6 +761,7 @@
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
+    <string name="settings_show_section_titles">Tampilkan Judul Bagian di Beranda</string>
     <string name="settings_cache_cleared_toast">Cache dihapus. Membuat ulang indeks aplikasi…</string>
     <string name="settings_circular_app_icons_desc">Ubah radius sudut ikon aplikasi</string>
     <string name="settings_circular_app_icons_title">Ikon Aplikasi Bulat</string>

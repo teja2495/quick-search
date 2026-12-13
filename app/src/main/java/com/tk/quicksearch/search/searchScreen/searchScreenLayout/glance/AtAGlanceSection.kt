@@ -327,7 +327,7 @@ internal fun AtAGlanceRows(
                         ResultSegment(
                             index = index + leadingSegments,
                             count = rows.size + leadingSegments + trailingSegments,
-                            padCompactOuterEdges = true,
+                            roomyCompactInset = true,
                             cornerIndex = staying.subList(0, index).count { it } + leadingSegments,
                             cornerCount =
                                 stayingCount + (if (staying[index]) 0 else 1) + leadingSegments + trailingSegments,
@@ -504,7 +504,7 @@ internal fun NowPlayingCard(
                     ),
                 showBorder = false,
             ) {
-                ResultSegment(index = 0, count = 1, padCompactOuterEdges = true) {
+                ResultSegment(index = 0, count = 1, roomyCompactInset = true) {
                     NowPlayingRow(glance, onDismiss = { visibility.targetState = false })
                 }
             }
