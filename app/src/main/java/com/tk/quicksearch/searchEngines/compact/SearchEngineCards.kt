@@ -310,6 +310,7 @@ private fun CustomizeSearchEnginesCard(
                     onClick()
                 },
         showWallpaperBackground = showWallpaperBackground,
+        styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
     ) {
         Row(
             modifier =

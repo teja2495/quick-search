@@ -55,6 +55,7 @@ import com.tk.quicksearch.search.contacts.utils.ContactButtonResolver
 import com.tk.quicksearch.search.core.LocalItemCustomizationRemover
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
+import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
@@ -358,6 +359,8 @@ internal fun PinnedContactsGridCard(
     SearchResultCard(
         modifier = modifier.fillMaxWidth(),
         showWallpaperBackground = contactsParams.showWallpaperBackground,
+        // Matches the other pinned sections, whose tiles have no wallpaper outline.
+        styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
     ) {
         PinnedContactsGrid(
             contacts = contactsParams.contacts,

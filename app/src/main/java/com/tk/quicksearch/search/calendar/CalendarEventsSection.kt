@@ -210,7 +210,7 @@ fun CalendarEventsSection(
         fillExpandedHeight = fillExpandedHeight,
         showWallpaperBackground = showWallpaperBackground,
         overlayCardColor = overlayCardColor,
-        segmented = isHomeScreenMode,
+        segmented = true,
     ) { contentModifier, cardState ->
         val displayEvents =
             if (cardState.displayAsExpanded) {

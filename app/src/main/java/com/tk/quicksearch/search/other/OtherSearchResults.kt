@@ -34,6 +34,7 @@ import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.core.ScreenTimeAppUsage
 import com.tk.quicksearch.search.core.ScreenTimeState
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
+import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
@@ -102,6 +103,7 @@ internal fun ScreenTimeResultCard(
         SearchResultCard(
             modifier = Modifier.fillMaxWidth(),
             showWallpaperBackground = showWallpaperBackground,
+            styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
         ) {
             when (state) {
                 is ScreenTimeState.PermissionRequired ->

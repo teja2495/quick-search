@@ -54,6 +54,7 @@ import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
 import com.tk.quicksearch.search.searchScreen.shared.EdgeDistances
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
+import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.search.searchScreen.shared.leftOr
 import com.tk.quicksearch.search.searchScreen.shared.rightOr
 import com.tk.quicksearch.search.searchScreen.shared.trackEdgeDistances
@@ -295,6 +296,7 @@ internal fun HomeCollapsibleSection(
                     .fillMaxWidth()
                     .heightIn(min = DesignTokens.ListItemMinHeight),
                 showWallpaperBackground = showWallpaperBackground,
+                styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
             ) {
                 Box(
                     modifier = Modifier
@@ -365,6 +367,7 @@ internal fun HomePinnedSection(
                         .fillMaxWidth()
                         .heightIn(min = DesignTokens.ListItemMinHeight),
                     showWallpaperBackground = effectiveShowWallpaperBackground,
+                    styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
                 ) {
                     Box(
                         modifier = Modifier
