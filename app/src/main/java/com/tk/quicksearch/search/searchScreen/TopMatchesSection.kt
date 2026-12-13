@@ -157,20 +157,21 @@ internal fun TopMatchesSection(
                             } else {
                                 0.dp
                             }
-                        Box(modifier = Modifier.fillMaxWidth().padding(top = gridTopPadding)) {
+                        // Flat cards end in their own divider, the app grid doesn't. Close it off before
+                        // the next match or, when not bottom-aligned, before the regular results, with
+                        // the same gap below the icons as above them.
+                        val gridDivider =
+                            if (!cardLayoutEnabled && (item != displayedMatches.last() || !reverseOrder)) {
+                                Modifier.compactBottomDivider(showWallpaperBackground)
+                                    .padding(bottom = (DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall) / 2)
+                            } else {
+                                Modifier
+                            }
+                        Box(modifier = Modifier.fillMaxWidth().then(gridDivider).padding(top = gridTopPadding)) {
                             TopMatchAppGrid(
                                 apps = item.apps,
                                 params = params.appsParams,
                                 isPredicted = isTopPredicted,
-                            )
-                        }
-                        // Flat cards end in their own divider, the app grid doesn't. Close it off before
-                        // the next match or, when not bottom-aligned, before the regular results, at the
-                        // same distance as the results stack spacing.
-                        if (!cardLayoutEnabled && (item != displayedMatches.last() || !reverseOrder)) {
-                            TopMatchesBoundaryDivider(
-                                showWallpaperBackground,
-                                Modifier.padding(top = DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall),
                             )
                         }
                     } else if (item is TopMatchItem.Other) {
@@ -270,9 +271,9 @@ private fun topMatchSegmentPositions(matches: List<TopMatchItem>): List<Pair<Int
 
 /** Full-width divider between Top Matches and the regular results (card layout off). */
 @Composable
-private fun TopMatchesBoundaryDivider(showWallpaperBackground: Boolean, modifier: Modifier = Modifier) {
+private fun TopMatchesBoundaryDivider(showWallpaperBackground: Boolean) {
     HorizontalDivider(
-        modifier = Modifier.compactEdgeToEdge().then(modifier),
+        modifier = Modifier.compactEdgeToEdge(),
         color = SearchResultCardDefaults.dividerColor(showWallpaperBackground),
     )
 }

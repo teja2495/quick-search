@@ -212,8 +212,13 @@ internal fun AppGridItem(
                         shape = AppShapes.large,
                     )
                     .padding(
-                        top = TopResultIndicatorTopPadding,
-                        bottom = TopResultIndicatorBottomPadding,
+                        top = if (appState.isFlatResult) FlatResultTileTopPadding else TopResultIndicatorTopPadding,
+                        bottom =
+                                when {
+                                    !appState.isFlatResult -> TopResultIndicatorBottomPadding
+                                    appState.showAppLabel -> FlatResultTileBottomPadding
+                                    else -> FlatResultTileTopPadding
+                                },
                         start = if (showTopResultIndicator) TopResultIndicatorHorizontalPadding else 0.dp,
                         end = if (showTopResultIndicator) TopResultIndicatorHorizontalPadding else 0.dp,
                     ),

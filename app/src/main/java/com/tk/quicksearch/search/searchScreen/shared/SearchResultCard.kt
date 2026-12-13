@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.searchScreen.shared
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.layout.LayoutCoordinates
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
@@ -256,18 +258,37 @@ fun SearchResultCard(
     val rowBleed = DesignTokens.SpacingSmall
     Column(
         modifier =
-            Modifier.trackEdgeDistances(slotEdges)
+            Modifier.trackEdgeDistances(slotEdges, LocalBottomAnchoredList.current)
                 .cardlessBleed(slotEdges, rowBleed, cardlessVerticalBleed)
-                .cardlessSectionDivider(cardlessDividerColor)
+                .cardlessSectionDivider(cardlessDividerColor, slotEdges)
                 .then(modifier)
                 .cardlessContentInset(slotEdges, rowBleed),
         content = content,
     )
 }
 
+/**
+ * The bottom-anchored flat list the enclosing items belong to. Items draw a divider below themselves
+ * except the one at the list's bottom edge, since the search bar right under it already ends the list.
+ * Null in top-down lists, where the last divider closes the list.
+ */
+internal class BottomAnchoredList {
+    var coordinates: LayoutCoordinates? = null
+
+    /** Whether [item] reaches the bottom of this list, give or take rounding. */
+    fun endsWith(item: LayoutCoordinates): Boolean {
+        val list = coordinates?.takeIf { it.isAttached } ?: return false
+        return list.localPositionOf(item, Offset(0f, item.size.height.toFloat())).y >= list.size.height - 2f
+    }
+}
+
+internal val LocalBottomAnchoredList = compositionLocalOf<BottomAnchoredList?> { null }
+
 /** Root-space distances from a node's left and right edges to the edges of the window. */
 @Stable
 internal class EdgeDistances {
+    /** True for the last item of a [BottomAnchoredList], which draws no divider below itself. */
+    var endsList by mutableStateOf(false)
     var left by mutableFloatStateOf(Float.NaN)
     var right by mutableFloatStateOf(Float.NaN)
 }
@@ -277,8 +298,9 @@ internal fun EdgeDistances.leftOr(fallback: Int): Int = if (left.isNaN()) fallba
 
 internal fun EdgeDistances.rightOr(fallback: Int): Int = if (right.isNaN()) fallback else right.roundToInt().coerceAtLeast(0)
 
-internal fun Modifier.trackEdgeDistances(distances: EdgeDistances): Modifier =
+internal fun Modifier.trackEdgeDistances(distances: EdgeDistances, list: BottomAnchoredList? = null): Modifier =
     onGloballyPositioned { coordinates ->
+        distances.endsList = list?.endsWith(coordinates) == true
         val left = coordinates.positionInRoot().x
         distances.left = left
         distances.right = coordinates.findRootCoordinates().size.width - left - coordinates.size.width
@@ -352,9 +374,10 @@ private fun Modifier.cardlessContentInset(slotEdges: EdgeDistances, rowBleed: Dp
  * the next card, or closes the list after the last one), across the full screen width like the row
  * dividers inside sections. Centered, it takes the same space from the cards on both sides of it.
  */
-private fun Modifier.cardlessSectionDivider(color: Color): Modifier =
+private fun Modifier.cardlessSectionDivider(color: Color, slotEdges: EdgeDistances): Modifier =
     drawWithContent {
         drawContent()
+        if (slotEdges.endsList) return@drawWithContent
         val stroke = DesignTokens.BorderWidth.toPx()
         val y = size.height
         drawLine(color, Offset(0f, y), Offset(size.width, y), strokeWidth = stroke)

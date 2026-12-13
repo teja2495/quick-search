@@ -26,6 +26,10 @@ internal val OverlayAppIconSurfaceSize = 52.dp
 internal val OverlayAppIconSize = 36.dp
 internal val TopResultIndicatorTopPadding = 0.dp
 internal val TopResultIndicatorBottomPadding = DesignTokens.SpacingSmall
+// Flat search results: the icon's own empty space is a little taller than the label's descent, so the
+// bottom gets slightly more and the tile looks centered between its dividers.
+internal val FlatResultTileTopPadding = DesignTokens.SpacingXSmall / 2
+internal val FlatResultTileBottomPadding = DesignTokens.SpacingXSmall
 internal val TopResultIndicatorHorizontalPadding = DesignTokens.SpacingSmall
 internal const val TopResultIndicatorBackgroundAlpha = 0.12f
 internal const val LightWallpaperAppIconShadowAmbientAlpha = 0.28f
@@ -191,4 +195,6 @@ internal data class AppState(
         val showAppLabel: Boolean,
         val isOverlayPresentation: Boolean,
         val showFullAppName: Boolean = false,
+        /** A search result in Compact Layout, which sits between two dividers. */
+        val isFlatResult: Boolean = false,
 )

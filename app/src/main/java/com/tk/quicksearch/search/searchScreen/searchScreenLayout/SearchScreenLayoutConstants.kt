@@ -2,10 +2,13 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -16,6 +19,14 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 /** Custom shape that rounds only the top corners */
 val TopRoundedShape =
     AppShapes.stacked(top = DesignTokens.CornerLarge, bottom = DesignTokens.CornerNone)
+
+/**
+ * Clip of the scrolling results. Flat results (Compact Layout) reach the edges, where rounded corners
+ * would cut the ends off a divider at the very top, such as in the overlay's results card.
+ */
+@Composable
+internal fun resultsViewportShape(): Shape =
+    if (LocalSearchCardLayoutEnabled.current) TopRoundedShape else RectangleShape
 
 /**
  * Viewport of an expanded section (More tapped) in card layout: inset by [edgeBleed] to the card

@@ -500,7 +500,7 @@ internal fun SearchContentArea(
                             .extendAboveImeSlide(isImeSliding)
                             .edgeBleed(edgeBleed).fillMaxWidth()
                             .then(heightModifier)
-                            .clip(LocalInsetCardBackdrop.current.resultsClipShape(TopRoundedShape, edgeBleed))
+                            .clip(LocalInsetCardBackdrop.current.resultsClipShape(resultsViewportShape(), edgeBleed))
                             .then(
                                 if (roundExpandedViewport) {
                                     Modifier.clip(ExpandedResultsViewportShape(edgeBleed, LocalInsetCardBackdrop.current?.topTarget == null, com.tk.quicksearch.search.searchScreen.shared.resultCardOuterCorner()))

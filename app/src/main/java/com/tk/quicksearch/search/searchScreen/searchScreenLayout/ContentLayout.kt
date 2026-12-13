@@ -1,5 +1,8 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
+import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
+import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -727,29 +730,33 @@ internal fun ContentLayout(
             topMatches = displayedTopMatches,
             rendersAppsSection = rendersAppsSection,
         )
+    val bottomAnchoredList = remember { BottomAnchoredList() }
     val contentModifier =
-        modifier.padding(bottom = bottomGap).reversedListEdgeDividers(isReversed, effectiveShowWallpaperBackground)
+        modifier.padding(bottom = bottomGap)
+            .reversedListEdgeDividers(isReversed, effectiveShowWallpaperBackground, bottomAnchoredList)
 
-    ContentLayoutColumn(
-        layoutOrder = finalLayoutOrder,
-        isReversed = isReversed,
-        showTopMatchesSection = showTopMatches,
-        showHomeWidgets =
-            !hasQuery &&
-                !hideResults &&
-                !isSectionAliasMode &&
-                !isExpanded &&
-                !hideOtherContent &&
-                !hidePinnedAndAppsWhenSearchHistoryExpanded &&
-                !isHomeCalendarExpanded,
-        isOverlayPresentation = isOverlayPresentation,
-        endsWithOverlayAppGrid =
-            isOverlayPresentation && isReversed && hasQuery && !isExpanded && LocalSearchCardLayoutEnabled.current &&
-                bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
-        isScrollInProgress = isScrollInProgress,
-        modifier = contentModifier,
-        topMatches = { renderTopMatches() },
-        deferredSearchHistory = { renderDeferredSearchHistory() },
-        item = { itemType -> renderLayoutItem(itemType) },
-    )
+    CompositionLocalProvider(LocalBottomAnchoredList provides bottomAnchoredList.takeIf { isReversed }) {
+        ContentLayoutColumn(
+            layoutOrder = finalLayoutOrder,
+            isReversed = isReversed,
+            showTopMatchesSection = showTopMatches,
+            showHomeWidgets =
+                !hasQuery &&
+                    !hideResults &&
+                    !isSectionAliasMode &&
+                    !isExpanded &&
+                    !hideOtherContent &&
+                    !hidePinnedAndAppsWhenSearchHistoryExpanded &&
+                    !isHomeCalendarExpanded,
+            isOverlayPresentation = isOverlayPresentation,
+            endsWithOverlayAppGrid =
+                isOverlayPresentation && isReversed && hasQuery && !isExpanded && LocalSearchCardLayoutEnabled.current &&
+                    bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
+            isScrollInProgress = isScrollInProgress,
+            modifier = contentModifier,
+            topMatches = { renderTopMatches() },
+            deferredSearchHistory = { renderDeferredSearchHistory() },
+            item = { itemType -> renderLayoutItem(itemType) },
+        )
+    }
 }

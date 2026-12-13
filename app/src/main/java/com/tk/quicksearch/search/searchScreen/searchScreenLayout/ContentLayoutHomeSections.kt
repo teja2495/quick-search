@@ -32,9 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.ClipOp
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onPlaced
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -50,6 +49,8 @@ import com.tk.quicksearch.shared.ui.theme.homeTextColor
 import com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
+import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
+import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
 import com.tk.quicksearch.search.searchScreen.shared.EdgeDistances
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
@@ -84,8 +85,9 @@ internal fun Modifier.compactBottomDivider(showWallpaperBackground: Boolean): Mo
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val below = LocalCardlessStackSpacing.current / 2
     val edges = remember { EdgeDistances() }
-    return trackEdgeDistances(edges).drawWithContent {
+    return trackEdgeDistances(edges, LocalBottomAnchoredList.current).drawWithContent {
         drawContent()
+        if (edges.endsList) return@drawWithContent
         val left = edges.leftOr(0).toFloat()
         val right = edges.rightOr(0).toFloat()
         val stroke = DesignTokens.BorderWidth.toPx()
@@ -97,33 +99,28 @@ internal fun Modifier.compactBottomDivider(showWallpaperBackground: Boolean): Mo
 /**
  * Edge dividers of a bottom-anchored ([isReversed]) flat list. Pads this node down by half the stack
  * spacing and draws a full-width divider above its content, so the topmost item is closed off like
- * the last one in a top-down list. Every item draws a divider below itself, so the bottom item's is
- * masked out: the search bar right under it already ends the list.
+ * the last one in a top-down list. Records this node as [list], so the bottom item skips its divider.
  */
 @Composable
-internal fun Modifier.reversedListEdgeDividers(isReversed: Boolean, showWallpaperBackground: Boolean): Modifier {
+internal fun Modifier.reversedListEdgeDividers(
+    isReversed: Boolean,
+    showWallpaperBackground: Boolean,
+    list: BottomAnchoredList,
+): Modifier {
     if (!isReversed || LocalSearchCardLayoutEnabled.current) return this
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val above = LocalCardlessStackSpacing.current / 2
     val edges = remember { EdgeDistances() }
     return trackEdgeDistances(edges)
+        .onPlaced { list.coordinates = it }
         .drawWithContent {
+            drawContent()
             val left = edges.leftOr(0).toFloat()
             val right = edges.rightOr(0).toFloat()
             val stroke = DesignTokens.BorderWidth.toPx()
-            // Item dividers center half the stack spacing below the item; the extra pixel covers rounding.
-            val bottomDividerY = size.height + above.toPx()
-            clipRect(
-                left = -left,
-                top = bottomDividerY - stroke / 2 - 1f,
-                right = size.width + right,
-                bottom = bottomDividerY + stroke / 2 + 1f,
-                clipOp = ClipOp.Difference,
-            ) {
-                this@drawWithContent.drawContent()
-            }
-            drawLine(dividerColor, Offset(-left, 0f), Offset(size.width + right, 0f), strokeWidth = stroke)
-        }.padding(top = above)
+            // Kept inside this node, whose top can sit right at the scrolling viewport's clip.
+            drawLine(dividerColor, Offset(-left, stroke / 2), Offset(size.width + right, stroke / 2), strokeWidth = stroke)
+        }.padding(top = above + DesignTokens.BorderWidth / 2)
 }
 
 /**
