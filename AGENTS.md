@@ -48,7 +48,7 @@ The relative-time and schedule-parsing helpers are ported copies shared by Quick
 - Plain searchable boolean settings use `search/appSettings/BooleanSetting.kt`. For other preferences, use the relevant class in `search/data/preferences/` and expose it through `UserAppPreferences`.
 - Startup-critical reads go through `search/data/userAppPreferences/StartupPreferencesFacade.kt`. No one-off blocking reads in startup paths or composables. Add new typed snapshot fields to `StartupPreferences` and decode them once in `StartupPreferenceDecoder.kt`.
 - Search history: `search/searchHistory/SearchHistoryPreferences.kt`.
-- Searchable settings catalog: `search/appSettings/AppSettingsRepository.kt`. New user-facing settings must be wired here as well as in the Settings UI.
+- Searchable settings catalog: `search/appSettings/AppSettingsRepository.kt`. New user-facing settings must be wired here as well as in the Settings UI. If a setting has a checkbox, slider, or other control below it in Settings, its app-setting search result must show the same control below it, under the same conditions (`search/appSettings/AppSettingInlineControls.kt`, rendered by `AppSettingsResultsSection.kt`).
 
 ### UI
 

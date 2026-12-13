@@ -97,7 +97,7 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             defaultValue = true,
             searchId = "app_toggle_compact_layout_section_titles",
             titleRes = R.string.settings_show_section_titles,
-            keywords = listOf("compact", "layout", "home", "header", "at a glance", "pinned"),
+            keywords = listOf("header", "at a glance", "pinned"),
         ),
     ),
 }

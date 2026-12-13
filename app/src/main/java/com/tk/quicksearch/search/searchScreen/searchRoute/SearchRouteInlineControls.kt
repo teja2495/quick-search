@@ -110,6 +110,12 @@ internal fun appSettingInlineControls(
         onShowAllAppsButtonChange = { enabled ->
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
         },
+        homeSectionTitles = uiState.isBooleanSettingEnabled(BooleanSettings.HOME_SECTION_TITLES.setting),
+        onHomeSectionTitlesChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.HOME_SECTION_TITLES.setting, enabled),
+            )
+        },
         compactPinnedContactLabels =
             uiState.isBooleanSettingEnabled(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting),
         onCompactPinnedContactLabelsChange = { enabled ->
