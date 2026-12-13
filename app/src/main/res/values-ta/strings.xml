@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Search உங்கள் இயல்புநிலை துவக்கியாக இருக்கும் போது கிடைக்காது</string>
     <string name="settings_overlay_mode_title">மேலடுக்கு முறை</string>
     <string name="settings_overlay_transparency_title">மேலடுக்கு வெளிப்படைத்தன்மை</string>
+    <string name="settings_overlay_transparency_no_blur">உங்கள் சாதனம் மேலடுக்கிற்குப் பின்னணி மங்கல் விளைவை அனுமதிக்கவில்லை</string>
     <string name="settings_overlay_source_add_custom">தனிப்பயன் படத்தைச் சேர்க்கவும்</string>
     <string name="settings_overlay_source_custom_save_failed">அந்தப் படத்தைப் பயன்படுத்த முடியவில்லை.</string>
     <string name="settings_overlay_source_edit_custom">தனிப்பயன் படத்தைத் திருத்தவும்</string>

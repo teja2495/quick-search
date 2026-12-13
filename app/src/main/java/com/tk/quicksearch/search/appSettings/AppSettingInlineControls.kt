@@ -25,6 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.overlay.overlayBlurUnsupportedNote
+import com.tk.quicksearch.overlay.overlayTransparencySteps
+import com.tk.quicksearch.overlay.rememberMaxOverlayTransparency
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
@@ -39,7 +42,6 @@ import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.settings.appearanceSettings.AccentColorChoices
 import com.tk.quicksearch.settings.appearanceSettings.AppIconCornerSlider
 import com.tk.quicksearch.settings.appearanceSettings.FONT_SIZE_STEPS
-import com.tk.quicksearch.settings.appearanceSettings.OverlayTransparencySteps
 import com.tk.quicksearch.settings.appearanceSettings.SteppedTransparency
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineCompactRowChoices
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleChoices
@@ -127,21 +129,32 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
     when {
         setting.toggleKey == AppSettingsToggleKey.FONT_SIZE ->
             FontSizeInlineSlider(controls.fontScaleMultiplier, controls.onFontScaleMultiplierChange)
-        setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
+        setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY -> {
+            val maxTransparency = rememberMaxOverlayTransparency()
+            val steps = overlayTransparencySteps(maxTransparency)
+            overlayBlurUnsupportedNote(maxTransparency)?.let { note ->
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             SteppedTransparency(
                 transparency = controls.overlayTransparency,
-                steps = OverlayTransparencySteps,
+                steps = steps,
                 onTransparencyChange = controls.onOverlayTransparencyChange,
+                maxTransparency = maxTransparency,
             ) { value, valueText, onValueChange, onValueChangeFinished ->
                 InlineSliderRow(
                     value = value,
                     onValueChange = onValueChange,
-                    valueRange = 0f..1f,
-                    steps = OverlayTransparencySteps,
+                    valueRange = 0f..maxTransparency,
+                    steps = steps,
                     label = valueText,
                     onValueChangeFinished = onValueChangeFinished,
                 )
             }
+        }
         setting.toggleKey == AppSettingsToggleKey.APP_ICON_SIZE ->
             IconSizeInlineSlider(controls.appIconSizeStep, controls.onAppIconSizeStepChange)
         setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR -> HomeTextColorInlineChips(controls)

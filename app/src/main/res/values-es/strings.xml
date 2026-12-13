@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">No disponible mientras Quick Search sea tu lanzador predeterminado</string>
     <string name="settings_overlay_mode_title">Modo superpuesto</string>
     <string name="settings_overlay_transparency_title">Transparencia de la superposición</string>
+    <string name="settings_overlay_transparency_no_blur">Tu dispositivo no permite el efecto de desenfoque del fondo en la superposición</string>
     <string name="settings_overlay_source_add_custom">Añadir imagen personalizada</string>
     <string name="settings_overlay_source_custom_save_failed">No se pudo utilizar esa imagen.</string>
     <string name="settings_overlay_source_edit_custom">Editar imagen personalizada</string>

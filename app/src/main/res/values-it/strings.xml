@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Non disponibile quando Quick Search è il tuo launcher predefinito</string>
     <string name="settings_overlay_mode_title">Modalità sovrapposizione</string>
     <string name="settings_overlay_transparency_title">Trasparenza sovrapposizione</string>
+    <string name="settings_overlay_transparency_no_blur">Il tuo dispositivo non consente l\'effetto di sfocatura dello sfondo per la sovrapposizione</string>
     <string name="settings_overlay_source_add_custom">Aggiungi immagine personalizzata</string>
     <string name="settings_overlay_source_custom_save_failed">Impossibile utilizzare questa immagine.</string>
     <string name="settings_overlay_source_edit_custom">Modifica immagine personalizzata</string>

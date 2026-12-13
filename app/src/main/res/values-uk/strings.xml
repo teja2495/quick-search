@@ -873,6 +873,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Недоступно, поки Quick Search є головним екраном за замовчуванням</string>
     <string name="settings_overlay_mode_title">Режим накладання</string>
     <string name="settings_overlay_transparency_title">Прозорість накладання</string>
+    <string name="settings_overlay_transparency_no_blur">Ваш пристрій не дозволяє ефект розмиття фону для накладання</string>
     <string name="settings_overlay_source_add_custom">Додати власне зображення</string>
     <string name="settings_overlay_source_custom_save_failed">Неможливо використати це зображення.</string>
     <string name="settings_overlay_source_edit_custom">Редагувати власне зображення</string>

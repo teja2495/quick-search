@@ -848,6 +848,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Search가 기본 런처인 동안에는 사용할 수 없습니다.</string>
     <string name="settings_overlay_mode_title">오버레이 모드</string>
     <string name="settings_overlay_transparency_title">오버레이 투명도</string>
+    <string name="settings_overlay_transparency_no_blur">기기에서 오버레이의 배경 흐림 효과를 허용하지 않습니다</string>
     <string name="settings_overlay_source_add_custom">맞춤 이미지 추가</string>
     <string name="settings_overlay_source_custom_save_failed">이 이미지를 사용할 수 없습니다.</string>
     <string name="settings_overlay_source_edit_custom">맞춤 이미지 편집</string>

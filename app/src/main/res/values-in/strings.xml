@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Tidak tersedia saat Quick Search menjadi peluncur default Anda</string>
     <string name="settings_overlay_mode_title">Mode Overlay</string>
     <string name="settings_overlay_transparency_title">Transparansi Overlay</string>
+    <string name="settings_overlay_transparency_no_blur">Perangkat Anda tidak mengizinkan efek buram latar belakang untuk overlay</string>
     <string name="settings_overlay_source_add_custom">Tambah gambar kustom</string>
     <string name="settings_overlay_source_custom_save_failed">Tidak dapat menggunakan gambar tersebut.</string>
     <string name="settings_overlay_source_edit_custom">Edit gambar kustom</string>

@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import com.tk.quicksearch.overlay.rememberMaxOverlayTransparency
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchUiState
 
@@ -94,7 +95,8 @@ internal fun rememberOverlaySurfaceTones(
             deviceThemeEnabled = state.deviceThemeEnabled,
         )
     // AMOLED stays solid black.
-    val opacity = if (amoled) 1f else 1f - state.overlayTransparency
+    val maxTransparency = rememberMaxOverlayTransparency()
+    val opacity = if (amoled) 1f else 1f - state.overlayTransparency.coerceAtMost(maxTransparency)
     return remember(scheme, state.appTheme, state.deviceThemeEnabled, state.overlayThemeIntensity, amoled, isDarkMode, opacity) {
         when {
             amoled ->

@@ -546,6 +546,7 @@ internal fun SliderSetting(
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
     labelSpacing: Dp = 0.dp,
+    description: String? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(labelSpacing)) {
         Text(
@@ -553,6 +554,13 @@ internal fun SliderSetting(
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
         )
+        description?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         // No spacing: the value is centered in the gap between the slider end and the card edge.
         SliderWithValue(
             valueLabel = {
@@ -577,7 +585,7 @@ internal fun SliderSetting(
     }
 }
 
-/** A titled 0–100% transparency slider that snaps to its [steps] and saves when the drag ends. */
+/** A titled transparency slider, 0 to [maxTransparency], that snaps to its [steps] and saves when the drag ends. */
 @Composable
 internal fun TransparencySliderSetting(
     label: String,
@@ -585,27 +593,34 @@ internal fun TransparencySliderSetting(
     steps: Int,
     onTransparencyChange: (Float) -> Unit,
     labelSpacing: Dp = 0.dp,
+    maxTransparency: Float = 1f,
+    description: String? = null,
 ) {
-    SteppedTransparency(transparency, steps, onTransparencyChange) { value, valueText, onValueChange, onValueChangeFinished ->
+    SteppedTransparency(transparency, steps, onTransparencyChange, maxTransparency) { value, valueText, onValueChange, onValueChangeFinished ->
         SliderSetting(
             label = label,
             value = value,
-            valueRange = 0f..1f,
+            valueRange = 0f..maxTransparency,
             steps = steps,
             valueText = valueText,
             onValueChange = onValueChange,
             onValueChangeFinished = onValueChangeFinished,
             labelSpacing = labelSpacing,
+            description = description,
         )
     }
 }
 
-/** The snapping, haptics and % text behind a 0–1 transparency [slider]; saves when the drag ends. */
+/**
+ * The snapping, haptics and % text behind a transparency [slider] running from 0 to
+ * [maxTransparency]; saves when the drag ends, and only if the value moved.
+ */
 @Composable
 internal fun SteppedTransparency(
     transparency: Float,
     steps: Int,
     onTransparencyChange: (Float) -> Unit,
+    maxTransparency: Float = 1f,
     slider: @Composable (
         value: Float,
         valueText: String,
@@ -614,18 +629,19 @@ internal fun SteppedTransparency(
     ) -> Unit,
 ) {
     val view = LocalView.current
-    var value by remember(transparency) { mutableFloatStateOf(transparency) }
+    val shownTransparency = transparency.coerceAtMost(maxTransparency)
+    var value by remember(shownTransparency) { mutableFloatStateOf(shownTransparency) }
     slider(
         value,
         "${(value * 100).roundToInt()}%",
         { raw ->
-            val snapped = (raw * (steps + 1)).roundToInt() / (steps + 1).toFloat()
+            val snapped = (raw / maxTransparency * (steps + 1)).roundToInt() * maxTransparency / (steps + 1)
             if (snapped != value) {
                 hapticToggle(view)()
                 value = snapped
             }
         },
-        { onTransparencyChange(value) },
+        { if (value != shownTransparency) onTransparencyChange(value) },
     )
 }
 

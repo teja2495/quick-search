@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Search మీ డిఫాల్ట్ లాంచర్‌గా ఉన్నప్పుడు అందుబాటులో ఉండదు</string>
     <string name="settings_overlay_mode_title">ఓవర్‌లే మోడ్</string>
     <string name="settings_overlay_transparency_title">ఓవర్‌లే పారదర్శకత</string>
+    <string name="settings_overlay_transparency_no_blur">మీ పరికరం ఓవర్‌లే కోసం నేపథ్య బ్లర్ ఎఫెక్ట్‌ను అనుమతించదు</string>
     <string name="settings_overlay_source_add_custom">కస్టమ్ చిత్రాన్ని జోడించండి</string>
     <string name="settings_overlay_source_custom_save_failed">ఆ చిత్రాన్ని ఉపయోగించడం సాధ్యపడలేదు.</string>
     <string name="settings_overlay_source_edit_custom">కస్టమ్ చిత్రాన్ని సవరించండి</string>

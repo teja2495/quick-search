@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Nicht verfügbar, solange Quick Search dein Standard-Launcher ist</string>
     <string name="settings_overlay_mode_title">Overlay-Modus</string>
     <string name="settings_overlay_transparency_title">Overlay-Transparenz</string>
+    <string name="settings_overlay_transparency_no_blur">Dein Gerät lässt keine Hintergrundunschärfe für das Overlay zu</string>
     <string name="settings_overlay_source_add_custom">Benutzerdefiniertes Bild hinzufügen</string>
     <string name="settings_overlay_source_custom_save_failed">Dieses Bild konnte nicht verwendet werden.</string>
     <string name="settings_overlay_source_edit_custom">Benutzerdefiniertes Bild bearbeiten</string>

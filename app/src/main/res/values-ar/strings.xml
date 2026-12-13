@@ -909,6 +909,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">غير متاح عندما يكون Quick Search هو مشغل الشاشة الرئيسية الافتراضي</string>
     <string name="settings_overlay_mode_title">وضع التراكب</string>
     <string name="settings_overlay_transparency_title">شفافية التراكب</string>
+    <string name="settings_overlay_transparency_no_blur">لا يسمح جهازك بتأثير تمويه الخلفية للتراكب</string>
     <string name="settings_overlay_source_add_custom">إضافة صورة مخصصة</string>
     <string name="settings_overlay_source_custom_save_failed">تعذر استخدام هذه الصورة.</string>
     <string name="settings_overlay_source_edit_custom">تعديل الصورة المخصصة</string>

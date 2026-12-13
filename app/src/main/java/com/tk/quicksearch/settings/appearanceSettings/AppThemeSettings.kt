@@ -49,6 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.LauncherAppIcon
+import com.tk.quicksearch.overlay.overlayBlurUnsupportedNote
+import com.tk.quicksearch.overlay.overlayTransparencySteps
+import com.tk.quicksearch.overlay.rememberMaxOverlayTransparency
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.app.MainActivity
 import com.tk.quicksearch.search.core.AppThemeMode
@@ -69,9 +72,6 @@ import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.isAmoledSurfaceTheme
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlin.math.roundToInt
-
-/** 5% stops between 0% and 100%. */
-internal const val OverlayTransparencySteps = 19
 
 @Composable
 fun AppThemeCard(
@@ -342,11 +342,14 @@ fun AppThemeCard(
         }
         AnimatedSegmentedTiles(firstIndex = index) {
             tile(visible = showOverlayTransparency, key = "overlay_transparency") {
+                val maxTransparency = rememberMaxOverlayTransparency()
                 SegmentedTileContent {
                     TransparencySliderSetting(
                             label = stringResource(R.string.settings_overlay_transparency_title),
                             transparency = overlayTransparency,
-                            steps = OverlayTransparencySteps,
+                            steps = overlayTransparencySteps(maxTransparency),
+                            maxTransparency = maxTransparency,
+                            description = overlayBlurUnsupportedNote(maxTransparency),
                             onTransparencyChange = onOverlayTransparencyChange,
                             labelSpacing = DesignTokens.SpacingSmall,
                     )

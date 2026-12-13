@@ -234,7 +234,8 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   Every overlay surface (results card and rows, search bar, compact engine card, bottom strips, Open
   Keyboard row, pinned glance bubble) is see-through by the same amount, Appearance > Theme > Overlay
   Transparency (5% by default, shown only in overlay mode); AMOLED stays opaque black and hides the
-  slider. `OverlaySurfaceTones` owns the fills: `cardFill` for cards, `rowFill` for surfaces on a card,
+  slider. Where Android can't blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped
+  at 50%, in the overlay and on the sliders, without changing the saved value. `OverlaySurfaceTones` owns the fills: `cardFill` for cards, `rowFill` for surfaces on a card,
   and `fill(tone)` for anything else straight on the backdrop. `rowFill` is the lightest tint that turns
   the card tone into the row tone, because a see-through row tone would stack with the card into a
   nearly solid fill. `card` and `row` are opaque, for contrast checks only: don't paint them.

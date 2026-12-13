@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc_launcher_blocked">Non disponible lorsque Quick Search est votre lanceur par défaut</string>
     <string name="settings_overlay_mode_title">Mode superposition</string>
     <string name="settings_overlay_transparency_title">Transparence de la superposition</string>
+    <string name="settings_overlay_transparency_no_blur">Votre appareil n\'autorise pas l\'effet de flou d\'arrière-plan pour la superposition</string>
     <string name="settings_overlay_source_add_custom">Ajouter une image personnalisée</string>
     <string name="settings_overlay_source_custom_save_failed">Impossible d\'utiliser cette image.</string>
     <string name="settings_overlay_source_edit_custom">Modifier l\'image personnalisée</string>
