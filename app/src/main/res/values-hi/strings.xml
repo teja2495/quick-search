@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">सर्च बार अन्य ऐप्स के ऊपर ओवरले के रूप में खुलता है</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">जब Quick Search आपका डिफ़ॉल्ट लॉन्चर हो, तब उपलब्ध नहीं</string>
     <string name="settings_overlay_mode_title">ओवरले मोड</string>
+    <string name="settings_overlay_transparency_title">ओवरले पारदर्शिता</string>
     <string name="settings_overlay_source_add_custom">कस्टम छवि जोड़ें</string>
     <string name="settings_overlay_source_custom_save_failed">उस छवि का उपयोग नहीं हो सका।</string>
     <string name="settings_overlay_source_edit_custom">कस्टम छवि संपादित करें</string>

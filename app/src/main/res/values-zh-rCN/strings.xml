@@ -848,6 +848,7 @@
     <string name="settings_overlay_mode_desc">搜索栏以悬浮窗形式显示在其他应用之上</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">当 Quick Search 作为您的默认启动器时此项不可用</string>
     <string name="settings_overlay_mode_title">悬浮窗模式</string>
+    <string name="settings_overlay_transparency_title">悬浮窗透明度</string>
     <string name="settings_overlay_source_add_custom">添加自定义图片</string>
     <string name="settings_overlay_source_custom_save_failed">无法使用该图片。</string>
     <string name="settings_overlay_source_edit_custom">编辑自定义图片</string>

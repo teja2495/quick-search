@@ -884,6 +884,7 @@
     <string name="settings_overlay_mode_desc">Поисковая строка открывается как оверлей поверх других приложений</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Недоступно, пока Quick Search выбран основным лаунчером</string>
     <string name="settings_overlay_mode_title">Режим оверлея</string>
+    <string name="settings_overlay_transparency_title">Прозрачность оверлея</string>
     <string name="settings_overlay_source_add_custom">Добавить свое изображение</string>
     <string name="settings_overlay_source_custom_save_failed">Не удалось использовать это изображение.</string>
     <string name="settings_overlay_source_edit_custom">Изменить свое изображение</string>

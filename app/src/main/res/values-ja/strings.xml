@@ -861,6 +861,7 @@
     <string name="settings_overlay_mode_desc">検索バーを他のアプリの上にオーバーレイとして開く</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Searchがデフォルトのランチャーに設定されている間は利用できません</string>
     <string name="settings_overlay_mode_title">オーバーレイモード</string>
+    <string name="settings_overlay_transparency_title">オーバーレイの透明度</string>
     <string name="settings_overlay_source_add_custom">カスタム画像を追加</string>
     <string name="settings_overlay_source_custom_save_failed">その画像を使用できません。</string>
     <string name="settings_overlay_source_edit_custom">カスタム画像を編集</string>

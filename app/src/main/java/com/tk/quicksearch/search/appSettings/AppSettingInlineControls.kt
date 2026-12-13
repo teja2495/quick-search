@@ -39,6 +39,8 @@ import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.settings.appearanceSettings.AccentColorChoices
 import com.tk.quicksearch.settings.appearanceSettings.AppIconCornerSlider
 import com.tk.quicksearch.settings.appearanceSettings.FONT_SIZE_STEPS
+import com.tk.quicksearch.settings.appearanceSettings.OverlayTransparencySteps
+import com.tk.quicksearch.settings.appearanceSettings.SteppedTransparency
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineCompactRowChoices
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleChoices
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
@@ -60,6 +62,8 @@ internal const val ALL_APPS_SETTING_ID = "app_settings_all_apps"
 data class AppSettingInlineControls(
     val fontScaleMultiplier: Float = UiPreferences.DEFAULT_FONT_SCALE_MULTIPLIER,
     val onFontScaleMultiplierChange: (Float) -> Unit = {},
+    val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
+    val onOverlayTransparencyChange: (Float) -> Unit = {},
     val appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val onAppIconSizeStepChange: (Int) -> Unit = {},
     val homeTextColorOverride: HomeTextColor? = null,
@@ -108,6 +112,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             toggleKey == AppSettingsToggleKey.APP_ICON_SIZE ||
             toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR ||
             toggleKey == AppSettingsToggleKey.ACCENT_COLOR ||
+            toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ||
             toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_COMPACT_MODE ||
             id == THEME_MODE_SETTING_ID ||
             id == TOP_MATCHES_COUNT_SETTING_ID ||
@@ -122,6 +127,21 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
     when {
         setting.toggleKey == AppSettingsToggleKey.FONT_SIZE ->
             FontSizeInlineSlider(controls.fontScaleMultiplier, controls.onFontScaleMultiplierChange)
+        setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
+            SteppedTransparency(
+                transparency = controls.overlayTransparency,
+                steps = OverlayTransparencySteps,
+                onTransparencyChange = controls.onOverlayTransparencyChange,
+            ) { value, valueText, onValueChange, onValueChangeFinished ->
+                InlineSliderRow(
+                    value = value,
+                    onValueChange = onValueChange,
+                    valueRange = 0f..1f,
+                    steps = OverlayTransparencySteps,
+                    label = valueText,
+                    onValueChangeFinished = onValueChangeFinished,
+                )
+            }
         setting.toggleKey == AppSettingsToggleKey.APP_ICON_SIZE ->
             IconSizeInlineSlider(controls.appIconSizeStep, controls.onAppIconSizeStepChange)
         setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR -> HomeTextColorInlineChips(controls)

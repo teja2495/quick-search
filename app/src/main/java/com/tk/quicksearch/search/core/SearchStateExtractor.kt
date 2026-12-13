@@ -200,6 +200,7 @@ internal object SearchStateExtractor {
             homeTextColorOverride = s.homeTextColorOverride,
             searchBarStyle = s.searchBarStyle,
             resultCardStyle = s.resultCardStyle,
+            overlayTransparency = s.overlayTransparency,
             showAppLabels = s.showAppLabels,
             phoneAppGridColumns = s.phoneAppGridColumns,
             appIconSizeStep = s.appIconSizeStep,

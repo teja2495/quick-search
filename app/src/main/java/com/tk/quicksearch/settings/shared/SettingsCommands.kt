@@ -16,6 +16,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.core.setBooleanSetting
+import com.tk.quicksearch.search.core.setOverlayTransparency
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 
 sealed interface SettingsCommand {
@@ -74,6 +75,8 @@ sealed interface SettingsCommand {
     data class WallpaperBlurRadius(val radius: Float) : SettingsCommand
 
     data class OverlayThemeIntensity(val intensity: Float) : SettingsCommand
+
+    data class OverlayTransparency(val transparency: Float) : SettingsCommand
 
     data class AppThemeSetting(val theme: AppTheme) : SettingsCommand
 
@@ -184,7 +187,8 @@ internal fun SearchViewModel.applySettingsCommand(command: SettingsCommand) {
                 AppSettingsToggleKey.FONT_SIZE,
                 AppSettingsToggleKey.APP_ICON_SIZE,
                 AppSettingsToggleKey.HOME_TEXT_COLOR,
-                AppSettingsToggleKey.ACCENT_COLOR -> Unit
+                AppSettingsToggleKey.ACCENT_COLOR,
+                AppSettingsToggleKey.OVERLAY_TRANSPARENCY -> Unit
                 AppSettingsToggleKey.SEARCH_APPS,
                 AppSettingsToggleKey.SEARCH_APP_SHORTCUTS,
                 AppSettingsToggleKey.SEARCH_CONTACTS,
@@ -222,6 +226,7 @@ internal fun SearchViewModel.applySettingsCommand(command: SettingsCommand) {
         is SettingsCommand.WallpaperBackgroundAlpha -> setWallpaperBackgroundAlpha(command.alpha)
         is SettingsCommand.WallpaperBlurRadius -> setWallpaperBlurRadius(command.radius)
         is SettingsCommand.OverlayThemeIntensity -> setOverlayThemeIntensity(command.intensity)
+        is SettingsCommand.OverlayTransparency -> setOverlayTransparency(command.transparency)
         is SettingsCommand.AppThemeSetting -> setAppTheme(command.theme)
         is SettingsCommand.AppThemeModeSetting -> setAppThemeMode(command.mode)
         is SettingsCommand.BackgroundSourceSetting -> setBackgroundSource(command.source)
@@ -298,7 +303,8 @@ internal fun SearchUiState.isAppSettingToggleEnabled(toggleKey: AppSettingsToggl
         AppSettingsToggleKey.FONT_SIZE,
         AppSettingsToggleKey.APP_ICON_SIZE,
         AppSettingsToggleKey.HOME_TEXT_COLOR,
-        AppSettingsToggleKey.ACCENT_COLOR -> false
+        AppSettingsToggleKey.ACCENT_COLOR,
+        AppSettingsToggleKey.OVERLAY_TRANSPARENCY -> false
         AppSettingsToggleKey.SEARCH_APPS,
         AppSettingsToggleKey.SEARCH_APP_SHORTCUTS,
         AppSettingsToggleKey.SEARCH_CONTACTS,

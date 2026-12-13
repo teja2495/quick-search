@@ -405,6 +405,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_APP_THEME = "app_theme"
         const val KEY_APP_THEME_MODE = "app_theme_mode"
         const val KEY_OVERLAY_THEME_INTENSITY = "overlay_theme_intensity"
+        const val KEY_OVERLAY_TRANSPARENCY = "overlay_transparency"
         const val KEY_FONT_SCALE_MULTIPLIER = "font_scale_multiplier"
         const val KEY_USE_SYSTEM_FONT = "use_system_font"
         const val KEY_HOME_TEXT_COLOR_OVERRIDE = "home_text_color_override"
@@ -554,6 +555,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val DEFAULT_WALLPAPER_BLUR_RADIUS_LIGHT = 0f
         const val DEFAULT_APP_THEME = "MONOCHROME"
         const val DEFAULT_OVERLAY_THEME_INTENSITY = 0.5f
+        const val DEFAULT_OVERLAY_TRANSPARENCY = 0.05f
         const val DEFAULT_FONT_SCALE_MULTIPLIER = 1f
         const val OVERLAY_THEME_INTENSITY_STEP = 0.1f
         const val OVERLAY_THEME_INTENSITY_DELTA_STEPS = 2

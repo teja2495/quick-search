@@ -24,9 +24,12 @@ internal fun SearchBarStyle.borderColor(accent: Color): Color =
     borderColorArgb?.let { Color(it) }
         ?: accent.copy(alpha = DesignTokens.SearchFieldAccentOutlineAlpha)
 
+/** The user's own fill color, or null for the theme's. */
+internal fun SearchBarStyle.customBackgroundColor(): Color? = backgroundColorArgb?.let { Color(it) }
+
 /** Fill color with the custom color and transparency applied over [themeBackground]. */
 internal fun SearchBarStyle.backgroundColor(themeBackground: Color): Color {
-    val base = backgroundColorArgb?.let { Color(it) } ?: themeBackground
+    val base = customBackgroundColor() ?: themeBackground
     return base.copy(alpha = base.alpha * (1f - backgroundTransparency.coerceIn(0f, 1f)))
 }
 

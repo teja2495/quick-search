@@ -521,8 +521,14 @@ object AppColors {
      * chrome takes the cards' transparency; insetCardBackground then applies the cards' frosted scrim.
      */
     @Composable
-    fun getSearchEngineSectionBackground(showWallpaperBackground: Boolean): Color =
-        LocalOverlayResultCardColor.current ?: getResultCardContainerColor(showWallpaperBackground)
+    fun getSearchEngineSectionBackground(showWallpaperBackground: Boolean): Color {
+        // Overlay chrome on a card takes the rows' fill; straight on the dimmed app it needs its own.
+        val overlayTones = LocalOverlaySurfaceTones.current
+        if (overlayTones != null) {
+            return if (LocalOnOverlayCard.current) overlayTones.rowFill else overlayTones.fill(overlayTones.row)
+        }
+        return LocalOverlayResultCardColor.current ?: getResultCardContainerColor(showWallpaperBackground)
+    }
 
     /**
      * Background color for settings cards and the management search bar.

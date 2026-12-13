@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">A barra de pesquisa se abre como uma sobreposição sobre outros apps</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Indisponível enquanto o Quick Search for seu launcher padrão</string>
     <string name="settings_overlay_mode_title">Modo sobreposição</string>
+    <string name="settings_overlay_transparency_title">Transparência da sobreposição</string>
     <string name="settings_overlay_source_add_custom">Adicionar imagem personalizada</string>
     <string name="settings_overlay_source_custom_save_failed">Não foi possível usar essa imagem.</string>
     <string name="settings_overlay_source_edit_custom">Editar imagem personalizada</string>

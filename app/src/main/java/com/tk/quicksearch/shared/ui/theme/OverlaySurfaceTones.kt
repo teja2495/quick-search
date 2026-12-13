@@ -20,15 +20,48 @@ import com.tk.quicksearch.search.core.SearchUiState
 internal data class OverlaySurfaceTones(
     val card: Color,
     val row: Color,
-    /**
-     * What the cards actually paint: [card] made slightly see-through so the dimmed app behind shows
-     * a little. [card] itself stays opaque for contrast checks and the rows derived from it.
-     */
-    val cardFill: Color = card.copy(alpha = OVERLAY_CARD_FILL_ALPHA),
-)
+    /** The user's Overlay Transparency as opacity. [card] and [row] stay opaque, for contrast checks. */
+    val opacity: Float,
+) {
+    /** What the floating cards paint. */
+    val cardFill: Color = fill(card)
 
-/** The overlay cards' opacity: a slight see-through over the dimmed app behind. AMOLED stays opaque. */
-internal const val OVERLAY_CARD_FILL_ALPHA = 0.9f
+    /**
+     * What surfaces on a card paint: the lightest tint that turns [card] into [row]. A see-through
+     * row tone would stack with the card's own fill and end up nearly solid.
+     */
+    val rowFill: Color = if (opacity >= 1f) row else tintOver(card, row)
+
+    /** [tone] at the overlay's opacity, for a surface that sits straight on the dimmed app behind. */
+    fun fill(tone: Color): Color = tone.copy(alpha = tone.alpha * opacity)
+}
+
+/** The least opaque color that gives [target] when drawn over an opaque [base]. */
+internal fun tintOver(base: Color, target: Color): Color {
+    fun neededAlpha(from: Float, to: Float): Float =
+        when {
+            to > from -> (to - from) / (1f - from)
+            to < from -> (from - to) / from
+            else -> 0f
+        }
+    val alpha =
+        maxOf(
+            neededAlpha(base.red, target.red),
+            neededAlpha(base.green, target.green),
+            neededAlpha(base.blue, target.blue),
+        )
+    if (alpha <= 0f) return Color.Transparent
+    fun channel(from: Float, to: Float): Float = (from + (to - from) / alpha).coerceIn(0f, 1f)
+    return Color(
+        red = channel(base.red, target.red),
+        green = channel(base.green, target.green),
+        blue = channel(base.blue, target.blue),
+        alpha = alpha,
+    )
+}
+
+/** True for bottom chrome laid out on an overlay card rather than straight on the dimmed app. */
+internal val LocalOnOverlayCard = staticCompositionLocalOf { false }
 
 /** The overlay's surface tones; null outside the overlay, where cards follow the page background. */
 internal val LocalOverlaySurfaceTones = staticCompositionLocalOf<OverlaySurfaceTones?> { null }
@@ -60,20 +93,23 @@ internal fun rememberOverlaySurfaceTones(
             isDarkMode = isDarkMode,
             deviceThemeEnabled = state.deviceThemeEnabled,
         )
-    return remember(scheme, state.appTheme, state.deviceThemeEnabled, state.overlayThemeIntensity, amoled, isDarkMode) {
+    // AMOLED stays solid black.
+    val opacity = if (amoled) 1f else 1f - state.overlayTransparency
+    return remember(scheme, state.appTheme, state.deviceThemeEnabled, state.overlayThemeIntensity, amoled, isDarkMode, opacity) {
         when {
             amoled ->
                 OverlaySurfaceTones(
                     card = Color.Black,
                     row = AppColors.AmoledCardBackground,
-                    cardFill = Color.Black,
+                    opacity = opacity,
                 )
             state.deviceThemeEnabled ->
                 OverlaySurfaceTones(
                     card = scheme.surfaceContainer,
                     row = if (isDarkMode) scheme.surfaceContainerHighest else scheme.surfaceContainerLowest,
+                    opacity = opacity,
                 )
-            else -> themeTintedTones(state.appTheme, isDarkMode, state.overlayThemeIntensity)
+            else -> themeTintedTones(state.appTheme, isDarkMode, state.overlayThemeIntensity, opacity)
         }
     }
 }
@@ -82,6 +118,7 @@ private fun themeTintedTones(
     theme: AppTheme,
     isDarkMode: Boolean,
     intensity: Float,
+    opacity: Float,
 ): OverlaySurfaceTones {
     val neutral = if (isDarkMode) OverlayDarkNeutral else OverlayLightNeutral
     // Mono stays a pure neutral; the theme intensity slider scales the tint (0.5 is the default).
@@ -95,5 +132,5 @@ private fun themeTintedTones(
         }
     val row =
         if (isDarkMode) lerp(card, Color.White, DARK_ROW_STEP) else lerp(card, Color.White, LIGHT_ROW_STEP)
-    return OverlaySurfaceTones(card = card, row = row)
+    return OverlaySurfaceTones(card = card, row = row, opacity = opacity)
 }

@@ -60,15 +60,12 @@ fun ResultCardStyleCard(
     var cornerRadiusDp by remember(resultCardStyle.cornerRadiusDp) {
         mutableFloatStateOf(resultCardStyle.cornerRadiusDp)
     }
-    var transparency by remember(resultCardStyle.transparency) {
-        mutableFloatStateOf(resultCardStyle.transparency)
-    }
     var borderWidthDp by remember(resultCardStyle.borderWidthDp) {
         mutableFloatStateOf(resultCardStyle.borderWidthDp)
     }
     var showBorderColorPicker by rememberSaveable { mutableStateOf(false) }
     val currentStyle =
-        resultCardStyle.copy(cornerRadiusDp = cornerRadiusDp, transparency = transparency, borderWidthDp = borderWidthDp)
+        resultCardStyle.copy(cornerRadiusDp = cornerRadiusDp, borderWidthDp = borderWidthDp)
 
     ExpandableSegmentedGroup(
         title = stringResource(R.string.settings_result_card_style_title),
@@ -130,23 +127,11 @@ fun ResultCardStyleCard(
                 )
             }
 
-            if (!overlayModeEnabled) SliderSetting(
+            if (!overlayModeEnabled) TransparencySliderSetting(
                 label = stringResource(R.string.settings_wallpaper_transparency_label),
-                value = transparency,
-                valueRange = 0f..1f,
+                transparency = resultCardStyle.transparency,
                 steps = CardTransparencySteps,
-                valueText = "${(transparency * 100).roundToInt()}%",
-                onValueChange = { value ->
-                    val snapped =
-                        (value * (CardTransparencySteps + 1)).roundToInt() / (CardTransparencySteps + 1).toFloat()
-                    if (snapped != transparency) {
-                        hapticToggle(view)()
-                        transparency = snapped
-                    }
-                },
-                onValueChangeFinished = {
-                    onSetResultCardStyle(resultCardStyle.copy(transparency = transparency))
-                },
+                onTransparencyChange = { onSetResultCardStyle(currentStyle.copy(transparency = it)) },
             )
         },
     ) {

@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">Arama çubuğu diğer uygulamaların üzerinde bir katman olarak açılır</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Search varsayılan başlatıcınken kullanılamaz</string>
     <string name="settings_overlay_mode_title">Katman modu (Overlay)</string>
+    <string name="settings_overlay_transparency_title">Katman şeffaflığı</string>
     <string name="settings_overlay_source_add_custom">Özel görsel ekle</string>
     <string name="settings_overlay_source_custom_save_failed">Bu görsel kullanılamadı.</string>
     <string name="settings_overlay_source_edit_custom">Özel görseli düzenle</string>

@@ -797,6 +797,7 @@
     <string name="settings_overlay_mode_desc">แถบค้นหาจะเปิดเป็นหน้าซ้อนทับบนแอปอื่น</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">ใช้ไม่ได้ขณะที่ Quick Search เป็นลอนเชอร์เริ่มต้น</string>
     <string name="settings_overlay_mode_title">โหมดซ้อนทับ</string>
+    <string name="settings_overlay_transparency_title">ความโปร่งใสของโหมดซ้อนทับ</string>
     <string name="settings_overlay_source_add_custom">เพิ่มรูปภาพที่กำหนดเอง</string>
     <string name="settings_overlay_source_custom_save_failed">ไม่สามารถใช้รูปภาพนั้นได้</string>
     <string name="settings_overlay_source_edit_custom">แก้ไขรูปภาพที่กำหนดเอง</string>

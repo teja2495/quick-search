@@ -185,7 +185,8 @@ internal fun PersistentSearchBar(
     val context = LocalContext.current
 
     val searchBarBackground =
-        if (transparentBackground) {
+        // In the overlay, overlayCard paints the bar's fill.
+        if (transparentBackground || (com.tk.quicksearch.overlay.LocalOverlayCards.current && !opaqueBackground)) {
             Color.Transparent
         } else if (opaqueBackground) {
             AppColors.DialogBackground

@@ -48,6 +48,10 @@ internal fun appSettingInlineControls(
     AppSettingInlineControls(
         fontScaleMultiplier = uiState.fontScaleMultiplier,
         onFontScaleMultiplierChange = viewModel::setFontScaleMultiplier,
+        overlayTransparency = uiState.overlayTransparency,
+        onOverlayTransparencyChange = { transparency ->
+            viewModel.applySettingsCommand(SettingsCommand.OverlayTransparency(transparency))
+        },
         appIconSizeStep = uiState.appIconSizeStep,
         onAppIconSizeStepChange = viewModel::setAppIconSizeStep,
         homeTextColorOverride = uiState.homeTextColorOverride,

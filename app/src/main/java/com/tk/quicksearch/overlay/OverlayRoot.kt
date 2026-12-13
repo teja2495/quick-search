@@ -343,7 +343,7 @@ fun OverlayRoot(
                         // gradient behind result rows leaves too little contrast between card and row.
                         val overlaySurfaceTones = rememberOverlaySurfaceTones(uiState, LocalAppIsDarkTheme.current)
                         val overlayBackground: @Composable (Modifier) -> Unit = { backgroundModifier ->
-                                Box(modifier = backgroundModifier.background(overlaySurfaceTones.card))
+                                Box(modifier = backgroundModifier.background(overlaySurfaceTones.cardFill))
                         }
                         val overlaySearchRoute: @Composable (Modifier) -> Unit = { routeModifier ->
                               CompositionLocalProvider(LocalOverlaySwipeHandlers provides overlaySwipeHandlers) {

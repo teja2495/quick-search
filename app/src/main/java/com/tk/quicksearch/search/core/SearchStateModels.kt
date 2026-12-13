@@ -280,6 +280,8 @@ data class SearchUiConfigState(
         val homeTextColorOverride: HomeTextColor? = null,
         val searchBarStyle: SearchBarStyle = SearchBarStyle(),
         val resultCardStyle: ResultCardStyle = ResultCardStyle(),
+        /** How see-through the overlay's surfaces are, 0 (solid) to 1. */
+        val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
         // App display preferences
         val showAppLabels: Boolean = true,
         val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,

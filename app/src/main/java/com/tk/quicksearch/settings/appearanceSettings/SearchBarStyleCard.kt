@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.R
@@ -544,8 +545,9 @@ internal fun SliderSetting(
     valueText: String,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
+    labelSpacing: Dp = 0.dp,
 ) {
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(labelSpacing)) {
         Text(
             text = label,
             style = MaterialTheme.typography.titleSmall,
@@ -573,6 +575,58 @@ internal fun SliderSetting(
             )
         }
     }
+}
+
+/** A titled 0–100% transparency slider that snaps to its [steps] and saves when the drag ends. */
+@Composable
+internal fun TransparencySliderSetting(
+    label: String,
+    transparency: Float,
+    steps: Int,
+    onTransparencyChange: (Float) -> Unit,
+    labelSpacing: Dp = 0.dp,
+) {
+    SteppedTransparency(transparency, steps, onTransparencyChange) { value, valueText, onValueChange, onValueChangeFinished ->
+        SliderSetting(
+            label = label,
+            value = value,
+            valueRange = 0f..1f,
+            steps = steps,
+            valueText = valueText,
+            onValueChange = onValueChange,
+            onValueChangeFinished = onValueChangeFinished,
+            labelSpacing = labelSpacing,
+        )
+    }
+}
+
+/** The snapping, haptics and % text behind a 0–1 transparency [slider]; saves when the drag ends. */
+@Composable
+internal fun SteppedTransparency(
+    transparency: Float,
+    steps: Int,
+    onTransparencyChange: (Float) -> Unit,
+    slider: @Composable (
+        value: Float,
+        valueText: String,
+        onValueChange: (Float) -> Unit,
+        onValueChangeFinished: () -> Unit,
+    ) -> Unit,
+) {
+    val view = LocalView.current
+    var value by remember(transparency) { mutableFloatStateOf(transparency) }
+    slider(
+        value,
+        "${(value * 100).roundToInt()}%",
+        { raw ->
+            val snapped = (raw * (steps + 1)).roundToInt() / (steps + 1).toFloat()
+            if (snapped != value) {
+                hapticToggle(view)()
+                value = snapped
+            }
+        },
+        { onTransparencyChange(value) },
+    )
 }
 
 @Composable

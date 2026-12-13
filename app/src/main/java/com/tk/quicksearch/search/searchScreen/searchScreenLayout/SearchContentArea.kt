@@ -235,7 +235,7 @@ internal fun SearchContentArea(
     val edgeFadeHeight = if (isDarkMode) 32.dp else 16.dp
     val edgeFadeMinAlpha = if (isDarkMode) 0f else 0.4f
     val overlayThemeTints = overlayThemeTints(state, isDarkMode)
-    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: overlayThemeTints.cardColor
+    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.rowFill ?: overlayThemeTints.cardColor
     val overlayDividerTint = overlayThemeTints.dividerTint
     val overlayActionTint = overlayThemeTints.actionTint
     // Derived: the scroll range changes on every frame of the keyboard slide; only its sign matters here.

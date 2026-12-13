@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.appSettings
 
+import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchSection
@@ -173,8 +175,22 @@ class AppSettingsSearchHandler(
                     repository.isDefaultAssistant()
                 AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON ->
                     !userPreferences.isBottomSearchBarEnabled()
+                AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
+                    userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
             }
     }
+
+    /** The AMOLED overlay is always solid black, so its transparency can't be adjusted. */
+    private fun isAmoledOverlay(): Boolean =
+        userPreferences.isAmoledThemeEnabled() &&
+            !userPreferences.isDeviceThemeEnabled() &&
+            when (userPreferences.getAppThemeMode()) {
+                AppThemeMode.DARK -> true
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.SYSTEM ->
+                    (Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                        Configuration.UI_MODE_NIGHT_YES
+            }
 
     private fun hasExcludedItems(): Boolean =
         userPreferences.getSuggestionHiddenPackages().isNotEmpty() ||
@@ -228,6 +244,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.ASSISTANT_VOICE_MODE
                 setting.id == OPEN_KEYBOARD_BUTTON_ID ->
                     AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON
+                setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
+                    AppSettingVisibilityRule.OVERLAY_TRANSPARENCY
                 else -> AppSettingVisibilityRule.ALWAYS_VISIBLE
             }
     }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,6 +36,7 @@ import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.ui.theme.LocalOnOverlayCard
 import kotlinx.coroutines.delay
 
 /** Width of the overlay's floating cards; unspecified outside the overlay. */
@@ -124,7 +126,6 @@ internal fun OverlaySplitLayout(
                         .overlayCard(
                             AppShapes.extraLarge,
                             enabled = showContentCard || cardAlpha > 0f,
-                            translucent = true,
                             border = LocalOverlayCardBorders.current.results,
                         )
                         .then(
@@ -175,7 +176,9 @@ internal fun OverlaySplitLayout(
                         .overlayCard(RectangleShape, enabled = !bottomChromeHasOwnCard),
             ) {
                 // Same inset as the regular search screen, so full-bleed strips reach the edges.
-                Column(Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)) { bottomChrome() }
+                CompositionLocalProvider(LocalOnOverlayCard provides !bottomChromeHasOwnCard) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)) { bottomChrome() }
+                }
             }
         }
     }
@@ -184,8 +187,15 @@ internal fun OverlaySplitLayout(
 /**
  * The state the overlay draws with. The overlay always uses the theme (its cards take the theme's
  * surface tones, OverlaySurfaceTones): the wallpaper and custom image backgrounds are for Home
- * only, and the Background card in Appearance is disabled in overlay mode.
+ * only, and the Background card in Appearance is disabled in overlay mode. Overlay Transparency
+ * replaces the search bar's and result cards' own transparency.
  */
 internal fun SearchUiState.forOverlayBackground(): SearchUiState =
     // The Home text colour is picked for the wallpaper; over the overlay's cards it could be unreadable.
-    copy(backgroundSource = BackgroundSource.THEME, showWallpaperBackground = false, homeTextColorOverride = null)
+    copy(
+        backgroundSource = BackgroundSource.THEME,
+        showWallpaperBackground = false,
+        homeTextColorOverride = null,
+        searchBarStyle = searchBarStyle.copy(backgroundTransparency = 0f),
+        resultCardStyle = resultCardStyle.copy(transparency = 0f),
+    )

@@ -329,8 +329,8 @@ internal fun SearchScreenBottomChrome(
         val openKeyboardOverlayButtonColor =
                 when {
                     !isOverlayPresentation || overlayTones == null -> null
-                    openKeyboardOnBackdrop -> overlayTones.card
-                    else -> overlayTones.row
+                    openKeyboardOnBackdrop -> overlayTones.cardFill
+                    else -> overlayTones.rowFill
                 }
         Box(
                 modifier =

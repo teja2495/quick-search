@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">تلاش کی پٹی دوسری ایپس کے اوپر کھلتی ہے</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">جب Quick Search آپ کا طے شدہ لانچر ہو تو یہ دستیاب نہیں</string>
     <string name="settings_overlay_mode_title">اوورلے موڈ</string>
+    <string name="settings_overlay_transparency_title">اوورلے شفافیت</string>
     <string name="settings_overlay_source_add_custom">حسب ضرورت تصویر شامل کریں</string>
     <string name="settings_overlay_source_custom_save_failed">اس تصویر کو استعمال کرنے سے قاصر ہے۔</string>
     <string name="settings_overlay_source_edit_custom">حسب ضرورت تصویر میں ترمیم کریں</string>

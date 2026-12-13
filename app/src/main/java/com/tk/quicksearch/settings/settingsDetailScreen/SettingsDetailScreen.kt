@@ -408,6 +408,12 @@ internal fun SettingsDetailLevel1Screen(
                             },
                             appTheme = state.appTheme,
                             overlayThemeIntensity = state.overlayThemeIntensity,
+                            overlayTransparency = state.overlayTransparency,
+                            onOverlayTransparencyChange = { transparency ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.OverlayTransparency(transparency),
+                                )
+                            },
                             appThemeMode = state.appThemeMode,
                             fontScaleMultiplier = state.fontScaleMultiplier,
                             useSystemFont = state.useSystemFont,

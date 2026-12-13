@@ -309,6 +309,8 @@ data class SearchUiState(
         val homeTextColorOverride: HomeTextColor? = null,
         val searchBarStyle: SearchBarStyle = SearchBarStyle(),
         val resultCardStyle: ResultCardStyle = ResultCardStyle(),
+        /** How see-through the overlay's surfaces are, 0 (solid) to 1. */
+        val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
         val backgroundSource: BackgroundSource = BackgroundSource.THEME,
         val accentColorMode: AccentColorMode = AccentColorMode.FROM_WALLPAPER,
         val customAccentColorArgb: Int = UiPreferences.DEFAULT_CUSTOM_ACCENT_COLOR_ARGB,
@@ -646,6 +648,7 @@ fun SearchUiState(
                 homeTextColorOverride = config.homeTextColorOverride,
                 searchBarStyle = config.searchBarStyle,
                 resultCardStyle = config.resultCardStyle,
+                overlayTransparency = config.overlayTransparency,
                 showAppLabels = config.showAppLabels,
                 phoneAppGridColumns = config.phoneAppGridColumns,
                 appIconSizeStep = config.appIconSizeStep,

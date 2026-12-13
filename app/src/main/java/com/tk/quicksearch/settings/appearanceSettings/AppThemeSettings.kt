@@ -66,8 +66,12 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
+import com.tk.quicksearch.shared.ui.theme.isAmoledSurfaceTheme
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlin.math.roundToInt
+
+/** 5% stops between 0% and 100%. */
+internal const val OverlayTransparencySteps = 19
 
 @Composable
 fun AppThemeCard(
@@ -75,6 +79,9 @@ fun AppThemeCard(
         overlayThemeIntensity: Float,
         onThemeSelected: (AppTheme) -> Unit,
         onOverlayThemeIntensityChange: (Float) -> Unit,
+        overlayModeEnabled: Boolean,
+        overlayTransparency: Float,
+        onOverlayTransparencyChange: (Float) -> Unit,
         backgroundSource: BackgroundSource,
         onSetBackgroundSource: (BackgroundSource) -> Unit,
         appThemeMode: AppThemeMode,
@@ -113,6 +120,9 @@ fun AppThemeCard(
     val isThemeSourceSelected = effectiveBackgroundSource == BackgroundSource.THEME
     val showMaterialYouToggle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val showAmoledThemeToggle = isDarkMode && !deviceThemeEnabled
+    // The AMOLED overlay is always solid black, so there is nothing to adjust there.
+    val showOverlayTransparency =
+            overlayModeEnabled && !isAmoledSurfaceTheme(amoledThemeEnabled, selectedTheme, isDarkMode, deviceThemeEnabled)
     val amoledPreviewActive = amoledThemeEnabled && isDarkMode
     var showCustomPaletteDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -158,7 +168,7 @@ fun AppThemeCard(
     }
 
     // Header, theme options and accent color, plus the optional toggles and launcher icon.
-    val count = 3 + listOf(showMaterialYouToggle, showAmoledThemeToggle, showLauncherIcon).count { it }
+    val count = 3 + listOf(showOverlayTransparency, showMaterialYouToggle, showAmoledThemeToggle, showLauncherIcon).count { it }
     ExpandableSegmentedGroup(
             title = stringResource(R.string.settings_app_theme_title),
             icon = MaterialSymbols.Palette,
@@ -331,6 +341,17 @@ fun AppThemeCard(
             }
         }
         AnimatedSegmentedTiles(firstIndex = index) {
+            tile(visible = showOverlayTransparency, key = "overlay_transparency") {
+                SegmentedTileContent {
+                    TransparencySliderSetting(
+                            label = stringResource(R.string.settings_overlay_transparency_title),
+                            transparency = overlayTransparency,
+                            steps = OverlayTransparencySteps,
+                            onTransparencyChange = onOverlayTransparencyChange,
+                            labelSpacing = DesignTokens.SpacingSmall,
+                    )
+                }
+            }
             tile(visible = showMaterialYouToggle, key = "material_you") {
                 SettingsToggleRow(
                         title = stringResource(R.string.settings_device_theme_title),

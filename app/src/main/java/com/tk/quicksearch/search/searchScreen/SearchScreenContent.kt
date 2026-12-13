@@ -50,6 +50,7 @@ import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
+import com.tk.quicksearch.search.searchScreen.components.customBackgroundColor
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.HomeTextContrastTheme
@@ -320,7 +321,7 @@ internal fun SearchScreenContent(
             }
     val surfaceColors = rememberSearchSurfaceColors(state)
     val searchColorTheme = surfaceColors.searchColorTheme
-    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row ?: surfaceColors.overlayCardColor
+    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.rowFill ?: surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
     val overlayActionTint = surfaceColors.overlayActionTint
     val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
@@ -509,7 +510,6 @@ internal fun SearchScreenContent(
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
 
     // The overlay's search bar floats as its own card; inside the compact engine card it rides in that one.
-    val overlayBarCardModifier = Modifier.overlayCard(RoundedCornerShape(barStyle.cornerRadius()), enabled = !useInsetEngineStrip)
     val searchFieldContent: @Composable () -> Unit = {
         PersistentSearchBar(
                 query = state.query,
@@ -556,7 +556,7 @@ internal fun SearchScreenContent(
                 // never has one: its cards are set apart by the blur and dim behind them instead.
                 searchBarStyle =
                     if (useInsetEngineStrip || isOverlayPresentation) barStyle.copy(borderWidthDp = 0f) else barStyle,
-                modifier = searchFieldModifier.then(overlayBarCardModifier),
+                modifier = searchFieldModifier.overlayCard(RoundedCornerShape(barStyle.cornerRadius()), enabled = !useInsetEngineStrip, tone = barStyle.customBackgroundColor()),
                 onMoveTopResultSelectionUp = { moveSelectedTopMatch(-1) },
                 onMoveTopResultSelectionDown = { moveSelectedTopMatch(1) },
                 onSearchAction = {

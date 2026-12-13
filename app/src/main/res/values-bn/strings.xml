@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">সার্চ বার অন্যান্য অ্যাপের উপর ওভারলে হিসাবে খোলে</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Quick Search ডিফল্ট লঞ্চার হিসেবে থাকলে এটি ব্যবহার করা যাবে না।</string>
     <string name="settings_overlay_mode_title">ওভারলে মোড</string>
+    <string name="settings_overlay_transparency_title">ওভারলে স্বচ্ছতা</string>
     <string name="settings_overlay_source_add_custom">কাস্টম ইমেজ যোগ করুন</string>
     <string name="settings_overlay_source_custom_save_failed">সেই ছবিটি ব্যবহার করা যায়নি।</string>
     <string name="settings_overlay_source_edit_custom">কাস্টম ইমেজ সম্পাদনা করুন</string>

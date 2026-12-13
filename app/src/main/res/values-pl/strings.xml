@@ -887,6 +887,7 @@
     <string name="settings_overlay_mode_desc">Pasek wyszukiwania otwiera się jako nakładka na inne aplikacje</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Niedostępne, gdy Quick Search jest domyślnym programem uruchamiającym</string>
     <string name="settings_overlay_mode_title">Tryb nakładki</string>
+    <string name="settings_overlay_transparency_title">Przezroczystość nakładki</string>
     <string name="settings_overlay_source_add_custom">Dodaj własny obraz</string>
     <string name="settings_overlay_source_custom_save_failed">Nie udało się użyć tego obrazu.</string>
     <string name="settings_overlay_source_edit_custom">Edytuj własny obraz</string>

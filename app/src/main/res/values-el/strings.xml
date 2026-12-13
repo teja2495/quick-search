@@ -860,6 +860,7 @@
     <string name="settings_overlay_mode_desc">Η γραμμή αναζήτησης ανοίγει ως επικάλυψη πάνω από άλλες εφαρμογές</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Μη διαθέσιμο όσο το Quick Search είναι ο προεπιλεγμένος σας launcher</string>
     <string name="settings_overlay_mode_title">Λειτουργία επικάλυψης (Overlay)</string>
+    <string name="settings_overlay_transparency_title">Διαφάνεια επικάλυψης</string>
     <string name="settings_overlay_source_add_custom">Προσθήκη προσαρμοσμένης εικόνας</string>
     <string name="settings_overlay_source_custom_save_failed">Αδυναμία χρήσης αυτής της εικόνας.</string>
     <string name="settings_overlay_source_edit_custom">Επεξεργασία προσαρμοσμένης εικόνας</string>

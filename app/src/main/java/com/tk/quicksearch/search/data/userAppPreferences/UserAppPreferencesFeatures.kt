@@ -440,6 +440,10 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
 
     fun setOverlayThemeIntensity(intensity: Float) = uiPreferences.setOverlayThemeIntensity(intensity)
 
+    fun getOverlayTransparency(): Float = uiPreferences.getOverlayTransparency()
+
+    fun setOverlayTransparency(transparency: Float) = uiPreferences.setOverlayTransparency(transparency)
+
     fun getFontScaleMultiplier(): Float = uiPreferences.getFontScaleMultiplier()
 
     fun setFontScaleMultiplier(multiplier: Float) = uiPreferences.setFontScaleMultiplier(multiplier)

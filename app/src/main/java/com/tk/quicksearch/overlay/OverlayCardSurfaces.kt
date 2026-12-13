@@ -58,19 +58,19 @@ private const val LIGHT_CARD_SHADOW_STRENGTH = 2f
  * Makes this node one of the overlay's floating cards: it paints the card tone in [shape] at its own
  * bounds (so the fill follows size animations in the same frame), with the cards' finish. Taps on
  * the card's empty space are swallowed so they don't reach the dismiss-on-scrim handler. Does
- * nothing outside the overlay, or while [enabled] is false. Only the results card is [translucent]
- * (the slightly see-through card fill); the search bar and bottom chrome stay opaque.
+ * nothing outside the overlay, or while [enabled] is false. [tone] replaces the card
+ * tone (the search bar's custom color). Every card takes the user's Overlay Transparency.
  */
 @Composable
 fun Modifier.overlayCard(
     shape: Shape,
     enabled: Boolean = true,
-    translucent: Boolean = false,
+    tone: Color? = null,
     border: OverlayCardBorder = LocalOverlayCardBorders.current.chrome,
 ): Modifier {
     if (!enabled || !LocalOverlayCards.current) return this
     val tones = LocalOverlaySurfaceTones.current ?: return this
-    val fill = if (translucent) tones.cardFill else tones.card
+    val fill = tone?.let(tones::fill) ?: tones.cardFill
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = border.width > 0.dp
     val color = border.resolvedColor()

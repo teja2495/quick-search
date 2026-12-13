@@ -486,6 +486,14 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                     UiPreferences.MAX_OVERLAY_THEME_INTENSITY,
             )
 
+    fun getOverlayTransparency(): Float =
+            prefs.getFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY)
+                    .coerceIn(0f, 1f)
+
+    fun setOverlayTransparency(transparency: Float) {
+        prefs.edit().putFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, transparency.coerceIn(0f, 1f)).apply()
+    }
+
     fun setOverlayThemeIntensity(intensity: Float) {
         prefs.edit()
                 .putFloat(

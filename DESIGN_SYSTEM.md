@@ -231,10 +231,13 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   `surfaceContainerHighest`/`Lowest`, and AMOLED black with the AMOLED card colour. A gradient behind
   rows left too little separation between card and row. Each card paints the card tone itself
   (`Modifier.overlayCard`), so its fill follows the results card's size animation frame by frame.
-  Only the results card is see-through: it paints the card tone at 90% opacity
-  (`OverlaySurfaceTones.cardFill`, `overlayCard(translucent = true)`), so the dimmed app behind
-  shows through slightly; AMOLED stays opaque black, and the rows stay opaque. The search bar,
-  compact engine card, bottom engine strip, Open Keyboard row, and pinned glance bubble stay opaque.
+  Every overlay surface (results card and rows, search bar, compact engine card, bottom strips, Open
+  Keyboard row, pinned glance bubble) is see-through by the same amount, Appearance > Theme > Overlay
+  Transparency (5% by default, shown only in overlay mode); AMOLED stays opaque black and hides the
+  slider. `OverlaySurfaceTones` owns the fills: `cardFill` for cards, `rowFill` for surfaces on a card,
+  and `fill(tone)` for anything else straight on the backdrop. `rowFill` is the lightest tint that turns
+  the card tone into the row tone, because a see-through row tone would stack with the card into a
+  nearly solid fill. `card` and `row` are opaque, for contrast checks only: don't paint them.
   The overlay's Open Keyboard row has no full-width strip of its own: with compact engines its
   buttons float over the dimmed backdrop at the cards' width in the card tone; inside the full-width
   bottom card they take the row tone.

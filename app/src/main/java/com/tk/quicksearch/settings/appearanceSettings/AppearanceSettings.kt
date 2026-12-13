@@ -81,6 +81,8 @@ fun AppearanceSettingsSection(
         onWallpaperBlurRadiusChange: (Float) -> Unit,
         appTheme: AppTheme,
         overlayThemeIntensity: Float,
+        overlayTransparency: Float,
+        onOverlayTransparencyChange: (Float) -> Unit,
         fontScaleMultiplier: Float,
         useSystemFont: Boolean,
         homeTextColorOverride: com.tk.quicksearch.search.core.HomeTextColor?,
@@ -214,6 +216,9 @@ fun AppearanceSettingsSection(
                         if (switchAccentToTheme) onAccentColorModeChange(AccentColorMode.NONE)
                     },
                     onOverlayThemeIntensityChange = onOverlayThemeIntensityChange,
+                    overlayModeEnabled = overlayModeEnabled,
+                    overlayTransparency = overlayTransparency,
+                    onOverlayTransparencyChange = onOverlayTransparencyChange,
                     backgroundSource = backgroundSource,
                     onSetBackgroundSource = onSetBackgroundSource,
                     appThemeMode = appThemeMode,

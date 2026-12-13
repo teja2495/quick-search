@@ -319,6 +319,7 @@ internal object SearchViewModelInitialStateFactory {
                 homeTextColorOverride = startupPreferencesReader.getHomeTextColorOverride(),
                 searchBarStyle = startupPreferencesReader.getSearchBarStyle(),
                 resultCardStyle = startupPreferencesReader.getResultCardStyle(),
+                overlayTransparency = startupPreferencesReader.getOverlayTransparency(),
                 launcherAppIcon = startupPreferencesReader.getLauncherAppIcon(),
                 showAppLabels =
                     startupSnapshot?.showAppLabels ?: startupPreferencesReader.shouldShowAppLabels(),

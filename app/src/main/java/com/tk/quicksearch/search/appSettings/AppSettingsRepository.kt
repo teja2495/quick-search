@@ -63,6 +63,12 @@ class AppSettingsRepository(
                 keywords =
                     listOf("cards", "result cards", "corner", "rounded", "radius", "transparency", "transparent", "opacity", "blur", "blurred", "frosted", "home", "at a glance", "pinned", "border", "outline", "thickness", "colour", "color", "overlay"),
             )
+            addToggle(
+                id = "app_settings_overlay_transparency",
+                titleRes = R.string.settings_overlay_transparency_title,
+                toggleKey = AppSettingsToggleKey.OVERLAY_TRANSPARENCY,
+                keywords = listOf("overlay", "transparent", "opacity", "see-through", "theme"),
+            )
             addNavigation(
                 id = "app_settings_icon_packs",
                 titleRes = R.string.settings_icon_pack_title,

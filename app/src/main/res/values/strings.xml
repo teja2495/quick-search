@@ -890,6 +890,7 @@
     <string name="settings_overlay_mode_desc">Search bar opens as an overlay over other apps</string>
     <string name="settings_overlay_mode_desc_launcher_blocked">Unavailable while Quick Search is your default launcher</string>
     <string name="settings_overlay_mode_title">Overlay Mode</string>
+    <string name="settings_overlay_transparency_title">Overlay Transparency</string>
     <string name="settings_overlay_source_add_custom">Add custom image</string>
     <string name="settings_overlay_source_custom_save_failed">Unable to use that image.</string>
     <string name="settings_overlay_source_edit_custom">Edit custom image</string>
