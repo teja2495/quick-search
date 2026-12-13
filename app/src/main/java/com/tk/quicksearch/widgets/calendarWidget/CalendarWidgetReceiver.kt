@@ -6,15 +6,23 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import com.tk.quicksearch.widgets.utils.drawNow
 import com.tk.quicksearch.widgets.utils.refreshCalendarWidgets
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 private val calendarRefreshScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+/** The latest resize redraw of each widget id, so a newer size replaces one still drawing. */
+private val resizeJobs = ConcurrentHashMap<Int, Job>()
 
 /**
  * Redraws Calendar widgets on a scheduled refresh (at midnight, and at least every half hour for
@@ -63,12 +71,34 @@ class CalendarWidgetReceiver : GlanceAppWidgetReceiver() {
         scheduleRefresh(context, nextChangeMillis = null)
     }
 
+    /** Glance's own redraw waits for its session worker, which can take seconds, so this one shows first. */
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle,
+    ) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        val appContext = context.applicationContext
+        val job =
+            calendarRefreshScope.launch {
+                runCatching {
+                    val glanceId = GlanceAppWidgetManager(appContext).getGlanceIdBy(appWidgetId)
+                    CalendarWidget().drawNow(appContext, appWidgetId, glanceId, CalendarWidget.DEFAULT_SIZE)
+                }
+            }
+        resizeJobs.put(appWidgetId, job)?.cancel()
+    }
+
     override fun onDeleted(
         context: Context,
         appWidgetIds: IntArray,
     ) {
         super.onDeleted(context, appWidgetIds)
-        appWidgetIds.forEach { scheduleMonthReset(context, it, atMillis = null) }
+        appWidgetIds.forEach {
+            scheduleMonthReset(context, it, atMillis = null)
+            resizeJobs.remove(it)?.cancel()
+        }
     }
 
     override fun onDisabled(context: Context) {

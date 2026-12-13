@@ -21,7 +21,6 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
-import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
@@ -62,7 +61,8 @@ internal fun EventsMonth(
     val weekdayRowHeight = dateSp * fontScale * 1.6f
     val gridHeight = dimensions.heightDp - 2 * pad - CalendarWidgetDimensions.HEADER_HEIGHT.value - weekdayRowHeight
     val tileHeight = gridHeight / weeks.size - 2 * CalendarWidgetDimensions.TILE_GAP.value
-    val chips = chipLayout(tileHeight, dateSp, chipSp, fontScale)
+    val fittingChips = chipLayout(tileHeight, dateSp, chipSp, fontScale)
+    val chips = fittingChips.copy(slots = limitChipSlots(weeks.size * 7, events.values.map { it.size }, fittingChips.slots))
 
     Column(modifier = GlanceModifier.fillMaxSize().padding(CalendarWidgetDimensions.EVENTS_PADDING)) {
         EventsHeader(context, month, today, locale, colors, dateSp)
@@ -199,25 +199,27 @@ private fun DayTile(
                     .padding(CalendarWidgetDimensions.EVENTS_TILE_PADDING)
                     .clickable(actionStartActivity(CalendarWidgetActionActivity.openDayIntent(context, startOfDayMillis(day), LocalCalendarAppChoice.current))),
         ) {
+            // The gap above the first chip is part of this row, which saves each tile a view (see limitChipSlots).
             Row(
-                modifier = GlanceModifier.fillMaxWidth().height(chips.dateRowHeight.dp),
+                modifier =
+                    GlanceModifier
+                        .fillMaxWidth()
+                        .height(chips.dateRowHeight.dp + CalendarWidgetDimensions.CHIP_SPACING)
+                        .padding(bottom = CalendarWidgetDimensions.CHIP_SPACING),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DateLabel(
-                    day = day,
-                    // The brighter tile marks today here, so the date needs no cookie.
-                    isToday = false,
-                    locale = locale,
-                    colors = colors,
-                    size = dateSp.sp,
-                    todaySize = (dateSp * 1.7f).dp,
-                    textColor =
-                        when {
-                            inMonth -> colors.text
-                            else -> colors.dimText
-                        },
+                // The brighter tile marks today here, so the date needs no cookie.
+                Text(
+                    text = formatNumber(locale, day.dayOfMonth),
+                    style =
+                        TextStyle(
+                            color = if (inMonth) colors.text else colors.dimText,
+                            fontSize = dateSp.sp,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                    maxLines = 1,
+                    modifier = GlanceModifier.defaultWeight(),
                 )
-                Spacer(modifier = GlanceModifier.defaultWeight())
                 if (hidden > 0) {
                     Text(
                         text = "+${formatNumber(locale, hidden)}",
@@ -232,7 +234,16 @@ private fun DayTile(
                     )
                 }
             }
-            shown.forEach { event -> EventChip(context, event, inMonth, colors, chips.sp, chipLines) }
+            shown.forEachIndexed { index, event ->
+                if (index == 0) {
+                    EventChip(context, event, inMonth, colors, chips.sp, chipLines)
+                } else {
+                    // A box rather than a spacer, which would count toward the ten children Glance keeps in a column.
+                    Box(modifier = GlanceModifier.fillMaxWidth().padding(top = CalendarWidgetDimensions.CHIP_SPACING)) {
+                        EventChip(context, event, inMonth, colors, chips.sp, chipLines)
+                    }
+                }
+            }
         }
     }
 }
@@ -249,26 +260,23 @@ private fun EventChip(
 ) {
     val alpha = if (inMonth) 1f else 0.5f
     val fill = event.color?.let(::eventColor) ?: Color.Gray
-    Column(modifier = GlanceModifier.fillMaxWidth()) {
-        Spacer(modifier = GlanceModifier.height(CalendarWidgetDimensions.CHIP_SPACING))
-        Text(
-            text = event.title,
-            style =
-                TextStyle(
-                    color = ColorProvider(CalendarWidgetColors.contrastOn(fill).copy(alpha = alpha)),
-                    fontSize = chipSp.sp,
-                    fontWeight = FontWeight.Medium,
-                ),
-            maxLines = maxLines,
-            modifier =
-                GlanceModifier
-                    .fillMaxWidth()
-                    .background(ColorProvider(fill.copy(alpha = alpha)))
-                    .cornerRadius(CalendarWidgetDimensions.CHIP_CORNER)
-                    .padding(horizontal = 3.dp, vertical = CalendarWidgetDimensions.CHIP_VERTICAL_PADDING)
-                    .clickable(actionStartActivity(CalendarWidgetActionActivity.openEventIntent(context, event, LocalCalendarAppChoice.current))),
-        )
-    }
+    Text(
+        text = event.title,
+        style =
+            TextStyle(
+                color = ColorProvider(CalendarWidgetColors.contrastOn(fill).copy(alpha = alpha)),
+                fontSize = chipSp.sp,
+                fontWeight = FontWeight.Medium,
+            ),
+        maxLines = maxLines,
+        modifier =
+            GlanceModifier
+                .fillMaxWidth()
+                .background(ColorProvider(fill.copy(alpha = alpha)))
+                .cornerRadius(CalendarWidgetDimensions.CHIP_CORNER)
+                .padding(horizontal = 3.dp, vertical = CalendarWidgetDimensions.CHIP_VERTICAL_PADDING)
+                .clickable(actionStartActivity(CalendarWidgetActionActivity.openEventIntent(context, event, LocalCalendarAppChoice.current))),
+    )
 }
 
 /** How events fit in a day tile: their text size, how many chips, and the date row above them. */
@@ -278,6 +286,36 @@ internal data class ChipLayout(
     val singleEventLines: Int,
     val dateRowHeight: Float,
 )
+
+/** Glance fails the whole widget when one layout has more views than this. */
+private const val GLANCE_MAX_VIEWS = 500
+
+/** Views around the day tiles: the card, header, weekday letters and week rows, plus a few spare. */
+private const val FRAME_VIEWS = 45
+
+/** Views in a [DayTile] without events. Anything tappable counts three: Glance adds a wrapper and a ripple. */
+private const val TILE_VIEWS = 6
+
+/** Views in an [EventChip]; every chip after a tile's first has one more for the gap above it. */
+private const val CHIP_VIEWS = 3
+
+/**
+ * At most [slots] chips a day, fewer when a month with [eventCounts] events on its days would
+ * otherwise pass [GLANCE_MAX_VIEWS]; the rest count toward each day's "+N". One a day always fits.
+ */
+internal fun limitChipSlots(
+    dayCount: Int,
+    eventCounts: Collection<Int>,
+    slots: Int,
+): Int {
+    val available = GLANCE_MAX_VIEWS - FRAME_VIEWS - dayCount * TILE_VIEWS
+    return (slots downTo 1).firstOrNull { limit ->
+        eventCounts.filter { it > 0 }.sumOf { count ->
+            val hiddenLabel = if (count > limit) 1 else 0
+            minOf(count, limit) * (CHIP_VIEWS + 1) - 1 + hiddenLabel
+        } <= available
+    } ?: 1
+}
 
 /**
  * Shrinks the chip text, down to [CalendarWidgetDimensions.MIN_CHIP_SP], until at least one

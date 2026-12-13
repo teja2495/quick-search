@@ -127,37 +127,15 @@ class CalendarWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
     /**
-     * Prepared sizes the launcher switches between by itself while the widget is resized, so the
-     * layout changes at once (Android 12+). With exact sizes it had to wait for the app to redraw,
-     * which took seconds once the widget's update session had closed. Each layout gets a few sizes
-     * so its text still scales; the framework allows at most 16.
+     * Only the sizes the launcher reports. Preparing more sizes for it to switch between would send a
+     * whole calendar for each in one update, and launchers never receive an update over about 500 KB:
+     * the widget then stays on its placeholder. [CalendarWidgetReceiver] redraws at once on a resize.
      */
-    override val sizeMode: SizeMode = SizeMode.Responsive(RESPONSIVE_SIZES)
+    override val sizeMode: SizeMode = SizeMode.Exact
 
     companion object {
         /** Drawn at until the host reports the placed widget's size. */
         val DEFAULT_SIZE = DpSize(DEFAULT_WIDTH_DP.dp, DEFAULT_HEIGHT_DP.dp)
-
-        private val RESPONSIVE_SIZES: Set<DpSize> =
-            setOf(
-                // One month.
-                DpSize(140.dp, 140.dp),
-                DpSize(180.dp, 180.dp),
-                DpSize(220.dp, 220.dp),
-                DpSize(250.dp, 250.dp),
-                DpSize(200.dp, 300.dp),
-                // Today beside the month.
-                DpSize(290.dp, 140.dp),
-                DpSize(300.dp, 200.dp),
-                DpSize(360.dp, 220.dp),
-                DpSize(420.dp, 260.dp),
-                // A month with each day's events.
-                DpSize(260.dp, 290.dp),
-                DpSize(300.dp, 340.dp),
-                DpSize(340.dp, 400.dp),
-                DpSize(380.dp, 460.dp),
-                DpSize(440.dp, 540.dp),
-            )
     }
 
     override suspend fun provideGlance(

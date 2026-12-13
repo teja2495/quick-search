@@ -79,7 +79,7 @@ internal class CalendarWidgetDimensions(
         const val MIN_CHIP_SP = 8f
         const val EVENTS_DATE_SP = 12.5f
 
-        /** Glance drops children past ten, so a cell keeps room for the date and a "+N" row. */
+        /** Glance drops children past ten, so a cell keeps room for the date row. */
         const val MAX_CHIPS_PER_DAY = 6
     }
 }

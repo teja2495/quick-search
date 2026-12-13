@@ -214,7 +214,7 @@ private fun queryTodayCalendarWidgetEvents(
 private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
 
 /**
- * The widget draws every one of its prepared sizes in one pass, each asking for the same events;
+ * The widget draws every size the launcher reports in one pass, each asking for the same events;
  * this answers repeats from the first query for a moment instead of querying again per size.
  */
 private object CalendarWidgetQueryMemo {
