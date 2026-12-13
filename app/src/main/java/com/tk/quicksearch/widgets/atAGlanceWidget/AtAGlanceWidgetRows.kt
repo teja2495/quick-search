@@ -533,23 +533,20 @@ internal class AtAGlanceWidgetRowLoader(
             val headline = notification.shortCriticalText.takeIf { notification.isNavigation }
             val arrivalText = (notification.subText ?: notification.text).takeIf { notification.isNavigation }
             val eta = arrivalText?.let(::parseNavigationEta)
-            // Navigation leads with the turn beside the distance to it, as on home.
-            val maneuver =
-                navigation?.icon?.let { AtAGlanceWidgetIcon.Vector(it) } ?: AtAGlanceWidgetIcon.App(notification.packageName)
             notificationRow(
                 prefix = "progress",
                 key = notification.key,
                 packageName = notification.packageName,
-                // Without a distance the turn keeps its tile before the text.
+                // Without a distance the turn keeps its tile before the text; without a turn there is no icon, as on home.
                 icon =
-                    if (headline != null) {
-                        null
-                    } else {
-                        navigation?.icon?.let { AtAGlanceWidgetIcon.Maneuver(it, notification.packageName) }
-                            ?: AtAGlanceWidgetIcon.App(notification.packageName)
+                    when {
+                        !notification.isNavigation -> AtAGlanceWidgetIcon.App(notification.packageName)
+                        headline != null -> null
+                        else -> navigation?.icon?.let { AtAGlanceWidgetIcon.Maneuver(it) }
                     },
                 headline = headline,
-                headlineIcon = maneuver.takeIf { headline != null },
+                // Navigation leads with the turn beside the distance to it.
+                headlineIcon = navigation?.icon?.takeIf { headline != null }?.let { AtAGlanceWidgetIcon.Vector(it) },
                 title = navigation?.action ?: notification.title ?: appLabel,
                 titleMaxLines = if (notification.isNavigation) 2 else Int.MAX_VALUE,
                 subtitle =

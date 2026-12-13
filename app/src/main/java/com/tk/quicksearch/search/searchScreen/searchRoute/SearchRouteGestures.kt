@@ -162,7 +162,7 @@ internal fun rememberRouteGestures(
     }
     var swipeAliasTargets by remember { mutableStateOf(listOf(gesturePreferences.aliasTargetFor(SwipeDirection.RIGHT), gesturePreferences.aliasTargetFor(SwipeDirection.LEFT), gesturePreferences.aliasTargetFor(SwipeDirection.UP), gesturePreferences.aliasTargetFor(SwipeDirection.DOWN))) }
     var homeSwipeUpAction by remember {
-        mutableStateOf(gesturePreferences.actionFor(HomeGesture.SWIPE_UP))
+        mutableStateOf(gesturePreferences.actionFor(HomeGesture.SWIPE_UP, isDefaultLauncher))
     }
     var homeSwipeDownAction by remember {
         mutableStateOf(gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, isDefaultLauncher))
@@ -208,7 +208,7 @@ internal fun rememberRouteGestures(
                     gesturePreferences.customActionFor(SwipeDirection.DOWN),
                 )
             swipeAliasTargets = listOf(gesturePreferences.aliasTargetFor(SwipeDirection.RIGHT), gesturePreferences.aliasTargetFor(SwipeDirection.LEFT), gesturePreferences.aliasTargetFor(SwipeDirection.UP), gesturePreferences.aliasTargetFor(SwipeDirection.DOWN))
-            homeSwipeUpAction = gesturePreferences.actionFor(HomeGesture.SWIPE_UP)
+            homeSwipeUpAction = gesturePreferences.actionFor(HomeGesture.SWIPE_UP, isDefaultLauncher)
             homeSwipeDownAction = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, isDefaultLauncher)
             homeDoubleTapAction = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
             homeCustomSwipeActions =
@@ -231,6 +231,7 @@ internal fun rememberRouteGestures(
             if (event == Lifecycle.Event.ON_RESUME) {
                 coroutineScope.launch(Dispatchers.IO) {
                     val defaultLauncher = context.isDefaultHomeApp()
+                    val swipeUp = gesturePreferences.actionFor(HomeGesture.SWIPE_UP, defaultLauncher)
                     val swipeDown = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, defaultLauncher)
                     // Clear the lock action only when the user turned the service off. A service that is
                     // on but not running yet (or stopped by Android) must not wipe the user's choice.
@@ -245,6 +246,7 @@ internal fun rememberRouteGestures(
                     val doubleTap = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
                     withContext(Dispatchers.Main.immediate) {
                         isDefaultLauncher = defaultLauncher
+                        homeSwipeUpAction = swipeUp
                         homeSwipeDownAction = swipeDown
                         homeDoubleTapAction = doubleTap
                     }

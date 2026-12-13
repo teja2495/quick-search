@@ -5,14 +5,13 @@ import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.text.format.DateUtils
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import java.util.Calendar
 import java.util.Locale
 
 /**
  * A turn-by-turn navigation title split into its instruction and a turn icon for it. Maps titles
  * read "250 ft · Turn right to stay on Cypress Cove Cir", where the distance already shows in the
- * row's pill. [icon] is null when the text names no maneuver. [action] is [title] up to a trailing
+ * row's pill. [icon] is null when the text names no turn, as when going straight. [action] is [title] up to a trailing
  * "toward …" phrase, which is [toward]; without one, [action] is the whole title.
  */
 internal data class NavigationInstruction(
@@ -28,16 +27,19 @@ private val TOWARD_BREAK = Regex("""\s+(?=towards?\s)""", RegexOption.IGNORE_CAS
 private val LEADING_DISTANCE =
     Regex("""^\s*\d+(?:[.,]\d+)?\s*(?:ft|feet|mi|miles?|yd|yards?|km|m|meters?|metres?)\s*[·•\-–—:]\s*""", RegexOption.IGNORE_CASE)
 
+// Whole words, so a road such as "Wright St" isn't read as a turn.
+private val LEFT = Regex("""\bleft\b""")
+private val RIGHT = Regex("""\bright\b""")
+
 internal fun parseNavigationInstruction(title: String): NavigationInstruction {
     val stripped = title.replace(LEADING_DISTANCE, "").trim().ifEmpty { title }
     val text = stripped.lowercase()
-    val left = "left" in text
-    val right = "right" in text
+    val left = LEFT.containsMatchIn(text)
+    val right = RIGHT.containsMatchIn(text)
     val icon =
         when {
             "u-turn" in text || "u turn" in text -> if (left) NavigationArrows.UTurnLeft else NavigationArrows.UTurnRight
-            !left && !right ->
-                MaterialSymbols.Straight.takeIf { "continue" in text || "straight" in text || "head" in text }
+            !left && !right -> null
             "sharp" in text -> if (right) NavigationArrows.SharpRight else NavigationArrows.SharpLeft
             "slight" in text || "bear" in text || "keep" in text ->
                 if (right) NavigationArrows.SlightRight else NavigationArrows.SlightLeft

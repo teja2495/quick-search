@@ -32,10 +32,9 @@ internal sealed interface AtAGlanceWidgetIcon {
         val packageName: String,
     ) : AtAGlanceWidgetIcon
 
-    /** A navigation's next turn in a tonal tile, with the app's icon as a corner badge, as on home. */
+    /** A navigation's next turn in a tonal tile, as on home. */
     data class Maneuver(
         val vector: ImageVector,
-        val packageName: String,
     ) : AtAGlanceWidgetIcon
 
     /** Home's low battery icon: an outline, red when [isCritical], with a red fill tracking [percent]. */

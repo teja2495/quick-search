@@ -522,7 +522,7 @@ private fun RowIcon(
     }
 }
 
-/** Home's navigation tile: the turn arrow on a tonal rounded square, the app's icon badged in its corner. */
+/** Home's navigation tile: the turn arrow on a tonal rounded square. */
 @Composable
 private fun ManeuverTile(
     context: Context,
@@ -530,21 +530,13 @@ private fun ManeuverTile(
     colors: AtAGlanceWidgetRowColors,
 ) {
     Box(
-        modifier = GlanceModifier.size(AtAGlanceWidgetDimens.MANEUVER_TILE_SIZE + AtAGlanceWidgetDimens.MANEUVER_BADGE_OVERHANG),
-        contentAlignment = Alignment.BottomEnd,
+        modifier =
+            GlanceModifier
+                .size(AtAGlanceWidgetDimens.MANEUVER_TILE_SIZE)
+                .background(ImageProvider(R.drawable.widget_at_a_glance_tile_faint), colorFilter = ColorFilter.tint(colors.title)),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(modifier = GlanceModifier.fillMaxWidth().fillMaxHeight(), contentAlignment = Alignment.TopStart) {
-            Box(
-                modifier =
-                    GlanceModifier
-                        .size(AtAGlanceWidgetDimens.MANEUVER_TILE_SIZE)
-                        .background(ImageProvider(R.drawable.widget_at_a_glance_tile_faint), colorFilter = ColorFilter.tint(colors.title)),
-                contentAlignment = Alignment.Center,
-            ) {
-                VectorImage(context, icon.vector, colors.title, AtAGlanceWidgetDimens.MANEUVER_ICON_SIZE)
-            }
-        }
-        AppImage(context, icon.packageName, colors, AtAGlanceWidgetDimens.MANEUVER_BADGE_SIZE)
+        VectorImage(context, icon.vector, colors.title, AtAGlanceWidgetDimens.MANEUVER_ICON_SIZE)
     }
 }
 

@@ -84,11 +84,9 @@ internal object AtAGlanceWidgetDimens {
     val BUTTON_ICON_SIZE = 20.dp
     val CHIP_ICON_SIZE = 16.dp
 
-    /** A navigation's turn tile; its app badge hangs past the tile's corner. */
+    /** A navigation's turn tile. */
     val MANEUVER_TILE_SIZE = 40.dp
     val MANEUVER_ICON_SIZE = 24.dp
-    val MANEUVER_BADGE_SIZE = 16.dp
-    val MANEUVER_BADGE_OVERHANG = 4.dp
 
     /** Between a navigation's arrival block and its divider, as home's 16dp. */
     val ETA_DIVIDER_SPACING = 16.dp

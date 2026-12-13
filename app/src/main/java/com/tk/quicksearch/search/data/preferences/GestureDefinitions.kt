@@ -38,6 +38,7 @@ enum class HomeGesture(
         { MaterialSymbols.ArrowUpward },
         listOf(ALL_APPS, CLOSE_QUICK_SEARCH),
         defaultAction = ALL_APPS,
+        nonLauncherDefaultAction = NONE,
     ),
     SWIPE_DOWN(
         "home_swipe_down",

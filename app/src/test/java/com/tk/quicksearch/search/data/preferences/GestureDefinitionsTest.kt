@@ -10,6 +10,8 @@ class GestureDefinitionsTest {
         assertEquals("swipe_right_action", SwipeDirection.RIGHT.actionKey)
         assertEquals("home_two_finger_swipe_up_custom_action", HomeGesture.TWO_FINGER_SWIPE_UP.customActionKey)
         assertEquals("notch_gesture_long_press_alias_target", HomeGesture.NOTCH_LONG_PRESS.aliasTargetKey)
+        assertEquals(HomeSwipeGestureAction.ALL_APPS, HomeGesture.SWIPE_UP.defaultAction(true))
+        assertEquals(HomeSwipeGestureAction.NONE, HomeGesture.SWIPE_UP.defaultAction(false))
         assertEquals(HomeSwipeGestureAction.NOTIFICATION_PANEL, HomeGesture.SWIPE_DOWN.defaultAction(true))
         assertEquals(HomeSwipeGestureAction.NONE, HomeGesture.SWIPE_DOWN.defaultAction(false))
     }

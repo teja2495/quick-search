@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -41,16 +39,16 @@ import com.tk.quicksearch.search.glance.parseNavigationInstruction
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
-/** The tonal tile holding the next turn's arrow, with the navigation app's icon as a corner badge. */
+/** The tonal tile holding the next turn's arrow. */
 internal val NavigationManeuverTileSize = 48.dp
 private val NavigationManeuverIconSize = 28.dp
-private val NavigationAppBadgeSize = 18.dp
 
 /**
  * Turn-by-turn navigation: the next turn's arrow beside the distance to it as the headline, the
  * instruction with its "toward …" part on a quieter line, and the arrival time with the time left
- * in a block on the right. Without a distance the turn shows as a tonal tile (or the app icon)
- * before the text, and an arrival line that has no clock time stays under the instruction.
+ * in a block on the right. Without a distance the turn shows as a tonal tile before the text;
+ * without a turn, as when going straight, the row has no icon. An arrival line that has no
+ * clock time stays under the instruction.
  */
 @Composable
 internal fun NavigationProgressRow(
@@ -58,9 +56,9 @@ internal fun NavigationProgressRow(
     appLabel: String,
 ) {
     val context = LocalContext.current
+    val headline = notification.shortCriticalText
     val instruction = remember(notification.title) { notification.title?.let(::parseNavigationInstruction) }
     val maneuver = instruction?.icon
-    val headline = notification.shortCriticalText
     val arrivalText = notification.subText ?: notification.text
     val eta = arrivalText?.let(::parseNavigationEta)
     val subtitle =
@@ -73,20 +71,12 @@ internal fun NavigationProgressRow(
     }
     GlanceStatusRow(
         icon =
-            if (headline != null) {
-                null
-            } else {
-                {
-                    if (maneuver != null) {
-                        NavigationManeuverTile(maneuver, notification.packageName)
-                    } else {
-                        NotificationAppIcon(notification.packageName)
-                    }
-                }
+            maneuver?.takeIf { headline == null }?.let {
+                { NavigationManeuverTile(it) }
             },
-        iconSize = if (maneuver != null) NavigationManeuverTileSize else DesignTokens.IconSize,
+        iconSize = NavigationManeuverTileSize,
         headline = headline,
-        headlineLeading = { NavigationHeadlineIcon(maneuver, notification.packageName) },
+        headlineLeading = maneuver?.let { { NavigationHeadlineIcon(it) } },
         title = instruction?.action ?: appLabel,
         subtitle = subtitle,
         onClick = openNavigation,
@@ -94,24 +84,15 @@ internal fun NavigationProgressRow(
     )
 }
 
-/** The turn arrow beside the distance, or the navigation app's icon when no turn parsed. */
+/** The turn arrow beside the distance. */
 @Composable
-private fun NavigationHeadlineIcon(
-    maneuver: ImageVector?,
-    packageName: String,
-) {
-    Box(modifier = Modifier.size(DesignTokens.IconSize), contentAlignment = Alignment.Center) {
-        if (maneuver != null) {
-            Icon(
-                imageVector = maneuver,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.fillMaxSize(),
-            )
-        } else {
-            NotificationAppIcon(packageName)
-        }
-    }
+private fun NavigationHeadlineIcon(maneuver: ImageVector) {
+    Icon(
+        imageVector = maneuver,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.size(DesignTokens.IconSize),
+    )
 }
 
 /**
@@ -179,34 +160,20 @@ private fun NavigationEtaBlock(
 }
 
 @Composable
-private fun NavigationManeuverTile(
-    maneuver: ImageVector,
-    packageName: String,
-) {
-    Box(modifier = Modifier.size(NavigationManeuverTileSize)) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .clip(AppShapes.large)
-                    .background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = maneuver,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.size(NavigationManeuverIconSize),
-            )
-        }
-        Box(
-            modifier =
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(x = 4.dp, y = 4.dp)
-                    .size(NavigationAppBadgeSize),
-        ) {
-            NotificationAppIcon(packageName)
-        }
+private fun NavigationManeuverTile(maneuver: ImageVector) {
+    Box(
+        modifier =
+            Modifier
+                .size(NavigationManeuverTileSize)
+                .clip(AppShapes.large)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = maneuver,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier.size(NavigationManeuverIconSize),
+        )
     }
 }
