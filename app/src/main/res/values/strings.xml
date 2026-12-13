@@ -1445,6 +1445,7 @@
     <string name="search_engine_reddit" translatable="false">Reddit</string>
     <string name="search_engine_spotify" translatable="false">Spotify</string>
     <string name="search_engine_startpage" translatable="false">Startpage</string>
+    <string name="search_engine_truecaller" translatable="false">Truecaller</string>
     <string name="search_engine_waze" translatable="false">Waze</string>
     <string name="search_engine_wikipedia">Wikipedia</string>
     <string name="search_engine_x" translatable="false">X</string>

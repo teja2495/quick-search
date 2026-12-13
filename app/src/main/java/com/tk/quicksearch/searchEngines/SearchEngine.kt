@@ -303,4 +303,14 @@ enum class SearchEngine(
         installOnly = true,
         nativeLaunch = SearchEngineIntents::openMuse,
     ),
+    TRUECALLER(
+        drawableResId = R.drawable.truecaller,
+        contentDescriptionResId = R.string.search_engine_truecaller,
+        urlTemplate = "https://www.truecaller.com/search/us/%s",
+        defaultShortcutCode = "tcr",
+        homeUrl = "https://www.truecaller.com",
+        appPackages = listOf(PackageConstants.TRUECALLER_PACKAGE),
+        defaultDisableIfAppMissing = true,
+        nativeLaunch = SearchEngineIntents::openTruecaller,
+    ),
 }
