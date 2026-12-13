@@ -27,6 +27,9 @@ object AppMotion {
     /** Stiffness of the default spatial spring. */
     const val DefaultSpatialStiffness = 380f
 
+    /** Stiffness of the container transform spring: between Compose's low (200) and medium-low (400). */
+    const val ContainerTransformStiffness = 280f
+
     /** Fast spatial spring for small shape changes, such as a pressed button squaring its corners. */
     fun <T> fastSpatial(): SpringSpec<T> =
         spring(dampingRatio = FastSpatialDamping, stiffness = FastSpatialStiffness)
@@ -41,6 +44,17 @@ object AppMotion {
             dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessMediumLow,
             visibilityThreshold = visibilityThreshold,
+        )
+
+    /**
+     * Soft, no-bounce spring for a card growing into a larger one, driven as a 0..1 progress. The
+     * threshold is fine enough that a tall card doesn't visibly jump when the spring finishes.
+     */
+    fun containerTransform(): SpringSpec<Float> =
+        spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = ContainerTransformStiffness,
+            visibilityThreshold = 0.0005f,
         )
 
     /** Scale and fade of a grid tile being dragged, merged into a folder, or dropped. */

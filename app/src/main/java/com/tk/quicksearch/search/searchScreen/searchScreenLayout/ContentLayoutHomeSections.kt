@@ -7,7 +7,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ripple
@@ -33,11 +31,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -48,26 +46,17 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.homeTextColor
 import com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible
 import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
-import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
 import com.tk.quicksearch.search.searchScreen.shared.EdgeDistances
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
-import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.search.searchScreen.shared.leftOr
 import com.tk.quicksearch.search.searchScreen.shared.rightOr
 import com.tk.quicksearch.search.searchScreen.shared.trackEdgeDistances
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-
-/**
- * Side inset for a collapsed pinned-section header. Flat cards bleed [DesignTokens.SpacingSmall]
- * outward, so the smaller inset lines the header up with section titles.
- */
-@Composable
-internal fun collapsedPinnedHeaderInset(): Dp =
-    if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingSmall
+import kotlin.math.roundToInt
 
 /**
  * The divider above a flat header sits [HomeSectionContentSpacing] minus half the stack spacing
@@ -126,7 +115,8 @@ internal fun Modifier.reversedListEdgeDividers(
 
 /**
  * Title row of a home section: optional leading icon, title, and an expand chevron when
- * [isExpanded] is set. With the card layout off it becomes a flat row with a
+ * [isExpanded] is set. [expandProgress] (0 collapsed, 1 expanded) ties the header to its section's own
+ * animation: the chevron turns with it, and the icon fades out while the title slides into its place. With the card layout off it becomes a flat row with a
  * divider below it, sized like the rows it heads.
  */
 @Composable
@@ -136,6 +126,7 @@ internal fun HomeSectionHeaderRow(
     isExpanded: Boolean?,
     showWallpaperBackground: Boolean,
     modifier: Modifier = Modifier,
+    expandProgress: (() -> Float)? = null,
 ) {
     val compactHeader = !LocalSearchCardLayoutEnabled.current
     Row(
@@ -159,16 +150,27 @@ internal fun HomeSectionHeaderRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             if (leadingIcon != null) {
                 Icon(
                     imageVector = leadingIcon,
                     contentDescription = null,
                     tint = homeTextColor(),
-                    modifier = Modifier.size(DesignTokens.IconSizeSmall),
+                    modifier =
+                        Modifier
+                            .graphicsLayer {
+                                // Gone before the title slides over it.
+                                alpha = (1f - HeaderIconFadeSpeed * (expandProgress?.invoke() ?: 0f)).coerceIn(0f, 1f)
+                            }
+                            .layout { measurable, constraints ->
+                                val placeable = measurable.measure(constraints)
+                                val slot = 1f - (expandProgress?.invoke() ?: 0f)
+                                layout((placeable.width * slot).roundToInt(), placeable.height) {
+                                    placeable.placeRelative(0, 0)
+                                }
+                            }
+                            .padding(end = DesignTokens.SpacingSmall)
+                            .size(DesignTokens.IconSizeSmall),
                 )
             }
             Text(
@@ -179,18 +181,24 @@ internal fun HomeSectionHeaderRow(
             )
         }
         if (isExpanded != null) {
-            HomeSectionExpandIndicator(isExpanded = isExpanded)
+            HomeSectionExpandIndicator(isExpanded = isExpanded, expandProgress = expandProgress)
         }
     }
 }
 
+/** How much faster than the section the collapsed header's icon fades. */
+private const val HeaderIconFadeSpeed = 3f
+
 /**
  * Expand/collapse affordance of a home section header: one chevron that turns on the expressive default
- * spatial spring.
+ * spatial spring, or with [expandProgress] when the section drives it.
  */
 @Composable
-private fun HomeSectionExpandIndicator(isExpanded: Boolean) {
-    val rotation by animateFloatAsState(
+private fun HomeSectionExpandIndicator(
+    isExpanded: Boolean,
+    expandProgress: (() -> Float)?,
+) {
+    val springRotation by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
         animationSpec = AppMotion.defaultSpatial(),
         label = "homeSectionChevron",
@@ -199,7 +207,9 @@ private fun HomeSectionExpandIndicator(isExpanded: Boolean) {
         imageVector = MaterialSymbols.ExpandMore,
         contentDescription = stringResource(if (isExpanded) R.string.desc_collapse else R.string.desc_expand),
         tint = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.size(DesignTokens.IconSizeSmall).graphicsLayer { rotationZ = rotation },
+        modifier = Modifier.size(DesignTokens.IconSizeSmall).graphicsLayer {
+            rotationZ = expandProgress?.let { it() * 180f } ?: springRotation
+        },
     )
 }
 
@@ -233,31 +243,9 @@ internal fun HomeSectionTitle(
 }
 
 /**
- * Expanding body of a collapsible home section. The gap below the header lives inside the animated
- * content so it shrinks with it, instead of snapping away when the collapse finishes.
- */
-@Composable
-internal fun HomeSectionCollapsibleContent(
-    visible: Boolean,
-    content: @Composable () -> Unit,
-) {
-    // Flat headers draw their divider in this gap, so it matches the spacing between home items.
-    val headerGap =
-        if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingXSmall else HomeSectionContentSpacing
-    AnimatedVisibility(
-        visible = visible,
-        enter = expandVertically(),
-        exit = shrinkVertically(),
-    ) {
-        Box(modifier = Modifier.padding(top = headerGap)) {
-            content()
-        }
-    }
-}
-
-/**
  * A home section that collapses to its header: tapping the header toggles [isExpanded]. In the card
- * layout a collapsed header sits in a card of its own, like the pinned sections.
+ * layout a collapsed header sits in a card of its own that grows into the content, see
+ * [HomeExpandingCardSection]. [leadingIcon] shows only on that collapsed card.
  */
 @Composable
 internal fun HomeCollapsibleSection(
@@ -265,50 +253,54 @@ internal fun HomeCollapsibleSection(
     isExpanded: Boolean,
     onToggle: () -> Unit,
     showWallpaperBackground: Boolean,
+    leadingIcon: ImageVector? = null,
+    onHeaderLongClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     if (!LocalHomeSectionTitlesVisible.current) {
         Box(modifier = Modifier.fillMaxWidth()) { content() }
         return
     }
+    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
     val interactionSource = remember { MutableInteractionSource() }
-    val compactHeader = !LocalSearchCardLayoutEnabled.current
-    val headerContent: @Composable (Modifier) -> Unit = { modifier ->
+    val headerGestures =
+        Modifier.combinedClickable(
+            role = Role.Button,
+            interactionSource = interactionSource,
+            // The expanding card draws the ripple itself, so it stays with the card, not the title.
+            indication = if (cardLayoutEnabled) null else ripple(),
+            onClick = onToggle,
+            onLongClick = onHeaderLongClick,
+        )
+    if (cardLayoutEnabled) {
+        HomeExpandingCardSection(
+            title = title,
+            leadingIcon = leadingIcon,
+            isExpanded = isExpanded,
+            showWallpaperBackground = showWallpaperBackground,
+            headerGestures = headerGestures,
+            interactionSource = interactionSource,
+            content = content,
+        )
+        return
+    }
+    Column(modifier = Modifier.fillMaxWidth()) {
         HomeSectionHeaderRow(
             title = title,
             leadingIcon = null,
             isExpanded = isExpanded,
             showWallpaperBackground = showWallpaperBackground,
-            modifier = modifier.clickable(
-                role = Role.Button,
-                interactionSource = interactionSource,
-                indication = ripple(),
-                onClick = onToggle,
-            ),
+            modifier = headerGestures,
         )
-    }
-    Column(modifier = Modifier.fillMaxWidth()) {
-        if (isExpanded || compactHeader) {
-            headerContent(Modifier)
-        } else {
-            SearchResultCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = DesignTokens.ListItemMinHeight),
-                showWallpaperBackground = showWallpaperBackground,
-                styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = DesignTokens.ListItemMinHeight),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    headerContent(Modifier.padding(horizontal = collapsedPinnedHeaderInset()))
-                }
-            }
+        AnimatedVisibility(
+            visible = isExpanded,
+            enter = expandVertically(),
+            exit = shrinkVertically(),
+        ) {
+            // The header draws its divider in this gap. It lives inside the animated content so it
+            // shrinks with it, instead of snapping away when the collapse finishes.
+            Box(modifier = Modifier.padding(top = HomeSectionContentSpacing)) { content() }
         }
-        HomeSectionCollapsibleContent(visible = isExpanded, content = content)
     }
 }
 
@@ -333,57 +325,20 @@ internal fun HomePinnedSection(
         var isExpanded by rememberSaveable(section.name) {
             mutableStateOf(userPreferences.isHomePinnedSectionExpanded(section))
         }
-        val interactionSource = remember { MutableInteractionSource() }
         val metadata = SearchSectionUiMetadataRegistry.metadataFor(section)
-        val sectionIcon = metadata.settingsIcon
-        val compactHeader = !LocalSearchCardLayoutEnabled.current
-        val headerGestures =
-            Modifier.combinedClickable(
-                role = Role.Button,
-                interactionSource = interactionSource,
-                indication = ripple(),
-                onClick = {
-                    val newExpanded = !isExpanded
-                    isExpanded = newExpanded
-                    userPreferences.setHomePinnedSectionExpanded(section, newExpanded)
-                },
-                onLongClick = { onShowOrderDialog() },
-            )
-        val headerContent: @Composable (Modifier) -> Unit = { modifier ->
-            HomeSectionHeaderRow(
-                title = stringResource(metadata.sectionLabelRes),
-                leadingIcon = sectionIcon.takeIf { !isExpanded && !compactHeader },
-                isExpanded = isExpanded,
-                showWallpaperBackground = effectiveShowWallpaperBackground,
-                modifier = modifier,
-            )
-        }
-        Column(modifier = Modifier.fillMaxWidth()) {
-            if (isExpanded || compactHeader) {
-                headerContent(headerGestures)
-            } else {
-                SearchResultCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = DesignTokens.ListItemMinHeight),
-                    showWallpaperBackground = effectiveShowWallpaperBackground,
-                    styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = DesignTokens.ListItemMinHeight)
-                            .then(headerGestures),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        headerContent(
-                            Modifier.padding(horizontal = collapsedPinnedHeaderInset()),
-                        )
-                    }
-                }
-            }
-            HomeSectionCollapsibleContent(visible = isExpanded, content = content)
-        }
+        HomeCollapsibleSection(
+            title = stringResource(metadata.sectionLabelRes),
+            isExpanded = isExpanded,
+            onToggle = {
+                val newExpanded = !isExpanded
+                isExpanded = newExpanded
+                userPreferences.setHomePinnedSectionExpanded(section, newExpanded)
+            },
+            showWallpaperBackground = effectiveShowWallpaperBackground,
+            leadingIcon = metadata.settingsIcon,
+            onHeaderLongClick = onShowOrderDialog,
+            content = content,
+        )
     }
 
 @Composable
