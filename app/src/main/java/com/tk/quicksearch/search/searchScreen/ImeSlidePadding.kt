@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.offset
 
 /**
  * Safe-drawing padding that follows the keyboard without relayout. The content is padded for the
@@ -140,6 +142,22 @@ internal fun Modifier.collapseUnderRisingKeyboard(): Modifier {
         val keyboardRise = maxOf(ime.getBottom(this), navigationBottom) - navigationBottom
         val height = (placeable.height - keyboardRise).coerceIn(0, placeable.height)
         layout(placeable.width, height) { placeable.place(0, 0) }
+    }
+}
+
+/**
+ * Bottom padding that clears the system bars and the keyboard, taken as at least [reservedKeyboard]
+ * tall. Read in layout, in the same frame as [collapseUnderRisingKeyboard]: padding read in
+ * composition trails it by a frame, which makes the search bar dip while the keyboard rises.
+ */
+@Composable
+internal fun Modifier.keyboardBottomPadding(reservedKeyboard: Dp): Modifier {
+    val ime = WindowInsets.ime
+    val systemBars = WindowInsets.systemBars
+    return layout { measurable, constraints ->
+        val bottom = maxOf(systemBars.getBottom(this), ime.getBottom(this), reservedKeyboard.roundToPx())
+        val placeable = measurable.measure(constraints.offset(vertical = -bottom))
+        layout(placeable.width, constraints.constrainHeight(placeable.height + bottom)) { placeable.place(0, 0) }
     }
 }
 

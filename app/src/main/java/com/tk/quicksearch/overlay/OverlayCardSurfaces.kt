@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.searchEngines.inline.drawCardGlow
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import androidx.compose.ui.util.lerp
+import com.tk.quicksearch.search.searchScreen.LocalInsetCardSolidFraction
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 
@@ -74,13 +76,15 @@ fun Modifier.overlayCard(
     val isDark = LocalAppIsDarkTheme.current
     val showHighlight = border.width > 0.dp
     val color = border.resolvedColor()
+    // Docked onto the opaque number pad, the card turns opaque too so the two match.
+    val solidFraction = LocalInsetCardSolidFraction.current
     return this
         .drawWithCache {
             val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
             // The outline goes over the content, so a card's own fill never covers or doubles it.
             onDrawWithContent {
                 if (!isDark) drawCardShadow(outline)
-                drawPath(outline, fill)
+                drawPath(outline, fill.copy(alpha = lerp(fill.alpha, 1f, solidFraction?.value ?: 0f)))
                 drawContent()
                 if (showHighlight) clipPath(outline) { drawCardHighlight(outline, color, border.width) }
             }

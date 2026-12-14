@@ -6,7 +6,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.reminders.ReminderNaturalLanguageParser
+import com.tk.quicksearch.tools.setAlarm.SetAlarmHandler
+import com.tk.quicksearch.tools.setAlarm.StartTimerHandler
 import kotlinx.coroutines.delay
 
 /** How long the query must stay unchanged before quick-action pills first appear. */
@@ -30,6 +33,33 @@ internal data class QuickActionInputs(
     companion object {
         val None = QuickActionInputs(null, false, null, null, null)
     }
+}
+
+/** The quick actions that apply to [query]; a tool alias takes the query over, so it gets no time actions. */
+@Composable
+internal fun rememberQuickActionInputs(
+    query: String,
+    isToolAliasMode: Boolean,
+    keyboardSwitchText: String?,
+    shouldShowPhoneCallAction: Boolean,
+): QuickActionInputs {
+    val detectedAlarmTime = remember(query, isToolAliasMode) {
+        if (isToolAliasMode) null else SetAlarmHandler.detectAlarmTime(query)
+    }
+    val detectedTimerSeconds = remember(query, isToolAliasMode) {
+        if (isToolAliasMode) null else StartTimerHandler.detectTimerSeconds(query)
+    }
+    val detectedReminderSchedule = remember(query, isToolAliasMode) {
+        if (isToolAliasMode) null
+        else ReminderNaturalLanguageParser.parse(query)?.takeIf { it.title.isNotBlank() }
+    }
+    return QuickActionInputs(
+        keyboardSwitchText,
+        shouldShowPhoneCallAction,
+        detectedAlarmTime,
+        detectedTimerSeconds,
+        detectedReminderSchedule,
+    )
 }
 
 /**
@@ -56,4 +86,21 @@ internal fun rememberSettledQuickActions(
         }
     }
     return if (settled || (showImmediately && hasAny)) raw else QuickActionInputs.None
+}
+
+/**
+ * True while [visible], and for [holdMillis] after that, so the card around the bottom search bar
+ * stays until what it holds (the pills) or docks onto (the number pad) has animated away.
+ */
+@Composable
+internal fun rememberBarCardHeld(
+    visible: Boolean,
+    holdMillis: Int = AppMotion.DurationShort,
+): Boolean {
+    var held by remember { mutableStateOf(visible) }
+    LaunchedEffect(visible) {
+        if (!visible) delay(holdMillis.toLong())
+        held = visible
+    }
+    return visible || held
 }

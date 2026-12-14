@@ -1,21 +1,17 @@
 package com.tk.quicksearch.search.searchScreen
 
-import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPad
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
 import com.tk.quicksearch.search.searchScreen.components.openKeyboardNavigationBarBand
 import androidx.compose.runtime.DisposableEffect
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -46,21 +42,18 @@ import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.searchEngines.extendToScreenEdges
 import com.tk.quicksearch.searchEngines.inline.AiFollowUpInputSection
+import com.tk.quicksearch.searchEngines.inline.InsetSearchCard
 import com.tk.quicksearch.searchEngines.inline.LocalSearchEngineAreaFooter
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
-import com.tk.quicksearch.reminders.ReminderNaturalLanguageParser
 
 @Composable
 internal fun SearchScreenBottomChrome(
     state: SearchUiState,
     expandedSection: ExpandedSection,
-    keyboardSwitchText: String?,
-    shouldShowPhoneCallAction: Boolean,
-    detectedAlarmTime: java.time.LocalTime?,
-    detectedTimerSeconds: Int?,
-    detectedReminderSchedule: ReminderNaturalLanguageParser.Schedule?,
+    /** Already settled ([rememberSettledQuickActions]). */
+    quickActions: QuickActionInputs,
     onKeyboardSwitchToggle: () -> Unit,
     onQuickActionCompleted: () -> Unit,
     isSearchHistoryExpanded: Boolean,
@@ -98,26 +91,17 @@ internal fun SearchScreenBottomChrome(
     onVoiceClick: () -> Unit,
     onOpenKeyboardActionClicked: () -> Unit,
 ) {
-    val settledQuickActions =
-            rememberSettledQuickActions(
-                    query = state.query,
-                    raw =
-                            QuickActionInputs(
-                                    keyboardSwitchText,
-                                    shouldShowPhoneCallAction,
-                                    detectedAlarmTime,
-                                    detectedTimerSeconds,
-                                    detectedReminderSchedule,
-                            ),
-                    // Back from the number pad the pills return with the keyboard, in one move,
-                    // instead of popping in after it has settled.
-                    showImmediately = numberPad?.isAwaitingKeyboard == true,
-            )
-    val keyboardSwitchText = settledQuickActions.keyboardSwitchText
-    val shouldShowPhoneCallAction = settledQuickActions.shouldShowPhoneCallAction
-    val detectedAlarmTime = settledQuickActions.detectedAlarmTime
-    val detectedTimerSeconds = settledQuickActions.detectedTimerSeconds
-    val detectedReminderSchedule = settledQuickActions.detectedReminderSchedule
+    val keyboardSwitchText = quickActions.keyboardSwitchText
+    val shouldShowPhoneCallAction = quickActions.shouldShowPhoneCallAction
+    val detectedAlarmTime = quickActions.detectedAlarmTime
+    val detectedTimerSeconds = quickActions.detectedTimerSeconds
+    val detectedReminderSchedule = quickActions.detectedReminderSchedule
+    // The bar's card holds nothing but the quick-action pills (the overlay, without compact engines).
+    val pillsOnlyCard =
+            useInsetEngineStrip &&
+                    !state.isSearchEngineCompactMode &&
+                    !isAiFollowUpInputVisible &&
+                    activeToolCardConfig == null
     // With compact engines the bar sits at the top of a card that the engine row (or the AI follow-up
     // input) paints from below, so that content moves under the bar. The bar keeps the same slot in
     // composition either way, so toggling the card never resets its text field.
@@ -150,6 +134,15 @@ internal fun SearchScreenBottomChrome(
                                             state.showWallpaperBackground,
                                     ),
                             modifier = searchEnginesModifier,
+                    )
+                } else if (pillsOnlyCard) {
+                    InsetSearchCard(
+                            style = rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground),
+                            overlap = insetEngineStripOverlap,
+                            fullBleedFraction = insetEngineStripFullBleedFraction,
+                            modifier = searchEnginesModifier.then(bottomBarSwipeModifier),
+                            // The pills come in as the card's footer.
+                            content = {},
                     )
                 } else {
                     AnimatedSearchEngineStrip(
@@ -191,15 +184,12 @@ internal fun SearchScreenBottomChrome(
             bottomPadding = bottomPadding,
             topOverlap = topOverlap,
             exitWithLayoutMove = numberPad != null,
+            // That card is composed together with its pills, so they have to animate in on their own.
+            animateFirstAppearance = pillsOnlyCard,
         )
     }
 
-    val hasQuickActions =
-            keyboardSwitchText != null ||
-                    shouldShowPhoneCallAction ||
-                    detectedAlarmTime != null ||
-                    detectedTimerSeconds != null ||
-                    detectedReminderSchedule != null
+    val hasQuickActions = quickActions.hasAny
     // With the bottom search bar the pills go below it; otherwise below the engine area.
     val pillsBelowBottomSearchBar = showSearchField && showBottomSearchBar
     // When the engine area (compact card or full-bleed strip) sits directly above the keyboard, it
@@ -208,6 +198,7 @@ internal fun SearchScreenBottomChrome(
             (useInsetEngineStrip || !pillsBelowBottomSearchBar) &&
                     !isSearchHistoryExpanded &&
                     (isAiFollowUpInputVisible ||
+                            pillsOnlyCard ||
                             state.searchEnginesState is SearchEnginesVisibility.Compact ||
                             state.searchEnginesState is SearchEnginesVisibility.Full ||
                             (state.searchEnginesState is SearchEnginesVisibility.Hidden &&
@@ -221,9 +212,14 @@ internal fun SearchScreenBottomChrome(
             if (engineAreaHostsPills) {
                 {
                     quickActionPills(
-                            0.dp,
+                            // Nothing above the pills to provide the gap when they have the card alone.
+                            if (pillsOnlyCard) DesignTokens.SpacingSmall else 0.dp,
                             pillsBottomPadding(DesignTokens.SpacingSmall),
-                            SearchEngineSectionConstants.VERTICAL_PADDING - DesignTokens.SpacingSmall,
+                            if (pillsOnlyCard) {
+                                0.dp
+                            } else {
+                                SearchEngineSectionConstants.VERTICAL_PADDING - DesignTokens.SpacingSmall
+                            },
                     )
                 }
             } else {
@@ -408,50 +404,19 @@ internal fun SearchScreenBottomChrome(
             }
         }
 
-        // The in-app number pad, where the system keyboard would be. The last pad stays composed
-        // through the exit animation.
-        var lastNumberPad by remember { mutableStateOf(numberPad) }
-        if (numberPad != null) lastNumberPad = numberPad
-        // Coming from the keyboard, the pad is already in place underneath it and is uncovered as the
-        // keyboard slides away, so it must not also grow in, or the search bar jumps.
-        val isKeyboardOnScreen by rememberKeyboardOnScreen()
-        Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
-            AnimatedVisibility(
-                    visible = numberPad != null && expandedSection == ExpandedSection.NONE,
-                    modifier = Modifier.fillMaxWidth(),
-                    enter =
-                            if (isKeyboardOnScreen) {
-                                EnterTransition.None
-                            } else {
-                                fadeIn(animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)) +
-                                    expandVertically(
-                                            expandFrom = Alignment.Top,
-                                            animationSpec = tween(durationMillis = AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing),
-                                    )
-                            },
-                    exit =
-                            fadeOut(animationSpec = tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
-                                    shrinkVertically(
-                                            shrinkTowards = Alignment.Top,
-                                            animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
-                                    ),
-            ) {
-                lastNumberPad?.let { pad ->
-                    SearchNumberPad(
-                            state = pad,
-                            // Takes the keyboard's place: as it rises the pad gives up its height
-                            // and the search bar rides on whichever of the two is taller.
-                            modifier = Modifier.collapseUnderRisingKeyboard(),
-                            containerColor =
-                                    if (useInsetEngineStrip) {
-                                        rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)
-                                                .containerColor
-                                    } else {
-                                        AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground)
-                                    },
-                            extendBehindNavigationBar = !isOverlayPresentation,
-                    )
-                }
+        // The overlay docks its pad under this whole area instead, at the screen's width (OverlaySplitLayout).
+        if (!isOverlayPresentation) {
+            Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
+                SearchNumberPadSlot(
+                        numberPad = numberPad.takeIf { expandedSection == ExpandedSection.NONE },
+                        containerColor =
+                                if (useInsetEngineStrip) {
+                                    rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)
+                                            .containerColor
+                                } else {
+                                    AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground)
+                                },
+                )
             }
         }
     }

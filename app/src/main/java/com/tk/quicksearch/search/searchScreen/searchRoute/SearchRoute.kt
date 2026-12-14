@@ -110,7 +110,6 @@ fun SearchRoute(
     overlaySnackbarHostState: SnackbarHostState? = null,
     onOverlayExpandRequest: (() -> Unit)? = null,
     isOverlayExpanded: Boolean = false,
-    onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -690,7 +689,6 @@ fun SearchRoute(
             isOverlayPresentation = isOverlayPresentation,
             onOverlayExpandRequest = onOverlayExpandRequest,
             isOverlayExpanded = isOverlayExpanded,
-            onOverlayNumberPadChanged = onOverlayNumberPadChanged,
             onOverlayScrollableContentChanged = onOverlayScrollableContentChanged,
             onOpenPermissionsSettings = {
                 onOpenAppSettingDestination(AppSettingsTarget.Page(SettingsDetailType.PERMISSIONS))

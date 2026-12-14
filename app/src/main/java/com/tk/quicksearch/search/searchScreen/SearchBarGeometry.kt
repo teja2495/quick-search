@@ -45,13 +45,19 @@ internal fun rememberSearchBarGeometry(
     isSearchHistoryExpanded: Boolean,
     isOverlayPresentation: Boolean,
     isNumberPadVisible: Boolean = false,
+    /**
+     * A tool action (Ask follow up, …), the AI follow-up input, or the overlay's quick-action pills
+     * (Number Keyboard, …) or number pad are showing with the search bar.
+     */
+    hasBarAction: Boolean = false,
 ): SearchBarGeometry {
     val density = LocalDensity.current
     // With the bottom search bar, compact engines turn into a rounded card that the bar sits at the
-    // top of, with the engine row below it, instead of a full-bleed band above the bar.
+    // top of, with the engine row below it, instead of a full-bleed band above the bar. Without
+    // compact engines, an action gets the same card, just without the engine row.
     val useInsetEngineStrip =
             showBottomSearchBar &&
-                    state.isSearchEngineCompactMode &&
+                    (state.isSearchEngineCompactMode || hasBarAction) &&
                     expandedSection == ExpandedSection.NONE &&
                     !isSearchHistoryExpanded &&
                     state.detectedShortcutTarget == null &&
@@ -67,14 +73,16 @@ internal fun rememberSearchBarGeometry(
     // clear anyway. With the keyboard open nothing reserves that space, so the card spreads to the
     // screen edges and down onto the keyboard. Keyed on the IME animation target so the card starts
     // moving together with the keyboard in both directions instead of after it settles. The overlay's
-    // card stays the width of its other cards, floating above the keyboard, so it never goes full bleed.
+    // card stays the width of its other cards, floating above the keyboard, so it only goes full bleed
+    // to dock onto the number pad.
     // The in-app number pad stands in for the keyboard, so the card meets it the same way.
+    // Tracked even without the card, so one that appears over an open keyboard starts full bleed.
     @OptIn(ExperimentalLayoutApi::class)
     val isImeOpeningOrOpen = WindowInsets.imeAnimationTarget.getBottom(density) > 0
     val insetEngineStripFullBleedFractionState =
             animateFloatAsState(
                     targetValue =
-                            if (useInsetEngineStrip && !isOverlayPresentation && (isImeOpeningOrOpen || isNumberPadVisible)) {
+                            if (isNumberPadVisible || (!isOverlayPresentation && isImeOpeningOrOpen)) {
                                 1f
                             } else {
                                 0f
@@ -137,8 +145,8 @@ internal fun rememberSearchBarGeometry(
         useInsetEngineStrip,
         insetEngineStripOverlap,
         remember(insetEngineStripFullBleedFractionState) { { insetEngineStripFullBleedFractionState.value } },
-        remember(insetEngineStripFullBleedFractionState) {
-            { insetEngineStripFullBleedFractionState.value.let { it > 0f && it < 1f } }
+        remember(insetEngineStripFullBleedFractionState, useInsetEngineStrip) {
+            { useInsetEngineStrip && insetEngineStripFullBleedFractionState.value.let { it > 0f && it < 1f } }
         },
         searchFieldModifier,
         rememberInsetCardBackdrop(),

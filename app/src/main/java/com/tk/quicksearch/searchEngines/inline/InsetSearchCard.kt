@@ -268,6 +268,10 @@ internal fun InsetSearchCard(
     val fullBleedFraction = fullBleedFraction()
     val shape = style.shape(fullBleedFraction)
     val isOverlayCard = com.tk.quicksearch.overlay.LocalOverlayCards.current
+    // The overlay's outline fades as the card docks onto the number pad, or it would cut them apart.
+    val overlayBorder =
+        com.tk.quicksearch.overlay.LocalOverlayCardBorders.current.chrome
+            .let { it.copy(width = it.width * (1f - fullBleedFraction)) }
     Surface(
         modifier =
             modifier
@@ -277,7 +281,7 @@ internal fun InsetSearchCard(
                         InsetSearchBarGeometry.containerHorizontalExtension(fullBleedFraction),
                 ).then(
                     // In the overlay the card is one of its floating cards, in its exact shape.
-                    Modifier.overlayCard(shape),
+                    Modifier.overlayCard(shape, border = overlayBorder),
                 ).then(
                     // The overlay's cards bring their own finish instead of the accent glow.
                     if (!isOverlayCard && style.showGlow) Modifier.insetCardGlow(style.borderColor, shape)

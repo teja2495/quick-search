@@ -31,7 +31,11 @@ import androidx.compose.ui.zIndex
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
+import androidx.compose.material3.MaterialTheme
+import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 import com.tk.quicksearch.overlay.LocalOverlayCardBorders
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
+import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -78,6 +82,8 @@ internal fun OverlaySplitLayout(
     searchBar: (@Composable () -> Unit)?,
     content: @Composable (Modifier) -> Unit,
     bottomChrome: @Composable () -> Unit,
+    /** Docks under the bottom chrome at the full width, where the keyboard goes. */
+    numberPad: SearchNumberPadState?,
     modifier: Modifier = Modifier,
 ) {
     val cardWidth = LocalOverlayCardWidth.current
@@ -154,20 +160,17 @@ internal fun OverlaySplitLayout(
                 content(Modifier.fillMaxWidth().onSizeChanged { contentHeightPx = it.height })
             }
         }
-        if (barAtBottom && bottomChromeHasOwnCard) {
-            // The bottom search bar and the compact engines share one card, the same width as the
-            // results card. The card reaches a little past its slot on each side; inset the slot to match.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Column(cardWidthModifier.padding(horizontal = InsetSearchBarGeometry.ContainerHorizontalExtension)) {
-                    bottomChrome()
-                }
-            }
-        } else if (barAtBottom || compactEnginePill) {
+        if (barAtBottom || compactEnginePill) {
             // The bottom search bar floats as its own card, the same width as the results card,
             // like the top bar does, and the compact engine strip floats as a pill of that width
             // (SearchEngineSection); the pills around them sit on the dimmed backdrop.
+            // With compact engines or a tool action, the bar shares one card with them instead. That
+            // card reaches a little past its slot on each side; inset the slot to match. Both cases
+            // keep one slot in composition, so a tool action appearing never resets the bar's field.
+            val cardReach =
+                if (bottomChromeHasOwnCard) InsetSearchBarGeometry.ContainerHorizontalExtension else 0.dp
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Column(cardWidthModifier) { bottomChrome() }
+                Column(cardWidthModifier.padding(horizontal = cardReach)) { bottomChrome() }
             }
         } else {
             Box(
@@ -181,6 +184,12 @@ internal fun OverlaySplitLayout(
                 }
             }
         }
+        // The cards' tone, so the bar's card and the pad read as one surface.
+        SearchNumberPadSlot(
+            numberPad = numberPad,
+            containerColor =
+                LocalOverlaySurfaceTones.current?.card ?: MaterialTheme.colorScheme.surfaceContainer,
+        )
     }
 }
 

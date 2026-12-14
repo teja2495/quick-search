@@ -60,12 +60,10 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SearchContentAr
 import com.tk.quicksearch.search.searchScreen.components.LocalSearchResultQuery
 import com.tk.quicksearch.search.searchScreen.components.LocalOpenKeyboardPillMemory
 import com.tk.quicksearch.search.searchScreen.components.LocalSearchReturningFromInAppPage
+import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.shared.ui.theme.LocalSearchColorTheme
 import com.tk.quicksearch.shared.util.rememberPhysicalKeyboardConnected
-import com.tk.quicksearch.tools.setAlarm.SetAlarmHandler
-import com.tk.quicksearch.tools.setAlarm.StartTimerHandler
-import com.tk.quicksearch.reminders.ReminderNaturalLanguageParser
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
@@ -132,7 +130,6 @@ internal fun SearchScreenContent(
         onCustomToolSearchClick: () -> Unit = {},
         onTaskerIntentClick: () -> Unit = {},
         onKeyboardSwitchToggle: () -> Unit,
-        onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
         onOverlayExpandRequest: () -> Unit = {},
         isOverlayExpanded: Boolean = false,
         onWelcomeAnimationCompleted: (() -> Unit)? = null,
@@ -324,7 +321,7 @@ internal fun SearchScreenContent(
     val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.rowFill ?: surfaceColors.overlayCardColor
     val overlayDividerTint = surfaceColors.overlayDividerTint
     val overlayActionTint = surfaceColors.overlayActionTint
-    val showInlineNumberPad = numberPad?.isOnScreen == true && !isOverlayPresentation
+    val showInlineNumberPad = numberPad?.isOnScreen == true
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
     val openKeyboardActionAllowed =
             expandedSection == ExpandedSection.NONE &&
@@ -376,16 +373,12 @@ internal fun SearchScreenContent(
     val shouldShowPhoneCallAction =
             (keyboardSwitchText != null || (manuallySwitchedToNumberKeyboard && !isToolMode)) &&
                     state.query.isPhoneNumberQuery()
-    val detectedAlarmTime = remember(state.query, isToolAliasMode) {
-        if (isToolAliasMode) null else SetAlarmHandler.detectAlarmTime(state.query)
-    }
-    val detectedTimerSeconds = remember(state.query, isToolAliasMode) {
-        if (isToolAliasMode) null else StartTimerHandler.detectTimerSeconds(state.query)
-    }
-    val detectedReminderSchedule = remember(state.query, isToolAliasMode) {
-        if (isToolAliasMode) null
-        else ReminderNaturalLanguageParser.parse(state.query)?.takeIf { it.title.isNotBlank() }
-    }
+    val quickActions = rememberSettledQuickActions(
+        query = state.query,
+        raw = rememberQuickActionInputs(state.query, isToolAliasMode, keyboardSwitchText, shouldShowPhoneCallAction),
+        // Back from the number pad the pills return with the keyboard, in one move, instead of popping in after it.
+        showImmediately = showInlineNumberPad && numberPad?.isAwaitingKeyboard == true,
+    )
     val predictedState = rememberPredictedSearchTargetState(
         state = state,
         renderingState = renderingState,
@@ -449,8 +442,7 @@ internal fun SearchScreenContent(
         taskerIntentName = activeTaskerIntent?.name,
         onTaskerIntentClick = onTaskerIntentClick,
     )
-    val showOnlyToolActionInCompactSection =
-            activeToolCardConfig != null &&
+    val showOnlyToolActionInCompactSection = activeToolCardConfig != null &&
                     (isToolAliasMode || !state.isSearchEngineCompactMode || enabledTargets.isEmpty())
 
     // Search engine scroll state for auto-scroll during onboarding
@@ -470,10 +462,6 @@ internal fun SearchScreenContent(
 
     val searchEnginesModifier =
             if (isOverlayPresentation || showInlineNumberPad || showBottomSearchBar) Modifier else Modifier.imePadding()
-
-    LaunchedEffect(isOverlayPresentation, isNumberPadVisible) {
-        if (isOverlayPresentation) onOverlayNumberPadChanged?.invoke(numberPad?.takeIf { isNumberPadVisible })
-    }
 
     val openMatchingTrigger: (String) -> Boolean = { query ->
         openMatchingSearchTrigger(
@@ -501,8 +489,13 @@ internal fun SearchScreenContent(
         expandedSection = expandedSection,
         isSearchHistoryExpanded = isSearchHistoryExpanded,
         isOverlayPresentation = isOverlayPresentation,
-        // The overlay draws its number pad itself, under the bottom chrome.
-        isNumberPadVisible = showInlineNumberPad || (isOverlayPresentation && isNumberPadVisible),
+        // The overlay's card undocks as the keyboard rises over the pad, in one move, not once it has settled.
+        isNumberPadVisible = showInlineNumberPad &&
+            !(isOverlayPresentation && isImeTargetVisible && numberPad?.isAwaitingKeyboard == true),
+        hasBarAction = activeToolCardConfig != null || isAiFollowUpInputVisible ||
+            rememberBarCardHeld(isOverlayPresentation && quickActions.hasAny) ||
+            // The overlay's bar always docks onto the number pad as a card.
+            rememberBarCardHeld(isOverlayPresentation && showInlineNumberPad, AppMotion.DurationStandard),
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
     val insetEngineStripOverlap = searchBarGeometry.insetEngineStripOverlap
@@ -718,11 +711,7 @@ internal fun SearchScreenContent(
         if (showSearchField) Column(Modifier.fillMaxWidth().undoSnackbarAvoidArea()) { SearchScreenBottomChrome(
             state = state,
             expandedSection = expandedSection,
-            keyboardSwitchText = keyboardSwitchText,
-            shouldShowPhoneCallAction = shouldShowPhoneCallAction,
-            detectedAlarmTime = detectedAlarmTime,
-            detectedTimerSeconds = detectedTimerSeconds,
-            detectedReminderSchedule = detectedReminderSchedule,
+            quickActions = quickActions,
             onKeyboardSwitchToggle = onKeyboardSwitchToggle,
             onQuickActionCompleted = onClearQuery,
             isSearchHistoryExpanded = isSearchHistoryExpanded,
@@ -782,6 +771,7 @@ internal fun SearchScreenContent(
                 if (showBottomSearchBar) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },
             content = contentArea,
             bottomChrome = bottomChrome,
+            numberPad = numberPad?.takeIf { showInlineNumberPad },
             modifier = modifier,
         )
     } else Column(modifier = contentModifier, verticalArrangement = Arrangement.Top) {

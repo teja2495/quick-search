@@ -217,7 +217,6 @@ fun SearchScreen(
     onSaveSecondaryContactCardAction: (Long, ContactCardAction) -> Unit,
     onOverlayExpandRequest: (() -> Unit)? = null,
     isOverlayExpanded: Boolean = false,
-    onOverlayNumberPadChanged: ((com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState?) -> Unit)? = null,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<com.tk.quicksearch.search.core.SearchSection>) -> Unit = {},
@@ -470,7 +469,6 @@ fun SearchScreen(
             onKeyboardSwitchToggle = {
                 stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
             },
-            onOverlayNumberPadChanged = onOverlayNumberPadChanged,
             onOverlayExpandRequest = { onOverlayExpandRequest?.invoke() },
             isOverlayExpanded = isOverlayExpanded,
             expandedSection = stateResult.expandedSection,

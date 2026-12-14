@@ -19,6 +19,7 @@ import com.tk.quicksearch.shared.ui.components.AppMessages
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -66,6 +67,8 @@ internal fun SearchQuickActionPills(
      * collapses on the same curve and duration as that move instead of snapping shut at the end.
      */
     exitWithLayoutMove: Boolean = false,
+    /** Animates the row in even when it is already visible the first time it is composed. */
+    animateFirstAppearance: Boolean = false,
 ) {
     val context = LocalContext.current
     val visible =
@@ -83,6 +86,8 @@ internal fun SearchQuickActionPills(
                     detectedTimerSeconds,
                     detectedReminderSchedule,
             )
+    val visibleState = remember { MutableTransitionState(visible && !animateFirstAppearance) }
+    visibleState.targetState = visible
     val lastShown = remember { LastShownPills(current) }
     if (visible) lastShown.content = current
     val shown = lastShown.content
@@ -142,7 +147,7 @@ internal fun SearchQuickActionPills(
             // The row's height (padding included) animates with the fade so the space it leaves
             // closes in step with the pills rather than snapping shut after them.
             AnimatedVisibility(
-                    visible = visible,
+                    visibleState = visibleState,
                     // Outside the visibility clip so the overlap is not cut off while it animates.
                     modifier =
                             Modifier.layout { measurable, constraints ->

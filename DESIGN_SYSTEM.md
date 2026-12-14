@@ -218,7 +218,11 @@ Appearance (`LocalSearchChromeBlurEnabled`) restores frosted chrome. Result card
   card. The engine strip and quick-action pills dock above the keyboard at full width, as on the
   regular search screen; a bottom search bar floats as its own card at the results card's width,
   like the top bar and with the same gap to the results card, except with compact engines, where it
-  stays in the compact engine card. The results card wraps its content up to the space left
+  stays in the compact engine card, and while a tool action (Ask follow up, …) shows, which sits below
+  the bar in that same card without the engine row (on the regular search screen too). The overlay's
+  quick-action pills (Number Keyboard, Call, …) sit in that card the same way. While the number pad is
+  up, a bottom search bar always takes that card, which goes full bleed, opaque, and without its
+  outline to dock onto the pad, as on the regular search screen. The results card wraps its content up to the space left
   and is left out while Home has nothing to show. Wallpaper and custom image backgrounds are for
   Home only, so Appearance's Background card is disabled in overlay mode, and the overlay's search
   bar never has an outline. Options with nothing to change in the overlay are hidden while overlay

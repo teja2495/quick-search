@@ -100,16 +100,11 @@ internal fun SearchNumberPad(
     state: SearchNumberPadState,
     containerColor: Color,
     modifier: Modifier = Modifier,
-    isOverlayPresentation: Boolean = false,
     extendBehindNavigationBar: Boolean = false,
 ) {
     val backgroundColor =
-        if (isOverlayPresentation) {
-            MaterialTheme.colorScheme.surfaceContainer
-        } else {
-            // Opaque, so neither the theme background nor the results show through.
-            opaqueInsetCardBackground(containerColor)
-        }
+        // Opaque, so neither the theme background nor the results show through.
+        opaqueInsetCardBackground(containerColor)
     val navigationBarBottom =
         if (extendBehindNavigationBar) WindowInsets.navigationBars.getBottom(LocalDensity.current) else 0
     Surface(
