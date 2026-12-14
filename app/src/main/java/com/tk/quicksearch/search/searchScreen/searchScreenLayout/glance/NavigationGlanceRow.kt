@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import android.os.Build
-import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -37,6 +36,7 @@ import com.tk.quicksearch.search.glance.asEtaText
 import com.tk.quicksearch.search.glance.parseNavigationEta
 import com.tk.quicksearch.search.glance.parseNavigationInstruction
 import com.tk.quicksearch.shared.ui.theme.AppShapes
+import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 /** The tonal tile holding the next turn's arrow. */
@@ -122,7 +122,7 @@ private fun NavigationEtaBlock(
                             Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
                         ) {
                             // Android 13+ confirms copies itself.
-                            Toast.makeText(context, R.string.home_copied, Toast.LENGTH_SHORT).show()
+                            AppMessages.show(context, R.string.home_copied)
                         }
                     },
                 ),

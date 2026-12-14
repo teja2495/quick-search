@@ -110,6 +110,12 @@ internal fun appSettingInlineControls(
         onShowAllAppsButtonChange = { enabled ->
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.SHOW_ALL_APPS_BUTTON, enabled))
         },
+        fullAppNames = uiState.isBooleanSettingEnabled(BooleanSettings.FULL_APP_NAMES.setting),
+        onFullAppNamesChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.FULL_APP_NAMES.setting, enabled),
+            )
+        },
         homeSectionTitles = uiState.isBooleanSettingEnabled(BooleanSettings.HOME_SECTION_TITLES.setting),
         onHomeSectionTitlesChange = { enabled ->
             viewModel.applySettingsCommand(

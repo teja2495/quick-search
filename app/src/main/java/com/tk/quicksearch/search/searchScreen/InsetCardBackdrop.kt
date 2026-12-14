@@ -121,8 +121,9 @@ internal val LocalInsetCardBackdrop = staticCompositionLocalOf<InsetCardBackdrop
 internal val LocalInsetCardBackdropTargetsEnabled = staticCompositionLocalOf { false }
 
 /**
- * Appearance setting: when off (the default) the search bar and bottom chrome are solid, with no
- * frosted wallpaper or blurred results behind them. Result cards keep their own frost either way.
+ * Appearance setting, on by default: the search bar and bottom chrome show the frosted wallpaper and
+ * blurred results behind them. When off they are solid. Result cards keep their own frost either way.
+ * False here only where no search screen provides the setting.
  */
 internal val LocalSearchChromeBlurEnabled = staticCompositionLocalOf { false }
 

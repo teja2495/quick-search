@@ -102,6 +102,8 @@ data class AppSettingInlineControls(
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
     val compactPinnedContactLabels: Boolean = true,
     val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
+    val fullAppNames: Boolean = false,
+    val onFullAppNamesChange: (Boolean) -> Unit = {},
     val homeSectionTitles: Boolean = true,
     val onHomeSectionTitlesChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
@@ -358,6 +360,18 @@ internal fun CompactPinnedContactLabelsInlineCheckbox() {
         label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
         checked = controls.compactPinnedContactLabels,
         onCheckedChange = controls.onCompactPinnedContactLabelsChange,
+        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Show full names, nested under the App Labels row while it's on. */
+@Composable
+internal fun FullAppNamesInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    SettingsNestedCheckbox(
+        label = stringResource(R.string.full_app_names_checkbox_label),
+        checked = controls.fullAppNames,
+        onCheckedChange = controls.onFullAppNamesChange,
         modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
     )
 }

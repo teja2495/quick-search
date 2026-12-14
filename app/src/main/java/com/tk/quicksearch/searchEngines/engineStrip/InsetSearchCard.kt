@@ -290,7 +290,7 @@ internal fun InsetSearchCard(
         // In the overlay, overlayCard paints the cards' shared tone.
         color = if (isOverlayCard) Color.Transparent else insetCardBackground(true, style.containerColor),
         shape = shape,
-        // The overlay's search bar has no outline.
+        // In the overlay, overlayCard draws the outline too.
         border = if (isOverlayCard) null else style.border,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.settings.shared.SettingsToggleWithCheckbox
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import androidx.compose.foundation.clickable
@@ -267,31 +268,16 @@ internal fun SearchOptionsCard(
             }
             tile {
                 // While on, the space requirement shows as a nested checkbox below the toggle.
-                Column {
-                    SettingsToggleRow(
-                        title = stringResource(R.string.settings_search_engine_alias_suffix_title),
-                        subtitle = stringResource(R.string.settings_search_engine_alias_suffix_desc),
-                        checked = aliasSuffixEnabled,
-                        onCheckedChange = onAliasSuffixToggle,
-                        leadingIcon = MaterialSymbols.Keyboard,
-                        showDivider = false,
-                    )
-                    SettingsRevealVisibility(visible = aliasSuffixEnabled) {
-                        SettingsNestedCheckbox(
-                            label = stringResource(R.string.settings_alias_suffix_space_required),
-                            checked = aliasTriggerAfterSpaceEnabled,
-                            onCheckedChange = onAliasTriggerAfterSpaceToggle,
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        start = SegmentedTileToggleHorizontalPadding,
-                                        end = SegmentedTileToggleHorizontalPadding,
-                                        bottom = SegmentedTileContentPadding,
-                                    ),
-                        )
-                    }
-                }
+                SettingsToggleWithCheckbox(
+                    title = stringResource(R.string.settings_search_engine_alias_suffix_title),
+                    subtitle = stringResource(R.string.settings_search_engine_alias_suffix_desc),
+                    checked = aliasSuffixEnabled,
+                    onCheckedChange = onAliasSuffixToggle,
+                    leadingIcon = MaterialSymbols.Keyboard,
+                    checkboxLabel = stringResource(R.string.settings_alias_suffix_space_required),
+                    checkboxChecked = aliasTriggerAfterSpaceEnabled,
+                    onCheckboxChange = onAliasTriggerAfterSpaceToggle,
+                )
             }
             tile(visible = pinnedNotificationItems.isNotEmpty()) {
                 SearchOptionsNavigationRow(

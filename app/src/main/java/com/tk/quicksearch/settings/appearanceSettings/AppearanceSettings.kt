@@ -8,14 +8,8 @@ import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import com.tk.quicksearch.search.data.preferences.actionKey
 import android.content.Context
 import android.os.Build
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
-import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
-import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
-import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
+import com.tk.quicksearch.settings.shared.SettingsToggleWithCheckbox
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -339,28 +333,23 @@ fun AppearanceSettingsSection(
                     }
                     layoutToggles.forEach { (titleRes, descRes, toggle) ->
                         tile(key = titleRes) {
-                            Column {
+                            if (titleRes == R.string.settings_compact_layout_title) {
+                                SettingsToggleWithCheckbox(
+                                        title = stringResource(titleRes),
+                                        subtitle = stringResource(descRes),
+                                        checked = toggle.first,
+                                        onCheckedChange = toggle.second,
+                                        checkboxLabel = stringResource(R.string.settings_show_section_titles),
+                                        checkboxChecked = showSectionTitles,
+                                        onCheckboxChange = onToggleShowSectionTitles,
+                                )
+                            } else {
                                 SettingsToggleRow(
                                         title = stringResource(titleRes),
                                         subtitle = stringResource(descRes),
                                         checked = toggle.first,
                                         onCheckedChange = toggle.second,
                                 )
-                                if (titleRes == R.string.settings_compact_layout_title) {
-                                    SettingsRevealVisibility(visible = compactLayoutEnabled) {
-                                        SettingsNestedCheckbox(
-                                                label = stringResource(R.string.settings_show_section_titles),
-                                                checked = showSectionTitles,
-                                                onCheckedChange = onToggleShowSectionTitles,
-                                                modifier =
-                                                        Modifier.padding(
-                                                                start = SegmentedTileToggleHorizontalPadding,
-                                                                end = SegmentedTileToggleHorizontalPadding,
-                                                                bottom = SegmentedTileContentPadding,
-                                                        ),
-                                        )
-                                    }
-                                }
                             }
                         }
                     }
@@ -408,27 +397,15 @@ fun AppearanceSettingsSection(
                     }
                     tile(key = "compact_pinned_contacts") {
                         // Compact Pinned Contacts, with the labels option nested below while it's on.
-                        Column {
-                            SettingsToggleRow(
-                                    title = stringResource(R.string.settings_compact_pinned_contacts_title),
-                                    subtitle = stringResource(R.string.settings_compact_pinned_contacts_desc),
-                                    checked = compactPinnedContacts,
-                                    onCheckedChange = onToggleCompactPinnedContacts,
-                            )
-                            SettingsRevealVisibility(visible = compactPinnedContacts) {
-                                SettingsNestedCheckbox(
-                                        label = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
-                                        checked = compactPinnedContactLabels,
-                                        onCheckedChange = onToggleCompactPinnedContactLabels,
-                                        modifier =
-                                                Modifier.padding(
-                                                        start = SegmentedTileToggleHorizontalPadding,
-                                                        end = SegmentedTileToggleHorizontalPadding,
-                                                        bottom = SegmentedTileContentPadding,
-                                                ),
-                                )
-                            }
-                        }
+                        SettingsToggleWithCheckbox(
+                                title = stringResource(R.string.settings_compact_pinned_contacts_title),
+                                subtitle = stringResource(R.string.settings_compact_pinned_contacts_desc),
+                                checked = compactPinnedContacts,
+                                onCheckedChange = onToggleCompactPinnedContacts,
+                                checkboxLabel = stringResource(R.string.settings_compact_pinned_contact_labels_checkbox_label),
+                                checkboxChecked = compactPinnedContactLabels,
+                                onCheckboxChange = onToggleCompactPinnedContactLabels,
+                        )
                     }
                     tile(key = "pinned_shortcuts_in_grid") {
                         SettingsToggleRow(

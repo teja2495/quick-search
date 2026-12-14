@@ -52,8 +52,7 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
-import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
-import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
+import com.tk.quicksearch.settings.shared.SettingsToggleWithCheckbox
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.util.isTablet
@@ -150,29 +149,15 @@ fun AppIconCard(
 
         SegmentedTile(index = index++, count = count) {
             // App Labels, with the full-names option nested below while labels are on.
-            Column {
-                SettingsToggleRow(
-                        title = stringResource(R.string.settings_show_app_labels_title),
-                        subtitle = stringResource(R.string.settings_show_app_labels_desc),
-                        checked = showAppLabels,
-                        onCheckedChange = onToggleAppLabels,
-                        isFirstItem = false,
-                        showDivider = false,
-                )
-                SettingsRevealVisibility(visible = showAppLabels) {
-                    SettingsNestedCheckbox(
-                            label = stringResource(R.string.full_app_names_checkbox_label),
-                            checked = showFullAppNames,
-                            onCheckedChange = onToggleFullAppNames,
-                            modifier =
-                                    Modifier.padding(
-                                            start = SegmentedTileToggleHorizontalPadding,
-                                            end = SegmentedTileToggleHorizontalPadding,
-                                            bottom = SegmentedTileContentPadding,
-                                    ),
-                    )
-                }
-            }
+            SettingsToggleWithCheckbox(
+                    title = stringResource(R.string.settings_show_app_labels_title),
+                    subtitle = stringResource(R.string.settings_show_app_labels_desc),
+                    checked = showAppLabels,
+                    onCheckedChange = onToggleAppLabels,
+                    checkboxLabel = stringResource(R.string.full_app_names_checkbox_label),
+                    checkboxChecked = showFullAppNames,
+                    onCheckboxChange = onToggleFullAppNames,
+            )
         }
 
         if (showThemedIconsToggle) {

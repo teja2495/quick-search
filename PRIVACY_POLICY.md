@@ -1,19 +1,22 @@
 # Quick Search – Privacy Policy
 
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Quick Search is an Android app and optional home screen launcher that lets you search apps, contacts, calendar events, device files, notes, bookmarks, settings, notifications, and the web from a single screen, and to see an optional At a Glance summary, reminders, and widgets on your Home screen. This policy explains what data the app accesses, how it is used, and your choices.
 
 **In short: Quick Search does not collect your data.** The app has no analytics, no tracking, no ads, no accounts, and no backend server. Every feature and permission exists solely to serve you on your device; nothing is automatically sent to or stored by the developer. Data leaves your device only when you use a feature that talks to a third-party service you choose, such as web suggestions, a search engine, a website you open in the in-app browser, weather lookups, or an AI provider or web search provider (Tavily or Keenable) using your own API key. Those requests go directly from your device to that service and are governed by its privacy policy.
 
 ## Data the app accesses
-- Search input: Text you type is processed on-device to show local results. It is not stored after the session, except as described under Web suggestions, AI features, and external searches below.
+- Search input: Text you type is processed on-device to show local results. Text that isn't used for a search is not stored.
+- Search history (on by default): Your latest searches and recently opened results (up to 15), including saved AI answers, are stored only on your device and excluded from device backups. You can remove items, clear the list, or turn search history off in settings.
 - Voice typing (optional): When you tap the mic button and have granted microphone access, Quick Search listens in the search bar using Android's speech recognition service (such as Google's), which processes your speech under that service's privacy policy. Quick Search only uses the microphone while you are actively speaking a query, receives the recognized text, and does not record, store, or share audio. Without microphone access, the mic button opens your device's own voice input screen instead.
 - Web suggestions (optional): When web suggestions are enabled, the text you type is sent to Google's search suggestion service (suggestqueries.google.com) to show suggested searches. This is on by default in the Google Play version and off by default in the F-Droid version, and can be turned off in settings.
-- Apps: App names, package IDs, launch counts, and last-used timestamps (requires Usage Access) to rank and show recently used apps. If you use Android Private Space, Quick Search lists the apps in it so you can find and open them; this information stays on your device.
+- Apps: App names, package IDs, and install details to list and search your apps. Quick Search records when you open apps from Quick Search itself to rank and suggest them; detailed launch times are kept for about 14 days, plus the latest launch of each app. This stays on your device and doesn't need Usage Access.
+- App usage (optional): If you grant Usage Access, Quick Search reads Android's app usage data to show your screen time and each app's usage, and to help sort apps by usage. It stays on your device.
+- Private Space: If you use Android Private Space, Quick Search lists the apps in it so you can find and open them; this information stays on your device.
 - Contacts (optional): Contact names, phone numbers, birthdays (for At a Glance birthday reminders), and your chosen “preferred number” when you enable contact search.
-- Calendar (optional): Event titles, start and end times, all-day status, and recurrence rules from your device calendars, to search and show upcoming events. Quick Search only reads calendar data; it does not create, change, or delete events. When you check off one of today's events in At a Glance, that choice is stored only in Quick Search on your device.
-- Files (optional): File names, types, URIs, and basic metadata to show matching files. File contents are not read, except that Android reads an APK file's app icon so it can be shown next to that file.
+- Calendar (optional): Event titles, start and end times, all-day status, and recurrence rules from your device calendars, to search and show events in search, At a Glance, and the Calendar widget. Quick Search only reads your device calendars; it does not create, change, or delete events in them. The Calendar widget's new event button opens your calendar app, and custom events you create in Quick Search are stored only in Quick Search. When you check off one of today's events in At a Glance, that choice is stored only in Quick Search on your device.
+- Files (optional): File names, types, URIs, and basic metadata to show matching files. File contents are not searched or indexed. Files are only opened on your device to show thumbnails, APK icons, and previews of images and PDFs.
 - Notes, bookmarks, reminders, and countdowns: Notes, bookmarks (including any you import from a Chrome bookmarks HTML file), reminders, countdown widgets, and scheduled Custom Info items you create in Quick Search are stored locally on your device.
 - Noted integration (Google Play and GitHub versions only): If the Noted app by the same developer is installed, Quick Search can search its notes, tasks, and Quick Note, and add tasks or Quick Note text to it at your request. This uses a private Android permission that only apps signed by the same developer can hold, and the data passes only between the two apps on your device.
 - Notification access (optional): If you grant notification access, Quick Search uses Android's NotificationListenerService to read the notifications on your device, including the app, title, and text. This is used to:
@@ -24,10 +27,14 @@ Quick Search is an Android app and optional home screen launcher that lets you s
   If you add the At a Glance widget, these items can also appear in that widget on your Home screen, in whatever launcher you use.
   When you tap a notification's action button or send a reply from At a Glance, Quick Search passes that action, and any reply text you type, to the app that posted the notification, which handles it under its own policy.
   Notification data stays on your device and is never sent to the developer or to AI providers.
-- Accessibility service (optional): When you enable the Lock Screen gesture, Quick Search uses Android's AccessibilityService API only to perform the system Lock Screen action after you double-tap the Home screen. Through this service, Quick Search does not read, collect, store, or share screen content or other personal data.
+- Accessibility service (optional): If you turn it on, Quick Search uses Android's AccessibilityService API only for these features, when you enable them:
+  - Lock the screen when you double-tap Home.
+  - Show the edge swipe handle, floating button, and notch tap area over other apps, and run the action you chose for them, such as locking the screen or opening notifications or quick settings.
+  - Show SpeedBump or ask you to unlock when an app with SpeedBump or App Lock is opened outside Quick Search. For this, it checks which app and app screen has opened. This check runs only while one of these features needs it, and the result is not stored or shared.
+  Through this service, Quick Search does not read, collect, store, or share screen content or other personal data.
 - App lock (optional): If you lock apps, Quick Search uses Android's system biometric or screen-lock prompt to confirm it is you. The prompt is handled by Android; Quick Search only receives whether authentication succeeded and never accesses your fingerprint, face, or PIN data.
-- Preferences: Hidden/pinned apps, contacts, files, nicknames, section order, layout choices, aliases, custom search engines, custom tools, pinned notification shortcuts, At a Glance options, Home widget panel layout, and widget settings stored locally. Sensitive items such as AI provider API keys are stored with EncryptedSharedPreferences when available.
-- AI features (optional): If you add an API key for an AI provider (Google Gemini, OpenAI, Anthropic, Groq, Meta, OpenCode, OpenRouter, or a custom OpenAI-compatible endpoint you configure) and use AI answers, `@help` questions, or custom AI tools, your query and any personal context you provide are sent to that provider to generate a response. When you search with multiple models at once, the query is sent to each provider whose model you picked. OpenRouter (openrouter.ai) forwards requests to the underlying model provider according to your OpenRouter account settings; Quick Search identifies itself to OpenRouter only by app name and project URL. Scheduled Custom Info items in At a Glance send their saved prompt to the provider you chose at the times you schedule, in the background. Custom endpoints on your local network may use unencrypted HTTP if you enter an http:// address. Request details may be logged to your device's logcat for troubleshooting, with API keys redacted, and are not sent to the developer.
+- Preferences: Hidden/pinned apps, contacts, files, nicknames, section order, layout choices, aliases, custom search engines, custom tools, pinned notification shortcuts, At a Glance options, Home widget panel layout, and widget settings stored locally. Sensitive items such as AI provider API keys are encrypted with a key held in Android Keystore.
+- AI features (optional): If you add an API key for an AI provider (Google Gemini, OpenAI, Anthropic, Groq, Meta, OpenCode, OpenRouter, or a custom OpenAI-compatible endpoint you configure) and use AI answers, `@help` questions, or custom AI tools, your query and any personal context you provide are sent to that provider to generate a response. When you search with multiple models at once, the query is sent to each provider whose model you picked. OpenRouter (openrouter.ai) forwards requests to the underlying model provider according to your OpenRouter account settings; Quick Search identifies itself to OpenRouter only by app name and project URL. Scheduled Custom Info items in At a Glance send their saved prompt to the provider you chose at the times you schedule, in the background. Custom endpoints, such as a server on your local network, use unencrypted HTTP if you enter an http:// address. Request details may be logged to your device's logcat for troubleshooting, with API keys redacted, and are not sent to the developer.
 - Dictionary (optional): When the dictionary tool is enabled and you search for a definition (for example "define serendipity"), the word you look up is sent to the Free Dictionary API (api.dictionaryapi.dev) to fetch its definition. No API key or other personal data is included.
 - Weather (optional): When you look up the weather, the location name you type or save is sent to Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com) to find the place and fetch its forecast. Your device's GPS location is not used, and no API key or other personal data is included.
 - World clock: City times are calculated on your device; no network request is made.
@@ -40,7 +47,7 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 
 ## How we use data
 - Provide search results for apps, contacts, calendar events, files, notes, settings, and shortcuts.
-- Show notification dots, notification history, At a Glance items, media controls, and reminders; lock apps; and perform the Lock Screen gesture when you enable those features.
+- Show notification dots, notification history, At a Glance items, media controls, and reminders; lock apps; and run the gestures, floating button, and SpeedBump when you enable those features.
 - Maintain your preferences (pinned/hidden items, nicknames, filters, widget look, shortcuts).
 - Show websites you open in the in-app browser and block ads on them, unless you allow ads for a site.
 - Generate AI answers through the provider you choose, and fetch weather, dictionary definitions, and currency rates, when you request them.
@@ -54,19 +61,19 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Queries you open with other search engines, and pages you open in the in-app browser, are sent to those websites at your direction.
 - Notification actions and replies you send from At a Glance go to the app that posted the notification.
 - Diagnostic logs (optional): Quick Search never sends logs automatically. If you choose to share a log from the app, for example to report a bug, it is shared through the app you pick, such as your email app. The log includes your device model, Android version, app version, memory details, the time, and Quick Search's own recent log output, which can include details of recent AI requests (with API keys redacted). Review the log before sending if you're concerned about its contents.
-- The app also makes these requests that do not include your personal data:
+- The app also makes these requests, which do not include your name, contacts, or other personal details:
   - Daily currency exchange rates for the currency converter, from the open currency-api dataset (served from cdn.jsdelivr.net, with latest.currency-api.pages.dev as a mirror) and, as a last fallback, the European Central Bank (ecb.europa.eu).
-  - Release notes from GitHub (api.github.com).
-  - Website icons from Google (google.com/s2/favicons) when you add a custom search engine.
+  - Website icons from Google (google.com/s2/favicons) when you add a custom search engine, which sends that site's domain.
+  - Website icons for bookmarks, fetched directly from the bookmarked site, which receives the request like any other visit.
   - In the Google Play version, Google Play's in-app review and update services.
 
 ## Storage and retention
-- Preferences, notes, reminders, notification history, in-app browser cookies and site data, and caches are stored locally on your device. API keys are stored encrypted when the device supports it; personal context is stored locally in preferences.
-- Some preferences (such as layout and pinned items) may be included in Android's device backup to your Google account if you have backup enabled. API keys, notification history, usage history, launch counts, and hidden-item lists are excluded from backup.
-- App, contact, calendar, and file data are refreshed from the device as needed. Clearing the app's data or uninstalling removes locally stored preferences, notes, reminders, notification history, in-app browser data, and caches. You can also clear cached apps from in-app settings.
+- Preferences, notes, reminders, notification history, in-app browser cookies and site data, and caches are stored locally on your device. API keys and AI personal context are stored encrypted when the device supports it.
+- If you have Android backup enabled, your Quick Search data, such as settings, pinned and hidden items, notes, bookmarks, and reminders, may be included in Android's device backup to your Google account or in a transfer to a new device. Encrypted API keys and personal context, search history, notification history, and app usage and launch history are excluded.
+- App, contact, calendar, and file data are refreshed from the device as needed. Clearing the app's data or uninstalling removes locally stored preferences, notes, reminders, notification history, in-app browser data, and caches. You can also reload search data with Refresh Data in settings.
 
 ## Permissions
-- Usage Access (required): Needed to list and rank recently used apps.
+- Usage Access (optional): Used to show your screen time and app usage, and to help sort apps by usage. App search and suggestions work without it.
 - QUERY_ALL_PACKAGES: Declared to show installed apps in search results and the launcher grid.
 - Access hidden profiles: Used to show apps in Android Private Space, when you use it.
 - Contacts (optional): Needed to search and act on your contacts.
@@ -74,31 +81,34 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Phone calls (optional): Lets Quick Search place a call directly when you tap call on a contact. Without it, calls open in your dialer instead.
 - Answer phone calls (optional): Used only to end an ongoing call when you tap hang up in At a Glance. Without it, the call screen opens instead.
 - Calendar (optional): Needed to search and show your calendar events. Read-only.
-- Storage/Media and All files access (optional): Needed to search file names across your device storage. File contents are not read. On older Android versions, storage write access is used only to save exported backups and the feature list to your Downloads folder. Scheduled auto-backups only write to the folder you pick through Android's folder picker.
+- Storage/Media and All files access (optional): Needed to search file names across your device storage, and to show thumbnails and previews. File contents are not searched or indexed. On older Android versions, storage write access is used only to save exported backups and the feature list to your Downloads folder. Scheduled auto-backups only write to the folder you pick through Android's folder picker.
 - Notification access (optional): Used for notification dots, notification history, At a Glance, and media controls, as described above. You grant it in Android settings and can revoke it at any time.
-- Accessibility service (optional): Used only to lock the device when you invoke the configured double-tap Home gesture. You must explicitly agree before Quick Search opens Android's Accessibility settings, and you can disable the service at any time in Android settings.
+- Accessibility service (optional): Used only for the double-tap lock gesture, edge swipe, floating button, notch gestures, and SpeedBump and App Lock outside Quick Search, as described above. You must explicitly agree before Quick Search opens Android's Accessibility settings, and you can disable the service at any time in Android settings.
 - Notifications (optional): Used to show reminders and the shortcuts and notes you pin to the notification shade.
 - Alarms and reminders: Exact alarm scheduling and starting at boot are used only to deliver reminders and scheduled Custom Info on time and to reschedule them after a restart. Set alarm lets the alarm tool hand an alarm or timer to your clock app.
 - Expand status bar: Used to open the notification shade when you use the configured gesture.
 - Request app uninstall: Used to open Android's uninstall dialog when you choose to uninstall an app. Android always asks you to confirm.
 - Biometric: Used through Android's system prompt for app lock, as described above.
 - Vibration: Used for haptic feedback.
-- Network: Used for web suggestions, AI features, the in-app browser, weather and dictionary lookups, currency rates, release notes, website icons, and external searches, as described above.
+- Network: Used for web suggestions, AI features, the in-app browser, weather and dictionary lookups, currency rates, website icons, and external searches, as described above.
+- Local network / Nearby devices (optional, Android 17 and later): Used only to open pages on your local network in the in-app browser and to reach an AI provider you run on a local server. Quick Search asks for it only when you use one of these.
 - Network and Wi-Fi state: Used only for At a Glance items that show Wi-Fi sign-in and hotspot status.
 
 ## Security
-- Local processing by default; HTTPS is used for all built-in outbound requests. Plain HTTP is only used if you configure a custom AI endpoint with an http:// address.
-- API keys are stored with EncryptedSharedPreferences where supported and excluded from backups. No backend operated by the developer stores your data.
+- Local processing by default; HTTPS is used for all built-in outbound requests. Plain HTTP is only used for http:// addresses you enter or open, such as a custom AI endpoint, a bookmark, or a page in the in-app browser.
+- API keys are encrypted using Android Keystore and excluded from Android device backups. They are included in a Quick Search backup file only if you select them. No backend operated by the developer stores your data.
 
 ## Your choices
 - Turn off web suggestions in settings to stop sending typed text to Google.
 - Do not add an AI provider API key if you do not want queries sent to AI providers; remove keys and personal context in settings to stop further use.
-- Turn off “Open Search Results in In-App Browser” to open web results in your default browser instead.
+- Set “Open results in” to your default browser in Search Engine settings to open web results there instead of the in-app browser.
+- Clear or turn off search history in settings.
+- Don't grant, or revoke, Usage Access to keep app usage data inaccessible.
 - Turn off or decline Contacts, Phone, Microphone, Calendar, and Storage permissions to keep those data types inaccessible.
 - Don't grant, or revoke, Quick Search's notification access in Android settings to stop notification dots, notification history, and notification-based At a Glance items. You can also hide apps from notification history or clear it in settings.
 - Turn off At a Glance items, Custom Info, reminders, or scheduled auto-backups you don't want.
-- Choose “Not now” when asked about Accessibility access, or disable “Quick Search Lock Screen” in Android's Accessibility settings, to keep the Lock Screen gesture inactive.
-- Clear app data or uninstall to remove local preferences, notes, and caches; use in-app options to clear cached apps or edit pinned/hidden items.
+- Choose “Not now” when asked about Accessibility access, or turn off “Quick Search” in Android's Accessibility settings, to keep the features that depend on it inactive.
+- Clear app data or uninstall to remove local preferences, notes, and caches; use in-app options to edit pinned/hidden items.
 
 ## Children
 Quick Search is not directed to children under 13 and should not be used by them.

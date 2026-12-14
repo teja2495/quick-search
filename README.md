@@ -31,15 +31,15 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Screen Time**: Search `Screen Time` to check daily phone usage.
 - **Top Matches**: See the best result across all categories, with configurable categories and priority.
 - **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps. Drag one pinned app onto another to create a folder. Pinned contacts show in a grid you can drag to reorder.
-- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage; exclude apps; and uninstall several at once.
+- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage; drag apps together into folders; exclude apps; and uninstall several at once.
 - **Search History**: Switch between recent queries and recently opened results.
 - **Aliases & Triggers**: Type an alias before or after a query to target a section, engine, tool, or file type, with as many aliases as you like. Long-press any result to set trigger words that open it automatically.
 
 ### 🌐 Web & AI
-- **30 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser.
+- **31 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser; long-press an engine to open it the other way just once.
 - **Web Suggestions**: Suggestions as you type, with a configurable count.
 - **In-App Browser**: Open results in a built-in browser drawer with ad blocking (allow ads per site), desktop mode, and quick hand-off to your default browser.
-- **AI Search**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
+- **AI Search**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider, including self-hosted servers on your local network. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
 - **Custom AI Tools**: Build your own AI-powered tools (requires an API key).
 
 ### 🧰 Tools
@@ -55,14 +55,14 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Set as Launcher**: Use Quick Search as your home screen, with app lock, Android Private Space support, more system app shortcuts, and customizable swipe and double-tap gestures.
 - **At a Glance**: Today's events, reminders, alarms and timers, media controls, missed and ongoing calls, OTP codes, weather, battery and device status, app notifications, and AI-powered Custom Info. Act on and reply to app notifications right from Home. Also available as a widget for any launcher.
 - **Widgets Panel**: Swipe right to open a side panel for any Android widget, with multiple reorderable pages, widget stacks, and folders, and pin widgets to Home. Works with or without Quick Search as your launcher.
-- **Home Screen Widgets**: Search, custom buttons, media controls, note, countdown, reminders, world clock, and At a Glance widgets with extensive customization.
+- **Home Screen Widgets**: Search, custom buttons, media controls, calendar, note, countdown, reminders, world clock, and At a Glance widgets with extensive customization.
 - **More Ways to Launch**: Default assistant, Quick Settings tile, overlay mode over other apps, system-wide edge swipe, notch gestures (tap the camera cutout), and a floating button.
 - **SpeedBump**: Add a short delay before chosen apps open to break habitual opening, even when launched from other launchers.
 
 ### 🎨 Customization
-- **Themes**: Mono, Forest, Aurora, and Sunset themes; Material You; custom accent colors; AMOLED black.
-- **Backgrounds**: Use your wallpaper or any image, with transparency and blur controls.
-- **Layout**: Compact card-less layout, bottom search bar, in-app voice search (optionally always in English), font size, system font, adjustable icon corners, and themed icons.
+- **Themes**: Light and dark modes; 10 color palettes, including Forest, Aurora, Sunset, and Lavender, with adjustable intensity; Material You; custom accent colors; AMOLED black.
+- **Backgrounds**: Use your wallpaper or any image, with transparency and blur controls, plus separate transparency for overlay mode.
+- **Layout**: Compact card-less layout, bottom search bar, One-Handed Mode, in-app voice search (optionally always in English), font size, system font, adjustable icon corners, icon packs, and themed icons.
 - **Backup & Restore**: Import/export settings, scheduled auto-backups to a folder you pick, plus automatic Android backup.
 - **Languages**: Available in 24 languages, including Arabic, Bengali, Chinese, German, Hindi, Japanese, Korean, Spanish, Tamil, Telugu, Thai, Ukrainian, Urdu, and Vietnamese.
 
