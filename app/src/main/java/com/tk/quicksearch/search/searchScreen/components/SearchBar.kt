@@ -22,6 +22,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -659,6 +660,8 @@ internal fun PersistentSearchBar(
                             text = text,
                             style = MaterialTheme.typography.titleMedium,
                             color = placeholderColor,
+                            maxLines = 1,
+                            modifier = Modifier.basicMarquee(),
                         )
                     }
                 },

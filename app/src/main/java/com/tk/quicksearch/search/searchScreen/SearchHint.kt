@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,6 +18,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionUiMetadataRegistry
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.notificationHistory.NotificationHistoryAccess
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import kotlinx.coroutines.delay
 
@@ -44,6 +46,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
     val calculatorEnabled = state.isBooleanSettingEnabled(SearchToolType.CALCULATOR.setting)
     val unitConverterEnabled = state.isBooleanSettingEnabled(SearchToolType.UNIT_CONVERTER.setting)
     val dateCalculatorEnabled = state.isBooleanSettingEnabled(SearchToolType.DATE_CALCULATOR.setting)
+    val notificationAccessGranted by NotificationHistoryAccess.granted.collectAsState()
     // stringArrayResource returns a new array each call; arrays compare by identity, so key on a list
     val cycleHints = stringArrayResource(R.array.search_hints_cycle).toList()
     // Indices must stay in sync with R.array.search_hints_cycle order in strings.xml
@@ -54,6 +57,8 @@ internal fun rememberSearchHint(state: SearchUiState): String {
         state.hasContactPermission,
         state.hasCalendarPermission,
         state.hasFilePermission,
+        state.hasUsagePermission,
+        notificationAccessGranted,
         state.hasApiKey,
         calculatorEnabled,
         unitConverterEnabled,
@@ -65,22 +70,37 @@ internal fun rememberSearchHint(state: SearchUiState): String {
         state.weatherLocationConfigured,
     ) {
         val gated = listOf(
-            cycleHints[0] to (SearchSection.CONTACTS !in state.disabledSections && state.hasContactPermission),
-            cycleHints[1] to (SearchSection.FILES !in state.disabledSections && state.hasFilePermission),
-            cycleHints[2] to (SearchSection.CALENDAR !in state.disabledSections && state.hasCalendarPermission),
-            cycleHints[3] to (SearchSection.APPS !in state.disabledSections),
-            cycleHints[4] to (SearchSection.APP_SHORTCUTS !in state.disabledSections),
-            cycleHints[5] to (SearchSection.SETTINGS !in state.disabledSections),
-            cycleHints[6] to state.currencyConverterEnabled,
-            cycleHints[7] to unitConverterEnabled,
-            cycleHints[8] to dateCalculatorEnabled,
-            cycleHints[9] to calculatorEnabled,
-            cycleHints[10] to state.worldClockEnabled,
-            cycleHints[11] to state.dictionaryEnabled,
-            cycleHints[12] to state.weatherEnabled,
-            cycleHints[13] to true,
-            cycleHints[14] to true,
-            cycleHints[15] to true,
+            cycleHints[0] to
+                (
+                    SearchSection.APPS !in state.disabledSections &&
+                        SearchSection.CONTACTS !in state.disabledSections && state.hasContactPermission &&
+                        SearchSection.FILES !in state.disabledSections && state.hasFilePermission
+                ),
+            cycleHints[1] to (SearchSection.CALENDAR !in state.disabledSections && state.hasCalendarPermission),
+            cycleHints[2] to (SearchSection.APP_SHORTCUTS !in state.disabledSections),
+            cycleHints[3] to (SearchSection.SETTINGS !in state.disabledSections),
+            cycleHints[4] to state.currencyConverterEnabled,
+            cycleHints[5] to unitConverterEnabled,
+            cycleHints[6] to dateCalculatorEnabled,
+            cycleHints[7] to calculatorEnabled,
+            cycleHints[8] to state.worldClockEnabled,
+            cycleHints[9] to state.dictionaryEnabled,
+            cycleHints[10] to state.weatherEnabled,
+            cycleHints[11] to true,
+            cycleHints[12] to true,
+            cycleHints[13] to (SearchSection.REMINDERS !in state.disabledSections),
+            // Screen Time only matches English search terms, so its hint isn't translated
+            cycleHints[14] to state.hasUsagePermission,
+            // Notification History is found through the device settings section
+            cycleHints[15] to
+                (SearchSection.SETTINGS !in state.disabledSections && notificationAccessGranted == true),
+            cycleHints[16] to state.hasApiKey,
+            cycleHints[17] to state.hasApiKey,
+            cycleHints[18] to
+                (
+                    SearchSection.NOTES !in state.disabledSections &&
+                        SearchSection.REMINDERS !in state.disabledSections
+                ),
         )
         listOf(hintSearchAnything) + gated.filter { it.second }.map { it.first }.shuffled()
     }

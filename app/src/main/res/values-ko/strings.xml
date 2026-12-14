@@ -39,10 +39,8 @@
     <string name="search_hint_static">무엇이든 검색</string>
     <string name="search_hint_world_clock">지역을 입력하면 현지 시간을 확인할 수 있습니다</string>
     <string-array name="search_hints_cycle">
-        <item>연락처 검색</item>
-        <item>파일 검색</item>
+        <item >앱, 연락처, 파일</item>
         <item>캘린더 일정</item>
-        <item>앱 검색</item>
         <item>@string/section_app_shortcuts</item>
         <item>설정 검색</item>
         <item>5 USD to INR</item>
@@ -54,7 +52,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help 테마는 어떻게 변경하나요?</item>
+        <item >하늘은 왜 파란가요?</item>
+        <item >메모 및 리마인더</item>
     </string-array>
     <string name="search_provider_description">Quick Search로 앱, 연락처, 파일, 설정 등을 검색하세요.</string>
 

@@ -40,10 +40,8 @@
     <string name="search_hint_static">যেকোনো কিছু খুঁজুন</string>
     <string name="search_hint_world_clock">স্থানীয় সময় জানতে কোনো স্থানের নাম লিখুন</string>
     <string-array name="search_hints_cycle">
-        <item>পরিচিতি খুঁজুন</item>
-        <item>ফাইল খুঁজুন</item>
+        <item >অ্যাপ, পরিচিতি ও ফাইল</item>
         <item>ক্যালেন্ডার ইভেন্ট</item>
-        <item>অ্যাপ খুঁজুন</item>
         <item>@string/section_app_shortcuts</item>
         <item>সেটিংস খুঁজুন</item>
         <item>5 USD to INR</item>
@@ -55,7 +53,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help থিম কীভাবে পরিবর্তন করব?</item>
+        <item >আকাশ নীল কেন?</item>
+        <item >নোট ও রিমাইন্ডার</item>
     </string-array>
     <string name="search_provider_description">Quick Search দিয়ে অ্যাপ, পরিচিতি, ফাইল, সেটিংস এবং আরও অনেক কিছু খুঁজুন।</string>
 

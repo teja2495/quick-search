@@ -39,10 +39,8 @@
     <string name="search_hint_static">Her şeyi ara</string>
     <string name="search_hint_world_clock">Yerel saati öğrenmek için bir yer girin</string>
     <string-array name="search_hints_cycle">
-    <item>Kişilerde ara</item>
-    <item>Dosyalarda ara</item>
+        <item >Uygulamalar, kişiler ve dosyalar</item>
     <item>Takvim etkinlikleri</item>
-    <item>Uygulamalarda ara</item>
     <item>@string/section_app_shortcuts</item>
     <item>Ayarlarda ara</item>
     <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
     <item>New York hava durumu</item>
     <item>Set alarm at 8am</item>
     <item>Start timer for 20min</item>
-    <item>Pickup food at 6pm</item>
+    <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Temayı nasıl değiştiririm?</item>
+        <item >Gökyüzü neden mavi?</item>
+        <item >Notlar ve hatırlatıcılar</item>
 </string-array>
 <string name="search_provider_description">Quick Search ile uygulamaları, kişileri, dosyaları, ayarları ve daha fazlasını arayın.</string>
 

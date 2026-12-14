@@ -39,10 +39,8 @@
     <string name="search_hint_static">Αναζήτηση για οτιδήποτε</string>
     <string name="search_hint_world_clock">Εισαγάγετε μια τοποθεσία για να δείτε την τοπική ώρα</string>
     <string-array name="search_hints_cycle">
-        <item >Αναζήτηση επαφών</item>
-        <item >Αναζήτηση αρχείων</item>
+        <item >Εφαρμογές, επαφές και αρχεία</item>
         <item >Συμβάντα ημερολογίου</item>
-        <item >Αναζήτηση εφαρμογών</item>
         <item >@string/section_app_shortcuts</item>
         <item >Αναζήτηση ρυθμίσεων</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Καιρός στη Νέα Υόρκη</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Πώς αλλάζω το θέμα;</item>
+        <item >Γιατί ο ουρανός είναι μπλε;</item>
+        <item >Σημειώσεις και υπενθυμίσεις</item>
     </string-array>
     <string name="search_provider_description">Αναζητήστε εφαρμογές, επαφές, αρχεία, ρυθμίσεις και πολλά άλλα με το Quick Search.</string>
 

@@ -39,10 +39,8 @@
     <string name="search_hint_static">搜索任何内容</string>
     <string name="search_hint_world_clock">输入任意地点以获取其当地时间</string>
     <string-array name="search_hints_cycle">
-        <item >搜索联系人</item>
-        <item >搜索文件</item>
+        <item >应用、联系人和文件</item>
         <item >日历日程</item>
-        <item >搜索应用</item>
         <item >@string/section_app_shortcuts</item>
         <item >搜索设置</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >纽约天气</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help 如何更换主题？</item>
+        <item >天空为什么是蓝色的？</item>
+        <item >笔记和提醒</item>
     </string-array>
     <string name="search_provider_description">使用 Quick Search 搜索应用、联系人、文件、设置等更多内容。</string>
 

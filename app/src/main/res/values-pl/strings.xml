@@ -39,10 +39,8 @@
     <string name="search_hint_static">Szukaj czegokolwiek</string>
     <string name="search_hint_world_clock">Wpisz dowolne miejsce, aby sprawdzić czas lokalny</string>
     <string-array name="search_hints_cycle">
-        <item >Szukaj kontaktów</item>
-        <item >Szukaj plików</item>
+        <item >Aplikacje, kontakty i pliki</item>
         <item >Wydarzenia z kalendarza</item>
-        <item >Szukaj aplikacji</item>
         <item >@string/section_app_shortcuts</item>
         <item >Szukaj w ustawieniach</item>
         <item >5 USD to INR</item>
@@ -54,7 +52,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Jak zmienić motyw?</item>
+        <item >Dlaczego niebo jest niebieskie?</item>
+        <item >Notatki i przypomnienia</item>
     </string-array>
     <string name="search_provider_description">Szukaj aplikacji, kontaktów, plików, ustawień i innych za pomocą Quick Search.</string>
 

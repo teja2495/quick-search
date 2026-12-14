@@ -39,10 +39,8 @@
     <string name="search_hint_static">ఏదైనా శోధించండి</string>
     <string name="search_hint_world_clock">స్థానిక సమయాన్ని తెలుసుకోవడానికి ఏదైనా స్థలాన్ని నమోదు చేయండి</string>
     <string-array name="search_hints_cycle">
-        <item >పరిచయాలను శోధించండి</item>
-        <item >ఫైళ్లను శోధించండి</item>
+        <item >యాప్‌లు, పరిచయాలు, ఫైళ్లు</item>
         <item >క్యాలెండర్ ఈవెంట్‌లు</item>
-        <item >యాప్‌లను శోధించండి</item>
         <item >@string/section_app_shortcuts</item>
         <item >సెట్టింగ్‌లను శోధించండి</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >న్యూయార్క్ వాతావరణం</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help థీమ్‌ను ఎలా మార్చాలి?</item>
+        <item >ఆకాశం నీలంగా ఎందుకు ఉంటుంది?</item>
+        <item >గమనికలు &amp; రిమైండర్‌లు</item>
     </string-array>
     <string name="search_provider_description">Quick Search ద్వారా యాప్‌లు, పరిచయాలు, ఫైళ్లు, సెట్టింగ్‌లు మరియు మరిన్నింటిని శోధించండి.</string>
 

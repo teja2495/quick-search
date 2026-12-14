@@ -53,10 +53,8 @@
     <string name="search_hint_static">Search Anything</string>
     <string name="search_hint_world_clock">Enter any place to get their local time</string>
     <string-array name="search_hints_cycle">
-        <item >Search Contacts</item>
-        <item >Search Files</item>
+        <item >Apps, Contacts &amp; Files</item>
         <item >Calendar Events</item>
-        <item >Search Apps</item>
         <item >@string/section_app_shortcuts</item>
         <item >Search Settings</item>
         <item >5 USD to INR</item>
@@ -68,7 +66,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help How do I change the theme?</item>
+        <item >Why is the sky blue?</item>
+        <item >Notes &amp; Reminders</item>
     </string-array>
     <string name="search_provider_description">Search apps, contacts, files, settings, and more with Quick Search.</string>
 

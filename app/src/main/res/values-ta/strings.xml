@@ -40,10 +40,8 @@
     <string name="search_hint_static">எதையும் தேடு</string>
     <string name="search_hint_world_clock">ஓர் இடத்தின் உள்ளூர் நேரத்தை அறிய அதன் பெயரை உள்ளிடவும்</string>
     <string-array name="search_hints_cycle">
-        <item>தொடர்புகளைத் தேடு</item>
-        <item>கோப்புகளைத் தேடு</item>
+        <item >பயன்பாடுகள், தொடர்புகள், கோப்புகள்</item>
         <item>காலண்டர் நிகழ்வுகள்</item>
-        <item>பயன்பாடுகளைத் தேடு</item>
         <item>@string/section_app_shortcuts</item>
         <item>அமைப்புகளைத் தேடு</item>
         <item>5 USD to INR</item>
@@ -55,7 +53,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help தீமை எப்படி மாற்றுவது?</item>
+        <item >வானம் ஏன் நீலமாக உள்ளது?</item>
+        <item >குறிப்புகள் &amp; நினைவூட்டல்கள்</item>
     </string-array>
     <string name="search_provider_description">Quick Search மூலம் பயன்பாடுகள், தொடர்புகள், கோப்புகள், அமைப்புகள் மற்றும் பலவற்றைத் தேடுங்கள்.</string>
 

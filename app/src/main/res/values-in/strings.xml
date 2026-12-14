@@ -39,10 +39,8 @@
     <string name="search_hint_static">Cari Apa Saja</string>
     <string name="search_hint_world_clock">Masukkan tempat mana saja untuk melihat waktu setempat</string>
     <string-array name="search_hints_cycle">
-        <item >Cari Kontak</item>
-        <item >Cari File</item>
+        <item >Aplikasi, Kontak &amp; File</item>
         <item >Acara Kalender</item>
-        <item >Cari Aplikasi</item>
         <item >@string/section_app_shortcuts</item>
         <item >Cari Pengaturan</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Bagaimana cara mengganti tema?</item>
+        <item >Mengapa langit berwarna biru?</item>
+        <item >Catatan &amp; Pengingat</item>
     </string-array>
     <string name="search_provider_description">Cari aplikasi, kontak, file, pengaturan, dan lainnya dengan Quick Search.</string>
 

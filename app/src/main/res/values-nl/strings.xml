@@ -39,10 +39,8 @@
     <string name="search_hint_static">Alles doorzoeken</string>
     <string name="search_hint_world_clock">Voer een plaats in om de lokale tijd te zien</string>
     <string-array name="search_hints_cycle">
-        <item >Contacten doorzoeken</item>
-        <item >Bestanden doorzoeken</item>
+        <item >Apps, contacten en bestanden</item>
         <item >Agenda-afspraken</item>
-        <item >Apps doorzoeken</item>
         <item >@string/section_app_shortcuts</item>
         <item >Instellingen doorzoeken</item>
         <item >5 USD to INR</item>
@@ -54,7 +52,12 @@
         <item >Weather in New York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Hoe wijzig ik het thema?</item>
+        <item >Waarom is de lucht blauw?</item>
+        <item >Notities en herinneringen</item>
     </string-array>
     <string name="search_provider_description">Doorzoek apps, contacten, bestanden, instellingen en meer met Quick Search.</string>
 

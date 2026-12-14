@@ -39,10 +39,8 @@
     <string name="search_hint_static">ابحث عن أي شيء</string>
     <string name="search_hint_world_clock">أدخل أي مكان لمعرفة التوقيت المحلي الخاص به</string>
     <string-array name="search_hints_cycle">
-        <item>ابحث في جهات الاتصال</item>
-        <item>ابحث عن الملفات</item>
+        <item >التطبيقات وجهات الاتصال والملفات</item>
         <item>أحداث التقويم</item>
-        <item>ابحث عن التطبيقات</item>
         <item>@string/section_app_shortcuts</item>
         <item>ابحث في الإعدادات</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item>الطقس في نيويورك</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help كيف أغيّر المظهر؟</item>
+        <item >لماذا السماء زرقاء؟</item>
+        <item >الملاحظات والتذكيرات</item>
     </string-array>
     <string name="search_provider_description">ابحث في التطبيقات وجهات الاتصال والملفات والإعدادات والمزيد باستخدام Quick Search.</string>
 

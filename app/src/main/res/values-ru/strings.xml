@@ -39,10 +39,8 @@
     <string name="search_hint_static">Искать везде</string>
     <string name="search_hint_world_clock">Введите любое место, чтобы узнать местное время</string>
     <string-array name="search_hints_cycle">
-    <item>Искать в контактах</item>
-    <item>Искать в файлах</item>
+        <item >Приложения, контакты и файлы</item>
     <item>События календаря</item>
-    <item>Искать в приложениях</item>
     <item>@string/section_app_shortcuts</item>
     <item>Искать в настройках</item>
     <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
     <item>Погода в Нью-Йорке</item>
     <item>Set alarm at 8am</item>
     <item>Start timer for 20min</item>
-    <item>Pickup food at 6pm</item>
+    <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Как сменить тему?</item>
+        <item >Почему небо голубое?</item>
+        <item >Заметки и напоминания</item>
 </string-array>
 <string name="search_provider_description">Поиск приложений, контактов, файлов, настроек и многого другого с помощью Quick Search.</string>
 

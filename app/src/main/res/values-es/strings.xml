@@ -39,10 +39,8 @@
     <string name="search_hint_static">Busca lo que sea</string>
     <string name="search_hint_world_clock">Introduce cualquier lugar para ver su hora local</string>
     <string-array name="search_hints_cycle">
-        <item >Buscar contactos</item>
-        <item >Buscar archivos</item>
+        <item >Aplicaciones, contactos y archivos</item>
         <item >Eventos del calendario</item>
-        <item >Buscar aplicaciones</item>
         <item >@string/section_app_shortcuts</item>
         <item >Buscar en ajustes</item>
         <!-- These examples should not be translated -->
@@ -55,7 +53,12 @@
         <item >Clima en Nueva York</item>
         <item >Set alarm at 8am</item>
         <item >Start timer for 20min</item>
-        <item >Pickup food at 6pm</item>
+        <item >Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help ¿Cómo cambio el tema?</item>
+        <item >¿Por qué el cielo es azul?</item>
+        <item >Notas y recordatorios</item>
     </string-array>
     <string name="search_provider_description">Busca aplicaciones, contactos, archivos, ajustes y más con Quick Search.</string>
 

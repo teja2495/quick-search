@@ -40,10 +40,8 @@
     <string name="search_hint_static">Tìm kiếm mọi thứ</string>
     <string name="search_hint_world_clock">Nhập địa điểm để xem giờ địa phương</string>
     <string-array name="search_hints_cycle">
-        <item>Tìm trong danh bạ</item>
-        <item>Tìm tệp</item>
+        <item >Ứng dụng, danh bạ và tệp</item>
         <item>Sự kiện lịch</item>
-        <item>Tìm kiếm ứng dụng</item>
         <item>@string/section_app_shortcuts</item>
         <item>Tìm cài đặt</item>
         <item>5 USD to INR</item>
@@ -55,7 +53,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Làm sao để đổi giao diện?</item>
+        <item >Vì sao bầu trời màu xanh?</item>
+        <item >Ghi chú và lời nhắc</item>
     </string-array>
     <string name="search_provider_description">Tìm ứng dụng, danh bạ, tệp, cài đặt và nhiều nội dung khác với Quick Search.</string>
 

@@ -37,10 +37,8 @@
     <string name="search_hint_static">ค้นหาทุกอย่าง</string>
     <string name="search_hint_world_clock">ป้อนสถานที่ใดก็ได้เพื่อดูเวลาท้องถิ่น</string>
     <string-array name="search_hints_cycle">
-        <item>ค้นหารายชื่อติดต่อ</item>
-        <item>ค้นหาไฟล์</item>
+        <item >แอป รายชื่อติดต่อ และไฟล์</item>
         <item>กิจกรรมในปฏิทิน</item>
-        <item>ค้นหาแอป</item>
         <item>@string/section_app_shortcuts</item>
         <item>ค้นหาการตั้งค่า</item>
         <item>5 USD to INR</item>
@@ -52,7 +50,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help เปลี่ยนธีมอย่างไร</item>
+        <item >ทำไมท้องฟ้าเป็นสีฟ้า</item>
+        <item >โน้ตและการช่วยเตือน</item>
     </string-array>
     <string name="search_provider_description">ค้นหาแอป รายชื่อติดต่อ ไฟล์ การตั้งค่า และอื่นๆ ด้วย Quick Search</string>
     <string name="action_add_to_home">เพิ่มไปยังหน้าหลัก</string>

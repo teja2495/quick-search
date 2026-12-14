@@ -39,10 +39,8 @@
     <string name="search_hint_static">Шукати будь-що</string>
     <string name="search_hint_world_clock">Введіть назву місця, щоб дізнатися місцевий час</string>
     <string-array name="search_hints_cycle">
-        <item>Пошук контактів</item>
-        <item>Пошук файлів</item>
+        <item >Застосунки, контакти та файли</item>
         <item>Події календаря</item>
-        <item>Пошук застосунків</item>
         <item>@string/section_app_shortcuts</item>
         <item>Пошук налаштувань</item>
         <!-- Keep recognized query syntax in English. -->
@@ -55,7 +53,12 @@
         <item>Weather in New York</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help Як змінити тему?</item>
+        <item >Чому небо блакитне?</item>
+        <item >Нотатки та нагадування</item>
     </string-array>
     <string name="search_provider_description">Шукайте застосунки, контакти, файли, налаштування тощо за допомогою Quick Search.</string>
     <!-- ============================================================================

@@ -40,10 +40,8 @@
     <string name="search_hint_static">کچھ بھی تلاش کریں</string>
     <string name="search_hint_world_clock">مقامی وقت جاننے کے لیے کسی جگہ کا نام لکھیں</string>
     <string-array name="search_hints_cycle">
-        <item>رابطے تلاش کریں</item>
-        <item>فائلیں تلاش کریں</item>
+        <item >ایپس، رابطے اور فائلیں</item>
         <item>کیلنڈر کے ایونٹس</item>
-        <item>ایپس تلاش کریں</item>
         <item>@string/section_app_shortcuts</item>
         <item>ترتیبات تلاش کریں</item>
         <item>5 USD to INR</item>
@@ -55,7 +53,12 @@
         <item>نیویارک کا موسم</item>
         <item>Set alarm at 8am</item>
         <item>Start timer for 20min</item>
-        <item>Pickup food at 6pm</item>
+        <item>Laundry every Friday</item>
+        <item >Screen Time</item>
+        <item >@string/settings_shortcut_notification_history</item>
+        <item >\@help تھیم کیسے تبدیل کروں؟</item>
+        <item >آسمان نیلا کیوں ہے؟</item>
+        <item >نوٹس اور یاد دہانیاں</item>
     </string-array>
     <string name="search_provider_description">Quick Search سے ایپس، رابطے، فائلیں، ترتیبات اور بہت کچھ تلاش کریں۔</string>
 
