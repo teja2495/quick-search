@@ -30,6 +30,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.VisibilityThreshold
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
+import com.tk.quicksearch.shared.util.HiddenFeatures
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -141,7 +142,7 @@ internal fun AllAppsDrawer(
     val folderState = remember(preferences) { AllAppsFoldersState(save = preferences::setAllAppsFolders) }
     LaunchedEffect(preferences) {
         withContext(Dispatchers.IO) {
-            folderState.load(preferences.getAllAppsFolders())
+            if (HiddenFeatures.ALL_APPS_FOLDERS) folderState.load(preferences.getAllAppsFolders())
             showPrivateSpaceApps = preferences.uiPreferences.isAllAppsPrivateSpaceShown()
         }
         isLoaded = true
@@ -511,7 +512,7 @@ internal fun AllAppsDrawer(
                                                 onStart = { folderDrag.start(app) },
                                                 onDrag = folderDrag::dragBy,
                                                 onEnd = folderDrag::end,
-                                        ).takeIf { isSortedByName && !isSearching },
+                                        ).takeIf { HiddenFeatures.ALL_APPS_FOLDERS && isSortedByName && !isSearching },
                                 isDragged = folderDrag.app?.launchCountKey() == app.launchCountKey(),
                                 isMergeTarget = app.launchCountKey() == mergeTargetKey,
                                 appActions =

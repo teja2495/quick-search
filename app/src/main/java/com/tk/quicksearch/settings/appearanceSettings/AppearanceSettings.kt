@@ -38,6 +38,7 @@ import com.tk.quicksearch.shared.ui.components.ExpandableCardStack
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleTileContent
+import com.tk.quicksearch.shared.util.HiddenFeatures
 
 /** Complete appearance settings section with all appearance-related components and dialogs. */
 @Composable
@@ -329,7 +330,7 @@ fun AppearanceSettingsSection(
                     }
                     layoutToggles.forEach { (titleRes, descRes, toggle) ->
                         tile(key = titleRes) {
-                            if (titleRes == R.string.settings_compact_layout_title) {
+                            if (HiddenFeatures.HOME_SECTION_TITLES_OPTION && titleRes == R.string.settings_compact_layout_title) {
                                 SettingsToggleWithCheckbox(
                                         title = stringResource(titleRes),
                                         subtitle = stringResource(descRes),

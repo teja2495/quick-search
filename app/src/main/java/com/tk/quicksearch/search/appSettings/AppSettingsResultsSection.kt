@@ -60,6 +60,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.AppLanguageManager
+import com.tk.quicksearch.shared.util.HiddenFeatures
 import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.hapticToggle
@@ -357,7 +358,7 @@ internal fun AppSettingResultRow(
                 CompactPinnedContactLabelsInlineCheckbox()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.APP_LABELS) {
                 FullAppNamesInlineCheckbox()
-            } else if (checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
+            } else if (HiddenFeatures.HOME_SECTION_TITLES_OPTION && checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
                 HomeSectionTitlesInlineCheckbox()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX) {
                 AliasSuffixSpaceInlineCheckbox()

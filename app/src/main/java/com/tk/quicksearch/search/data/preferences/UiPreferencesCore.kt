@@ -6,6 +6,7 @@ import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchSection
+import com.tk.quicksearch.shared.util.HiddenFeatures
 
 open class UiPreferencesCore(context: Context) : BasePreferences(context) {
     init {
@@ -483,9 +484,11 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                     UiPreferences.MAX_OVERLAY_THEME_INTENSITY,
             )
 
-    fun getOverlayTransparency(): Float =
-            prefs.getFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY)
-                    .coerceIn(0f, 1f)
+    fun getOverlayTransparency(): Float {
+        if (!HiddenFeatures.OVERLAY_TRANSPARENCY) return UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY
+        return prefs.getFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY)
+                .coerceIn(0f, 1f)
+    }
 
     fun setOverlayTransparency(transparency: Float) {
         prefs.edit().putFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, transparency.coerceIn(0f, 1f)).apply()
