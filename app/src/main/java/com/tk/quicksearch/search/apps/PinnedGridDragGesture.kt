@@ -32,7 +32,7 @@ import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 // its options menu when released without moving.
 private const val HoldMillis = 300L
 // Holding it still this long, from touch down, opens the menu without waiting for the finger to lift.
-private const val HoldMenuMillis = 800L
+private const val HoldMenuMillis = 750L
 
 private enum class PressOutcome {
     RELEASED,
