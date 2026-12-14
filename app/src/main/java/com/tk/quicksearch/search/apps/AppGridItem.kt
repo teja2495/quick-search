@@ -101,29 +101,9 @@ internal fun AppGridItem(
         }
     }
     var showOptions by remember { mutableStateOf(false) }
-    val appIconSize =
-            remember(appState.isOverlayPresentation, appIconSizeStep) {
-                val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-                when (
-                    if (appState.isOverlayPresentation) {
-                        AppIconDisplayMode.OVERLAY
-                    } else {
-                        AppIconDisplayMode.REGULAR
-                    }
-                ) {
-                    AppIconDisplayMode.OVERLAY -> OverlayAppIconSize * sizeScale
-                    AppIconDisplayMode.REGULAR -> RegularAppIconSize * sizeScale
-                }
-            }
-    val appIconSurfaceSize =
-            remember(appState.isOverlayPresentation, appIconSizeStep) {
-                val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-                if (appState.isOverlayPresentation) {
-                    OverlayAppIconSurfaceSize * sizeScale
-                } else {
-                    DesignTokens.AppIconSize * sizeScale
-                }
-            }
+    val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
+    val appIconSize = RegularAppIconSize * sizeScale
+    val appIconSurfaceSize = DesignTokens.AppIconSize * sizeScale
     val indicatorAlpha by rememberPredictedSubmitIndicatorAlpha(isPredicted)
     val showTopResultIndicator = indicatorAlpha > 0f
     val isDraggable = onPinnedDragStart != null && onPinnedDrag != null && onPinnedDragEnd != null

@@ -50,8 +50,6 @@ import com.tk.quicksearch.search.apps.AppGridPressedScale
 import com.tk.quicksearch.search.apps.AppLabelText
 import com.tk.quicksearch.search.apps.DraggedPinnedAppAlpha
 import com.tk.quicksearch.search.apps.DraggedPinnedAppScale
-import com.tk.quicksearch.search.apps.OverlayAppIconSize
-import com.tk.quicksearch.search.apps.OverlayAppIconSurfaceSize
 import com.tk.quicksearch.search.apps.RegularAppIconSize
 import com.tk.quicksearch.search.apps.TopResultIndicatorBottomPadding
 import com.tk.quicksearch.search.apps.TopResultIndicatorTopPadding
@@ -127,18 +125,8 @@ internal fun FolderGridItem(
 ) {
     val view = LocalView.current
     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-    val iconSurfaceSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSurfaceSize * sizeScale
-            } else {
-                DesignTokens.AppIconSize * sizeScale
-            }
-    val iconSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSize * sizeScale
-            } else {
-                RegularAppIconSize * sizeScale
-            }
+    val iconSurfaceSize = DesignTokens.AppIconSize * sizeScale
+    val iconSize = RegularAppIconSize * sizeScale
     var showOptions by remember { mutableStateOf(false) }
     var isLocalDragging by remember { mutableStateOf(false) }
     var isHeld by remember { mutableStateOf(false) }

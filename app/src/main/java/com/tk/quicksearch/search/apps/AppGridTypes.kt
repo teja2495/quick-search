@@ -22,8 +22,6 @@ internal const val SuggestionsEnterDurationMillis = AppMotion.DurationMedium
 internal val AppGridRowSpacing = DesignTokens.SpacingXSmall
 internal val AppGridWidthRoundingSlack = 1.dp
 internal val RegularAppIconSize = DesignTokens.IconSizeXLarge - DesignTokens.SpacingXSmall
-internal val OverlayAppIconSurfaceSize = 52.dp
-internal val OverlayAppIconSize = 36.dp
 internal val TopResultIndicatorTopPadding = 0.dp
 internal val TopResultIndicatorBottomPadding = DesignTokens.SpacingSmall
 // Flat search results: the icon's own empty space is a little taller than the label's descent, so the
@@ -58,11 +56,6 @@ internal const val FolderMergeStayZoneFraction = 0.8f
 internal val AllAppsDialogIconSurfaceSize = DesignTokens.AppIconSize
 internal val AllAppsDialogRowSpacing = DesignTokens.SpacingXSmall
 internal const val AllAppsDialogIconPrefetchParallelism = 4
-
-internal enum class AppIconDisplayMode {
-    OVERLAY,
-    REGULAR,
-}
 
 internal sealed interface AppGridEntry {
     val key: String

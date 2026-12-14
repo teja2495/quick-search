@@ -99,18 +99,8 @@ internal fun AppShortcutGridItem(
     val view = LocalView.current
     val displayName = shortcutDisplayName(shortcut)
     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-    val iconSurfaceSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSurfaceSize * sizeScale
-            } else {
-                DesignTokens.AppIconSize * sizeScale
-            }
-    val iconSize =
-            if (isOverlayPresentation) {
-                OverlayAppIconSize * sizeScale
-            } else {
-                RegularAppIconSize * sizeScale
-            }
+    val iconSurfaceSize = DesignTokens.AppIconSize * sizeScale
+    val iconSize = RegularAppIconSize * sizeScale
     val badgeSize = iconSize * ShortcutAppBadgeScale
     val badgeOffset = badgeSize * ShortcutBadgeOffsetScale
     val iconSizePx = with(LocalDensity.current) { iconSize.roundToPx().coerceAtLeast(1) }

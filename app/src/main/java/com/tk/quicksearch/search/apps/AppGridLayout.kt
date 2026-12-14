@@ -190,12 +190,7 @@ internal fun AppGrid(
         val scrollContainerHeight =
                 scrollableRowCount?.takeIf { it > 0 }?.let { visibleRows ->
                     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
-                    val estimatedIconSurfaceHeight =
-                            if (isOverlayPresentation) {
-                                OverlayAppIconSurfaceSize * sizeScale
-                            } else {
-                                DesignTokens.AppIconSize * sizeScale
-                            }
+                    val estimatedIconSurfaceHeight = DesignTokens.AppIconSize * sizeScale
                     val estimatedLabelHeight =
                             if (showAppLabels) {
                                 val labelTextHeight =
