@@ -1486,6 +1486,8 @@ www.google.com/search?q={{query}}</string>
     <string name="tasker_broadcast_failed">Nie udało się wysłać komunikatu rozgłoszeniowego Taskera</string>
     <string name="app_menu_usage_today">Czas użycia dzisiaj: %1$s · %2$s</string>
     <string name="app_menu_version">Wersja %1$s</string>
+    <string name="hidden_features_enabled">Włączono ukryte funkcje</string>
+    <string name="hidden_features_disabled">Wyłączono ukryte funkcje</string>
     <string name="app_menu_details_hint">Przesuń w lewo, aby zobaczyć więcej informacji o aplikacji</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d otwarcie</item><item quantity="few">%d otwarcia</item><item quantity="many">%d otwarć</item><item quantity="other">%d otwarcia</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d godz.</item><item quantity="few">%d godz.</item><item quantity="many">%d godz.</item><item quantity="other">%d godz.</item></plurals>

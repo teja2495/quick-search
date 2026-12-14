@@ -362,6 +362,8 @@ fun SettingsScreen(
             )
 
             SettingsVersionDisplay(
+                // Reloads everything from preferences, so hidden features appear without a restart.
+                onHiddenFeaturesToggled = onSettingsImported,
                 modifier = Modifier.padding(top = DesignTokens.SectionTopPadding, bottom = DesignTokens.Spacing48 + DesignTokens.SpacingLarge),
             )
         }

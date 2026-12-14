@@ -620,46 +620,45 @@ internal object SearchEngineIntents {
         openWebUrl(context, buildSearchUrl(query, SearchEngine.MUSE))
     }
 
-    // Hidden until 5.5 release
-    // /**
-    //  * Searches in Truecaller through its text selection action, as the app doesn't claim its website's
-    //  * search links. Falls back to the web URL.
-    //  */
-    // fun openTruecaller(
-    //     context: Application,
-    //     query: String,
-    // ) {
-    //     val trimmedQuery = query.trim()
-    //     if (trimmedQuery.isNotEmpty()) {
-    //         val searchIntent =
-    //             Intent(Intent.ACTION_PROCESS_TEXT).apply {
-    //                 type = "text/plain"
-    //                 setPackage(PackageConstants.TRUECALLER_PACKAGE)
-    //                 putExtra(Intent.EXTRA_PROCESS_TEXT, trimmedQuery)
-    //                 putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true)
-    //                 // Without clearing the task, an open Truecaller keeps showing the previous search.
-    //                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-    //             }
-    //         if (IntentUtils.canResolveIntent(context, searchIntent)) {
-    //             try {
-    //                 context.startActivity(searchIntent)
-    //                 return
-    //             } catch (e: ActivityNotFoundException) {
-    //                 Log.w("TruecallerLaunch", "Search intent failed: ${e.message}")
-    //             } catch (e: SecurityException) {
-    //                 Log.w("TruecallerLaunch", "Search security exception: ${e.message}")
-    //             }
-    //         }
-    //     }
-    //
-    //     openWebBackedEngine(
-    //         context = context,
-    //         query = trimmedQuery,
-    //         searchEngine = SearchEngine.TRUECALLER,
-    //         packageName = PackageConstants.TRUECALLER_PACKAGE,
-    //         logTag = "TruecallerLaunch",
-    //     )
-    // }
+    /**
+     * Searches in Truecaller through its text selection action, as the app doesn't claim its website's
+     * search links. Falls back to the web URL.
+     */
+    fun openTruecaller(
+        context: Application,
+        query: String,
+    ) {
+        val trimmedQuery = query.trim()
+        if (trimmedQuery.isNotEmpty()) {
+            val searchIntent =
+                Intent(Intent.ACTION_PROCESS_TEXT).apply {
+                    type = "text/plain"
+                    setPackage(PackageConstants.TRUECALLER_PACKAGE)
+                    putExtra(Intent.EXTRA_PROCESS_TEXT, trimmedQuery)
+                    putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true)
+                    // Without clearing the task, an open Truecaller keeps showing the previous search.
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                }
+            if (IntentUtils.canResolveIntent(context, searchIntent)) {
+                try {
+                    context.startActivity(searchIntent)
+                    return
+                } catch (e: ActivityNotFoundException) {
+                    Log.w("TruecallerLaunch", "Search intent failed: ${e.message}")
+                } catch (e: SecurityException) {
+                    Log.w("TruecallerLaunch", "Search security exception: ${e.message}")
+                }
+            }
+        }
+
+        openWebBackedEngine(
+            context = context,
+            query = trimmedQuery,
+            searchEngine = SearchEngine.TRUECALLER,
+            packageName = PackageConstants.TRUECALLER_PACKAGE,
+            logTag = "TruecallerLaunch",
+        )
+    }
 
     /** Opens a web URL in a browser. */
     private fun openWebUrl(

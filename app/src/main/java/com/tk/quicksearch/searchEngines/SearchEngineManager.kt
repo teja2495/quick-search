@@ -406,7 +406,7 @@ class SearchEngineManager(
 
     private fun getAvailableEngines(hasLlmApiKey: Boolean): List<SearchEngine> {
         val packageManager = context.packageManager
-        return SearchEngine.values().filter { engine ->
+        return SearchEngine.visibleEntries().filter { engine ->
             when (engine) {
                 SearchEngine.DIRECT_SEARCH -> hasLlmApiKey
                 else ->

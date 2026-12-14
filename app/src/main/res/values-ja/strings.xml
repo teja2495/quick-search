@@ -1451,6 +1451,8 @@ www.google.com/search?q={{query}}</string>
     <string name="tasker_broadcast_failed">Tasker ブロードキャストを送信できませんでした</string>
     <string name="app_menu_usage_today">本日 %1$s使用 · %2$s</string>
     <string name="app_menu_version">バージョン %1$s</string>
+    <string name="hidden_features_enabled">隠し機能を有効にしました</string>
+    <string name="hidden_features_disabled">隠し機能を無効にしました</string>
     <string name="app_menu_details_hint">左にスワイプするとアプリの詳細情報を表示します</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d回起動</item><item quantity="other">%d回起動</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d時間</item><item quantity="other">%d時間</item></plurals>

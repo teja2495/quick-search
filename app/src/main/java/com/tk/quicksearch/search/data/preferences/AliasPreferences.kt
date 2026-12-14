@@ -96,7 +96,7 @@ open class AliasPreferences(
     }
 
     fun getAllAliasCodes(): Map<SearchEngine, String> =
-        SearchEngine.values().associateWith { getAliasCode(it) }
+        SearchEngine.visibleEntries().associateWith { getAliasCode(it) }
 
     fun getAllAliasWordsById(): Map<String, String> = index.validWordsById
 

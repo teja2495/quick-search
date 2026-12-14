@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
+import com.tk.quicksearch.shared.featureFlags.HiddenFeatures
 import org.json.JSONArray
 
 /** Utility class containing common SharedPreferences operations. */
@@ -203,7 +204,7 @@ abstract class BasePreferences(
     protected val appContext = context.applicationContext
 
     protected val prefs: SharedPreferences =
-        appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).also(HiddenFeatures::attach)
 
     protected val firstLaunchPrefs: SharedPreferences =
         appContext.getSharedPreferences(FIRST_LAUNCH_PREFS_NAME, Context.MODE_PRIVATE)
@@ -509,6 +510,7 @@ abstract class BasePreferences(
          */
         private val KEYS_CLEARED_AFTER_BACKUP_RESTORE =
             listOf(
+                HiddenFeatures.KEY_UNLOCKED,
                 "hidden_packages_suggestions",
                 "hidden_packages_results",
                 "excluded_contact_ids",

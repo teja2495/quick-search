@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker براڈکاسٹ نہیں بھیجا جا سکا</string>
     <string name="app_menu_usage_today">آج %1$s کے لیے استعمال کیا گیا · %2$s</string>
     <string name="app_menu_version">ورژن %1$s</string>
+    <string name="hidden_features_enabled">پوشیدہ فیچرز فعال ہو گئے</string>
+    <string name="hidden_features_disabled">پوشیدہ فیچرز غیر فعال ہو گئے</string>
     <string name="app_menu_details_hint">ایپ کے بارے میں مزید معلومات دیکھنے کے لیے بائیں طرف سوائپ کریں</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d بار کھولی گئی</item>

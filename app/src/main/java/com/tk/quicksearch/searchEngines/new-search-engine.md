@@ -34,6 +34,7 @@ engine before the first browser in their saved order.
 | `defaultDisableIfAppMissing` | Start disabled if the app is missing |
 | `iconColorPolicy` | Adjust a monochrome icon for light surfaces |
 | `nativeLaunch` | The provider needs a dedicated Android launch handler |
+| `featureFlag` | The engine is held back from the current release ([feature flags](../shared/featureFlags/feature-flags.md)) |
 
 For a native launch, implement the handler in
 [SearchEngineIntents.kt](../search/core/intentHelpers/SearchEngineIntents.kt)

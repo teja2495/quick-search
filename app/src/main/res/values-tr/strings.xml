@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker yayını gönderilemedi</string>
     <string name="app_menu_usage_today">Bugün %1$s kullanıldı · %2$s kez açıldı</string>
     <string name="app_menu_version">Sürüm %1$s</string>
+    <string name="hidden_features_enabled">Gizli özellikler etkinleştirildi</string>
+    <string name="hidden_features_disabled">Gizli özellikler devre dışı bırakıldı</string>
     <string name="app_menu_details_hint">Uygulama hakkında daha fazla bilgi için sola kaydırın</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d kez</item><item quantity="other">%d kez</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d sa.</item><item quantity="other">%d sa.</item></plurals>

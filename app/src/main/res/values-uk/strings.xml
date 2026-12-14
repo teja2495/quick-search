@@ -1459,6 +1459,8 @@
     <string name="tasker_broadcast_failed">Не вдалося надіслати трансляцію Tasker</string>
     <string name="app_menu_usage_today">Використовується протягом %1$s сьогодні · %2$s</string>
     <string name="app_menu_version">Версія %1$s</string>
+    <string name="hidden_features_enabled">Приховані функції ввімкнено</string>
+    <string name="hidden_features_disabled">Приховані функції вимкнено</string>
     <string name="app_menu_details_hint">Проведіть пальцем ліворуч, щоб переглянути більше інформації про застосунок</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d запуск</item>

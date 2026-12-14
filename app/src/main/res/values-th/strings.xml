@@ -1354,6 +1354,8 @@
     <string name="tasker_broadcast_failed">ไม่สามารถส่ง Broadcast ไปยัง Tasker ได้</string>
     <string name="app_menu_usage_today">ใช้งาน %1$s วันนี้ · %2$s</string>
     <string name="app_menu_version">เวอร์ชัน %1$s</string>
+    <string name="hidden_features_enabled">เปิดใช้ฟีเจอร์ที่ซ่อนอยู่แล้ว</string>
+    <string name="hidden_features_disabled">ปิดใช้ฟีเจอร์ที่ซ่อนอยู่แล้ว</string>
     <string name="app_menu_details_hint">ปัดไปทางซ้ายเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับแอป</string>
     <plurals name="app_menu_opened_count"><item quantity="other">เปิด %d ครั้ง</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="other">%d ชม.</item></plurals>

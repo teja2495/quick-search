@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker బ్రాడ్‌కాస్ట్‌ను పంపలేకపోయాము</string>
     <string name="app_menu_usage_today">ఈరోజు %1$s ఉపయోగించారు · %2$s సార్లు తెరిచారు</string>
     <string name="app_menu_version">వెర్షన్ %1$s</string>
+    <string name="hidden_features_enabled">దాచిన ఫీచర్లు ఆన్ చేయబడ్డాయి</string>
+    <string name="hidden_features_disabled">దాచిన ఫీచర్లు ఆఫ్ చేయబడ్డాయి</string>
     <string name="app_menu_details_hint">యాప్ గురించి మరింత సమాచారం చూడటానికి ఎడమవైపు స్వైప్ చేయండి</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d సారి</item><item quantity="other">%d సార్లు</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d గం.</item><item quantity="other">%d గం.</item></plurals>

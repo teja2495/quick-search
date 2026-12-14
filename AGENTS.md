@@ -11,6 +11,7 @@ Repository playbook for coding agents. When prose and code disagree, trust the c
 - `scripts/verify.sh` installs and launches the debug build on all connected USB devices, or all wireless devices when none use USB (`ANDROID_SERIAL` overrides this); that is expected. Beyond that, don't drive the device (taps, gestures, settings changes) unless asked. Bug reports are often from other users' devices, so a local run doesn't prove their bug is fixed.
 - Don't run instrumented/Compose UI tests unless asked; the user does manual UI testing.
 - A successful build proves only that it builds. Don't claim a visual state, gesture, keyboard interaction, provider response, or intermittent issue is fixed without reproducing it.
+- When asked to hide a feature or hold it for a later release, put it behind a `FeatureFlag`; don't comment it out or add a one-off constant. Read `shared/featureFlags/feature-flags.md` first. Don't flag a feature unless asked.
 - In app action menus, never leave placeholder gaps between options; reflow so any gap is only at the end of the last row.
 
 ## Project shape
@@ -91,6 +92,7 @@ Read the matching guide before implementing. Claude Code loads the skill of the 
 - Built-in search engine: `searchEngines/new-search-engine.md`
 - Searchable app-setting row (every new user-facing setting): `search/appSettings/new-app-setting.md`
 - Home/Search layout modes: `search/searchScreen/layout-modes.md`
+- Hiding a feature until a later release, or releasing one: `shared/featureFlags/feature-flags.md`
 - New search tool (`tools/<name>/`): `.claude/skills/new-search-tool/SKILL.md`
 - New search result section: `.claude/skills/new-search-section/SKILL.md`
 - Adding or changing user-facing strings: `.claude/skills/localize-strings/SKILL.md`

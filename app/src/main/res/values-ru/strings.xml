@@ -1478,6 +1478,8 @@
     <string name="tasker_broadcast_failed">Не удалось отправить трансляцию Tasker</string>
     <string name="app_menu_usage_today">%1$s сегодня · Открыто %2$s</string>
     <string name="app_menu_version">Версия %1$s</string>
+    <string name="hidden_features_enabled">Скрытые функции включены</string>
+    <string name="hidden_features_disabled">Скрытые функции отключены</string>
     <string name="app_menu_details_hint">Проведите влево, чтобы увидеть больше информации о приложении</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d раз</item>

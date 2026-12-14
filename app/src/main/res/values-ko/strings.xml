@@ -1432,6 +1432,8 @@
     <string name="tasker_broadcast_failed">Tasker 브로드캐스트를 보낼 수 없습니다.</string>
     <string name="app_menu_usage_today">오늘 %1$s 사용 · %2$s</string>
     <string name="app_menu_version">버전 %1$s</string>
+    <string name="hidden_features_enabled">숨겨진 기능을 켰습니다</string>
+    <string name="hidden_features_disabled">숨겨진 기능을 껐습니다</string>
     <string name="app_menu_details_hint">왼쪽으로 스와이프하면 앱 정보를 더 볼 수 있습니다.</string>
     <plurals name="app_menu_opened_count">
         <item quantity="other">%d회 실행</item>

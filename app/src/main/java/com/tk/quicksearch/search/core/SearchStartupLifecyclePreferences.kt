@@ -36,12 +36,14 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
             val activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled()
             val activeLlmAvailableModels = aiSearchHandler.getAvailableModels()
             val hasApiKey = userPreferences.hasAnyLlmApiKey()
+            val overlayTransparency = userPreferences.getOverlayTransparency()
             val customTools = normalizeCustomToolModels(userPreferences.getCustomTools())
             // Rebuilds the searchable app-settings catalog (string lookups) off the main thread.
             loadAppSettings()
 
             withContext(Dispatchers.Main) {
                 applyStartupPreferences(startupPrefs)
+                updateConfigState { it.copy(overlayTransparency = overlayTransparency) }
                 updateFeatureState { state ->
                     state.copy(
                         searchTargetsOrder = searchEngineManager.searchTargetsOrder,

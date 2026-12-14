@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker ব্রডকাস্ট পাঠানো যায়নি</string>
     <string name="app_menu_usage_today">আজ %1$s এর জন্য ব্যবহার করা হয়েছে · %2$s</string>
     <string name="app_menu_version">সংস্করণ %1$s</string>
+    <string name="hidden_features_enabled">লুকানো ফিচার চালু হয়েছে</string>
+    <string name="hidden_features_disabled">লুকানো ফিচার বন্ধ হয়েছে</string>
     <string name="app_menu_details_hint">অ্যাপ সম্পর্কে আরও তথ্য দেখতে বাঁদিকে সোয়াইপ করুন</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d বার খোলা হয়েছে</item>

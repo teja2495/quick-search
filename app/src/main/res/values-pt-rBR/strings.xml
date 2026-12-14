@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Não foi possível enviar o broadcast do Tasker</string>
     <string name="app_menu_usage_today">%1$s hoje · Aberto %2$s</string>
     <string name="app_menu_version">Versão %1$s</string>
+    <string name="hidden_features_enabled">Recursos ocultos ativados</string>
+    <string name="hidden_features_disabled">Recursos ocultos desativados</string>
     <string name="app_menu_details_hint">Deslize para a esquerda para ver mais informações sobre o app</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d vez</item><item quantity="other">%d vezes</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d h</item><item quantity="other">%d h</item></plurals>

@@ -6,6 +6,7 @@ import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.intentHelpers.SearchEngineIntents
 import com.tk.quicksearch.searchEngines.SearchEngineIconColorPolicy
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.util.PackageConstants
 
 /**
@@ -28,6 +29,8 @@ enum class SearchEngine(
     val usesCustomTabs: Boolean = false,
     val iconColorPolicy: SearchEngineIconColorPolicy = SearchEngineIconColorPolicy.NONE,
     internal val nativeLaunch: ((Application, String) -> Unit)? = null,
+    /** Hides the engine everywhere until its flag is enabled. */
+    val featureFlag: FeatureFlag? = null,
 ) {
     DIRECT_SEARCH(
         drawableResId = R.drawable.direct_search,
@@ -303,15 +306,21 @@ enum class SearchEngine(
         installOnly = true,
         nativeLaunch = SearchEngineIntents::openMuse,
     ),
-    // Hidden until 5.5 release
-    // TRUECALLER(
-    //     drawableResId = R.drawable.truecaller,
-    //     contentDescriptionResId = R.string.search_engine_truecaller,
-    //     urlTemplate = "https://www.truecaller.com/search/us/%s",
-    //     defaultShortcutCode = "tcr",
-    //     homeUrl = "https://www.truecaller.com",
-    //     appPackages = listOf(PackageConstants.TRUECALLER_PACKAGE),
-    //     defaultDisableIfAppMissing = true,
-    //     nativeLaunch = SearchEngineIntents::openTruecaller,
-    // ),
+    TRUECALLER(
+        drawableResId = R.drawable.truecaller,
+        contentDescriptionResId = R.string.search_engine_truecaller,
+        urlTemplate = "https://www.truecaller.com/search/us/%s",
+        defaultShortcutCode = "tcr",
+        homeUrl = "https://www.truecaller.com",
+        appPackages = listOf(PackageConstants.TRUECALLER_PACKAGE),
+        defaultDisableIfAppMissing = true,
+        nativeLaunch = SearchEngineIntents::openTruecaller,
+        featureFlag = FeatureFlag.TRUECALLER_SEARCH_ENGINE,
+    ),
+    ;
+
+    companion object {
+        /** Every engine except those behind a disabled [FeatureFlag]. Use this, not [entries], to list engines. */
+        fun visibleEntries(): List<SearchEngine> = entries.filter { it.featureFlag?.isEnabled != false }
+    }
 }

@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Αδυναμία αποστολής της εκπομπής Tasker</string>
     <string name="app_menu_usage_today">%1$s σήμερα · Άνοιξε %2$s</string>
     <string name="app_menu_version">Έκδοση %1$s</string>
+    <string name="hidden_features_enabled">Οι κρυφές λειτουργίες ενεργοποιήθηκαν</string>
+    <string name="hidden_features_disabled">Οι κρυφές λειτουργίες απενεργοποιήθηκαν</string>
     <string name="app_menu_details_hint">Σύρετε αριστερά για περισσότερες πληροφορίες για την εφαρμογή</string>
     <plurals name="app_menu_opened_count"><item quantity="one">%d φορά</item><item quantity="other">%d φορές</item></plurals>
     <plurals name="app_menu_usage_hours"><item quantity="one">%d ωρ.</item><item quantity="other">%d ώρ.</item></plurals>

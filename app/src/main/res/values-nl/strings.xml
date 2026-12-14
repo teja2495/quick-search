@@ -1456,6 +1456,8 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="tasker_broadcast_failed">Kan de Tasker-broadcast niet verzenden</string>
     <string name="app_menu_usage_today">Vandaag %1$s gebruikt · %2$s</string>
     <string name="app_menu_version">Versie %1$s</string>
+    <string name="hidden_features_enabled">Verborgen functies ingeschakeld</string>
+    <string name="hidden_features_disabled">Verborgen functies uitgeschakeld</string>
     <string name="app_menu_details_hint">Veeg naar links voor meer info over de app</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d keer geopend</item>

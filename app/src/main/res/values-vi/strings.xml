@@ -1433,6 +1433,8 @@
     <string name="tasker_broadcast_failed">Không thể gửi Broadcast Intent cho Tasker</string>
     <string name="app_menu_usage_today">Đã dùng %1$s hôm nay · %2$s</string>
     <string name="app_menu_version">Phiên bản %1$s</string>
+    <string name="hidden_features_enabled">Đã bật các tính năng ẩn</string>
+    <string name="hidden_features_disabled">Đã tắt các tính năng ẩn</string>
     <string name="app_menu_details_hint">Vuốt sang trái để xem thêm thông tin về ứng dụng</string>
     <plurals name="app_menu_opened_count">
         <item quantity="other">%d lần mở</item>

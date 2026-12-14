@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.Role
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -59,6 +61,9 @@ import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
+import com.tk.quicksearch.shared.featureFlags.HiddenFeatures
+import com.tk.quicksearch.shared.featureFlags.HiddenFeaturesTapCounter
 import com.tk.quicksearch.shared.util.FeedbackUtils
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -354,9 +359,11 @@ fun SettingsHeader(onBack: () -> Unit) {
 
 /**
  * App identity footer at the bottom of the settings screen: icon, name, version, and developer link.
+ * Tapping the version repeatedly shows or hides the features behind [FeatureFlag].
  */
 @Composable
 fun SettingsVersionDisplay(
+    onHiddenFeaturesToggled: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -377,12 +384,25 @@ fun SettingsVersionDisplay(
                 }
         }
 
+    val versionTapCounter = remember { HiddenFeaturesTapCounter() }
     val versionTapInteractionSource = remember { MutableInteractionSource() }
     val identityModifier =
         Modifier.combinedClickable(
             interactionSource = versionTapInteractionSource,
             indication = null,
-            onClick = {},
+            onClick = {
+                // Nothing to unlock when no feature is being held back.
+                if (FeatureFlag.entries.isNotEmpty() && versionTapCounter.onTap(SystemClock.uptimeMillis())) {
+                    val messageRes =
+                        if (HiddenFeatures.toggle()) {
+                            R.string.hidden_features_enabled
+                        } else {
+                            R.string.hidden_features_disabled
+                        }
+                    Toast.makeText(context, messageRes, Toast.LENGTH_SHORT).show()
+                    onHiddenFeaturesToggled()
+                }
+            },
             onLongClick = {
                 FeedbackUtils.launchFeedbackEmailWithCrashLog(context)
             },

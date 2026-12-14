@@ -1448,6 +1448,8 @@
     <string name="tasker_broadcast_failed">Tasker ஒளிபரப்பை அனுப்ப முடியவில்லை</string>
     <string name="app_menu_usage_today">இன்று %1$s பயன்படுத்தப்பட்டது · %2$s</string>
     <string name="app_menu_version">பதிப்பு %1$s</string>
+    <string name="hidden_features_enabled">மறைக்கப்பட்ட அம்சங்கள் இயக்கப்பட்டன</string>
+    <string name="hidden_features_disabled">மறைக்கப்பட்ட அம்சங்கள் முடக்கப்பட்டன</string>
     <string name="app_menu_details_hint">பயன்பாட்டைப் பற்றிய கூடுதல் தகவலைப் பார்க்க இடதுபுறமாக ஸ்வைப் செய்யவும்</string>
     <plurals name="app_menu_opened_count">
         <item quantity="one">%d முறை திறக்கப்பட்டது</item>
