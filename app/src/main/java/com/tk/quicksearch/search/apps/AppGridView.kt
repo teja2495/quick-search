@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
-import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
 import com.tk.quicksearch.search.apps.notificationDots.rememberNotificationBadges
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.app.startup.StartupTrace

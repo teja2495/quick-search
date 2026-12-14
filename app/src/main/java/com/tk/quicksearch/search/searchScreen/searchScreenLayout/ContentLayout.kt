@@ -4,8 +4,6 @@ import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import com.tk.quicksearch.search.files.FileTypeFilterChips

@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">اَن انسٹال کریں (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اَن انسٹال کرنے کے لیے ایپس کو منتخب کریں</string>
     <string name="settings_manage_apps_desc">اپنی ایپس کا نظم کریں</string>
-    <string name="usage_permission_subtitle">اگر آپ اپنی حال ہی میں استعمال شدہ ایپس کو تجاویز میں دیکھنا چاہتے ہیں تو استعمال تک رسائی دیں۔</string>
-    <string name="usage_permission_title">استعمال تک رسائی فراہم کریں</string>
 
     <!-- ============================================================================
          App Shortcuts

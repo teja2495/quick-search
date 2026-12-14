@@ -2,11 +2,9 @@ package com.tk.quicksearch.search.appShortcuts
 
 import com.tk.quicksearch.search.data.appShortcutRepository.AppShortcutRepository
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.appShortcutRepository.isShortcutDisabled
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.appShortcutRepository.isUserCreatedShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.removeSystemShortcutsForPackage
-import com.tk.quicksearch.search.data.appShortcutRepository.shortcutDisplayName
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextCache

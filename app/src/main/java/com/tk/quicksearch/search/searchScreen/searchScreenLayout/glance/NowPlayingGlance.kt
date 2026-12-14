@@ -70,7 +70,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
@@ -617,21 +616,6 @@ private fun NowPlayingTransport(glance: NowPlayingGlance) {
  * controls read as centered a little past the true middle.
  */
 internal val CenteredOnCardNudge = 20.dp
-
-/**
- * Lays the content out across the full width it is given, horizontally centered (plus
- * [CenteredOnCardNudge]) on a card whose content starts [leadingOffset] before this column (with
- * matching padding on both card edges), but never starting before the column itself.
- */
-internal fun Modifier.centeredOnCard(leadingOffset: Dp): Modifier =
-    layout { measurable, constraints ->
-        val placeable = measurable.measure(constraints.copy(minWidth = 0))
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
-        val x =
-            ((width - leadingOffset.roundToPx() - placeable.width) / 2 + CenteredOnCardNudge.roundToPx())
-                .coerceIn(0, (width - placeable.width).coerceAtLeast(0))
-        layout(width, placeable.height) { placeable.place(x, 0) }
-    }
 
 private class NowPlayingControl(
     val icon: ImageVector,

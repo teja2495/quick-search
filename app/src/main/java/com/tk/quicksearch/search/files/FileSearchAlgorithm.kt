@@ -10,7 +10,6 @@ import com.tk.quicksearch.search.utils.FileUtils
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
-import java.util.Locale
 
 object FileSearchAlgorithm {
 

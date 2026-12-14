@@ -20,14 +20,6 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Tink (via security-crypto) references Error Prone annotations that are not
-# on the runtime classpath. The standard flavor gets these via Play Services
-# consumer rules; the fdroid flavor does not.
--dontwarn com.google.errorprone.annotations.CanIgnoreReturnValue
--dontwarn com.google.errorprone.annotations.CheckReturnValue
--dontwarn com.google.errorprone.annotations.Immutable
--dontwarn com.google.errorprone.annotations.RestrictedApi
-
 # WorkManager instantiates input mergers by their persisted class name. AGP 9/R8 can remove
 # their no-arg constructors even though WorkManager's consumer rules preserve the classes,
 # causing Glance widget update work to fail before rendering the saved configuration.

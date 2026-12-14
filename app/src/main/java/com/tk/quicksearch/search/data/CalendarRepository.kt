@@ -176,28 +176,6 @@ class CalendarRepository(
         return List(count) { scored[it].event }
     }
 
-    fun searchFutureEventsByTitle(
-        query: String,
-        limit: Int,
-        includePastEvents: Boolean = false,
-    ): List<CalendarEventInfo> {
-        if (query.isBlank() || limit <= 0 || !hasPermission()) return emptyList()
-
-        val queryContext = SearchQueryContext.fromRawQuery(query)
-        if (queryContext.normalizedQuery.isBlank()) return emptyList()
-
-        return searchAndRankEvents(
-            queryContext = queryContext,
-            includePastEvents = includePastEvents,
-            excludedEventIds = emptySet(),
-            calendarNicknames = emptyMap(),
-            recentLastOpenedTimes = emptyMap(),
-            openCounts = emptyMap(),
-            secondaryRankingSignal = SecondaryRankingSignal.NONE,
-            resultLimit = limit,
-        )
-    }
-
     private fun getSearchRowsCancellable(
         todayStartMillis: Long,
         includePastEvents: Boolean,
@@ -315,21 +293,6 @@ class CalendarRepository(
             }
         val selected = resolved.values + selectNearestInstancePerEvent(farRows.groupBy { it.eventId }, now).values
         return sortByDistanceToNow(selected, now).take(ids.size)
-    }
-
-    /**
-     * [getEventsByIds] for search, which reuses the cached search rows when they hold an event's
-     * upcoming instance and reads the provider only for the rest.
-     */
-    fun getEventsByIdsForSearch(
-        ids: Set<Long>,
-        includePastEvents: Boolean,
-        cancellationSignal: CancellationSignal? = null,
-    ): List<CalendarEventInfo> {
-        if (ids.isEmpty() || !hasPermission()) return emptyList()
-        val now = System.currentTimeMillis()
-        val cachedRows = CalendarSearchRowsCache.peek(searchRowsKey(startOfTodayMillis(now), includePastEvents))
-        return resolveEventsByIdsWithEntry(ids, cachedRows, now, cancellationSignal)
     }
 
     private fun resolveEventsByIdsWithEntry(

@@ -30,7 +30,6 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
-import com.tk.quicksearch.shared.ui.components.SegmentedTile
 
 /** Whether a web search provider key is stored, with `Unknown` while the encrypted read is still in flight. */
 enum class WebSearchKeyState {

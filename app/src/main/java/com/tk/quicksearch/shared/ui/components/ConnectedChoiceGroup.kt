@@ -250,7 +250,6 @@ private fun ChoiceSwatch(color: Color) {
 }
 
 private val ChoiceHeight: Dp = 48.dp
-private val ChoiceRound: Dp = ChoiceHeight / 2
 private val ChoicePadding: Dp = 12.dp
 private val ChoiceIconSize: Dp = 18.dp
 private val ChoiceIconSpacing: Dp = 8.dp

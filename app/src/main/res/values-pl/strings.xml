@@ -400,8 +400,6 @@
     <string name="settings_app_uninstall_selected_format">Odinstaluj (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Wybierz aplikacje do odinstalowania</string>
     <string name="settings_manage_apps_desc">Zarządzaj swoimi aplikacjami</string>
-    <string name="usage_permission_subtitle">Jeśli chcesz widzieć ostatnio używane aplikacje w sugestiach, przyznaj dostęp do danych o użyciu.</string>
-    <string name="usage_permission_title">Przyznaj dostęp do danych o użyciu</string>
 
     <!-- ============================================================================
          App Shortcuts

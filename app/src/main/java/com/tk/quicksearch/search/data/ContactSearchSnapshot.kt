@@ -80,9 +80,6 @@ internal object ContactSearchSnapshot {
     /** Prepared (normalized) contact nicknames for ranking; cleared with the snapshot. */
     val textCache = SearchTextCache()
 
-    /** Whether an in-memory snapshot is already loaded and usable without blocking on provider I/O. */
-    fun hasCachedSnapshot(): Boolean = cached != null
-
     /**
      * Looks up contacts by ID from the in-memory snapshot when it is already loaded and fresh.
      * Returns null when the snapshot is cold or stale so callers can fall back to a targeted query.

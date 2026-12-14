@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
     <string name="settings_manage_apps_desc">Kelola aplikasi Anda</string>
-    <string name="usage_permission_subtitle">Jika Anda ingin melihat aplikasi yang baru saja digunakan dalam saran, berikan akses penggunaan.</string>
-    <string name="usage_permission_title">Berikan akses penggunaan</string>
 
     <!-- ============================================================================
          App Shortcuts

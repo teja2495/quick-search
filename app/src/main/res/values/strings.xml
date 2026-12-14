@@ -417,8 +417,6 @@
     <string name="settings_app_uninstall_selected_format">Uninstall (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Select apps to uninstall</string>
     <string name="settings_manage_apps_desc">Manage your apps</string>
-    <string name="usage_permission_subtitle">If you want to see your recently used apps in suggestions, grant usage access.</string>
-    <string name="usage_permission_title">Grant usage access</string>
 
     <!-- ============================================================================
          App Shortcuts

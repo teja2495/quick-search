@@ -107,7 +107,4 @@ object AppMotion {
 
     /** Glow and border cool-down fades. */
     const val DurationGlowFade = 500
-
-    /** Long welcome and promo effects. */
-    const val DurationLong = 4000
 }

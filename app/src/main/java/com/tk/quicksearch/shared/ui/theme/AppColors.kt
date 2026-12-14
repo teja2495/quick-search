@@ -1,17 +1,12 @@
 package com.tk.quicksearch.shared.ui.theme
 
-import androidx.compose.material3.CardColors
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.unit.dp 
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
 
@@ -201,10 +196,6 @@ object AppColors {
 
     // Settings colors ----------------------------------------------------------------------
 
-    val SearchBarBackground: Color
-        @Composable
-        get() = current.searchBarBackground
-
     // Same fill as the compact engine strip, so the bar and strip read as one surface by default.
     // In the overlay the bar and engine strip are cards themselves, so they take the card tone.
     @Composable
@@ -237,10 +228,6 @@ object AppColors {
 
     /** Solid charcoal for elevated cards on AMOLED true-black backgrounds. */
     val AmoledCardBackground: Color = Color(0xFF161616)
-
-    val OverlayMedium: Color
-        @Composable
-        get() = current.overlayMedium
 
     val OverlayVeryHigh: Color
         @Composable
@@ -377,41 +364,10 @@ object AppColors {
 
     // Keyboard operator pills --------------------------------------------------------------
 
-    /** Background color for number-keyboard operator pill chips. */
-    val KeyboardPillBackground: Color
-        @Composable
-        get() = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-
-    /** Text color for number-keyboard operator pill chips. */
-    val KeyboardPillText: Color
-        @Composable
-        get() = MaterialTheme.colorScheme.primary
-
-    /** Border color for keyboard operator pill chips. */
-    val KeyboardPillBorder: Color
-        @Composable
-        get() = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
-
-    /**
-     * Outline for the persistent search bar and number-keyboard operator pills.
-     * In dark mode uses [Accent] at the same alpha as [KeyboardPillBorder] so the stroke reads as
-     * on-brand accent; in light mode matches [KeyboardPillBorder].
-     */
-    val SearchChromeOutlineBorder: Color
-        @Composable
-        get() =
-            if (LocalAppIsDarkTheme.current) {
-                Accent.copy(alpha = 0.22f)
-            } else {
-                KeyboardPillBorder
-            }
-
     // Shared/static tokens -----------------------------------------------------------------
 
     val AppBackgroundTransparent: Color = Color.Transparent
 
-    val ThemeDeepPurple: Color = Color(0xFF651FFF)
-    val ThemeNeonPurple: Color = Color(0xFFD500F9)
     val ThemeIndigo: Color = Color(0xFF5E35B1)
     val ThemePurple: Color = Color(0xFF9C27B0)
 
@@ -495,16 +451,6 @@ object AppColors {
             }
         return themeCardColor ?: fallback
     }
-
-    @Composable
-    fun getCardColors(showWallpaperBackground: Boolean): CardColors =
-        if (showWallpaperBackground) {
-            CardDefaults.cardColors(containerColor = getResultCardContainerColor(true))
-        } else {
-            CardDefaults.elevatedCardColors(
-                containerColor = getResultCardContainerColor(false),
-            )
-        }
 
     /**
      * Resolved container [Color] for search result cards.

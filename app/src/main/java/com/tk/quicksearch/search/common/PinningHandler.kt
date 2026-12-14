@@ -43,20 +43,6 @@ class PinningHandler(
     @Volatile
     var excludedItemsRequested = false
 
-    suspend fun loadPinnedContactsForStartup() {
-        withContext(Dispatchers.IO) {
-            val pinnedContacts =
-                runCatching {
-                    loadPinnedContacts(
-                        hasPermission = permissionManager.hasContactPermission(),
-                        hydrateDetails = false,
-                    )
-                }.getOrDefault(emptyList())
-            uiStateUpdater { state -> state.copy(pinnedContacts = pinnedContacts) }
-            StartupTrace.mark("QS.Home.PinnedContactsMinimalAvailable")
-        }
-    }
-
     fun loadPinnedContactsAndFiles() {
         scope.launch(Dispatchers.IO) {
             loadPinnedContactsAndFilesNow()

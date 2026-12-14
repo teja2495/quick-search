@@ -2,13 +2,6 @@ package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
 import com.tk.quicksearch.search.appSettings.BooleanSetting
-import com.tk.quicksearch.search.core.CallingApp
-import com.tk.quicksearch.search.core.CustomSearchEngine
-import com.tk.quicksearch.search.core.CustomTool
-import com.tk.quicksearch.search.core.MessagingApp
-import com.tk.quicksearch.search.core.BackgroundSource
-import com.tk.quicksearch.search.core.AppTheme
-import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.CalendarRepository
 import com.tk.quicksearch.search.glance.TodayGlanceEvents
 import com.tk.quicksearch.search.glance.loadTodayGlanceEvents
@@ -18,12 +11,6 @@ import com.tk.quicksearch.search.data.preferences.*
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.noted.NotedEndAlias
 import com.tk.quicksearch.search.searchHistory.SearchHistoryPreferences
-import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
-import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
-import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 internal const val AI_STARTUP_PREFS_NAME = "ai_startup_state"
 internal const val KEY_HAS_CONFIGURED_AI_PROVIDER = "has_configured_ai_provider"

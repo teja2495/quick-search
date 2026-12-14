@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Desinstalar (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Selecionar apps para desinstalar</string>
     <string name="settings_manage_apps_desc">Gerencie seus apps</string>
-    <string name="usage_permission_subtitle">Se quiser ver seus apps usados recentemente nas sugestões, conceda a permissão de acesso ao uso.</string>
-    <string name="usage_permission_title">Conceder acesso ao uso</string>
 
     <!-- ============================================================================
          App Shortcuts

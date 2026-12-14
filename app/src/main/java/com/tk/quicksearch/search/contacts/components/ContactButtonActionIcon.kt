@@ -11,7 +11,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.R
 import com.tk.quicksearch.search.contacts.models.ContactActionIconStyle
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.shared.ui.components.AppVoiceCallIcon

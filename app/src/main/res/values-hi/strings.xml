@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">अनइंस्टॉल (%1$d)</string>
     <string name="all_apps_select_to_uninstall">अनइंस्टॉल करने के लिए ऐप्लिकेशन चुनें</string>
     <string name="settings_manage_apps_desc">अपने ऐप्स प्रबंधित करें</string>
-    <string name="usage_permission_subtitle">अगर आप सुझावों में हाल ही में उपयोग किए गए ऐप्स देखना चाहते हैं, तो उपयोग पहुंच दें।</string>
-    <string name="usage_permission_title">उपयोग पहुंच दें</string>
 
     <!-- ============================================================================
          App Shortcuts

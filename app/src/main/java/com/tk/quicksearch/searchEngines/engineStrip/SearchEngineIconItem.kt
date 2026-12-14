@@ -1,7 +1,5 @@
 package com.tk.quicksearch.searchEngines.engineStrip
 
-import com.tk.quicksearch.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width

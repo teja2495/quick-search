@@ -1,9 +1,7 @@
 package com.tk.quicksearch.search.apps
 
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.horizontalDrag

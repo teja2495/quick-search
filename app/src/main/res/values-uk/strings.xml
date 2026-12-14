@@ -397,8 +397,6 @@
     <string name="settings_app_uninstall_selected_format">Видалити (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Виберіть застосунки для видалення</string>
     <string name="settings_manage_apps_desc">Керуйте своїми застосунками</string>
-    <string name="usage_permission_subtitle">Надайте доступ до даних про використання, щоб бачити нещодавно відкриті застосунки в рекомендаціях.</string>
-    <string name="usage_permission_title">Надати доступ до використання</string>
     <!-- ============================================================================
          App Shortcuts
          ============================================================================ -->

@@ -8,7 +8,6 @@ import android.util.Log
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.ContactMethod
-import com.tk.quicksearch.search.models.ContactMethodMimeTypes
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.utils.PermissionUtils
 import com.tk.quicksearch.search.utils.PhoneNumberUtils
@@ -194,9 +193,6 @@ class ContactRepository(
             ContactSearchSnapshot.prewarm(contentResolver, ::loadContactSearchEntries)
         }.onFailure { Log.w(TAG, "Contact search snapshot prewarm failed", it) }
     }
-
-    /** Whether the process-wide contact search snapshot is already loaded in memory. */
-    fun hasWarmSearchSnapshot(): Boolean = ContactSearchSnapshot.hasCachedSnapshot()
 
     /**
      * Checks in O(n) memory lookups whether every contact in [contacts] already has its hydrated

@@ -1,6 +1,5 @@
 package com.tk.quicksearch.widgetsPanel
 
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
@@ -9,8 +8,6 @@ import android.content.ContextWrapper
 import android.content.Intent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -50,7 +47,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
 import kotlin.math.roundToInt
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 

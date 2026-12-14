@@ -2,7 +2,6 @@ package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -18,17 +17,11 @@ import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.bookmarks.BookmarksSectionParams
 import com.tk.quicksearch.reminders.ReminderEditorRequests
 import com.tk.quicksearch.search.searchScreen.components.PermissionDisabledCard
-import com.tk.quicksearch.searchEngines.AliasParser
-import com.tk.quicksearch.searchEngines.defaultBrowserTarget
-import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.search.searchScreen.dialogs.NicknameDialogState
 import com.tk.quicksearch.search.searchScreen.dialogs.TriggerDialogState
-import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
-import java.util.Locale
 
 /** Helper function to build all the section parameters needed by SearchScreenContent */
 @Composable

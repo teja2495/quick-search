@@ -2,28 +2,17 @@ package com.tk.quicksearch.settings.toolsSettings
 
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.components.AppMessages
-import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -35,9 +24,7 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import com.tk.quicksearch.settings.shared.settingsContentWidth
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 import androidx.compose.foundation.layout.ColumnScope
@@ -232,13 +219,13 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
                                     AiBackedToolConfigId.WEATHER -> BuiltInToolConfig(
                                         toolId = tool,
                                         title = context.getString(R.string.weather_toggle_title),
-                                        modelId = aiToolPreferences.getWeatherModel(),
-                                        providerId = aiToolPreferences.getWeatherProviderId(),
-                                        groundingEnabled = true,
-                                        thinkingEnabled = aiToolPreferences.isWeatherThinkingEnabled(),
-                                        advancedPayload = aiToolPreferences.getWeatherAdvancedPayload(),
+                                        // Weather has no model settings; the editor hides these.
+                                        modelId = "",
+                                        providerId = state.aiSearchLlmProviderId,
+                                        groundingEnabled = false,
+                                        thinkingEnabled = false,
+                                        advancedPayload = false to "",
                                         aliasFeatureId = AliasHandler.WEATHER_ALIAS_FEATURE_ID,
-                                        prompt = aiToolPreferences.getWeatherSystemPrompt(),
                                         location = aiToolPreferences.getWeatherLocation(),
                                         temperatureUnit = aiToolPreferences.getWeatherTemperatureUnit(),
                                         windSpeedUnit = aiToolPreferences.getWeatherWindSpeedUnit(),
@@ -307,7 +294,6 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
                                 thinkingEnabled,
                                 advancedPayload,
                                 advancedPayloadEnabled,
-                                prompt,
                                 location,
                                 temperatureUnit,
                                 windSpeedUnit,
@@ -347,7 +333,6 @@ private data class BuiltInToolConfig(
     val thinkingEnabled: Boolean,
     val advancedPayload: Pair<Boolean, String>,
     val aliasFeatureId: String,
-    val prompt: String = "builtin",
     val location: String = "",
     val temperatureUnit: com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
         com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit.CELSIUS,
@@ -358,7 +343,7 @@ private data class BuiltInToolConfig(
         CustomTool(
             id = "builtin:${toolId.name.lowercase()}",
             name = title,
-            prompt = prompt,
+            prompt = "builtin",
             modelId = modelId,
             providerId = providerId,
             groundingEnabled = groundingEnabled,

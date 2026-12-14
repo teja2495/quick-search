@@ -1,14 +1,9 @@
 package com.tk.quicksearch.shared.ui.theme
 
-import androidx.compose.material3.CardColors
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CardElevation
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.core.AppTheme
 
 /** Frosted card fill for light app-theme (gradient) result surfaces; mirrors dark wallpaper scrim alpha. */
@@ -22,12 +17,6 @@ internal const val DarkWallpaperSearchSurfaceAlpha = 0.70f
 
 /** Scales the result card scrim when a frosted wallpaper is drawn behind the card. */
 internal const val FrostedResultCardScrimFactor = 0.72f
-
-/** Search bar scrim fill alpha for the dark palette (black). */
-internal const val SearchBarBackgroundAlphaDark = 0.65f
-
-/** Search bar scrim fill alpha for the light palette (white). */
-internal const val SearchBarBackgroundAlphaLight = 0.9f
 
 /** Keyboard open/switch button alpha for light wallpaper/custom-image mode. */
 internal const val LightWallpaperKeyboardButtonAlpha = 0.5f
@@ -46,7 +35,6 @@ internal const val ThemeModeFallbackBackgroundAlpha = 0.6f
  */
 @Immutable
 internal data class QuickSearchAppColorPalette(
-    val searchBarBackground: Color,
     val searchBarBorder: Color,
     val searchBarTextAndIcon: Color,
     val settingsCardBackground: Color,
@@ -78,7 +66,6 @@ internal data class QuickSearchAppColorPalette(
 
 internal val DarkQuickSearchAppColorPalette =
     QuickSearchAppColorPalette(
-        searchBarBackground = Color.Black.copy(alpha = SearchBarBackgroundAlphaDark),
         searchBarBorder = Color.White.copy(alpha = 0.3f),
         searchBarTextAndIcon = Color(0xFFE0E0E0),
         settingsCardBackground = Color.Black.copy(alpha = 0.4f),
@@ -110,7 +97,6 @@ internal val DarkQuickSearchAppColorPalette =
 
 internal val LightQuickSearchAppColorPalette =
     QuickSearchAppColorPalette(
-        searchBarBackground = Color.White.copy(alpha = SearchBarBackgroundAlphaLight),
         searchBarBorder = Color.Black.copy(alpha = 0.3f),
         searchBarTextAndIcon = Color(0xFF1F1B24),
         settingsCardBackground = Color.Black.copy(alpha = 0.06f),

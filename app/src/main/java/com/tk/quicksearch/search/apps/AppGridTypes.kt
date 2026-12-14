@@ -1,10 +1,6 @@
 package com.tk.quicksearch.search.apps
 
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.gestures.drag
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.key
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp

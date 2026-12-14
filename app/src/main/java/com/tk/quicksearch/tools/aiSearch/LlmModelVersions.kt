@@ -43,17 +43,6 @@ internal object LlmModelVersions {
             .ifEmpty { models }
     }
 
-    /** Ids of every model sharing the highest version (e.g. all sizes of the newest generation). */
-    fun allOfLatestVersion(
-        models: List<LlmTextModel>,
-        parseVersion: (String) -> List<Int>?,
-    ): Set<String> {
-        val versioned =
-            models.mapNotNull { model -> parseVersion(model.id.trim().lowercase())?.let { model.id to it } }
-        val latest = versioned.maxOfWithOrNull({ a, b -> compare(a, b) }) { it.second } ?: return emptySet()
-        return versioned.filter { compare(it.second, latest) == 0 }.map { it.first }.toSet()
-    }
-
     private fun compare(
         a: List<Int>,
         b: List<Int>,

@@ -3,14 +3,11 @@ package com.tk.quicksearch.settings.settingsDetailScreen
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.tk.quicksearch.settings.shared.settingsScrollClip
 import com.tk.quicksearch.shared.ui.components.TonalIconBadgeContainer
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.provider.ContactsContract
 import android.provider.OpenableColumns
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.Column

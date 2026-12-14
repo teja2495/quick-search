@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
     <string name="settings_manage_apps_desc">管理您的应用</string>
-    <string name="usage_permission_subtitle">如果您希望在建议中看到最近使用的应用，请授予使用情况访问权限。</string>
-    <string name="usage_permission_title">授予使用情况访问权限</string>
 
     <!-- ============================================================================
          App Shortcuts

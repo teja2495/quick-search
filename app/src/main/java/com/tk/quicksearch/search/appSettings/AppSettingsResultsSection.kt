@@ -13,7 +13,6 @@ import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
-import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -69,7 +68,6 @@ import kotlin.math.roundToInt
 private const val QUICK_SEARCH_PACKAGE_NAME = "com.tk.quicksearch"
 private const val ROW_MIN_HEIGHT = 52
 private const val ICON_SIZE = 24
-private const val EXPAND_BUTTON_HORIZONTAL_PADDING = 12
 
 @Composable
 fun AppSettingsResultsSection(

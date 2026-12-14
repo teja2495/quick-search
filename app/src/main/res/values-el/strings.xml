@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
     <string name="settings_manage_apps_desc">Διαχειριστείτε τις εφαρμογές σας</string>
-    <string name="usage_permission_subtitle">Αν θέλετε να βλέπετε τις πρόσφατα χρησιμοποιημένες εφαρμογές σας στις προτάσεις, χορηγήστε πρόσβαση στη χρήση.</string>
-    <string name="usage_permission_title">Χορήγηση πρόσβασης στη χρήση</string>
 
     <!-- ============================================================================
          App Shortcuts

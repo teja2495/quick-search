@@ -130,9 +130,6 @@ object SearchSectionRegistry {
 
     private val bySection = allDefinitions.associateBy { it.section }
 
-    private val byAliasTargetId: Map<String, SearchSectionDefinition> =
-        allDefinitions.associateBy { it.aliasTargetId }
-
     private val byToggleKey: Map<AppSettingsToggleKey, SearchSectionDefinition> =
         allDefinitions
             .mapNotNull { definition -> definition.appSettingsToggleKey?.let { it to definition } }
@@ -155,9 +152,6 @@ object SearchSectionRegistry {
         allDefinitions.filter { it.participatesInSecondarySearch }
 
     fun definitionFor(section: SearchSection): SearchSectionDefinition = bySection.getValue(section)
-
-    fun definitionForAliasTargetId(aliasTargetId: String): SearchSectionDefinition? =
-        byAliasTargetId[aliasTargetId]
 
     fun sectionForToggle(toggleKey: AppSettingsToggleKey): SearchSection? =
         byToggleKey[toggleKey]?.section

@@ -397,8 +397,6 @@
     <string name="settings_app_uninstall_selected_format">アンインストール (%1$d)</string>
     <string name="all_apps_select_to_uninstall">アンインストールするアプリを選択</string>
     <string name="settings_manage_apps_desc">アプリを管理</string>
-    <string name="usage_permission_subtitle">候補に最近使用したアプリを表示する場合は、使用状況へのアクセスを許可してください。</string>
-    <string name="usage_permission_title">使用状況へのアクセスを許可</string>
 
     <!-- ============================================================================
          App Shortcuts

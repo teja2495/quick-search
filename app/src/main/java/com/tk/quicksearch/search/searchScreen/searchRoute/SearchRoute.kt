@@ -2,7 +2,6 @@ package com.tk.quicksearch.search.searchScreen.searchRoute
 
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
-import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.rememberSearchSurfacePopupTracker
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
@@ -12,7 +11,6 @@ import com.tk.quicksearch.search.searchScreen.forOverlayBackground
 import com.tk.quicksearch.search.searchScreen.forPinnedGlanceOnly
 import android.Manifest
 import android.app.Activity
-import android.content.Intent
 import com.tk.quicksearch.search.voiceSearch.rememberVoiceInputStarter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -62,7 +60,6 @@ import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
 import com.tk.quicksearch.search.appSettings.LocalOpenAppSettingDestination
 import com.tk.quicksearch.search.appSettings.LocalAppSettingInlineControls
-import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.DeviceFile
@@ -606,12 +603,8 @@ fun SearchRoute(
                 pendingPermissionSettingsAction = { viewModel.openCalendarPermissionSettings() }
                 showPermissionSettingsDialog = true
             },
-            // Unused: SearchScreenStateManagement opens nickname dialogs from its own state.
-            onAppNicknameClick = { app: com.tk.quicksearch.search.models.AppInfo -> },
             onClearDetectedShortcut = viewModel::clearDetectedShortcut,
             onSectionSelected = viewModel::activateSearchSectionFilter,
-            onContactNicknameClick = { contact: com.tk.quicksearch.search.models.ContactInfo -> },
-            onFileNicknameClick = { file: com.tk.quicksearch.search.models.DeviceFile -> },
             getAppNickname = getAppNickname,
             getContactNickname = getContactNickname,
             getFileNickname = getFileNickname,

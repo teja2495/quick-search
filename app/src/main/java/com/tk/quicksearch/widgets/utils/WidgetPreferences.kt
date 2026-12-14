@@ -2,7 +2,6 @@ package com.tk.quicksearch.widgets.utils
 
 import android.content.Context
 import android.os.Parcelable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences

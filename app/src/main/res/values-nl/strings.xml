@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">Verwijderen (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps selecteren om te verwijderen</string>
     <string name="settings_manage_apps_desc">Beheer je apps</string>
-    <string name="usage_permission_subtitle">Als je je recent gebruikte apps in suggesties wilt zien, verleen dan toegang tot gebruiksstatistieken.</string>
-    <string name="usage_permission_title">Toegang tot gebruiksstatistieken verlenen</string>
 
     <!-- ============================================================================
          App Shortcuts

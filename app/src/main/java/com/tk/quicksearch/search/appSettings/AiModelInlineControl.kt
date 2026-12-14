@@ -3,11 +3,9 @@ package com.tk.quicksearch.search.appSettings
 import com.tk.quicksearch.shared.ui.components.AppFilterChipStyle
 import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import com.tk.quicksearch.shared.ui.components.AppFilterChip
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,12 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.aiSearch.aiProviderDisplayName
 import com.tk.quicksearch.settings.shared.rememberWebSearchKeyState
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId

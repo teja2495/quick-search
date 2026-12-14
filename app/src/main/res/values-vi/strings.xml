@@ -398,8 +398,6 @@
     <string name="settings_app_uninstall_selected_format">Gỡ cài đặt (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Chọn ứng dụng để gỡ cài đặt</string>
     <string name="settings_manage_apps_desc">Quản lý ứng dụng của bạn</string>
-    <string name="usage_permission_subtitle">Nếu bạn muốn xem các ứng dụng được sử dụng gần đây của mình trong đề xuất, hãy cấp quyền truy cập sử dụng.</string>
-    <string name="usage_permission_title">Cấp quyền truy cập sử dụng</string>
 
     <!-- ============================================================================
          App Shortcuts

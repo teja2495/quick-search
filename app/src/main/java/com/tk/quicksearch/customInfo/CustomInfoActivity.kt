@@ -41,7 +41,6 @@ import com.tk.quicksearch.shared.ui.components.predictiveBackSlide
 import com.tk.quicksearch.shared.ui.components.rememberPredictiveBackSlideState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.reminders.ReminderPermissions
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences

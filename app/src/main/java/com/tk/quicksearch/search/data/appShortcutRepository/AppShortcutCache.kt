@@ -3,15 +3,9 @@ package com.tk.quicksearch.search.data.appShortcutRepository
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
-import android.util.Base64
-import android.util.TypedValue
-import androidx.core.graphics.drawable.toBitmap
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.Locale
 
 internal class AppShortcutCache(
     context: Context,

@@ -38,7 +38,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.core.animateFloatAsState
@@ -54,17 +53,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.tk.quicksearch.app.navigation.SettingsNavigationMemory
-import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 import com.tk.quicksearch.shared.ui.theme.rememberOverlaySurfaceTones
-import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.shared.ui.components.AppUndoSnackbarHost
 import com.tk.quicksearch.shared.ui.components.LocalUndoSnackbarAnchor
@@ -72,7 +67,6 @@ import com.tk.quicksearch.shared.ui.components.UndoSnackbarAnchor
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
-import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
 import com.tk.quicksearch.searchEngines.engineStrip.LocalInsetFullBleedHorizontalExtension
 import com.tk.quicksearch.shared.ui.theme.DesignTokens

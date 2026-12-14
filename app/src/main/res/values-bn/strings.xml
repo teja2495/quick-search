@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">আনইনস্টল করুন (%1$d)</string>
     <string name="all_apps_select_to_uninstall">আনইনস্টল করার জন্য অ্যাপ নির্বাচন করুন</string>
     <string name="settings_manage_apps_desc">আপনার অ্যাপ্লিকেশন পরিচালনা করুন</string>
-    <string name="usage_permission_subtitle">সাজেশনে সম্প্রতি ব্যবহৃত অ্যাপ দেখতে চাইলে ব্যবহার অ্যাক্সেস অনুমতি দিন।</string>
-    <string name="usage_permission_title">ব্যবহার অ্যাক্সেস অনুমতি দিন</string>
 
     <!-- ============================================================================
          App Shortcuts

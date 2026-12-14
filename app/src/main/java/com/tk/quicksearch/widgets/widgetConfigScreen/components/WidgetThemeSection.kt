@@ -1,6 +1,5 @@
 package com.tk.quicksearch.widgets.widgetConfigScreen.components
 
-import androidx.compose.foundation.border
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

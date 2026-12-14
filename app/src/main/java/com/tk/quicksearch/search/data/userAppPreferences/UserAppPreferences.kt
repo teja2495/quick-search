@@ -1,23 +1,9 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
-import com.tk.quicksearch.search.core.CallingApp
-import com.tk.quicksearch.search.core.CustomSearchEngine
-import com.tk.quicksearch.search.core.CustomTool
-import com.tk.quicksearch.search.core.MessagingApp
-import com.tk.quicksearch.search.core.BackgroundSource
-import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
-import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.preferences.*
-import com.tk.quicksearch.search.models.FileType
-import com.tk.quicksearch.search.searchHistory.SearchHistoryPreferences
-import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
-import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
-import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 /** User-facing preference facade, grouped across the core and feature preference classes. */
 class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context) {
@@ -215,29 +201,6 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun setWeatherEnabled(enabled: Boolean) = weatherPreferences.setEnabled(enabled)
     fun getWeatherLocation(): String = weatherPreferences.getLocation()
     fun setWeatherLocation(location: String) = weatherPreferences.setLocation(location)
-    fun getWeatherSystemPrompt(): String = weatherPreferences.getSystemPrompt()
-    fun setWeatherSystemPrompt(prompt: String) = weatherPreferences.setSystemPrompt(prompt)
-    fun getWeatherModel(): String =
-        if (weatherPreferences.hasModelPreference()) {
-            weatherPreferences.getModel()
-        } else {
-            getLlmModel(getWeatherProviderId())
-        }
-    fun setWeatherModel(modelId: String) = weatherPreferences.setModel(modelId)
-    fun clearWeatherModel() = weatherPreferences.clearModel()
-    fun getWeatherProviderId(): AiSearchLlmProviderId =
-        weatherPreferences.getProviderIdOverride()
-            ?: if (weatherPreferences.getModel().isBlank()) {
-                getAiSearchProviderId()
-            } else {
-                AiSearchLlmProviderId.GEMINI
-            }
-    fun setWeatherProviderId(providerId: AiSearchLlmProviderId) =
-        weatherPreferences.setProviderId(providerId)
-    fun isWeatherThinkingEnabled(): Boolean =
-        weatherPreferences.getThinkingOverride() ?: isLlmThinkingEnabled(getWeatherProviderId())
-    fun getWeatherThinkingOverride(): Boolean? = weatherPreferences.getThinkingOverride()
-    fun setWeatherThinkingEnabled(enabled: Boolean) = weatherPreferences.setThinkingEnabled(enabled)
     fun getWeatherTemperatureUnit(): com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
         weatherPreferences.getTemperatureUnit()
     fun setWeatherTemperatureUnit(
@@ -248,9 +211,6 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun setWeatherWindSpeedUnit(
         unit: com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit,
     ) = weatherPreferences.setWindSpeedUnit(unit)
-    fun getWeatherAdvancedPayload(): Pair<Boolean, String> = weatherPreferences.getAdvancedPayload()
-    fun setWeatherAdvancedPayload(payload: String?, enabled: Boolean) =
-        weatherPreferences.setAdvancedPayload(payload, enabled)
 
     // ============================================================================
     // Recent Queries Preferences

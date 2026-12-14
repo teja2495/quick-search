@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.deviceSettings
 
 import com.tk.quicksearch.search.utils.FuzzyMatcher
-import com.tk.quicksearch.search.utils.NicknameUtils
 import com.tk.quicksearch.search.utils.PreparedSearchText
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils

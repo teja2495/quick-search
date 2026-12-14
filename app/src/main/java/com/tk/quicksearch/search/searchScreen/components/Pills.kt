@@ -1,13 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.components
 
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.ui.graphics.RectangleShape
 import com.tk.quicksearch.search.searchScreen.insetCardBackdrop
 import com.tk.quicksearch.search.searchScreen.insetCardBackground
@@ -19,8 +12,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,7 +40,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,7 +57,6 @@ import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
-import com.tk.quicksearch.searchEngines.extendToScreenEdges
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -483,41 +472,3 @@ internal fun Modifier.openKeyboardNavigationBarBand(visible: Boolean, showWallpa
 }
 
 private val VoiceButtonWidth = 72.dp
-
-@Composable
-internal fun OverlayExpandPill(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier.clickable(role = Role.Button, onClick = onClick),
-        shape = AppShapes.full,
-        color = AppColors.OverlayMedium,
-        tonalElevation = DesignTokens.ElevationLevel0,
-    ) {
-        Row(
-            modifier =
-                Modifier
-                    .padding(
-                        horizontal = DesignTokens.SpacingMedium,
-                        vertical = DesignTokens.SpacingXSmall,
-                    ).height(DesignTokens.IconSize),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.size(DesignTokens.SpacingXSmall))
-            Icon(
-                imageVector = MaterialSymbols.ExpandMore,
-                contentDescription = stringResource(R.string.desc_expand),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(DesignTokens.ButtonIconSizeExtraSmall),
-            )
-        }
-    }
-}

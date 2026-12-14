@@ -1,11 +1,9 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
 import com.tk.quicksearch.shared.ui.components.AppMessages
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -26,7 +24,6 @@ import com.tk.quicksearch.app.navigation.openDefaultLauncherSettings
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.settings.appShortcutsSettings.*
 import com.tk.quicksearch.settings.shared.settingsRoute.AppShortcutSourceFlowDialogs

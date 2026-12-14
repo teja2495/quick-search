@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.components
 
 import androidx.compose.ui.semantics.Role
-import com.tk.quicksearch.shared.ui.components.AppIconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,9 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -57,59 +54,6 @@ internal fun PermissionDisabledCard(
             AppButton(onClick = onActionClick, modifier = Modifier.align(Alignment.End)) {
                 Text(text = actionLabel)
             }
-        }
-    }
-}
-
-@Composable
-internal fun UsagePermissionCard(
-    modifier: Modifier = Modifier,
-    onRequestPermission: () -> Unit,
-    onDismiss: () -> Unit,
-    showWallpaperBackground: Boolean,
-) {
-    SearchResultCard(
-        modifier = modifier,
-        showWallpaperBackground = showWallpaperBackground,
-    ) {
-        Column(
-            modifier = Modifier.padding(DesignTokens.SpacingXLarge),
-            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.usage_permission_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                AppIconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(DesignTokens.ButtonHeightSmall),
-                    tooltip = stringResource(R.string.common_close),
-                ) {
-                    Icon(
-                        imageVector = MaterialSymbols.Close,
-                        contentDescription =
-                            stringResource(R.string.common_close),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(DesignTokens.IconSizeSmall),
-                    )
-                }
-            }
-            Text(
-                text = stringResource(R.string.usage_permission_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            AppButton(
-                onClick = onRequestPermission,
-                modifier = Modifier.align(Alignment.End),
-            ) { Text(text = stringResource(R.string.action_open_settings)) }
         }
     }
 }

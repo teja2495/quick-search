@@ -2,13 +2,6 @@ package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.R
-import com.tk.quicksearch.overlay.OverlayModeController
-import com.tk.quicksearch.search.apps.IconPackService
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
-import com.tk.quicksearch.search.data.preferences.UiPreferences
-import com.tk.quicksearch.search.models.FileType
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
 import com.tk.quicksearch.tools.aiSearch.CustomOpenAiCompatibleLlmProvider
@@ -16,8 +9,6 @@ import com.tk.quicksearch.tools.aiSearch.LlmModelCatalogCache
 import com.tk.quicksearch.tools.aiSearch.LlmTextModel
 import com.tk.quicksearch.tools.aiSearch.resolveModelSelectionOrDefault
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
-import com.tk.quicksearch.shared.util.isLowRamDevice
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -73,7 +64,6 @@ internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
         thinkingEnabled: Boolean,
         advancedPayload: String?,
         advancedPayloadEnabled: Boolean,
-        systemPrompt: String = "",
         location: String = "",
         temperatureUnit: com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
             com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit.CELSIUS,
@@ -216,11 +206,6 @@ internal fun SearchPreferencesDelegate.refreshAvailableLlmModels() {
                         userPreferences.getDictionaryModel().let { it.isNotBlank() && models.none { model -> model.id == it } }
                     ) {
                         userPreferences.clearDictionaryModel()
-                    }
-                    if (userPreferences.getWeatherProviderId() == providerId &&
-                        userPreferences.getWeatherModel().let { it.isNotBlank() && models.none { model -> model.id == it } }
-                    ) {
-                        userPreferences.clearWeatherModel()
                     }
                 }
             }

@@ -403,8 +403,6 @@
     <string name="settings_app_uninstall_selected_format">إلغاء التثبيت (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اختر التطبيقات لإلغاء تثبيتها</string>
     <string name="settings_manage_apps_desc">إدارة تطبيقاتك</string>
-    <string name="usage_permission_subtitle">لرؤية تطبيقاتك المستخدمة مؤخراً في الاقتراحات، يرجى منح إذن الوصول إلى بيانات الاستخدام.</string>
-    <string name="usage_permission_title">منح إذن الوصول إلى بيانات الاستخدام</string>
 
     <!-- ============================================================================
          App Shortcuts

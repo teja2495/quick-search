@@ -328,11 +328,6 @@ class AliasHandler(
         code: String,
     ) = setAliasInternal(targetId, code, null)
 
-    fun isAliasEnabled(target: SearchTarget): Boolean {
-        val id = target.getId()
-        return aliasEnabled[id] ?: getAlias(target).isNotEmpty()
-    }
-
     fun getFeatureAliasDefinition(featureId: String): FeatureAliasDefinition? =
         FEATURE_ALIAS_DEFINITIONS_BY_ID[featureId]
 

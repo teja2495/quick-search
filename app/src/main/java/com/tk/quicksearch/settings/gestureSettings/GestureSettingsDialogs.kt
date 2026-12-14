@@ -1,7 +1,6 @@
 package com.tk.quicksearch.settings.gestureSettings
 
 import android.content.Context
-import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue

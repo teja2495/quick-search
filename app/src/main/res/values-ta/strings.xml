@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">நிறுவல் நீக்கு (%1$d)</string>
     <string name="all_apps_select_to_uninstall">நிறுவல் நீக்க பயன்பாடுகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="settings_manage_apps_desc">உங்கள் பயன்பாடுகளை நிர்வகிக்கவும்</string>
-    <string name="usage_permission_subtitle">நீங்கள் சமீபத்தில் பயன்படுத்திய பயன்பாடுகளை பரிந்துரைகளில் பார்க்க விரும்பினால், பயன்பாட்டு அணுகலை வழங்கவும்.</string>
-    <string name="usage_permission_title">பயன்பாட்டு அணுகலை வழங்கவும்</string>
 
     <!-- ============================================================================
          App Shortcuts

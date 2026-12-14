@@ -401,8 +401,6 @@
     <string name="settings_app_uninstall_selected_format">Удалить (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Выберите приложения для удаления</string>
     <string name="settings_manage_apps_desc">Управление вашими приложениями</string>
-    <string name="usage_permission_subtitle">Если вы хотите видеть недавно использованные приложения в подсказках, предоставьте доступ к истории использования.</string>
-    <string name="usage_permission_title">Доступ к истории использования</string>
 
     <!-- ============================================================================
          App Shortcuts

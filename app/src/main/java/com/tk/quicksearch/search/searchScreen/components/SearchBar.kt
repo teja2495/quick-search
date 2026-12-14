@@ -101,9 +101,6 @@ import com.tk.quicksearch.app.navigation.LocalRootPageSettled
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.util.hapticStrong
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.util.Locale
 private const val AliasIconMorphDurationMs = AppMotion.DurationStandard
 
 /** Accent stops after the palette, so the welcome sweep comes to rest on the accent. */

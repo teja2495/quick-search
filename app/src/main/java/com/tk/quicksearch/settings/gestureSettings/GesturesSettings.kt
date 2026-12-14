@@ -16,7 +16,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tk.quicksearch.R
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
 import com.tk.quicksearch.search.core.SearchViewModel
-import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.components.ExpandableCardStack

@@ -18,7 +18,6 @@ import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenWallpaperL
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenWallpaperState
 import com.tk.quicksearch.search.searchScreen.searchRoute.onWallpaperUnavailable
 import com.tk.quicksearch.shared.ui.theme.AppColors
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.ThemeModeFallbackBackgroundAlpha
 
 private const val STARTUP_BACKGROUND_TRANSITION_DURATION_MS = AppMotion.DurationQuick

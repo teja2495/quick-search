@@ -2,28 +2,12 @@ package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
-import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.preferences.DEFAULT_WEB_SUGGESTIONS_ENABLED
-import com.tk.quicksearch.search.data.preferences.UiPreferences
-import com.tk.quicksearch.search.appSettings.AppSettingResult
-import com.tk.quicksearch.search.deviceSettings.DeviceSetting
-import com.tk.quicksearch.search.models.AppInfo
-import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.tools.aiSearch.AiModelAnswerPage
-import com.tk.quicksearch.search.models.DeviceFile
-import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.search.models.ReminderInfo
-import com.tk.quicksearch.search.models.SecondaryRankingSignal
-import com.tk.quicksearch.search.searchHistory.RecentSearchItem
-import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
 import com.tk.quicksearch.tools.aiTools.DictionarySense
 import com.tk.quicksearch.tools.aiTools.WeatherReport
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 import com.tk.quicksearch.tools.inlineSearch.InlineToolData
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 

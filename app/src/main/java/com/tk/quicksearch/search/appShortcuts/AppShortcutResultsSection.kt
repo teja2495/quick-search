@@ -11,7 +11,6 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVertical
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
-import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import android.content.Intent
 import android.net.Uri

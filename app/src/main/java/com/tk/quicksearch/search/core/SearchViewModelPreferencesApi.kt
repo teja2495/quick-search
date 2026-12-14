@@ -285,7 +285,6 @@ internal interface SearchViewModelPreferencesApi {
         thinkingEnabled: Boolean,
         advancedPayload: String?,
         advancedPayloadEnabled: Boolean,
-        systemPrompt: String = "",
         location: String = "",
         temperatureUnit: com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
             com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit.CELSIUS,
@@ -299,7 +298,6 @@ internal interface SearchViewModelPreferencesApi {
         thinkingEnabled,
         advancedPayload,
         advancedPayloadEnabled,
-        systemPrompt,
         location,
         temperatureUnit,
         windSpeedUnit,
@@ -600,7 +598,6 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
         thinkingEnabled: Boolean,
         advancedPayload: String?,
         advancedPayloadEnabled: Boolean,
-        systemPrompt: String = "",
         location: String = "",
         temperatureUnit: com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
             com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit.CELSIUS,
@@ -614,7 +611,6 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
         thinkingEnabled,
         advancedPayload,
         advancedPayloadEnabled,
-        systemPrompt,
         location,
         temperatureUnit,
         windSpeedUnit,

@@ -2,7 +2,6 @@ package com.tk.quicksearch.settings.shared
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable

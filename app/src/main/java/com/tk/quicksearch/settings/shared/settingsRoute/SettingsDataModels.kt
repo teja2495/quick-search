@@ -377,7 +377,7 @@ data class SettingsScreenCallbacks(
     val onSetActiveLlmModel: (String?) -> Unit,
     val onSetLlmModel: (AiSearchLlmProviderId, String?) -> Unit,
     val onSetCustomLlmAdvancedPayload: (AiSearchLlmProviderId, String?, Boolean) -> Unit,
-    val onSetAiToolSettings: (AiBackedToolConfigId, AiSearchLlmProviderId, String, Boolean, Boolean, String?, Boolean, String, String, com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit, com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit) -> Unit,
+    val onSetAiToolSettings: (AiBackedToolConfigId, AiSearchLlmProviderId, String, Boolean, Boolean, String?, Boolean, String, com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit, com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit) -> Unit,
     val onSetActiveLlmGroundingEnabled: (Boolean) -> Unit,
     val onSetActiveLlmThinkingEnabled: (Boolean) -> Unit,
     val onRefreshAvailableLlmModels: () -> Unit,

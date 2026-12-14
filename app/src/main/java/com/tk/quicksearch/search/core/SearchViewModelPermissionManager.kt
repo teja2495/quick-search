@@ -4,7 +4,6 @@ import com.tk.quicksearch.search.data.ContactRepository
 import com.tk.quicksearch.search.data.CalendarRepository
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.search.noted.NotedIntegration
 
 class PermissionManager(
     private val contactRepository: ContactRepository,

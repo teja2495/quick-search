@@ -1,24 +1,14 @@
 package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
-import android.widget.Toast
-import com.tk.quicksearch.R
 import com.tk.quicksearch.overlay.OverlayModeController
-import com.tk.quicksearch.search.apps.IconPackService
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.CompactLayoutPriorUi
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.models.FileType
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
 import com.tk.quicksearch.tools.aiSearch.LlmDefaultModels
-import com.tk.quicksearch.shared.util.isLowRamDevice
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

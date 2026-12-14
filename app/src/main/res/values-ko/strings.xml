@@ -397,8 +397,6 @@
     <string name="settings_app_uninstall_selected_format">제거(%1$d개)</string>
     <string name="all_apps_select_to_uninstall">제거할 앱 선택</string>
     <string name="settings_manage_apps_desc">내 앱 관리</string>
-    <string name="usage_permission_subtitle">추천 목록에 최근 사용한 앱을 표시하려면 사용 기록 접근을 허용하세요.</string>
-    <string name="usage_permission_title">사용 기록 접근 허용</string>
 
     <!-- ============================================================================
          App Shortcuts

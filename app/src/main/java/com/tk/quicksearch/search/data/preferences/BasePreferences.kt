@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
-import com.tk.quicksearch.search.models.FileType
 import org.json.JSONArray
 
 /** Utility class containing common SharedPreferences operations. */
@@ -579,10 +578,6 @@ abstract class BasePreferences(
         const val KEY_FUZZY_SEARCH_ENABLED = "fuzzy_search_enabled"
         const val KEY_SECONDARY_RANKING_SIGNAL = "secondary_ranking_signal"
         const val KEY_RECENT_RESULT_OPENS = "recent_result_opens"
-
-        // Calculator preferences keys
-        const val KEY_CALCULATOR_ENABLED = "calculator_enabled"
-        const val KEY_UNIT_CONVERTER_ENABLED = "unit_converter_enabled"
 
         // In-app review tracking
         const val KEY_FIRST_APP_OPEN_TIME = "first_app_open_time"

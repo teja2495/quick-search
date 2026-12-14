@@ -51,12 +51,6 @@ object DesignTokens {
     /** Horizontal padding for content areas (screens, cards) */
     val ContentHorizontalPadding = SpacingXLarge // 20.dp
 
-    /** Vertical padding for headers */
-    val HeaderVerticalPadding = SpacingLarge // 16.dp
-
-    /** Spacing between header icon and text */
-    val HeaderIconSpacing = SpacingSmall // 8.dp
-
     /** Top padding between sections */
     val SectionTopPadding = SpacingXXLarge // 24.dp
 
@@ -308,9 +302,6 @@ object DesignTokens {
     /** Insets applied to full-width onboarding CTA buttons */
     val OnboardingButtonOuterHorizontalPadding = SpacingSmall
 
-    /** Corner radius for permission cards in onboarding */
-    val OnboardingPermissionCardCornerRadius = SpacingXLarge
-
     /** Max height of the onboarding permission list: four rows plus a faded half-row peek that signals scrolling */
     val OnboardingPermissionCardViewportHeight = 480.dp
 
@@ -326,9 +317,6 @@ object DesignTokens {
 
     /** Peak opacity for the accent resting search field outline (multiplied by welcome fade 0–1) */
     const val SearchFieldAccentOutlineAlpha = 0.4f
-
-    /** Border stroke for keyboard operator pills */
-    val KeyboardPillBorderStrokeWidth = 0.75.dp
 
     /** Placeholder alpha for search field hint text */
     const val SearchFieldPlaceholderAlpha = 0.6f

@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
 import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.aiSearch.OpenAiModelCatalog
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID

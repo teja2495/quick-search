@@ -399,8 +399,6 @@
     <string name="settings_app_uninstall_selected_format">Kaldır (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Kaldırılacak uygulamaları seçin</string>
     <string name="settings_manage_apps_desc">Uygulamalarını yönet</string>
-    <string name="usage_permission_subtitle">Son kullanılan uygulamalarını önerilerde görmek istiyorsan kullanım erişimi izni ver.</string>
-    <string name="usage_permission_title">Kullanım erişimi izni ver</string>
 
     <!-- ============================================================================
          App Shortcuts

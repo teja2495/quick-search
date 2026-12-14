@@ -139,7 +139,7 @@ Main `AppColors` groups:
   `DisabledContentAlpha` 0.38 (Material's disabled value). Snap to the nearest step rather than
   adding a one-off alpha.
 - **Search bar and chrome:** `getSearchBarBackground(...)`, `getSearchBarTextAndIconColor(...)`,
-  `SearchChromeOutlineBorder`, `KeyboardPill*`, `InlineEngineHighlight*`, `InlineEngineDivider`.
+  `InlineEngineHighlight*`, `InlineEngineDivider`.
 - **Wallpaper surfaces:** `ResultCardWallpaperBackground`, `WallpaperText*`, `WallpaperDivider`,
   `WallpaperDarkCardBorder`, `wallpaperAwareMutedSearchForeground(...)`, `FolderWallpaperBackdrop`
   (folder tile scrim over an image background), `FolderTileBorder`.
@@ -405,7 +405,7 @@ changes), `defaultSpatial()` (moves, rotations), `containerTransform()` (a card 
 Material 3 duration scale: `DurationMicro` 50, `DurationQuick` 100 (short2), `DurationExit` 150
 (short3, exits and fades out), `DurationShort` 200, `DurationStandard` 250 (medium1),
 `DurationMedium` 300, `DurationLarge` 400 (medium4, large enter transitions), `DurationGlowFade`
-500, `DurationExtraLong` 700 (long2), `DurationLong` 4000. Point file-local duration constants at
+500, `DurationExtraLong` 700 (long2). Point file-local duration constants at
 these rather than raw numbers; snap to the nearest step. Looping animation periods (the AI loading
 morph and shimmer) are not transition durations and stay local.
 
@@ -473,7 +473,6 @@ settings and add a property in sorted order.
 | `AppDatePickerDialog` | Date picker dialog | Picking a date. Wraps Material's `DatePickerDialog` and `DatePicker` with `AppTextButton` confirm and cancel actions |
 | `AppInputChip` | Input chip | A removable entry the user added (excluded file extensions): pill shape, trailing close icon, and a `SettingsDivider` outline |
 | `AliasPill` (`settings/shared/`) | Input chip | A tonal alias chip. The label opens the editor and the trailing close button clears the alias. Both actions keep independent 48dp touch targets. |
-| `CurrentValuePill` (`settings/shared/`) | Assist chip (tonal) | A small `secondaryContainer` pill under a setting's title that shows its current value ("Current: Recency"). With `onClick` it opens that setting's picker (Choose Tabs under App Suggestions) and keeps a 48dp touch target. Place it with `SegmentedTileRow(supportingContent = …)` or `SettingsToggleRow(subtitleContent = …)`. |
 | `AppOutlinedTextField`, `dialogTextFieldColors()`, `CardTextField`, `cardTextFieldColors()` | Text fields | Every form input: outlined fields in dialogs, sheets, and settings forms (`String`, `TextFieldValue`, and `TextFieldState` overloads take an optional label, placeholder, supporting text, icons, keyboard options, and a `shape`, `AppShapes.extraSmall` by default for strings; filter input with an `InputTransformation` such as `maxLengthTrim` and style it with an `OutputTransformation`, both on the `TextFieldState` overload, rather than a `VisualTransformation`); transparent fields with a visible focus indicator stacked as rows on a settings surface. Don't call Material `TextField` or `OutlinedTextField` directly; search-style fields are the exception below |
 | `AppLoadingIndicator` | Loading indicator (expressive) | Every indeterminate wait: Material's morphing `LoadingIndicator` in `Accent`, 48dp by default, `InlineProgressSize` inline. Don't use `CircularProgressIndicator` |
 | `AppFloatingActionButton`, `AppExtendedFloatingActionButton`, `AppFabTone` (`AppFloatingActionButton.kt`) | FAB, extended FAB | 56dp page-bottom actions with a 24dp icon, fully round and squaring on press. `AppFabTone.Primary` (`Accent`) for the main action, `Tonal` (`FloatingTonalContainer`) for a secondary one, `Error` for destructive. The extended FAB takes a label and an `enabled` flag (fades to `DisabledContentAlpha`); the caller sets its width. Don't call Material FABs directly |
