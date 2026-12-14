@@ -108,8 +108,6 @@ fun SearchRoute(
     onWallpaperLoaded: (() -> Unit)? = null,
     isOverlayPresentation: Boolean = false,
     overlaySnackbarHostState: SnackbarHostState? = null,
-    onOverlayExpandRequest: (() -> Unit)? = null,
-    isOverlayExpanded: Boolean = false,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -687,8 +685,6 @@ fun SearchRoute(
             onWallpaperUnavailable = viewModel::onWallpaperUnavailable,
             onSystemWallpaperChanged = viewModel::resetHomeTextColorForNewWallpaper,
             isOverlayPresentation = isOverlayPresentation,
-            onOverlayExpandRequest = onOverlayExpandRequest,
-            isOverlayExpanded = isOverlayExpanded,
             onOverlayScrollableContentChanged = onOverlayScrollableContentChanged,
             onOpenPermissionsSettings = {
                 onOpenAppSettingDestination(AppSettingsTarget.Page(SettingsDetailType.PERMISSIONS))

@@ -1,7 +1,7 @@
 package com.tk.quicksearch.search.webSuggestions
 
 import androidx.compose.ui.semantics.Role
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -86,7 +86,7 @@ private fun WebSuggestionsCard(
     val iconColor =
         if (showWallpaperBackground) AppColors.WallpaperTextSecondary else MaterialTheme.colorScheme.onSurfaceVariant
 
-    if (LocalSearchCardLayoutEnabled.current) {
+    if (!LocalCompactLayoutEnabled.current) {
         // Material 3 Expressive segmented list: each suggestion is its own tile, 2dp apart, with
         // large outer and small inner corners, instead of rows on one card split by dividers.
         Column(modifier = Modifier.fillMaxWidth()) {

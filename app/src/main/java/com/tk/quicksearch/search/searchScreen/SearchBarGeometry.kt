@@ -22,11 +22,11 @@ import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 internal data class SearchBarGeometry(
+    /** [BottomAreaSpec.barSharesCard], for the code that draws the card. */
     val useInsetEngineStrip: Boolean,
     val insetEngineStripOverlap: androidx.compose.ui.unit.Dp,
     /** Read only in layout or draw, or by the inset card itself, so it does not recompose the screen. */
@@ -39,29 +39,15 @@ internal data class SearchBarGeometry(
 
 @Composable
 internal fun rememberSearchBarGeometry(
-    state: SearchUiState,
-    showBottomSearchBar: Boolean,
-    expandedSection: ExpandedSection,
-    isSearchHistoryExpanded: Boolean,
-    isOverlayPresentation: Boolean,
-    isNumberPadVisible: Boolean = false,
-    /**
-     * A tool action (Ask follow up, …), the AI follow-up input, or the overlay's quick-action pills
-     * (Number Keyboard, …) or number pad are showing with the search bar.
-     */
-    hasBarAction: Boolean = false,
+    layout: SearchLayoutSpec,
+    barSharesCard: Boolean,
+    isNumberPadVisible: Boolean,
 ): SearchBarGeometry {
     val density = LocalDensity.current
     // With the bottom search bar, compact engines turn into a rounded card that the bar sits at the
     // top of, with the engine row below it, instead of a full-bleed band above the bar. Without
     // compact engines, an action gets the same card, just without the engine row.
-    val useInsetEngineStrip =
-            showBottomSearchBar &&
-                    (state.isSearchEngineCompactMode || hasBarAction) &&
-                    expandedSection == ExpandedSection.NONE &&
-                    !isSearchHistoryExpanded &&
-                    state.detectedShortcutTarget == null &&
-                    state.detectedAliasSearchSection == null
+    val useInsetEngineStrip = barSharesCard
 
     // The engine row paints the card behind a transparent bar, so it has to reach up past the bar's
     // top edge; falling short would draw the card's top edge inside the bar. The derived overlap assumes a
@@ -82,7 +68,7 @@ internal fun rememberSearchBarGeometry(
     val insetEngineStripFullBleedFractionState =
             animateFloatAsState(
                     targetValue =
-                            if (isNumberPadVisible || (!isOverlayPresentation && isImeOpeningOrOpen)) {
+                            if (isNumberPadVisible || (!layout.isOverlay && isImeOpeningOrOpen)) {
                                 1f
                             } else {
                                 0f
@@ -114,26 +100,26 @@ internal fun rememberSearchBarGeometry(
                         measuredSearchBarHeight = measured
                     }
                 }
-            } else if (showBottomSearchBar) {
+            } else if (layout.barAtBottom) {
                 Modifier.padding(
                         // In the overlay the results card's own gap above the bar matches the top bar's.
                         top =
-                                if (state.oneHandedMode && !isOverlayPresentation) {
+                                if (layout.oneHandedMode && !layout.isOverlay) {
                                     DesignTokens.SpacingXSmall
                                 } else {
                                     0.dp
                                 },
                         // The overlay keeps the same gap above the keyboard as above the bar.
-                        bottom = if (isOverlayPresentation) DesignTokens.SpacingSmall else DesignTokens.SpacingMedium,
+                        bottom = if (layout.isOverlay) DesignTokens.SpacingSmall else DesignTokens.SpacingMedium,
                 )
-            } else if (isOverlayPresentation) {
+            } else if (layout.isOverlay) {
                 // The overlay's results card keeps its own gap below the bar (OverlaySplitLayout).
                 Modifier.zIndex(1f)
             } else {
                 // The results extend up beneath the top bar; keep the bar above them for touches.
                 Modifier.zIndex(1f).padding(
                         bottom =
-                                (if (state.oneHandedMode) {
+                                (if (layout.oneHandedMode) {
                                     DesignTokens.SpacingMedium
                                 } else {
                                     DesignTokens.SpacingXSmall

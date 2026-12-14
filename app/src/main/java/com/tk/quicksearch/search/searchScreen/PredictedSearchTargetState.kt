@@ -2,7 +2,6 @@ package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import com.tk.quicksearch.search.core.AiSearchStatus
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
@@ -31,10 +30,7 @@ internal fun rememberPredictedSearchTargetState(
     showDictionarySearchCard: Boolean,
     showWeatherSearchCard: Boolean,
     showWorldClockSearchCard: Boolean,
-    showCurrencyConverter: Boolean,
-    showWorldClock: Boolean,
-    showDictionary: Boolean,
-    showWeather: Boolean,
+    toolResults: ToolResultVisibility,
 ): PredictedSearchTargetState {
     val shouldShowPredictedHighlight = isImeVisible
     val isNonSubmittableSuggestionsTab = appsParams.isNonSubmittableSuggestionsTab()
@@ -132,22 +128,7 @@ internal fun rememberPredictedSearchTargetState(
                     !hasSuffixAliasKeywordAtQueryEnd) {
                 predictedTarget
             } else null
-    val hideResultsForTopMatchSubmit =
-            state.AiSearchState.status != AiSearchStatus.Idle ||
-                    isQuickSearchHelpQuery ||
-                    state.calculatorState.isVisible ||
-                    showCurrencyConverter ||
-                    showWorldClock ||
-                    showDictionary ||
-                    showWeather ||
-                    state.detectedShortcutTarget != null ||
-                    state.detectedAliasSearchSection != null ||
-                    state.isCurrencyConverterAliasMode ||
-                    state.isWorldClockAliasMode ||
-                    state.isDictionaryAliasMode ||
-                    state.isWeatherAliasMode ||
-                    state.detectedCustomToolId != null
-                    || state.detectedTaskerIntentId != null
+    val hideResultsForTopMatchSubmit = hidesRegularResults(state, toolResults)
     return PredictedSearchTargetState(
         isNonSubmittableSuggestionsTab,
         firstSubmittableGridApp,

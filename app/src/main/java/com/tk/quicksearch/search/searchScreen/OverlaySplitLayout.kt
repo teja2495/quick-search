@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
 import androidx.compose.material3.MaterialTheme
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 import com.tk.quicksearch.overlay.LocalOverlayCardBorders

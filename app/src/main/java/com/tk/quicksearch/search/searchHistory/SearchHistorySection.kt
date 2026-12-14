@@ -67,7 +67,7 @@ import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -232,7 +232,7 @@ fun SearchHistorySection(
                         .take(collapsedItemCount)
                         .let { items -> if (reverseCollapsedItems) items.reversed() else items }
                 }
-            val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+            val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
             val listModifier =
                 if (displayAsExpanded) {
                     val minHeight = if (cardLayoutEnabled) SEARCH_HISTORY_EXPANDED_CARD_MIN_HEIGHT else 0.dp
@@ -489,7 +489,7 @@ private fun ClearAllHistoryRow(onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val clearColor = MaterialTheme.colorScheme.error
     val minHeight =
-        if (LocalSearchCardLayoutEnabled.current) {
+        if (!LocalCompactLayoutEnabled.current) {
             (QUERY_ROW_ICON_SIZE + QUERY_ROW_VERTICAL_PADDING * 2).dp
         } else {
             DesignTokens.MinTouchTarget
@@ -541,7 +541,7 @@ internal fun RecentQueryRow(
     onLongPress: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
     val verticalPadding =
         if (cardLayoutEnabled) QUERY_ROW_VERTICAL_PADDING.dp else DesignTokens.SpacingXSmall
     Row(

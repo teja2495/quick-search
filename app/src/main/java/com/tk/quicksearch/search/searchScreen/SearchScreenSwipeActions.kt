@@ -43,7 +43,7 @@ import com.tk.quicksearch.search.core.AiSearchStatus
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
-import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState

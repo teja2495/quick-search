@@ -17,7 +17,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.NowPlayi
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.NowPlayingGlance
 import com.tk.quicksearch.searchEngines.*
 import com.tk.quicksearch.searchEngines.SearchEngine
-import com.tk.quicksearch.searchEngines.compact.NoResultsSearchEngineCards
+import com.tk.quicksearch.searchEngines.engineCards.NoResultsSearchEngineCards
 import com.tk.quicksearch.search.webSuggestions.WebSuggestionsSection
 import com.tk.quicksearch.tools.aiTools.CurrencyConverterResult
 import com.tk.quicksearch.tools.aiTools.DictionaryResult
@@ -27,6 +27,8 @@ import com.tk.quicksearch.tools.aiTools.WeatherResult
 import com.tk.quicksearch.search.searchScreen.components.InfoBanner
 import com.tk.quicksearch.search.searchScreen.renderSection
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
+import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
+import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.other.OtherSearchResults
 
@@ -55,11 +57,8 @@ internal fun NonSectionLayoutItem(
     sectionContextForRecentHistoryExpansion: SectionRenderContext,
     atAGlanceContent: (@Composable (Boolean, Boolean) -> Unit)?,
     atAGlanceItems: AtAGlanceItems,
-    showCalculator: Boolean,
-    showCurrencyConverter: Boolean,
-    showWorldClock: Boolean,
-    showDictionary: Boolean,
-    showWeather: Boolean,
+    layout: SearchLayoutSpec,
+    toolResults: ToolResultVisibility,
     onGeminiModelInfoClick: () -> Unit,
     onOtherSearchItemAction: OtherSearchItemActionHandler,
     showAiSearch: Boolean,
@@ -174,7 +173,7 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.CALCULATOR_RESULT -> {
-                if (showCalculator) {
+                if (toolResults.calculator) {
                     state.calculatorState.toolType.renderResult(
                         state.calculatorState,
                         effectiveShowWallpaperBackground,
@@ -183,7 +182,7 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.CURRENCY_CONVERTER_RESULT -> {
-                if (showCurrencyConverter) {
+                if (toolResults.currencyConverter) {
                     CurrencyConverterResult(
                             currencyConverterState = state.currencyConverterState,
                             showWallpaperBackground = effectiveShowWallpaperBackground,
@@ -195,7 +194,7 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.WORD_CLOCK_RESULT -> {
-                if (showWorldClock) {
+                if (toolResults.worldClock) {
                     WorldClockResult(
                             worldClockState = state.worldClockState,
                             showWallpaperBackground = effectiveShowWallpaperBackground,
@@ -204,7 +203,7 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.DICTIONARY_RESULT -> {
-                if (showDictionary) {
+                if (toolResults.dictionary) {
                     DictionaryResult(
                             dictionaryState = state.dictionaryState,
                             showWallpaperBackground = effectiveShowWallpaperBackground,
@@ -216,7 +215,7 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.WEATHER_RESULT -> {
-                if (showWeather) {
+                if (toolResults.weather) {
                     WeatherResult(
                         weatherState = state.weatherState,
                         showWallpaperBackground = effectiveShowWallpaperBackground,
@@ -287,13 +286,9 @@ internal fun NonSectionLayoutItem(
             }
 
             ItemPriorityConfig.ItemType.SEARCH_ENGINES_INLINE -> {
-                // Inline search engines.
-                // Condition: Not compact mode.
+                // Compact engines are a strip below the results instead (SearchScreenBottomChrome).
                 val showInlineSearchEngines =
-                    !hideResults &&
-                        hasQuery &&
-                        (isUrlQuery || queryLength > 1) &&
-                        (!state.isSearchEngineCompactMode || isUrlQuery)
+                    layout.showsInlineEngines(isUrlQuery, queryLength, resultsHidden = hideResults)
 
                 if (showInlineSearchEngines) {
                     NoResultsSearchEngineCards(

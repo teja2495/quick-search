@@ -154,8 +154,6 @@ sealed class SearchEnginesVisibility {
 
         object Compact : SearchEnginesVisibility()
 
-        object Full : SearchEnginesVisibility()
-
         data class ShortcutDetected(
                 val target: SearchTarget,
         ) : SearchEnginesVisibility()

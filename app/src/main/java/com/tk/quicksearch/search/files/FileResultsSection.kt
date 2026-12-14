@@ -69,7 +69,7 @@ import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
 import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
 import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
@@ -371,7 +371,7 @@ private fun FileCardContent(
                     ExpandButtonDivider(showWallpaperBackground)
                 }
                 item {
-                    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+                    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
                     Box(
                             modifier =
                                     Modifier.fillMaxWidth()
@@ -439,7 +439,7 @@ private fun FileCardContent(
                 ExpandButtonSegment(index = segmentCount - 1, count = segmentCount, onClick = onExpandClick)
             } else if (shouldShowExpandButton) {
                 ExpandButtonDivider(showWallpaperBackground)
-                val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+                val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
                 ExpandButton(
                         onClick = onExpandClick,
                         modifier =

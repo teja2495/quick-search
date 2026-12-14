@@ -39,7 +39,7 @@ import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.searchScreen.shared.InformationCard
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardCopyAction
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardFooter
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 internal val AiResultCardMinHeight = 175.dp
@@ -100,7 +100,7 @@ private fun ColumnWithContent(
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current
     // Flat (compact) cards have no container to fill, so they size to the answer.
-    val cardMinHeight = if (LocalSearchCardLayoutEnabled.current) AiResultCardMinHeight else 0.dp
+    val cardMinHeight = if (!LocalCompactLayoutEnabled.current) AiResultCardMinHeight else 0.dp
     val cardModifier =
             Modifier.fillMaxWidth()
                     .heightIn(min = cardMinHeight)

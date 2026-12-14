@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.searchEngines.inline.SearchEngineIconsSection
-import com.tk.quicksearch.searchEngines.inline.rememberInsetCardStyle
+import com.tk.quicksearch.searchEngines.engineStrip.SearchEngineIconsSection
+import com.tk.quicksearch.searchEngines.engineStrip.rememberInsetCardStyle
 
 @Composable
 internal fun AnimatedSearchEngineStrip(
@@ -27,112 +27,59 @@ internal fun AnimatedSearchEngineStrip(
     predictedTargetForIndicator: PredictedSubmitTarget?,
     activeToolCardConfig: ToolCardConfig?,
     showOnlyToolActionInCompactSection: Boolean,
-    useInsetEngineStrip: Boolean,
-    insetEngineStripOverlap: androidx.compose.ui.unit.Dp,
-    insetEngineStripFullBleedFraction: () -> Float,
+    geometry: SearchBarGeometry,
     searchEnginesModifier: Modifier,
 ) {
     val insetCardStyle = rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)
-                        AnimatedContent(
-                            targetState = state.searchEnginesState,
-                            modifier = Modifier.fillMaxWidth().then(bottomBarSwipeModifier),
-                            contentKey = { it::class },
-                            transitionSpec = {
-                                (EnterTransition.None togetherWith ExitTransition.None).using(null)
-                            },
-                            label = "oneHandedCompactSearchEnginesReflow",
-                        ) { animatedEnginesState ->
-                            SearchEnginesVisibility(
-                                enginesState = animatedEnginesState,
-                            compactContent = {
-                                SearchEngineIconsSection(
-                                        query = state.query,
-                                        enabledEngines = enabledTargets,
-                                        onSearchEngineClick = onSearchTargetClick,
-                                        onSearchEngineLongPress = onSearchEngineLongPress,
-                                        externalScrollState = searchEngineScrollState,
-                                        detectedShortcutTarget = state.detectedShortcutTarget,
-                                        onClearDetectedShortcut = onClearDetectedShortcut,
-                                        showWallpaperBackground = state.showWallpaperBackground,
-                                        compactRowCount = state.searchEngineCompactRowCount,
-                                        predictedTarget = predictedTargetForIndicator,
-                                        appIconShape = state.appIconShape,
-                                        iconPackPackage = state.selectedIconPackPackage,
-                                        toolActionLabel = activeToolCardConfig?.label,
-                                        toolActionIcon = activeToolCardConfig?.icon,
-                                        toolActionAppIconPackage = activeToolCardConfig?.appIconPackage,
-                                        onToolActionClick = activeToolCardConfig?.onClick,
-                                        showOnlyToolAction = showOnlyToolActionInCompactSection,
-                                        useInsetContainer = useInsetEngineStrip,
-                                        insetOverlap = insetEngineStripOverlap,
-                                        insetFullBleedFraction = insetEngineStripFullBleedFraction,
-                                        insetCardStyle = insetCardStyle,
-                                )
-                            },
-                            fullContent = {
-                                SearchEngineIconsSection(
-                                        query = state.query,
-                                        enabledEngines = enabledTargets,
-                                        onSearchEngineClick = onSearchTargetClick,
-                                        onSearchEngineLongPress = onSearchEngineLongPress,
-                                        externalScrollState = searchEngineScrollState,
-                                        detectedShortcutTarget = state.detectedShortcutTarget,
-                                        onClearDetectedShortcut = onClearDetectedShortcut,
-                                        showWallpaperBackground = state.showWallpaperBackground,
-                                        compactRowCount = 1,
-                                        predictedTarget = predictedTargetForIndicator,
-                                        appIconShape = state.appIconShape,
-                                        iconPackPackage = state.selectedIconPackPackage,
-                                )
-                            },
-                            shortcutContent = { target ->
-                                SearchEngineIconsSection(
-                                        query = state.query,
-                                        enabledEngines = enabledTargets,
-                                        onSearchEngineClick = onSearchTargetClick,
-                                        onSearchEngineLongPress = onSearchEngineLongPress,
-                                        externalScrollState = searchEngineScrollState,
-                                        detectedShortcutTarget = target,
-                                        onClearDetectedShortcut = onClearDetectedShortcut,
-                                        showWallpaperBackground = state.showWallpaperBackground,
-                                        compactRowCount = 1,
-                                        predictedTarget = predictedTargetForIndicator,
-                                        appIconShape = state.appIconShape,
-                                        iconPackPackage = state.selectedIconPackPackage,
-                                )
-                            },
-                            hiddenContent = {
-                                if (activeToolCardConfig != null) {
-                                    SearchEngineIconsSection(
-                                            modifier = searchEnginesModifier,
-                                            query = state.query,
-                                            enabledEngines = enabledTargets,
-                                            onSearchEngineClick = onSearchTargetClick,
-                                            onSearchEngineLongPress = onSearchEngineLongPress,
-                                            externalScrollState = searchEngineScrollState,
-                                            detectedShortcutTarget = state.detectedShortcutTarget,
-                                            onClearDetectedShortcut = onClearDetectedShortcut,
-                                            showWallpaperBackground = state.showWallpaperBackground,
-                                            compactRowCount = state.searchEngineCompactRowCount,
-                                            predictedTarget = predictedTargetForIndicator,
-                                            appIconShape = state.appIconShape,
-                                            iconPackPackage = state.selectedIconPackPackage,
-                                            toolActionLabel = activeToolCardConfig.label,
-                                            toolActionIcon = activeToolCardConfig.icon,
-                                            toolActionAppIconPackage = activeToolCardConfig.appIconPackage,
-                                            onToolActionClick = activeToolCardConfig.onClick,
-                                            showOnlyToolAction = true,
-                                            useInsetContainer = useInsetEngineStrip,
-                                            insetOverlap = insetEngineStripOverlap,
-                                            insetFullBleedFraction = insetEngineStripFullBleedFraction,
-                                            insetCardStyle = insetCardStyle,
-                                    )
-                                } else {
-                                    // Add padding when search engines are hidden to prevent keyboard from
-                                    // covering content
-                                    Spacer(modifier = searchEnginesModifier)
-                                }
-                            },
-                            )
-                        }
+    val engineStrip: @Composable (Modifier, SearchTarget?, Boolean) -> Unit = { modifier, shortcutTarget, showOnlyToolAction ->
+        SearchEngineIconsSection(
+            modifier = modifier,
+            query = state.query,
+            enabledEngines = enabledTargets,
+            onSearchEngineClick = onSearchTargetClick,
+            onSearchEngineLongPress = onSearchEngineLongPress,
+            externalScrollState = searchEngineScrollState,
+            detectedShortcutTarget = shortcutTarget,
+            onClearDetectedShortcut = onClearDetectedShortcut,
+            showWallpaperBackground = state.showWallpaperBackground,
+            compactRowCount = state.searchEngineCompactRowCount,
+            predictedTarget = predictedTargetForIndicator,
+            appIconShape = state.appIconShape,
+            iconPackPackage = state.selectedIconPackPackage,
+            toolActionLabel = activeToolCardConfig?.label,
+            toolActionIcon = activeToolCardConfig?.icon,
+            toolActionAppIconPackage = activeToolCardConfig?.appIconPackage,
+            onToolActionClick = activeToolCardConfig?.onClick,
+            showOnlyToolAction = showOnlyToolAction,
+            useInsetContainer = geometry.useInsetEngineStrip,
+            insetOverlap = geometry.insetEngineStripOverlap,
+            insetFullBleedFraction = geometry.insetEngineStripFullBleedFraction,
+            insetCardStyle = insetCardStyle,
+        )
+    }
+    AnimatedContent(
+        targetState = state.searchEnginesState,
+        modifier = Modifier.fillMaxWidth().then(bottomBarSwipeModifier),
+        contentKey = { it::class },
+        transitionSpec = { (EnterTransition.None togetherWith ExitTransition.None).using(null) },
+        label = "oneHandedCompactSearchEnginesReflow",
+    ) { animatedEnginesState ->
+        SearchEnginesVisibility(
+            enginesState = animatedEnginesState,
+            compactContent = {
+                engineStrip(Modifier, state.detectedShortcutTarget, showOnlyToolActionInCompactSection)
+            },
+            // The detected engine's card replaces the row, so the row and tool arguments don't apply.
+            shortcutContent = { target -> engineStrip(Modifier, target, false) },
+            hiddenContent = {
+                if (activeToolCardConfig != null) {
+                    engineStrip(searchEnginesModifier, state.detectedShortcutTarget, true)
+                } else {
+                    // Add padding when search engines are hidden to prevent keyboard from
+                    // covering content
+                    Spacer(modifier = searchEnginesModifier)
+                }
+            },
+        )
+    }
 }

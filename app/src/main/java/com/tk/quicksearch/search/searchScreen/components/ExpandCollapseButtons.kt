@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.frostedCardBackground
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
@@ -57,7 +57,7 @@ private val COMPACT_SECTION_ACTION_ICON_SIZE = 16.dp
  */
 @Composable
 internal fun ExpandButtonDivider(showWallpaperBackground: Boolean) {
-    if (LocalSearchCardLayoutEnabled.current) return
+    if (!LocalCompactLayoutEnabled.current) return
     HorizontalDivider(
         modifier = Modifier.compactEdgeToEdge().fillMaxWidth(),
         color = SearchResultCardDefaults.dividerColor(showWallpaperBackground),
@@ -98,7 +98,7 @@ internal fun ExpandButton(
     compact: Boolean = false,
 ) {
     // Flat sections (card layout off) always use the short text-only More button.
-    if (compact || !LocalSearchCardLayoutEnabled.current) {
+    if (compact || LocalCompactLayoutEnabled.current) {
         CompactExpandButton(onClick = onClick, modifier = modifier, textResId = textResId, icon = icon)
         return
     }

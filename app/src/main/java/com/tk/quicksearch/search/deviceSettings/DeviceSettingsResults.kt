@@ -8,7 +8,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVertical
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.AnimatedResultRows
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -200,7 +200,7 @@ fun DeviceSettingsResultsSection(
                                                                 Modifier.align(
                                                                                 Alignment.CenterHorizontally,
                                                                         )
-                                                                        .padding(top = if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
+                                                                        .padding(top = if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
                                                 )
                                         }
                                 }

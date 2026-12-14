@@ -1,6 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,7 +72,7 @@ internal fun HomeSearchHistoryBlock(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement =
                     Arrangement.spacedBy(
-                        if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingSmall else HomeSectionContentSpacing,
+                        if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingSmall else HomeSectionContentSpacing,
                     ),
             ) {
                 if (

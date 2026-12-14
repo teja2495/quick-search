@@ -1,10 +1,9 @@
-package com.tk.quicksearch.searchEngines.inline
+package com.tk.quicksearch.searchEngines.engineStrip
 
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import com.tk.quicksearch.search.searchScreen.insetCardBackdrop
-import com.tk.quicksearch.search.searchScreen.insetCardBackground
+import com.tk.quicksearch.search.searchScreen.BottomChromeBand
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,10 +35,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as rowItems
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,7 +45,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
@@ -68,15 +63,13 @@ import androidx.compose.ui.graphics.Color
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.getId
-import com.tk.quicksearch.searchEngines.compact.SearchEngineCard
-import com.tk.quicksearch.searchEngines.extendToScreenEdges
+import com.tk.quicksearch.searchEngines.engineCards.SearchEngineCard
 import com.tk.quicksearch.searchEngines.shared.SearchTargetConstants
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.util.isLandscape
 import com.tk.quicksearch.shared.util.isTablet
-import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticConfirm
 
@@ -105,7 +98,6 @@ internal fun AiFollowUpInputSection(
         keyboardController?.show()
     }
 
-    val dividerColor = compactTopDividerColor(showWallpaperBackground)
     val inputContent: @Composable ColumnScope.() -> Unit = {
         AppOutlinedTextField(
             value = value,
@@ -157,22 +149,9 @@ internal fun AiFollowUpInputSection(
             content = inputContent,
         )
     } else {
-        Surface(
-            modifier = modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
-            color =
-                insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground)),
-            shape = RectangleShape,
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                HorizontalDivider(
-                    color = dividerColor,
-                    thickness = SearchEngineSectionConstants.COMPACT_TOP_DIVIDER_THICKNESS,
-                )
-                inputContent()
-                LocalSearchEngineAreaFooter.current?.invoke(this)
-            }
+        BottomChromeBand(showWallpaperBackground = showWallpaperBackground, modifier = modifier) {
+            inputContent()
+            LocalSearchEngineAreaFooter.current?.invoke(this)
         }
     }
 }
-
-/** Overlay expand/collapse chevron shown when overlay controls are enabled. */

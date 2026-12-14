@@ -34,7 +34,7 @@ internal fun ContentLayoutTopMatches(
             showWallpaperBackground = effectiveShowWallpaperBackground,
             showTopResultIndicator =
                 state.topResultIndicatorEnabled || isPhysicalKeyboardConnected,
-            showHeader = !state.oneHandedMode || !isLocalSearchRefreshing,
+            showHeader = !isReversed || !isLocalSearchRefreshing,
             selectedMatchIndex = selectedTopMatchIndex,
             reverseOrder = isReversed,
             showLeadingDivider = appsSectionAbove,

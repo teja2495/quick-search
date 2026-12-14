@@ -28,7 +28,7 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.notes.NoteRow
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.LocalSegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.SegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
@@ -258,7 +258,7 @@ private fun PinnedItemsContainer(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    if (LocalSearchCardLayoutEnabled.current) {
+    if (!LocalCompactLayoutEnabled.current) {
         val containerColor = SearchResultCardDefaults.containerColor(showWallpaperBackground)
         CompositionLocalProvider(LocalSegmentedRowsStyle provides SegmentedRowsStyle(containerColor)) {
             Column(modifier = modifier.fillMaxWidth()) { content() }

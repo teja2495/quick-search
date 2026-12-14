@@ -35,7 +35,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanc
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceTitle
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.compactBottomDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.layout.Box
 import kotlinx.coroutines.delay
 
@@ -204,7 +204,7 @@ private fun renderAppsSection(
         // crowd the result cards; the Home suggestions keep their spacing.
         Box(
             modifier =
-                if (LocalSearchCardLayoutEnabled.current) {
+                if (!LocalCompactLayoutEnabled.current) {
                     if (appsParams.isSearching) Modifier.padding(vertical = DesignTokens.SpacingXSmall) else Modifier
                 } else {
                     Modifier.fillMaxWidth().compactBottomDivider(appsParams.showWallpaperBackground)

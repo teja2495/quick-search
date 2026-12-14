@@ -28,22 +28,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.ColumnScope
-import com.tk.quicksearch.searchEngines.inline.compactTopDividerColor
-import com.tk.quicksearch.searchEngines.inline.SearchEngineSectionConstants
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.foundation.layout.Column
+import com.tk.quicksearch.searchEngines.engineStrip.SearchEngineSectionConstants
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import androidx.compose.ui.zIndex
-import com.tk.quicksearch.searchEngines.inline.rememberInsetCardStyle
+import com.tk.quicksearch.searchEngines.engineStrip.rememberInsetCardStyle
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.searchEngines.extendToScreenEdges
-import com.tk.quicksearch.searchEngines.inline.AiFollowUpInputSection
-import com.tk.quicksearch.searchEngines.inline.InsetSearchCard
-import com.tk.quicksearch.searchEngines.inline.LocalSearchEngineAreaFooter
+import com.tk.quicksearch.searchEngines.engineStrip.AiFollowUpInputSection
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchCard
+import com.tk.quicksearch.searchEngines.engineStrip.LocalSearchEngineAreaFooter
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
@@ -51,23 +46,19 @@ import com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones
 @Composable
 internal fun SearchScreenBottomChrome(
     state: SearchUiState,
-    expandedSection: ExpandedSection,
+    layout: SearchLayoutSpec,
+    bottomArea: BottomAreaSpec,
     /** Already settled ([rememberSettledQuickActions]). */
     quickActions: QuickActionInputs,
     onKeyboardSwitchToggle: () -> Unit,
     onQuickActionCompleted: () -> Unit,
-    isSearchHistoryExpanded: Boolean,
-    overlayCardColor: androidx.compose.ui.graphics.Color?,
-    overlayDividerTint: androidx.compose.ui.graphics.Color?,
-    overlayActionTint: androidx.compose.ui.graphics.Color?,
+    overlayTints: OverlayResultTints,
     isAiFollowUpInputVisible: Boolean,
     aiFollowUpText: String,
     onAiFollowUpTextChange: (String) -> Unit,
     onAiFollowUpInputVisibilityChange: (Boolean) -> Unit,
     onAiFollowUpSubmit: (String) -> Unit,
-    useInsetEngineStrip: Boolean,
-    insetEngineStripOverlap: androidx.compose.ui.unit.Dp,
-    insetEngineStripFullBleedFraction: () -> Float,
+    geometry: SearchBarGeometry,
     searchEnginesModifier: Modifier,
     bottomBarSwipeModifier: Modifier,
     enabledTargets: List<SearchTarget>,
@@ -79,9 +70,6 @@ internal fun SearchScreenBottomChrome(
     activeToolCardConfig: ToolCardConfig?,
     showOnlyToolActionInCompactSection: Boolean,
     numberPad: SearchNumberPadState?,
-    showBottomSearchBar: Boolean,
-    isOverlayPresentation: Boolean,
-    showSearchField: Boolean,
     searchFieldContent: @Composable () -> Unit,
     shouldShowOpenKeyboardAction: Boolean,
     showOpenKeyboardNavigationBand: Boolean,
@@ -91,27 +79,22 @@ internal fun SearchScreenBottomChrome(
     onVoiceClick: () -> Unit,
     onOpenKeyboardActionClicked: () -> Unit,
 ) {
+    val useInsetEngineStrip = bottomArea.barSharesCard
+    val insetEngineStripOverlap = geometry.insetEngineStripOverlap
+    val insetEngineStripFullBleedFraction = geometry.insetEngineStripFullBleedFraction
+    val isSearchHistoryExpanded = layout.isSearchHistoryExpanded
     val keyboardSwitchText = quickActions.keyboardSwitchText
     val shouldShowPhoneCallAction = quickActions.shouldShowPhoneCallAction
     val detectedAlarmTime = quickActions.detectedAlarmTime
     val detectedTimerSeconds = quickActions.detectedTimerSeconds
     val detectedReminderSchedule = quickActions.detectedReminderSchedule
-    // The bar's card holds nothing but the quick-action pills (the overlay, without compact engines).
-    val pillsOnlyCard =
-            useInsetEngineStrip &&
-                    !state.isSearchEngineCompactMode &&
-                    !isAiFollowUpInputVisible &&
-                    activeToolCardConfig == null
+    val pillsOnlyCard = bottomArea.cardHoldsOnlyPills
     // With compact engines the bar sits at the top of a card that the engine row (or the AI follow-up
     // input) paints from below, so that content moves under the bar. The bar keeps the same slot in
     // composition either way, so toggling the card never resets its text field.
     val engineArea: @Composable () -> Unit = {
-        if (expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded) {
-            CompositionLocalProvider(
-                    LocalOverlayResultCardColor provides overlayCardColor,
-                    LocalOverlayDividerColor provides overlayDividerTint,
-                    LocalOverlayActionColor provides overlayActionTint,
-            ) {
+        if (layout.nothingExpanded) {
+            ProvideOverlayResultTints(overlayTints) {
                 if (isAiFollowUpInputVisible) {
                     AiFollowUpInputSection(
                             value = aiFollowUpText,
@@ -156,9 +139,7 @@ internal fun SearchScreenBottomChrome(
                         predictedTargetForIndicator = predictedTargetForIndicator,
                         activeToolCardConfig = activeToolCardConfig,
                         showOnlyToolActionInCompactSection = showOnlyToolActionInCompactSection,
-                        useInsetEngineStrip = useInsetEngineStrip,
-                        insetEngineStripOverlap = insetEngineStripOverlap,
-                        insetEngineStripFullBleedFraction = insetEngineStripFullBleedFraction,
+                        geometry = geometry,
                         searchEnginesModifier = searchEnginesModifier,
                     )
                 }
@@ -191,18 +172,10 @@ internal fun SearchScreenBottomChrome(
 
     val hasQuickActions = quickActions.hasAny
     // With the bottom search bar the pills go below it; otherwise below the engine area.
-    val pillsBelowBottomSearchBar = showSearchField && showBottomSearchBar
+    val pillsBelowBottomSearchBar = layout.barAtBottom
     // When the engine area (compact card or full-bleed strip) sits directly above the keyboard, it
     // hosts the pills at its bottom so they share its surface; otherwise they get their own band.
-    val engineAreaHostsPills =
-            (useInsetEngineStrip || !pillsBelowBottomSearchBar) &&
-                    !isSearchHistoryExpanded &&
-                    (isAiFollowUpInputVisible ||
-                            pillsOnlyCard ||
-                            state.searchEnginesState is SearchEnginesVisibility.Compact ||
-                            state.searchEnginesState is SearchEnginesVisibility.Full ||
-                            (state.searchEnginesState is SearchEnginesVisibility.Hidden &&
-                                    activeToolCardConfig != null))
+    val engineAreaHostsPills = bottomArea.engineAreaHostsPills
     // The pills' bottom padding mirrors the space above them.
     val pillsBottomPadding: (androidx.compose.ui.unit.Dp) -> androidx.compose.ui.unit.Dp = { it }
     // Hosted pills sit right under the engine row, whose own bottom padding is the gap above them.
@@ -227,32 +200,16 @@ internal fun SearchScreenBottomChrome(
             }
     val standaloneQuickActionPills: @Composable () -> Unit = {
         if (!engineAreaHostsPills) {
-            Surface(
-                    modifier =
-                            Modifier.fillMaxWidth()
-                                    .extendToScreenEdges()
-                                    .insetCardBackdrop(true, RectangleShape),
-                    color =
-                            insetCardBackground(
-                                    true,
-                                    AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground),
-                            ),
-                    shape = RectangleShape,
+            // The band stays composed while empty, so its pills can animate in; only its hairline goes.
+            BottomChromeBand(
+                    showWallpaperBackground = state.showWallpaperBackground,
+                    showTopDivider = hasQuickActions,
             ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    // Same hairline the compact engine strip draws along its top edge.
-                    if (hasQuickActions) {
-                        HorizontalDivider(
-                                color = compactTopDividerColor(state.showWallpaperBackground),
-                                thickness = DesignTokens.BorderWidth,
-                        )
-                    }
                     quickActionPills(
                             DesignTokens.SpacingMedium,
                             pillsBottomPadding(DesignTokens.SpacingMedium),
                             0.dp,
                     )
-                }
             }
         }
     }
@@ -270,7 +227,7 @@ internal fun SearchScreenBottomChrome(
             LocalInsetCardBackdropTargetsEnabled provides true,
             LocalInsetCardSolidFraction provides chromeSolidFraction,
     ) {
-        if (expandedSection == ExpandedSection.NONE) {
+        if (!layout.isSectionExpanded) {
             if (!useInsetEngineStrip) {
                 CompositionLocalProvider(
                         LocalSearchEngineAreaFooter provides
@@ -282,14 +239,14 @@ internal fun SearchScreenBottomChrome(
             if (!useInsetEngineStrip && !pillsBelowBottomSearchBar) standaloneQuickActionPills()
         }
 
-        if (showSearchField && showBottomSearchBar) {
+        if (layout.barAtBottom) {
             // The compact engine card carries the bar's background, so the bar itself stays
             // transparent over it instead of sitting on a full-bleed band.
             // Drawn above the card that reaches up behind it from the engine area below.
             Box(modifier = Modifier.fillMaxWidth().zIndex(1f).then(bottomBarSwipeModifier)) {
                 searchFieldContent()
             }
-            if (!useInsetEngineStrip && expandedSection == ExpandedSection.NONE) {
+            if (!useInsetEngineStrip && !layout.isSectionExpanded) {
                 standaloneQuickActionPills()
             }
             if (useInsetEngineStrip) {
@@ -321,10 +278,10 @@ internal fun SearchScreenBottomChrome(
         // compact engine pill (the cards' width, in the cards' tone), or inside the full-width
         // bottom card (one step up, in the row tone, so they separate from it).
         val overlayTones = LocalOverlaySurfaceTones.current
-        val openKeyboardOnBackdrop = isOverlayPresentation && state.isSearchEngineCompactMode
+        val openKeyboardOnBackdrop = layout.openKeyboardOnBackdrop
         val openKeyboardOverlayButtonColor =
                 when {
-                    !isOverlayPresentation || overlayTones == null -> null
+                    !layout.isOverlay || overlayTones == null -> null
                     openKeyboardOnBackdrop -> overlayTones.cardFill
                     else -> overlayTones.rowFill
                 }
@@ -333,7 +290,7 @@ internal fun SearchScreenBottomChrome(
                         Modifier.fillMaxWidth()
                                 .then(if (openKeyboardOnBackdrop) Modifier else Modifier.extendToScreenEdges())
                                 .then(
-                                        if (isOverlayPresentation) {
+                                        if (layout.isOverlay) {
                                             Modifier
                                         } else {
                                             // From the moment the keyboard starts closing, ahead of
@@ -405,10 +362,10 @@ internal fun SearchScreenBottomChrome(
         }
 
         // The overlay docks its pad under this whole area instead, at the screen's width (OverlaySplitLayout).
-        if (!isOverlayPresentation) {
+        if (!layout.isOverlay) {
             Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
                 SearchNumberPadSlot(
-                        numberPad = numberPad.takeIf { expandedSection == ExpandedSection.NONE },
+                        numberPad = numberPad.takeUnless { layout.isSectionExpanded },
                         containerColor =
                                 if (useInsetEngineStrip) {
                                     rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)

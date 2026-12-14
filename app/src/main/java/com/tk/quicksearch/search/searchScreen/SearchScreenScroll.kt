@@ -65,24 +65,6 @@ private suspend fun waitForContentStabilization(
     return scrollState.maxValue > 0
 }
 
-/**
- * Scrolls to the top of the scrollable content.
- */
-private suspend fun scrollToTop(
-    scrollState: ScrollState,
-    reverseScrolling: Boolean,
-) {
-    val targetScroll =
-        if (reverseScrolling) {
-            scrollState.maxValue
-        } else {
-            0
-        }
-    if (targetScroll > 0 || !reverseScrolling) {
-        scrollState.scrollTo(targetScroll)
-    }
-}
-
 // ============================================================================
 // Main Composable
 // ============================================================================
@@ -102,7 +84,6 @@ fun OneHandedModeScrollBehavior(
     scrollState: ScrollState,
     expandedSection: ExpandedSection,
     oneHandedMode: Boolean,
-    reverseScrolling: Boolean,
     query: String,
     displayAppsSize: Int,
     contactResultsSize: Int,
@@ -131,7 +112,6 @@ fun OneHandedModeScrollBehavior(
         errorMessage,
         expandedSection,
         oneHandedMode,
-        reverseScrolling,
     ) {
         if (!oneHandedMode) return@LaunchedEffect
 
@@ -140,7 +120,8 @@ fun OneHandedModeScrollBehavior(
 
         // Only auto-position when a section is expanded to bring it near the search bar
         if (expandedSection != ExpandedSection.NONE) {
-            scrollToTop(scrollState, reverseScrolling)
+            // Expanded lists scroll from the top in every layout (SearchLayoutSpec.resultsAnchoredToBottom).
+            scrollState.scrollTo(0)
         }
     }
 }
@@ -148,20 +129,15 @@ fun OneHandedModeScrollBehavior(
 /**
  * Handles keyboard visibility based on scroll position when overlay mode is off.
  *
- * When overlay mode is OFF:
- * - Scroll down: hide keyboard
- * - Reaching a scroll boundary leaves the keyboard closed
- *
- * When one-handed mode is ON (reversed behavior):
- * - Scroll up: hide keyboard
- * - Reaching a scroll boundary leaves the keyboard closed
+ * The keyboard closes when the user scrolls away from where the content starts: down from the top,
+ * or up from the bottom when results are anchored there, where scrolling runs in reverse. Both
+ * directions raise the scroll value, so this needs no layout flag. Reaching a scroll boundary
+ * leaves the keyboard closed.
  */
 @Composable
 fun ScrollBasedKeyboardBehavior(
     scrollState: ScrollState,
     overlayModeEnabled: Boolean,
-    oneHandedMode: Boolean,
-    reverseScrolling: Boolean,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val openPopupTracker = LocalOpenPopupTracker.current
@@ -170,7 +146,7 @@ fun ScrollBasedKeyboardBehavior(
     
     val threshold = 100
     
-    LaunchedEffect(scrollState, oneHandedMode, reverseScrolling) {
+    LaunchedEffect(scrollState) {
         var previousScrollValue = scrollState.value
         
         snapshotFlow { scrollState.value }
@@ -196,38 +172,8 @@ fun ScrollBasedKeyboardBehavior(
                     return@collect
                 }
                 
-                if (oneHandedMode) {
-                    val isAtBottom = if (reverseScrolling) {
-                        currentScrollValue <= threshold
-                    } else {
-                        currentScrollValue >= maxScroll - threshold
-                    }
-                    
-                    val isScrollingUp = if (reverseScrolling) {
-                        scrollDelta > 0
-                    } else {
-                        scrollDelta < 0
-                    }
-                    
-                    if (isScrollingUp && !isAtBottom) {
-                        keyboardController?.hide()
-                    }
-                } else {
-                    val isAtTop = if (reverseScrolling) {
-                        currentScrollValue >= maxScroll - threshold
-                    } else {
-                        currentScrollValue <= threshold
-                    }
-                    
-                    val isScrollingDown = if (reverseScrolling) {
-                        scrollDelta < 0
-                    } else {
-                        scrollDelta > 0
-                    }
-                    
-                    if (isScrollingDown && !isAtTop) {
-                        keyboardController?.hide()
-                    }
+                if (scrollDelta > 0 && currentScrollValue > threshold) {
+                    keyboardController?.hide()
                 }
                 
                 previousScrollValue = currentScrollValue

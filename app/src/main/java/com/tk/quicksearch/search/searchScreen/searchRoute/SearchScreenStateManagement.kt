@@ -205,9 +205,6 @@ internal fun SearchScreenStateManagement(
     var keyboardOpenBeforeExpand by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val searchFocusRequester = remember { FocusRequester() }
-    val showAiSearch = state.AiSearchState.status != AiSearchStatus.Idle
-    val alignResultsToBottom =
-        state.oneHandedMode && expandedSection == ExpandedSection.NONE && !showAiSearch
 
     // Nickname dialog state
     var nicknameDialogState by remember { mutableStateOf<NicknameDialogState?>(null) }
@@ -326,15 +323,12 @@ internal fun SearchScreenStateManagement(
         pinnedSettingsSize = state.pinnedSettings.size,
         hasUsagePermission = state.hasUsagePermission,
         errorMessage = state.errorMessage,
-        reverseScrolling = alignResultsToBottom,
     )
 
     // Handle keyboard visibility based on scroll position when overlay mode is off
     com.tk.quicksearch.search.searchScreen.ScrollBasedKeyboardBehavior(
         scrollState = scrollState,
         overlayModeEnabled = state.overlayModeEnabled,
-        oneHandedMode = state.oneHandedMode,
-        reverseScrolling = alignResultsToBottom,
     )
 
     val wallpaperState =
@@ -581,8 +575,6 @@ internal fun SearchScreenStateManagement(
         expandedSection = expandedSection,
         scrollState = scrollState,
         searchFocusRequester = searchFocusRequester,
-        showAiSearch = showAiSearch,
-        alignResultsToBottom = alignResultsToBottom,
         shortcutToEdit = shortcutToEdit,
         shortcutIconEdit = shortcutIconEdit,
         setShortcutToEdit = { shortcutToEdit = it },
@@ -619,8 +611,6 @@ internal data class SearchScreenStateResult(
     val expandedSection: ExpandedSection,
     val scrollState: androidx.compose.foundation.ScrollState,
     val searchFocusRequester: FocusRequester,
-    val showAiSearch: Boolean,
-    val alignResultsToBottom: Boolean,
     val shortcutToEdit: StaticShortcut?,
     val shortcutIconEdit: StaticShortcut?,
     val setShortcutToEdit: (StaticShortcut?) -> Unit,

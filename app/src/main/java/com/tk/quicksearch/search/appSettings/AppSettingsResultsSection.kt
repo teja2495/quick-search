@@ -11,7 +11,7 @@ import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
 import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -199,7 +199,7 @@ fun AppSettingsResultsSection(
                         onClick = onExpandClick,
                         modifier =
                             Modifier.align(Alignment.CenterHorizontally)
-                                .padding(top = if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
+                                .padding(top = if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingXSmall else 0.dp),
                     )
                 }
             }
@@ -252,7 +252,7 @@ internal fun AppSettingResultRow(
             stringResource(R.string.settings_app_language_desc, selectedLanguageLabel)
         } else if (
             setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR &&
-                !LocalSearchCardLayoutEnabled.current
+                LocalCompactLayoutEnabled.current
         ) {
             null
         } else if (isNotificationDotsSetting && checked) {
@@ -280,7 +280,7 @@ internal fun AppSettingResultRow(
         Modifier.fillMaxWidth()
             .heightIn(min = ROW_MIN_HEIGHT.dp)
             .topPredictedRowContainer(isTopPredicted = isPredicted)
-            .padding(vertical = resultRowVerticalPadding(if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingMedium))
+            .padding(vertical = resultRowVerticalPadding(if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingLarge else DesignTokens.SpacingMedium))
             .then(rowActionModifier)
 
     Row(
@@ -309,7 +309,7 @@ internal fun AppSettingResultRow(
                 text =
                     rememberQueryHighlightedText(
                         if (setting.toggleKey == AppSettingsToggleKey.HOME_TEXT_COLOR) {
-                            stringResource(homeTextColorTitleRes(!LocalSearchCardLayoutEnabled.current))
+                            stringResource(homeTextColorTitleRes(LocalCompactLayoutEnabled.current))
                         } else {
                             setting.title
                         },

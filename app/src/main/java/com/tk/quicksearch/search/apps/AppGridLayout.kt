@@ -37,7 +37,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
@@ -360,7 +360,7 @@ internal fun AppGrid(
                 }
 
         val showFullAppNames = isSearching && LocalShowFullAppNames.current
-        val isFlatResult = isSearching && !LocalSearchCardLayoutEnabled.current
+        val isFlatResult = isSearching && LocalCompactLayoutEnabled.current
         val createAppState =
                 remember(getAppNickname, getAppTrigger, pinnedPackageNames, showFullAppNames, isFlatResult) {
                     { app: AppInfo ->

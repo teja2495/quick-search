@@ -59,7 +59,7 @@ import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
 import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.ExpandButton
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -446,7 +446,7 @@ private fun ContactList(
         } else if (shouldShowExpandButton) {
             ExpandButtonDivider(showWallpaperBackground)
             // Flat sections (card layout off) keep the standard button size, like other More buttons.
-            val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+            val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
             ExpandButton(
                 onClick = onExpandClick,
                 modifier =

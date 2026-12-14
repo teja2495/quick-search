@@ -76,7 +76,7 @@ import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPaddin
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
 import com.tk.quicksearch.search.searchScreen.shared.CompactResultRowInset
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -99,7 +99,7 @@ internal fun TopMatchesSection(
     onOtherSearchItemAction: OtherSearchItemActionHandler,
     modifier: Modifier = Modifier,
 ) {
-    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
     val highlightedMatch = selectedMatchIndex?.let(matches::getOrNull) ?: matches.firstOrNull()
     val displayedMatches = if (reverseOrder) matches.asReversed() else matches
     // With cards on, consecutive result rows form one segmented group: tiles 2dp apart with large

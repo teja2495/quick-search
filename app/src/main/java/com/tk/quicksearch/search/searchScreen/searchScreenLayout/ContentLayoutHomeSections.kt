@@ -45,7 +45,7 @@ import com.tk.quicksearch.settings.appearanceSettings.withHiddenPinnedSectionsRe
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.homeTextColor
 import com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
@@ -97,7 +97,7 @@ internal fun Modifier.reversedListEdgeDividers(
     showWallpaperBackground: Boolean,
     list: BottomAnchoredList,
 ): Modifier {
-    if (!isReversed || LocalSearchCardLayoutEnabled.current) return this
+    if (!isReversed || !LocalCompactLayoutEnabled.current) return this
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val above = LocalCardlessStackSpacing.current / 2
     val edges = remember { EdgeDistances() }
@@ -128,7 +128,7 @@ internal fun HomeSectionHeaderRow(
     modifier: Modifier = Modifier,
     expandProgress: (() -> Float)? = null,
 ) {
-    val compactHeader = !LocalSearchCardLayoutEnabled.current
+    val compactHeader = LocalCompactLayoutEnabled.current
     Row(
         modifier = Modifier
             .then(
@@ -224,7 +224,7 @@ internal fun HomeSectionTitle(
     modifier: Modifier = Modifier,
 ) {
     if (!LocalHomeSectionTitlesVisible.current) return
-    if (LocalSearchCardLayoutEnabled.current) {
+    if (!LocalCompactLayoutEnabled.current) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall,
@@ -261,7 +261,7 @@ internal fun HomeCollapsibleSection(
         Box(modifier = Modifier.fillMaxWidth()) { content() }
         return
     }
-    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
     val interactionSource = remember { MutableInteractionSource() }
     val headerGestures =
         Modifier.combinedClickable(

@@ -2,7 +2,7 @@ package com.tk.quicksearch.search.searchHistory
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -248,7 +248,7 @@ internal fun RecentSearchItemRow(
     if (showDivider) {
         HorizontalDivider(
             modifier =
-                if (LocalSearchCardLayoutEnabled.current) {
+                if (!LocalCompactLayoutEnabled.current) {
                     Modifier.padding(horizontal = dividerPadding(item))
                 } else {
                     Modifier.compactEdgeToEdge()

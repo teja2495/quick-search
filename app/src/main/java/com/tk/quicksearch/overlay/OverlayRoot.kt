@@ -73,8 +73,8 @@ import com.tk.quicksearch.search.searchScreen.searchRoute.SearchRoute
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.theme.AppColors
-import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
-import com.tk.quicksearch.searchEngines.inline.LocalInsetFullBleedHorizontalExtension
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
+import com.tk.quicksearch.searchEngines.engineStrip.LocalInsetFullBleedHorizontalExtension
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.isLandscape
 import com.tk.quicksearch.shared.util.isTablet

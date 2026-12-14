@@ -1,4 +1,4 @@
-package com.tk.quicksearch.searchEngines.compact
+package com.tk.quicksearch.searchEngines.engineCards
 
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.components.AppIconButton

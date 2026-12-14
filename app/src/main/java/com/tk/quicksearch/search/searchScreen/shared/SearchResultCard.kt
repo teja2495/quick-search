@@ -45,10 +45,10 @@ import com.tk.quicksearch.shared.ui.theme.FrostedResultCardScrimFactor
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 
 /**
- * False when the user turned on Compact Layout: result and home cards drop their container
+ * True when the user turned on Compact Layout: result and home cards drop their container
  * background and border so content sits directly on the screen background.
  */
-internal val LocalSearchCardLayoutEnabled = compositionLocalOf { true }
+internal val LocalCompactLayoutEnabled = compositionLocalOf { false }
 
 /**
  * False when Compact Layout is on with Show Section Titles off: Home sections (At a Glance, Pinned,
@@ -95,7 +95,7 @@ object SearchResultCardDefaults {
     val shape: Shape
         @Composable
         get() =
-            if (LocalSearchCardLayoutEnabled.current) {
+            if (!LocalCompactLayoutEnabled.current) {
                 val style = LocalResultCardStyle.current
                 if (style.cornerRadiusDp == ResultCardStyle.DEFAULT_CORNER_RADIUS_DP) {
                     AppShapes.resultCard
@@ -220,7 +220,7 @@ fun SearchResultCard(
     styleOverrides: SearchResultCardStyleOverrides = SearchResultCardStyleOverrides(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
     val shape = styleOverrides.shape ?: SearchResultCardDefaults.shape
     val border =
         if (cardLayoutEnabled && styleOverrides.showBorder) {
@@ -312,7 +312,7 @@ internal fun Modifier.trackEdgeDistances(distances: EdgeDistances, list: BottomA
  */
 @Composable
 internal fun Modifier.compactEdgeToEdge(): Modifier {
-    if (LocalSearchCardLayoutEnabled.current) return this
+    if (!LocalCompactLayoutEnabled.current) return this
     val distances = remember { EdgeDistances() }
     return trackEdgeDistances(distances).layout { measurable, constraints ->
         if (!constraints.hasBoundedWidth) {

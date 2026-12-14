@@ -13,7 +13,7 @@ import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.widgetsPanel.HomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.homeWidgetEditTapGuard
@@ -215,8 +215,6 @@ fun SearchScreen(
     getSecondaryContactCardAction: (Long) -> ContactCardAction?,
     onSavePrimaryContactCardAction: (Long, ContactCardAction) -> Unit,
     onSaveSecondaryContactCardAction: (Long, ContactCardAction) -> Unit,
-    onOverlayExpandRequest: (() -> Unit)? = null,
-    isOverlayExpanded: Boolean = false,
     onOverlayScrollableContentChanged: ((Boolean) -> Unit)? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<com.tk.quicksearch.search.core.SearchSection>) -> Unit = {},
@@ -364,7 +362,7 @@ fun SearchScreen(
         LocalImageBackgroundIsDark provides imageBackgroundIsDark,
         LocalHomeTextColorOverride provides state.homeTextColorOverride,
         LocalHomeWidgetEditGuard provides homeWidgetEditGuard,
-        LocalSearchCardLayoutEnabled provides state.cardLayoutEnabled,
+        LocalCompactLayoutEnabled provides !state.cardLayoutEnabled,
         com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible provides
             (state.cardLayoutEnabled ||
                 state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting)),
@@ -469,8 +467,6 @@ fun SearchScreen(
             onKeyboardSwitchToggle = {
                 stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
             },
-            onOverlayExpandRequest = { onOverlayExpandRequest?.invoke() },
-            isOverlayExpanded = isOverlayExpanded,
             expandedSection = stateResult.expandedSection,
             manuallySwitchedToNumberKeyboard = stateResult.manuallySwitchedToNumberKeyboard,
             scrollState = stateResult.scrollState,

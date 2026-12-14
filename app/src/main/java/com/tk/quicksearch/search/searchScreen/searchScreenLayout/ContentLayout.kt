@@ -3,7 +3,7 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import androidx.compose.runtime.CompositionLocalProvider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +35,8 @@ import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.searchEngines.*
 import com.tk.quicksearch.search.searchScreen.ExpandedSection
+import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
+import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
 import com.tk.quicksearch.search.searchScreen.hasAnySearchResults
 import com.tk.quicksearch.search.searchScreen.renderSection
 import com.tk.quicksearch.search.searchScreen.SearchTopMatchesState
@@ -57,6 +59,7 @@ import com.tk.quicksearch.R
 internal fun ContentLayout(
     modifier: Modifier = Modifier,
     state: SearchUiState,
+    layout: SearchLayoutSpec,
     renderingState: SectionRenderingState,
     contactsParams: ContactsSectionParams,
     filesParams: FilesSectionParams,
@@ -75,11 +78,7 @@ internal fun ContentLayout(
     isReversed: Boolean,
     resultCardBottomGap: Dp = 0.dp,
     hideResults: Boolean,
-    showCalculator: Boolean = false,
-    showCurrencyConverter: Boolean = false,
-    showWorldClock: Boolean = false,
-    showDictionary: Boolean = false,
-    showWeather: Boolean = false,
+    toolResults: ToolResultVisibility,
     showAiSearch: Boolean = false,
     aiSearchState: AiSearchState? = null,
     isOverlayPresentation: Boolean = false,
@@ -249,11 +248,7 @@ internal fun ContentLayout(
         hasQuery &&
                 !isUrlQuery &&
                 !showAiSearch &&
-                !showCalculator &&
-                !showCurrencyConverter &&
-                !showWorldClock &&
-                !showDictionary &&
-                !showWeather &&
+                !toolResults.any &&
                 suggestionsNotEmpty &&
                 suggestionsEnabled &&
                 !suggestionWasSelected
@@ -688,11 +683,8 @@ internal fun ContentLayout(
             sectionContextForRecentHistoryExpansion = sectionContextForRecentHistoryExpansion,
             atAGlanceContent = atAGlanceContent,
             atAGlanceItems = atAGlanceItems,
-            showCalculator = showCalculator,
-            showCurrencyConverter = showCurrencyConverter,
-            showWorldClock = showWorldClock,
-            showDictionary = showDictionary,
-            showWeather = showWeather,
+            layout = layout,
+            toolResults = toolResults,
             onGeminiModelInfoClick = onGeminiModelInfoClick,
             onOtherSearchItemAction = onOtherSearchItemAction,
             showAiSearch = showAiSearch,
@@ -750,7 +742,7 @@ internal fun ContentLayout(
                     !isHomeCalendarExpanded,
             isOverlayPresentation = isOverlayPresentation,
             endsWithOverlayAppGrid =
-                isOverlayPresentation && isReversed && hasQuery && !isExpanded && LocalSearchCardLayoutEnabled.current &&
+                isOverlayPresentation && isReversed && hasQuery && !isExpanded && !LocalCompactLayoutEnabled.current &&
                     bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
             isScrollInProgress = isScrollInProgress,
             modifier = contentModifier,

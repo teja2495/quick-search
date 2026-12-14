@@ -53,9 +53,10 @@ The relative-time and schedule-parsing helpers are ported copies shared by Quick
 ### UI
 
 - Search route: `search/searchScreen/searchRoute/SearchRoute.kt`. Composition: `search/searchScreen/SearchScreen.kt`, `SearchScreenContent.kt`, `SectionRenderingComposables.kt`, `searchScreenLayout/` (Home sections; At a Glance rows in `searchScreenLayout/glance/`). At a Glance data (notification parsers, `GlanceNotificationsStore`, `GlanceTiming`) lives in `search/glance/`.
+- Layout modes (overlay, bottom search bar, One-Handed Mode, compact/inline engines, Compact Layout) are resolved in `search/searchScreen/SearchLayoutSpec.kt`. Read its named decisions instead of combining the settings in UI code. Before changing the bar, the area above the keyboard, or result placement, read `search/searchScreen/layout-modes.md`.
 - Settings: `settings/settingsScreen/` (main screen, backup/export), `settings/settingsDetailScreen/` (shared detail pages, `SettingsDetailType`, routing), `settings/shared/`, plus feature-specific `settings/<feature>Settings/` packages (`aiSettings`, `gestureSettings`, `toolsSettings`, `notesSettings`, `remindersSettings`, `calendarSettings`, `aboutSettings`, …). Put a new feature's settings UI in its own `<feature>Settings/` package, not in `settingsDetailScreen/`.
 - **Material 3 first.** All new UI follows the Material 3 guidelines (m3.material.io), including Material 3 Expressive. Before designing a screen or component, read `DESIGN_SYSTEM.md` (repo root), name the Material 3 pattern it follows, and build it from the shared wrappers in `shared/ui/components/` and `settings/shared/`, plus the tokens in `shared/ui/theme/` (`DesignTokens`, `AppColors`, `AppShapes`, `AppMotion`, the type scale, `MaterialSymbols`). Don't use raw Material buttons or `DropdownMenu`, hex colors, ad hoc radii, inline springs, or one-off `TextStyle`s. Keep 48dp touch targets, 4.5:1 text contrast, and content descriptions.
-- Work through the "Checklist for new UI" in `DESIGN_SYSTEM.md`. It covers every background and layout mode: theme gradient, wallpaper, custom image, AMOLED, Material You, light and dark, overlay, one-handed/bottom search bar, Compact Layout, and tablet.
+- Work through the "Checklist for new UI" in `DESIGN_SYSTEM.md`. It covers every background and layout mode: theme gradient, wallpaper, custom image, AMOLED, Material You, light and dark, overlay, bottom search bar, One-Handed Mode, Compact Layout, and tablet.
 - If no Material 3 pattern fits, or you must deviate from one, say so when proposing the design and record the decision in `DESIGN_SYSTEM.md`. Update `DESIGN_SYSTEM.md` in the same change when you add, rename, or remove a token, theme mode, or shared component.
 - Other feature packages: `widgetsPanel/` (Home widget grid), `widgets/` (app widgets), `reminders/`, `customInfo/` (At a Glance Custom Info), `appNotifications/` (At a Glance app notifications), `media/`, `edgeGesture/`, `notchGesture/`, `floatingButton/`, `pinnedNotifications/`, `tile/`, `onboarding/`.
 
@@ -89,6 +90,7 @@ Read the matching guide before implementing. Claude Code loads the skill of the 
 
 - Built-in search engine: `searchEngines/new-search-engine.md`
 - Searchable app-setting row (every new user-facing setting): `search/appSettings/new-app-setting.md`
+- Home/Search layout modes: `search/searchScreen/layout-modes.md`
 - New search tool (`tools/<name>/`): `.claude/skills/new-search-tool/SKILL.md`
 - New search result section: `.claude/skills/new-search-section/SKILL.md`
 - Adding or changing user-facing strings: `.claude/skills/localize-strings/SKILL.md`

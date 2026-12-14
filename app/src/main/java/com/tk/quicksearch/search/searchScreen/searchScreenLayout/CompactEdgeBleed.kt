@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 /**
@@ -17,7 +17,7 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 @Composable
 internal fun compactEdgeBleed(isOverlayPresentation: Boolean): Dp =
     when {
-        LocalSearchCardLayoutEnabled.current -> 0.dp
+        !LocalCompactLayoutEnabled.current -> 0.dp
         isOverlayPresentation -> DesignTokens.SpacingXLarge
         else -> DesignTokens.SpacingLarge
     }

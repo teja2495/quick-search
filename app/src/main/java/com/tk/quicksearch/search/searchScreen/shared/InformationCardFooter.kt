@@ -49,7 +49,7 @@ fun InformationCardFooter(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val bandColor =
-        if (LocalSearchCardLayoutEnabled.current) {
+        if (!LocalCompactLayoutEnabled.current) {
             MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintFaintAlpha)
         } else {
             androidx.compose.ui.graphics.Color.Transparent

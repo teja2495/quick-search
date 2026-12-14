@@ -8,7 +8,7 @@ import com.tk.quicksearch.search.searchScreen.LocalInsetCardBackdrop
 import com.tk.quicksearch.search.searchScreen.contentBottomInset
 import com.tk.quicksearch.search.searchScreen.contentTopInset
 import com.tk.quicksearch.search.searchScreen.resultsClipShape
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -33,7 +33,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -76,10 +75,11 @@ import com.tk.quicksearch.search.searchScreen.CalendarSectionParams
 import com.tk.quicksearch.search.searchScreen.NotesSectionParams
 import com.tk.quicksearch.search.searchScreen.RemindersSectionParams
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
-import com.tk.quicksearch.shared.ui.theme.overlayThemeTints
-import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
-import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
-import com.tk.quicksearch.search.searchScreen.LocalOverlayActionColor
+import com.tk.quicksearch.search.searchScreen.ProvideOverlayResultTints
+import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
+import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
+import com.tk.quicksearch.search.searchScreen.hidesRegularResults
+import com.tk.quicksearch.search.searchScreen.rememberOverlayResultTints
 import com.tk.quicksearch.search.searchScreen.components.CollapseButton
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
@@ -98,6 +98,7 @@ import com.tk.quicksearch.widgetsPanel.HomeAddWidgetSheet
 internal fun SearchContentArea(
     modifier: Modifier = Modifier,
     state: SearchUiState,
+    layout: SearchLayoutSpec,
     renderingState: SectionRenderingState,
     contactsParams: ContactsSectionParams,
     filesParams: FilesSectionParams,
@@ -125,17 +126,10 @@ internal fun SearchContentArea(
     onGeminiModelInfoClick: () -> Unit = {},
     onSearchHistoryExpandedChange: (Boolean) -> Unit = {},
     searchHistoryCollapseRequestKey: Int = 0,
-    isSearchHistoryExpanded: Boolean = false,
     clearRevealKey: Int = 0,
     onSearchHistoryCollapseRequested: () -> Unit = {},
-    showCalculator: Boolean = false,
-    showCurrencyConverter: Boolean = false,
-    showWorldClock: Boolean = false,
-    showDictionary: Boolean = false,
-    showWeather: Boolean = false,
-    showAiSearch: Boolean = false,
+    toolResults: ToolResultVisibility,
     aiSearchState: AiSearchState? = null,
-    isOverlayPresentation: Boolean = false,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<SearchSection>) -> Unit = {},
     onChangeWallpaperClick: () -> Unit = {},
@@ -154,26 +148,11 @@ internal fun SearchContentArea(
     isImeSliding: Boolean = false,
 ) {
     val currentOnHomeDoubleTap by rememberUpdatedState(onHomeDoubleTap)
-    val useOneHandedMode =
-        state.oneHandedMode &&
-            renderingState.expandedSection == ExpandedSection.NONE &&
-            !isSearchHistoryExpanded
-    val hideOtherResults =
-                showAiSearch ||
-                showCalculator ||
-                showCurrencyConverter ||
-                showWorldClock ||
-                showDictionary ||
-                showWeather ||
-                (state.detectedShortcutTarget != null) ||
-                (state.detectedAliasSearchSection != null) ||
-                state.isCurrencyConverterAliasMode ||
-                state.isWorldClockAliasMode ||
-                state.isDictionaryAliasMode ||
-                state.isWeatherAliasMode ||
-                state.detectedCustomToolId != null
-                || state.detectedTaskerIntentId != null
-                || com.tk.quicksearch.tools.aiSearch.QuickSearchHelp.questionOrNull(state.query) != null
+    val isOverlayPresentation = layout.isOverlay
+    val isSearchHistoryExpanded = layout.isSearchHistoryExpanded
+    val showAiSearch = layout.showsAiAnswer
+    val alignResultsToBottom = layout.resultsAnchoredToBottom
+    val hideOtherResults = hidesRegularResults(state, toolResults)
     val hasQuery = state.query.isNotBlank()
     val imeInsets = WindowInsets.ime
     val imeDensity = LocalDensity.current
@@ -191,8 +170,7 @@ internal fun SearchContentArea(
             isImeTargetVisible &&
             !hasQuery &&
             !hideOtherResults &&
-            renderingState.expandedSection == ExpandedSection.NONE &&
-            !isSearchHistoryExpanded
+            layout.nothingExpanded
     // Clearing the query hands Home its empty-query content (app suggestions); fading that out
     // would flash it, so hide instantly when the hide comes from the query going empty.
     // Latched for the whole hide so the exit spec can't switch back to a fade mid-animation.
@@ -206,53 +184,40 @@ internal fun SearchContentArea(
     }
     val snapHomeSwapOnReturn = rememberSnapHomeSwapOnReturn(hideHomeWhileAwaitingQuery)
     val isUrlQuery = remember(state.query) { isLikelyWebUrl(state.query) }
-    val alignResultsToBottom =
-            useOneHandedMode &&
-                    !showAiSearch &&
-                    !showCalculator &&
-                    !showCurrencyConverter &&
-                    !showWorldClock &&
-                    !showDictionary
-                    && !showWeather
     val expandedSectionBottomInset = 80.dp
     val aliasExpandedSectionBottomInset = 12.dp
     // Result cards need breathing room so they do not touch the bar/engine strip. The overlay's results
     // sit in their own card, already padded evenly top and bottom.
-    val resultCardBottomGap = if (alignResultsToBottom && hasQuery && !isOverlayPresentation) DesignTokens.SpacingSmall else 0.dp
+    val resultCardBottomGap = if (layout.needsGapUnderResultCard) DesignTokens.SpacingSmall else 0.dp
     val expandedCardExtraReduction = 20.dp
     // Compute "no results" state once - shared by both places that need it.
     val shouldShowNoResults = computeShouldShowNoResults(state)
 
-    val hasInlineSearchEngines = hasQuery && (!state.isSearchEngineCompactMode || isUrlQuery)
+    val hasInlineSearchEngines = layout.hasInlineEngines(isUrlQuery)
 
     val showRetryButton =
         showAiSearch &&
                 aiSearchState?.status == AiSearchStatus.Error &&
                 !aiSearchState.activeQuery.isNullOrBlank() && aiSearchState.canRetry &&
-                renderingState.expandedSection == ExpandedSection.NONE
+                !layout.isSectionExpanded
     val isSectionAliasMode = state.detectedAliasSearchSection != null
     val isDarkMode = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val edgeFadeHeight = if (isDarkMode) 32.dp else 16.dp
     val edgeFadeMinAlpha = if (isDarkMode) 0f else 0.4f
-    val overlayThemeTints = overlayThemeTints(state, isDarkMode)
-    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.rowFill ?: overlayThemeTints.cardColor
-    val overlayDividerTint = overlayThemeTints.dividerTint
-    val overlayActionTint = overlayThemeTints.actionTint
     // Derived: the scroll range changes on every frame of the keyboard slide; only its sign matters here.
     val hasScrollRange by remember(scrollState) { derivedStateOf { scrollState.maxValue > 0 } }
     val keyboardGesturesEnabled = !hasScrollRange
     val launcherOverscrollUpEnabled =
         keyboardGesturesEnabled &&
             hasQuery.not() &&
-            renderingState.expandedSection == ExpandedSection.NONE
+            !layout.isSectionExpanded
     // A keyboard-open search can already contain text. Keep the downward
     // overscroll active in that state so the configured close-keyboard action
     // still receives the gesture before the notification panel does.
     // Unlike swipe up, swipe down doesn't compete with scrolling: it only sees the pull left over
     // once the content is at its top, so it stays on for a Home taller than the screen.
     val launcherOverscrollDownEnabled = true
-    val bottomOneHandedOverscrollEnabled =
-        state.bottomSearchBarEnabled && useOneHandedMode && alignResultsToBottom
+    val bottomOneHandedOverscrollEnabled = layout.pullingPastBottomOpensKeyboard
     val bottomOneHandedOverscrollConnection = rememberSearchContentOverscrollConnection(
         bottomOneHandedOverscrollEnabled = bottomOneHandedOverscrollEnabled,
         launcherOverscrollUpEnabled = launcherOverscrollUpEnabled,
@@ -284,11 +249,7 @@ internal fun SearchContentArea(
             }
         }
     val canChangeImageBackground = state.showWallpaperBackground
-    CompositionLocalProvider(
-        LocalOverlayResultCardColor provides overlayCardColor,
-        LocalOverlayDividerColor provides overlayDividerTint,
-        LocalOverlayActionColor provides overlayActionTint,
-    ) {
+    ProvideOverlayResultTints(rememberOverlayResultTints(state)) {
         BoxWithConstraints(
             modifier =
                 modifier
@@ -369,11 +330,7 @@ internal fun SearchContentArea(
             // Hide scroll view only when there's nothing else to render.
             val shouldHideScrollView =
                 shouldShowNoResults &&
-                        !showCalculator &&
-                        !showCurrencyConverter &&
-                        !showWorldClock &&
-                        !showDictionary &&
-                        !showWeather &&
+                        !toolResults.any &&
                         !showAiSearch &&
                         !com.tk.quicksearch.search.other.OtherSearchItemRegistry.hasVisibleResult(
                             query = state.query,
@@ -387,8 +344,7 @@ internal fun SearchContentArea(
                     // Bottom-aligned results need no filler: the overlay's results card already
                     // sits right above the bottom search bar and grows upward.
                     val shouldFillOverlayHeight =
-                        renderingState.expandedSection != ExpandedSection.NONE ||
-                                isSearchHistoryExpanded ||
+                        !layout.nothingExpanded ||
                                 showRetryButton
                     if (shouldFillOverlayHeight) {
                         // Ensure overlay content occupies full available height so one-handed
@@ -491,8 +447,7 @@ internal fun SearchContentArea(
             val expandRevealModifier =
                 rememberExpandRevealModifier(renderingState.expandedSection, isSearchHistoryExpanded)
                     .then(rememberClearRevealModifier(clearRevealKey))
-            val roundExpandedViewport = LocalSearchCardLayoutEnabled.current &&
-                (renderingState.expandedSection != ExpandedSection.NONE || isSearchHistoryExpanded)
+            val roundExpandedViewport = !LocalCompactLayoutEnabled.current && !layout.nothingExpanded
             Box {
                 Column(
                     modifier =
@@ -540,8 +495,7 @@ internal fun SearchContentArea(
                                         ).padding(top = topOverlayInset, bottom = bottomOverlayInset).padding(
                                             bottom =
                                                 if (
-                                                    !isOverlayPresentation && (renderingState.expandedSection != ExpandedSection.NONE ||
-                                                        isSearchHistoryExpanded)
+                                                    !isOverlayPresentation && !layout.nothingExpanded
                                                 ) {
                                                     if (isSectionAliasMode) {
                                                         aliasExpandedSectionBottomInset
@@ -590,6 +544,7 @@ internal fun SearchContentArea(
                             ContentLayout(
                                 modifier = Modifier.fillMaxWidth().then(expandRevealModifier),
                                 state = state,
+                                layout = layout,
                                 renderingState = renderingState,
                                 contactsParams = contactsParams,
                                 filesParams = filesParams,
@@ -620,20 +575,10 @@ internal fun SearchContentArea(
                                             }
                                     )
                                         .coerceAtLeast(220.dp),
-                                isReversed =
-                                        useOneHandedMode &&
-                                                !showAiSearch &&
-                                                !showCurrencyConverter &&
-                                                !showWorldClock &&
-                                                !showDictionary &&
-                                                !showWeather,
+                                isReversed = alignResultsToBottom,
                                 resultCardBottomGap = resultCardBottomGap,
                                 hideResults = hideOtherResults,
-                                showCalculator = showCalculator,
-                                showCurrencyConverter = showCurrencyConverter,
-                                showWorldClock = showWorldClock,
-                                showDictionary = showDictionary,
-                                showWeather = showWeather,
+                                toolResults = toolResults,
                                 showAiSearch = showAiSearch,
                                 aiSearchState = aiSearchState,
                                 isOverlayPresentation = isOverlayPresentation,
@@ -718,8 +663,7 @@ internal fun SearchContentArea(
 
             // Keep the last expanded target while the pill fades out, so a late tap still collapses it.
             val showCollapseButton =
-                !isSectionAliasMode &&
-                    (renderingState.expandedSection != ExpandedSection.NONE || isSearchHistoryExpanded)
+                !isSectionAliasMode && !layout.nothingExpanded
             var collapseTargetSection by remember { mutableStateOf(renderingState.expandedSection) }
             if (showCollapseButton) collapseTargetSection = renderingState.expandedSection
             val bookmarksParams = LocalBookmarksSectionParams.current

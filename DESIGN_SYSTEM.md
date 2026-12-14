@@ -68,14 +68,14 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   only at the end of the last row.
 - **Every mode:** shared surfaces must work over the theme gradient, system wallpaper, custom
   image, and AMOLED black, in light and dark, with Material You colors on and off, and in overlay,
-  one-handed (bottom search bar), Compact Layout, and tablet layouts.
+  bottom search bar, One-Handed Mode, Compact Layout, and tablet layouts.
 
 ### Checklist for new UI
 
 - [ ] Named the Material 3 component or pattern it follows, or recorded why it deviates.
 - [ ] Built from shared components and tokens, with no raw colors, radii, springs, or text styles.
 - [ ] Checked in light and dark, over wallpaper or a custom image, with AMOLED and Material You,
-      and in overlay, bottom search bar, Compact Layout, and tablet where it appears.
+      and in overlay, bottom search bar, One-Handed Mode, Compact Layout, and tablet where it appears.
 - [ ] Meets the 48dp touch target, contrast, content description, and RTL baselines.
 - [ ] Updated this file if a token, theme mode, or shared component was added or renamed.
 
@@ -446,12 +446,13 @@ settings and add a property in sorted order.
 
 | Component | Use for |
 |---|---|
-| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalSearchCardLayoutEnabled` false) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
+| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalCompactLayoutEnabled` true) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
 | `ResultSegment`, `ResultRowDivider`, `ExpandButtonSegment` (`SegmentedResultRows.kt`) | Segmented result rows: each row is its own tile when cards are on, with dividers on one card otherwise. In Compact Layout, pinned and result rows (Top Matches and Search History included) keep `CompactResultRowInset` between content and dividers, so they share one height. Sections opt in with `segmented = true` on `ExpandableResultsCard` |
 | `ExpandButton`, `CollapseButton` | A section's More and Collapse actions: chevron and `labelLarge` in `primary` |
 | `SectionActionPill` | The Collapse button's frosted pill, reused by other section actions that should match it; `compact` gives a 36dp size with a 16dp icon (All Apps) |
 | `InformationCard`, `InformationCardFooter` | Tool and AI answer cards. The footer is the Material card action area: source at the start, outlined 20dp `IconButton`s with tooltips at the end |
 | `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping. Their fill is a raised step above what they sit on, not `secondaryContainer`, which can match the engine strip: a white lift in dark mode, a light shade in light mode, and in the overlay a step above its row tone (white in light mode) |
+| `BottomChromeBand` | The full-bleed surface docked above the keyboard, with a hairline on top: the compact engine strip, the AI follow-up input, and the quick-action pills when they are on their own |
 | `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
 | `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions. `HomeCollapsibleSection` is a home section that collapses to its `HomeSectionHeaderRow` (Pinned, and At a Glance with its item count in brackets while collapsed); collapsed in the card layout, the header sits in a card of its own, and expanding is one container transform (`HomeExpandingCardSection`): the card grows into the content while the title rises out of its top, on `AppMotion.containerTransform`. With Compact Layout's Show Section Titles in Home off (`LocalHomeSectionTitlesVisible` false), every Home section title is dropped and its content is always expanded. `GlanceStatusRow`'s `footer` sits below the row and outside its tap target, lined up with the text, for controls that need their own semantics (a text field). `titleTrailing` puts a small control right after the title text, centered on its first line, such as the app notification row's expand chevron, so the top corner keeps only the dismiss ✕. Its buttons use `glanceCompactSlot`, which lays them out at their visual size so their 48dp touch targets overflow instead of making the title line or row taller |

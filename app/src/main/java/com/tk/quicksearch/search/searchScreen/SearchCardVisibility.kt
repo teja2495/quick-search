@@ -14,10 +14,7 @@ import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.aiTools.WorldClockIntentParser
 
 internal data class SearchCardVisibility(
-    val showCurrencyConverter: Boolean,
-    val showWorldClock: Boolean,
-    val showDictionary: Boolean,
-    val showWeather: Boolean,
+    val toolResults: ToolResultVisibility,
     val showCurrencyConverterSearchCard: Boolean,
     val showDictionarySearchCard: Boolean,
     val showWorldClockSearchCard: Boolean,
@@ -38,27 +35,26 @@ internal fun searchCardVisibility(
     val isWorldClockAliasMode = state.isWorldClockAliasMode
     val isDictionaryAliasMode = state.isDictionaryAliasMode
     val isWeatherAliasMode = state.isWeatherAliasMode
-    val showCurrencyConverter =
-            (state.currencyConverterEnabled || isCurrencyConverterAliasMode) &&
-                    state.currencyConverterState.status != CurrencyConverterStatus.Idle
-    val showWorldClock =
-            (state.worldClockEnabled || isWorldClockAliasMode) &&
-                    state.worldClockState.status != WorldClockStatus.Idle
-    val showDictionary =
-            (state.dictionaryEnabled || isDictionaryAliasMode) &&
-                    state.dictionaryState.status != DictionaryStatus.Idle
-    val showWeather =
-            (state.weatherEnabled || isWeatherAliasMode) &&
-                    state.weatherState.status != WeatherStatus.Idle
-    val showCalculatorResult = state.calculatorState.isVisible
+    val toolResults =
+            ToolResultVisibility(
+                calculator = state.calculatorState.isVisible,
+                currencyConverter =
+                    (state.currencyConverterEnabled || isCurrencyConverterAliasMode) &&
+                        state.currencyConverterState.status != CurrencyConverterStatus.Idle,
+                worldClock =
+                    (state.worldClockEnabled || isWorldClockAliasMode) &&
+                        state.worldClockState.status != WorldClockStatus.Idle,
+                dictionary =
+                    (state.dictionaryEnabled || isDictionaryAliasMode) &&
+                        state.dictionaryState.status != DictionaryStatus.Idle,
+                weather =
+                    (state.weatherEnabled || isWeatherAliasMode) &&
+                        state.weatherState.status != WeatherStatus.Idle,
+            )
     val trimmedQuery = state.query.trim()
     val showCurrencyConverterSearchCard =
             (state.currencyConverterEnabled || isCurrencyConverterAliasMode) &&
-                    !showCalculatorResult &&
-                    !showCurrencyConverter &&
-                    !showWorldClock &&
-                    !showDictionary &&
-                    !showWeather &&
+                    !toolResults.any &&
                     if (isCurrencyConverterAliasMode) {
                         true // always show when alias mode is active
                     } else {
@@ -67,11 +63,7 @@ internal fun searchCardVisibility(
                     }
     val showDictionarySearchCard =
             (state.dictionaryEnabled || isDictionaryAliasMode) &&
-                    !showCalculatorResult &&
-                    !showCurrencyConverter &&
-                    !showWorldClock &&
-                    !showDictionary &&
-                    !showWeather &&
+                    !toolResults.any &&
                     if (isDictionaryAliasMode) {
                         true
                     } else {
@@ -84,11 +76,7 @@ internal fun searchCardVisibility(
             (state.worldClockEnabled || isWorldClockAliasMode) &&
                     // Already looked up and no place matched: an ordinary query.
                     state.worldClockState.activeQuery != trimmedQuery &&
-                    !showCalculatorResult &&
-                    !showCurrencyConverter &&
-                    !showWorldClock &&
-                    !showDictionary &&
-                    !showWeather &&
+                    !toolResults.any &&
                     if (isWorldClockAliasMode) {
                         true
                     } else {
@@ -113,11 +101,7 @@ internal fun searchCardVisibility(
     val showWeatherSearchCard =
             (state.weatherEnabled || isWeatherAliasMode) &&
                     weatherLocationAvailable &&
-                    !showCalculatorResult &&
-                    !showCurrencyConverter &&
-                    !showWorldClock &&
-                    !showDictionary &&
-                    !showWeather &&
+                    !toolResults.any &&
                     if (isWeatherAliasMode) {
                         // A blank alias loads the home location by itself, so no button for it.
                         trimmedQuery.isNotBlank()
@@ -127,7 +111,7 @@ internal fun searchCardVisibility(
     val showCustomToolSearchCard =
             activeCustomToolPresent &&
                     state.hasApiKey &&
-                    !showCalculatorResult &&
+                    !toolResults.calculator &&
                     state.AiSearchState.status == AiSearchStatus.Idle
     val showAiFollowUpAction =
             state.AiSearchState.status == AiSearchStatus.Success &&
@@ -149,10 +133,7 @@ internal fun searchCardVisibility(
             isQuickSearchHelpQuery && state.AiSearchState.status == AiSearchStatus.Idle
 
     return SearchCardVisibility(
-        showCurrencyConverter = showCurrencyConverter,
-        showWorldClock = showWorldClock,
-        showDictionary = showDictionary,
-        showWeather = showWeather,
+        toolResults = toolResults,
         showCurrencyConverterSearchCard = showCurrencyConverterSearchCard,
         showDictionarySearchCard = showDictionarySearchCard,
         showWorldClockSearchCard = showWorldClockSearchCard,

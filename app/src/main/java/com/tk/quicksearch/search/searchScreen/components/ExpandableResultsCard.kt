@@ -14,7 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import com.tk.quicksearch.search.searchScreen.shared.LocalSegmentedRowsStyle
@@ -56,7 +56,7 @@ internal fun ExpandableResultsCard(
             shouldFillExpandedHeight = fillExpandedHeight && isExpanded && hasScrollableContent,
         )
 
-    val cardLayoutEnabled = LocalSearchCardLayoutEnabled.current
+    val cardLayoutEnabled = !LocalCompactLayoutEnabled.current
     val cardShape = SearchResultCardDefaults.shape
     val contentModifier =
         if (isExpanded && constrainExpandedHeight) {
@@ -136,4 +136,4 @@ internal fun Modifier.topPredictedRowContainer(
 /** Vertical padding for a result row; halved when the card layout is off so flat rows sit closer. */
 @Composable
 internal fun resultRowVerticalPadding(base: Dp): Dp =
-    if (LocalSearchCardLayoutEnabled.current) base else base / 2
+    if (!LocalCompactLayoutEnabled.current) base else base / 2

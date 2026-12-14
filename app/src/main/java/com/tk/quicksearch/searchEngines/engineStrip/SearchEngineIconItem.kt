@@ -1,4 +1,4 @@
-package com.tk.quicksearch.searchEngines.inline
+package com.tk.quicksearch.searchEngines.engineStrip
 
 import com.tk.quicksearch.R
 import androidx.compose.ui.res.stringResource

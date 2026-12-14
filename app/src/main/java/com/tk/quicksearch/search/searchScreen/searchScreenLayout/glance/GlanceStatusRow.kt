@@ -29,7 +29,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchHistory.QUERY_ROW_ICON_SIZE
 import com.tk.quicksearch.search.searchHistory.QUERY_ROW_VERTICAL_PADDING
 import androidx.compose.foundation.layout.padding
@@ -93,11 +93,11 @@ private val GlanceRowMinHeight = (QUERY_ROW_ICON_SIZE + QUERY_ROW_VERTICAL_PADDI
 
 @Composable
 internal fun glanceRowMinHeight(cardHeight: Dp): Dp =
-    if (LocalSearchCardLayoutEnabled.current) cardHeight else DesignTokens.MinTouchTarget
+    if (!LocalCompactLayoutEnabled.current) cardHeight else DesignTokens.MinTouchTarget
 
 @Composable
 internal fun glanceRowVerticalPadding(): Dp =
-    if (LocalSearchCardLayoutEnabled.current) DesignTokens.SpacingMedium else DesignTokens.SpacingXSmall
+    if (!LocalCompactLayoutEnabled.current) DesignTokens.SpacingMedium else DesignTokens.SpacingXSmall
 
 /** Descriptions wrap in full rather than cutting off. */
 internal const val GlanceTextMaxLines = Int.MAX_VALUE

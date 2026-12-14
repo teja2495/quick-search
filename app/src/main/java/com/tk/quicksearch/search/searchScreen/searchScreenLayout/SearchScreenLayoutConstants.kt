@@ -3,7 +3,7 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
@@ -26,7 +26,7 @@ val TopRoundedShape =
  */
 @Composable
 internal fun resultsViewportShape(): Shape =
-    if (LocalSearchCardLayoutEnabled.current) TopRoundedShape else RectangleShape
+    if (!LocalCompactLayoutEnabled.current) TopRoundedShape else RectangleShape
 
 /**
  * Viewport of an expanded section (More tapped) in card layout: inset by [edgeBleed] to the card

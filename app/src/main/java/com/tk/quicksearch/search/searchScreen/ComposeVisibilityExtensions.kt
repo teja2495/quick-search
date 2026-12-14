@@ -21,7 +21,6 @@ fun SearchEnginesVisibility(
     modifier: Modifier = Modifier,
     hiddenContent: @Composable () -> Unit = {},
     compactContent: @Composable () -> Unit = {},
-    fullContent: @Composable () -> Unit = {},
     shortcutContent: @Composable (SearchTarget) -> Unit = {},
 ) {
     when (enginesState) {
@@ -31,10 +30,6 @@ fun SearchEnginesVisibility(
 
         is SearchEnginesVisibility.Compact -> {
             compactContent()
-        }
-
-        is SearchEnginesVisibility.Full -> {
-            fullContent()
         }
 
         is SearchEnginesVisibility.ShortcutDetected -> {

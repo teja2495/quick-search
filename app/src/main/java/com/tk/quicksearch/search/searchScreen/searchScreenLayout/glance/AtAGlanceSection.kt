@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.LocalSegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.SegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
@@ -351,7 +351,7 @@ internal fun AtAGlanceRows(
 @Composable
 internal fun AtAGlanceTitle(showWallpaperBackground: Boolean) {
     val trimBelow =
-        if (LocalSearchCardLayoutEnabled.current) {
+        if (!LocalCompactLayoutEnabled.current) {
             HomeSectionContentSpacing - DesignTokens.SpacingSmall
         } else {
             0.dp
@@ -421,7 +421,7 @@ internal fun AtAGlanceCardShell(
     showBorder: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    if (segmented && LocalSearchCardLayoutEnabled.current) {
+    if (segmented && !LocalCompactLayoutEnabled.current) {
         val containerColor = SearchResultCardDefaults.containerColor(showWallpaperBackground)
         CompositionLocalProvider(LocalSegmentedRowsStyle provides SegmentedRowsStyle(containerColor)) {
             Column(modifier = Modifier.fillMaxWidth()) { content() }
@@ -436,7 +436,7 @@ internal fun AtAGlanceCardShell(
         Column(
             modifier =
                 Modifier.fillMaxWidth()
-                    .then(if (contentTint != null && LocalSearchCardLayoutEnabled.current) Modifier.background(contentTint) else Modifier)
+                    .then(if (contentTint != null && !LocalCompactLayoutEnabled.current) Modifier.background(contentTint) else Modifier)
                     .padding(
                         horizontal = DesignTokens.SpacingMedium,
                         vertical = resultRowsContainerVerticalPadding(DesignTokens.SpacingXSmall),

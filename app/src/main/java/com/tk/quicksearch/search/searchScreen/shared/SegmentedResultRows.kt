@@ -45,7 +45,7 @@ internal fun resultRowsContainerPadding(value: Dp): Dp = if (segmentedRowsActive
 /** Flat lists get their outer vertical spacing from the gap around the card's dividers. */
 @Composable
 internal fun resultRowsContainerVerticalPadding(value: Dp): Dp =
-    if (LocalSearchCardLayoutEnabled.current) resultRowsContainerPadding(value) else 0.dp
+    if (!LocalCompactLayoutEnabled.current) resultRowsContainerPadding(value) else 0.dp
 
 /**
  * Space between a flat result row and the dividers above and below it. Pinned items, section results,
@@ -73,7 +73,7 @@ internal fun ResultSegment(
 ) {
     val style = LocalSegmentedRowsStyle.current
     if (style == null) {
-        if (LocalSearchCardLayoutEnabled.current) {
+        if (!LocalCompactLayoutEnabled.current) {
             content()
         } else {
             val inset = if (roomyCompactInset) LocalCardlessStackSpacing.current / 2 else CompactResultRowInset

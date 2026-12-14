@@ -42,7 +42,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.core.AiSearchStatus
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchTarget
@@ -54,7 +53,6 @@ import com.tk.quicksearch.search.searchScreen.components.customBackgroundColor
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.HomeTextContrastTheme
-import com.tk.quicksearch.search.searchScreen.shared.LocalSearchCardLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SearchContentArea
 import com.tk.quicksearch.search.searchScreen.components.LocalSearchResultQuery
@@ -130,8 +128,6 @@ internal fun SearchScreenContent(
         onCustomToolSearchClick: () -> Unit = {},
         onTaskerIntentClick: () -> Unit = {},
         onKeyboardSwitchToggle: () -> Unit,
-        onOverlayExpandRequest: () -> Unit = {},
-        isOverlayExpanded: Boolean = false,
         onWelcomeAnimationCompleted: (() -> Unit)? = null,
         expandedSection: ExpandedSection,
         manuallySwitchedToNumberKeyboard: Boolean,
@@ -280,10 +276,7 @@ internal fun SearchScreenContent(
     val searchHintText = rememberSearchHint(state)
     val trimmedQuery = state.query.trim()
     val cardVisibility = searchCardVisibility(state, activeCustomTool != null)
-    val showCurrencyConverter = cardVisibility.showCurrencyConverter
-    val showWorldClock = cardVisibility.showWorldClock
-    val showDictionary = cardVisibility.showDictionary
-    val showWeather = cardVisibility.showWeather
+    val toolResults = cardVisibility.toolResults
     val showCurrencyConverterSearchCard = cardVisibility.showCurrencyConverterSearchCard
     val showDictionarySearchCard = cardVisibility.showDictionarySearchCard
     val showWorldClockSearchCard = cardVisibility.showWorldClockSearchCard
@@ -307,31 +300,34 @@ internal fun SearchScreenContent(
                     || cardVisibility.isQuickSearchHelpQuery
     val numberPad = LocalSearchNumberPad.current
     val isNumberPadVisible = numberPad?.isVisible == true
-    SideEffect { numberPad?.isBlocked = expandedSection != ExpandedSection.NONE || isSearchHistoryExpanded }
-    val showBottomSearchBar = showSearchField && state.bottomSearchBarEnabled
-    ReportWelcomeBarPlacement(atBottom = showBottomSearchBar)
+    val layout = searchLayoutSpec(
+        state = state,
+        toolResults = toolResults,
+        expandedSection = expandedSection,
+        isSearchHistoryExpanded = isSearchHistoryExpanded,
+        isOverlay = isOverlayPresentation,
+        showSearchField = showSearchField,
+    )
+    SideEffect { numberPad?.isBlocked = !layout.nothingExpanded }
+    ReportWelcomeBarPlacement(atBottom = layout.barAtBottom)
     val barStyle =
-            if (SearchBarStyle.hasFixedShape(state.bottomSearchBarEnabled, state.isSearchEngineCompactMode)) {
+            if (SearchBarStyle.hasFixedShape(layout.bottomSearchBarEnabled, layout.compactEngines)) {
                 state.searchBarStyle.withFixedShape()
             } else {
                 state.searchBarStyle
             }
     val surfaceColors = rememberSearchSurfaceColors(state)
     val searchColorTheme = surfaceColors.searchColorTheme
-    val overlayCardColor = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.rowFill ?: surfaceColors.overlayCardColor
-    val overlayDividerTint = surfaceColors.overlayDividerTint
-    val overlayActionTint = surfaceColors.overlayActionTint
     val showInlineNumberPad = numberPad?.isOnScreen == true
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
     val openKeyboardActionAllowed =
-            expandedSection == ExpandedSection.NONE &&
-                    !showBottomSearchBar &&
+            layout.allowsOpenKeyboardButton &&
                     state.isBooleanSettingEnabled(BooleanSettings.OPEN_KEYBOARD_BUTTON.setting) &&
                     !isPhysicalKeyboardConnected && !isNumberPadVisible &&
                     canShowOpenKeyboardPill &&
                     hasClosedStartupKeyboardAfterLaunch &&
                     !state.restoreSearchKeyboard &&
-                    !isSearchHistoryExpanded && !welcomeMorphRunning() &&
+                    !welcomeMorphRunning() &&
                     LocalOpenPopupTracker.current?.hasOpenPopup != true
     // An already visible pill stays while the keyboard opens over it, then goes.
     val shouldShowOpenKeyboardAction = openKeyboardActionAllowed &&
@@ -391,10 +387,7 @@ internal fun SearchScreenContent(
         showDictionarySearchCard = showDictionarySearchCard,
         showWeatherSearchCard = showWeatherSearchCard,
         showWorldClockSearchCard = showWorldClockSearchCard,
-        showCurrencyConverter = showCurrencyConverter,
-        showWorldClock = showWorldClock,
-        showDictionary = showDictionary,
-        showWeather = showWeather,
+        toolResults = toolResults,
     )
     val isNonSubmittableSuggestionsTab = predictedState.isNonSubmittableSuggestionsTab
     val firstSubmittableGridApp = predictedState.firstSubmittableGridApp
@@ -443,25 +436,22 @@ internal fun SearchScreenContent(
         onTaskerIntentClick = onTaskerIntentClick,
     )
     val showOnlyToolActionInCompactSection = activeToolCardConfig != null &&
-                    (isToolAliasMode || !state.isSearchEngineCompactMode || enabledTargets.isEmpty())
+                    (isToolAliasMode || !layout.compactEngines || enabledTargets.isEmpty())
 
     // Search engine scroll state for auto-scroll during onboarding
     val searchEngineScrollState = rememberLazyListState()
 
-    // Bottom-anchored Home rides on the keyboard as one block, so slide it on a layer.
-    val slideWithIme = !isOverlayPresentation && showBottomSearchBar && state.oneHandedMode &&
-            state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded
     // The overlay's split layout (OverlaySplitLayout) lays out its own cards; this is its pinned glance popup.
     val contentModifier =
             if (isOverlayPresentation) {
                 modifier.fillMaxWidth().padding(start = DesignTokens.SpacingXLarge, top = DesignTokens.Spacing28, end = DesignTokens.SpacingXLarge)
             } else {
-                modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(enabled = slideWithIme)
+                modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(enabled = layout.slidesWithKeyboard)
                         .padding(start = DesignTokens.SpacingLarge, top = DesignTokens.SpacingSmall, end = DesignTokens.SpacingLarge)
             }
 
     val searchEnginesModifier =
-            if (isOverlayPresentation || showInlineNumberPad || showBottomSearchBar) Modifier else Modifier.imePadding()
+            if (layout.engineStripPadsForKeyboard(showInlineNumberPad)) Modifier.imePadding() else Modifier
 
     val openMatchingTrigger: (String) -> Boolean = { query ->
         openMatchingSearchTrigger(
@@ -483,23 +473,23 @@ internal fun SearchScreenContent(
 
     AutoOpenMatchingTrigger(state, renderingState, triggerLookup, openMatchingTrigger)
 
+    val bottomArea = layout.bottomArea(
+        enginesState = state.searchEnginesState,
+        hasBarAction = activeToolCardConfig != null || isAiFollowUpInputVisible ||
+            rememberBarCardHeld(layout.isOverlay && quickActions.hasAny) ||
+            // The overlay's bar always docks onto the number pad as a card.
+            rememberBarCardHeld(layout.isOverlay && showInlineNumberPad, AppMotion.DurationStandard),
+        hasToolAction = activeToolCardConfig != null,
+        isFollowUpInputVisible = isAiFollowUpInputVisible,
+    )
     val searchBarGeometry = rememberSearchBarGeometry(
-        state = state,
-        showBottomSearchBar = showBottomSearchBar,
-        expandedSection = expandedSection,
-        isSearchHistoryExpanded = isSearchHistoryExpanded,
-        isOverlayPresentation = isOverlayPresentation,
+        layout = layout,
+        barSharesCard = bottomArea.barSharesCard,
         // The overlay's card undocks as the keyboard rises over the pad, in one move, not once it has settled.
         isNumberPadVisible = showInlineNumberPad &&
-            !(isOverlayPresentation && isImeTargetVisible && numberPad?.isAwaitingKeyboard == true),
-        hasBarAction = activeToolCardConfig != null || isAiFollowUpInputVisible ||
-            rememberBarCardHeld(isOverlayPresentation && quickActions.hasAny) ||
-            // The overlay's bar always docks onto the number pad as a card.
-            rememberBarCardHeld(isOverlayPresentation && showInlineNumberPad, AppMotion.DurationStandard),
+            !(layout.isOverlay && isImeTargetVisible && numberPad?.isAwaitingKeyboard == true),
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
-    val insetEngineStripOverlap = searchBarGeometry.insetEngineStripOverlap
-    val insetEngineStripFullBleedFraction = searchBarGeometry.insetEngineStripFullBleedFraction
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
 
     // The overlay's search bar floats as its own card; inside the compact engine card it rides in that one.
@@ -542,7 +532,7 @@ internal fun SearchScreenContent(
                 onSectionSelected = onSectionSelected,
                 onWelcomeAnimationCompleted = onWelcomeAnimationCompleted,
                 focusRequester = searchFocusRequester,
-                forceRestingOutline = showBottomSearchBar,
+                forceRestingOutline = layout.barAtBottom,
                 transparentBackground = useInsetEngineStrip,
                 cornerRadius = barStyle.cornerRadius(),
                 // Inside the compact engine card the card carries the outline, not the bar. The overlay's bar
@@ -624,16 +614,17 @@ internal fun SearchScreenContent(
         com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive provides surfaceColors.amoledPopupsActive,
         LocalSearchResultQuery provides state.query.trim(),
         // The split overlay's results stay inside their own card instead of reaching under the bars.
-        LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { isOverlayPresentation && showSearchField },
+        LocalInsetCardBackdrop provides searchBarGeometry.insetCardBackdrop.takeUnless { layout.usesOverlaySplitLayout },
         LocalSearchChromeBlurEnabled provides state.searchChromeBlurEnabled,
-        LocalOverlayResultCardColor provides overlayCardColor,
+        LocalOverlayResultCardColor provides surfaceColors.overlayTints.cardColor,
         com.tk.quicksearch.tools.calculator.LocalCalculatorResultQueryHandler provides onQueryChanged,
     ) {
     val contentArea: @Composable (Modifier) -> Unit = { areaModifier ->
-        HomeTextContrastTheme(enabled = !isOverlayPresentation && !LocalSearchCardLayoutEnabled.current) {
+        HomeTextContrastTheme(enabled = layout.needsWallpaperTextContrast) {
         SearchContentArea(
                 modifier = LocalInsetCardBackdrop.current?.let { areaModifier.insetCardBackdropSource(it) } ?: areaModifier,
                 state = state,
+                layout = layout,
                 renderingState = renderingState,
                 contactsParams = contactsParams,
                 filesParams = filesParams,
@@ -661,7 +652,6 @@ internal fun SearchScreenContent(
                 onGeminiModelInfoClick = onGeminiModelInfoClick,
                 onSearchHistoryExpandedChange = { isSearchHistoryExpanded = it },
                 searchHistoryCollapseRequestKey = searchHistoryCollapseRequestKey,
-                isSearchHistoryExpanded = isSearchHistoryExpanded,
                 clearRevealKey = clearRevealKey,
                 onSearchHistoryCollapseRequested = { searchHistoryCollapseRequestKey += 1 },
                 onOpenPermissionsSettings = onOpenPermissionsSettings,
@@ -670,14 +660,8 @@ internal fun SearchScreenContent(
                 onOpenGesturesSettingsClick = onOpenGesturesSettingsClick,
                 onOpenSettingsClick = onSettingsClick,
                 showOpenSettingsOption = !state.settingsIconEnabled,
-                showCalculator = state.calculatorState.isVisible,
-                showCurrencyConverter = showCurrencyConverter,
-                showWorldClock = showWorldClock,
-                showDictionary = showDictionary,
-                showWeather = showWeather,
-                showAiSearch = state.AiSearchState.status != AiSearchStatus.Idle,
+                toolResults = toolResults,
                 aiSearchState = state.AiSearchState,
-                isOverlayPresentation = isOverlayPresentation,
                 onBottomOneHandedOverscrollUp = {
                     if (!areHomeGesturesBlocked()) {
                         searchFocusRequester.requestFocus()
@@ -700,7 +684,7 @@ internal fun SearchScreenContent(
                 selectedTopMatchIndex = selectedTopMatchIndex,
                 topMatches = topMatchSubmission.topMatches,
                 isBottomChromeAnimating = searchBarGeometry.isInsetEngineStripAnimating,
-                isImeSliding = slideWithIme,
+                isImeSliding = layout.slidesWithKeyboard,
         )
         }
     }
@@ -710,22 +694,18 @@ internal fun SearchScreenContent(
     val bottomChrome: @Composable () -> Unit = {
         if (showSearchField) Column(Modifier.fillMaxWidth().undoSnackbarAvoidArea()) { SearchScreenBottomChrome(
             state = state,
-            expandedSection = expandedSection,
+            layout = layout,
+            bottomArea = bottomArea,
             quickActions = quickActions,
             onKeyboardSwitchToggle = onKeyboardSwitchToggle,
             onQuickActionCompleted = onClearQuery,
-            isSearchHistoryExpanded = isSearchHistoryExpanded,
-            overlayCardColor = overlayCardColor,
-            overlayDividerTint = overlayDividerTint,
-            overlayActionTint = overlayActionTint,
+            overlayTints = surfaceColors.overlayTints,
             isAiFollowUpInputVisible = isAiFollowUpInputVisible,
             aiFollowUpText = aiFollowUpText,
             onAiFollowUpTextChange = { aiFollowUpText = it },
             onAiFollowUpInputVisibilityChange = { isAiFollowUpInputVisible = it },
             onAiFollowUpSubmit = onAiFollowUpSubmit,
-            useInsetEngineStrip = useInsetEngineStrip,
-            insetEngineStripOverlap = insetEngineStripOverlap,
-            insetEngineStripFullBleedFraction = insetEngineStripFullBleedFraction,
+            geometry = searchBarGeometry,
             searchEnginesModifier = searchEnginesModifier,
             bottomBarSwipeModifier = bottomBarSwipeModifier,
             enabledTargets = enabledTargets,
@@ -737,9 +717,6 @@ internal fun SearchScreenContent(
             activeToolCardConfig = activeToolCardConfig,
             showOnlyToolActionInCompactSection = showOnlyToolActionInCompactSection,
             numberPad = numberPad?.takeIf { showInlineNumberPad },
-            showBottomSearchBar = showBottomSearchBar,
-            isOverlayPresentation = isOverlayPresentation,
-            showSearchField = showSearchField,
             searchFieldContent = searchFieldContent,
             shouldShowOpenKeyboardAction = shouldShowOpenKeyboardAction,
             // Home settles the moment the keyboard starts closing, so the band must not wait for it.
@@ -761,14 +738,14 @@ internal fun SearchScreenContent(
         ) }
     }
 
-    if (isOverlayPresentation && showSearchField) {
+    if (layout.usesOverlaySplitLayout) {
         OverlaySplitLayout(
-            barAtBottom = showBottomSearchBar,
-            bottomChromeHasOwnCard = useInsetEngineStrip,
-            compactEnginePill = state.isSearchEngineCompactMode && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
-            contentMayBeEmpty = state.query.isBlank() && expandedSection == ExpandedSection.NONE && !isSearchHistoryExpanded,
+            barAtBottom = layout.barAtBottom,
+            bottomChromeHasOwnCard = bottomArea.barSharesCard,
+            compactEnginePill = layout.overlayFloatsEnginePill,
+            contentMayBeEmpty = layout.overlayContentMayBeEmpty,
             searchBar =
-                if (showBottomSearchBar) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },
+                if (layout.barAtBottom) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },
             content = contentArea,
             bottomChrome = bottomChrome,
             numberPad = numberPad?.takeIf { showInlineNumberPad },
@@ -776,14 +753,14 @@ internal fun SearchScreenContent(
         )
     } else Column(modifier = contentModifier, verticalArrangement = Arrangement.Top) {
         // Above the results, which extend up behind it and would otherwise take its taps.
-        if (showSearchField && !showBottomSearchBar) Box(Modifier.fillMaxWidth().zIndex(1f).then(bottomBarSwipeModifier)) { searchFieldContent() }
+        if (layout.barAtTop) Box(Modifier.fillMaxWidth().zIndex(1f).then(bottomBarSwipeModifier)) { searchFieldContent() }
         if (!showSearchField) PinnedGlanceFocusTarget(searchFocusRequester)
-        if (showSearchField && !showBottomSearchBar && !state.oneHandedMode) {
+        if (layout.barAtTop && !layout.oneHandedMode) {
             Spacer(modifier = Modifier.padding(top = DesignTokens.SpacingXSmall))
         }
         // The overlay's pinned glance popup wraps its content; everywhere else the results fill the rest.
         val base = if (isOverlayPresentation) Modifier.fillMaxWidth() else Modifier.weight(1f)
-        contentArea(if (showSearchField && showBottomSearchBar) base.padding(top = DesignTokens.SpacingXSmall) else base)
+        contentArea(if (layout.barAtBottom) base.padding(top = DesignTokens.SpacingXSmall) else base)
         bottomChrome()
     }
     }

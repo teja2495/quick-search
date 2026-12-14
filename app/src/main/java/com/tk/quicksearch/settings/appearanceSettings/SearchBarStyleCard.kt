@@ -47,10 +47,10 @@ import com.tk.quicksearch.search.searchScreen.components.cornerRadius
 import com.tk.quicksearch.search.searchScreen.components.readableOn
 import com.tk.quicksearch.search.searchScreen.components.searchBarContrastBackground
 import com.tk.quicksearch.search.searchScreen.insetCardBackground
-import com.tk.quicksearch.searchEngines.inline.InsetSearchBarGeometry
-import com.tk.quicksearch.searchEngines.inline.SearchEngineIconsSection
-import com.tk.quicksearch.searchEngines.inline.insetCardGlow
-import com.tk.quicksearch.searchEngines.inline.rememberInsetCardStyle
+import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
+import com.tk.quicksearch.searchEngines.engineStrip.SearchEngineIconsSection
+import com.tk.quicksearch.searchEngines.engineStrip.insetCardGlow
+import com.tk.quicksearch.searchEngines.engineStrip.rememberInsetCardStyle
 import com.tk.quicksearch.shared.ui.components.SliderWithValue
 import com.tk.quicksearch.shared.ui.components.TonalButton
 import com.tk.quicksearch.shared.ui.components.ChoiceOption

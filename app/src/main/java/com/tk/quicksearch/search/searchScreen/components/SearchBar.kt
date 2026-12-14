@@ -11,7 +11,7 @@ import com.tk.quicksearch.search.searchScreen.insetCardBackdrop
 import com.tk.quicksearch.search.searchScreen.insetCardBackground
 import com.tk.quicksearch.onboarding.LocalWelcomeMorph
 import com.tk.quicksearch.onboarding.welcomeMorphTarget
-import com.tk.quicksearch.searchEngines.inline.insetCardGlow
+import com.tk.quicksearch.searchEngines.engineStrip.insetCardGlow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
