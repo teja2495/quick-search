@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
@@ -28,7 +32,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,7 +45,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -44,6 +55,9 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -73,14 +87,15 @@ class AppPickerDrawerSearch(
  * spaced by [AppPickerDrawerRowSpacing].
  *
  * With a [search] field the drawer opens at a fixed height so it doesn't jump while results
- * change; without one it wraps short lists.
+ * change, and its top edge stays put while the keyboard opens; without one it wraps short lists.
  *
  * @param titleIcon Shown before [title], such as the app's icon.
  * @param titleActions Icon buttons shown after [title], before the close button.
  * @param header Shown between the search field and [content], such as filter chips or a note.
  * @param footer Pinned below [content], such as an option that applies to the whole list.
  * @param onDismissStarted Called as soon as the drawer starts closing.
- * @param avoidKeyboard See [AppBottomSheet]. Ignored with a [search] field, which needs the keyboard.
+ * @param avoidKeyboard See [AppBottomSheet]. Ignored with a [search] field, where the drawer
+ *   keeps its top edge in place and makes room for the keyboard inside.
  * @param heightFraction Height limit, or fixed height when [search] is set.
  * @param content Receives `dismiss`, which animates the drawer closed and then calls [onDismiss].
  */
@@ -108,7 +123,8 @@ fun AppPickerDrawer(
         onDismissRequest = onDismiss,
         swipeToDismissEnabled = false,
         dismissOnClickOutside = dismissOnClickOutside,
-        avoidKeyboard = avoidKeyboard || search != null,
+        // With a search field, the drawer makes room for the keyboard itself (keyboardStableHeight).
+        avoidKeyboard = avoidKeyboard && search == null,
         // Show the keyboard only after the open animation settles; bringing it up mid-animation
         // resizes the sheet and makes the slide-in stutter.
         onFullyExpanded =
@@ -131,7 +147,11 @@ fun AppPickerDrawer(
                     .fillMaxWidth()
                     .then(
                         if (fixedHeight) {
-                            Modifier.fillMaxHeight(heightFraction)
+                            Modifier.keyboardStableHeight(
+                                fraction = heightFraction,
+                                // A footer has to stay in view, so it rides up with the keyboard.
+                                waitForKeyboard = footer == null,
+                            )
                         } else {
                             Modifier.heightIn(max = maxHeight)
                         },
@@ -165,6 +185,43 @@ fun AppPickerDrawer(
 
             footer?.invoke(this)
         }
+    }
+}
+
+/**
+ * Takes [fraction] of the height available without the keyboard and keeps it while the keyboard
+ * opens and closes; only the content's bottom edge gives way to it. Use it in a sheet that doesn't
+ * avoid the keyboard itself.
+ *
+ * The keyboard's full height can arrive in a single step while the keyboard is still sliding in,
+ * which would cut the list short before anything covers the gap. With [waitForKeyboard] the content
+ * only shrinks once the keyboard has settled over it, so nothing is seen moving.
+ */
+@Composable
+private fun Modifier.keyboardStableHeight(fraction: Float, waitForKeyboard: Boolean): Modifier {
+    val ime = WindowInsets.ime
+    val restingInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    val density = LocalDensity.current
+    var settledIme by remember { mutableIntStateOf(0) }
+    LaunchedEffect(ime, density) {
+        snapshotFlow { ime.getBottom(density) }.collectLatest { height ->
+            // Growing back is hidden behind the closing keyboard, so it needs no wait.
+            if (height > settledIme) delay(KEYBOARD_SETTLE_MILLIS)
+            settledIme = height
+        }
+    }
+    return layout { measurable, constraints ->
+        val imeBottom = if (waitForKeyboard) settledIme else ime.getBottom(this)
+        val keyboard = (imeBottom - restingInsets.getBottom(this)).coerceAtLeast(0)
+        val available = constraints.maxHeight
+        // On short screens, such as landscape, grow rather than squeeze out the list.
+        val height =
+            maxOf((available * fraction).roundToInt(), MIN_SEARCH_DRAWER_HEIGHT.roundToPx() + keyboard)
+                .coerceAtMost(available)
+        val contentHeight = (height - keyboard).coerceAtLeast(0)
+        val placeable =
+            measurable.measure(constraints.copy(minHeight = contentHeight, maxHeight = contentHeight))
+        layout(placeable.width, height) { placeable.place(0, 0) }
     }
 }
 
@@ -214,7 +271,10 @@ private fun AppPickerDrawerSearchField(
         keyboardActions =
             search.onSubmit?.let { submit -> KeyboardActions(onDone = { submit(search.query.text) }) }
                 ?: KeyboardActions.Default,
-        colors = dialogTextFieldColors(unfocusedIndicatorColor = Color.Transparent),
+        colors = dialogTextFieldColors(
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
     )
 }
 
@@ -375,5 +435,9 @@ val AppPickerDrawerRowSpacing = 2.dp
 val AppPickerDrawerRowShape = AppShapes.large
 private val SELECTED_CHECK_SIZE = 24.dp
 private val ICON_BADGE_ICON_SIZE = 18.dp
+private val MIN_SEARCH_DRAWER_HEIGHT = 240.dp
+
+/** Longer than the keyboard takes to slide in. */
+private const val KEYBOARD_SETTLE_MILLIS = 350L
 
 internal const val DEFAULT_PICKER_DRAWER_HEIGHT_FRACTION = 0.85f

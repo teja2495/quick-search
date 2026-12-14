@@ -32,13 +32,14 @@ import kotlinx.coroutines.flow.drop
 @Composable
 fun dialogTextFieldColors(
     unfocusedIndicatorColor: Color = MaterialTheme.colorScheme.outline,
+    focusedIndicatorColor: Color = AppColors.Accent,
 ): TextFieldColors =
     TextFieldDefaults.colors(
         focusedContainerColor = AppColors.AccentTintTonal,
         unfocusedContainerColor = AppColors.AccentTintSubtle,
         disabledContainerColor = AppColors.AccentTintFaint,
         errorContainerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = AppColors.TintStrongAlpha),
-        focusedIndicatorColor = AppColors.Accent,
+        focusedIndicatorColor = focusedIndicatorColor,
         unfocusedIndicatorColor = unfocusedIndicatorColor,
         focusedLabelColor = AppColors.Accent,
         cursorColor = AppColors.Accent,

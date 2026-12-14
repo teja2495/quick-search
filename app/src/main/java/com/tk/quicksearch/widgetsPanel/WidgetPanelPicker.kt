@@ -79,6 +79,7 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
 
 private val WidgetPickerStageHeight = 176.dp
+private const val WIDGET_PICKER_HEIGHT_FRACTION = 0.92f
 
 /** Same accent tint as the drawer's search field, so tiles follow the app's accent and theme. */
 @Composable
@@ -319,6 +320,7 @@ internal fun WidgetPickerSheet(
     AppPickerDrawer(
         title = stringResource(if (stackFit != null) R.string.widget_add_to_stack else R.string.widgets_picker_title),
         onDismiss = onDismiss,
+        heightFraction = WIDGET_PICKER_HEIGHT_FRACTION,
         search = AppPickerDrawerSearch(
             query = query,
             onQueryChange = { query = it },
