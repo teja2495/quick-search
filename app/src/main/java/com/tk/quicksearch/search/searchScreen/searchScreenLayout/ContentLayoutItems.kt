@@ -288,7 +288,8 @@ internal fun NonSectionLayoutItem(
             ItemPriorityConfig.ItemType.SEARCH_ENGINES_INLINE -> {
                 // Compact engines are a strip below the results instead (SearchScreenBottomChrome).
                 val showInlineSearchEngines =
-                    layout.showsInlineEngines(isUrlQuery, queryLength, resultsHidden = hideResults)
+                    layout.showsInlineEngines(isUrlQuery, queryLength, resultsHidden = hideResults) ||
+                        layout.showsInlineEnginesUnderAiAnswer
 
                 if (showInlineSearchEngines) {
                     NoResultsSearchEngineCards(

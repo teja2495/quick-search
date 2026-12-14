@@ -41,6 +41,8 @@ internal data class SearchLayoutSpec(
     val isSearchHistoryExpanded: Boolean,
     val showsToolResult: Boolean,
     val showsAiAnswer: Boolean,
+    /** An AI answer to a plain question has arrived (see [hasSearchableAiAnswer]). */
+    val hasSearchableAiAnswer: Boolean,
     /** The query starts with a search engine's alias or a section's alias. */
     val hasEngineOrSectionAlias: Boolean,
 ) {
@@ -89,6 +91,13 @@ internal data class SearchLayoutSpec(
 
     fun showsInlineEngines(isUrlQuery: Boolean, queryLength: Int, resultsHidden: Boolean): Boolean =
         !resultsHidden && hasInlineEngines(isUrlQuery) && (isUrlQuery || queryLength > 1)
+
+    /**
+     * A finished AI answer hides the regular results, but the inline engine cards stay below it so
+     * the question can still be searched elsewhere. Compact engines keep their own strip.
+     */
+    val showsInlineEnginesUnderAiAnswer: Boolean
+        get() = hasQuery && !compactEngines && nothingExpanded && hasSearchableAiAnswer
 
     // Overlay
 
@@ -182,9 +191,19 @@ internal fun searchLayoutSpec(
         isSearchHistoryExpanded = isSearchHistoryExpanded,
         showsToolResult = toolResults.any,
         showsAiAnswer = state.AiSearchState.status != AiSearchStatus.Idle,
+        hasSearchableAiAnswer = hasSearchableAiAnswer(state),
         hasEngineOrSectionAlias =
             state.detectedShortcutTarget != null || state.detectedAliasSearchSection != null,
     )
+
+/**
+ * Whether a finished AI answer is on screen whose question also makes sense on a search engine.
+ * Custom tool and `@help` questions don't.
+ */
+internal fun hasSearchableAiAnswer(state: SearchUiState): Boolean =
+    state.AiSearchState.status == AiSearchStatus.Success &&
+        !state.AiSearchState.isQuickSearchHelp &&
+        state.detectedCustomToolId == null
 
 /** Whether a tool, AI answer, or alias takes over the results, leaving the regular ones out. */
 internal fun hidesRegularResults(state: SearchUiState, toolResults: ToolResultVisibility): Boolean =

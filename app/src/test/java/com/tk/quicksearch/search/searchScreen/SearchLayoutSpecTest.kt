@@ -29,6 +29,7 @@ class SearchLayoutSpecTest {
                                 isSearchHistoryExpanded = false,
                                 showsToolResult = false,
                                 showsAiAnswer = false,
+                                hasSearchableAiAnswer = false,
                                 hasEngineOrSectionAlias = false,
                             )
                         }
@@ -145,6 +146,16 @@ class SearchLayoutSpecTest {
             assertFalse("$it", it.showsInlineEngines(true, queryLength = 2, resultsHidden = true))
         }
         homeLayouts.forEach { assertFalse("$it", it.hasInlineEngines(isUrlQuery = true)) }
+    }
+
+    @Test
+    fun inlineEnginesStayUnderAFinishedAiAnswer() {
+        searchLayouts.forEach {
+            val answered = it.copy(showsAiAnswer = true, hasSearchableAiAnswer = true)
+            assertEquals("$it", !it.compactEngines, answered.showsInlineEnginesUnderAiAnswer)
+            assertFalse("$it", it.copy(showsAiAnswer = true).showsInlineEnginesUnderAiAnswer)
+            assertFalse("$it", answered.copy(isSectionExpanded = true).showsInlineEnginesUnderAiAnswer)
+        }
     }
 
     @Test
