@@ -217,7 +217,7 @@ class NavigationHandler(
                     SearchTargetAppLock.packagesFor(application, trimmedQuery, target) +
                         if (alternate) {
                             // A long press may open the app that handles the link instead.
-                            SearchTargetAppLock.customPackages(application, trimmedQuery, target.custom.urlTemplate, null)
+                            SearchTargetAppLock.customLinkPackages(application, trimmedQuery, target.custom.urlTemplate)
                         } else {
                             emptyList()
                         }

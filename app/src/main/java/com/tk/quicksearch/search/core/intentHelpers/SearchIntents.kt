@@ -96,7 +96,10 @@ internal object SearchIntents {
         openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
     }
 
-    /** Long press on a custom search engine; see [openSearchUrlAlternate]. */
+    /**
+     * Long press on a custom search engine: opens the app that handles the link when there is one,
+     * since a tap always opens the engine's own browser. Otherwise does what a tap does.
+     */
     fun openCustomSearchUrlAlternate(
         context: Application,
         query: String,
@@ -106,16 +109,7 @@ internal object SearchIntents {
     ) {
         val rawUrl = buildCustomSearchUrl(query, urlTemplate)
         val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
-        if (!isWebUrl(url)) {
-            openCustomSearchUrl(context, query, urlTemplate, browserPackage, onShowToast)
-            return
-        }
-        val tapOpensApp = browserPackage.isNullOrBlank() && useApps(context) && hasNativeAppForUrl(context, url)
-        if (tapOpensApp) {
-            openInSelectedBrowser(context, url, onShowToast)
-            return
-        }
-        if (tryOpenInNativeApp(context, url)) return
+        if (isWebUrl(url) && tryOpenInNativeApp(context, url)) return
         openCustomSearchUrl(context, query, urlTemplate, browserPackage, onShowToast)
     }
 
@@ -220,6 +214,10 @@ internal object SearchIntents {
         onShowToast?.invoke(R.string.common_error_unable_to_open, browserLabel ?: inferDisplayLabelFromUrl(normalizedUrl))
     }
 
+    /**
+     * Opens a custom search engine in the browser picked for that engine; a null [browserPackage] is
+     * "Default Browser". The global "Open results in" settings apply only to built-in engines.
+     */
     fun openCustomSearchUrl(
         context: Application,
         query: String,
@@ -234,8 +232,7 @@ internal object SearchIntents {
         }
         val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
         if (isWebUrl(url)) {
-            if (useApps(context) && tryOpenInNativeApp(context, url)) return
-            openInSelectedBrowser(context, url, onShowToast)
+            openInDefaultBrowser(context, url, onShowToast)
             return
         }
         val intent =
@@ -278,9 +275,8 @@ internal object SearchIntents {
     ): Boolean = searchEngine.appPackages.any { isAppInstalled(context, it) }
 
     /**
-     * Opens [url] in the browser picked under "Browser". The default browser is targeted directly, so a
-     * link an app claims (YouTube, Reddit) still opens in the browser. [skipBrowserDrawer] makes the
-     * In-App choice open Chrome Custom Tabs directly instead of the on-screen browser drawer.
+     * Opens [url] in the browser picked under "Browser". [skipBrowserDrawer] makes the In-App choice
+     * open Chrome Custom Tabs directly instead of the on-screen browser drawer.
      */
     private fun openInSelectedBrowser(
         context: Application,
@@ -292,6 +288,18 @@ internal object SearchIntents {
             openUrlInCustomTabsOrFallback(context, url, onShowToast, skipBrowserDrawer)
             return
         }
+        openInDefaultBrowser(context, url, onShowToast)
+    }
+
+    /**
+     * Opens [url] in the device's default browser, targeted directly so a link an app claims
+     * (YouTube, Reddit) still opens in the browser.
+     */
+    private fun openInDefaultBrowser(
+        context: Application,
+        url: String,
+        onShowToast: ((Int, String?) -> Unit)?,
+    ) {
         // "android" is the system chooser: no default browser is set.
         val browserPackage = resolveDefaultBrowserPackage(context)?.takeUnless { it == "android" }
         if (browserPackage != null) {
