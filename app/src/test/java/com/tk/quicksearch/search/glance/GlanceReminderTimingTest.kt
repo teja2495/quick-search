@@ -31,11 +31,11 @@ class GlanceReminderTimingTest {
     }
 
     @Test
-    fun dismissingMoreThanThirtyMinutesEarlyHidesUntilDue() {
+    fun dismissingBeforeDueHidesUntilDue() {
         val reminder = reminder(today, 15)
 
-        assertTrue(ReminderRepository.canDismissUntilDue(reminder, at(today, 14, 29)))
-        assertFalse(ReminderRepository.canDismissUntilDue(reminder, at(today, 14, 30)))
+        assertTrue(ReminderRepository.canDismissUntilDue(reminder, at(today, 14, 59)))
+        assertFalse(ReminderRepository.canDismissUntilDue(reminder, at(today, 15)))
         assertFalse(ReminderRepository.canDismissUntilDue(reminder, at(today, 16)))
     }
 

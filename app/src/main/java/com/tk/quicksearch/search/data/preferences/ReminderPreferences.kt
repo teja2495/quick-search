@@ -33,8 +33,8 @@ class ReminderPreferences(
         setReminderTime(KEY_HOME_SNOOZED_UNTIL, reminderId, untilMillis, nowMillis)
 
     /**
-     * Reminders dismissed from tomorrow's evening rows, mapped to the next morning when they show
-     * again. Unlike a snooze, this leaves the notification alone.
+     * Overdue reminders dismissed from Home, mapped to the next day when they show again. Unlike a
+     * snooze, this leaves the notification alone.
      */
     fun getHomeHiddenUntil(): Map<Long, Long> = getReminderTimes(KEY_HOME_HIDDEN_UNTIL)
 

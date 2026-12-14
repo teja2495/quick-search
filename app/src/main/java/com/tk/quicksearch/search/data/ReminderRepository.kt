@@ -241,19 +241,13 @@ class ReminderRepository(context: Context) {
     }
 
     /**
-     * Dismisses a reminder from At a Glance. Tomorrow's reminder dismissed the evening before comes
-     * back the next morning (or when due, if earlier); one dismissed more than 30 minutes before it's
-     * due comes back when due, as with [hideFromHomeUntilDue]; an overdue one is hidden for the rest
-     * of the day, and one due within 30 minutes is marked done.
+     * Dismisses a reminder from At a Glance. One that isn't due yet, tomorrow's included, comes back
+     * when due, as with [hideFromHomeUntilDue]; an overdue one is hidden for the rest of the day, and
+     * an undated one past its notification time is marked done.
      */
     fun dismissFromHome(reminderId: Long, nowMillis: Long = System.currentTimeMillis()) {
         val reminder = getReminderById(reminderId) ?: return
         when {
-            isTomorrowEveningItem(reminder, nowMillis) && GlanceTiming.isEvening(nowMillis) -> {
-                val morning = GlanceTiming.morningStartMillis(reminder.date)
-                preferences.setHomeHiddenUntil(reminderId, minOf(morning, reminder.dueMillis), nowMillis)
-                notifyChanged()
-            }
             canDismissUntilDue(reminder, nowMillis) -> hideFromHomeUntilDue(reminderId, nowMillis)
             reminder.isOverdue(nowMillis) -> {
                 preferences.setHomeHiddenUntil(reminderId, GlanceTiming.startOfDayMillis(GlanceTiming.localDate(nowMillis).plusDays(1)), nowMillis)
@@ -416,9 +410,9 @@ class ReminderRepository(context: Context) {
                 GlanceTiming.morningStartMillis(reminder.date)
             }
 
-        /** More than 30 minutes before it's due, dismissing hides it until then; later it marks it done. */
+        /** Until it's due, a reminder can be dismissed from At a Glance and comes back at its due time. */
         fun canDismissUntilDue(reminder: ReminderInfo, nowMillis: Long): Boolean =
-            nowMillis < reminder.dueMillis - GlanceTiming.DISMISS_DONE_WINDOW_MILLIS
+            nowMillis < reminder.dueMillis
 
         /** Tomorrow's undated or morning reminder, shown the evening before. */
         fun isTomorrowEveningItem(reminder: ReminderInfo, nowMillis: Long): Boolean {

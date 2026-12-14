@@ -6,9 +6,9 @@ import java.time.ZoneId
 
 /**
  * When calendar events and reminders join At a Glance, shared by home and the widget. All-day items
- * show from [MORNING_HOUR]; timed ones show [LEAD_MILLIS] before they start. Dismissing a timed item
+ * show from [MORNING_HOUR]; timed ones show [LEAD_MILLIS] before they start. Dismissing a timed event
  * more than [DISMISS_DONE_WINDOW_MILLIS] before it starts brings it back when it starts; dismissing
- * it later marks it done.
+ * it later marks it done. A reminder dismissed any time before it's due comes back when due.
  */
 internal object GlanceTiming {
     const val MORNING_HOUR = 5

@@ -77,8 +77,8 @@ private const val GLANCE_TICK_SLACK_MILLIS = 50L
 
 /**
  * Reminders for the home At a Glance card, as [ReminderRepository.getHomeCardReminders] picks them.
- * More than 30 minutes before it's due (or the evening before, for tomorrow's), a reminder can be
- * dismissed until then. After that it stays until it is marked done, snoozed (hidden here and from
+ * Before it's due, a reminder's button dismisses it until then, and Done is in its long-press menu.
+ * Once due, its button marks it done, and it stays until it is marked done, snoozed (hidden here and from
  * notifications for 30 minutes, due time unchanged) or deleted; those actions offer Undo, which
  * restores the reminder as it was. Marking done keeps the row in place for a few seconds with its
  * own Undo button; snooze and delete use the snackbar.
@@ -344,6 +344,8 @@ internal fun UpcomingReminderRow(
             }
         }
 
+    // Dismiss hides a reminder until it's due, so before then it takes the place of Done and Snooze.
+    val canDismissUntilDue = ReminderRepository.canDismissUntilDue(reminder, nowMillis)
     val verticalPadding = glanceRowVerticalPadding()
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = glanceRowMinHeight(DesignTokens.GlanceRowMinHeight)).padding(
@@ -405,14 +407,10 @@ internal fun UpcomingReminderRow(
                         onDone()
                     },
                 )
-                // Dismiss hides a reminder until it's due (or tomorrow's until the morning), or an overdue one
-                // for the rest of the day. Within 30 minutes of its time that would be Done, so only Snooze shows.
-                val canDismiss =
-                    ReminderRepository.canDismissUntilDue(reminder, nowMillis) ||
-                        (GlanceTiming.isEvening(nowMillis) && ReminderRepository.isTomorrowEveningItem(reminder, nowMillis))
+                // An overdue reminder can be dismissed too, for the rest of the day.
                 if (isNotedTask) {
                     // Snooze and Delete act on Quick Search reminders; a Noted task is changed in Noted.
-                    if (canDismiss || isOverdue) {
+                    if (canDismissUntilDue || isOverdue) {
                         AppDropdownMenuDivider()
                         DismissForNowMenuItem {
                             showMenu = false
@@ -421,7 +419,7 @@ internal fun UpcomingReminderRow(
                     }
                 } else {
                     AppDropdownMenuDivider()
-                    if (!canDismiss) {
+                    if (!canDismissUntilDue) {
                         AppDropdownMenuItem(
                             text = stringResource(R.string.reminder_notification_action_snooze),
                             icon = MaterialSymbols.Snooze,
@@ -431,7 +429,7 @@ internal fun UpcomingReminderRow(
                             },
                         )
                     }
-                    if (canDismiss || isOverdue) {
+                    if (canDismissUntilDue || isOverdue) {
                         DismissForNowMenuItem {
                             showMenu = false
                             onDismiss()
@@ -455,6 +453,19 @@ internal fun UpcomingReminderRow(
         }
         if (isPendingDone) {
             GlanceUndoDonePill(onUndo = onUndoDone)
+        } else if (canDismissUntilDue) {
+            AppIconButton(
+                onClick = onDismiss,
+                modifier = Modifier.size(UpcomingReminderDismissSize),
+                tooltip = stringResource(R.string.reminders_home_card_dismiss_for_now),
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.Close,
+                    contentDescription = stringResource(R.string.reminders_home_card_dismiss_for_now),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(DesignTokens.IconSizeSmall),
+                )
+            }
         } else {
             AppIconButton(
                 onClick = onDone,
@@ -481,7 +492,7 @@ private fun DismissForNowMenuItem(onClick: () -> Unit) {
     )
 }
 
-/** A Noted task as a reminder row: tapping opens it in Noted, and the check completes it there. */
+/** A Noted task as a reminder row: tapping opens it in Noted, and Done completes it there. */
 internal fun notedTaskGlanceItem(task: NotedGlanceTask, glance: UpcomingRemindersGlance): AtAGlanceItem =
     AtAGlanceItem(key = task.key) {
         val context = LocalContext.current

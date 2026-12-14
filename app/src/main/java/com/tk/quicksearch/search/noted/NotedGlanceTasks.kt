@@ -70,17 +70,14 @@ internal object NotedGlanceTasks {
 
     /**
      * Dismisses [task] from At a Glance as [ReminderRepository.dismissFromHome] does a reminder:
-     * tomorrow's task dismissed the evening before comes back the next morning (or when due, if
-     * earlier), one dismissed more than 30 minutes before it's due comes back when due, an overdue one
-     * is hidden for the rest of the day, and one due within 30 minutes is completed in Noted.
+     * one that isn't due yet, tomorrow's included, comes back when due, an overdue one is hidden for
+     * the rest of the day, and an undated one past its notification time is completed in Noted.
      * Blocking; call off the main thread.
      */
     fun dismiss(context: Context, task: NotedGlanceTask, nowMillis: Long = System.currentTimeMillis()) {
         val reminder = task.reminder
         val until =
             when {
-                GlanceTiming.isEvening(nowMillis) && ReminderRepository.isTomorrowEveningItem(reminder, nowMillis) ->
-                    minOf(GlanceTiming.morningStartMillis(reminder.date), reminder.dueMillis)
                 ReminderRepository.canDismissUntilDue(reminder, nowMillis) -> reminder.dueMillis
                 reminder.isOverdue(nowMillis) -> GlanceTiming.startOfDayMillis(GlanceTiming.localDate(nowMillis).plusDays(1))
                 else -> null
