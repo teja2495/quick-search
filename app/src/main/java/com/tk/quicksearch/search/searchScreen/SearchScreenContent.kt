@@ -371,7 +371,7 @@ internal fun SearchScreenContent(
         query = state.query,
         raw = rememberQuickActionInputs(state.query, isToolAliasMode, keyboardSwitchText, shouldShowPhoneCallAction),
         // Back from the number pad the pills return with the keyboard, in one move, instead of popping in after it.
-        showImmediately = showInlineNumberPad && numberPad?.isAwaitingKeyboard == true,
+        showImmediately = showInlineNumberPad && numberPad.isAwaitingKeyboard,
     )
     val predictedState = rememberPredictedSearchTargetState(
         state = state,
@@ -485,7 +485,7 @@ internal fun SearchScreenContent(
         barSharesCard = bottomArea.barSharesCard,
         // The overlay's card undocks as the keyboard rises over the pad, in one move, not once it has settled.
         isNumberPadVisible = showInlineNumberPad &&
-            !(layout.isOverlay && isImeTargetVisible && numberPad?.isAwaitingKeyboard == true),
+            !(layout.isOverlay && isImeTargetVisible && numberPad.isAwaitingKeyboard),
     )
     val useInsetEngineStrip = searchBarGeometry.useInsetEngineStrip
     val searchFieldModifier = searchBarGeometry.searchFieldModifier
