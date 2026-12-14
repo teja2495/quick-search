@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">सभी प्रकारों के सबसे उपयुक्त परिणामों को एक ही सूची में दिखाएं।</string>
     <string name="top_result_indicator_toggle_desc">कीबोर्ड से खोले जा सकने वाले शीर्ष परिणाम को हाइलाइट करें।</string>
     <string name="top_result_indicator_toggle_title">टॉप परिणाम संकेतक</string>
+    <string name="auto_open_top_result_toggle_title">शीर्ष परिणाम अपने आप खोलें</string>
+    <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर Quick Search शीर्ष परिणाम अपने आप खोलता है</string>
+    <string name="auto_open_top_result_voice_only">सिर्फ़ वॉइस सर्च इस्तेमाल करते समय</string>
     <string name="open_top_result_using_keyboard_toggle_title">एंटर से शीर्ष परिणाम खुले</string>
     <string name="open_top_result_using_keyboard_toggle_desc">कीबोर्ड की Enter/Done कुंजी शीर्ष परिणाम खोलेगी</string>
     <string name="include_non_launchable_apps_toggle_title">लॉन्च न होने वाले ऐप्स</string>

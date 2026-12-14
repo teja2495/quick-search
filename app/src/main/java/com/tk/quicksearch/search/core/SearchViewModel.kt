@@ -553,6 +553,14 @@ class SearchViewModel(
     fun refreshCalendarEvents() {
         viewModelScope.launch(Dispatchers.IO) { loadPinnedAndExcludedCalendarEvents() }
     }
+    internal val autoOpenQueryTracker = AutoOpenQueryTracker()
+
+    /** Text heard by voice search, as the user speaks and once more when they finish. */
+    fun onVoiceQueryChange(newQuery: String) {
+        autoOpenQueryTracker.onSpoken(newQuery)
+        onQueryChange(newQuery)
+    }
+
     fun onQueryChange(newQuery: String) {
         inMemoryRetainedQuery = newQuery
         queryCoordinator.onQueryChange(newQuery)

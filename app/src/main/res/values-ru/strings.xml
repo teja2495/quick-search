@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">Показывать наиболее подходящие результаты всех типов в едином списке.</string>
     <string name="top_result_indicator_toggle_desc">Выделять главный результат, который можно открыть сразу с клавиатуры.</string>
     <string name="top_result_indicator_toggle_title">Индикатор лучшего результата</string>
+    <string name="auto_open_top_result_toggle_title">Автоматически открывать лучший результат</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search автоматически открывает лучший результат, когда вы заканчиваете печатать</string>
+    <string name="auto_open_top_result_voice_only">Только при голосовом поиске</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter открывает лучший результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавиша Enter/Готово откроет лучший результат</string>
     <string name="include_non_launchable_apps_toggle_title">Не запускаемые приложения</string>

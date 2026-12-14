@@ -185,7 +185,7 @@ class OverlayActivity : FragmentActivity() {
     }
 
     private fun initializeVoiceSearchHandler() {
-        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onQueryChange)
+        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onVoiceQueryChange)
     }
 
     private fun renderOverlayContent() {

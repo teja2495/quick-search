@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.shared
 
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -14,6 +15,8 @@ internal fun BooleanSettingTile(
     icon: ImageVector,
     index: Int,
     count: Int,
+    /** Shows below the row while the setting is on, for a sub-option. */
+    expandedContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     SegmentedToggleTile(
         title = stringResource(setting.titleRes),
@@ -23,5 +26,6 @@ internal fun BooleanSettingTile(
         icon = icon,
         index = index,
         count = count,
+        expandedContent = expandedContent,
     )
 }

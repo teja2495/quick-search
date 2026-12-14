@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">Afficher les résultats les plus pertinents de tous les types dans une seule liste.</string>
     <string name="top_result_indicator_toggle_desc">Mettre en surbrillance le premier résultat qui peut être ouvert avec le clavier.</string>
     <string name="top_result_indicator_toggle_title">Indicateur du premier résultat</string>
+    <string name="auto_open_top_result_toggle_title">Ouvrir automatiquement le premier résultat</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search ouvre automatiquement le premier résultat une fois la saisie terminée</string>
+    <string name="auto_open_top_result_voice_only">Uniquement avec la recherche vocale</string>
     <string name="open_top_result_using_keyboard_toggle_title">Entrée ouvre le premier résultat</string>
     <string name="open_top_result_using_keyboard_toggle_desc">La touche Entrée/Terminé ouvrira le premier résultat</string>
     <string name="include_non_launchable_apps_toggle_title">Applications non lançables</string>

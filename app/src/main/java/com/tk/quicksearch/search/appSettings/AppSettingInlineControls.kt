@@ -106,6 +106,8 @@ data class AppSettingInlineControls(
     val onFullAppNamesChange: (Boolean) -> Unit = {},
     val homeSectionTitles: Boolean = true,
     val onHomeSectionTitlesChange: (Boolean) -> Unit = {},
+    val autoOpenVoiceOnly: Boolean = false,
+    val onAutoOpenVoiceOnlyChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -384,6 +386,18 @@ internal fun HomeSectionTitlesInlineCheckbox() {
         label = stringResource(R.string.settings_show_section_titles),
         checked = controls.homeSectionTitles,
         onCheckedChange = controls.onHomeSectionTitlesChange,
+        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Only when using voice search, nested under the Automatically Open Top Result row while it's on. */
+@Composable
+internal fun AutoOpenVoiceOnlyInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    SettingsNestedCheckbox(
+        label = stringResource(R.string.auto_open_top_result_voice_only),
+        checked = controls.autoOpenVoiceOnly,
+        onCheckedChange = controls.onAutoOpenVoiceOnlyChange,
         modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
     )
 }

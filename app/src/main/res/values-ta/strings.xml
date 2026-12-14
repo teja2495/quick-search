@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">ஒரே பட்டியலில் அனைத்து வகைகளிலும் பொருந்திய சிறந்த முடிவுகளைக் காட்டு</string>
     <string name="top_result_indicator_toggle_desc">விசைப்பலகை மூலம் திறக்கக்கூடிய மேல் முடிவை முன்னிலைப்படுத்தவும்.</string>
     <string name="top_result_indicator_toggle_title">சிறந்த முடிவு காட்டி</string>
+    <string name="auto_open_top_result_toggle_title">சிறந்த முடிவைத் தானாகத் திற</string>
+    <string name="auto_open_top_result_toggle_desc">தட்டச்சு செய்து முடித்ததும் Quick Search சிறந்த முடிவைத் தானாகத் திறக்கும்</string>
+    <string name="auto_open_top_result_voice_only">குரல் தேடலைப் பயன்படுத்தும்போது மட்டும்</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter மூலம் முதல் முடிவைத் திற</string>
     <string name="open_top_result_using_keyboard_toggle_desc">விசைப்பலகை என்டர்/முடிந்த விசை மேல் முடிவைத் திறக்கும்</string>
     <string name="include_non_launchable_apps_toggle_title">துவக்க முடியாத பயன்பாடுகள்</string>

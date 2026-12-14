@@ -344,6 +344,9 @@
     <string name="top_matches_toggle_desc">Toon de beste resultaten van alle typen in één lijst</string>
     <string name="top_result_indicator_toggle_desc">Markeer het beste resultaat dat met het toetsenbord kan worden geopend.</string>
     <string name="top_result_indicator_toggle_title">Indicator voor beste resultaat</string>
+    <string name="auto_open_top_result_toggle_title">Beste resultaat automatisch openen</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search opent automatisch het beste resultaat zodra je klaar bent met typen</string>
+    <string name="auto_open_top_result_voice_only">Alleen bij zoeken met spraak</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter opent beste resultaat</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Enter/Gereed-toets opent het beste resultaat</string>
     <string name="include_non_launchable_apps_toggle_title">Niet-startbare apps</string>

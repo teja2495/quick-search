@@ -129,6 +129,12 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.COMPACT_PINNED_CONTACT_LABELS.setting, enabled),
             )
         },
+        autoOpenVoiceOnly = uiState.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting),
+        onAutoOpenVoiceOnlyChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting, enabled),
+            )
+        },
         aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
         onAliasTriggerAfterSpaceChange = { enabled ->
             viewModel.applySettingsCommand(

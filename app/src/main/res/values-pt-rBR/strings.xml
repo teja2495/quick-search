@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">Mostrar os resultados com melhor correspondência de todos os tipos em uma única lista.</string>
     <string name="top_result_indicator_toggle_desc">Destacar o principal resultado que pode ser aberto com o teclado.</string>
     <string name="top_result_indicator_toggle_title">Indicador do principal resultado</string>
+    <string name="auto_open_top_result_toggle_title">Abrir o principal resultado automaticamente</string>
+    <string name="auto_open_top_result_toggle_desc">O Quick Search abre automaticamente o principal resultado quando você termina de digitar</string>
+    <string name="auto_open_top_result_voice_only">Somente ao usar a pesquisa por voz</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter abre o principal resultado</string>
     <string name="open_top_result_using_keyboard_toggle_desc">A tecla Enter/Concluído abrirá o principal resultado</string>
     <string name="include_non_launchable_apps_toggle_title">Aplicativos não inicializáveis</string>

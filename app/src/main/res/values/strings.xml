@@ -360,6 +360,9 @@
     <string name="top_matches_toggle_desc">Show top matched results across all types in a single list</string>
     <string name="top_result_indicator_toggle_desc">Highlight the top result that can be opened with the keyboard.</string>
     <string name="top_result_indicator_toggle_title">Top Result Indicator</string>
+    <string name="auto_open_top_result_toggle_title">Automatically Open Top Result</string>
+    <string name="auto_open_top_result_toggle_desc">Quick Search automatically opens the top result after you finish typing</string>
+    <string name="auto_open_top_result_voice_only">Only when using voice search</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Opens Top Result</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Keyboard enter/done key will open top result</string>
     <string name="include_non_launchable_apps_toggle_title">Non-Launchable Apps</string>

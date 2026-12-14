@@ -127,7 +127,7 @@ fun SearchRoute(
         .let { if (isOverlayPresentation) it.forOverlayBackground() else it }
         .let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
     val context = LocalContext.current
-    val startVoiceInput = rememberVoiceInputStarter(viewModel::onQueryChange)
+    val startVoiceInput = rememberVoiceInputStarter(viewModel::onVoiceQueryChange)
 
     val nicknameUpdateVersion = uiState.nicknameUpdateVersion
     val getAppNickname: (String) -> String? =
@@ -383,6 +383,7 @@ fun SearchRoute(
             LocalAppLockCredentialAuthenticator provides requestDeviceCredentialAuthentication,
             LocalOpenAppSettingDestination provides onOpenAppSettingDestination,
             LocalAppSettingInlineControls provides inlineControls,
+            com.tk.quicksearch.search.core.LocalAutoOpenQueryTracker provides viewModel.autoOpenQueryTracker,
             LocalPopupOverlayContent provides popupUndoSnackbar,
             LocalShowUndoSnackbar provides undoActions.showUndoSnackbarWithIcon,
             LocalUndoSnackbarAnchor provides undoActions.snackbarAnchor,

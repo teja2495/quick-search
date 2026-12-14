@@ -70,6 +70,27 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("keyboard", "mic", "voice", "button", "pill"),
         ),
     ),
+    AUTO_OPEN_TOP_RESULT(
+        BooleanSetting(
+            preferenceKey = "auto_open_top_result",
+            defaultValue = false,
+            searchId = "app_toggle_auto_open_top_result",
+            titleRes = R.string.auto_open_top_result_toggle_title,
+            descriptionRes = R.string.auto_open_top_result_toggle_desc,
+            keywords = listOf("auto", "launch", "typing", "voice", "first result"),
+        ),
+    ),
+    /** Only applies, and only shows, while [AUTO_OPEN_TOP_RESULT] is on. */
+    AUTO_OPEN_TOP_RESULT_VOICE_ONLY(
+        BooleanSetting(
+            preferenceKey = "auto_open_top_result_voice_only",
+            defaultValue = false,
+            searchId = "app_toggle_auto_open_top_result_voice_only",
+            titleRes = R.string.auto_open_top_result_voice_only,
+            // Names the setting it belongs to when it shows on its own in search.
+            descriptionRes = R.string.auto_open_top_result_toggle_title,
+        ),
+    ),
     COMPACT_PINNED_CONTACTS(
         BooleanSetting(
             preferenceKey = "compact_pinned_contacts",

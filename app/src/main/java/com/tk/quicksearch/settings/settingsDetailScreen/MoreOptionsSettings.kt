@@ -34,6 +34,7 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.BooleanSettingTile
 import com.tk.quicksearch.settings.shared.SettingsCommand
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -223,6 +224,13 @@ fun MoreOptionsSettings(
                         cardPreferences.setAppearanceCardExpanded(CARD_MORE_OPTIONS_SEARCH, expanded)
                     },
                     items = searchToggleItems,
+                    // Below Top Result Indicator, or below Enter Opens Top Result while that one is hidden.
+                    autoOpenTopResultIndex =
+                        searchToggleItems.indexOfLast {
+                            it.key == AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD ||
+                                it.key == AppSettingsToggleKey.TOP_RESULT_INDICATOR
+                        } + 1,
+                    booleanSettings = booleanSettings,
                     isDefaultLauncher = isDefaultLauncher,
                     isToggleEnabled = isMoreOptionEnabled,
                     onApplySettingsCommand = onApplySettingsCommand,
@@ -252,17 +260,40 @@ private fun MoreOptionsToggleGroup(
     appLockToggle: AppLockOutsideQuickSearchToggleState,
     trailingBooleanSettings: List<Pair<BooleanSetting, ImageVector>> = emptyList(),
     booleanSettings: Map<String, Boolean> = emptyMap(),
+    /** Where among [items] the Automatically Open Top Result tile goes; null leaves it out. */
+    autoOpenTopResultIndex: Int? = null,
     title: String? = null,
     icon: ImageVector? = null,
     description: String? = null,
     expanded: Boolean = true,
     onExpandedChange: (Boolean) -> Unit = {},
 ) {
+    val extraTileCount = trailingBooleanSettings.size + if (autoOpenTopResultIndex != null) 1 else 0
     val tiles: @Composable () -> Unit = {
         val firstIndex = if (title != null) 1 else 0
-        val count = items.size + trailingBooleanSettings.size + firstIndex
+        val count = items.size + extraTileCount + firstIndex
         items.forEachIndexed { itemIndex, item ->
-            val index = itemIndex + firstIndex
+            if (itemIndex == autoOpenTopResultIndex) {
+                BooleanSettingTile(
+                    setting = BooleanSettings.AUTO_OPEN_TOP_RESULT.setting,
+                    values = booleanSettings,
+                    onCommand = onApplySettingsCommand,
+                    icon = MaterialSymbols.OpenInNew,
+                    index = itemIndex + firstIndex,
+                    count = count,
+                    expandedContent = {
+                        val voiceOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting
+                        SettingsNestedCheckbox(
+                            label = stringResource(voiceOnly.titleRes),
+                            checked = voiceOnly.valueIn(booleanSettings),
+                            onCheckedChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(voiceOnly, it)) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    },
+                )
+            }
+            val isAfterAutoOpen = autoOpenTopResultIndex != null && itemIndex >= autoOpenTopResultIndex
+            val index = itemIndex + firstIndex + if (isAfterAutoOpen) 1 else 0
             val isItemEnabled = if (item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY) !isDefaultLauncher else true
             val itemSubtitle = when {
                 item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY && isDefaultLauncher ->
@@ -330,7 +361,7 @@ private fun MoreOptionsToggleGroup(
             description = description,
             expanded = expanded,
             onExpandedChange = onExpandedChange,
-            tileCount = items.size + trailingBooleanSettings.size + 1,
+            tileCount = items.size + extraTileCount + 1,
             modifier = Modifier.fillMaxWidth(),
             firstTileContent = null,
         ) {

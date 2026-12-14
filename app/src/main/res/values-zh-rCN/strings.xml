@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">在单个列表中显示所有类型中最匹配的结果。</string>
     <string name="top_result_indicator_toggle_desc">高亮显示可通过键盘直接打开的最佳结果。</string>
     <string name="top_result_indicator_toggle_title">最佳结果指示器</string>
+    <string name="auto_open_top_result_toggle_title">自动打开最佳结果</string>
+    <string name="auto_open_top_result_toggle_desc">输入完成后，Quick Search 会自动打开最佳结果</string>
+    <string name="auto_open_top_result_voice_only">仅在使用语音搜索时</string>
     <string name="open_top_result_using_keyboard_toggle_title">回车键打开最佳结果</string>
     <string name="open_top_result_using_keyboard_toggle_desc">键盘回车/完成键将打开最佳结果</string>
     <string name="include_non_launchable_apps_toggle_title">不可启动的应用</string>

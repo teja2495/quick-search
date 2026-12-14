@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">ایک ہی فہرست میں تمام اقسام میں سرفہرست مماثل نتائج دکھائیں</string>
     <string name="top_result_indicator_toggle_desc">سب سے اوپر والے نتیجے کو نمایاں کریں جسے کی بورڈ سے کھولا جا سکے۔</string>
     <string name="top_result_indicator_toggle_title">ٹاپ رزلٹ انڈیکیٹر</string>
+    <string name="auto_open_top_result_toggle_title">پہلا نتیجہ خودکار طور پر کھولیں</string>
+    <string name="auto_open_top_result_toggle_desc">ٹائپنگ ختم ہونے پر Quick Search پہلا نتیجہ خودکار طور پر کھولتا ہے</string>
+    <string name="auto_open_top_result_voice_only">صرف آواز سے تلاش کرتے وقت</string>
     <string name="open_top_result_using_keyboard_toggle_title">اینٹر سے پہلا نتیجہ کھلے</string>
     <string name="open_top_result_using_keyboard_toggle_desc">کی بورڈ کی اینٹر/ڈن کلید سب سے اوپر والا نتیجہ کھولے گی</string>
     <string name="include_non_launchable_apps_toggle_title">نان لانچ ایبل ایپس</string>

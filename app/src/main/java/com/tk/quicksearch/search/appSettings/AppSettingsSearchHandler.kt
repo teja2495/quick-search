@@ -176,6 +176,8 @@ class AppSettingsSearchHandler(
                     repository.isDefaultAssistant()
                 AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON ->
                     !userPreferences.isBottomSearchBarEnabled()
+                AppSettingVisibilityRule.AUTO_OPEN_VOICE_ONLY ->
+                    userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
                 AppSettingVisibilityRule.HOME_SECTION_TITLES ->
                     FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled && !userPreferences.isCardLayoutEnabled()
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
@@ -212,6 +214,7 @@ class AppSettingsSearchHandler(
         val PAGE_TRIGGERS = AppSettingsTarget.Page(SettingsDetailType.TRIGGERS)
         val PAGE_GEMINI_API_CONFIG = AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG)
         val OPEN_KEYBOARD_BUTTON_ID = BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId
+        val AUTO_OPEN_VOICE_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting.searchId
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
@@ -246,6 +249,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.AMOLED_THEME
                 setting.toggleKey == AppSettingsToggleKey.ASSISTANT_LAUNCH_VOICE_MODE ->
                     AppSettingVisibilityRule.ASSISTANT_VOICE_MODE
+                setting.id == AUTO_OPEN_VOICE_ONLY_ID ->
+                    AppSettingVisibilityRule.AUTO_OPEN_VOICE_ONLY
                 setting.id == HOME_SECTION_TITLES_ID ->
                     AppSettingVisibilityRule.HOME_SECTION_TITLES
                 setting.id == OPEN_KEYBOARD_BUTTON_ID ->

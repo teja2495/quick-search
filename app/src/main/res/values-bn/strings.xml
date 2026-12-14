@@ -345,6 +345,9 @@
     <string name="top_matches_toggle_desc">একটি একক তালিকায় সমস্ত প্রকার জুড়ে শীর্ষ মিলে যাওয়া ফলাফলগুলি দেখান।</string>
     <string name="top_result_indicator_toggle_desc">কীবোর্ড দিয়ে খোলা যেতে পারে এমন শীর্ষ ফলাফল হাইলাইট করুন।</string>
     <string name="top_result_indicator_toggle_title">শীর্ষ ফলাফল সূচক</string>
+    <string name="auto_open_top_result_toggle_title">স্বয়ংক্রিয়ভাবে শীর্ষ ফলাফল খুলুন</string>
+    <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে Quick Search স্বয়ংক্রিয়ভাবে শীর্ষ ফলাফল খোলে</string>
+    <string name="auto_open_top_result_voice_only">শুধু ভয়েস অনুসন্ধান ব্যবহার করার সময়</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter-এ শীর্ষ ফলাফল খুলবে</string>
     <string name="open_top_result_using_keyboard_toggle_desc">কীবোর্ডের Enter/Done কী চাপলে শীর্ষ ফলাফল খুলবে</string>
     <string name="include_non_launchable_apps_toggle_title">অ-লঞ্চযোগ্য অ্যাপ</string>

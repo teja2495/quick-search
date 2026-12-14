@@ -373,7 +373,7 @@ open class MainActivity : FragmentActivity() {
     }
 
     private fun initializeVoiceSearchHandler() {
-        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onQueryChange)
+        voiceSearchHandler = VoiceSearchHandler(this, searchViewModel::onVoiceQueryChange)
     }
 
     private fun setupContent() {

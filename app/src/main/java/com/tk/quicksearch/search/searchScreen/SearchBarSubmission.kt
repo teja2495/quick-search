@@ -137,56 +137,16 @@ internal fun submitSearchBarAction(
                         }
                     }
 
-                    val firstAppShortcut = renderingState.appShortcutResults.firstOrNull()
-                    if (firstAppShortcut != null) {
-                        appShortcutsParams.onShortcutClick(firstAppShortcut)
-                        return false
-                    }
-
-                    val firstContact = renderingState.contactResults.firstOrNull()
-                    if (firstContact != null) {
-                        if (firstContact.hasContactMethods) {
-                            contactsParams.onShowContactMethods(firstContact)
-                        } else {
-                            contactsParams.onContactClick(firstContact)
-                        }
-                        return false
-                    }
-
-                    val firstFile = renderingState.fileResults.firstOrNull()
-                    if (firstFile != null) {
-                        filesParams.onFileClick(firstFile)
-                        return false
-                    }
-
-                    val firstSetting = renderingState.settingResults.firstOrNull()
-                    if (firstSetting != null) {
-                        settingsParams.onSettingClick(firstSetting)
-                        return false
-                    }
-
-                    val firstCalendarEvent = renderingState.calendarEvents.firstOrNull()
-                    if (firstCalendarEvent != null) {
-                        calendarParams.onEventClick(firstCalendarEvent)
-                        return false
-                    }
-
-                    val firstNote = renderingState.noteResults.firstOrNull()
-                    if (firstNote != null) {
-                        notesParams.onNoteClick(firstNote)
-                        return false
-                    }
-
-                    val firstAppSetting = renderingState.appSettingResults.firstOrNull()
-                    if (firstAppSetting != null) {
-                        if (firstAppSetting.isToggleAction) {
-                            val currentValue = settingsParams.isAppSettingToggleChecked(firstAppSetting)
-                            settingsParams.onAppSettingToggle(firstAppSetting, !currentValue)
-                            return true // keep keyboard open for toggles
-                        } else {
-                            settingsParams.onAppSettingClick(firstAppSetting)
-                            return false
-                        }
+                    openFirstSectionResult(
+                        renderingState = renderingState,
+                        appShortcutsParams = appShortcutsParams,
+                        contactsParams = contactsParams,
+                        filesParams = filesParams,
+                        settingsParams = settingsParams,
+                        calendarParams = calendarParams,
+                        notesParams = notesParams,
+                    )?.let { keepKeyboardOpen ->
+                        return keepKeyboardOpen
                     }
 
                     // Check if a shortcut is detected
@@ -218,4 +178,74 @@ internal fun submitSearchBarAction(
                         }
                     }
                     return false
+}
+
+/**
+ * Opens the first result below the app grid, in the order Enter checks the sections. Returns whether
+ * to keep the keyboard open, or null when there was nothing to open.
+ */
+internal fun openFirstSectionResult(
+    renderingState: SectionRenderingState,
+    appShortcutsParams: AppShortcutsSectionParams,
+    contactsParams: ContactsSectionParams,
+    filesParams: FilesSectionParams,
+    settingsParams: SettingsSectionParams,
+    calendarParams: CalendarSectionParams,
+    notesParams: NotesSectionParams,
+    allowSettingToggles: Boolean = true,
+): Boolean? {
+    val firstAppShortcut = renderingState.appShortcutResults.firstOrNull()
+    if (firstAppShortcut != null) {
+        appShortcutsParams.onShortcutClick(firstAppShortcut)
+        return false
+    }
+
+    val firstContact = renderingState.contactResults.firstOrNull()
+    if (firstContact != null) {
+        if (firstContact.hasContactMethods) {
+            contactsParams.onShowContactMethods(firstContact)
+        } else {
+            contactsParams.onContactClick(firstContact)
+        }
+        return false
+    }
+
+    val firstFile = renderingState.fileResults.firstOrNull()
+    if (firstFile != null) {
+        filesParams.onFileClick(firstFile)
+        return false
+    }
+
+    val firstSetting = renderingState.settingResults.firstOrNull()
+    if (firstSetting != null) {
+        settingsParams.onSettingClick(firstSetting)
+        return false
+    }
+
+    val firstCalendarEvent = renderingState.calendarEvents.firstOrNull()
+    if (firstCalendarEvent != null) {
+        calendarParams.onEventClick(firstCalendarEvent)
+        return false
+    }
+
+    val firstNote = renderingState.noteResults.firstOrNull()
+    if (firstNote != null) {
+        notesParams.onNoteClick(firstNote)
+        return false
+    }
+
+    val firstAppSetting = renderingState.appSettingResults.firstOrNull()
+    if (firstAppSetting != null) {
+        if (firstAppSetting.isToggleAction) {
+            if (!allowSettingToggles) return null
+            val currentValue = settingsParams.isAppSettingToggleChecked(firstAppSetting)
+            settingsParams.onAppSettingToggle(firstAppSetting, !currentValue)
+            return true // keep keyboard open for toggles
+        } else {
+            settingsParams.onAppSettingClick(firstAppSetting)
+            return false
+        }
+    }
+
+    return null
 }
