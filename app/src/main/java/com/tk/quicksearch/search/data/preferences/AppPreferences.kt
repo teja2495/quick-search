@@ -186,7 +186,6 @@ class AppPreferences(
         launchCountKey: String,
         launchedAtMillis: Long = System.currentTimeMillis(),
     ) {
-        migrateLaunchHistoryIfNeeded(launchedAtMillis)
         val existing = AppLaunchHistory.decode(launchHistoryPrefs.getString(launchCountKey, null))
         val updated = AppLaunchHistory.record(existing, launchedAtMillis)
         launchHistoryPrefs.edit().putString(launchCountKey, AppLaunchHistory.encode(updated)).apply()
@@ -195,41 +194,70 @@ class AppPreferences(
     /** Launch stats per launch count key for apps opened from Quick Search. */
     @Synchronized
     fun getAppLaunchStats(nowMillis: Long = System.currentTimeMillis()): Map<String, AppLaunchStats> {
-        migrateLaunchHistoryIfNeeded(nowMillis)
-        return launchHistoryPrefs.all.mapNotNull { (key, value) ->
-            if (key == KEY_LAUNCH_HISTORY_MIGRATED) return@mapNotNull null
-            AppLaunchHistory.stats(AppLaunchHistory.decode(value as? String), nowMillis)?.let { key to it }
+        return readLaunchHistory().mapNotNull { (key, times) ->
+            AppLaunchHistory.stats(times, nowMillis)?.let { key to it }
         }.toMap()
     }
 
     /**
-     * Seeds the history once from the data kept before it existed: the real launch times of
-     * other-profile apps, and the order of the recently launched list. That list has no times, so
-     * its apps get placeholder times just before the counting window: they keep their Recents
-     * order without counting toward Most Used.
+     * Seeds the history once from the data that ranked apps before it existed, keeping any launches
+     * already recorded. [readSystemUsage] gives usage per package, or nothing without Usage Access;
+     * it can be slow, so call this off the main thread.
      */
-    private fun migrateLaunchHistoryIfNeeded(nowMillis: Long) {
-        if (launchHistoryPrefs.getBoolean(KEY_LAUNCH_HISTORY_MIGRATED, false)) return
-        val seeded = LinkedHashMap<String, Long>()
-        profileLaunchTimesPrefs.all.forEach { (key, value) -> (value as? Long)?.let { seeded[key] = it } }
-        val placeholderStart = nowMillis - AppLaunchHistory.WINDOW_MS - PLACEHOLDER_LAUNCH_SPACING_MS
-        PreferenceUtils
-            .getStringListPref(sessionPrefs, BasePreferences.KEY_RECENT_APP_LAUNCHES)
-            .forEachIndexed { index, key ->
-                if (key !in seeded) seeded[key] = placeholderStart - index * PLACEHOLDER_LAUNCH_SPACING_MS
-            }
-        launchHistoryPrefs.edit().apply {
-            seeded.forEach { (key, time) -> putString(key, AppLaunchHistory.encode(listOf(time))) }
-            putBoolean(KEY_LAUNCH_HISTORY_MIGRATED, true)
-        }.apply()
+    internal fun seedLaunchHistoryIfNeeded(
+        nowMillis: Long = System.currentTimeMillis(),
+        readSystemUsage: () -> Map<String, PriorAppUsage>,
+    ) {
+        if (launchHistoryPrefs.getBoolean(KEY_LAUNCH_HISTORY_SEEDED, false)) return
+        // Read outside the lock so a launch on the main thread never waits for it.
+        val systemUsage = readSystemUsage()
+        synchronized(this) {
+            if (launchHistoryPrefs.getBoolean(KEY_LAUNCH_HISTORY_SEEDED, false)) return
+            val existing = readLaunchHistory()
+            val launchCounts = getAllAppLaunchCounts()
+            val prior =
+                if (systemUsage.isEmpty()) {
+                    // Placed before launches already recorded, which are more recent than this data.
+                    val windowStart = nowMillis - AppLaunchHistory.WINDOW_MS
+                    AppLaunchHistorySeed.fromLocalData(
+                        recentKeys =
+                            PreferenceUtils.getStringListPref(sessionPrefs, BasePreferences.KEY_RECENT_APP_LAUNCHES),
+                        launchCounts = launchCounts,
+                        anchorMs = existing.values.flatten().filter { it > windowStart }.minOrNull() ?: nowMillis,
+                    )
+                } else {
+                    // System usage has no apps from other profiles, and may lack launch counts.
+                    val otherProfileUsage =
+                        profileLaunchTimesPrefs.all.mapNotNull { (key, value) ->
+                            (value as? Long)?.let { key to PriorAppUsage(it, 0) }
+                        }
+                    (systemUsage + otherProfileUsage).mapValues { (key, usage) ->
+                        if (usage.launchCount > 0) usage else usage.copy(launchCount = launchCounts[key] ?: 0)
+                    }
+                }
+            launchHistoryPrefs.edit().apply {
+                AppLaunchHistorySeed.merge(existing, prior, nowMillis).forEach { (key, times) ->
+                    putString(key, AppLaunchHistory.encode(times))
+                }
+                putBoolean(KEY_LAUNCH_HISTORY_SEEDED, true)
+            }.apply()
+        }
     }
+
+    /** Launch times per launch count key. Skips the migration flags, which aren't strings. */
+    private fun readLaunchHistory(): Map<String, List<Long>> =
+        launchHistoryPrefs.all.mapNotNull { (key, value) ->
+            (value as? String)?.let { key to AppLaunchHistory.decode(it) }
+        }.toMap()
 
     companion object {
         private const val LAUNCH_COUNTS_PREFS_NAME = "app_launch_counts"
         const val PROFILE_LAUNCH_TIMES_PREFS_NAME = "profile_app_launch_times"
         const val LAUNCH_HISTORY_PREFS_NAME = "app_launch_history"
-        private const val KEY_LAUNCH_HISTORY_MIGRATED = "__migrated_v1"
-        private const val PLACEHOLDER_LAUNCH_SPACING_MS = 60_000L
+
+        // 5.4 on F-Droid wrote "__migrated_v1" after carrying over only the Recents order, so those
+        // users are seeded again under this key.
+        private const val KEY_LAUNCH_HISTORY_SEEDED = "__migrated_v2"
         private const val SYSTEM_DEFAULT_ICON_OVERRIDE_VALUE = "__system_default__"
     }
 

@@ -5,6 +5,8 @@ import android.os.SystemClock
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.AppCatalogChange
 import com.tk.quicksearch.search.data.AppsRepository
+import com.tk.quicksearch.search.data.PriorAppUsageReader
+import com.tk.quicksearch.search.data.preferences.AppLaunchStats
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.applyCatalogRemoval
 import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
@@ -154,7 +156,7 @@ class AppSearchManager(
             onLoadingStateChanged(true, null)
         }
 
-        val launchStats = userPreferences.getAppLaunchStats()
+        val launchStats = loadLaunchStats()
         val launchCountsLoadedAtElapsedMs = SystemClock.elapsedRealtime()
         runCatching {
             repository.loadLaunchableApps(
@@ -278,12 +280,19 @@ class AppSearchManager(
         }
     }
 
+    /** Seeds the launch history on the first load after an update, before anything ranks by it. */
+    private suspend fun loadLaunchStats(): Map<String, AppLaunchStats> =
+        withContext(Dispatchers.IO) {
+            userPreferences.seedLaunchHistoryIfNeeded { PriorAppUsageReader.read(context) }
+            userPreferences.getAppLaunchStats()
+        }
+
     suspend fun prefetchUsageMetadata(): List<AppInfo>? {
         val current = cachedApps
         if (current.isEmpty()) return null
         return repository.refreshUsageMetadata(
             apps = current,
-            launchStats = userPreferences.getAppLaunchStats(),
+            launchStats = loadLaunchStats(),
         )
     }
 

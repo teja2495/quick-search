@@ -179,6 +179,9 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun getAppLaunchStats(): Map<String, AppLaunchStats> = appPreferences.getAppLaunchStats()
 
+    internal fun seedLaunchHistoryIfNeeded(readSystemUsage: () -> Map<String, PriorAppUsage>) =
+        appPreferences.seedLaunchHistoryIfNeeded(readSystemUsage = readSystemUsage)
+
     // ============================================================================
     // Contact Preferences
     // ============================================================================
