@@ -28,7 +28,7 @@ object FeedbackUtils {
         val androidVersion = Build.VERSION.RELEASE
         val deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}"
         val emailBody = buildFeedbackBody(feedbackText, androidVersion, deviceModel, getInstallSource(context))
-        val subject = "Quick Search Feedback - v$versionName"
+        val subject = "Quick Search Feedback - v$versionName (${BuildConfig.VERSION_CODE})"
 
         val intent =
             Intent(Intent.ACTION_SENDTO).apply {
@@ -50,7 +50,7 @@ object FeedbackUtils {
         val androidVersion = Build.VERSION.RELEASE
         val deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}"
         val emailBody = buildFeedbackBody(null, androidVersion, deviceModel, getInstallSource(context))
-        val subject = "Quick Search Logs - v$versionName"
+        val subject = "Quick Search Logs - v$versionName (${BuildConfig.VERSION_CODE})"
 
         val crashLogFile = CrashLogManager.getOrCreateLogFile(context)
         val crashLogUri = FileProvider.getUriForFile(
