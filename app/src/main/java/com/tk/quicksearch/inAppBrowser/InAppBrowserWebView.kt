@@ -36,6 +36,7 @@ internal fun createBrowserWebView(
     desktopMode: Boolean,
     onProgress: (Int) -> Unit,
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
+    onPageVisible: () -> Unit,
     onLocalNetworkBlocked: (url: String) -> Unit,
 ): WebView =
     WebView(context).apply {
@@ -107,11 +108,20 @@ internal fun createBrowserWebView(
                     onPageChanged(url, view.canGoBack())
                 }
 
+                // The new page is about to draw, so whatever covers the blank WebView can go.
+                override fun onPageCommitVisible(
+                    view: WebView,
+                    url: String,
+                ) {
+                    onPageVisible()
+                }
+
                 override fun onReceivedError(
                     view: WebView,
                     request: WebResourceRequest,
                     error: WebResourceError,
                 ) {
+                    if (request.isForMainFrame) onPageVisible()
                     // A submitted form can't be replayed as a link, so leave its error on screen.
                     if (request.isForMainFrame &&
                         request.method.equals("GET", ignoreCase = true) &&
@@ -136,6 +146,7 @@ internal fun createBrowserWebView(
                     newProgress: Int,
                 ) {
                     onProgress(newProgress)
+                    if (newProgress >= 100) onPageVisible()
                 }
             }
         // The drawer can't save files; let a browser handle downloads.

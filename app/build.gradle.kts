@@ -168,6 +168,7 @@ dependencies {
     implementation(libs.libphonenumber)
     implementation(libs.reorderable)
     implementation(libs.androidx.browser)
+    implementation(libs.androidx.webkit)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.parcelize.runtime)
     ksp(libs.androidx.room.compiler)

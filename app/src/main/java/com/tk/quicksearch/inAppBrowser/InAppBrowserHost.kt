@@ -2,6 +2,7 @@ package com.tk.quicksearch.inAppBrowser
 
 import android.app.Application
 import android.net.Uri
+import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.webkit.CookieManager
 import androidx.compose.ui.draw.clip
@@ -37,6 +38,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -74,6 +76,7 @@ import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
 import com.tk.quicksearch.shared.ui.components.AppCheckboxDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppIconButton
+import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
@@ -82,11 +85,15 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Fraction of the screen height the browser drawer takes up. */
 private const val BrowserDrawerHeightFraction = 0.95f
+
+/** How long after a screen opens before WebView may start in the background. */
+private const val WarmUpDelayMs = 3_000L
 
 /**
  * Shows the In-App Browser drawer whenever [InAppBrowserRequests] opens a page on this screen.
@@ -112,6 +119,16 @@ fun InAppBrowserHost() {
         }
     }
 
+    // Start WebView in the background once the screen has settled, for people who use the drawer.
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        delay(WarmUpDelayMs)
+        Looper.myQueue().addIdleHandler {
+            InAppBrowserWarmUp.warmUpIfUsed(context)
+            false
+        }
+    }
+
     val request by InAppBrowserRequests.request.collectAsState()
     val current = request?.takeIf { it.host === host } ?: return
     key(current.id) {
@@ -129,11 +146,15 @@ private fun InAppBrowserDrawer(
 ) {
     var pageUrl by remember { mutableStateOf(url) }
     var progress by remember { mutableIntStateOf(0) }
+    // Until the first page draws, a blank WebView shows its own (dark-mode black) background.
+    var pageVisible by remember { mutableStateOf(false) }
     var canGoBack by remember { mutableStateOf(false) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var showMenu by remember { mutableStateOf(false) }
     val defaultDesktopMode = LocalContext.current.isLargeScreen()
     var desktopMode by remember { mutableStateOf(defaultDesktopMode) }
+    val openingContext = LocalContext.current
+    LaunchedEffect(Unit) { InAppBrowserWarmUp.onDrawerOpening(openingContext, url, desktopMode) }
     val isDarkTheme = LocalAppIsDarkTheme.current
     // Building a WebView (the first one in a process loads Chromium) and starting the page load
     // block the main thread, so wait until the sheet has finished sliding up.
@@ -236,6 +257,7 @@ private fun InAppBrowserDrawer(
                                     pageUrl = newUrl
                                     canGoBack = back
                                 },
+                                onPageVisible = { pageVisible = true },
                                 onLocalNetworkBlocked = { blockedUrl ->
                                     // With access already granted, reloading would fail the same way.
                                     if (LocalNetworkAccess.isMissing(appContext)) {
@@ -261,6 +283,19 @@ private fun InAppBrowserDrawer(
                             CookieManager.getInstance().flush()
                         },
                     )
+                }
+                // Covers the empty page area, and the blank WebView, until the first page draws.
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = !pageVisible,
+                    enter = fadeIn(tween(0)),
+                    exit = fadeOut(tween(AppMotion.DurationMedium)),
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxSize().background(AppColors.DialogBackground),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        AppLoadingIndicator()
+                    }
                 }
             }
 

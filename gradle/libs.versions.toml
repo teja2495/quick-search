@@ -25,6 +25,7 @@ ksp = "2.3.12"
 
 reorderable = "3.1.0"
 androidxBrowser = "1.10.0"
+androidxWebkit = "1.18.0"
 appcompat = "1.8.0"
 biometric = "1.1.0"
 desugarJdkLibs = "2.1.5"
@@ -59,6 +60,7 @@ androidx-room-testing = { group = "androidx.room", name = "room-testing", versio
 
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "androidxBrowser" }
+androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "androidxWebkit" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }

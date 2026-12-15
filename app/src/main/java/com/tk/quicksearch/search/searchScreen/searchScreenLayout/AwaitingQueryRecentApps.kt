@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -52,10 +53,16 @@ internal fun AwaitingSwapSlot(
             else -> progress.animateTo(target, SwapExit)
         }
     }
+    // The effect above only runs after this frame is drawn, so a snap would otherwise show the old
+    // state for one frame (Home's pinned grid flashing over the recents grid on clearing the query).
+    val currentSnap by rememberUpdatedState(snap)
+    val currentVisible by rememberUpdatedState(visible)
+    fun shownProgress(): Float =
+        if (currentSnap) (if (currentVisible) 1f else 0f) else progress.value
     Box(
         Modifier
             .layout { measurable, constraints ->
-                if (progress.value == 0f) {
+                if (shownProgress() == 0f) {
                     layout(0, 0) {}
                 } else {
                     val placeable = measurable.measure(constraints)
@@ -63,7 +70,7 @@ internal fun AwaitingSwapSlot(
                 }
             }
             .graphicsLayer {
-                val p = progress.value
+                val p = shownProgress()
                 alpha = p
                 translationY =
                     if (entering) (1f - AppMotion.EmphasizedEasing.transform(p)) * enterOffset.toPx() else 0f
