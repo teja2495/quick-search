@@ -7,20 +7,26 @@ import kotlinx.coroutines.withContext
 
 /**
  * Built-in `@help` alias: a question typed with `@help` as its first or last word is answered by
- * the selected AI model using the bundled feature documentation instead of the web.
+ * the selected AI model from the bundled feature documentation. When the documentation doesn't
+ * answer it and the model has its own web search, the model may search the source repository.
  */
 object QuickSearchHelp {
     private const val LOG_TAG = "QuickSearchHelp"
     private const val ALIAS = "@help"
+    private const val SOURCE_CODE_URL = "https://github.com/teja2495/quick-search"
     private const val FEATURES_ASSET_FILE_NAME = "FEATURES.md"
     private const val PROMPT =
         "You are the in-app help assistant for Quick Search, an Android launcher and search app. " +
-            "Answer the user's questions about Quick Search using only the documentation below.\n" +
+            "Answer the user's questions about Quick Search using the documentation below.\n" +
             "- The user is already inside Quick Search, asking from its search bar. Never tell them to open " +
             "or launch Quick Search; start any steps from the search screen they are on.\n" +
             "- Keep answers short and practical. When the user asks how to do something, give clear steps.\n" +
-            "- If the documentation does not cover the question, say you don't know and suggest " +
-            "using the Contact Developer button below the answer.\n" +
+            "- Always answer from the documentation first. Only if it does not answer the question and you " +
+            "have a web search tool, search Quick Search's source code at $SOURCE_CODE_URL (for example " +
+            "site:github.com/teja2495/quick-search) and answer from what you find there, saying the answer " +
+            "comes from the source code. Never search when the documentation already answers the question.\n" +
+            "- If neither the documentation nor the source code answers the question, say you don't know " +
+            "and suggest using the Contact Developer button below the answer.\n" +
             "- Do not invent features, settings, or menu names.\n" +
             "- Reply in the same language as the user's question.\n" +
             "- Use plain text with no markdown, bullets, emphasis, or special characters like *, _, `, or ~.\n\n" +

@@ -461,17 +461,24 @@ class AiSearchHandler(
                 }
 
                 val selectedModel = availableModels.find { it.id == selectedModelId }
+                val nativeSearchSupported =
+                    providerSupportsNativeSearch(activeProviderId) &&
+                        selectedModel?.supportsGrounding != false
                 val webSearch =
                     if (isHelp) {
-                        PreparedWebSearch(prompt = questionText, useNativeSearch = false)
+                        // Only the model's own search: it decides to search the source repository when
+                        // the documentation falls short. A web search provider would run before the model
+                        // reads the documentation, on every question.
+                        PreparedWebSearch(
+                            prompt = questionText,
+                            useNativeSearch = nativeSearchSupported && groundingEnabled,
+                        )
                     } else {
                         prepareWebSearch(
                             userPreferences = userPreferences,
                             searchQuery = trimmedQuery,
                             prompt = questionText,
-                            nativeSearchSupported =
-                                providerSupportsNativeSearch(activeProviderId) &&
-                                    selectedModel?.supportsGrounding != false,
+                            nativeSearchSupported = nativeSearchSupported,
                             nativeSearchRequested = groundingEnabled,
                             onWebSearchFailure = { showToastCallback(R.string.web_search_failed_toast) },
                         )
