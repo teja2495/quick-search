@@ -206,7 +206,7 @@ class SearchIndexMatchingTest {
                 entry(1, "Ada Lovelace", "Lovelace, Ada"),
                 entry(2, "Alan Turing", null),
                 entry(3, "Grace Hopper", null),
-                entry(4, "José García", null, phoneNumbers = listOf("+1 (716) 507-9552")),
+                entry(4, "José García", null, phoneNumbers = listOf("+1 (555) 010-9552")),
             )
 
         assertEquals(listOf(1L), ids(ContactSearchSnapshot.findByNameTokens(entries, "love ada", 10, emptySet())))
@@ -260,7 +260,7 @@ class SearchIndexMatchingTest {
     fun contactSearchAndRankSupportsDiacriticsNumbersRecencyAndFuzzy() {
         val entries =
             listOf(
-                entry(1, "José García", null, phoneNumbers = listOf("(716) 507-9552")),
+                entry(1, "José García", null, phoneNumbers = listOf("(555) 010-9552")),
                 entry(2, "Jörg Müller", null),
                 entry(3, "Alex Rivera", null),
                 entry(4, "Alex Morgan", null),
