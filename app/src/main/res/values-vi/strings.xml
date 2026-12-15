@@ -1491,7 +1491,6 @@
     <string name="home_missed_call">Cuộc gọi nhỡ</string>
     <string name="home_otp_from">Từ %1$s</string>
     <string name="home_copied">Đã sao chép</string>
-    <string name="home_reminder_marked_done">Đã đánh dấu lời nhắc là xong</string>
     <string name="home_event_marked_done">Sự kiện được đánh dấu là xong</string>
     <string name="home_reminder_set">Đã đặt lời nhắc cho %1$s</string>
     <string name="home_reminder_set_today">hôm nay</string>

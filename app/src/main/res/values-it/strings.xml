@@ -1500,7 +1500,6 @@
     <string name="home_missed_call">Chiamata persa</string>
     <string name="home_otp_from">Da %1$s</string>
     <string name="home_copied">Copiato</string>
-    <string name="home_reminder_marked_done">Promemoria segnato come fatto</string>
     <string name="home_event_marked_done">Evento segnato come fatto</string>
     <string name="home_reminder_set">Promemoria impostato per %1$s</string>
     <string name="home_reminder_set_today">oggi</string>

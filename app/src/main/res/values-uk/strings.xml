@@ -1526,7 +1526,6 @@
     <string name="home_missed_call">Пропущений дзвінок</string>
     <string name="home_otp_from">Від %1$s</string>
     <string name="home_copied">Скопійовано</string>
-    <string name="home_reminder_marked_done">Нагадування позначено як виконане</string>
     <string name="home_event_marked_done">Подію позначено як виконану</string>
     <string name="home_reminder_set">Нагадування встановлено для %1$s</string>
     <string name="home_reminder_set_today">сьогодні</string>

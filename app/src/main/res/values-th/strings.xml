@@ -1406,7 +1406,6 @@
     <string name="home_missed_call">สายที่ไม่ได้รับ</string>
     <string name="home_otp_from">จาก %1$s</string>
     <string name="home_copied">คัดลอกแล้ว</string>
-    <string name="home_reminder_marked_done">ทำเครื่องหมายการช่วยเตือนว่าเสร็จแล้ว</string>
     <string name="home_event_marked_done">ทำเครื่องหมายกิจกรรมว่าเสร็จแล้ว</string>
     <string name="home_reminder_set">ตั้งการช่วยเตือนสำหรับ %1$s แล้ว</string>
     <string name="home_reminder_set_today">วันนี้</string>

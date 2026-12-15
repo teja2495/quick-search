@@ -21,7 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -137,6 +140,8 @@ fun AppFloatingToolbar(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(DesignTokens.SpacingXSmall),
     border: BorderStroke? = null,
+    shadowElevation: Dp = DesignTokens.ElevationLevel3,
+    drawBehindContent: (DrawScope.() -> Unit)? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     Surface(
@@ -145,10 +150,14 @@ fun AppFloatingToolbar(
         border = border,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        shadowElevation = DesignTokens.ElevationLevel3,
+        shadowElevation = shadowElevation,
     ) {
         Row(
-            modifier = Modifier.animateContentSize(AppMotion.defaultSpatial()).padding(contentPadding),
+            modifier =
+                Modifier
+                    .animateContentSize(AppMotion.defaultSpatial())
+                    .then(if (drawBehindContent != null) Modifier.drawBehind(drawBehindContent) else Modifier)
+                    .padding(contentPadding),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
             content = content,

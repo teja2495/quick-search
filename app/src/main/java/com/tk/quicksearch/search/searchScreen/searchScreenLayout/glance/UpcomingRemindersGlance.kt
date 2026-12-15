@@ -382,18 +382,15 @@ internal fun UpcomingReminderRow(
                     maxLines = GlanceTextMaxLines,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    text =
-                        if (isPendingDone) {
-                            buildAnnotatedString { append(stringResource(R.string.home_reminder_marked_done)) }
-                        } else {
-                            scheduleLabel
-                        },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = GlanceTextMaxLines,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (!isPendingDone) {
+                    Text(
+                        text = scheduleLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = GlanceTextMaxLines,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             AppDropdownMenu(
                 expanded = showMenu,

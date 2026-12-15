@@ -1509,7 +1509,6 @@
     <string name="home_missed_call">মিসড কল</string>
     <string name="home_otp_from">%1$s থেকে</string>
     <string name="home_copied">কপি করা হয়েছে</string>
-    <string name="home_reminder_marked_done">রিমাইন্ডার সম্পন্ন হিসাবে চিহ্নিত করা হয়েছে।</string>
     <string name="home_event_marked_done">ইভেন্ট হয়ে গেছে হিসাবে চিহ্নিত।</string>
     <string name="home_reminder_set">%1$s এর জন্য রিমাইন্ডার সেট করা হয়েছে</string>
     <string name="home_reminder_set_today">আজ</string>

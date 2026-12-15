@@ -1500,7 +1500,6 @@
     <string name="home_missed_call">Αναπάντητη κλήση</string>
     <string name="home_otp_from">Από %1$s</string>
     <string name="home_copied">Αντιγράφηκε</string>
-    <string name="home_reminder_marked_done">Η υπενθύμιση σημειώθηκε ως ολοκληρωμένη</string>
     <string name="home_event_marked_done">Το συμβάν σημειώθηκε ως ολοκληρωμένο</string>
     <string name="home_reminder_set">Η υπενθύμιση ορίστηκε για %1$s</string>
     <string name="home_reminder_set_today">σήμερα</string>

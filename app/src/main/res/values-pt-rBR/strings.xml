@@ -1500,7 +1500,6 @@
     <string name="home_missed_call">Chamada perdida</string>
     <string name="home_otp_from">De %1$s</string>
     <string name="home_copied">Copiado</string>
-    <string name="home_reminder_marked_done">Lembrete marcado como concluído</string>
     <string name="home_event_marked_done">Evento marcado como concluído</string>
     <string name="home_reminder_set">Lembrete definido para %1$s</string>
     <string name="home_reminder_set_today">hoje</string>

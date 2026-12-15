@@ -1509,7 +1509,6 @@
     <string name="home_missed_call">தவறவிட்ட அழைப்பு</string>
     <string name="home_otp_from">%1$s இலிருந்து</string>
     <string name="home_copied">நகலெடுக்கப்பட்டது</string>
-    <string name="home_reminder_marked_done">நினைவூட்டல் முடிந்ததாகக் குறிக்கப்பட்டது</string>
     <string name="home_event_marked_done">நிகழ்வு முடிந்ததாகக் குறிக்கப்பட்டது</string>
     <string name="home_reminder_set">%1$s க்கு நினைவூட்டல் அமைக்கப்பட்டது</string>
     <string name="home_reminder_set_today">இன்று</string>

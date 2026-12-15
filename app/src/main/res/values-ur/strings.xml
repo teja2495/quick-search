@@ -1509,7 +1509,6 @@
     <string name="home_missed_call">مسڈ کال</string>
     <string name="home_otp_from">%1$s سے</string>
     <string name="home_copied">کاپی</string>
-    <string name="home_reminder_marked_done">یاد دہانی مکمل نشان زد ہو گئی</string>
     <string name="home_event_marked_done">ایونٹ مکمل نشان زد ہو گیا</string>
     <string name="home_reminder_set">یاد دہانی %1$s کے لیے سیٹ کی گئی ہے</string>
     <string name="home_reminder_set_today">آج</string>

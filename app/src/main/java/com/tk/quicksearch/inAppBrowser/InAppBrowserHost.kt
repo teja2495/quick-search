@@ -4,22 +4,27 @@ import android.app.Application
 import android.net.Uri
 import android.view.ContextThemeWrapper
 import android.webkit.CookieManager
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.draw.clip
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.components.AppFloatingToolbar
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import android.webkit.WebView
@@ -41,7 +46,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -83,9 +87,6 @@ import kotlinx.coroutines.withContext
 
 /** Fraction of the screen height the browser drawer takes up. */
 private const val BrowserDrawerHeightFraction = 0.95f
-
-/** How far the page must scroll one way before the address toolbar hides or comes back. */
-private val ToolbarScrollThreshold = 24.dp
 
 /**
  * Shows the In-App Browser drawer whenever [InAppBrowserRequests] opens a page on this screen.
@@ -189,50 +190,30 @@ private fun InAppBrowserDrawer(
         val sheetScrollDispatcher = remember { NestedScrollDispatcher() }
         val noOpConnection = remember { object : NestedScrollConnection {} }
 
-        // The address bar floats at the bottom, in thumb reach. It slides away while the page scrolls
-        // down and comes back on a scroll up, at the top of the page, and on each new page. It stays
-        // put while its menu is open and for TalkBack users, and steps aside for the keyboard.
+        // The address bar sits below the page, in thumb reach, so it never covers the page. It steps
+        // aside for the keyboard unless its menu is open.
         val density = LocalDensity.current
-        val toolbarScroll = remember(density) {
-            ToolbarScrollState(thresholdPx = with(density) { ToolbarScrollThreshold.roundToPx() })
-        }
-        val touchExploration = remember(context) {
-            context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
-        }
         val imeInsets = WindowInsets.ime
         val isImeVisible by remember(imeInsets, density) {
             derivedStateOf { imeInsets.getBottom(density) > 0 }
         }
-        val toolbarShown =
-            showMenu || (!isImeVisible && (touchExploration || !toolbarScroll.hiddenByScroll))
+        val toolbarShown = showMenu || !isImeVisible
 
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .fillMaxHeight(BrowserDrawerHeightFraction),
+                    .fillMaxHeight(BrowserDrawerHeightFraction)
+                    .padding(horizontal = DesignTokens.SpacingMedium),
         ) {
-            // Fixed-height slot so the page doesn't jump when loading starts or ends.
-            Box(modifier = Modifier.fillMaxWidth().height(DesignTokens.SpacingXSmall)) {
-                if (progress in 0 until 100) {
-                    LinearProgressIndicator(
-                        progress = { progress / 100f },
-                        modifier = Modifier.fillMaxWidth(),
-                        color = AppColors.Accent,
-                        drawStopIndicator = {},
-                    )
-                }
-            }
-
-            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            // Rounded like a card so the page reads as set inside the drawer.
+            Box(modifier = Modifier.fillMaxWidth().weight(1f).clip(AppShapes.large)) {
                 // Until the sheet settles, the empty box holds the page's place.
                 if (sheetSettled && networkReady) {
                     AndroidView(
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                // Rounded like a card so the page reads as set inside the drawer.
-                                .clip(AppShapes.large)
                                 .nestedScroll(noOpConnection, sheetScrollDispatcher),
                         factory = { viewContext ->
                             createBrowserWebView(
@@ -252,7 +233,6 @@ private fun InAppBrowserDrawer(
                                 desktopMode = desktopMode,
                                 onProgress = { progress = it },
                                 onPageChanged = { newUrl, back ->
-                                    if (newUrl != pageUrl) toolbarScroll.reset()
                                     pageUrl = newUrl
                                     canGoBack = back
                                 },
@@ -270,12 +250,7 @@ private fun InAppBrowserDrawer(
                                         }
                                     }
                                 },
-                            ).also { view ->
-                                view.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
-                                    toolbarScroll.onScroll(scrollY, oldScrollY)
-                                }
-                                webView = view
-                            }
+                            ).also { view -> webView = view }
                         },
                         onRelease = { view ->
                             webView = null
@@ -287,80 +262,77 @@ private fun InAppBrowserDrawer(
                         },
                     )
                 }
+            }
 
-                FloatingBrowserToolbar(
-                    visible = toolbarShown,
-                    modifier = Modifier.align(Alignment.BottomCenter),
-                ) {
-                    // Back appears once there's a page to go back to.
-                    if (canGoBack) {
-                        val backLabel = stringResource(R.string.desc_navigate_back)
-                        AppIconButton(
-                            onClick = { webView?.goBack() },
-                            tooltip = backLabel,
-                        ) {
-                            Icon(
-                                imageVector = MaterialSymbols.ArrowBack,
-                                contentDescription = backLabel,
-                            )
-                        }
-                    }
-                    AddressPill(
-                        pageUrl = pageUrl,
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .then(if (canGoBack) Modifier else Modifier.padding(start = DesignTokens.SpacingMedium)),
-                    )
-                    // Anchored dropdown, the same menu as long-pressing a calendar event.
-                    Box {
-                        val moreLabel = stringResource(R.string.settings_more_options_title)
-                        AppIconButton(onClick = { showMenu = true }, tooltip = moreLabel) {
-                            Icon(
-                                imageVector = MaterialSymbols.MoreVert,
-                                contentDescription = moreLabel,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        BrowserPageMenu(
-                            expanded = showMenu,
-                            pageUrl = pageUrl,
-                            onDismiss = { showMenu = false },
-                            onOpenInBrowser = { if (openExternally(context, pageUrl)) dismiss() },
-                            adsBlocked = adsBlocked,
-                            onToggleAds = {
-                                val host = pageHost ?: return@BrowserPageMenu
-                                val allow = adsBlocked == true
-                                scope.launch {
-                                    InAppBrowserAdBlocker.setAdsAllowed(appContext, host, allowed = allow)
-                                    webView?.reload()
-                                }
-                            },
-                            // Only tablets and laptops offer the toggle; phones always get mobile sites.
-                            desktopMode = desktopMode.takeIf { defaultDesktopMode },
-                            onToggleDesktopMode = {
-                                desktopMode = !desktopMode
-                                webView?.setDesktopMode(desktopMode)
-                            },
-                        )
-                    }
-                    // Close is the drawer's main way out, so it sits in a soft accent circle.
-                    val closeLabel = stringResource(R.string.common_close)
+            BrowserToolbar(visible = toolbarShown, progress = progress) {
+                // Back appears once there's a page to go back to.
+                if (canGoBack) {
+                    val backLabel = stringResource(R.string.desc_navigate_back)
                     AppIconButton(
-                        onClick = dismiss,
-                        style = AppIconButtonStyle.Tonal,
-                        colors =
-                            IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = AppColors.AccentTintTonal,
-                                contentColor = AppColors.Accent,
-                            ),
-                        tooltip = closeLabel,
+                        onClick = { webView?.goBack() },
+                        tooltip = backLabel,
                     ) {
                         Icon(
-                            imageVector = MaterialSymbols.Close,
-                            contentDescription = closeLabel,
+                            imageVector = MaterialSymbols.ArrowBack,
+                            contentDescription = backLabel,
                         )
                     }
+                }
+                AddressPill(
+                    pageUrl = pageUrl,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .then(if (canGoBack) Modifier else Modifier.padding(start = DesignTokens.SpacingMedium)),
+                )
+                // Anchored dropdown, the same menu as long-pressing a calendar event.
+                Box {
+                    val moreLabel = stringResource(R.string.settings_more_options_title)
+                    AppIconButton(onClick = { showMenu = true }, tooltip = moreLabel) {
+                        Icon(
+                            imageVector = MaterialSymbols.MoreVert,
+                            contentDescription = moreLabel,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    BrowserPageMenu(
+                        expanded = showMenu,
+                        pageUrl = pageUrl,
+                        onDismiss = { showMenu = false },
+                        onOpenInBrowser = { if (openExternally(context, pageUrl)) dismiss() },
+                        adsBlocked = adsBlocked,
+                        onToggleAds = {
+                            val host = pageHost ?: return@BrowserPageMenu
+                            val allow = adsBlocked == true
+                            scope.launch {
+                                InAppBrowserAdBlocker.setAdsAllowed(appContext, host, allowed = allow)
+                                webView?.reload()
+                            }
+                        },
+                        // Only tablets and laptops offer the toggle; phones always get mobile sites.
+                        desktopMode = desktopMode.takeIf { defaultDesktopMode },
+                        onToggleDesktopMode = {
+                            desktopMode = !desktopMode
+                            webView?.setDesktopMode(desktopMode)
+                        },
+                    )
+                }
+                // Close is the drawer's main way out, so it sits in a soft accent circle.
+                val closeLabel = stringResource(R.string.common_close)
+                AppIconButton(
+                    onClick = dismiss,
+                    style = AppIconButtonStyle.Tonal,
+                    colors =
+                        IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = AppColors.AccentTintTonal,
+                            contentColor = AppColors.Accent,
+                        ),
+                    tooltip = closeLabel,
+                ) {
+                    Icon(
+                        imageVector = MaterialSymbols.Close,
+                        contentDescription = closeLabel,
+                    )
                 }
             }
         }
@@ -368,36 +340,100 @@ private fun InAppBrowserDrawer(
 }
 
 /**
- * The floating address toolbar: an [AppFloatingToolbar] pill inset from the drawer's edges that
- * slides down out of view when hidden and back up when shown.
+ * The address toolbar: an [AppFloatingToolbar] pill docked below the page, outside the WebView. It
+ * collapses out of the drawer's layout when hidden, so the page takes the freed space.
  */
 @Composable
-private fun FloatingBrowserToolbar(
+private fun BrowserToolbar(
     visible: Boolean,
+    progress: Int,
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
+    val loading = progress in 0 until 100
+    val fill = rememberLoadFill(progress = progress, loading = loading)
+    val fillColor = AppColors.AccentTintSubtle
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
         enter =
-            slideInVertically(tween(AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing)) { it } +
+            expandVertically(tween(AppMotion.DurationStandard, easing = AppMotion.EmphasizedDecelerateEasing)) +
                 fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)),
         exit =
-            slideOutVertically(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) { it } +
+            shrinkVertically(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)) +
                 fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)),
     ) {
         AppFloatingToolbar(
+            // Docked below the page rather than over it, so it casts no shadow.
+            shadowElevation = DesignTokens.ElevationLevel0,
+            // While the page loads, the pill fills with accent tint from the start edge, like a
+            // browser's address bar, then fades once the page is done.
+            drawBehindContent = {
+                val fraction = fill.fraction.value
+                val alpha = fill.alpha.value
+                if (fraction > 0f && alpha > 0f) {
+                    val width = size.width * fraction
+                    val left = if (layoutDirection == LayoutDirection.Rtl) size.width - width else 0f
+                    drawRect(
+                        color = fillColor,
+                        topLeft = Offset(left, 0f),
+                        size = Size(width, size.height),
+                        alpha = alpha,
+                    )
+                }
+            },
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(DesignTokens.SpacingLarge)
-                    .blockSheetDrag(),
-            // The outline keeps the pill apart from pages whose colors match it.
-            border = BorderStroke(DesignTokens.BorderWidth, MaterialTheme.colorScheme.outlineVariant),
+                    .padding(vertical = DesignTokens.SpacingMedium)
+                    .blockSheetDrag()
+                    .then(
+                        if (loading) {
+                            Modifier.semantics {
+                                progressBarRangeInfo = ProgressBarRangeInfo(progress / 100f, 0f..1f)
+                            }
+                        } else {
+                            Modifier
+                        },
+                    ),
             content = content,
         )
     }
+}
+
+/** How far the address pill's loading fill reaches, and how visible it is. */
+private class LoadFill(
+    val fraction: Animatable<Float, AnimationVector1D>,
+    val alpha: Animatable<Float, AnimationVector1D>,
+)
+
+/**
+ * Animates the pill's fill toward [progress]: it eases forward as the page loads, starts over from
+ * the start edge on a new page, and runs to the end then fades out when loading finishes.
+ */
+@Composable
+private fun rememberLoadFill(
+    progress: Int,
+    loading: Boolean,
+): LoadFill {
+    val fill = remember { LoadFill(Animatable(0f), Animatable(0f)) }
+    LaunchedEffect(progress, loading) {
+        if (loading) {
+            val target = progress / 100f
+            if (fill.alpha.value < 1f || target < fill.fraction.value) {
+                // A new load: restart from the start edge, where the fill is too narrow to need a fade in.
+                fill.alpha.snapTo(1f)
+                fill.fraction.snapTo(target)
+            } else {
+                fill.fraction.animateTo(target, tween(AppMotion.DurationMedium, easing = AppMotion.EmphasizedDecelerateEasing))
+            }
+        } else if (fill.alpha.value > 0f) {
+            fill.fraction.animateTo(1f, tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing))
+            fill.alpha.animateTo(0f, tween(AppMotion.DurationMedium))
+            fill.fraction.snapTo(0f)
+        }
+    }
+    return fill
 }
 
 /**
@@ -504,42 +540,3 @@ private fun Modifier.blockSheetDrag(): Modifier =
     pointerInput(Unit) {
         detectVerticalDragGestures { change, _ -> change.consume() }
     }
-
-/**
- * Whether scrolling has hidden the address toolbar, as in mobile browsers: it hides once the page
- * has scrolled [thresholdPx] down in one go and comes back after the same distance up, or at the
- * page's top. Pages that scroll an inner element rather than the document never hide it.
- */
-private class ToolbarScrollState(
-    private val thresholdPx: Int,
-) {
-    var hiddenByScroll by mutableStateOf(false)
-        private set
-
-    /** Distance scrolled in the current direction: positive down, negative up. */
-    private var travel = 0
-
-    fun onScroll(
-        scrollY: Int,
-        oldScrollY: Int,
-    ) {
-        if (scrollY <= 0) {
-            reset()
-            return
-        }
-        val dy = scrollY - oldScrollY
-        if (dy == 0) return
-        if ((dy > 0) != (travel > 0)) travel = 0
-        travel += dy
-        if (travel > thresholdPx) {
-            hiddenByScroll = true
-        } else if (travel < -thresholdPx) {
-            hiddenByScroll = false
-        }
-    }
-
-    fun reset() {
-        travel = 0
-        hiddenByScroll = false
-    }
-}
