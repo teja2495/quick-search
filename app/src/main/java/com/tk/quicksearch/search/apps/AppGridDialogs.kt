@@ -98,9 +98,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import com.tk.quicksearch.search.folders.AllAppsFoldersState
+import com.tk.quicksearch.search.folders.AppFolder
 import com.tk.quicksearch.search.folders.AppFolderMember
 import com.tk.quicksearch.search.folders.FolderGridItem
 import com.tk.quicksearch.search.folders.FolderPreviewSlotCount
+import com.tk.quicksearch.search.folders.ResolvedAppFolder
 import com.tk.quicksearch.search.folders.appFolderMemberKey
 import com.tk.quicksearch.search.folders.folderIdFromGridKey
 import com.tk.quicksearch.search.folders.resolveAppFolders
@@ -125,6 +127,8 @@ internal fun AllAppsDrawer(
         getAppNickname: (String) -> String?,
         getAppTrigger: (String) -> com.tk.quicksearch.search.data.preferences.ResultTrigger?,
         pinnedPackageNames: Set<String>,
+        pinnedFolders: List<AppFolder> = emptyList(),
+        onPinFolder: ((AppFolder) -> Unit)? = null,
         shortcutsByPackage: Map<String, List<StaticShortcut>>,
         appIconSizeStep: Int,
         iconPackPackage: String?,
@@ -469,6 +473,10 @@ internal fun AllAppsDrawer(
                             folder = folder,
                             onClick = { onOpenFolder(folder.id) },
                             onDelete = { folderState.actions.onDeleteFolder(folder.id, emptyList()) },
+                            onPin =
+                                    onPinFolder
+                                            ?.takeUnless { pinnedFolders.containsMembersOf(folder) }
+                                            ?.let { pin -> { pin(folder.folder) } },
                             iconPackPackage = iconPackPackage,
                             showLabel = true,
                             isOverlayPresentation = false,
@@ -732,3 +740,9 @@ private const val SelectionActionsStartScale = 0.8f
 
 /** Scale the incoming header row grows from as the sort and search rows swap. */
 private const val HeaderSwapStartScale = 0.92f
+
+/** Whether a Pinned-tab folder already holds exactly the drawer [folder]'s available members. */
+private fun List<AppFolder>.containsMembersOf(folder: ResolvedAppFolder): Boolean {
+    val memberKeys = folder.members.mapTo(HashSet()) { it.memberKey }
+    return any { it.memberKeys.toSet() == memberKeys }
+}

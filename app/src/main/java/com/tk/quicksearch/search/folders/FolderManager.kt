@@ -133,6 +133,43 @@ class FolderManager(
         commitOrder(orderKeys.filterNot { it == folder.gridKey })
     }
 
+    /**
+     * Pins a copy of an All Apps drawer [folder] to the Pinned tab, keeping its name and color. Its
+     * members leave their own Pinned tiles and any other Pinned folder; a folder left with fewer
+     * than two members dissolves, returning its last member to the grid.
+     */
+    fun pinFolder(folder: AppFolder) {
+        val members = folder.memberKeys.filter { findApp(it) != null || findShortcut(it) != null }
+        if (members.size < MIN_APP_FOLDER_MEMBER_COUNT) return
+        val pinned =
+            AppFolder(
+                id = UUID.randomUUID().toString(),
+                name = folder.name,
+                memberKeys = members,
+                color = folder.color,
+            )
+        val (kept, dissolved) =
+            userPreferences.getAppFolders()
+                .withNewFolder(pinned)
+                .partition { it.memberKeys.size >= MIN_APP_FOLDER_MEMBER_COUNT }
+        saveFolders(kept)
+        members.forEach(::unpinMember)
+        val order = userPreferences.getPinnedAppGridOrder()
+        // Without a saved order, the Pinned grid places the new folder and restored members itself.
+        dissolved.forEach { it.memberKeys.forEach(::pinMember) }
+        if (order.isEmpty()) return
+        val memberGridKeys = members.mapNotNull(::memberKeyToGridKey).toSet()
+        val updatedOrder =
+            dissolved.fold(order.filterNot { it in memberGridKeys }) { current, gone ->
+                orderAfterDeletingFolder(
+                    current,
+                    gone.gridKey,
+                    gone.memberKeys.mapNotNull(::memberKeyToGridKey),
+                )
+            }
+        commitOrder(updatedOrder + pinned.gridKey)
+    }
+
     /** Lets the Pinned grid place a returning folder in the first available cell. */
     fun moveFolderToHome(folderId: String) {
         val folders = userPreferences.getAppFolders()

@@ -261,6 +261,9 @@ internal interface SearchViewModelManagementApi {
     fun moveAppFolderToWidgetsPanel(folderId: String, orderKeys: List<String>) =
         managementApiDelegate.folderManager.moveFolderToWidgetsPanel(folderId, orderKeys)
 
+    fun pinAllAppsFolder(folder: com.tk.quicksearch.search.folders.AppFolder) =
+        managementApiDelegate.folderManager.pinFolder(folder)
+
     fun moveAppFolderToHome(folderId: String) =
         managementApiDelegate.folderManager.moveFolderToHome(folderId)
 

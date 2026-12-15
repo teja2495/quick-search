@@ -154,6 +154,7 @@
     <string name="settings_keyboard_gestures_card_desc">เปิดแป้นพิมพ์ ปิดแป้นพิมพ์ ฯลฯ</string>
     <string name="action_pin_app">ปักหมุด</string>
     <string name="action_pin_to_notifications">ปักหมุดในการแจ้งเตือน</string>
+    <string name="action_pin_to_home">ปักหมุดไว้ที่หน้าแรก</string>
     <string name="action_unpin_from_notifications">เลิกปักหมุดจากการแจ้งเตือน</string>
     <string name="pinned_notifications_channel_description">เข้าถึงผลการค้นหาที่ปักหมุดไว้ได้อย่างรวดเร็ว</string>
     <string name="pinned_notifications_title">ทางลัดที่ปักหมุด</string>

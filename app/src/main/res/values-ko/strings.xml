@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">키보드 열기, 키보드 닫기 등</string>
     <string name="action_pin_app">고정</string>
     <string name="action_pin_to_notifications">알림에 고정</string>
+    <string name="action_pin_to_home">홈에 고정</string>
     <string name="action_unpin_from_notifications">알림에서 고정 해제</string>
     <string name="pinned_notifications_channel_description">고정된 검색 결과에 빠르게 접근</string>
     <string name="pinned_notifications_title">고정된 바로가기</string>

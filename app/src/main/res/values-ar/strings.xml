@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">فتح لوحة المفاتيح، إغلاق لوحة المفاتيح، إلخ.</string>
     <string name="action_pin_app">تثبيت</string>
     <string name="action_pin_to_notifications">تثبيت في الإشعارات</string>
+    <string name="action_pin_to_home">تثبيت في الشاشة الرئيسية</string>
     <string name="action_unpin_from_notifications">إلغاء التثبيت من الإشعارات</string>
     <string name="pinned_notifications_channel_description">وصول سريع إلى نتائج البحث المثبتة</string>
     <string name="pinned_notifications_title">الاختصارات المثبتة</string>

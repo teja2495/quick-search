@@ -51,6 +51,7 @@ internal fun SettingsAllAppsDrawer(
         pinnedAppGridOrder = uiState.pinnedAppGridOrder,
         pinnedPackageNames = pinnedPackageNames,
         onUnpinFromFolder = viewModel::unpinFromAppFolder,
+        onPinFolder = viewModel::pinAllAppsFolder,
         onDismiss = onDismiss,
         onAppClick = { app ->
             if (SpeedBump.shouldShow(context, app.packageName)) {

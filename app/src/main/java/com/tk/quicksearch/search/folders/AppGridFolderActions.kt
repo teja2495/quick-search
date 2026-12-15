@@ -15,4 +15,6 @@ data class AppGridFolderActions(
     val onSetFolderColor: (folderId: String, color: Int?) -> Unit,
     val onDeleteFolder: (folderId: String, orderKeys: List<String>) -> Unit,
     val onMoveFolderToWidgetsPanel: (folderId: String, orderKeys: List<String>) -> Unit = { _, _ -> },
+    /** Pins a copy of an All Apps drawer folder to the Pinned tab. */
+    val onPinAllAppsFolder: ((AppFolder) -> Unit)? = null,
 )

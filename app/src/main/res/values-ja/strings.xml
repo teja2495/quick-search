@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">キーボードを開く、閉じるなど</string>
     <string name="action_pin_app">固定</string>
     <string name="action_pin_to_notifications">通知に固定</string>
+    <string name="action_pin_to_home">ホームに固定</string>
     <string name="action_unpin_from_notifications">通知から固定解除</string>
     <string name="pinned_notifications_channel_description">固定された検索結果へのクイックアクセス</string>
     <string name="pinned_notifications_title">固定されたショートカット</string>

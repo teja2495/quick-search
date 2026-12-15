@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Buka keyboard, tutup keyboard, dll.</string>
     <string name="action_pin_app">Sematkan</string>
     <string name="action_pin_to_notifications">Sematkan ke Notifikasi</string>
+    <string name="action_pin_to_home">Sematkan ke Beranda</string>
     <string name="action_unpin_from_notifications">Lepas Sematan dari Notifikasi</string>
     <string name="pinned_notifications_channel_description">Akses cepat ke hasil pencarian yang disematkan</string>
     <string name="pinned_notifications_title">Pintasan yang disematkan</string>

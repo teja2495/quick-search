@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">விசைப்பலகையைத் திறக்கவும், விசைப்பலகையை மூடவும், முதலியன</string>
     <string name="action_pin_app">பின்</string>
     <string name="action_pin_to_notifications">அறிவிப்புகளில் பின்</string>
+    <string name="action_pin_to_home">முகப்பில் பின் செய்</string>
     <string name="action_unpin_from_notifications">அறிவிப்புகளிலிருந்து அகற்றவும்</string>
     <string name="pinned_notifications_channel_description">பின் செய்யப்பட்ட தேடல் முடிவுகளுக்கான விரைவான அணுகல்</string>
     <string name="pinned_notifications_title">பின் செய்யப்பட்ட குறுக்குவழிகள்</string>

@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">کی بورڈ کھولنا، بند کرنا وغیرہ</string>
     <string name="action_pin_app">پن کریں</string>
     <string name="action_pin_to_notifications">اطلاعات میں پن کریں</string>
+    <string name="action_pin_to_home">ہوم پر پن کریں</string>
     <string name="action_unpin_from_notifications">اطلاعات سے پن ہٹائیں</string>
     <string name="pinned_notifications_channel_description">پن کیے گئے نتائج تک فوری رسائی</string>
     <string name="pinned_notifications_title">پن کیے گئے شارٹ کٹس</string>

@@ -112,6 +112,7 @@ internal fun GestureAllAppsDrawer(
         pinnedAppGridOrder = params.pinnedAppGridOrder,
         pinnedPackageNames = params.pinnedPackageNames,
         onUnpinFromFolder = params.appFolderActions?.onUnpinFromFolder,
+        onPinFolder = params.appFolderActions?.onPinAllAppsFolder,
         onDismiss = controller::dismiss,
         onAppClick = { app ->
             restoreKeyboard = false
@@ -234,6 +235,7 @@ internal fun AppFolderAwareAllAppsDrawer(
     pinnedAppGridOrder: List<String>,
     pinnedPackageNames: Set<String>,
     onUnpinFromFolder: ((folderId: String, memberKey: String, orderKeys: List<String>) -> Unit)?,
+    onPinFolder: ((AppFolder) -> Unit)?,
     onDismiss: () -> Unit,
     onAppClick: (AppInfo) -> Unit,
     onAppShortcutClick: (StaticShortcut) -> Unit,
@@ -306,6 +308,8 @@ internal fun AppFolderAwareAllAppsDrawer(
         getAppNickname = getAppNickname,
         getAppTrigger = getAppTrigger,
         pinnedPackageNames = drawerPinnedPackageNames,
+        pinnedFolders = appFolders,
+        onPinFolder = onPinFolder,
         shortcutsByPackage = shortcutsByPackage,
         appIconSizeStep = appIconSizeStep,
         iconPackPackage = iconPackPackage,

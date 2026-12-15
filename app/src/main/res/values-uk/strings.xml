@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">Відкрити клавіатуру, закрити клавіатуру тощо.</string>
     <string name="action_pin_app">Закріпити</string>
     <string name="action_pin_to_notifications">Закріпити в сповіщеннях</string>
+    <string name="action_pin_to_home">Закріпити на головному</string>
     <string name="action_unpin_from_notifications">Відкріпити від сповіщень</string>
     <string name="pinned_notifications_channel_description">Швидкий доступ до закріплених результатів пошуку</string>
     <string name="pinned_notifications_title">Закріплені ярлики</string>

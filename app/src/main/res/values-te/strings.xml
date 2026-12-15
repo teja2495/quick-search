@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">కీబోర్డ్ తెరవడం, కీబోర్డ్ మూసివేయడం మొదలైనవి</string>
     <string name="action_pin_app">పిన్ చేయి</string>
     <string name="action_pin_to_notifications">నోటిఫికేషన్‌లకు పిన్ చేయి</string>
+    <string name="action_pin_to_home">హోమ్‌కు పిన్ చేయండి</string>
     <string name="action_unpin_from_notifications">నోటిఫికేషన్‌ల నుండి అన్‌పిన్ చేయి</string>
     <string name="pinned_notifications_channel_description">పిన్ చేసిన శోధన ఫలితాలకు త్వరిత ప్రాప్యత</string>
     <string name="pinned_notifications_title">పిన్ చేసిన షార్ట్‌కట్‌లు</string>

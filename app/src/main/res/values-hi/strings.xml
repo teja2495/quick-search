@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">कीबोर्ड खोलना, कीबोर्ड बंद करना आदि</string>
     <string name="action_pin_app">पिन करें</string>
     <string name="action_pin_to_notifications">सूचनाओं में पिन करें</string>
+    <string name="action_pin_to_home">होम पर पिन करें</string>
     <string name="action_unpin_from_notifications">सूचनाओं से अनपिन करें</string>
     <string name="pinned_notifications_channel_description">पिन किए गए खोज परिणामों तक त्वरित पहुंच</string>
     <string name="pinned_notifications_title">पिन किए गए शॉर्टकट</string>

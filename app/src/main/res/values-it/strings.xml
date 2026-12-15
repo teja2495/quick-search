@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Apri tastiera, chiudi tastiera, ecc.</string>
     <string name="action_pin_app">Fissa</string>
     <string name="action_pin_to_notifications">Fissa nelle notifiche</string>
+    <string name="action_pin_to_home">Fissa nella Home</string>
     <string name="action_unpin_from_notifications">Rimuovi dalle notifiche</string>
     <string name="pinned_notifications_channel_description">Accesso rapido ai risultati di ricerca fissati</string>
     <string name="pinned_notifications_title">Scorciatoie fissate</string>

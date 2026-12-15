@@ -451,6 +451,7 @@ fun SearchRoute(
                         onSetFolderColor = viewModel::setAppFolderColor,
                         onDeleteFolder = viewModel::deleteAppFolder,
                         onMoveFolderToWidgetsPanel = viewModel::moveAppFolderToWidgetsPanel,
+                        onPinAllAppsFolder = viewModel::pinAllAppsFolder,
                     )
                 },
             onSuggestionTabSelected = viewModel::setSelectedAppSuggestionTab,

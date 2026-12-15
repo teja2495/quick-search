@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Abrir teclado, fechar teclado etc.</string>
     <string name="action_pin_app">Fixar</string>
     <string name="action_pin_to_notifications">Fixar nas notificações</string>
+    <string name="action_pin_to_home">Fixar na tela inicial</string>
     <string name="action_unpin_from_notifications">Desafixar das notificações</string>
     <string name="pinned_notifications_channel_description">Acesso rápido aos resultados de pesquisa fixados</string>
     <string name="pinned_notifications_title">Atalhos fixados</string>

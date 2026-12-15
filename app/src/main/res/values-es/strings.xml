@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Abrir teclado, cerrar teclado, etc.</string>
     <string name="action_pin_app">Fijar</string>
     <string name="action_pin_to_notifications">Fijar en las notificaciones</string>
+    <string name="action_pin_to_home">Fijar en Inicio</string>
     <string name="action_unpin_from_notifications">Desfijar de las notificaciones</string>
     <string name="pinned_notifications_channel_description">Acceso rápido a resultados de búsqueda fijados</string>
     <string name="pinned_notifications_title">Accesos directos fijados</string>

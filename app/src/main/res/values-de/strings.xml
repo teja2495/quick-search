@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Tastatur öffnen, Tastatur schließen usw.</string>
     <string name="action_pin_app">Anheften</string>
     <string name="action_pin_to_notifications">An Benachrichtigungen anheften</string>
+    <string name="action_pin_to_home">An Startseite anheften</string>
     <string name="action_unpin_from_notifications">Von Benachrichtigungen lösen</string>
     <string name="pinned_notifications_channel_description">Schnellzugriff auf angeheftete Suchergebnisse</string>
     <string name="pinned_notifications_title">Angeheftete Verknüpfungen</string>

@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">Toetsenbord openen, toetsenbord sluiten, enz.</string>
     <string name="action_pin_app">Vastmaken</string>
     <string name="action_pin_to_notifications">Vastmaken aan meldingen</string>
+    <string name="action_pin_to_home">Vastzetten op Start</string>
     <string name="action_unpin_from_notifications">Losmaken van meldingen</string>
     <string name="pinned_notifications_channel_description">Snelle toegang tot vastgemaakte zoekresultaten</string>
     <string name="pinned_notifications_title">Vastgemaakte snelkoppelingen</string>

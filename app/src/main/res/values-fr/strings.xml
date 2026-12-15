@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Ouvrir le clavier, fermer le clavier, etc.</string>
     <string name="action_pin_app">Épingler</string>
     <string name="action_pin_to_notifications">Épingler aux notifications</string>
+    <string name="action_pin_to_home">Épingler à l\'accueil</string>
     <string name="action_unpin_from_notifications">Désépingler des notifications</string>
     <string name="pinned_notifications_channel_description">Accès rapide aux résultats de recherche épinglés</string>
     <string name="pinned_notifications_title">Raccourcis épinglés</string>

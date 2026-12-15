@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Άνοιγμα πληκτρολογίου, κλείσιμο πληκτρολογίου κ.λπ.</string>
     <string name="action_pin_app">Καρφίτσωμα</string>
     <string name="action_pin_to_notifications">Καρφίτσωμα στις ειδοποιήσεις</string>
+    <string name="action_pin_to_home">Καρφίτσωμα στην Αρχική</string>
     <string name="action_unpin_from_notifications">Ξεκαρφίτσωμα από τις ειδοποιήσεις</string>
     <string name="pinned_notifications_channel_description">Γρήγορη πρόσβαση σε καρφιτσωμένα αποτελέσματα αναζήτησης</string>
     <string name="pinned_notifications_title">Καρφιτσωμένες συντομεύσεις</string>

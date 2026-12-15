@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Klavyeyi açma, klavyeyi kapatma vb.</string>
     <string name="action_pin_app">Sabitle</string>
     <string name="action_pin_to_notifications">Bildirimlere sabitle</string>
+    <string name="action_pin_to_home">Ana Sayfaya Sabitle</string>
     <string name="action_unpin_from_notifications">Bildirimlerden kaldır</string>
     <string name="pinned_notifications_channel_description">Sabitlenmiş arama sonuçlarına hızlı erişim</string>
     <string name="pinned_notifications_title">Sabitlenmiş kısayollar</string>

@@ -122,6 +122,7 @@ internal fun FolderGridItem(
         onPinnedDrag: ((Float, Float) -> Unit)? = null,
         onPinnedDragEnd: ((Boolean) -> Unit)? = null,
         onMoveToWidgetsPanel: (() -> Unit)? = null,
+        onPin: (() -> Unit)? = null,
 ) {
     val view = LocalView.current
     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
@@ -265,6 +266,10 @@ internal fun FolderGridItem(
                 expanded = showOptions,
                 onDismiss = dismissOptions,
                 onDelete = onDelete,
+                leadingRows =
+                        listOfNotNull(
+                                onPin?.let { pin -> pinFolderRow(onDismiss = dismissOptions, onPin = pin) },
+                        ),
                 rows =
                         listOfNotNull(
                                 onMoveToWidgetsPanel?.let { move ->
@@ -277,7 +282,7 @@ internal fun FolderGridItem(
 
 /**
  * Long-press menu for a folder tile: the same compact dropdown as calendar events, anchored to the
- * tile, with the folder's Swipe Up / Swipe Down actions ([showSwipeGestures]), [rows] such as
+ * tile, with [leadingRows] first, then the folder's Swipe Up / Swipe Down actions ([showSwipeGestures]), [rows] such as
  * moving the folder, and Delete.
  */
 @Composable
@@ -288,6 +293,7 @@ internal fun FolderItemMenu(
         onDelete: () -> Unit,
         rows: List<ItemMenuRow>,
         showSwipeGestures: Boolean = true,
+        leadingRows: List<ItemMenuRow> = emptyList(),
 ) {
     val folderKey = folder.folder.gridKey
     val folderLabel = folder.name.ifBlank { stringResource(R.string.excluded_item_type_folder) }
@@ -337,7 +343,7 @@ internal fun FolderItemMenu(
                     destructive = true,
             )
     AppDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        (swipeItems + rows + deleteItem).forEachIndexed { index, item ->
+        (leadingRows + swipeItems + rows + deleteItem).forEachIndexed { index, item ->
             if (index > 0) AppDropdownMenuDivider()
             AppDropdownMenuItem(
                     text = item.label,
@@ -348,6 +354,18 @@ internal fun FolderItemMenu(
         }
     }
 }
+
+/** The All Apps drawer folder menu's "Pin to Home" row, which pins a copy to the Pinned tab. */
+@Composable
+internal fun pinFolderRow(onDismiss: () -> Unit, onPin: () -> Unit): ItemMenuRow =
+        ItemMenuRow(
+                label = stringResource(R.string.action_pin_to_home),
+                icon = { Icon(imageVector = MaterialSymbols.PushPin, contentDescription = null) },
+                onClick = {
+                    onDismiss()
+                    onPin()
+                },
+        )
 
 /** The folder menu's "Move to Widget Panel" row. */
 @Composable

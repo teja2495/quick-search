@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">打开键盘、关闭键盘等</string>
     <string name="action_pin_app">固定</string>
     <string name="action_pin_to_notifications">固定到通知</string>
+    <string name="action_pin_to_home">固定到主页</string>
     <string name="action_unpin_from_notifications">从通知中取消固定</string>
     <string name="pinned_notifications_channel_description">快速访问已固定的搜索结果</string>
     <string name="pinned_notifications_title">已固定的快捷方式</string>

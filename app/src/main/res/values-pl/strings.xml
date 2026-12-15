@@ -160,6 +160,7 @@
     <string name="settings_keyboard_gestures_card_desc">Otwieranie klawiatury, zamykanie klawiatury itp.</string>
     <string name="action_pin_app">Przypnij</string>
     <string name="action_pin_to_notifications">Przypnij do powiadomień</string>
+    <string name="action_pin_to_home">Przypnij do ekranu głównego</string>
     <string name="action_unpin_from_notifications">Odepnij z powiadomień</string>
     <string name="pinned_notifications_channel_description">Szybki dostęp do przypiętych wyników wyszukiwania</string>
     <string name="pinned_notifications_title">Przypięte skróty</string>

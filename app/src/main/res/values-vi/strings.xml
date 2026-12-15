@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">Mở bàn phím, đóng bàn phím, v.v.</string>
     <string name="action_pin_app">Ghim</string>
     <string name="action_pin_to_notifications">Ghim vào thông báo</string>
+    <string name="action_pin_to_home">Ghim vào Màn hình chính</string>
     <string name="action_unpin_from_notifications">Bỏ ghim khỏi thông báo</string>
     <string name="pinned_notifications_channel_description">Truy cập nhanh vào kết quả tìm kiếm được ghim</string>
     <string name="pinned_notifications_title">Lối tắt được ghim</string>

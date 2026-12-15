@@ -161,6 +161,7 @@
     <string name="settings_keyboard_gestures_card_desc">কীবোর্ড খুলুন, কীবোর্ড বন্ধ করুন, ইত্যাদি</string>
     <string name="action_pin_app">পিন</string>
     <string name="action_pin_to_notifications">বিজ্ঞপ্তিতে পিন করুন</string>
+    <string name="action_pin_to_home">হোমে পিন করুন</string>
     <string name="action_unpin_from_notifications">বিজ্ঞপ্তি থেকে আনপিন করুন</string>
     <string name="pinned_notifications_channel_description">পিন করা অনুসন্ধান ফলাফলে দ্রুত অ্যাক্সেস</string>
     <string name="pinned_notifications_title">পিন করা শর্টকাট</string>
