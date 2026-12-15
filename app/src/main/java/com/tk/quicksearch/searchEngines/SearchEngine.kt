@@ -315,7 +315,6 @@ enum class SearchEngine(
         appPackages = listOf(PackageConstants.TRUECALLER_PACKAGE),
         defaultDisableIfAppMissing = true,
         nativeLaunch = SearchEngineIntents::openTruecaller,
-        featureFlag = FeatureFlag.TRUECALLER_SEARCH_ENGINE,
     ),
     ;
 

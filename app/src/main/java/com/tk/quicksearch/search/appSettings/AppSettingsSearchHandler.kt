@@ -8,7 +8,6 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
-import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 
 internal const val APP_SETTINGS_RESULT_LIMIT = 25
 
@@ -181,9 +180,9 @@ class AppSettingsSearchHandler(
                 AppSettingVisibilityRule.AUTO_OPEN_APPS_ONLY ->
                     userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
                 AppSettingVisibilityRule.HOME_SECTION_TITLES ->
-                    FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled && !userPreferences.isCardLayoutEnabled()
+                    !userPreferences.isCardLayoutEnabled()
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
-                    FeatureFlag.OVERLAY_TRANSPARENCY.isEnabled && userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
+                    userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
             }
     }
 

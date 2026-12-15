@@ -13,7 +13,6 @@ import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
-import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.widgetsPanel.HomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard
 import com.tk.quicksearch.widgetsPanel.homeWidgetEditTapGuard
@@ -361,7 +360,6 @@ fun SearchScreen(
         LocalCompactLayoutEnabled provides !state.cardLayoutEnabled,
         com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible provides
             (state.cardLayoutEnabled ||
-                !FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled ||
                 state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.HOME_SECTION_TITLES.setting)),
         com.tk.quicksearch.search.apps.LocalShowFullAppNames provides
             state.isBooleanSettingEnabled(com.tk.quicksearch.search.appSettings.BooleanSettings.FULL_APP_NAMES.setting),

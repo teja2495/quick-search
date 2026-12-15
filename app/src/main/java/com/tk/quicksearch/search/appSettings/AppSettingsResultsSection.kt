@@ -60,7 +60,6 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.AppLanguageManager
-import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.hapticToggle
@@ -360,7 +359,7 @@ internal fun AppSettingResultRow(
                 AutoOpenTopResultInlineCheckboxes()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.APP_LABELS) {
                 FullAppNamesInlineCheckbox()
-            } else if (FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled && checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
+            } else if (checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {
                 HomeSectionTitlesInlineCheckbox()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX) {
                 AliasSuffixSpaceInlineCheckbox()

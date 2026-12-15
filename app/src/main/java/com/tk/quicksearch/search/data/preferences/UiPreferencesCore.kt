@@ -6,7 +6,6 @@ import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchSection
-import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 
 open class UiPreferencesCore(context: Context) : BasePreferences(context) {
     init {
@@ -485,7 +484,6 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
             )
 
     fun getOverlayTransparency(): Float {
-        if (!FeatureFlag.OVERLAY_TRANSPARENCY.isEnabled) return UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY
         return prefs.getFloat(UiPreferences.KEY_OVERLAY_TRANSPARENCY, UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY)
                 .coerceIn(0f, 1f)
     }

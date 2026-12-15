@@ -59,7 +59,6 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.isAmoledSurfaceTheme
-import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.util.hapticToggle
 import kotlin.math.roundToInt
 
@@ -112,8 +111,7 @@ fun AppThemeCard(
     val showAmoledThemeToggle = isDarkMode && !deviceThemeEnabled
     // The AMOLED overlay is always solid black, so there is nothing to adjust there.
     val showOverlayTransparency =
-            FeatureFlag.OVERLAY_TRANSPARENCY.isEnabled &&
-                    overlayModeEnabled &&
+            overlayModeEnabled &&
                     !isAmoledSurfaceTheme(amoledThemeEnabled, selectedTheme, isDarkMode, deviceThemeEnabled)
     val amoledPreviewActive = amoledThemeEnabled && isDarkMode
     var showCustomPaletteDialog by rememberSaveable { mutableStateOf(false) }
