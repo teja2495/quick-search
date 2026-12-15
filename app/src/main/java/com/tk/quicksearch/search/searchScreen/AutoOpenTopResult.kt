@@ -36,8 +36,9 @@ internal fun AutoOpenTopResult(
 ) {
     val enabled = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
     val voiceOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting)
+    val appsOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting)
     // Changing the setting from its search result must not act on the query already entered.
-    LaunchedEffect(enabled, voiceOnly) { queryTracker.consume() }
+    LaunchedEffect(enabled, voiceOnly, appsOnly) { queryTracker.consume() }
     if (!enabled) return
 
     val currentState by rememberUpdatedState(state)
@@ -68,7 +69,7 @@ internal fun AutoOpenTopResult(
 }
 
 /**
- * Opens the result shown first, as Enter would, but never falls back to a web search and never
+ * Opens the result shown first, as Enter would (only an app when App Results Only is on), but never falls back to a web search and never
  * flips a setting. Returns false when there was nothing to open.
  */
 internal fun openTopLocalResult(
@@ -83,7 +84,9 @@ internal fun openTopLocalResult(
     calendarParams: CalendarSectionParams,
     notesParams: NotesSectionParams,
 ): Boolean {
+    val appsOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting)
     if (topMatch != null) {
+        if (appsOnly && topMatch !is TopMatchItem.App && topMatch !is TopMatchItem.AppGrid) return false
         if (topMatch is TopMatchItem.Other) return false
         if (topMatch is TopMatchItem.AppSetting && topMatch.setting.isToggleAction) return false
         return openTopMatch(topMatch, params) != null
@@ -92,6 +95,7 @@ internal fun openTopLocalResult(
         onAppClick(firstSubmittableGridApp)
         return true
     }
+    if (appsOnly) return false
     // Enter opens an address in the browser ahead of these results.
     if (isLikelyWebUrl(state.query.trim())) return false
     return openFirstSectionResult(

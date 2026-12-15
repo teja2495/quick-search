@@ -135,6 +135,12 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting, enabled),
             )
         },
+        autoOpenAppsOnly = uiState.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting),
+        onAutoOpenAppsOnlyChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting, enabled),
+            )
+        },
         aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
         onAliasTriggerAfterSpaceChange = { enabled ->
             viewModel.applySettingsCommand(

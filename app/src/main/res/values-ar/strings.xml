@@ -346,8 +346,9 @@
     <string name="top_result_indicator_toggle_desc">تمييز أفضل نتيجة يمكن فتحها باستخدام لوحة المفاتيح.</string>
     <string name="top_result_indicator_toggle_title">مؤشر أفضل نتيجة</string>
     <string name="auto_open_top_result_toggle_title">فتح أفضل نتيجة تلقائيًا</string>
-    <string name="auto_open_top_result_toggle_desc">يفتح Quick Search أفضل نتيجة تلقائيًا بعد انتهائك من الكتابة</string>
+    <string name="auto_open_top_result_toggle_desc">يفتح أفضل نتيجة بعد انتهائك من الكتابة</string>
     <string name="auto_open_top_result_voice_only">فقط عند استخدام البحث الصوتي</string>
+    <string name="auto_open_top_result_apps_only">نتائج التطبيقات فقط</string>
     <string name="open_top_result_using_keyboard_toggle_title">مفتاح الإدخال يفتح أفضل نتيجة</string>
     <string name="open_top_result_using_keyboard_toggle_desc">سيؤدي مفتاح الإدخال/تم في لوحة المفاتيح إلى فتح أفضل نتيجة</string>
     <string name="include_non_launchable_apps_toggle_title">تطبيقات غير قابلة للتشغيل</string>

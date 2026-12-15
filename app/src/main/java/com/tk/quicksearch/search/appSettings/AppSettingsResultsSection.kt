@@ -357,7 +357,7 @@ internal fun AppSettingResultRow(
             } else if (checked && setting.id == BooleanSettings.COMPACT_PINNED_CONTACTS.setting.searchId) {
                 CompactPinnedContactLabelsInlineCheckbox()
             } else if (checked && setting.id == BooleanSettings.AUTO_OPEN_TOP_RESULT.setting.searchId) {
-                AutoOpenVoiceOnlyInlineCheckbox()
+                AutoOpenTopResultInlineCheckboxes()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.APP_LABELS) {
                 FullAppNamesInlineCheckbox()
             } else if (FeatureFlag.HOME_SECTION_TITLES_OPTION.isEnabled && checked && setting.toggleKey == AppSettingsToggleKey.COMPACT_LAYOUT) {

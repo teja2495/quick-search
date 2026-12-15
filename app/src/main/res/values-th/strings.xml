@@ -331,8 +331,9 @@
     <string name="top_result_indicator_toggle_desc">ไฮไลต์ผลลัพธ์แรกที่เปิดได้ด้วยแป้นพิมพ์</string>
     <string name="top_result_indicator_toggle_title">ตัวบ่งชี้ผลลัพธ์แรก</string>
     <string name="auto_open_top_result_toggle_title">เปิดผลลัพธ์แรกโดยอัตโนมัติ</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search จะเปิดผลลัพธ์แรกโดยอัตโนมัติเมื่อคุณพิมพ์เสร็จ</string>
+    <string name="auto_open_top_result_toggle_desc">เปิดผลลัพธ์แรกเมื่อคุณพิมพ์เสร็จ</string>
     <string name="auto_open_top_result_voice_only">เฉพาะเมื่อใช้การค้นหาด้วยเสียง</string>
+    <string name="auto_open_top_result_apps_only">เฉพาะผลลัพธ์แอป</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter เปิดผลลัพธ์แรก</string>
     <string name="open_top_result_using_keyboard_toggle_desc">ปุ่ม Enter/เสร็จสิ้นบนแป้นพิมพ์จะเปิดผลลัพธ์แรก</string>
     <string name="include_non_launchable_apps_toggle_title">แอปที่เปิดไม่ได้</string>

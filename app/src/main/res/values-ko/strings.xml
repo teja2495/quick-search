@@ -345,8 +345,9 @@
     <string name="top_result_indicator_toggle_desc">키보드로 열 수 있는 첫 번째 결과를 강조합니다.</string>
     <string name="top_result_indicator_toggle_title">첫 번째 결과 표시</string>
     <string name="auto_open_top_result_toggle_title">첫 번째 결과 자동으로 열기</string>
-    <string name="auto_open_top_result_toggle_desc">입력을 마치면 Quick Search가 첫 번째 결과를 자동으로 엽니다</string>
+    <string name="auto_open_top_result_toggle_desc">입력을 마치면 첫 번째 결과를 엽니다</string>
     <string name="auto_open_top_result_voice_only">음성 검색을 사용할 때만</string>
+    <string name="auto_open_top_result_apps_only">앱 결과만</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter 키로 첫 번째 결과 열기</string>
     <string name="open_top_result_using_keyboard_toggle_desc">키보드의 Enter 또는 완료 키로 첫 번째 결과 열기</string>
     <string name="include_non_launchable_apps_toggle_title">실행할 수 없는 앱</string>

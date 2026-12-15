@@ -33,6 +33,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
+import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.AppThemeMode
@@ -108,6 +109,8 @@ data class AppSettingInlineControls(
     val onHomeSectionTitlesChange: (Boolean) -> Unit = {},
     val autoOpenVoiceOnly: Boolean = false,
     val onAutoOpenVoiceOnlyChange: (Boolean) -> Unit = {},
+    val autoOpenAppsOnly: Boolean = false,
+    val onAutoOpenAppsOnlyChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -390,15 +393,16 @@ internal fun HomeSectionTitlesInlineCheckbox() {
     )
 }
 
-/** Only when using voice search, nested under the Automatically Open Top Result row while it's on. */
+/** The checkboxes nested under the Automatically Open Top Result row while it's on. */
 @Composable
-internal fun AutoOpenVoiceOnlyInlineCheckbox() {
+internal fun AutoOpenTopResultInlineCheckboxes() {
     val controls = LocalAppSettingInlineControls.current
-    SettingsNestedCheckbox(
-        label = stringResource(R.string.auto_open_top_result_voice_only),
-        checked = controls.autoOpenVoiceOnly,
-        onCheckedChange = controls.onAutoOpenVoiceOnlyChange,
-        modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    AutoOpenTopResultCheckboxes(
+        voiceOnly = controls.autoOpenVoiceOnly,
+        onVoiceOnlyChange = controls.onAutoOpenVoiceOnlyChange,
+        appsOnly = controls.autoOpenAppsOnly,
+        onAppsOnlyChange = controls.onAutoOpenAppsOnlyChange,
+        modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
     )
 }
 

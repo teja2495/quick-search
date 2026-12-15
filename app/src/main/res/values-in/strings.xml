@@ -346,8 +346,9 @@
     <string name="top_result_indicator_toggle_desc">Sorot hasil teratas yang dapat dibuka dengan keyboard.</string>
     <string name="top_result_indicator_toggle_title">Indikator Hasil Teratas</string>
     <string name="auto_open_top_result_toggle_title">Buka Hasil Teratas Otomatis</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search otomatis membuka hasil teratas setelah Anda selesai mengetik</string>
+    <string name="auto_open_top_result_toggle_desc">Membuka hasil teratas setelah Anda selesai mengetik</string>
     <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
+    <string name="auto_open_top_result_apps_only">Hanya hasil aplikasi</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter Membuka Hasil Teratas</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Tombol Enter/Selesai pada keyboard akan membuka hasil teratas</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikasi Tanpa Peluncur</string>

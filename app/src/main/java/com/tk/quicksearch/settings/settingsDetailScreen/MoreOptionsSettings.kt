@@ -1,6 +1,7 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
 import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -37,6 +38,7 @@ import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.rememberPhysicalKeyboardConnected
@@ -247,6 +249,36 @@ fun MoreOptionsSettings(
     }
 }
 
+/** The checkboxes under Automatically Open Top Result, in Settings and in its app-setting search result. */
+@Composable
+internal fun AutoOpenTopResultCheckboxes(
+    voiceOnly: Boolean,
+    onVoiceOnlyChange: (Boolean) -> Unit,
+    appsOnly: Boolean,
+    onAppsOnlyChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
+    ) {
+        SettingsNestedCheckbox(
+            label = stringResource(R.string.auto_open_top_result_apps_only),
+            checked = appsOnly,
+            onCheckedChange = onAppsOnlyChange,
+            modifier = Modifier.fillMaxWidth(),
+            shape = AppShapes.segment(index = 0, count = 2, outer = DesignTokens.CornerLarge),
+        )
+        SettingsNestedCheckbox(
+            label = stringResource(R.string.auto_open_top_result_voice_only),
+            checked = voiceOnly,
+            onCheckedChange = onVoiceOnlyChange,
+            modifier = Modifier.fillMaxWidth(),
+            shape = AppShapes.segment(index = 1, count = 2, outer = DesignTokens.CornerLarge),
+        )
+    }
+}
+
 /** A card of toggles; with a [title] it is a collapsible card whose header is that title. */
 @Composable
 private fun MoreOptionsToggleGroup(
@@ -283,11 +315,12 @@ private fun MoreOptionsToggleGroup(
                     count = count,
                     expandedContent = {
                         val voiceOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting
-                        SettingsNestedCheckbox(
-                            label = stringResource(voiceOnly.titleRes),
-                            checked = voiceOnly.valueIn(booleanSettings),
-                            onCheckedChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(voiceOnly, it)) },
-                            modifier = Modifier.fillMaxWidth(),
+                        val appsOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting
+                        AutoOpenTopResultCheckboxes(
+                            voiceOnly = voiceOnly.valueIn(booleanSettings),
+                            onVoiceOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(voiceOnly, it)) },
+                            appsOnly = appsOnly.valueIn(booleanSettings),
+                            onAppsOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(appsOnly, it)) },
                         )
                     },
                 )

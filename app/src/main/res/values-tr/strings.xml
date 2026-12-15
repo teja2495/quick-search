@@ -346,8 +346,9 @@
     <string name="top_result_indicator_toggle_desc">Klavye ile açılabilecek en üstteki sonucu vurgula.</string>
     <string name="top_result_indicator_toggle_title">En iyi sonuç göstergesi</string>
     <string name="auto_open_top_result_toggle_title">En iyi sonucu otomatik aç</string>
-    <string name="auto_open_top_result_toggle_desc">Yazmayı bitirdiğinizde Quick Search en iyi sonucu otomatik olarak açar</string>
+    <string name="auto_open_top_result_toggle_desc">Yazmayı bitirdiğinizde en iyi sonucu açar</string>
     <string name="auto_open_top_result_voice_only">Yalnızca sesli arama kullanılırken</string>
+    <string name="auto_open_top_result_apps_only">Yalnızca uygulama sonuçları</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter en iyi sonucu açar</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Klavyedeki Enter/Bitti tuşu en iyi sonucu açar</string>
     <string name="include_non_launchable_apps_toggle_title">Başlatılamayan Uygulamalar</string>

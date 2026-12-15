@@ -346,8 +346,9 @@
     <string name="top_result_indicator_toggle_desc">Destaca el primer resultado que se puede abrir directamente con el teclado.</string>
     <string name="top_result_indicator_toggle_title">Indicador de mejor resultado</string>
     <string name="auto_open_top_result_toggle_title">Abrir el mejor resultado automáticamente</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search abre automáticamente el mejor resultado cuando terminas de escribir</string>
+    <string name="auto_open_top_result_toggle_desc">Abre el mejor resultado cuando terminas de escribir</string>
     <string name="auto_open_top_result_voice_only">Solo al usar la búsqueda por voz</string>
+    <string name="auto_open_top_result_apps_only">Solo resultados de apps</string>
     <string name="open_top_result_using_keyboard_toggle_title">Intro abre el mejor resultado</string>
     <string name="open_top_result_using_keyboard_toggle_desc">La tecla Intro/Listo abrirá el mejor resultado</string>
     <string name="include_non_launchable_apps_toggle_title">Aplicaciones no ejecutables</string>

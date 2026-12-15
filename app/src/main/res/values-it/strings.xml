@@ -346,8 +346,9 @@
     <string name="top_result_indicator_toggle_desc">Evidenzia il primo risultato che può essere aperto direttamente con la tastiera.</string>
     <string name="top_result_indicator_toggle_title">Indicatore miglior risultato</string>
     <string name="auto_open_top_result_toggle_title">Apri automaticamente il miglior risultato</string>
-    <string name="auto_open_top_result_toggle_desc">Quick Search apre automaticamente il miglior risultato quando finisci di digitare</string>
+    <string name="auto_open_top_result_toggle_desc">Apre il miglior risultato quando finisci di digitare</string>
     <string name="auto_open_top_result_voice_only">Solo quando usi la ricerca vocale</string>
+    <string name="auto_open_top_result_apps_only">Solo risultati delle app</string>
     <string name="open_top_result_using_keyboard_toggle_title">Invio apre il miglior risultato</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Il tasto Invio/Fine della tastiera aprirà il miglior risultato</string>
     <string name="include_non_launchable_apps_toggle_title">App non avviabili</string>
