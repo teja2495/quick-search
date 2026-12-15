@@ -65,6 +65,7 @@ internal class AllAppsFolderDragState(
         private set
     private var startCenter = Offset.Zero
     private var settleJob: Job? = null
+    private var autoScrollEdgePx = 0f
 
     fun start(draggedApp: AppInfo) {
         val tile = tileOf(draggedApp.launchCountKey()) ?: return
@@ -110,33 +111,56 @@ internal class AllAppsFolderDragState(
             }
     }
 
-    /** Scrolls the grid while the dragged app is held near an edge it was moved toward. */
+    /**
+     * Scrolls the grid while the dragged app is held near an edge it was moved toward. Apps passing
+     * under the finger meanwhile aren't merge targets, so the grid doesn't stop on them; once the
+     * grid can't scroll further that way, whatever is under the finger can be merged with.
+     */
     suspend fun autoScroll(
         edgePx: Float,
         maxSpeedPx: Float,
     ) {
+        autoScrollEdgePx = edgePx
+        var wasScrolling = false
         var lastFrame = withFrameNanos { it }
         while (isDragging) {
             val frame = withFrameNanos { it }
             val seconds = (frame - lastFrame) / 1_000_000_000f
             lastFrame = frame
-            // Resting on an app to group with it holds the grid still.
-            if (merge.candidate != null) continue
-            val viewportHeight = gridState.layoutInfo.viewportSize.height
-            val intoTop = (edgePx - center.y).takeIf { center.y < startCenter.y } ?: 0f
-            val intoBottom = (center.y - (viewportHeight - edgePx)).takeIf { center.y > startCenter.y } ?: 0f
-            val depth =
-                when {
-                    intoTop > 0f -> -intoTop
-                    intoBottom > 0f -> intoBottom
-                    else -> continue
-                }
-            val scrolled = gridState.scrollBy((depth / edgePx).coerceIn(-1f, 1f) * maxSpeedPx * seconds)
-            if (scrolled != 0f) updateMergeTarget()
+            val depth = scrollDepth()
+            if (depth == 0f) {
+                // Reached the end, or moved out of the edge: pick up the app under the finger.
+                if (wasScrolling) updateMergeTarget()
+                wasScrolling = false
+                continue
+            }
+            wasScrolling = true
+            merge.clear()
+            gridState.scrollBy((depth / edgePx).coerceIn(-1f, 1f) * maxSpeedPx * seconds)
         }
     }
 
+    /**
+     * How far the dragged app reaches into an edge it was moved toward and the grid can still scroll
+     * toward: negative at the top, positive at the bottom, zero when it shouldn't scroll.
+     */
+    private fun scrollDepth(): Float {
+        val edgePx = autoScrollEdgePx
+        if (edgePx <= 0f) return 0f
+        val viewportHeight = gridState.layoutInfo.viewportSize.height
+        val intoTop = edgePx - center.y
+        if (intoTop > 0f && center.y < startCenter.y && gridState.canScrollBackward) return -intoTop
+        val intoBottom = center.y - (viewportHeight - edgePx)
+        if (intoBottom > 0f && center.y > startCenter.y && gridState.canScrollForward) return intoBottom
+        return 0f
+    }
+
     private fun updateMergeTarget() {
+        // The grid is scrolling under the finger: nothing is being aimed at yet.
+        if (scrollDepth() != 0f) {
+            merge.clear()
+            return
+        }
         val draggedKey = app?.launchCountKey()
         val target =
             gridState.layoutInfo.visibleItemsInfo.firstOrNull { item ->

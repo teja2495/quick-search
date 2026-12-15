@@ -3,7 +3,6 @@ package com.tk.quicksearch.search.apps
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -152,20 +151,43 @@ internal fun rememberPinnedGridDragModifier(
                         currentPinnedDrag?.invoke(initialDrag.x, initialDrag.y)
                     }
                     var lastRootPosition = coordinatesHolder[0]?.takeIf { it.isAttached }?.localToRoot(drag.position)
-                    completed =
-                            drag(drag.id) { change ->
-                                val coordinates = coordinatesHolder[0]?.takeIf { it.isAttached }
-                                val rootPosition = coordinates?.localToRoot(change.position)
-                                val dragAmount =
-                                        if (rootPosition != null && lastRootPosition != null) {
-                                            rootPosition - lastRootPosition!!
-                                        } else {
-                                            change.positionChange()
-                                        }
-                                lastRootPosition = rootPosition
-                                change.consume()
-                                currentPinnedDrag?.invoke(dragAmount.x, dragAmount.y)
+                    // Consumes every change until release, not just the moves: a scrolling parent
+                    // still tracks this pointer, its touch slop counts the moves made here, and a
+                    // stationary update left unconsumed would make it scroll the whole drag distance.
+                    var pointerId = drag.id
+                    var finished: Boolean? = null
+                    while (finished == null) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == pointerId }
+                        if (change == null) {
+                            finished = false
+                            continue
+                        }
+                        if (!change.pressed) {
+                            event.changes.forEach { it.consume() }
+                            // Another finger still down takes over the drag, as `drag` would.
+                            val next = event.changes.firstOrNull { it.pressed }
+                            if (next == null) {
+                                finished = true
+                            } else {
+                                pointerId = next.id
+                                lastRootPosition = coordinatesHolder[0]?.takeIf { it.isAttached }?.localToRoot(next.position)
                             }
+                            continue
+                        }
+                        val coordinates = coordinatesHolder[0]?.takeIf { it.isAttached }
+                        val rootPosition = coordinates?.localToRoot(change.position)
+                        val dragAmount =
+                                if (rootPosition != null && lastRootPosition != null) {
+                                    rootPosition - lastRootPosition!!
+                                } else {
+                                    change.positionChange()
+                                }
+                        lastRootPosition = rootPosition
+                        event.changes.forEach { it.consume() }
+                        if (dragAmount != Offset.Zero) currentPinnedDrag?.invoke(dragAmount.x, dragAmount.y)
+                    }
+                    completed = finished == true
                 } finally {
                     currentLocalDraggingChange(false)
                     currentPinnedDragEnd?.invoke(completed)
