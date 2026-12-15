@@ -1,9 +1,7 @@
-- New Languages: Bengali, Tamil, Thai, Ukrainian, Urdu, and Vietnamese
-- New Widget: Calendar
-- New AI provider: OpenRouter
-- New web search provider for models: Keenable
-- Tweaked Overlay design
-- In-App Browser fixes and enhancements
-- Long press a search engine to open it in its app or the In-App Browser, whichever isn't the default
-- Reorder pages in the widget panel
+- Folders in All Apps Drawer: drag one app onto another to create a folder
+- Option to automatically open the top result after you finish typing (in More Options settings)
+- Option to adjust Overlay transparency (in Appearance settings)
+- New search engine: Truecaller
+- Option to hide section titles in Home when using Compact Layout
+- In-app browser refinements
 - Performance improvements and bug fixes
