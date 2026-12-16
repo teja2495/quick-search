@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">पिछले संस्करण</string>
     <string name="release_notes_previous_versions_unavailable">पिछले संस्करण लोड नहीं हो सके</string>
     <string name="release_notes_action_got_it">समझ गया</string>
+    <string name="anniversary_see_whats_new">देखें क्या नया है</string>
+    <string name="anniversary_see_whats_new_in_version">देखें v%1$s में क्या नया है</string>
+    <string name="anniversary_celebration_title">Quick Search 1 साल का हो गया!</string>
+    <string name="anniversary_celebration_message">आप सभी के समर्थन और सुझावों के लिए धन्यवाद 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">पहले साल में हमने %d अपडेट जारी किया</item>
+        <item quantity="other">पहले साल में हमने %d अपडेट जारी किए</item>
+    </plurals>
     <string name="settings_release_notes_title">रिलीज़ नोट्स</string>
     <string name="settings_release_notes_desc">इस संस्करण के रिलीज़ नोट्स देखें</string>
     <string name="update_card_title">क्विक सर्च के लिए नया अपडेट उपलब्ध है!</string>

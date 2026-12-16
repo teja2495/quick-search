@@ -1120,6 +1120,14 @@
     <string name="release_notes_previous_versions">Previous versions</string>
     <string name="release_notes_previous_versions_unavailable">Couldn\'t load previous versions</string>
     <string name="release_notes_action_got_it">Got it</string>
+    <string name="anniversary_see_whats_new">See what\'s new</string>
+    <string name="anniversary_see_whats_new_in_version">See what\'s new in v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search is 1 year old!</string>
+    <string name="anniversary_celebration_message">Thank you all for your support and feedback 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">We shipped %d update in our first year</item>
+        <item quantity="other">We shipped %d updates in our first year</item>
+    </plurals>
     <string name="settings_release_notes_title">Release Notes</string>
     <string name="settings_release_notes_desc">View the release notes for this version</string>
     <string name="update_card_title">New update is available for Quick Search!</string>

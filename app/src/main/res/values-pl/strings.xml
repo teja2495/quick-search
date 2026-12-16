@@ -1114,6 +1114,16 @@ www.google.com/search?q={{query}}</string>
     <string name="release_notes_previous_versions">Poprzednie wersje</string>
     <string name="release_notes_previous_versions_unavailable">Nie udało się załadować poprzednich wersji</string>
     <string name="release_notes_action_got_it">Rozumiem</string>
+    <string name="anniversary_see_whats_new">Zobacz, co nowego</string>
+    <string name="anniversary_see_whats_new_in_version">Zobacz, co nowego w v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search ma już rok!</string>
+    <string name="anniversary_celebration_message">Dziękujemy wszystkim za wsparcie i opinie 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">W pierwszym roku wydaliśmy %d aktualizację</item>
+        <item quantity="few">W pierwszym roku wydaliśmy %d aktualizacje</item>
+        <item quantity="many">W pierwszym roku wydaliśmy %d aktualizacji</item>
+        <item quantity="other">W pierwszym roku wydaliśmy %d aktualizacji</item>
+    </plurals>
     <string name="settings_release_notes_title">Informacje o wydaniu</string>
     <string name="settings_release_notes_desc">Zobacz informacje o wydaniu dla tej wersji</string>
     <string name="update_card_title">Dostępna jest nowa aktualizacja Quick Search!</string>

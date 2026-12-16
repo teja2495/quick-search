@@ -1066,6 +1066,13 @@
     <string name="release_notes_previous_versions">历史版本</string>
     <string name="release_notes_previous_versions_unavailable">无法加载历史版本</string>
     <string name="release_notes_action_got_it">知道了</string>
+    <string name="anniversary_see_whats_new">查看新功能</string>
+    <string name="anniversary_see_whats_new_in_version">查看 v%1$s 新功能</string>
+    <string name="anniversary_celebration_title">Quick Search 一周岁啦！</string>
+    <string name="anniversary_celebration_message">感谢大家的支持与反馈 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">第一年我们发布了 %d 次更新</item>
+    </plurals>
     <string name="settings_release_notes_title">版本更新日志</string>
     <string name="settings_release_notes_desc">查看此版本的更新日志</string>
     <string name="update_card_title">Quick Search 有新更新可用！</string>

@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">முந்தைய பதிப்புகள்</string>
     <string name="release_notes_previous_versions_unavailable">முந்தைய பதிப்புகளை ஏற்ற முடியவில்லை</string>
     <string name="release_notes_action_got_it">புரிந்தது</string>
+    <string name="anniversary_see_whats_new">புதியவற்றைப் பார்</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s-இல் புதியவற்றைப் பார்</string>
+    <string name="anniversary_celebration_title">Quick Search-க்கு 1 வயது ஆனது!</string>
+    <string name="anniversary_celebration_message">உங்கள் அனைவரின் ஆதரவுக்கும் கருத்துகளுக்கும் நன்றி 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">முதல் ஆண்டில் %d புதுப்பிப்பை வெளியிட்டோம்</item>
+        <item quantity="other">முதல் ஆண்டில் %d புதுப்பிப்புகளை வெளியிட்டோம்</item>
+    </plurals>
     <string name="settings_release_notes_title">வெளியீட்டு குறிப்புகள்</string>
     <string name="settings_release_notes_desc">இந்த பதிப்பிற்கான வெளியீட்டு குறிப்புகளைப் பார்க்கவும்</string>
     <string name="update_card_title">Quick Search க்கு புதிய புதுப்பிப்பு கிடைக்கிறது!</string>

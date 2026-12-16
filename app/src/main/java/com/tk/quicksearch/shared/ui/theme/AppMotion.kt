@@ -57,6 +57,16 @@ object AppMotion {
             visibilityThreshold = 0.0005f,
         )
 
+    /** Damping of the playful bounce: low enough for a visible overshoot and a second hop. */
+    const val PlayfulBounceDamping = 0.42f
+
+    /**
+     * Springy landing for celebratory moments only, such as the anniversary cake dropping in.
+     * Too lively for everyday UI.
+     */
+    fun <T> playfulBounce(): SpringSpec<T> =
+        spring(dampingRatio = PlayfulBounceDamping, stiffness = Spring.StiffnessLow)
+
     /** Scale and fade of a grid tile being dragged, merged into a folder, or dropped. */
     fun <T> dragFeedback(): SpringSpec<T> = spring(stiffness = Spring.StiffnessMediumLow)
 
@@ -76,6 +86,12 @@ object AppMotion {
 
     /** Emphasized accelerate for elements leaving the screen. */
     val EmphasizedAccelerateEasing: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+
+    /**
+     * Even ease in and out, slow at both ends with no fast start, for a glide that should read as
+     * one smooth motion, such as the anniversary popup growing to show its button.
+     */
+    val SmoothInOutEasing: Easing = CubicBezierEasing(0.45f, 0f, 0.55f, 1f)
 
     // Durations (ms) for tweens and fades -------------------------------------------------
     // Steps of the Material 3 duration scale (short1 50 ... long1 450, extraLong1 700). Snap a

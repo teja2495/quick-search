@@ -105,6 +105,7 @@ internal fun SearchScreenDialogLogic(
     onDismissShortcutIconEdit: () -> Unit,
     onSetAppShortcutIconOverride: (StaticShortcut, String?) -> Unit,
     getAppShortcutIconOverride: (String) -> String?,
+    isOverlayPresentation: Boolean = false,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val context = LocalContext.current
@@ -238,6 +239,7 @@ internal fun SearchScreenDialogLogic(
     // All dialogs
     SearchScreenDialogs(
         state = state,
+        isOverlayPresentation = isOverlayPresentation,
         nicknameDialogState = nicknameDialogState,
         triggerDialogState = triggerDialogState,
         onPhoneNumberSelected = onPhoneNumberSelected,

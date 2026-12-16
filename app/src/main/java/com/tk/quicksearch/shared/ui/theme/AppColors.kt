@@ -226,6 +226,12 @@ object AppColors {
             SecondaryIconTint
         }
 
+    /** Candle flame on the anniversary popup's cake; a flame keeps its color in every theme. */
+    val CelebrationFlame: Color = Color(0xFFFFB300)
+
+    /** Bright core of [CelebrationFlame]. */
+    val CelebrationFlameCore: Color = Color(0xFFFFF1B8)
+
     /** Solid charcoal for elevated cards on AMOLED true-black backgrounds. */
     val AmoledCardBackground: Color = Color(0xFF161616)
 

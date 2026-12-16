@@ -1066,6 +1066,13 @@
     <string name="release_notes_previous_versions">Các phiên bản trước</string>
     <string name="release_notes_previous_versions_unavailable">Không thể tải các phiên bản trước</string>
     <string name="release_notes_action_got_it">Hiểu rồi</string>
+    <string name="anniversary_see_whats_new">Xem có gì mới</string>
+    <string name="anniversary_see_whats_new_in_version">Xem có gì mới trong v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search tròn 1 tuổi!</string>
+    <string name="anniversary_celebration_message">Cảm ơn mọi người đã ủng hộ và góp ý 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">Năm đầu tiên, chúng tôi đã ra mắt %d bản cập nhật</item>
+    </plurals>
     <string name="settings_release_notes_title">Ghi chú phát hành</string>
     <string name="settings_release_notes_desc">Xem ghi chú phát hành cho phiên bản này</string>
     <string name="update_card_title">Đã có bản cập nhật mới cho Quick Search!</string>

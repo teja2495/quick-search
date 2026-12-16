@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">Önceki sürümler</string>
     <string name="release_notes_previous_versions_unavailable">Önceki sürümler yüklenemedi</string>
     <string name="release_notes_action_got_it">Anladım</string>
+    <string name="anniversary_see_whats_new">Yenilikleri gör</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s yeniliklerini gör</string>
+    <string name="anniversary_celebration_title">Quick Search 1 yaşında!</string>
+    <string name="anniversary_celebration_message">Desteğiniz ve geri bildirimleriniz için hepinize teşekkürler 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">İlk yılımızda %d güncelleme yayınladık</item>
+        <item quantity="other">İlk yılımızda %d güncelleme yayınladık</item>
+    </plurals>
     <string name="settings_release_notes_title">Sürüm notları</string>
     <string name="settings_release_notes_desc">Bu sürümün notlarını görüntüle</string>
     <string name="update_card_title">Quick Search için yeni bir güncelleme mevcut!</string>

@@ -1108,6 +1108,16 @@
     <string name="release_notes_previous_versions">Предыдущие версии</string>
     <string name="release_notes_previous_versions_unavailable">Не удалось загрузить предыдущие версии</string>
     <string name="release_notes_action_got_it">Понятно</string>
+    <string name="anniversary_see_whats_new">Что нового</string>
+    <string name="anniversary_see_whats_new_in_version">Что нового в v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search исполнился год!</string>
+    <string name="anniversary_celebration_message">Спасибо всем за поддержку и отзывы 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">За первый год мы выпустили %d обновление</item>
+        <item quantity="few">За первый год мы выпустили %d обновления</item>
+        <item quantity="many">За первый год мы выпустили %d обновлений</item>
+        <item quantity="other">За первый год мы выпустили %d обновления</item>
+    </plurals>
     <string name="settings_release_notes_title">Примечания к выпуску</string>
     <string name="settings_release_notes_desc">Посмотреть примечания к этому выпуску</string>
     <string name="update_card_title">Доступно новое обновление для Quick Search!</string>

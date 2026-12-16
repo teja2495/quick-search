@@ -1065,6 +1065,13 @@
     <string name="release_notes_previous_versions">이전 버전</string>
     <string name="release_notes_previous_versions_unavailable">이전 버전을 불러오지 못했습니다.</string>
     <string name="release_notes_action_got_it">확인</string>
+    <string name="anniversary_see_whats_new">새로운 기능 보기</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s의 새로운 기능 보기</string>
+    <string name="anniversary_celebration_title">Quick Search가 1주년을 맞았어요!</string>
+    <string name="anniversary_celebration_message">응원과 피드백을 보내 주신 모든 분께 감사드려요 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">첫해에 %d번의 업데이트를 출시했어요</item>
+    </plurals>
     <string name="settings_release_notes_title">업데이트 내역</string>
     <string name="settings_release_notes_desc">이 버전의 업데이트 내역 보기</string>
     <string name="update_card_title">Quick Search의 새 업데이트가 있습니다!</string>

@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">Προηγούμενες εκδόσεις</string>
     <string name="release_notes_previous_versions_unavailable">Δεν ήταν δυνατή η φόρτωση προηγούμενων εκδόσεων</string>
     <string name="release_notes_action_got_it">Κατανόησα</string>
+    <string name="anniversary_see_whats_new">Δείτε τι νέο υπάρχει</string>
+    <string name="anniversary_see_whats_new_in_version">Δείτε τι νέο υπάρχει στην v%1$s</string>
+    <string name="anniversary_celebration_title">Το Quick Search έγινε 1 έτους!</string>
+    <string name="anniversary_celebration_message">Σας ευχαριστούμε όλους για την υποστήριξη και τα σχόλιά σας 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">Κυκλοφορήσαμε %d ενημέρωση τον πρώτο μας χρόνο</item>
+        <item quantity="other">Κυκλοφορήσαμε %d ενημερώσεις τον πρώτο μας χρόνο</item>
+    </plurals>
     <string name="settings_release_notes_title">Σημειώσεις έκδοσης</string>
     <string name="settings_release_notes_desc">Δείτε τις σημειώσεις έκδοσης για αυτήν την έκδοση</string>
     <string name="update_card_title">Μια νέα ενημέρωση είναι διαθέσιμη για το Quick Search!</string>

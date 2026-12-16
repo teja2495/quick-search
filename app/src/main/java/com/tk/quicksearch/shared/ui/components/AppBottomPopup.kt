@@ -81,6 +81,10 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
  *   [fixedTopContent]), for callers that need to read its offset.
  * @param contentScrollEnabled Whether the user can scroll that content; its position is kept.
  * @param bottomOverlay Optional content drawn over the popup's bottom edge, clipped to its shape.
+ * @param dismissible Whether the user can dismiss the popup by tapping outside it, swiping it down
+ *   or pressing back. When false, only the popup's own actions close it.
+ * @param backgroundContent Optional decoration drawn behind everything in the popup, filling it and
+ *   clipped to its shape. Pair it with a transparent [contentCardColor] to show it through the card.
  * @param content Content rendered inside the scrollable card.
  */
 @Composable
@@ -108,6 +112,8 @@ fun AppBottomPopup(
     contentScrollState: ScrollState? = null,
     contentScrollEnabled: Boolean = true,
     bottomOverlay: (@Composable BoxScope.() -> Unit)? = null,
+    backgroundContent: (@Composable BoxScope.() -> Unit)? = null,
+    dismissible: Boolean = true,
     showCloseButton: Boolean = true,
     animateSizeChanges: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
@@ -127,6 +133,8 @@ fun AppBottomPopup(
             DialogProperties(
                 usePlatformDefaultWidth = false,
                 decorFitsSystemWindows = false,
+                dismissOnBackPress = dismissible,
+                dismissOnClickOutside = dismissible,
             ),
     ) {
         val enterProgress =
@@ -144,8 +152,8 @@ fun AppBottomPopup(
         ) {
             // The scrim is a sibling of the sheet. Back and the header close action handle dismissal
             // for accessibility without adding an invisible focus stop to the dialog.
-            Box(Modifier.matchParentSize().pointerInput(onDismiss) {
-                detectTapGestures(onTap = { onDismiss() })
+            Box(Modifier.matchParentSize().pointerInput(onDismiss, dismissible) {
+                detectTapGestures(onTap = { if (dismissible) onDismiss() })
             })
             Surface(
                 modifier =
@@ -162,6 +170,7 @@ fun AppBottomPopup(
                         }
                         .offset { IntOffset(0, offsetY.value.roundToInt()) }
                         .draggable(
+                            enabled = dismissible,
                             orientation = Orientation.Vertical,
                             state = rememberDraggableState { delta ->
                                 coroutineScope.launch {
@@ -185,6 +194,7 @@ fun AppBottomPopup(
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ) {
                 Box {
+                    backgroundContent?.invoke(this)
                     Column(
                         modifier =
                             Modifier

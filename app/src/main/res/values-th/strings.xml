@@ -1007,6 +1007,13 @@
     <string name="release_notes_previous_versions">เวอร์ชันก่อนหน้า</string>
     <string name="release_notes_previous_versions_unavailable">ไม่สามารถโหลดเวอร์ชันก่อนหน้าได้</string>
     <string name="release_notes_action_got_it">เข้าใจแล้ว</string>
+    <string name="anniversary_see_whats_new">ดูสิ่งใหม่</string>
+    <string name="anniversary_see_whats_new_in_version">ดูสิ่งใหม่ใน v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search อายุครบ 1 ปีแล้ว!</string>
+    <string name="anniversary_celebration_message">ขอบคุณทุกคนสำหรับการสนับสนุนและความคิดเห็น 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="other">ปีแรกเราปล่อยอัปเดตไป %d ครั้ง</item>
+    </plurals>
     <string name="settings_release_notes_title">บันทึกประจำรุ่น</string>
     <string name="settings_release_notes_desc">ดูบันทึกประจำรุ่นของเวอร์ชันนี้</string>
     <string name="update_card_title">มีอัปเดตใหม่สำหรับ Quick Search!</string>

@@ -156,6 +156,9 @@ Main `AppColors` groups:
 - **Widgets:** `Widget*` (RemoteViews, so not theme-aware). Widgets that follow light and dark mode
   give Glance a day and night color, and `WidgetMaterialYou` (`widgets/utils/`) supplies the
   Material You background as a color resource, so the launcher switches them without a redraw.
+- **Celebration:** `CelebrationFlame` and `CelebrationFlameCore`, the candle flame on the
+  anniversary popup's cake. Fixed amber in every theme, since a flame has one color; the cake itself
+  uses `colorScheme` roles.
 - **Blocking waits:** `BlockingScrim` (black at `ContentHighAlpha`, both themes) and
   `OnBlockingScrim` (white) for the full-screen Refresh Data overlay.
 
@@ -401,7 +404,8 @@ The theme (`MaterialExpressiveTheme` in `Theme.kt`) runs stock components on
 `MotionScheme.expressive()`. App-owned springs mirror that scheme: `fastSpatial()` (small shape
 changes), `defaultSpatial()` (moves, rotations), `containerTransform()` (a card growing into a larger one), `settle()` (no-bounce settle such as page snaps),
 `dragFeedback()` (grid drag and merge), and
-`placement(visibilityThreshold)` (items settling into a new grid slot). Durations follow the
+`placement(visibilityThreshold)` (items settling into a new grid slot), and `playfulBounce()`
+(celebrations only, such as the anniversary cake landing). Durations follow the
 Material 3 duration scale: `DurationMicro` 50, `DurationQuick` 100 (short2), `DurationExit` 150
 (short3, exits and fades out), `DurationShort` 200, `DurationStandard` 250 (medium1),
 `DurationMedium` 300, `DurationLarge` 400 (medium4, large enter transitions), `DurationGlowFade`
@@ -410,7 +414,8 @@ these rather than raw numbers; snap to the nearest step. Looping animation perio
 morph and shimmer) are not transition durations and stay local.
 
 Tweens use the Material 3 easing curves: `EmphasizedEasing` for moves, resizes, and crossfades that
-stay on screen, `EmphasizedDecelerateEasing` for enters, and `EmphasizedAccelerateEasing` for exits.
+stay on screen, `EmphasizedDecelerateEasing` for enters, and `EmphasizedAccelerateEasing` for exits. `SmoothInOutEasing` is an even ease in and out for a glide that must read as one smooth motion
+(the anniversary popup growing to show its button).
 
 ## Typography (`Type.kt`)
 
@@ -464,7 +469,7 @@ settings and add a property in sorted order.
 | `AppBottomSheet` | Modal bottom sheet | Bottom sheets with 28dp top corners. `scrimColor = Color.Transparent` keeps the screen behind undimmed for live previews |
 | `AppPickerDrawer`, `AppPickerDrawerRow`, `AppPickerDrawerSearch` | Bottom sheet with list | Pick one item from a list, with an optional search field, header, and footer. With a search field, the drawer stays still while the keyboard opens over it (the list shortens only once the keyboard has settled, unless a footer has to ride up with it), and the focused field shows a stronger tint and the cursor without an outline. Prefer it over a dialog with a radio list. For picking several, pass `checked` to each `AppPickerDrawerRow` (a checkbox row) and confirm with a filled button in the footer, as the multi-model AI search picker does. The search bar section picker uses it with a scrollable grid |
 | `AppDrawerHeader` | Sheet header | `titleLarge` drawer header with optional leading content, optional trailing icon-button actions (`AppPickerDrawer`'s `titleActions`, such as the All Apps sort toggle), and a 48dp close button |
-| `AppBottomPopup` | Bottom sheet (floating) | Bottom-anchored floating popup with the drawer header, 28dp corners, and a 640dp max width. Opens by sliding up from the bottom (`rememberPopupWindowEnterProgress`) instead of the platform window animation, so it doesn't jump while the host's keyboard closes. With the host's keyboard open, the slide waits (at most 350ms) until that keyboard is mostly closed, so it doesn't cover the popup. `animateSizeChanges` animates height changes with the bottom anchored. `belowCardContent` pins actions below the scrolling content so they never scroll away; `showContentScrollbar` shows a scrollbar near the popup's edge while the content overflows (a primary-tinted 3dp thumb on a 1dp hairline rail) |
+| `AppBottomPopup` | Bottom sheet (floating) | Bottom-anchored floating popup with the drawer header, 28dp corners, and a 640dp max width. Opens by sliding up from the bottom (`rememberPopupWindowEnterProgress`) instead of the platform window animation, so it doesn't jump while the host's keyboard closes. With the host's keyboard open, the slide waits (at most 350ms) until that keyboard is mostly closed, so it doesn't cover the popup. `animateSizeChanges` animates height changes with the bottom anchored. `belowCardContent` pins actions below the scrolling content so they never scroll away; `showContentScrollbar` shows a scrollbar near the popup's edge while the content overflows (a primary-tinted 3dp thumb on a 1dp hairline rail). `backgroundContent` draws a decoration behind the whole popup (pair it with a transparent `contentCardColor`); `dismissible = false` turns off tap outside, swipe down and back, so only the popup's own action closes it (reserved for the one-time anniversary popup) |
 | `ItemMenuPopup` | Menu (expressive) | Long-press action menus: tonal quick-action tiles, segmented option rows, and pill buttons on `surfaceContainerHighest`. Contact action popups reuse its tiles. Reflow options so gaps fall only at the end of the last row |
 | `AppDropdownMenu`, `AppDropdownMenuItem`, `AppSelectableDropdownMenuItem`, `AppCheckboxDropdownMenuItem`, `AppDropdownMenuDivider`, `AppOverflowMenu` | Expressive vertical menu | All anchored menus use Material 3’s `DropdownMenuPopup` and `DropdownMenuGroup` with rounded surfaces and scrollable, inset rows. Deviation: the surface is `surfaceContainerHighest` in dark mode and `surfaceContainerLowest` (white) in light mode, with a level-3 shadow (`AppDropdownMenuDefaults.containerColor`), not Material's `surfaceContainerLow`, which blends into the drawers and sheets menus open over. Light mode avoids the highest container because the light scheme keeps Material's baseline lavender-grey containers, which clash with the accent pill. Single-choice rows (sort) are transparent until selected, then a `secondaryContainer` pill (matching the tonal sort button) with a trailing check. On/off options (the In-App Browser's Desktop mode) use a trailing Material checkbox with checkbox semantics; `leadingCheckbox` puts it in the icon's place instead (All Apps' Private Space Apps). Destructive actions use the error role and retain their confirmation flow. |
 | `AppSortControls` (`AppSortControls.kt`) | Split button + menu | Full-width row: a split button whose "Sort by" half stretches across the free space and opens the criteria menu (as wide as the split button) and whose trailing half toggles the direction (`connectedButtonShapes`), followed by optional `trailingActions` sized with `SortRowIconButtonSize` (All Apps adds the uninstall-selection toggle). Used by Manage Apps and the All Apps drawer. |

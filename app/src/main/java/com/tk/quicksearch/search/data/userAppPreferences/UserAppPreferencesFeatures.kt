@@ -640,5 +640,13 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setHasSeenAccessibilityPermissionDisclaimer(seen: Boolean) =
             uiPreferences.setHasSeenAccessibilityPermissionDisclaimer(seen)
 
+    fun hasSeenAnniversaryCelebration(): Boolean = uiPreferences.hasSeenAnniversaryCelebration()
+
+    fun setHasSeenAnniversaryCelebration() = uiPreferences.setHasSeenAnniversaryCelebration()
+
+    fun getAnniversaryCelebrationShowCount(): Int = uiPreferences.getAnniversaryCelebrationShowCount()
+
+    fun incrementAnniversaryCelebrationShowCount() = uiPreferences.incrementAnniversaryCelebrationShowCount()
+
     // ============================================================================
 }

@@ -1080,6 +1080,15 @@
     <string name="release_notes_previous_versions">Versions précédentes</string>
     <string name="release_notes_previous_versions_unavailable">Impossible de charger les versions précédentes</string>
     <string name="release_notes_action_got_it">J\'ai compris</string>
+    <string name="anniversary_see_whats_new">Voir les nouveautés</string>
+    <string name="anniversary_see_whats_new_in_version">Voir les nouveautés de la v%1$s</string>
+    <string name="anniversary_celebration_title">Quick Search fête ses 1 an !</string>
+    <string name="anniversary_celebration_message">Merci à tous pour votre soutien et vos retours 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">%d mise à jour publiée la première année</item>
+        <item quantity="many">%d mises à jour publiées la première année</item>
+        <item quantity="other">%d mises à jour publiées la première année</item>
+    </plurals>
     <string name="settings_release_notes_title">Notes de version</string>
     <string name="settings_release_notes_desc">Voir les notes de cette version</string>
     <string name="update_card_title">Une nouvelle mise à jour est disponible pour Quick Search !</string>

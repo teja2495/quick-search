@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import com.tk.quicksearch.search.anniversary.AnniversaryCelebration
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.permissions.shouldShowAccessibilityDisclosure
@@ -84,6 +85,7 @@ class ReleaseNotesHandler(
     }
 
     private fun showReleaseNotes(versionName: String) {
+        AnniversaryCelebration.prepareForReleaseNotes(userPreferences)
         uiStateUpdater {
             it.copy(
                 showReleaseNotesDialog = true,
@@ -98,6 +100,7 @@ class ReleaseNotesHandler(
             userPreferences.setLastSeenVersionName(versionToStore)
         }
         getCurrentVersionCode()?.let { userPreferences.setLastSeenVersionCode(it) }
+        AnniversaryCelebration.onReleaseNotesClosed()
         uiStateUpdater {
             it.copy(
                 showReleaseNotesDialog = false,

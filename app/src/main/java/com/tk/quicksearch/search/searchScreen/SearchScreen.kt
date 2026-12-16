@@ -513,6 +513,7 @@ fun SearchScreen(
         )
         SearchScreenDialogLogic(
             state = state,
+            isOverlayPresentation = isOverlayPresentation,
             nicknameDialogState = stateResult.nicknameDialogState,
             triggerDialogState = stateResult.triggerDialogState,
             contactActionPickerDialogState = stateResult.contactActionPickerDialogState,

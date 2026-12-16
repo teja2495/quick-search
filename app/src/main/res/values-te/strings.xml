@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">మునుపటి వెర్షన్‌లు</string>
     <string name="release_notes_previous_versions_unavailable">మునుపటి వెర్షన్‌లను లోడ్ చేయలేకపోయాము</string>
     <string name="release_notes_action_got_it">అర్థమైంది</string>
+    <string name="anniversary_see_whats_new">కొత్తవి చూడండి</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$sలో కొత్తవి చూడండి</string>
+    <string name="anniversary_celebration_title">Quick Searchకు 1 సంవత్సరం నిండింది!</string>
+    <string name="anniversary_celebration_message">మీ అందరి మద్దతు, అభిప్రాయాలకు ధన్యవాదాలు 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">మొదటి సంవత్సరంలో %d అప్‌డేట్ విడుదల చేశాం</item>
+        <item quantity="other">మొదటి సంవత్సరంలో %d అప్‌డేట్‌లు విడుదల చేశాం</item>
+    </plurals>
     <string name="settings_release_notes_title">రిలీజ్ నోట్స్</string>
     <string name="settings_release_notes_desc">ఈ వెర్షన్ రిలీజ్ నోట్స్ చూడండి</string>
     <string name="update_card_title">క్విక్ సెర్చ్ కోసం కొత్త అప్‌డేట్ అందుబాటులో ఉంది!</string>

@@ -1136,6 +1136,18 @@
     <string name="release_notes_previous_versions">الإصدارات السابقة</string>
     <string name="release_notes_previous_versions_unavailable">تعذّر تحميل الإصدارات السابقة</string>
     <string name="release_notes_action_got_it">حسناً</string>
+    <string name="anniversary_see_whats_new">اطّلع على الجديد</string>
+    <string name="anniversary_see_whats_new_in_version">اطّلع على الجديد في الإصدار %1$s</string>
+    <string name="anniversary_celebration_title">أصبح عمر Quick Search عامًا واحدًا!</string>
+    <string name="anniversary_celebration_message">شكرًا لكم جميعًا على دعمكم وملاحظاتكم 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="zero">أصدرنا %d تحديث في عامنا الأول</item>
+        <item quantity="one">أصدرنا تحديثًا واحدًا في عامنا الأول</item>
+        <item quantity="two">أصدرنا تحديثين في عامنا الأول</item>
+        <item quantity="few">أصدرنا %d تحديثات في عامنا الأول</item>
+        <item quantity="many">أصدرنا %d تحديثًا في عامنا الأول</item>
+        <item quantity="other">أصدرنا %d تحديث في عامنا الأول</item>
+    </plurals>
     <string name="settings_release_notes_title">ملاحظات الإصدار</string>
     <string name="settings_release_notes_desc">عرض ملاحظات إصدار هذا الإصدار</string>
     <string name="update_card_title">يتوفر تحديث جديد لـ Quick Search!</string>

@@ -1080,6 +1080,14 @@
     <string name="release_notes_previous_versions">পূর্ববর্তী সংস্করণ</string>
     <string name="release_notes_previous_versions_unavailable">আগের সংস্করণগুলো লোড করা যায়নি</string>
     <string name="release_notes_action_got_it">বুঝেছি</string>
+    <string name="anniversary_see_whats_new">নতুন কী আছে দেখুন</string>
+    <string name="anniversary_see_whats_new_in_version">v%1$s-এ নতুন কী আছে দেখুন</string>
+    <string name="anniversary_celebration_title">Quick Search-এর বয়স ১ বছর হলো!</string>
+    <string name="anniversary_celebration_message">আপনাদের সবার সমর্থন ও মতামতের জন্য ধন্যবাদ 🥳</string>
+    <plurals name="anniversary_celebration_updates">
+        <item quantity="one">প্রথম বছরে আমরা %dটি আপডেট দিয়েছি</item>
+        <item quantity="other">প্রথম বছরে আমরা %dটি আপডেট দিয়েছি</item>
+    </plurals>
     <string name="settings_release_notes_title">রিলিজ নোট</string>
     <string name="settings_release_notes_desc">এই সংস্করণের জন্য রিলিজ নোট দেখুন</string>
     <string name="update_card_title">Quick Search এর জন্য নতুন আপডেট উপলব্ধ!</string>

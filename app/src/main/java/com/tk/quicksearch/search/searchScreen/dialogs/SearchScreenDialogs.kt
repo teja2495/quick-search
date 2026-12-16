@@ -61,6 +61,7 @@ internal fun SearchScreenDialogs(
     getAllAliasWordsById: () -> Map<String, String>,
     getLastShownPhoneNumber: (Long) -> String?,
     setLastShownPhoneNumber: (Long, String) -> Unit,
+    isOverlayPresentation: Boolean = false,
 ) {
     val context = LocalContext.current
 
@@ -111,6 +112,7 @@ internal fun SearchScreenDialogs(
             versionName = state.releaseNotesVersionName,
             onAcknowledge = onReleaseNotesAcknowledged,
             onOpenPage = onReleaseNotesOpenPage,
+            blurBehind = !isOverlayPresentation,
         )
     }
 

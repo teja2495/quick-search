@@ -20,6 +20,10 @@ import androidx.core.view.WindowInsetsCompat
  * keyboard was closed when the popup opened, the host's focus is dropped so it stays closed; if it
  * was open, focus is kept and it comes back as before. With a hardware keyboard the field keeps
  * focus so typing still works.
+ *
+ * A popup that opens while another is still open over the surface (one popup handing off to the
+ * next) leaves focus alone: the first one already settled it, and the keyboard is only hidden
+ * because of that popup, so reading it now would wrongly drop the focus and keep it closed.
  */
 @Composable
 fun PreserveHostKeyboardStateEffect(active: Boolean = true) {
@@ -27,6 +31,9 @@ fun PreserveHostKeyboardStateEffect(active: Boolean = true) {
     val focusManager = LocalFocusManager.current
     val hasHardwareKeyboard =
             LocalConfiguration.current.hardKeyboardHidden == Configuration.HARDKEYBOARDHIDDEN_NO
+    val popupTracker = LocalOpenPopupTracker.current
+    // Read during composition, before the popup that this one replaces reports itself closed.
+    val opensOverAnotherPopup = remember(active) { active && popupTracker?.hasOpenPopup == true }
     val wasKeyboardVisible =
             remember(active) {
                 active &&
@@ -34,7 +41,7 @@ fun PreserveHostKeyboardStateEffect(active: Boolean = true) {
                                 ?.isVisible(WindowInsetsCompat.Type.ime()) == true
             }
     DisposableEffect(active) {
-        if (active && !wasKeyboardVisible && !hasHardwareKeyboard) {
+        if (active && !opensOverAnotherPopup && !wasKeyboardVisible && !hasHardwareKeyboard) {
             focusManager.clearFocus(force = true)
         }
         onDispose {}
