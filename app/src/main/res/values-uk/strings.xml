@@ -1571,10 +1571,15 @@
     <string name="reminders_notification_channel_description">Сповіщення про нагадування, які ви створюєте в Quick Search</string>
     <string name="reminder_notification_action_done">Готово</string>
     <string name="reminder_notification_action_snooze">Відкласти (30 хв)</string>
+    <string name="reminder_alert_dismiss">Закрити</string>
+    <string name="reminder_alert_snooze">Відкласти</string>
     <string name="reminder_new_title">Нове нагадування</string>
     <string name="reminder_edit_title">Редагувати нагадування</string>
     <string name="reminder_name_hint">Нагадування</string>
     <string name="reminder_delete">Видалити нагадування</string>
+    <string name="reminder_play_ringtone">Відтворювати мелодію дзвінка</string>
+    <string name="reminders_ringtone_channel_name">Нагадування з мелодією дзвінка</string>
+    <string name="reminders_ringtone_channel_description">Нагадування, які відтворюють мелодію дзвінка в призначений час</string>
     <string name="reminder_status_done">Готово</string>
     <string name="reminder_status_overdue">Прострочено</string>
     <string name="reminder_notification_due_at">Нагадування о %1$s</string>

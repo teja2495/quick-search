@@ -1544,10 +1544,15 @@
     <string name="reminders_notification_channel_description">Quick Searchలో మీరు సృష్టించిన రిమైండర్‌ల నోటిఫికేషన్‌లు</string>
     <string name="reminder_notification_action_done">పూర్తయింది</string>
     <string name="reminder_notification_action_snooze">స్నూజ్ (30 నిమి)</string>
+    <string name="reminder_alert_dismiss">తీసివేయి</string>
+    <string name="reminder_alert_snooze">స్నూజ్</string>
     <string name="reminder_new_title">కొత్త రిమైండర్</string>
     <string name="reminder_edit_title">రిమైండర్‌ను సవరించండి</string>
     <string name="reminder_name_hint">రిమైండర్</string>
     <string name="reminder_delete">రిమైండర్‌ను తొలగించండి</string>
+    <string name="reminder_play_ringtone">రింగ్‌టోన్ ప్లే చేయండి</string>
+    <string name="reminders_ringtone_channel_name">రింగ్‌టోన్‌తో రిమైండర్‌లు</string>
+    <string name="reminders_ringtone_channel_description">సమయం వచ్చినప్పుడు మీ రింగ్‌టోన్ ప్లే చేసే రిమైండర్‌లు</string>
     <string name="reminder_status_done">పూర్తయింది</string>
     <string name="reminder_status_overdue">గడువు దాటింది</string>
     <string name="reminder_notification_due_at">%1$sకి గడువు</string>

@@ -1561,10 +1561,15 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="reminders_notification_channel_description">Meldingen voor herinneringen die je in Quick Search maakt</string>
     <string name="reminder_notification_action_done">Klaar</string>
     <string name="reminder_notification_action_snooze">Snoozen (30 min)</string>
+    <string name="reminder_alert_dismiss">Sluiten</string>
+    <string name="reminder_alert_snooze">Snooze</string>
     <string name="reminder_new_title">Nieuwe herinnering</string>
     <string name="reminder_edit_title">Herinnering bewerken</string>
     <string name="reminder_name_hint">Herinnering</string>
     <string name="reminder_delete">Herinnering verwijderen</string>
+    <string name="reminder_play_ringtone">Beltoon afspelen</string>
+    <string name="reminders_ringtone_channel_name">Herinneringen met beltoon</string>
+    <string name="reminders_ringtone_channel_description">Herinneringen die je beltoon afspelen wanneer ze verlopen</string>
     <string name="reminder_status_done">Klaar</string>
     <string name="reminder_status_overdue">Achterstallig</string>
     <string name="reminder_notification_due_at">Gepland om %1$s</string>

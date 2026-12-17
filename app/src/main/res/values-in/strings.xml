@@ -1539,10 +1539,15 @@
     <string name="reminders_notification_channel_description">Notifikasi untuk pengingat yang Anda buat di Quick Search</string>
     <string name="reminder_notification_action_done">Selesai</string>
     <string name="reminder_notification_action_snooze">Tunda (30 mnt)</string>
+    <string name="reminder_alert_dismiss">Tutup</string>
+    <string name="reminder_alert_snooze">Tunda</string>
     <string name="reminder_new_title">Pengingat Baru</string>
     <string name="reminder_edit_title">Edit Pengingat</string>
     <string name="reminder_name_hint">Pengingat</string>
     <string name="reminder_delete">Hapus pengingat</string>
+    <string name="reminder_play_ringtone">Putar nada dering</string>
+    <string name="reminders_ringtone_channel_name">Pengingat dengan nada dering</string>
+    <string name="reminders_ringtone_channel_description">Pengingat yang memutar nada dering saat jatuh tempo</string>
     <string name="reminder_status_done">Selesai</string>
     <string name="reminder_status_overdue">Terlambat</string>
     <string name="reminder_notification_due_at">Jatuh tempo pukul %1$s</string>

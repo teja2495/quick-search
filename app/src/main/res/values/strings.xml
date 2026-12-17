@@ -1611,10 +1611,15 @@
     <string name="reminders_notification_channel_description">Notifications for reminders you create in Quick Search</string>
     <string name="reminder_notification_action_done">Done</string>
     <string name="reminder_notification_action_snooze">Snooze (30 min)</string>
+    <string name="reminder_alert_dismiss">Dismiss</string>
+    <string name="reminder_alert_snooze">Snooze</string>
     <string name="reminder_new_title">New Reminder</string>
     <string name="reminder_edit_title">Edit Reminder</string>
     <string name="reminder_name_hint">Reminder</string>
     <string name="reminder_delete">Delete reminder</string>
+    <string name="reminder_play_ringtone">Play ringtone</string>
+    <string name="reminders_ringtone_channel_name">Reminders with ringtone</string>
+    <string name="reminders_ringtone_channel_description">Reminders set to play your ringtone when they are due</string>
     <string name="reminder_status_done">Done</string>
     <string name="reminder_status_overdue">Overdue</string>
     <string name="reminder_notification_due_at">Due at %1$s</string>

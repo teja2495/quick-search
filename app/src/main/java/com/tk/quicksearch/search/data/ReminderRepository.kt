@@ -120,6 +120,7 @@ class ReminderRepository(context: Context) {
         date: LocalDate,
         timeMinutes: Int?,
         repeat: ScheduleRepeat? = null,
+        playRingtone: Boolean = false,
     ): ReminderInfo {
         lateinit var reminder: ReminderInfo
         mutate { reminders ->
@@ -130,6 +131,7 @@ class ReminderRepository(context: Context) {
                     date = date,
                     timeMinutes = timeMinutes,
                     repeat = repeat,
+                    playRingtone = playRingtone,
                 )
             reminders + reminder
         }
@@ -143,6 +145,7 @@ class ReminderRepository(context: Context) {
         date: LocalDate,
         timeMinutes: Int?,
         repeat: ScheduleRepeat? = getReminderById(reminderId)?.repeat,
+        playRingtone: Boolean = getReminderById(reminderId)?.playRingtone ?: false,
     ): ReminderInfo? {
         val before = getReminderById(reminderId)
         val updated =
@@ -153,6 +156,7 @@ class ReminderRepository(context: Context) {
                     date = date,
                     timeMinutes = timeMinutes,
                     repeat = repeat,
+                    playRingtone = playRingtone,
                     // A new time is a new occurrence, so it may surface on Home again.
                     isDismissedFromHome = reminder.isDismissedFromHome && !scheduleChanged,
                     dismissedFromHomeDate = reminder.dismissedFromHomeDate.takeUnless { scheduleChanged },
@@ -217,13 +221,18 @@ class ReminderRepository(context: Context) {
         ReminderScheduler.isNotificationShowing(appContext, reminderId)
 
     /**
-     * Snoozes the reminder for 30 minutes from both the Home card and its notification, without
-     * changing its due time: it is hidden on Home and its notification is cleared until then, when it
-     * comes back overdue. The Home and notification Snooze buttons both land here.
+     * Snoozes the reminder for [durationMillis] (30 minutes unless the full-screen alert picks another
+     * length) from both the Home card and its notification, without changing its due time: it is hidden
+     * on Home and its notification is cleared until then, when it comes back overdue. The Home,
+     * notification, and full-screen alert Snooze buttons all land here.
      */
-    fun snooze(reminderId: Long, nowMillis: Long = System.currentTimeMillis()) {
+    fun snooze(
+        reminderId: Long,
+        durationMillis: Long = SNOOZE_MILLIS,
+        nowMillis: Long = System.currentTimeMillis(),
+    ) {
         val reminder = getReminderById(reminderId) ?: return
-        val snoozedUntil = nowMillis + SNOOZE_MILLIS
+        val snoozedUntil = nowMillis + durationMillis
         preferences.setHomeSnoozedUntil(reminderId, snoozedUntil, nowMillis)
         ReminderScheduler.cancelNotification(appContext, reminderId)
         ReminderScheduler.schedule(appContext, reminder, nowMillis, snoozedUntil)
@@ -430,6 +439,7 @@ class ReminderRepository(context: Context) {
         private const val FIELD_DISMISSED_FROM_HOME_DATE = "dismissedFromHomeDate"
         private const val FIELD_REPEAT_INTERVAL = "repeatInterval"
         private const val FIELD_REPEAT_UNIT = "repeatUnit"
+        private const val FIELD_PLAY_RINGTONE = "playRingtone"
 
         private val lock = Any()
         private val _changes = MutableStateFlow(0)
@@ -467,6 +477,7 @@ class ReminderRepository(context: Context) {
                             .takeIf { it.isNotBlank() }
                             ?.let { value -> runCatching { LocalDate.parse(value) }.getOrNull() },
                     repeat = ReminderRepeat.repeat(obj.optInt(FIELD_REPEAT_INTERVAL, 1), obj.optString(FIELD_REPEAT_UNIT)),
+                    playRingtone = obj.optBoolean(FIELD_PLAY_RINGTONE, false),
                 )
             }
         }
@@ -490,6 +501,7 @@ class ReminderRepository(context: Context) {
                                 put(FIELD_REPEAT_INTERVAL, it.interval)
                                 put(FIELD_REPEAT_UNIT, ReminderRepeat.unitName(it.unit))
                             }
+                            if (reminder.playRingtone) put(FIELD_PLAY_RINGTONE, true)
                         },
                 )
             }

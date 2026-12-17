@@ -59,6 +59,8 @@ object NotedIntegration {
 
     /** Optional on a task insert: "day", "week", "month" or "year". */
     const val COLUMN_REPEAT_UNIT = "repeat_unit"
+    /** Optional on a task insert: 1 to ring with the device ringtone when its reminder fires. */
+    const val COLUMN_PLAY_RINGTONE = "play_ringtone"
     const val COLUMN_UPDATED_AT = "updated_at"
     const val COLUMN_DUE_LOCAL_DATE = "due_local_date"
     const val COLUMN_DAYS_TRACK = "days_track"

@@ -1545,10 +1545,15 @@
     <string name="reminders_notification_channel_description">Notifiche per i promemoria che crei in Quick Search</string>
     <string name="reminder_notification_action_done">Fatto</string>
     <string name="reminder_notification_action_snooze">Posticipa (30 min)</string>
+    <string name="reminder_alert_dismiss">Ignora</string>
+    <string name="reminder_alert_snooze">Posticipa</string>
     <string name="reminder_new_title">Nuovo promemoria</string>
     <string name="reminder_edit_title">Modifica promemoria</string>
     <string name="reminder_name_hint">Promemoria</string>
     <string name="reminder_delete">Elimina promemoria</string>
+    <string name="reminder_play_ringtone">Riproduci suoneria</string>
+    <string name="reminders_ringtone_channel_name">Promemoria con suoneria</string>
+    <string name="reminders_ringtone_channel_description">Promemoria che riproducono la tua suoneria alla scadenza</string>
     <string name="reminder_status_done">Fatto</string>
     <string name="reminder_status_overdue">In ritardo</string>
     <string name="reminder_notification_due_at">Scade alle %1$s</string>

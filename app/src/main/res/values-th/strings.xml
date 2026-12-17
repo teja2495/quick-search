@@ -1445,10 +1445,15 @@
     <string name="reminders_notification_channel_description">การแจ้งเตือนสำหรับการช่วยเตือนที่คุณสร้างใน Quick Search</string>
     <string name="reminder_notification_action_done">เสร็จแล้ว</string>
     <string name="reminder_notification_action_snooze">เลื่อนเตือน (30 นาที)</string>
+    <string name="reminder_alert_dismiss">ปิด</string>
+    <string name="reminder_alert_snooze">เลื่อนปลุก</string>
     <string name="reminder_new_title">การช่วยเตือนใหม่</string>
     <string name="reminder_edit_title">แก้ไขการช่วยเตือน</string>
     <string name="reminder_name_hint">การช่วยเตือน</string>
     <string name="reminder_delete">ลบการช่วยเตือน</string>
+    <string name="reminder_play_ringtone">เล่นเสียงเรียกเข้า</string>
+    <string name="reminders_ringtone_channel_name">การช่วยเตือนพร้อมเสียงเรียกเข้า</string>
+    <string name="reminders_ringtone_channel_description">การช่วยเตือนที่เล่นเสียงเรียกเข้าเมื่อถึงเวลา</string>
     <string name="reminder_status_done">เสร็จแล้ว</string>
     <string name="reminder_status_overdue">เลยกำหนด</string>
     <string name="reminder_notification_due_at">ถึงกำหนดเวลา %1$s</string>

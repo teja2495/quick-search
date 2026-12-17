@@ -1544,10 +1544,15 @@
     <string name="reminders_notification_channel_description">Benachrichtigungen für Erinnerungen, die du in Quick Search erstellst</string>
     <string name="reminder_notification_action_done">Erledigt</string>
     <string name="reminder_notification_action_snooze">Schlummern (30 Min.)</string>
+    <string name="reminder_alert_dismiss">Schließen</string>
+    <string name="reminder_alert_snooze">Schlummern</string>
     <string name="reminder_new_title">Neue Erinnerung</string>
     <string name="reminder_edit_title">Erinnerung bearbeiten</string>
     <string name="reminder_name_hint">Erinnerung</string>
     <string name="reminder_delete">Erinnerung löschen</string>
+    <string name="reminder_play_ringtone">Klingelton abspielen</string>
+    <string name="reminders_ringtone_channel_name">Erinnerungen mit Klingelton</string>
+    <string name="reminders_ringtone_channel_description">Erinnerungen, die bei Fälligkeit deinen Klingelton abspielen</string>
     <string name="reminder_status_done">Erledigt</string>
     <string name="reminder_status_overdue">Überfällig</string>
     <string name="reminder_notification_due_at">Fällig um %1$s</string>

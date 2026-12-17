@@ -6,7 +6,10 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.tk.quicksearch.R
@@ -21,8 +24,16 @@ object ReminderScheduler {
     const val ACTION_FIRE = "com.tk.quicksearch.action.REMINDER_FIRE"
     const val ACTION_DONE = "com.tk.quicksearch.action.REMINDER_DONE"
     const val ACTION_SNOOZE = "com.tk.quicksearch.action.REMINDER_SNOOZE"
+    /** Full-screen alert only: clears the notification without marking the reminder done. */
+    const val ACTION_DISMISS = "com.tk.quicksearch.action.REMINDER_DISMISS"
 
     private const val CHANNEL_ID = "reminders"
+    /**
+     * Channel sounds are fixed once created, so ringing reminders post to a channel of their own. It
+     * plays on the alarm stream: Android turns any other non-notification usage into notification
+     * usage, which follows the often-muted notification volume.
+     */
+    private const val RINGTONE_CHANNEL_ID = "reminders_ringtone_alarm"
     private const val NOTIFICATION_ID_BASE = 8_000_000
     private const val REQUEST_CODE_BASE = 900_000
     private const val REQUEST_CODES_PER_REMINDER = 4
@@ -82,21 +93,50 @@ object ReminderScheduler {
         return runCatching { manager.activeNotifications.any { it.id == notificationId(reminderId) } }.getOrDefault(false)
     }
 
-    fun showNotification(context: Context, reminder: ReminderInfo) {
+    /** True while the reminder's notification is up and still ringing (not yet [silence]d). */
+    fun isRinging(context: Context, reminderId: Long): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return false
+        return runCatching {
+            manager.activeNotifications.any {
+                it.id == notificationId(reminderId) &&
+                    it.notification.flags and android.app.Notification.FLAG_INSISTENT != 0
+            }
+        }.getOrDefault(false)
+    }
+
+    /**
+     * Stops a ringing reminder's ringtone but keeps its notification, with its actions, in the shade.
+     * Updating a notification doesn't stop a sound already playing, so it is cancelled and posted again silently.
+     */
+    fun silence(context: Context, reminder: ReminderInfo) {
+        if (!isRinging(context, reminder.reminderId)) return
+        cancelNotification(context, reminder.reminderId)
+        showNotification(context, reminder, silent = true)
+    }
+
+    /** [silent] reposts a ringing reminder without its ringtone or full-screen takeover. */
+    fun showNotification(context: Context, reminder: ReminderInfo, silent: Boolean = false) {
         if (!ReminderPermissions.hasPostNotifications(context)) return
-        createChannel(context)
+        createChannels(context)
         val reminderId = reminder.reminderId
+        val ringing = reminder.playRingtone && !silent
+        val channelId = if (reminder.playRingtone) RINGTONE_CHANNEL_ID else CHANNEL_ID
         val notification =
-            NotificationCompat.Builder(context, CHANNEL_ID)
+            NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(R.drawable.ic_reminder)
                 .setContentTitle(reminder.title)
                 .setContentText(dueText(context, reminder))
                 .setWhen(reminder.dueMillis)
                 .setShowWhen(reminder.hasTime)
-                .setCategory(NotificationCompat.CATEGORY_REMINDER)
+                // Android only keeps the channel's alarm sound for alarm-category notifications.
+                .setCategory(if (reminder.playRingtone) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true)
-                .setContentIntent(contentPendingIntent(context, reminderId))
+                // A ringing reminder keeps ringing when tapped, which opens its full-screen alert.
+                .setAutoCancel(!reminder.playRingtone)
+                .setContentIntent(
+                    if (reminder.playRingtone) alertPendingIntent(context, reminderId) else contentPendingIntent(context, reminderId),
+                )
                 .addAction(
                     0,
                     context.getString(R.string.reminder_notification_action_done),
@@ -107,11 +147,23 @@ object ReminderScheduler {
                     context.getString(R.string.reminder_notification_action_snooze),
                     actionPendingIntent(context, reminderId, ACTION_SNOOZE, REQUEST_OFFSET_SNOOZE),
                 )
+                .setSilent(silent)
+                .apply {
+                    if (ringing) {
+                        // Below Android 8 the sound is set here; above, the channel's sound wins.
+                        @Suppress("DEPRECATION")
+                        setSound(Settings.System.DEFAULT_RINGTONE_URI, AudioManager.STREAM_ALARM)
+                        // Takes over a locked or idle screen; otherwise shows as a heads-up.
+                        setFullScreenIntent(alertPendingIntent(context, reminderId), true)
+                    }
+                }
                 .build()
+                // Insistent: the ringtone repeats until the notification is dismissed, opened, or acted on.
+                .apply { if (ringing) flags = flags or android.app.Notification.FLAG_INSISTENT }
         runCatching { NotificationManagerCompat.from(context).notify(notificationId(reminderId), notification) }
     }
 
-    private fun dueText(context: Context, reminder: ReminderInfo): String {
+    internal fun dueText(context: Context, reminder: ReminderInfo): String {
         val date = Date(reminder.dueMillis)
         return if (reminder.hasTime) {
             context.getString(
@@ -126,15 +178,32 @@ object ReminderScheduler {
         }
     }
 
-    private fun createChannel(context: Context) {
+    private fun createChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
         val channel =
             NotificationChannel(
                 CHANNEL_ID,
                 context.getString(R.string.section_reminders),
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply { description = context.getString(R.string.reminders_notification_channel_description) }
-        context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        val ringtoneChannel =
+            NotificationChannel(
+                RINGTONE_CHANNEL_ID,
+                context.getString(R.string.reminders_ringtone_channel_name),
+                NotificationManager.IMPORTANCE_HIGH,
+            ).apply {
+                description = context.getString(R.string.reminders_ringtone_channel_description)
+                // DEFAULT_RINGTONE_URI follows whatever ringtone the device is set to.
+                setSound(
+                    Settings.System.DEFAULT_RINGTONE_URI,
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(),
+                )
+            }
+        manager.createNotificationChannels(listOf(channel, ringtoneChannel))
     }
 
     private fun alarmPendingIntent(context: Context, reminderId: Long): PendingIntent =
@@ -159,6 +228,16 @@ object ReminderScheduler {
             Intent(context, ReminderActionReceiver::class.java)
                 .setAction(action)
                 .putExtra(EXTRA_REMINDER_ID, reminderId),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+    private fun alertPendingIntent(context: Context, reminderId: Long): PendingIntent =
+        PendingIntent.getActivity(
+            context,
+            // Shares the content code: a different activity makes it a separate PendingIntent, and
+            // changing REQUEST_CODES_PER_REMINDER would orphan alarms already scheduled.
+            requestCode(reminderId, REQUEST_OFFSET_CONTENT),
+            ReminderAlertActivity.createIntent(context, reminderId),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 

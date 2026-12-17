@@ -121,6 +121,11 @@ class ReminderPreferences(
     fun setRequestedReminderPermissions() =
         setBooleanPref(BasePreferences.KEY_REMINDER_PERMISSIONS_REQUESTED, true)
 
+    /** Whether the full-screen alert setting was opened for a ringing reminder; asked only once. */
+    fun hasRequestedFullScreenAlert(): Boolean = getBooleanPref(KEY_FULL_SCREEN_ALERT_REQUESTED, false)
+
+    fun setRequestedFullScreenAlert() = setBooleanPref(KEY_FULL_SCREEN_ALERT_REQUESTED, true)
+
     companion object {
         internal fun isUseNotedEnabled(context: Context): Boolean =
             context.applicationContext
@@ -131,6 +136,7 @@ class ReminderPreferences(
         private const val KEY_HOME_HIDDEN_UNTIL = "home_hidden_reminders"
         private const val KEY_SHOW_TOMORROW_REMINDERS = "home_show_tomorrow_reminders"
         private const val KEY_USE_NOTED = "reminders_use_noted"
+        private const val KEY_FULL_SCREEN_ALERT_REQUESTED = "reminders_full_screen_alert_requested"
         private const val KEY_NOTED_HIDDEN_UNTIL = "home_hidden_noted_tasks"
         private const val KEY_PINNED_NOTED_ITEMS = "pinned_noted_items"
     }

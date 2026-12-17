@@ -87,6 +87,7 @@ class NotedRepository(
         dueAtMillis: Long?,
         isDueTimeSet: Boolean,
         repeat: ScheduleRepeat? = null,
+        playRingtone: Boolean = false,
     ): Boolean {
         if (!NotedIntegration.ensureChecked(appContext)) return false
         val values =
@@ -100,6 +101,7 @@ class NotedRepository(
                     put(NotedIntegration.COLUMN_REPEAT_INTERVAL, repeat.interval)
                     put(NotedIntegration.COLUMN_REPEAT_UNIT, ReminderRepeat.unitName(repeat.unit))
                 }
+                if (playRingtone) put(NotedIntegration.COLUMN_PLAY_RINGTONE, 1)
             }
         return withContext(Dispatchers.IO) {
             guarded("task insert", false) {
@@ -117,10 +119,11 @@ class NotedRepository(
         dueAtMillis: Long,
         isDueTimeSet: Boolean,
         repeat: ScheduleRepeat? = null,
+        playRingtone: Boolean = false,
         onResult: (added: Boolean) -> Unit,
     ) {
         backgroundScope.launch {
-            val added = createTask(title, dueAtMillis, isDueTimeSet, repeat)
+            val added = createTask(title, dueAtMillis, isDueTimeSet, repeat, playRingtone)
             onResult(added)
         }
     }

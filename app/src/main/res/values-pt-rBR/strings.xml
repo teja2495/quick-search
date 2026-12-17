@@ -1545,10 +1545,15 @@
     <string name="reminders_notification_channel_description">Notificações dos lembretes que você cria no Quick Search</string>
     <string name="reminder_notification_action_done">Concluído</string>
     <string name="reminder_notification_action_snooze">Adiar (30 min)</string>
+    <string name="reminder_alert_dismiss">Dispensar</string>
+    <string name="reminder_alert_snooze">Adiar</string>
     <string name="reminder_new_title">Novo lembrete</string>
     <string name="reminder_edit_title">Editar lembrete</string>
     <string name="reminder_name_hint">Lembrete</string>
     <string name="reminder_delete">Excluir lembrete</string>
+    <string name="reminder_play_ringtone">Tocar toque</string>
+    <string name="reminders_ringtone_channel_name">Lembretes com toque</string>
+    <string name="reminders_ringtone_channel_description">Lembretes que tocam seu toque quando vencem</string>
     <string name="reminder_status_done">Concluído</string>
     <string name="reminder_status_overdue">Atrasado</string>
     <string name="reminder_notification_due_at">Vence às %1$s</string>

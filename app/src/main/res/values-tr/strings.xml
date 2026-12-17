@@ -1544,10 +1544,15 @@
     <string name="reminders_notification_channel_description">Quick Search\'te oluşturduğunuz hatırlatıcılar için bildirimler</string>
     <string name="reminder_notification_action_done">Tamam</string>
     <string name="reminder_notification_action_snooze">Ertele (30 dk)</string>
+    <string name="reminder_alert_dismiss">Kapat</string>
+    <string name="reminder_alert_snooze">Ertele</string>
     <string name="reminder_new_title">Yeni hatırlatıcı</string>
     <string name="reminder_edit_title">Hatırlatıcıyı düzenle</string>
     <string name="reminder_name_hint">Hatırlatıcı</string>
     <string name="reminder_delete">Hatırlatıcıyı sil</string>
+    <string name="reminder_play_ringtone">Zil sesi çal</string>
+    <string name="reminders_ringtone_channel_name">Zil sesli anımsatıcılar</string>
+    <string name="reminders_ringtone_channel_description">Zamanı geldiğinde zil sesinizi çalan anımsatıcılar</string>
     <string name="reminder_status_done">Tamamlandı</string>
     <string name="reminder_status_overdue">Gecikmiş</string>
     <string name="reminder_notification_due_at">Saat %1$s</string>

@@ -29,6 +29,9 @@ import com.tk.quicksearch.search.noted.NotedIntegration
 import com.tk.quicksearch.search.noted.NotedRepository
 import com.tk.quicksearch.settings.remindersSettings.ReminderFormDialog
 import com.tk.quicksearch.settings.remindersSettings.FormDateTimeSuggestion
+import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Modifier
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.time.ScheduleRepeat
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -113,7 +116,7 @@ fun ReminderEditorHost() {
                 autoFocusTitle = current.autoFocusTitle,
                 onDismiss = ReminderEditorRequests::close,
                 initialRepeat = current.initialRepeat,
-                onSave = { title, dateTimeMillis, allDay, repeat ->
+                onSave = { title, dateTimeMillis, allDay, repeat, playRingtone ->
                     ReminderEditorRequests.close()
                     val (date, timeMinutes) = toReminderSchedule(dateTimeMillis, allDay)
                     if (reminderPreferences.isUseNotedEnabled() && NotedIntegration.ensureChecked(context)) {
@@ -121,7 +124,7 @@ fun ReminderEditorHost() {
                         // may close the overlay), so it uses the application context throughout; if
                         // Noted refuses the task, it is kept here instead.
                         val appContext = context.applicationContext
-                        notedRepository.createTaskInBackground(title, dateTimeMillis, isDueTimeSet = !allDay, repeat = repeat) { added ->
+                        notedRepository.createTaskInBackground(title, dateTimeMillis, isDueTimeSet = !allDay, repeat = repeat, playRingtone = playRingtone) { added ->
                             val message =
                                 if (added) {
                                     ReminderRepository.notifyChanged()
@@ -131,13 +134,14 @@ fun ReminderEditorHost() {
                                         R.string.noted_reminder_set,
                                     )
                                 } else {
-                                    reminderSetMessage(appContext, ReminderRepository(appContext).createReminder(title, date, timeMinutes, repeat))
+                                    reminderSetMessage(appContext, ReminderRepository(appContext).createReminder(title, date, timeMinutes, repeat, playRingtone))
                                 }
                             AppMessages.show(appContext, message)
                         }
                     } else {
-                        val created = repository.createReminder(title, date, timeMinutes, repeat)
+                        val created = repository.createReminder(title, date, timeMinutes, repeat, playRingtone)
                         AppMessages.show(context, reminderSetMessage(context, created))
+                        if (playRingtone) requestFullScreenAlertIfNeeded(context, reminderPreferences)
                         requestPermissionsIfFirst()
                     }
                     current.onCreated?.invoke()
@@ -157,10 +161,12 @@ fun ReminderEditorHost() {
                 autoFocusTitle = false,
                 onDismiss = ReminderEditorRequests::close,
                 initialRepeat = reminder.repeat,
-                onSave = { title, dateTimeMillis, allDay, repeat ->
+                initialPlayRingtone = reminder.playRingtone,
+                onSave = { title, dateTimeMillis, allDay, repeat, playRingtone ->
                     ReminderEditorRequests.close()
                     val (date, timeMinutes) = toReminderSchedule(dateTimeMillis, allDay)
-                    repository.updateReminder(reminder.reminderId, title, date, timeMinutes, repeat)
+                    repository.updateReminder(reminder.reminderId, title, date, timeMinutes, repeat, playRingtone)
+                    if (playRingtone) requestFullScreenAlertIfNeeded(context, reminderPreferences)
                 },
                 onDelete = {
                     ReminderEditorRequests.close()
@@ -180,8 +186,9 @@ private fun ReminderFormDialog(
     autoFocusTitle: Boolean,
     initialRepeat: ScheduleRepeat?,
     onDismiss: () -> Unit,
-    onSave: (title: String, dateTimeMillis: Long, allDay: Boolean, repeat: ScheduleRepeat?) -> Unit,
+    onSave: (title: String, dateTimeMillis: Long, allDay: Boolean, repeat: ScheduleRepeat?, playRingtone: Boolean) -> Unit,
     onDelete: (() -> Unit)?,
+    initialPlayRingtone: Boolean = false,
 ) {
     val accentColor = MaterialTheme.colorScheme.primary
     val titleOutputTransformation = remember(accentColor) {
@@ -191,13 +198,14 @@ private fun ReminderFormDialog(
     // the button's own choice stands until a different phrase is typed.
     var repeat by remember { mutableStateOf(initialRepeat) }
     var typedRepeat by remember { mutableStateOf<ScheduleRepeat?>(null) }
+    var playRingtone by remember { mutableStateOf(initialPlayRingtone) }
     ReminderFormDialog(
         initialTitle = initialTitle,
         initialDateTimeMillis = initialDateTimeMillis,
         initialAllDay = initialAllDay,
         onDismiss = onDismiss,
         onConfirm = { title, dateTimeMillis, allDay ->
-            onSave(ReminderNaturalLanguageParser.parse(title)?.title ?: title, dateTimeMillis, allDay, repeat)
+            onSave(ReminderNaturalLanguageParser.parse(title)?.title ?: title, dateTimeMillis, allDay, repeat, playRingtone)
         },
         titleResId = if (reminder == null) R.string.reminder_new_title else R.string.reminder_edit_title,
         confirmResId = R.string.dialog_save,
@@ -232,8 +240,26 @@ private fun ReminderFormDialog(
         },
         titleOutputTransformation = titleOutputTransformation,
         titleMaxLines = 2,
-        belowTime = { ReminderRepeatField(repeat = repeat, onRepeatChange = { repeat = it }) },
+        belowTime = {
+            ReminderRepeatField(repeat = repeat, onRepeatChange = { repeat = it })
+            SettingsNestedCheckbox(
+                label = stringResource(R.string.reminder_play_ringtone),
+                checked = playRingtone,
+                onCheckedChange = { playRingtone = it },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
     )
+}
+
+/**
+ * The first time a ringing reminder is saved without full-screen access (Android 14+), opens that
+ * setting so it can take over the screen when due. Without it the reminder still rings as a heads-up.
+ */
+private fun requestFullScreenAlertIfNeeded(context: Context, preferences: ReminderPreferences) {
+    if (ReminderPermissions.canUseFullScreenIntent(context) || preferences.hasRequestedFullScreenAlert()) return
+    preferences.setRequestedFullScreenAlert()
+    ReminderPermissions.openFullScreenIntentSettings(context)
 }
 
 /** The form reports local-midnight millis plus an optional time; reminders store date + minutes. */

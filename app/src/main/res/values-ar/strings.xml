@@ -1629,10 +1629,15 @@
     <string name="reminders_notification_channel_description">إشعارات للتذكيرات التي تنشئها في Quick Search</string>
     <string name="reminder_notification_action_done">تم</string>
     <string name="reminder_notification_action_snooze">غفوة (30 دقيقة)</string>
+    <string name="reminder_alert_dismiss">تجاهل</string>
+    <string name="reminder_alert_snooze">غفوة</string>
     <string name="reminder_new_title">تذكير جديد</string>
     <string name="reminder_edit_title">تعديل التذكير</string>
     <string name="reminder_name_hint">تذكير</string>
     <string name="reminder_delete">حذف التذكير</string>
+    <string name="reminder_play_ringtone">تشغيل نغمة الرنين</string>
+    <string name="reminders_ringtone_channel_name">تذكيرات بنغمة رنين</string>
+    <string name="reminders_ringtone_channel_description">التذكيرات المضبوطة لتشغيل نغمة الرنين عند حلول موعدها</string>
     <string name="reminder_status_done">تم</string>
     <string name="reminder_status_overdue">متأخر</string>
     <string name="reminder_notification_due_at">مستحق في %1$s</string>

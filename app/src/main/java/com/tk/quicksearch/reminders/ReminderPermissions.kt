@@ -24,6 +24,21 @@ object ReminderPermissions {
         return alarmManager.canScheduleExactAlarms()
     }
 
+    /** Android 14+ asks the user to allow full-screen alerts for apps that aren't alarm or call apps. */
+    fun canUseFullScreenIntent(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true
+        val manager = context.getSystemService(android.app.NotificationManager::class.java) ?: return false
+        return manager.canUseFullScreenIntent()
+    }
+
+    fun openFullScreenIntentSettings(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
+        val intent =
+            Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${context.packageName}"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { context.startActivity(intent) }.isSuccess
+    }
+
     fun hasAllPermissions(context: Context): Boolean =
         hasPostNotifications(context) && canScheduleExactAlarms(context)
 

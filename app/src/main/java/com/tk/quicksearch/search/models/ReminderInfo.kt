@@ -22,6 +22,8 @@ data class ReminderInfo(
     val dismissedFromHomeDate: LocalDate? = null,
     /** How often the reminder comes back; marking a repeating reminder done moves it to its next date. */
     val repeat: ScheduleRepeat? = null,
+    /** Plays the device ringtone, until the notification is dismissed or opened, when the reminder is due. */
+    val playRingtone: Boolean = false,
     /** Set when this stands in for a Noted task in a reminders list; never saved. */
     val notedItem: NotedItem? = null,
 ) {

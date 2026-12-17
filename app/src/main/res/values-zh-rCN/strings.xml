@@ -1528,10 +1528,15 @@
     <string name="reminders_notification_channel_description">你在 Quick Search 中创建的提醒的通知</string>
     <string name="reminder_notification_action_done">完成</string>
     <string name="reminder_notification_action_snooze">稍后提醒（30 分钟）</string>
+    <string name="reminder_alert_dismiss">关闭</string>
+    <string name="reminder_alert_snooze">稍后提醒</string>
     <string name="reminder_new_title">新建提醒</string>
     <string name="reminder_edit_title">编辑提醒</string>
     <string name="reminder_name_hint">提醒</string>
     <string name="reminder_delete">删除提醒</string>
+    <string name="reminder_play_ringtone">播放铃声</string>
+    <string name="reminders_ringtone_channel_name">带铃声的提醒</string>
+    <string name="reminders_ringtone_channel_description">到期时播放铃声的提醒</string>
     <string name="reminder_status_done">已完成</string>
     <string name="reminder_status_overdue">已逾期</string>
     <string name="reminder_notification_due_at">到期时间：%1$s</string>

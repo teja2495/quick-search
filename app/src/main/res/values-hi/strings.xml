@@ -1544,10 +1544,15 @@
     <string name="reminders_notification_channel_description">Quick Search में बनाए गए रिमाइंडर की सूचनाएं</string>
     <string name="reminder_notification_action_done">हो गया</string>
     <string name="reminder_notification_action_snooze">स्नूज़ करें (30 मिनट)</string>
+    <string name="reminder_alert_dismiss">खारिज करें</string>
+    <string name="reminder_alert_snooze">स्नूज़</string>
     <string name="reminder_new_title">नया रिमाइंडर</string>
     <string name="reminder_edit_title">रिमाइंडर संपादित करें</string>
     <string name="reminder_name_hint">रिमाइंडर</string>
     <string name="reminder_delete">रिमाइंडर हटाएं</string>
+    <string name="reminder_play_ringtone">रिंगटोन बजाएं</string>
+    <string name="reminders_ringtone_channel_name">रिंगटोन वाले रिमाइंडर</string>
+    <string name="reminders_ringtone_channel_description">ऐसे रिमाइंडर जो समय होने पर आपकी रिंगटोन बजाते हैं</string>
     <string name="reminder_status_done">हो गया</string>
     <string name="reminder_status_overdue">समय बीत गया</string>
     <string name="reminder_notification_due_at">%1$s पर देय</string>

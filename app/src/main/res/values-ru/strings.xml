@@ -1591,10 +1591,15 @@
     <string name="reminders_notification_channel_description">Уведомления о напоминаниях, созданных в Quick Search</string>
     <string name="reminder_notification_action_done">Готово</string>
     <string name="reminder_notification_action_snooze">Отложить (30 мин)</string>
+    <string name="reminder_alert_dismiss">Закрыть</string>
+    <string name="reminder_alert_snooze">Отложить</string>
     <string name="reminder_new_title">Новое напоминание</string>
     <string name="reminder_edit_title">Изменить напоминание</string>
     <string name="reminder_name_hint">Напоминание</string>
     <string name="reminder_delete">Удалить напоминание</string>
+    <string name="reminder_play_ringtone">Воспроизводить мелодию звонка</string>
+    <string name="reminders_ringtone_channel_name">Напоминания с мелодией звонка</string>
+    <string name="reminders_ringtone_channel_description">Напоминания, которые воспроизводят мелодию звонка в назначенное время</string>
     <string name="reminder_status_done">Выполнено</string>
     <string name="reminder_status_overdue">Просрочено</string>
     <string name="reminder_notification_due_at">Срок: %1$s</string>

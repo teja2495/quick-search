@@ -1534,10 +1534,15 @@
     <string name="reminders_notification_channel_description">Thông báo cho lời nhắc bạn tạo trong Quick Search</string>
     <string name="reminder_notification_action_done">Xong</string>
     <string name="reminder_notification_action_snooze">Báo lại (30 phút)</string>
+    <string name="reminder_alert_dismiss">Bỏ qua</string>
+    <string name="reminder_alert_snooze">Báo lại</string>
     <string name="reminder_new_title">Lời nhắc mới</string>
     <string name="reminder_edit_title">Chỉnh sửa lời nhắc</string>
     <string name="reminder_name_hint">Lời nhắc</string>
     <string name="reminder_delete">Xóa lời nhắc</string>
+    <string name="reminder_play_ringtone">Phát nhạc chuông</string>
+    <string name="reminders_ringtone_channel_name">Lời nhắc có nhạc chuông</string>
+    <string name="reminders_ringtone_channel_description">Lời nhắc phát nhạc chuông khi đến hạn</string>
     <string name="reminder_status_done">Xong</string>
     <string name="reminder_status_overdue">Quá hạn</string>
     <string name="reminder_notification_due_at">Đến hạn lúc %1$s</string>

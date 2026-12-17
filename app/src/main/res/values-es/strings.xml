@@ -1545,10 +1545,15 @@
     <string name="reminders_notification_channel_description">Notificaciones de los recordatorios que creas en Quick Search</string>
     <string name="reminder_notification_action_done">Hecho</string>
     <string name="reminder_notification_action_snooze">Posponer (30 min)</string>
+    <string name="reminder_alert_dismiss">Descartar</string>
+    <string name="reminder_alert_snooze">Posponer</string>
     <string name="reminder_new_title">Nuevo recordatorio</string>
     <string name="reminder_edit_title">Editar recordatorio</string>
     <string name="reminder_name_hint">Recordatorio</string>
     <string name="reminder_delete">Eliminar recordatorio</string>
+    <string name="reminder_play_ringtone">Reproducir tono de llamada</string>
+    <string name="reminders_ringtone_channel_name">Recordatorios con tono de llamada</string>
+    <string name="reminders_ringtone_channel_description">Recordatorios configurados para reproducir tu tono de llamada cuando vencen</string>
     <string name="reminder_status_done">Hecho</string>
     <string name="reminder_status_overdue">Atrasado</string>
     <string name="reminder_notification_due_at">Vence a las %1$s</string>

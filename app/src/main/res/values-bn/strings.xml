@@ -1553,10 +1553,15 @@
     <string name="reminders_notification_channel_description">আপনি Quick Search এ তৈরি রিমাইন্ডারগুলির জন্য বিজ্ঞপ্তি।</string>
     <string name="reminder_notification_action_done">সম্পন্ন</string>
     <string name="reminder_notification_action_snooze">স্নুজ (30 মিনিট)</string>
+    <string name="reminder_alert_dismiss">বাতিল করুন</string>
+    <string name="reminder_alert_snooze">স্নুজ</string>
     <string name="reminder_new_title">নতুন রিমাইন্ডার</string>
     <string name="reminder_edit_title">রিমাইন্ডার সম্পাদনা করুন</string>
     <string name="reminder_name_hint">রিমাইন্ডার</string>
     <string name="reminder_delete">রিমাইন্ডার মুছুন</string>
+    <string name="reminder_play_ringtone">রিংটোন বাজান</string>
+    <string name="reminders_ringtone_channel_name">রিংটোনসহ রিমাইন্ডার</string>
+    <string name="reminders_ringtone_channel_description">যে রিমাইন্ডারগুলো সময় হলে আপনার রিংটোন বাজায়</string>
     <string name="reminder_status_done">সম্পন্ন</string>
     <string name="reminder_status_overdue">ওভারডিউ</string>
     <string name="reminder_notification_due_at">নির্ধারিত সময় %1$s</string>

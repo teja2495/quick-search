@@ -1553,10 +1553,15 @@
     <string name="reminders_notification_channel_description">Quick Search میں آپ کی تخلیق کردہ یاد دہانیوں کے لیے اطلاعات</string>
     <string name="reminder_notification_action_done">ہو گیا</string>
     <string name="reminder_notification_action_snooze">اسنوز (30 منٹ)</string>
+    <string name="reminder_alert_dismiss">مسترد کریں</string>
+    <string name="reminder_alert_snooze">اسنوز</string>
     <string name="reminder_new_title">نئی یاد دہانی</string>
     <string name="reminder_edit_title">یاد دہانی میں ترمیم کریں</string>
     <string name="reminder_name_hint">یاد دہانی</string>
     <string name="reminder_delete">یاد دہانی کو حذف کریں</string>
+    <string name="reminder_play_ringtone">رنگ ٹون چلائیں</string>
+    <string name="reminders_ringtone_channel_name">رنگ ٹون والی یاد دہانیاں</string>
+    <string name="reminders_ringtone_channel_description">وہ یاد دہانیاں جو وقت ہونے پر آپ کی رنگ ٹون چلاتی ہیں</string>
     <string name="reminder_status_done">ہو گیا</string>
     <string name="reminder_status_overdue">زائد المیعاد</string>
     <string name="reminder_notification_due_at">طے شدہ وقت: %1$s</string>
