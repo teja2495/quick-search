@@ -149,7 +149,7 @@ class SearchLayoutSpecTest {
     }
 
     @Test
-    fun inlineEnginesStayUnderAFinishedAiAnswer() {
+    fun inlineEnginesStayUnderAnAiAnswer() {
         searchLayouts.forEach {
             val answered = it.copy(showsAiAnswer = true, hasSearchableAiAnswer = true)
             assertEquals("$it", !it.compactEngines, answered.showsInlineEnginesUnderAiAnswer)

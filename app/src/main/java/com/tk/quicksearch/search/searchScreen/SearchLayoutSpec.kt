@@ -41,7 +41,7 @@ internal data class SearchLayoutSpec(
     val isSearchHistoryExpanded: Boolean,
     val showsToolResult: Boolean,
     val showsAiAnswer: Boolean,
-    /** An AI answer to a plain question has arrived (see [hasSearchableAiAnswer]). */
+    /** An AI answer to a plain question is loading or has arrived (see [hasSearchableAiAnswer]). */
     val hasSearchableAiAnswer: Boolean,
     /** The query starts with a search engine's alias or a section's alias. */
     val hasEngineOrSectionAlias: Boolean,
@@ -93,8 +93,8 @@ internal data class SearchLayoutSpec(
         !resultsHidden && hasInlineEngines(isUrlQuery) && (isUrlQuery || queryLength > 1)
 
     /**
-     * A finished AI answer hides the regular results, but the inline engine cards stay below it so
-     * the question can still be searched elsewhere. Compact engines keep their own strip.
+     * An AI answer (loading or finished) hides the regular results, but the inline engine cards stay
+     * below it so the question can still be searched elsewhere. Compact engines keep their own strip.
      */
     val showsInlineEnginesUnderAiAnswer: Boolean
         get() = hasQuery && !compactEngines && nothingExpanded && hasSearchableAiAnswer
@@ -197,11 +197,13 @@ internal fun searchLayoutSpec(
     )
 
 /**
- * Whether a finished AI answer is on screen whose question also makes sense on a search engine.
+ * Whether a loading or finished AI answer is on screen whose question also makes sense on a
+ * search engine.
  * Custom tool and `@help` questions don't.
  */
 internal fun hasSearchableAiAnswer(state: SearchUiState): Boolean =
-    state.AiSearchState.status == AiSearchStatus.Success &&
+    (state.AiSearchState.status == AiSearchStatus.Loading ||
+        state.AiSearchState.status == AiSearchStatus.Success) &&
         !state.AiSearchState.isQuickSearchHelp &&
         state.detectedCustomToolId == null
 
