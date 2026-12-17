@@ -153,6 +153,7 @@ internal object SearchIntents {
                 putExtra(SearchManager.QUERY, trimmedQuery)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
+        BrowserWebSearchTarget.pinSearchActivity(context, intent)
 
         try {
             if (IntentUtils.canResolveIntent(context, intent)) {
