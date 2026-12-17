@@ -12,6 +12,7 @@ import java.util.Locale
 // and NaturalLanguageScheduleParser.swift in mac-search and noted-mac follows the same rules.
 // Change all four together; ~/Projects/misc/check-time-logic-sync.sh reports copies that drifted,
 // and ~/Projects/misc/time-logic-standardization.md lists every supported phrase.
+// Exception: the multilingual hour/minute words (LocalizedDurationUnits) are Quick Search Android only.
 
 /** UTF-16 offsets into the parsed text. */
 data class ScheduleTextRange(val start: Int, val endExclusive: Int) {
@@ -49,18 +50,24 @@ object NaturalLanguageScheduleParser {
     private const val LEAD_IN = """(?:(?:on|by|due)\s+)?"""
     private const val MONTH_NAMES = """january|february|march|april|may|june|july|august|september|october|november|december|jan\.?|feb\.?|mar\.?|apr\.?|jun\.?|jul\.?|aug\.?|sep\.?|sept\.?|oct\.?|nov\.?|dec\.?"""
     private const val WEEKDAY_NAMES = """monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon\.?|tues\.?|tue\.?|wed\.?|weds\.?|thu\.?|thur\.?|thurs\.?|fri\.?|sat\.?|sun\.?"""
-    private const val TIME_UNITS = """(?:hours?|hrs?|hr|h|minutes?|mins?|min)"""
-    private const val DURATION_UNITS = """(?:years?|months?|weeks?|days?|hours?|hrs?|hr|h|minutes?|mins?|min)"""
+    private val TIME_UNITS = """(?:hours?|hrs?|hr|h|minutes?|mins?|min|${LocalizedDurationUnits.alternation})"""
+    private val DURATION_UNITS = """(?:years?|months?|weeks?|days?|hours?|hrs?|hr|h|minutes?|mins?|min|${LocalizedDurationUnits.alternation})"""
+
+    /**
+     * `\b`, plus the end of a non-ASCII word ("10 минут"), which `\b` misses where it only knows
+     * ASCII word characters. ASCII text matches exactly as with `\b`.
+     */
+    private const val WORD_END = """(?:\b|(?<=[^\x00-\x7F])(?![\p{L}\p{M}\p{N}_]))"""
     private const val REPEAT_UNITS = """daily|weekly|monthly|yearly|annually|day|week|month|year"""
 
     private fun regex(pattern: String) = Regex(pattern, RegexOption.IGNORE_CASE)
 
     private val monthPattern = regex("""\b$LEAD_IN($MONTH_NAMES)\s+([0-3]?\d)(?:st|nd|rd|th)?(?:\s*,?\s*(\d{4}))?\b""")
     private val numericDatePattern = regex("""\b$LEAD_IN(0?[1-9]|1[0-2])[/-]([0-3]?\d)(?:[/-](\d{2}|\d{4}))?\b""")
-    private val durationPattern = regex("""\b(?:in\s*(?:\d+\s*$DURATION_UNITS\s*)+|(?:\d+\s*$DURATION_UNITS\s*)+ago)\b""")
-    private val durationComponentPattern = regex("""(\d+)\s*(years?|months?|weeks?|days?|hours?|hrs?|hr|h|minutes?|mins?|min)(?=\s|$|\d|ago\b)""")
+    private val durationPattern = regex("""\b(?:in\s*(?:\d+\s*$DURATION_UNITS\s*)+|(?:\d+\s*$DURATION_UNITS\s*)+ago)$WORD_END""")
+    private val durationComponentPattern = regex("""(\d+)\s*($DURATION_UNITS)(?=\s|$|\d|ago\b)""")
     private val bareTrailingDurationPattern = regex("""\b(?:\d+\s*$TIME_UNITS\s*)*\d+\s*$TIME_UNITS(?=\s*$)""")
-    private val bareLeadingDurationPattern = regex("""^\s*(?:\d+\s*$TIME_UNITS\s*)*\d+\s*$TIME_UNITS\b""")
+    private val bareLeadingDurationPattern = regex("""^\s*(?:\d+\s*$TIME_UNITS\s*)*\d+\s*$TIME_UNITS$WORD_END""")
     private val relativeDayPattern = regex("""\b$LEAD_IN(today|tomorrow|yesterday)\b""")
     private val ordinalRecurringPattern = regex("""\b(?:on\s+)?([0-3]?\d)(st|nd|rd|th)\s+(monthly|month|yearly|annually|year)\b""")
     private val weekdayPattern = regex("""\b$LEAD_IN($WEEKDAY_NAMES)s?\b""")
@@ -237,13 +244,14 @@ object NaturalLanguageScheduleParser {
         for (match in durationComponentPattern.findAll(phrase)) {
             val value = (match.groupValues[1].toLongOrNull() ?: continue) * sign
             found = true
-            when (token(match.groupValues[2])) {
+            when (val unit = token(match.groupValues[2])) {
                 "year", "years" -> years += value
                 "month", "months" -> months += value
                 "week", "weeks" -> days += value * 7
                 "day", "days" -> days += value
                 "hour", "hours", "hr", "hrs", "h" -> duration = duration.plusHours(value)
-                else -> duration = duration.plusMinutes(value)
+                else -> duration =
+                    if (LocalizedDurationUnits.isHour(unit)) duration.plusHours(value) else duration.plusMinutes(value)
             }
         }
         if (!found) return null
@@ -252,7 +260,7 @@ object NaturalLanguageScheduleParser {
     }
 
     private fun hasTimeComponent(phrase: String): Boolean =
-        durationComponentPattern.findAll(phrase).any { token(it.groupValues[2]) in timeUnitTokens }
+        durationComponentPattern.findAll(phrase).any { token(it.groupValues[2]).let { unit -> unit in timeUnitTokens || LocalizedDurationUnits.isUnit(unit) } }
 
     private fun repeatUnit(rawToken: String): ScheduleRepeatUnit? = when (val unit = token(rawToken)) {
         "daily", "day" -> ScheduleRepeatUnit.Day

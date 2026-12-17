@@ -4,12 +4,14 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.AlarmClock
+import com.tk.quicksearch.shared.time.LocalizedDurationUnits
 import java.time.LocalTime
 import java.util.Locale
 
 /**
  * Detects a standalone duration in the search query ("10min", "10 min", "10 minutes", "10h",
- * "10 hrs", "10 hours") and starts a timer for it through the system clock app.
+ * "10 hrs", "10 hours", or a translated word such as "10 minutos") and starts a timer for it
+ * through the system clock app.
  *
  * Bare "m" is deliberately not a minute alias: the unit converter already reads "10 m" as meters.
  */
@@ -18,7 +20,9 @@ object StartTimerHandler {
     private const val MAX_TIMER_SECONDS = 24 * 60 * 60
 
     private val durationPattern =
-        Regex("""^(\d{1,4})\s*(h|hr|hrs|hour|hours|min|mins|minute|minutes)$""")
+        Regex("""^(\d{1,4})\s*(h|hr|hrs|hour|hours|min|mins|minute|minutes|${LocalizedDurationUnits.alternation})$""")
+
+    private val englishHourUnits = setOf("h", "hr", "hrs", "hour", "hours")
 
     /** Returns the timer length in seconds, or null when [query] is not a standalone duration. */
     fun detectTimerSeconds(query: String): Int? {
@@ -26,7 +30,7 @@ object StartTimerHandler {
         val amount = match.groupValues[1].toIntOrNull() ?: return null
         if (amount <= 0) return null
         val seconds =
-            if (match.groupValues[2].startsWith("h")) {
+            if (isHour(match.groupValues[2])) {
                 amount.toLong() * 3600L
             } else {
                 amount.toLong() * 60L
@@ -34,6 +38,8 @@ object StartTimerHandler {
         if (seconds > MAX_TIMER_SECONDS) return null
         return seconds.toInt()
     }
+
+    private fun isHour(unit: String): Boolean = unit in englishHourUnits || LocalizedDurationUnits.isHour(unit)
 
     /**
      * Returns the wall-clock time [seconds] from [now], so a duration query can also offer an alarm
