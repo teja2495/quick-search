@@ -102,7 +102,8 @@ internal fun SearchViewModel.refreshScreenTimeResult(query: String) {
             return
         }
         val currentState = _resultsState.value.screenTimeState
-        if (currentState == ScreenTimeState.Loading) return
+        // A load that ended without a result (cancelled or failed) must not block the next one.
+        if (currentState == ScreenTimeState.Loading && screenTimeSearchJob?.isActive == true) return
         if (
             matchesQuery &&
                 hasScreenTimeResultForCurrentSearch &&
@@ -114,7 +115,7 @@ internal fun SearchViewModel.refreshScreenTimeResult(query: String) {
         updateResultsState { it.copy(screenTimeState = ScreenTimeState.Loading) }
         screenTimeSearchJob =
             viewModelScope.launch(Dispatchers.IO) {
-                val screenTime = screenTimeRepository.getTodayScreenTime()
+                val screenTime = runCatching { screenTimeRepository.getTodayScreenTime() }.getOrNull() ?: return@launch
                 if (
                     com.tk.quicksearch.search.utils.PermissionUtils.hasUsageStatsPermission(appContext) &&
                         !isScreenTimeExcluded() &&

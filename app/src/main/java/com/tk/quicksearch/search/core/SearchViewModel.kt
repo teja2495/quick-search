@@ -463,6 +463,18 @@ class SearchViewModel(
         StartupTrace.section("QS.Startup.ViewModel.Init") {
             setupStartupHomeSurfaceCacheListener()
             setupReminderChangeListener()
+            setupScreenTimeQueryListener()
+        }
+    }
+
+    /**
+     * Screen Time follows the query in state, not just typed text: clearing it on launch, an alias
+     * or another action also changes it, and a pinned card hidden by a non-matching query must
+     * come back. Posted to the main thread so the first load doesn't run during init.
+     */
+    private fun setupScreenTimeQueryListener() {
+        viewModelScope.launch(Dispatchers.Main) {
+            _resultsState.map { it.query }.distinctUntilChanged().collect { refreshScreenTimeResult(it) }
         }
     }
 
@@ -564,7 +576,6 @@ class SearchViewModel(
     fun onQueryChange(newQuery: String) {
         inMemoryRetainedQuery = newQuery
         queryCoordinator.onQueryChange(newQuery)
-        refreshScreenTimeResult(newQuery)
         // Clears only if nothing was typed while Noted saved it.
         NotedEndAlias.sendIfTriggered(appContext, newQuery) { if (uiState.value.query == newQuery) clearQuery() }
     }
