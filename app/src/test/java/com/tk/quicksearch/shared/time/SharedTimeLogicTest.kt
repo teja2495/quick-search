@@ -67,6 +67,15 @@ class SharedTimeLogicTest {
         assertParsed("Standup Thursday 9am", "Standup", "2026-06-11T09:00:00Z", true)
         // An explicit day is kept even when the time has passed.
         assertParsed("Standup today 9am", "Standup", "2026-06-04T09:00:00Z", true)
+        // Hours and minutes can be split by a space or a dot, or run together, when am/pm follows.
+        assertParsed("Wake up 7 45 am", "Wake up", "2026-06-05T07:45:00Z", true)
+        assertParsed("Wake up 7.45am", "Wake up", "2026-06-05T07:45:00Z", true)
+        assertParsed("Wake up 745am", "Wake up", "2026-06-05T07:45:00Z", true)
+        assertParsed("Call 1045am", "Call", "2026-06-04T10:45:00Z", true)
+        assertParsed("Call 10 15 pm", "Call", "2026-06-04T22:15:00Z", true)
+        // A day number right before the time stays the date.
+        assertParsed("Dentist Jun 5 10am", "Dentist", "2026-06-05T10:00:00Z", true)
+        assertParsed("Dentist Jun 12 10 30am", "Dentist", "2026-06-12T10:30:00Z", true)
     }
 
     @Test

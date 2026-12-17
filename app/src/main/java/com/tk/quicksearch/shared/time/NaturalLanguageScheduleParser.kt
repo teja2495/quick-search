@@ -72,7 +72,7 @@ object NaturalLanguageScheduleParser {
     private val ordinalRecurringPattern = regex("""\b(?:on\s+)?([0-3]?\d)(st|nd|rd|th)\s+(monthly|month|yearly|annually|year)\b""")
     private val weekdayPattern = regex("""\b$LEAD_IN($WEEKDAY_NAMES)s?\b""")
     private val recurringWeekdayPattern = regex("""\b(?:(?:on|by|due|every|each)\s+)?($WEEKDAY_NAMES)s?\b""")
-    private val twelveHourTimePattern = regex("""\b(?:at\s+)?(1[0-2]|0?[1-9])(?::([0-5]\d))?(\s*[ap]m|[ap])\b""")
+    private val twelveHourTimePattern = regex("""\b(?:at\s+)?(1[0-2]|0?[1-9])(?:[:.\s]?([0-5]\d))?(\s*[ap]m|[ap])\b""")
     private val twentyFourHourTimePattern = regex("""\b(?:at\s+)?([01]?\d|2[0-3]):([0-5]\d)\b""")
     private val namedTimePattern = regex("""\b(?:at\s+)?(noon|midnight)\b""")
     private val repeatIntervalPattern = regex("""\b(?:repeat(?:s|ing)?\s+)?(?:every|each)\s+(\d+)\s+($REPEAT_UNITS|$WEEKDAY_NAMES)s?\b""")
@@ -125,9 +125,7 @@ object NaturalLanguageScheduleParser {
         // 2. The time of day, outside the date phrase.
         var time: LocalTime? = null
         for ((kind, pattern) in timePatterns) {
-            val match = pattern.findAll(text).firstOrNull { found ->
-                ranges.none { it.overlaps(found.range.toTextRange()) }
-            } ?: continue
+            val match = firstMatchOutside(pattern, text, ranges) ?: continue
             time = parsedTime(kind, match) ?: continue
             ranges += match.range.toTextRange()
             break
@@ -166,6 +164,20 @@ object NaturalLanguageScheduleParser {
             repeat = repeat,
             highlightedRanges = merged,
         )
+    }
+
+    /**
+     * The first match of [pattern] that overlaps none of [ranges]. After an overlap it looks again
+     * one character later, so "Dec 5 10am" still finds "10am" past the rejected "5 10am".
+     */
+    private fun firstMatchOutside(pattern: Regex, text: String, ranges: List<ScheduleTextRange>): MatchResult? {
+        var start = 0
+        while (start <= text.length) {
+            val match = pattern.find(text, start) ?: return null
+            if (ranges.none { it.overlaps(match.range.toTextRange()) }) return match
+            start = match.range.first + 1
+        }
+        return null
     }
 
     /** [text] without [ranges], with whitespace collapsed and stray commas trimmed. */
