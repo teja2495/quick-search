@@ -108,13 +108,7 @@ internal fun Modifier.homeWidgetEditTapGuard(guard: HomeWidgetEditGuard): Modifi
             }
         }
 
-/**
- * The At a Glance item. It always sits between the app grid and every Home widget: below the
- * widgets' side of Home in regular layout, mirrored with the rest of Home in one-handed mode.
- */
-private val HOME_WIDGET_FLOOR_ITEM = ItemPriorityConfig.ItemType.UPCOMING_ALARM
-
-/** New Home widgets land right after At a Glance (below it; above it in one-handed mode). */
+/** New Home widgets land right after At a Glance (below it; above it in one-handed mode) by default. */
 internal fun defaultHomePlacement(
     widget: PanelWidgetInfo,
     allWidgets: List<PanelWidgetInfo>,
@@ -161,21 +155,13 @@ internal fun homeLayoutEntries(
 ): List<HomeLayoutEntry> {
     val logicalOrder = if (isReversed) layoutOrder.reversed() else layoutOrder
     val anchorIndex = logicalOrder.withIndex().associate { (index, itemType) -> itemType.name to index }
-    // Widgets anchored at or before At a Glance move to just after it, keeping their order.
-    val floorIndex = logicalOrder.indexOf(HOME_WIDGET_FLOOR_ITEM)
-    val floorAnchor = logicalOrder.getOrNull(floorIndex + 1)?.name ?: HOME_WIDGET_ANCHOR_END
     val widgetsByAnchor =
         widgets
             .filter { it.home != null }
             .sortedWith(
                 compareBy<PanelWidgetInfo>({ anchorIndex[it.home?.anchor] ?: Int.MAX_VALUE }, { it.home?.order ?: 0 }),
             ).groupBy { widget ->
-                val index = anchorIndex[widget.home?.anchor]
-                when {
-                    index == null -> HOME_WIDGET_ANCHOR_END
-                    floorIndex >= 0 && index <= floorIndex -> floorAnchor
-                    else -> widget.home?.anchor ?: HOME_WIDGET_ANCHOR_END
-                }
+                widget.home?.anchor?.takeIf { it in anchorIndex } ?: HOME_WIDGET_ANCHOR_END
             }
     val logicalEntries =
         buildList {
@@ -247,19 +233,15 @@ internal fun moveHomeWidget(
 }
 
 /**
- * Keeps a widget's slot in [others] (the visual entries without it) on the far side of At a
- * Glance from the app grid.
+ * Keeps a widget's slot within [others] (the visual entries without it). A widget can sit
+ * anywhere on Home, including next to the app grid and At a Glance.
  */
+@Suppress("UNUSED_PARAMETER")
 internal fun clampHomeWidgetTargetIndex(
     others: List<HomeLayoutEntry>,
     targetIndex: Int,
     isReversed: Boolean,
-): Int {
-    val index = targetIndex.coerceIn(0, others.size)
-    val floorIndex = others.indexOfFirst { it is HomeLayoutEntry.Item && it.itemType == HOME_WIDGET_FLOOR_ITEM }
-    if (floorIndex < 0) return index
-    return if (isReversed) index.coerceAtMost(floorIndex) else index.coerceAtLeast(floorIndex + 1)
-}
+): Int = targetIndex.coerceIn(0, others.size)
 
 /** Whether a step move of [widgetId] to [targetIndex] lands where it asked, not clamped away. */
 internal fun canMoveHomeWidgetTo(

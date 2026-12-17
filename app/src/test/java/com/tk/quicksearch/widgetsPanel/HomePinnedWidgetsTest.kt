@@ -41,7 +41,7 @@ class HomePinnedWidgetsTest {
     }
 
     @Test
-    fun widgetsAnchoredAtOrBeforeAtAGlanceMoveBelowIt() {
+    fun widgetsCanSitNextToTheAppGridAndAtAGlance() {
         val entries =
             homeLayoutEntries(
                 layoutOrder = order,
@@ -55,7 +55,7 @@ class HomePinnedWidgetsTest {
             )
 
         assertEquals(
-            listOf(ItemType.APPS_SECTION, ItemType.UPCOMING_ALARM, 1, 2, 3, ItemType.NOTES_SECTION),
+            listOf(1, ItemType.APPS_SECTION, 2, ItemType.UPCOMING_ALARM, 3, ItemType.NOTES_SECTION),
             entries.keys(),
         )
     }
@@ -70,7 +70,7 @@ class HomePinnedWidgetsTest {
             )
 
         assertEquals(
-            listOf(ItemType.NOTES_SECTION, 1, ItemType.UPCOMING_ALARM, ItemType.APPS_SECTION),
+            listOf(ItemType.NOTES_SECTION, ItemType.UPCOMING_ALARM, 1, ItemType.APPS_SECTION),
             entries.keys(),
         )
     }
@@ -104,23 +104,27 @@ class HomePinnedWidgetsTest {
     }
 
     @Test
-    fun movingAWidgetPastAtAGlanceStopsJustAfterIt() {
+    fun movingAWidgetAboveOrBelowTheAppGridIsAllowed() {
         val widgets = listOf(widget(1, ItemType.NOTES_SECTION.name))
 
-        // Remaining: APPS, ALARM, NOTES -> asking for the top lands right below At a Glance.
+        // Remaining: APPS, ALARM, NOTES -> the top goes above the app grid, index 1 just below it.
         val visual = homeLayoutEntries(order, isReversed = false, widgets = widgets)
         assertEquals(
-            ItemType.NOTES_SECTION.name,
+            ItemType.APPS_SECTION.name,
             moveHomeWidget(visual, widgetId = 1, targetIndex = 0, isReversed = false).single().home!!.anchor,
         )
-        assertEquals(false, canMoveHomeWidgetTo(visual, widgetId = 1, targetIndex = 1, isReversed = false))
+        assertEquals(
+            ItemType.UPCOMING_ALARM.name,
+            moveHomeWidget(visual, widgetId = 1, targetIndex = 1, isReversed = false).single().home!!.anchor,
+        )
+        assertEquals(true, canMoveHomeWidgetTo(visual, widgetId = 1, targetIndex = 0, isReversed = false))
 
-        // Reversed remaining: NOTES, ALARM, APPS -> asking for the bottom lands right above it.
+        // Reversed remaining: NOTES, ALARM, APPS -> the bottom goes below the app grid.
         val reversed = homeLayoutEntries(order.reversed(), isReversed = true, widgets = widgets)
         assertEquals(
-            ItemType.NOTES_SECTION.name,
+            ItemType.APPS_SECTION.name,
             moveHomeWidget(reversed, widgetId = 1, targetIndex = 3, isReversed = true).single().home!!.anchor,
         )
-        assertEquals(false, canMoveHomeWidgetTo(reversed, widgetId = 1, targetIndex = 2, isReversed = true))
+        assertEquals(true, canMoveHomeWidgetTo(reversed, widgetId = 1, targetIndex = 2, isReversed = true))
     }
 }
