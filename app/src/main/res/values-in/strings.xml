@@ -1141,6 +1141,9 @@
     <string name="calculator_enter_math_expression_hint">Masukkan ekspresi matematika</string>
     <string name="calculator_invalid_or_unsupported_expression">Ekspresi tidak valid atau tidak didukung</string>
     <string name="calculator_copy_result">Salin</string>
+    <string name="information_card_read_aloud">Bacakan</string>
+    <string name="information_card_stop_reading">Berhenti membacakan</string>
+    <string name="information_card_tts_unavailable">Text-to-speech tidak tersedia di perangkat ini</string>
     <string name="calculator_use_result">Tambahkan ke pencarian</string>
     <string name="calculator_toggle_desc">Hasil untuk ekspresi matematika dasar</string>
     <string name="calculator_toggle_title">Kalkulator</string>

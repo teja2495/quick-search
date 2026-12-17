@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">Gib einen mathematischen Ausdruck ein</string>
     <string name="calculator_invalid_or_unsupported_expression">Ungültiger oder nicht unterstützter Ausdruck</string>
     <string name="calculator_copy_result">Kopieren</string>
+    <string name="information_card_read_aloud">Vorlesen</string>
+    <string name="information_card_stop_reading">Vorlesen beenden</string>
+    <string name="information_card_tts_unavailable">Sprachausgabe ist auf diesem Gerät nicht verfügbar</string>
     <string name="calculator_use_result">Zur Suche hinzufügen</string>
     <string name="calculator_toggle_desc">Ergebnisse für einfache mathematische Ausdrücke</string>
     <string name="calculator_toggle_title">Rechner</string>

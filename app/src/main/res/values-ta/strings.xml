@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">கணித வெளிப்பாட்டை உள்ளிடவும்</string>
     <string name="calculator_invalid_or_unsupported_expression">தவறான அல்லது ஆதரிக்கப்படாத வெளிப்பாடு</string>
     <string name="calculator_copy_result">நகலெடுக்கவும்</string>
+    <string name="information_card_read_aloud">உரக்கப் படி</string>
+    <string name="information_card_stop_reading">படிப்பதை நிறுத்து</string>
+    <string name="information_card_tts_unavailable">இந்தச் சாதனத்தில் உரையிலிருந்து பேச்சு கிடைக்கவில்லை</string>
     <string name="calculator_use_result">தேடலில் சேர்</string>
     <string name="calculator_toggle_desc">அடிப்படை கணித வெளிப்பாடுகளுக்கான முடிவுகள்</string>
     <string name="calculator_toggle_title">கால்குலேட்டர்</string>

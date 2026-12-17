@@ -1129,6 +1129,9 @@
     <string name="calculator_enter_math_expression_hint">수식을 입력하세요</string>
     <string name="calculator_invalid_or_unsupported_expression">잘못되었거나 지원되지 않는 수식입니다.</string>
     <string name="calculator_copy_result">복사</string>
+    <string name="information_card_read_aloud">소리 내어 읽기</string>
+    <string name="information_card_stop_reading">읽기 중지</string>
+    <string name="information_card_tts_unavailable">이 기기에서는 텍스트 음성 변환을 사용할 수 없습니다</string>
     <string name="calculator_use_result">검색창에 추가</string>
     <string name="calculator_toggle_desc">기본 수식의 계산 결과 표시</string>
     <string name="calculator_toggle_title">계산기</string>

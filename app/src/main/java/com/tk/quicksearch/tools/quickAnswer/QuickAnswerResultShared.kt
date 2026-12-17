@@ -40,6 +40,8 @@ import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.searchScreen.shared.InformationCard
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardCopyAction
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardFooter
+import com.tk.quicksearch.search.searchScreen.shared.InformationCardShareAction
+import com.tk.quicksearch.search.searchScreen.shared.InformationCardSpeakAction
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
@@ -188,7 +190,13 @@ private fun ColumnWithContent(
                             )
                         }
                     },
-                    actions = { copyAnswer?.let { InformationCardCopyAction(text = it) } },
+                    actions = {
+                        copyAnswer?.let {
+                            InformationCardSpeakAction(text = it)
+                            InformationCardCopyAction(text = it)
+                            InformationCardShareAction(text = it)
+                        }
+                    },
             )
         }
     }

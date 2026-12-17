@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">ریاضی کی عبارت درج کریں</string>
     <string name="calculator_invalid_or_unsupported_expression">غلط یا ناموزوں ریاضی کی عبارت</string>
     <string name="calculator_copy_result">کاپی</string>
+    <string name="information_card_read_aloud">بلند آواز سے پڑھیں</string>
+    <string name="information_card_stop_reading">پڑھنا بند کریں</string>
+    <string name="information_card_tts_unavailable">اس آلے پر ٹیکسٹ ٹو اسپیچ دستیاب نہیں ہے</string>
     <string name="calculator_use_result">تلاش میں شامل کریں</string>
     <string name="calculator_toggle_desc">بنیادی حساب کتاب کے نتائج</string>
     <string name="calculator_toggle_title">کیلکولیٹر</string>

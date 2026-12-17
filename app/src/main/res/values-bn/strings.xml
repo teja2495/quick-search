@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">একটি গাণিতিক রাশি লিখুন</string>
     <string name="calculator_invalid_or_unsupported_expression">অবৈধ বা অসমর্থিত রাশি</string>
     <string name="calculator_copy_result">কপি</string>
+    <string name="information_card_read_aloud">জোরে পড়ুন</string>
+    <string name="information_card_stop_reading">পড়া বন্ধ করুন</string>
+    <string name="information_card_tts_unavailable">এই ডিভাইসে টেক্সট-টু-স্পিচ উপলভ্য নেই</string>
     <string name="calculator_use_result">অনুসন্ধানে যোগ করুন</string>
     <string name="calculator_toggle_desc">মৌলিক গণিত এক্সপ্রেশনের জন্য ফলাফল</string>
     <string name="calculator_toggle_title">ক্যালকুলেটর</string>

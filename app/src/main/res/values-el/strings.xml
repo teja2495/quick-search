@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">Εισαγάγετε μια μαθηματική παράσταση</string>
     <string name="calculator_invalid_or_unsupported_expression">Μη έγκυρη ή μη υποστηριζόμενη παράσταση</string>
     <string name="calculator_copy_result">Αντιγραφή</string>
+    <string name="information_card_read_aloud">Ανάγνωση φωναχτά</string>
+    <string name="information_card_stop_reading">Διακοπή ανάγνωσης</string>
+    <string name="information_card_tts_unavailable">Η μετατροπή κειμένου σε ομιλία δεν είναι διαθέσιμη σε αυτήν τη συσκευή</string>
     <string name="calculator_use_result">Προσθήκη στην αναζήτηση</string>
     <string name="calculator_toggle_desc">Αποτελέσματα για βασικές μαθηματικές παραστάσεις</string>
     <string name="calculator_toggle_title">Αριθμομηχανή</string>

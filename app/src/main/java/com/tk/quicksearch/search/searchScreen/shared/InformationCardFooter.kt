@@ -1,6 +1,8 @@
 package com.tk.quicksearch.search.searchScreen.shared
 
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
@@ -121,6 +124,29 @@ fun InformationCardCopyAction(text: String) {
         onClick = {
             clipboardManager.setText(AnnotatedString(text))
             copied = true
+        },
+    )
+}
+
+/** Share action that opens the system share sheet with [text] as plain text. */
+@Composable
+fun InformationCardShareAction(text: String) {
+    val context = LocalContext.current
+    val label = stringResource(R.string.action_share)
+    InformationCardFooterAction(
+        icon = MaterialSymbols.Share,
+        label = label,
+        onClick = {
+            val sendIntent =
+                Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+            try {
+                context.startActivity(Intent.createChooser(sendIntent, label))
+            } catch (_: ActivityNotFoundException) {
+                // No share targets; nothing to do.
+            }
         },
     )
 }

@@ -1145,6 +1145,9 @@
     <string name="calculator_enter_math_expression_hint">गणितीय व्यंजक दर्ज करें</string>
     <string name="calculator_invalid_or_unsupported_expression">अमान्य या असमर्थित व्यंजक</string>
     <string name="calculator_copy_result">कॉपी करें</string>
+    <string name="information_card_read_aloud">ज़ोर से पढ़ें</string>
+    <string name="information_card_stop_reading">पढ़ना बंद करें</string>
+    <string name="information_card_tts_unavailable">इस डिवाइस पर टेक्स्ट-टू-स्पीच उपलब्ध नहीं है</string>
     <string name="calculator_use_result">खोज में जोड़ें</string>
     <string name="calculator_toggle_desc">बुनियादी गणितीय व्यंजकों के परिणाम</string>
     <string name="calculator_toggle_title">कैलकुलेटर</string>

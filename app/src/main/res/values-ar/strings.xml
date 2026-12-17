@@ -1205,6 +1205,9 @@
     <string name="calculator_enter_math_expression_hint">أدخل تعبيراً رياضياً</string>
     <string name="calculator_invalid_or_unsupported_expression">عملية حسابية غير صالحة أو غير مدعومة</string>
     <string name="calculator_copy_result">نسخ</string>
+    <string name="information_card_read_aloud">قراءة بصوت عالٍ</string>
+    <string name="information_card_stop_reading">إيقاف القراءة</string>
+    <string name="information_card_tts_unavailable">تحويل النص إلى كلام غير متاح على هذا الجهاز</string>
     <string name="calculator_use_result">إضافة إلى البحث</string>
     <string name="calculator_toggle_desc">عرض نتائج العمليات الحسابية البسيطة</string>
     <string name="calculator_toggle_title">الآلة الحاسبة</string>

@@ -1130,6 +1130,9 @@
     <string name="calculator_enter_math_expression_hint">Nhập biểu thức toán học</string>
     <string name="calculator_invalid_or_unsupported_expression">Biểu thức không hợp lệ hoặc không được hỗ trợ</string>
     <string name="calculator_copy_result">Sao chép</string>
+    <string name="information_card_read_aloud">Đọc to</string>
+    <string name="information_card_stop_reading">Dừng đọc</string>
+    <string name="information_card_tts_unavailable">Chuyển văn bản thành giọng nói không khả dụng trên thiết bị này</string>
     <string name="calculator_use_result">Thêm vào tìm kiếm</string>
     <string name="calculator_toggle_desc">Kết quả cho biểu thức toán cơ bản</string>
     <string name="calculator_toggle_title">Máy tính</string>

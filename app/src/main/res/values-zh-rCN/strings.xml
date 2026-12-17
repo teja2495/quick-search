@@ -1130,6 +1130,9 @@
     <string name="calculator_enter_math_expression_hint">输入数学算式</string>
     <string name="calculator_invalid_or_unsupported_expression">算式无效或不受支持</string>
     <string name="calculator_copy_result">复制</string>
+    <string name="information_card_read_aloud">朗读</string>
+    <string name="information_card_stop_reading">停止朗读</string>
+    <string name="information_card_tts_unavailable">此设备不支持文字转语音</string>
     <string name="calculator_use_result">添加到搜索</string>
     <string name="calculator_toggle_desc">直接计算并显示基础数学算式的结果</string>
     <string name="calculator_toggle_title">计算器</string>

@@ -84,18 +84,15 @@ internal fun SearchScreenBackground(
             animationSpec = tween(durationMillis = backgroundTransitionDuration, easing = AppMotion.EmphasizedEasing),
             label = "wallpaperOverlayAlpha",
         )
+    // The blur doesn't follow the layer's visibility: the wallpaper must appear already blurred, not
+    // sharp and then blurring in. Only a change to the blur setting itself animates.
     val animatedBlurRadius by
         animateFloatAsState(
-            targetValue = if (hasWallpaperLayer) blurRadius else 0f,
+            targetValue = blurRadius,
             animationSpec = tween(durationMillis = backgroundTransitionDuration, easing = AppMotion.EmphasizedEasing),
             label = "wallpaperBlurRadius",
         )
-    val effectiveBlurRadius =
-        if (animateBlurRadius) {
-            animatedBlurRadius
-        } else {
-            if (hasWallpaperLayer) blurRadius else 0f
-        }
+    val effectiveBlurRadius = if (animateBlurRadius) animatedBlurRadius else blurRadius
 
     val frostedCardSource = if (publishFrostedCards) LocalFrostedCardSource.current else null
     if (publishFrostedCards) {

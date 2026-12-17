@@ -1067,6 +1067,9 @@
     <string name="calculator_enter_math_expression_hint">ป้อนนิพจน์ทางคณิตศาสตร์</string>
     <string name="calculator_invalid_or_unsupported_expression">นิพจน์ไม่ถูกต้องหรือไม่รองรับ</string>
     <string name="calculator_copy_result">คัดลอก</string>
+    <string name="information_card_read_aloud">อ่านออกเสียง</string>
+    <string name="information_card_stop_reading">หยุดอ่าน</string>
+    <string name="information_card_tts_unavailable">อุปกรณ์นี้ไม่รองรับการอ่านออกเสียงข้อความ</string>
     <string name="calculator_use_result">เพิ่มไปยังการค้นหา</string>
     <string name="calculator_toggle_desc">ผลลัพธ์ของนิพจน์ทางคณิตศาสตร์พื้นฐาน</string>
     <string name="calculator_toggle_title">เครื่องคิดเลข</string>

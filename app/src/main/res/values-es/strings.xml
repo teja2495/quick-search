@@ -1146,6 +1146,9 @@
     <string name="calculator_enter_math_expression_hint">Introduce una expresión matemática</string>
     <string name="calculator_invalid_or_unsupported_expression">Expresión no válida o no compatible</string>
     <string name="calculator_copy_result">Copiar</string>
+    <string name="information_card_read_aloud">Leer en voz alta</string>
+    <string name="information_card_stop_reading">Dejar de leer</string>
+    <string name="information_card_tts_unavailable">La conversión de texto a voz no está disponible en este dispositivo</string>
     <string name="calculator_use_result">Añadir a la búsqueda</string>
     <string name="calculator_toggle_desc">Resultados para expresiones matemáticas básicas</string>
     <string name="calculator_toggle_title">Calculadora</string>

@@ -1185,6 +1185,9 @@
     <string name="calculator_enter_math_expression_hint">Enter a math expression</string>
     <string name="calculator_invalid_or_unsupported_expression">Invalid or unsupported expression</string>
     <string name="calculator_copy_result">Copy</string>
+    <string name="information_card_read_aloud">Read aloud</string>
+    <string name="information_card_stop_reading">Stop reading</string>
+    <string name="information_card_tts_unavailable">Text-to-speech isn\'t available on this device</string>
     <string name="calculator_use_result">Add to Search</string>
     <string name="calculator_toggle_desc">Results for basic math expressions</string>
     <string name="calculator_toggle_title">Calculator</string>
