@@ -29,9 +29,7 @@ import com.tk.quicksearch.search.noted.NotedIntegration
 import com.tk.quicksearch.search.noted.NotedRepository
 import com.tk.quicksearch.settings.remindersSettings.ReminderFormDialog
 import com.tk.quicksearch.settings.remindersSettings.FormDateTimeSuggestion
-import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.Modifier
+import com.tk.quicksearch.settings.remindersSettings.ReminderFormSwitchRow
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.time.ScheduleRepeat
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -242,11 +240,11 @@ private fun ReminderFormDialog(
         titleMaxLines = 2,
         belowTime = {
             ReminderRepeatField(repeat = repeat, onRepeatChange = { repeat = it })
-            SettingsNestedCheckbox(
+            ReminderFormSwitchRow(
+                icon = MaterialSymbols.NotificationsActive,
                 label = stringResource(R.string.reminder_play_ringtone),
                 checked = playRingtone,
                 onCheckedChange = { playRingtone = it },
-                modifier = Modifier.fillMaxWidth(),
             )
         },
     )

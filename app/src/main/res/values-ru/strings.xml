@@ -1598,6 +1598,7 @@
     <string name="reminder_name_hint">Напоминание</string>
     <string name="reminder_delete">Удалить напоминание</string>
     <string name="reminder_play_ringtone">Воспроизводить мелодию звонка</string>
+    <string name="reminder_all_day">Весь день</string>
     <string name="reminders_ringtone_channel_name">Напоминания с мелодией звонка</string>
     <string name="reminders_ringtone_channel_description">Напоминания, которые воспроизводят мелодию звонка в назначенное время</string>
     <string name="reminder_status_done">Выполнено</string>

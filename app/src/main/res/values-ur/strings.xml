@@ -1560,6 +1560,7 @@
     <string name="reminder_name_hint">یاد دہانی</string>
     <string name="reminder_delete">یاد دہانی کو حذف کریں</string>
     <string name="reminder_play_ringtone">رنگ ٹون چلائیں</string>
+    <string name="reminder_all_day">پورا دن</string>
     <string name="reminders_ringtone_channel_name">رنگ ٹون والی یاد دہانیاں</string>
     <string name="reminders_ringtone_channel_description">وہ یاد دہانیاں جو وقت ہونے پر آپ کی رنگ ٹون چلاتی ہیں</string>
     <string name="reminder_status_done">ہو گیا</string>

@@ -1551,6 +1551,7 @@
     <string name="reminder_name_hint">Erinnerung</string>
     <string name="reminder_delete">Erinnerung löschen</string>
     <string name="reminder_play_ringtone">Klingelton abspielen</string>
+    <string name="reminder_all_day">Ganztägig</string>
     <string name="reminders_ringtone_channel_name">Erinnerungen mit Klingelton</string>
     <string name="reminders_ringtone_channel_description">Erinnerungen, die bei Fälligkeit deinen Klingelton abspielen</string>
     <string name="reminder_status_done">Erledigt</string>

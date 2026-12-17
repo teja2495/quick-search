@@ -193,6 +193,11 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
 
 ### Other deliberate deviations
 
+- **Reminder form Save.** The New/Edit Reminder and Custom Info date dialog
+  (`settings/remindersSettings/ReminderFormDialog.kt`) confirms with a filled `AppButton` instead of
+  a text button, so the main action stands out in a form with several fields. Its All day, Repeat,
+  and Play ringtone options are 48dp list rows (`ReminderFormRows.kt`), not segmented tiles, to
+  keep the dialog short.
 - **App suggestion tabs.** These scrollable Material tabs are transparent over the Home
   background. The selected label uses heavier type in place of a bottom indicator. Labels use
   the Home foreground color, dimmed to `ContentHighAlpha` when unselected. The tabs are 36dp tall, below the 48dp touch target,
@@ -483,7 +488,7 @@ settings and add a property in sorted order.
 | `AppFloatingActionButton`, `AppExtendedFloatingActionButton`, `AppFabTone` (`AppFloatingActionButton.kt`) | FAB, extended FAB | 56dp page-bottom actions with a 24dp icon, fully round and squaring on press. `AppFabTone.Primary` (`Accent`) for the main action, `Tonal` (`FloatingTonalContainer`) for a secondary one, `Error` for destructive. The extended FAB takes a label and an `enabled` flag (fades to `DisabledContentAlpha`); the caller sets its width. Don't call Material FABs directly |
 | `AppFloatingToolbar` (`AppFloatingActionButton.kt`) | Floating toolbar (expressive) | A fully round `surfaceContainerHighest` pill with a level-3 shadow that groups a few floating actions in one place, such as All Apps' Uninstall (an `Error` `AppButton` at `AppButtonSize.Medium`) and Cancel (a 56dp standard `AppIconButton`). The pill resizes as actions appear or leave. An optional `border` separates it from busy content beneath, `shadowElevation` can drop the shadow when the pill is docked rather than floating, and `drawBehindContent` draws inside the pill's shape under its actions (both used by the In-App Browser's address bar) |
 | `AppFilterChip`, `AppFilterChipStyle` (`AppFilterChip.kt`) | Filter chip | Filter and multi-select chips. Selected fills with `Accent`; `Outlined` (default) has a `SettingsDivider` outline, `Tonal` uses `AccentTintTonal` for chips on a tonal surface. `showSelectedCheck` adds the multi-select check. `icon` makes a 40dp `AppShapes.medium` option box whose icon swaps to the check while selected, with icon and label centered, for equal-width chips (`Modifier.weight(1f)`) that fill a row, such as Search Bar Buttons. Over a wallpaper, pass the wallpaper-aware label and border colors |
-| `PickerFieldButton` | Text field (read-only) | Outlined field that opens a date, time, or repeat picker |
+| `PickerFieldButton` | Text field (read-only) | Outlined field that opens a date, time, or repeat picker. The value stays on one line; pass a smaller `contentPadding` when two share a row |
 | `AppSlider`, `SliderWithValue` | Slider | `AppSlider` is the app's slider, built on Material's `SliderState` overload. The caller owns the value and saves it from `onValueChange`, and colors default to `AppColors.sliderColors()` so the inactive track stays visible in Monochrome. Don't call Material `Slider` directly. `SliderWithValue` puts a value beside or above a slider, with an optional leading label for endpoint scales; the caller owns range, ticks, and saving |
 | `SliderSetting`, `TransparencySliderSetting` (`SearchBarStyleCard.kt`) | Slider | A titled slider with its value at the end, as used in Appearance. The transparency version snaps to its steps, shows a percentage, and saves when the drag ends |
 | `WidgetColorPickerDialog` (`widgets/widgetConfigScreen/`) | Dialog | The app's custom color picker, for widgets, accents, borders, and folders: a color area, a hue track, and a hex field |

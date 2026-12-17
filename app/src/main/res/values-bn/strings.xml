@@ -1560,6 +1560,7 @@
     <string name="reminder_name_hint">রিমাইন্ডার</string>
     <string name="reminder_delete">রিমাইন্ডার মুছুন</string>
     <string name="reminder_play_ringtone">রিংটোন বাজান</string>
+    <string name="reminder_all_day">সারাদিন</string>
     <string name="reminders_ringtone_channel_name">রিংটোনসহ রিমাইন্ডার</string>
     <string name="reminders_ringtone_channel_description">যে রিমাইন্ডারগুলো সময় হলে আপনার রিংটোন বাজায়</string>
     <string name="reminder_status_done">সম্পন্ন</string>

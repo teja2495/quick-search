@@ -1546,6 +1546,7 @@
     <string name="reminder_name_hint">Pengingat</string>
     <string name="reminder_delete">Hapus pengingat</string>
     <string name="reminder_play_ringtone">Putar nada dering</string>
+    <string name="reminder_all_day">Sepanjang hari</string>
     <string name="reminders_ringtone_channel_name">Pengingat dengan nada dering</string>
     <string name="reminders_ringtone_channel_description">Pengingat yang memutar nada dering saat jatuh tempo</string>
     <string name="reminder_status_done">Selesai</string>

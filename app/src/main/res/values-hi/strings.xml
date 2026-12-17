@@ -1551,6 +1551,7 @@
     <string name="reminder_name_hint">रिमाइंडर</string>
     <string name="reminder_delete">रिमाइंडर हटाएं</string>
     <string name="reminder_play_ringtone">रिंगटोन बजाएं</string>
+    <string name="reminder_all_day">पूरे दिन</string>
     <string name="reminders_ringtone_channel_name">रिंगटोन वाले रिमाइंडर</string>
     <string name="reminders_ringtone_channel_description">ऐसे रिमाइंडर जो समय होने पर आपकी रिंगटोन बजाते हैं</string>
     <string name="reminder_status_done">हो गया</string>

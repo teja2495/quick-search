@@ -1541,6 +1541,7 @@
     <string name="reminder_name_hint">Lời nhắc</string>
     <string name="reminder_delete">Xóa lời nhắc</string>
     <string name="reminder_play_ringtone">Phát nhạc chuông</string>
+    <string name="reminder_all_day">Cả ngày</string>
     <string name="reminders_ringtone_channel_name">Lời nhắc có nhạc chuông</string>
     <string name="reminders_ringtone_channel_description">Lời nhắc phát nhạc chuông khi đến hạn</string>
     <string name="reminder_status_done">Xong</string>

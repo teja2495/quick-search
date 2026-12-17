@@ -1452,6 +1452,7 @@
     <string name="reminder_name_hint">การช่วยเตือน</string>
     <string name="reminder_delete">ลบการช่วยเตือน</string>
     <string name="reminder_play_ringtone">เล่นเสียงเรียกเข้า</string>
+    <string name="reminder_all_day">ทั้งวัน</string>
     <string name="reminders_ringtone_channel_name">การช่วยเตือนพร้อมเสียงเรียกเข้า</string>
     <string name="reminders_ringtone_channel_description">การช่วยเตือนที่เล่นเสียงเรียกเข้าเมื่อถึงเวลา</string>
     <string name="reminder_status_done">เสร็จแล้ว</string>

@@ -1591,6 +1591,7 @@ www.google.com/search?q={{query}}</string>
     <string name="reminder_name_hint">Przypomnienie</string>
     <string name="reminder_delete">Usuń przypomnienie</string>
     <string name="reminder_play_ringtone">Odtwórz dzwonek</string>
+    <string name="reminder_all_day">Cały dzień</string>
     <string name="reminders_ringtone_channel_name">Przypomnienia z dzwonkiem</string>
     <string name="reminders_ringtone_channel_description">Przypomnienia, które odtwarzają dzwonek w terminie</string>
     <string name="reminder_status_done">Gotowe</string>

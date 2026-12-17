@@ -1552,6 +1552,7 @@
     <string name="reminder_name_hint">Lembrete</string>
     <string name="reminder_delete">Excluir lembrete</string>
     <string name="reminder_play_ringtone">Tocar toque</string>
+    <string name="reminder_all_day">Dia inteiro</string>
     <string name="reminders_ringtone_channel_name">Lembretes com toque</string>
     <string name="reminders_ringtone_channel_description">Lembretes que tocam seu toque quando vencem</string>
     <string name="reminder_status_done">Concluído</string>

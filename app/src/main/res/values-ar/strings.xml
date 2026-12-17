@@ -1636,6 +1636,7 @@
     <string name="reminder_name_hint">تذكير</string>
     <string name="reminder_delete">حذف التذكير</string>
     <string name="reminder_play_ringtone">تشغيل نغمة الرنين</string>
+    <string name="reminder_all_day">طوال اليوم</string>
     <string name="reminders_ringtone_channel_name">تذكيرات بنغمة رنين</string>
     <string name="reminders_ringtone_channel_description">التذكيرات المضبوطة لتشغيل نغمة الرنين عند حلول موعدها</string>
     <string name="reminder_status_done">تم</string>

@@ -1617,7 +1617,8 @@
     <string name="reminder_edit_title">Edit Reminder</string>
     <string name="reminder_name_hint">Reminder</string>
     <string name="reminder_delete">Delete reminder</string>
-    <string name="reminder_play_ringtone">Play ringtone</string>
+    <string name="reminder_play_ringtone">Play Ringtone</string>
+    <string name="reminder_all_day">All Day</string>
     <string name="reminders_ringtone_channel_name">Reminders with ringtone</string>
     <string name="reminders_ringtone_channel_description">Reminders set to play your ringtone when they are due</string>
     <string name="reminder_status_done">Done</string>

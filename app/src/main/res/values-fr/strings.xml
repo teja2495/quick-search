@@ -1552,6 +1552,7 @@
     <string name="reminder_name_hint">Rappel</string>
     <string name="reminder_delete">Supprimer le rappel</string>
     <string name="reminder_play_ringtone">Jouer la sonnerie</string>
+    <string name="reminder_all_day">Toute la journée</string>
     <string name="reminders_ringtone_channel_name">Rappels avec sonnerie</string>
     <string name="reminders_ringtone_channel_description">Rappels qui jouent votre sonnerie à leur échéance</string>
     <string name="reminder_status_done">Terminé</string>

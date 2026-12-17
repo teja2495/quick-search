@@ -1552,6 +1552,7 @@
     <string name="reminder_name_hint">Recordatorio</string>
     <string name="reminder_delete">Eliminar recordatorio</string>
     <string name="reminder_play_ringtone">Reproducir tono de llamada</string>
+    <string name="reminder_all_day">Todo el día</string>
     <string name="reminders_ringtone_channel_name">Recordatorios con tono de llamada</string>
     <string name="reminders_ringtone_channel_description">Recordatorios configurados para reproducir tu tono de llamada cuando vencen</string>
     <string name="reminder_status_done">Hecho</string>

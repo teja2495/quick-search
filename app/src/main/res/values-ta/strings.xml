@@ -1560,6 +1560,7 @@
     <string name="reminder_name_hint">நினைவூட்டல்</string>
     <string name="reminder_delete">நினைவூட்டலை நீக்கு</string>
     <string name="reminder_play_ringtone">ரிங்டோனை இயக்கு</string>
+    <string name="reminder_all_day">நாள் முழுவதும்</string>
     <string name="reminders_ringtone_channel_name">ரிங்டோனுடன் நினைவூட்டல்கள்</string>
     <string name="reminders_ringtone_channel_description">நேரம் வந்ததும் உங்கள் ரிங்டோனை இயக்கும் நினைவூட்டல்கள்</string>
     <string name="reminder_status_done">முடிந்தது</string>

@@ -1568,6 +1568,7 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="reminder_name_hint">Herinnering</string>
     <string name="reminder_delete">Herinnering verwijderen</string>
     <string name="reminder_play_ringtone">Beltoon afspelen</string>
+    <string name="reminder_all_day">Hele dag</string>
     <string name="reminders_ringtone_channel_name">Herinneringen met beltoon</string>
     <string name="reminders_ringtone_channel_description">Herinneringen die je beltoon afspelen wanneer ze verlopen</string>
     <string name="reminder_status_done">Klaar</string>

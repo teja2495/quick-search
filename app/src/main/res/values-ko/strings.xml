@@ -1540,6 +1540,7 @@
     <string name="reminder_name_hint">리마인더</string>
     <string name="reminder_delete">리마인더 삭제</string>
     <string name="reminder_play_ringtone">벨소리 재생</string>
+    <string name="reminder_all_day">하루 종일</string>
     <string name="reminders_ringtone_channel_name">벨소리가 있는 리마인더</string>
     <string name="reminders_ringtone_channel_description">시간이 되면 벨소리를 재생하는 리마인더</string>
     <string name="reminder_status_done">완료</string>

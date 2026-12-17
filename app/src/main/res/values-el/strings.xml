@@ -1551,6 +1551,7 @@
     <string name="reminder_name_hint">Υπενθύμιση</string>
     <string name="reminder_delete">Διαγραφή υπενθύμισης</string>
     <string name="reminder_play_ringtone">Αναπαραγωγή ήχου κλήσης</string>
+    <string name="reminder_all_day">Ολοήμερο</string>
     <string name="reminders_ringtone_channel_name">Υπενθυμίσεις με ήχο κλήσης</string>
     <string name="reminders_ringtone_channel_description">Υπενθυμίσεις που παίζουν τον ήχο κλήσης σας όταν λήγουν</string>
     <string name="reminder_status_done">Ολοκληρώθηκε</string>

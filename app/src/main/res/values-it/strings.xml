@@ -1552,6 +1552,7 @@
     <string name="reminder_name_hint">Promemoria</string>
     <string name="reminder_delete">Elimina promemoria</string>
     <string name="reminder_play_ringtone">Riproduci suoneria</string>
+    <string name="reminder_all_day">Tutto il giorno</string>
     <string name="reminders_ringtone_channel_name">Promemoria con suoneria</string>
     <string name="reminders_ringtone_channel_description">Promemoria che riproducono la tua suoneria alla scadenza</string>
     <string name="reminder_status_done">Fatto</string>

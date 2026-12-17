@@ -1553,6 +1553,7 @@ www.google.com/search?q={{query}}</string>
     <string name="reminder_name_hint">リマインダー</string>
     <string name="reminder_delete">リマインダーを削除</string>
     <string name="reminder_play_ringtone">着信音を鳴らす</string>
+    <string name="reminder_all_day">終日</string>
     <string name="reminders_ringtone_channel_name">着信音付きのリマインダー</string>
     <string name="reminders_ringtone_channel_description">期限になると着信音を鳴らすリマインダー</string>
     <string name="reminder_status_done">完了</string>

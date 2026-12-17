@@ -1,17 +1,11 @@
 package com.tk.quicksearch.reminders
 
-import com.tk.quicksearch.shared.ui.components.AppIconButton
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
@@ -24,14 +18,14 @@ import com.tk.quicksearch.shared.ui.components.AppDropdownMenu
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuDivider
 import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.shared.ui.components.PickerFieldButton
+import com.tk.quicksearch.settings.remindersSettings.ReminderFormValueRow
 
 private val repeatPresets: List<ScheduleRepeat?> =
     listOf(null) + ScheduleRepeatUnit.entries.map { ScheduleRepeat(1, it) }
 
 /**
- * The reminder form's repeat button, below the time: shows the current rule, opens the presets and
- * "Custom" (every N days, weeks, months or years), and has a clear button when a rule is set.
+ * The reminder form's Repeat row: shows the current rule and opens the presets (including "Does Not
+ * Repeat") and "Custom" (every N days, weeks, months or years).
  */
 @Composable
 internal fun ReminderRepeatField(
@@ -43,26 +37,12 @@ internal fun ReminderRepeatField(
     var showCustomDialog by remember { mutableStateOf(false) }
 
     Box {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            PickerFieldButton(
-                icon = MaterialSymbols.Repeat,
-                value = repeat?.let { ReminderRepeat.label(resources, it) }
-                    ?: stringResource(R.string.custom_info_repeat_never),
-                onClick = { menuExpanded = true },
-                modifier = Modifier.weight(1f),
-            )
-            if (repeat != null) {
-                AppIconButton(onClick = { onRepeatChange(null) }, tooltip = stringResource(R.string.common_action_clear)) {
-                    Icon(
-                        imageVector = MaterialSymbols.Close,
-                        contentDescription = stringResource(R.string.common_action_clear),
-                    )
-                }
-            }
-        }
+        ReminderFormValueRow(
+            icon = MaterialSymbols.Repeat,
+            value = repeat?.let { ReminderRepeat.label(resources, it) }
+                ?: stringResource(R.string.custom_info_repeat_never),
+            onClick = { menuExpanded = true },
+        )
         AppDropdownMenu(
             expanded = menuExpanded,
             onDismissRequest = { menuExpanded = false },
