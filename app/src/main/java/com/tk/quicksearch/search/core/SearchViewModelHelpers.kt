@@ -158,8 +158,8 @@ internal fun SearchViewModel.applyLauncherIconSelection(selection: LauncherAppIc
         )
     }
     // Contact Actions
-internal fun SearchViewModel.isAiSearchActive() =
-        _resultsState.value.AiSearchState.status != AiSearchStatus.Idle
+internal fun SearchViewModel.isQuickAnswerActive() =
+        _resultsState.value.QuickAnswerState.status != QuickAnswerStatus.Idle
 
 internal fun SearchViewModel.applyVisibilityStates(state: SearchUiState): SearchUiState =
             visibilityStateResolver.apply(state)

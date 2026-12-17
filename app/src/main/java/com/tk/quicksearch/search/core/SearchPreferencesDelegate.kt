@@ -9,8 +9,8 @@ import com.tk.quicksearch.search.apps.IconPackService
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.models.FileType
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.shared.util.isLowRamDevice
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.DONE_UNDO_WINDOW_MILLIS
 import kotlinx.coroutines.CoroutineScope
@@ -75,7 +75,7 @@ internal class SearchPreferencesDelegate(
     internal val scope: CoroutineScope,
     internal val applicationProvider: () -> android.app.Application,
     internal val userPreferences: UserAppPreferences,
-    internal val aiSearchHandler: AiSearchHandler,
+    internal val quickAnswerHandler: QuickAnswerHandler,
     internal val searchEngineManager: com.tk.quicksearch.searchEngines.SearchEngineManager,
     internal val iconPackHandler: IconPackService,
     internal val secondarySearchOrchestrator: com.tk.quicksearch.searchEngines.SecondarySearchOrchestrator,
@@ -91,7 +91,7 @@ internal class SearchPreferencesDelegate(
     internal val stateAccess: SearchPreferencesStateAccess,
 ) {
     @Volatile internal var lastModelRefreshAtMillis = 0L
-    @Volatile internal var lastModelRefreshProviderIds: Set<AiSearchLlmProviderId> = emptySet()
+    @Volatile internal var lastModelRefreshProviderIds: Set<QuickAnswerLlmProviderId> = emptySet()
 
     fun setCurrencyConverterEnabled(enabled: Boolean) {
         scope.launch(Dispatchers.IO) {

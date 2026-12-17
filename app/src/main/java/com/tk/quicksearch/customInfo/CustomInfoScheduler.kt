@@ -19,12 +19,12 @@ import androidx.core.app.NotificationManagerCompat
 import com.tk.quicksearch.R
 import com.tk.quicksearch.reminders.ReminderPermissions
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.LlmRequest
-import com.tk.quicksearch.tools.aiSearch.isThinkingRequestSupported
-import com.tk.quicksearch.tools.aiSearch.modelSupportsGrounding
-import com.tk.quicksearch.tools.aiSearch.prepareWebSearch
-import com.tk.quicksearch.tools.aiSearch.providerSupportsNativeSearch
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.LlmRequest
+import com.tk.quicksearch.tools.quickAnswer.isThinkingRequestSupported
+import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
+import com.tk.quicksearch.tools.quickAnswer.prepareWebSearch
+import com.tk.quicksearch.tools.quickAnswer.providerSupportsNativeSearch
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -38,10 +38,10 @@ import kotlinx.coroutines.launch
 /** Shared by scheduled delivery and the editor's preview. Call from a background dispatcher. */
 suspend fun fetchCustomInfoAnswer(context: Context, item: CustomInfoItem): Result<String> {
     val preferences = UserAppPreferences(context)
-    val provider = AiSearchLlmProviderRegistry.get(item.providerId, context)
+    val provider = QuickAnswerLlmProviderRegistry.get(item.providerId, context)
     val key = preferences.getLlmApiKey(item.providerId)
     if (key.isNullOrBlank()) {
-        return Result.failure(IllegalStateException(context.getString(R.string.direct_search_error_no_key)))
+        return Result.failure(IllegalStateException(context.getString(R.string.quick_answer_error_no_key)))
     }
     val models = provider.fallbackTextModels
     val web = prepareWebSearch(

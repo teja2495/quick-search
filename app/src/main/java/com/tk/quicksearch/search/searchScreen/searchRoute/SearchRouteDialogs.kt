@@ -41,8 +41,8 @@ import com.tk.quicksearch.search.searchScreen.dialogs.SearchScreenDialogs
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
 import com.tk.quicksearch.settings.appShortcutsSettings.EditCustomShortcutDialog
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.ModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
 import kotlinx.coroutines.delay
 import com.tk.quicksearch.shared.ui.components.AppTextButton
 
@@ -130,7 +130,7 @@ internal fun SearchScreenDialogLogic(
         AppAlertDialog(
             onDismissRequest = { setShowPersonalContextDialog(false) },
             title = {
-                Text(text = stringResource(R.string.settings_direct_search_personal_context))
+                Text(text = stringResource(R.string.settings_quick_answer_personal_context))
             },
             text = {
                 AppOutlinedTextField(
@@ -145,7 +145,7 @@ internal fun SearchScreenDialogLogic(
                         if (personalContextInput.text.isBlank()) {
                             {
                                 Text(
-                                    text = stringResource(R.string.settings_direct_search_personal_context_hint),
+                                    text = stringResource(R.string.settings_quick_answer_personal_context_hint),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -202,8 +202,8 @@ internal fun SearchScreenDialogLogic(
                 onRefreshAvailableLlmModels()
             },
             showGroundingToggle =
-                AiSearchLlmProviderRegistry.definition(state.aiSearchLlmProviderId)?.showGroundingInResultPicker == true,
-            selectedProviderId = state.aiSearchLlmProviderId,
+                QuickAnswerLlmProviderRegistry.definition(state.quickAnswerLlmProviderId)?.showGroundingInResultPicker == true,
+            selectedProviderId = state.quickAnswerLlmProviderId,
         )
     }
 

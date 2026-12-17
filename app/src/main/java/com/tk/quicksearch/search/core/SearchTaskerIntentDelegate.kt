@@ -8,7 +8,7 @@ import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.tools.tasker.TaskerIntegration
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 import java.util.UUID
@@ -21,7 +21,7 @@ internal class SearchTaskerIntentDelegate(
     private val appContext: Context,
     private val userPreferences: UserAppPreferences,
     private val aliasHandler: () -> AliasHandler,
-    private val aiSearchHandler: () -> AiSearchHandler,
+    private val quickAnswerHandler: () -> QuickAnswerHandler,
     private val featureStateProvider: () -> SearchFeatureState,
     private val currentQueryProvider: () -> String,
     private val lockedTaskerIntentIdProvider: () -> String?,
@@ -33,7 +33,7 @@ internal class SearchTaskerIntentDelegate(
         val tool = featureStateProvider().customTools.find { it.id == toolId } ?: return
         val query = currentQueryProvider().trim()
         if (query.isBlank()) return
-        aiSearchHandler().requestCustomToolSearch(query, tool.prompt, tool.providerId, tool.modelId, tool.groundingEnabled, tool.thinkingEnabled, tool.advancedPayload?.takeIf { tool.advancedPayloadEnabled })
+        quickAnswerHandler().requestCustomToolSearch(query, tool.prompt, tool.providerId, tool.modelId, tool.groundingEnabled, tool.thinkingEnabled, tool.advancedPayload?.takeIf { tool.advancedPayloadEnabled })
     }
 
     fun executeTaskerIntent(toolId: String?) {

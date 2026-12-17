@@ -6,7 +6,7 @@ import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import org.json.JSONObject
 
 enum class SearchHistoryTab {
@@ -28,7 +28,7 @@ sealed class RecentSearchEntry {
         val query: String,
         val aiAnswer: String? = null,
         val aiUsedModelId: String? = null,
-        val aiLlmProviderId: AiSearchLlmProviderId? = null,
+        val aiLlmProviderId: QuickAnswerLlmProviderId? = null,
     ) : RecentSearchEntry() {
         val trimmedQuery = query.trim()
         override val stableKey: String = "query:$trimmedQuery"
@@ -161,7 +161,7 @@ sealed class RecentSearchEntry {
                                         json
                                             .optString(FIELD_AI_LLM_PROVIDER_ID)
                                             .takeIf { it.isNotBlank() }
-                                            ?.let(AiSearchLlmProviderId::fromStorageValue),
+                                            ?.let(QuickAnswerLlmProviderId::fromStorageValue),
                                 )
                             }
                     }

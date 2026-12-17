@@ -22,9 +22,10 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 sealed class ScreenVisibilityState {
@@ -341,7 +342,7 @@ data class SearchUiState(
         // Web suggestions
         val webSuggestionsEnabled: Boolean = DEFAULT_WEB_SUGGESTIONS_ENABLED,
         val webSuggestionsCount: Int = 3,
-        // Calculator / AI Search
+        // Calculator / Quick Answer
         val currencyConverterEnabled: Boolean = true,
         val worldClockEnabled: Boolean = true,
         val dictionaryEnabled: Boolean = true,
@@ -351,21 +352,22 @@ data class SearchUiState(
         val customTools: List<CustomTool> = emptyList(),
         val disabledCustomToolIds: Set<String> = emptySet(),
         val taskerIntentTools: List<TaskerIntentTool> = emptyList(),
-        val AiSearchState: AiSearchState = AiSearchState(),
-        // AI search
+        val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
+        // Quick Answer
         val hasApiKey: Boolean = false,
+        val quickAnswerSource: QuickAnswerSource = QuickAnswerSource.WIKIPEDIA,
         val activeLlmApiKeyLast4: String? = null,
-        val llmApiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-        val customLlmBaseUrlByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-        val customLlmAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>> = emptyMap(),
-        val aiSearchLlmProviderId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+        val llmApiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+        val customLlmBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+        val customLlmAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>> = emptyMap(),
+        val quickAnswerLlmProviderId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
         val isSavingLlmApiKey: Boolean = false,
         val personalContext: String = "",
         val activeLlmModel: String = "",
         val activeLlmGroundingEnabled: Boolean = GeminiModelCatalog.DEFAULT_GROUNDING_ENABLED,
         val activeLlmThinkingEnabled: Boolean = false,
         val activeLlmAvailableModels: List<LlmTextModel> = emptyList(),
-        val availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>> = emptyMap(),
+        val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
         // Release notes dialog
         val showReleaseNotesDialog: Boolean = false,
         val releaseNotesVersionName: String? = null,
@@ -516,7 +518,7 @@ fun SearchUiState(
                 dictionaryState = results.dictionaryState,
                 weatherState = results.weatherState,
                 screenTimeState = results.screenTimeState,
-                AiSearchState = results.AiSearchState,
+                QuickAnswerState = results.QuickAnswerState,
                 webSuggestions = results.webSuggestions,
                 webSuggestionsLoading = results.webSuggestionsLoading,
                 isAppSearchInProgress = results.isAppSearchInProgress,
@@ -565,11 +567,12 @@ fun SearchUiState(
                 disabledAppShortcutIds = features.disabledAppShortcutIds,
                 disabledSections = features.disabledSections,
                 hasApiKey = features.hasApiKey,
+                quickAnswerSource = features.quickAnswerSource,
                 activeLlmApiKeyLast4 = features.activeLlmApiKeyLast4,
                 llmApiKeyLast4ByProvider = features.llmApiKeyLast4ByProvider,
                 customLlmBaseUrlByProvider = features.customLlmBaseUrlByProvider,
                 customLlmAdvancedPayloadByProvider = features.customLlmAdvancedPayloadByProvider,
-                aiSearchLlmProviderId = features.aiSearchLlmProviderId,
+                quickAnswerLlmProviderId = features.quickAnswerLlmProviderId,
                 isSavingLlmApiKey = features.isSavingLlmApiKey,
                 personalContext = features.personalContext,
                 activeLlmModel = features.activeLlmModel,

@@ -53,10 +53,10 @@ import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
 import com.tk.quicksearch.shared.util.AppLanguageManager
 import com.tk.quicksearch.shared.util.isDarkTheme
 import com.tk.quicksearch.shared.util.setSystemBarsDark
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.LlmModelCatalogCache
-import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.LlmModelCatalogCache
+import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -154,7 +154,7 @@ private fun CustomInfoEditor(
     val context = androidx.compose.ui.platform.LocalContext.current
     var title by remember { mutableStateOf(initialItem?.title.orEmpty()) }
     var prompt by remember { mutableStateOf(initialItem?.prompt.orEmpty()) }
-    var providerId by remember { mutableStateOf(initialItem?.providerId ?: preferences.getAiSearchProviderId()) }
+    var providerId by remember { mutableStateOf(initialItem?.providerId ?: preferences.getQuickAnswerProviderId()) }
     var modelId by remember { mutableStateOf(initialItem?.modelId.orEmpty()) }
     var thinking by remember { mutableStateOf(initialItem?.thinking ?: false) }
     var webSearch by remember { mutableStateOf(initialItem?.webSearch ?: false) }
@@ -191,9 +191,9 @@ private fun CustomInfoEditor(
         }
         configuredIds = ids
         val keepInitialModel = initialItem != null && providerId in ids
-        if (providerId !in ids) providerId = AiSearchLlmProviderId.preferredOf(ids) ?: providerId
+        if (providerId !in ids) providerId = QuickAnswerLlmProviderId.preferredOf(ids) ?: providerId
         val catalogs = ids.associateWith { id ->
-            LlmModelCatalogCache.get(id) ?: AiSearchLlmProviderRegistry.get(id, context).fallbackTextModels
+            LlmModelCatalogCache.get(id) ?: QuickAnswerLlmProviderRegistry.get(id, context).fallbackTextModels
         }
         modelsByProvider = catalogs
         if (!keepInitialModel) {
@@ -206,7 +206,7 @@ private fun CustomInfoEditor(
         ids.forEach { id ->
             launch {
                 val liveModels = withContext(Dispatchers.IO) {
-                    val provider = AiSearchLlmProviderRegistry.get(id, context)
+                    val provider = QuickAnswerLlmProviderRegistry.get(id, context)
                     provider.fetchAvailableTextModels(preferences.getLlmApiKey(id).orEmpty(), context)
                         .onSuccess { LlmModelCatalogCache.put(context, id, it) }
                         .getOrElse { provider.fallbackTextModels }
@@ -260,7 +260,7 @@ private fun CustomInfoEditor(
         previewResponse = ""
         scope.launch {
             val result = withContext(Dispatchers.IO) { fetchCustomInfoAnswer(context.applicationContext, previewItem) }
-            previewResponse = result.getOrElse { it.message ?: context.getString(R.string.direct_search_error_generic) }
+            previewResponse = result.getOrElse { it.message ?: context.getString(R.string.quick_answer_error_generic) }
             previewLoading = false
         }
     }
@@ -313,8 +313,8 @@ private fun CustomInfoEditor(
                     availableModels = modelsByProvider[providerId].orEmpty(),
                     availableModelsByProvider = modelsByProvider,
                     configuredProviderIds = configuredIds,
-                    thinkingLabel = stringResource(R.string.settings_direct_search_thinking_label),
-                    webSearchLabel = stringResource(R.string.settings_direct_search_grounding_label),
+                    thinkingLabel = stringResource(R.string.settings_quick_answer_thinking_label),
+                    webSearchLabel = stringResource(R.string.settings_quick_answer_grounding_label),
                     thinkingEnabled = thinking,
                     groundingEnabled = webSearch,
                     onModelSelected = { modelId = it },

@@ -51,6 +51,7 @@ import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.searchEngines.isInAppBrowserPackage
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 
 /**
  * Main feature for configuring search engines.
@@ -69,14 +70,18 @@ fun SearchEngines(
     shortcutEnabled: Map<String, Boolean> = emptyMap(),
     amazonDomain: String? = null,
     onSetAmazonDomain: ((String?) -> Unit)? = null,
-    onOpenAiSearchConfigure: (() -> Unit)? = null,
+    onOpenQuickAnswerConfigure: (() -> Unit)? = null,
     showTitle: Boolean = true,
-    aiSearchAvailable: Boolean = false,
+    quickAnswerAvailable: Boolean = false,
+    hasApiKey: Boolean = false,
+    quickAnswerSource: QuickAnswerSource? = null,
+    onSetQuickAnswerSource: ((QuickAnswerSource) -> Unit)? = null,
+    aiProviderName: String? = null,
     showAddSearchEngineButton: Boolean = true,
     onAddCustomSearchEngine: ((String, String, String, String?) -> Unit)? = null,
     onUpdateCustomSearchEngine: ((String, String, String, String?, String?) -> Unit)? = null,
     onDeleteCustomSearchEngine: ((String) -> Unit)? = null,
-    showAiSearchAtTop: Boolean = false,
+    showQuickAnswerAtTop: Boolean = false,
     showDefaultEngineHint: Boolean = true,
     openResultsOptions: OpenSearchResultsOptions = OpenSearchResultsOptions(),
     onSetOpenResultsOptions: ((OpenSearchResultsOptions) -> Unit)? = null,
@@ -85,7 +90,7 @@ fun SearchEngines(
     val hasEnabledEngines =
         searchEngineOrder.any { searchTarget ->
             searchTarget.getId() !in disabledSearchEngines &&
-                (aiSearchAvailable ||
+                (quickAnswerAvailable ||
                     searchTarget !is SearchTarget.Engine ||
                     searchTarget.engine != SearchEngine.DIRECT_SEARCH)
         }
@@ -108,16 +113,16 @@ fun SearchEngines(
         }
     }
 
-    if (showAiSearchAtTop && !aiSearchAvailable && onOpenAiSearchConfigure != null) {
+    if (showQuickAnswerAtTop && !quickAnswerAvailable && onOpenQuickAnswerConfigure != null) {
         // Shown only while no API key is set; the row opens API key setup.
         SegmentedGroup(modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding)) {
             SettingsSegmentNavigationRow(
                 item =
                     SettingsCardItem(
-                        title = stringResource(R.string.settings_ai_search_setup_title),
-                        description = stringResource(R.string.settings_ai_search_setup_desc),
+                        title = stringResource(R.string.settings_quick_answer_setup_title),
+                        description = stringResource(R.string.settings_quick_answer_setup_desc),
                         icon = MaterialSymbols.AutoAwesome,
-                        actionOnPress = onOpenAiSearchConfigure,
+                        actionOnPress = onOpenQuickAnswerConfigure,
                     ),
                 index = 0,
                 count = 1,
@@ -125,7 +130,7 @@ fun SearchEngines(
         }
     }
 
-    if (showAiSearchAtTop && onSetOpenResultsOptions != null) {
+    if (showQuickAnswerAtTop && onSetOpenResultsOptions != null) {
         SearchEngineOptionsCard(
             openResultsOptions = openResultsOptions,
             onSetOpenResultsOptions = onSetOpenResultsOptions,
@@ -133,17 +138,17 @@ fun SearchEngines(
         )
     }
 
-    // AI Search always shows in the list. Without an API key it reads as off, and turning it on
+    // Quick Answer always shows in the list. Without an API key it reads as off, and turning it on
     // asks the user to set up a key first, as custom tools do.
     var showApiKeyRequiredDialog by remember { mutableStateOf(false) }
-    val aiSearchId = remember { SearchTarget.Engine(SearchEngine.DIRECT_SEARCH).getId() }
+    val quickAnswerId = remember { SearchTarget.Engine(SearchEngine.DIRECT_SEARCH).getId() }
     val displayedDisabledEngines =
-        remember(disabledSearchEngines, aiSearchAvailable, aiSearchId) {
-            if (aiSearchAvailable) disabledSearchEngines else disabledSearchEngines + aiSearchId
+        remember(disabledSearchEngines, quickAnswerAvailable, quickAnswerId) {
+            if (quickAnswerAvailable) disabledSearchEngines else disabledSearchEngines + quickAnswerId
         }
     val onToggleDisplayedEngine: (SearchTarget, Boolean) -> Unit = { target, enabled ->
-        val isAiSearch = target is SearchTarget.Engine && target.engine == SearchEngine.DIRECT_SEARCH
-        if (isAiSearch && enabled && !aiSearchAvailable) {
+        val isQuickAnswer = target is SearchTarget.Engine && target.engine == SearchEngine.DIRECT_SEARCH
+        if (isQuickAnswer && enabled && !quickAnswerAvailable) {
             showApiKeyRequiredDialog = true
         } else {
             onToggleSearchEngine(target, enabled)
@@ -165,6 +170,20 @@ fun SearchEngines(
         shortcutEnabled = shortcutEnabled,
         amazonDomain = amazonDomain,
         onSetAmazonDomain = onSetAmazonDomain,
+        quickAnswerSource = quickAnswerSource,
+        onSetQuickAnswerSource =
+            onSetQuickAnswerSource?.let { setSource ->
+                { source ->
+                    // The AI provider can't answer without a key, so ask for one first.
+                    if (source == QuickAnswerSource.AI_PROVIDER && !hasApiKey) {
+                        showApiKeyRequiredDialog = true
+                    } else {
+                        setSource(source)
+                    }
+                }
+            },
+        onOpenAiProviderSettings = onOpenQuickAnswerConfigure,
+        aiProviderName = aiProviderName,
         showAddSearchEngineButton = showAddSearchEngineButton,
         onAddCustomSearchEngine = onAddCustomSearchEngine,
         onUpdateCustomSearchEngine = onUpdateCustomSearchEngine,
@@ -175,7 +194,7 @@ fun SearchEngines(
     if (showApiKeyRequiredDialog) {
         AiApiKeyRequiredDialog(
             onDismiss = { showApiKeyRequiredDialog = false },
-            onSetupKey = { onOpenAiSearchConfigure?.invoke() },
+            onSetupKey = { onOpenQuickAnswerConfigure?.invoke() },
         )
     }
 }

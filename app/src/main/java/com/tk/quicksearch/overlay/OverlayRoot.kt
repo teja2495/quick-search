@@ -393,7 +393,7 @@ fun OverlayRoot(
                             )
                             handleClose()
                                         },
-                                        onOpenAiSearchConfigure = {
+                                        onOpenQuickAnswerConfigure = {
                             OverlayModeController.openMainActivity(
                                     context,
                                     openSettings = true,

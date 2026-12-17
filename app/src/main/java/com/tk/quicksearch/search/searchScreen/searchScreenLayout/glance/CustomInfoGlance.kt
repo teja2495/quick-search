@@ -79,7 +79,7 @@ internal fun CustomInfoRow(
                 Icon(MaterialSymbols.ErrorOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error)
             },
             title = item.title,
-            subtitle = stringResource(R.string.direct_search_error_generic),
+            subtitle = stringResource(R.string.quick_answer_error_generic),
             onClick = {
                 if (!retrying) {
                     retrying = true

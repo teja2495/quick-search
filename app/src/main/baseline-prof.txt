@@ -22,7 +22,7 @@ HSPLcom/tk/quicksearch/search/core/SearchViewModel;->startStartupPhasesAfterFirs
 HSPLcom/tk/quicksearch/search/core/SearchViewModel;->markStartupCoreSurfaceReady()V
 HSPLcom/tk/quicksearch/search/core/SearchViewModel;->refreshPermissionSnapshotAtLaunch()V
 HSPLcom/tk/quicksearch/search/core/SearchViewModel;->initializeServices()V
-HSPLcom/tk/quicksearch/search/core/SearchViewModel;->setupAiSearchStateListener()V
+HSPLcom/tk/quicksearch/search/core/SearchViewModel;->setupQuickAnswerStateListener()V
 
 Lcom/tk/quicksearch/search/core/SearchViewModelInitialStateFactory;
 HSPLcom/tk/quicksearch/search/core/SearchViewModelInitialStateFactory;->create(Landroid/content/Context;Lcom/tk/quicksearch/search/data/userAppPreferences/UserAppPreferences;Lcom/tk/quicksearch/search/startup/StartupSurfaceStore;Ljava/lang/String;)Lcom/tk/quicksearch/search/core/SearchViewModelInitialState;
@@ -117,7 +117,7 @@ Lcom/tk/quicksearch/settings/toolsSettings/CustomToolNavigationMemory;
 
 # Handlers initialized during early lifecycle
 Lcom/tk/quicksearch/search/contacts/actions/ContactActionHandler;
-Lcom/tk/quicksearch/tools/aiSearch/AiSearchHandler;
+Lcom/tk/quicksearch/tools/quickAnswer/QuickAnswerHandler;
 Lcom/tk/quicksearch/search/apps/AppSearchManager;
 Lcom/tk/quicksearch/search/apps/AppManagementService;
 Lcom/tk/quicksearch/search/contacts/ContactManagementHandler;

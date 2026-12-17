@@ -4,7 +4,7 @@ import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.data.userAppPreferences.StartupPreferencesFacade
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -25,16 +25,16 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
 
             searchEngineManager.reloadFromPreferences()
             val shortcutsState = aliasHandler.reloadFromPreferences()
-            aiSearchHandler.reloadFromPreferences()
+            quickAnswerHandler.reloadFromPreferences()
             val webSuggestionsEnabled = webSuggestionHandler.reloadFromPreferences()
             iconPackHandler.reloadFromPreferences()
 
-            val activeLlmApiKey = aiSearchHandler.getLlmApiKey()
-            val personalContext = aiSearchHandler.getPersonalContext()
-            val activeLlmModel = aiSearchHandler.getSelectedModelId()
-            val activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled()
-            val activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled()
-            val activeLlmAvailableModels = aiSearchHandler.getAvailableModels()
+            val activeLlmApiKey = quickAnswerHandler.getLlmApiKey()
+            val personalContext = quickAnswerHandler.getPersonalContext()
+            val activeLlmModel = quickAnswerHandler.getSelectedModelId()
+            val activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled()
+            val activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled()
+            val activeLlmAvailableModels = quickAnswerHandler.getAvailableModels()
             val hasApiKey = userPreferences.hasAnyLlmApiKey()
             val overlayTransparency = userPreferences.getOverlayTransparency()
             val customTools = normalizeCustomToolModels(userPreferences.getCustomTools())
@@ -67,11 +67,12 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
                         disabledCustomToolIds = userPreferences.getDisabledCustomTools(),
                         taskerIntentTools = userPreferences.getTaskerIntentTools(),
                         hasApiKey = hasApiKey,
+                        quickAnswerSource = quickAnswerHandler.getQuickAnswerSource(),
                         activeLlmApiKeyLast4 = activeLlmApiKey?.takeLast(4),
                         llmApiKeyLast4ByProvider = userPreferences.getLlmApiKeyLast4ByProvider(),
                         customLlmBaseUrlByProvider = userPreferences.getCustomLlmBaseUrlByProvider(),
                         customLlmAdvancedPayloadByProvider = userPreferences.getCustomLlmAdvancedPayloadByProvider(),
-                        aiSearchLlmProviderId = aiSearchHandler.getAiSearchProviderId(),
+                        quickAnswerLlmProviderId = quickAnswerHandler.getQuickAnswerProviderId(),
                         personalContext = personalContext,
                         activeLlmModel = activeLlmModel,
                         activeLlmGroundingEnabled = activeLlmGroundingEnabled,
@@ -112,7 +113,7 @@ internal fun SearchStartupLifecycleDelegate.handleOptionalPermissionChangeIntern
 internal fun SearchStartupLifecycleDelegate.shouldRetainDirectOrGeminiQueryOnStop(): Boolean {
         val state = resultsStateProvider()
         if (state.query.isBlank()) return false
-        return state.AiSearchState.status != AiSearchStatus.Idle ||
+        return state.QuickAnswerState.status != QuickAnswerStatus.Idle ||
             state.currencyConverterState.status != CurrencyConverterStatus.Idle ||
             state.worldClockState.status != WorldClockStatus.Idle ||
             state.dictionaryState.status != DictionaryStatus.Idle
@@ -222,7 +223,7 @@ internal fun SearchStartupLifecycleDelegate.normalizeCustomToolModels(tools: Lis
                 } else {
                     tool.copy(
                         modelId =
-                            AiSearchLlmProviderRegistry
+                            QuickAnswerLlmProviderRegistry
                                 .get(tool.providerId, applicationProvider())
                                 .defaultModelId,
                     )
@@ -236,7 +237,7 @@ internal fun SearchStartupLifecycleDelegate.normalizeCustomToolModels(tools: Lis
     }
 
 internal const val BROWSER_REFRESH_INTERVAL_MS = 5 * 60 * 1_000L
-internal const val DEFERRED_AI_SEARCH_MODELS_DELAY_MS = 15_000L
+internal const val DEFERRED_QUICK_ANSWER_MODELS_DELAY_MS = 15_000L
 internal const val OPTIONAL_STARTUP_DELAY_MS = 10_000L
 internal const val OPTIONAL_STARTUP_QUERY_RECHECK_MS = 1_000L
 internal const val APP_RECONCILIATION_FRESHNESS_MS = 24L * 60L * 60L * 1_000L

@@ -51,7 +51,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.readText
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.settings.searchEngineSettings.dialogs.ExpandScrollDelayMillis
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -63,10 +63,10 @@ import com.tk.quicksearch.shared.ui.components.TonalIconBadge
  */
 @Composable
 fun ApiKeySetupScreen(
-    apiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String>,
-    customProviderBaseUrlByProvider: Map<AiSearchLlmProviderId, String>,
+    apiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String>,
+    customProviderBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String>,
     isSavingApiKey: Boolean,
-    onSetApiKey: (AiSearchLlmProviderId, String?) -> Unit,
+    onSetApiKey: (QuickAnswerLlmProviderId, String?) -> Unit,
     onAddCustomProvider: (baseUrl: String, apiKey: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -80,7 +80,7 @@ fun ApiKeySetupScreen(
         }
     }
     // Includes custom providers restored from a backup without their API key.
-    val providers = (AiSearchLlmProviderId.entries + customProviderBaseUrlByProvider.keys).distinct()
+    val providers = (QuickAnswerLlmProviderId.entries + customProviderBaseUrlByProvider.keys).distinct()
     val tileCount = providers.size + 1
 
     Column(
@@ -99,7 +99,7 @@ fun ApiKeySetupScreen(
                 annotatedText =
                     buildAnnotatedString {
                         pushStyle(SpanStyle(fontWeight = FontWeight.SemiBold))
-                        append(stringResource(R.string.settings_direct_search_how_to))
+                        append(stringResource(R.string.settings_quick_answer_how_to))
                         pop()
                         append("\n")
                         append(stringResource(R.string.settings_free_api_key_tip_description))

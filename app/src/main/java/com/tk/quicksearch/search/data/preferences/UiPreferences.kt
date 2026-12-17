@@ -4,7 +4,7 @@ import android.content.Context
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 
 /** Apps per row, icon size, font size and light-mode wallpaper transparency in use before compact layout was turned on. */
 data class CompactLayoutPriorUi(
@@ -56,12 +56,12 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         prefs.edit().remove(UiPreferences.KEY_CURRENCY_CONVERTER_MODEL).apply()
     }
 
-    fun getCurrencyConverterProviderId(): AiSearchLlmProviderId =
-        AiSearchLlmProviderId.fromStorageValue(
+    fun getCurrencyConverterProviderId(): QuickAnswerLlmProviderId =
+        QuickAnswerLlmProviderId.fromStorageValue(
             prefs.getString(UiPreferences.KEY_CURRENCY_CONVERTER_PROVIDER_ID, null),
         )
 
-    fun setCurrencyConverterProviderId(providerId: AiSearchLlmProviderId) {
+    fun setCurrencyConverterProviderId(providerId: QuickAnswerLlmProviderId) {
         prefs.edit()
             .putString(UiPreferences.KEY_CURRENCY_CONVERTER_PROVIDER_ID, providerId.storageValue)
             .apply()
@@ -107,17 +107,17 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         prefs.edit().putString(UiPreferences.KEY_WORD_CLOCK_MODEL, "").apply()
     }
 
-    fun getWorldClockProviderId(): AiSearchLlmProviderId =
-        AiSearchLlmProviderId.fromStorageValue(
+    fun getWorldClockProviderId(): QuickAnswerLlmProviderId =
+        QuickAnswerLlmProviderId.fromStorageValue(
             prefs.getString(UiPreferences.KEY_WORD_CLOCK_PROVIDER_ID, null),
         )
 
-    fun getWorldClockProviderIdOverride(): AiSearchLlmProviderId? =
+    fun getWorldClockProviderIdOverride(): QuickAnswerLlmProviderId? =
         prefs.getString(UiPreferences.KEY_WORD_CLOCK_PROVIDER_ID, null)?.let(
-            AiSearchLlmProviderId::fromStorageValue,
+            QuickAnswerLlmProviderId::fromStorageValue,
         )
 
-    fun setWorldClockProviderId(providerId: AiSearchLlmProviderId) {
+    fun setWorldClockProviderId(providerId: QuickAnswerLlmProviderId) {
         prefs.edit().putString(UiPreferences.KEY_WORD_CLOCK_PROVIDER_ID, providerId.storageValue).apply()
     }
 
@@ -168,17 +168,17 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         prefs.edit().putString(UiPreferences.KEY_DICTIONARY_MODEL, "").apply()
     }
 
-    fun getDictionaryProviderId(): AiSearchLlmProviderId =
-        AiSearchLlmProviderId.fromStorageValue(
+    fun getDictionaryProviderId(): QuickAnswerLlmProviderId =
+        QuickAnswerLlmProviderId.fromStorageValue(
             prefs.getString(UiPreferences.KEY_DICTIONARY_PROVIDER_ID, null),
         )
 
-    fun getDictionaryProviderIdOverride(): AiSearchLlmProviderId? =
+    fun getDictionaryProviderIdOverride(): QuickAnswerLlmProviderId? =
         prefs.getString(UiPreferences.KEY_DICTIONARY_PROVIDER_ID, null)?.let(
-            AiSearchLlmProviderId::fromStorageValue,
+            QuickAnswerLlmProviderId::fromStorageValue,
         )
 
-    fun setDictionaryProviderId(providerId: AiSearchLlmProviderId) {
+    fun setDictionaryProviderId(providerId: QuickAnswerLlmProviderId) {
         prefs.edit().putString(UiPreferences.KEY_DICTIONARY_PROVIDER_ID, providerId.storageValue).apply()
     }
 
@@ -302,7 +302,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
     }
 
     // ============================================================================
-    // AI Search Web Search Fallback Tip Preferences
+    // Quick Answer Web Search Fallback Tip Preferences
     // ============================================================================
 
     fun shouldShowWebSearchFallbackTip(): Boolean {
@@ -466,7 +466,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             "has_seen_accessibility_permission_disclaimer_v4"
         const val KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION = "has_seen_anniversary_celebration_2026"
         const val KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT = "anniversary_celebration_show_count_2026"
-        const val KEY_AI_SEARCH_SETUP_EXPANDED = "direct_search_setup_expanded"
+        const val KEY_QUICK_ANSWER_SETUP_EXPANDED = "direct_search_setup_expanded"
         const val KEY_DISABLED_SEARCH_ENGINES_EXPANDED = "disabled_search_engines_expanded"
         const val KEY_HOME_PINNED_SECTION_EXPANDED_PREFIX = "home_pinned_section_expanded_"
         const val KEY_UNIFIED_PINNED_ITEMS_EXPANDED = "unified_pinned_items_expanded"

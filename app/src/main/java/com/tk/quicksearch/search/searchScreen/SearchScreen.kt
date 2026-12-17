@@ -130,7 +130,7 @@ fun SearchScreen(
     onAppShortcutAppInfoClick: (StaticShortcut) -> Unit,
     onSearchTargetClick: (String, SearchTarget) -> Unit,
     onSearchEngineLongPress: () -> Unit,
-    onAiSearchEmailClick: (String) -> Unit,
+    onQuickAnswerEmailClick: (String) -> Unit,
     onRecentQueryClick: (RecentSearchEntry.Query) -> Unit,
     onSetPersonalContext: (String?) -> Unit = {},
     onSetActiveLlmModel: (String?) -> Unit = {},
@@ -191,7 +191,7 @@ fun SearchScreen(
     onClearDetectedShortcut: () -> Unit = {},
     onSectionSelected: (com.tk.quicksearch.search.core.SearchSection) -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
-    onOpenAiSearchConfigure: () -> Unit = {},
+    onOpenQuickAnswerConfigure: () -> Unit = {},
     onAiFollowUpSubmit: (String) -> Unit = {},
     onOpenToolsSettings: () -> Unit = {},
     onOpenCustomToolSettings: (String) -> Unit = {},
@@ -420,7 +420,7 @@ fun SearchScreen(
             onOtherSearchItemAction = onOtherSearchItemAction,
             onSearchTargetClick = onSearchTargetClick,
             onSearchEngineLongPress = onSearchEngineLongPress,
-            onAiSearchEmailClick = onAiSearchEmailClick,
+            onQuickAnswerEmailClick = onQuickAnswerEmailClick,
             onOpenPersonalContextDialog = stateResult.openPersonalContextDialog,
             onWelcomeAnimationCompleted = onWelcomeAnimationCompleted,
             onPhoneNumberClick = { phoneNumber ->
@@ -437,7 +437,7 @@ fun SearchScreen(
             onWebSuggestionClick = onWebSuggestionClick,
             onRecentQueryClick = onRecentQueryClick,
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
-            onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+            onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             onAiFollowUpSubmit = onAiFollowUpSubmit,
             searchHistoryActions = searchHistoryActions,
             onGeminiModelInfoClick = {
@@ -449,7 +449,7 @@ fun SearchScreen(
                         cardsState.worldClockState.status != com.tk.quicksearch.search.core.WorldClockStatus.Idle ||
                         cardsState.dictionaryState.status != com.tk.quicksearch.search.core.DictionaryStatus.Idle ->
                         onOpenToolsSettings()
-                    else -> onOpenAiSearchConfigure()
+                    else -> onOpenQuickAnswerConfigure()
                 }
             },
             onCurrencyConversionClick = onCurrencyConversionClick,

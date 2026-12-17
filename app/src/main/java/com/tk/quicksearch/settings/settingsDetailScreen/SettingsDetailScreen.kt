@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppTopAppBar
@@ -60,6 +61,7 @@ import com.tk.quicksearch.settings.shared.settingsScrollClip
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
+import com.tk.quicksearch.tools.quickAnswer.isAvailable
 import kotlinx.coroutines.launch
 
 @Composable
@@ -210,12 +212,17 @@ internal fun SettingsDetailLevel1Screen(
                             shortcutEnabled = state.shortcutEnabled,
                             amazonDomain = state.amazonDomain,
                             onSetAmazonDomain = callbacks.onSetAmazonDomain,
-                            onOpenAiSearchConfigure = callbacks.onOpenAiSearchConfigure,
-                            aiSearchAvailable = state.hasApiKey,
+                            onOpenQuickAnswerConfigure = callbacks.onOpenQuickAnswerConfigure,
+                            quickAnswerAvailable = state.quickAnswerSource.isAvailable(state.hasApiKey),
+                            hasApiKey = state.hasApiKey,
+                            quickAnswerSource = state.quickAnswerSource,
+                            onSetQuickAnswerSource = callbacks.onSetQuickAnswerSource,
+                            aiProviderName =
+                                if (state.hasApiKey) aiProviderDisplayName(state.quickAnswerLlmProviderId) else null,
                             showTitle = false,
                             disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                             onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
-                            showAiSearchAtTop = true,
+                            showQuickAnswerAtTop = true,
                             showDefaultEngineHint =
                                 uiState.isAppSettingToggleEnabled(
                                     com.tk.quicksearch.search.appSettings.AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD,

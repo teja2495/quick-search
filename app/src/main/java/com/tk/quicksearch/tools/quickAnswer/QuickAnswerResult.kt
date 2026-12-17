@@ -1,0 +1,215 @@
+package com.tk.quicksearch.tools.quickAnswer
+
+import com.tk.quicksearch.shared.ui.components.AppButtonSize
+import com.tk.quicksearch.shared.ui.components.AppButtonTone
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import com.tk.quicksearch.R
+import com.tk.quicksearch.search.core.QuickAnswerState
+import com.tk.quicksearch.search.core.QuickAnswerStatus
+import com.tk.quicksearch.shared.ui.components.TipBanner
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import androidx.compose.ui.graphics.Color
+import com.tk.quicksearch.shared.util.FeedbackUtils
+import com.tk.quicksearch.shared.util.PhoneEmailLinkifiedText
+import com.tk.quicksearch.shared.ui.components.AppTonalButton
+
+/** Composable that displays Quick Answer results with loading, success, and error states. */
+@Composable
+fun QuickAnswerResult(
+        quickAnswerState: QuickAnswerState,
+        quickAnswerLlmProviderId: QuickAnswerLlmProviderId,
+        showWallpaperBackground: Boolean = false,
+        onGeminiModelInfoClick: () -> Unit = {},
+        onOpenQuickAnswerConfigure: () -> Unit = {},
+        onPhoneNumberClick: (String) -> Unit = {},
+        onEmailClick: (String) -> Unit = {},
+) {
+    if (quickAnswerState.status == QuickAnswerStatus.Idle) return
+    if (quickAnswerState.modelPages.isNotEmpty()) {
+        MultiModelQuickAnswerResult(
+            quickAnswerState = quickAnswerState,
+            showWallpaperBackground = showWallpaperBackground,
+            onPhoneNumberClick = onPhoneNumberClick,
+            onEmailClick = onEmailClick,
+        )
+        return
+    }
+
+    @Suppress("DEPRECATION")
+    val clipboardManager = LocalClipboardManager.current
+    val showAttribution =
+            quickAnswerState.status == QuickAnswerStatus.Success &&
+                    !quickAnswerState.answer.isNullOrBlank() &&
+                    !quickAnswerState.isQuickSearchHelp &&
+                    !quickAnswerState.isWikipedia
+    val uriHandler = LocalUriHandler.current
+    val wikipediaFooter =
+            stringResource(R.string.search_engine_wikipedia).takeIf {
+                quickAnswerState.isWikipedia && quickAnswerState.status == QuickAnswerStatus.Success
+            }
+    val wikipediaArticleUrl = quickAnswerState.wikipediaArticleUrl
+    val showHelpContact =
+            quickAnswerState.isQuickSearchHelp && quickAnswerState.status != QuickAnswerStatus.Loading
+    val effectiveProviderId = quickAnswerState.llmProviderId ?: quickAnswerLlmProviderId
+    var fallbackTipDismissed by remember(quickAnswerState.activeQuery) {
+        mutableStateOf(false)
+    }
+
+    LaunchedEffect(quickAnswerState.status) {
+        if (quickAnswerState.status == QuickAnswerStatus.Loading) {
+            fallbackTipDismissed = false
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+    ) {
+        if (quickAnswerState.showWebSearchFallbackTip && !fallbackTipDismissed) {
+            TipBanner(
+                text = stringResource(R.string.gemini_web_search_quota_fallback_tip),
+                onDismiss = { fallbackTipDismissed = true },
+            )
+        }
+
+        GeminiResultCard(
+            showWallpaperBackground = showWallpaperBackground,
+            showAttribution = showAttribution,
+            usedModelId = quickAnswerState.usedModelId,
+            llmProviderId = effectiveProviderId,
+            isAttributionClickable = true,
+            onGeminiModelInfoClick = onGeminiModelInfoClick,
+            onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+            copyText = quickAnswerState.answer,
+            footerText = wikipediaFooter,
+            onFooterClick = wikipediaArticleUrl?.let { url -> { uriHandler.openUri(url) } },
+            footerIconRes = R.drawable.wikipedia.takeIf { wikipediaFooter != null },
+        ) {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                // Help cards fill the card's minimum height so Contact Developer sits at the bottom.
+                Column(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .then(
+                                if (showHelpContact) Modifier.heightIn(min = AiResultCardMinHeight) else Modifier,
+                            ).padding(DesignTokens.SpacingLarge),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+                    ) {
+                        when (quickAnswerState.status) {
+                            QuickAnswerStatus.Loading -> {
+                                InformationCardLoadingAnimation()
+                            }
+                            QuickAnswerStatus.Success -> {
+                                if (quickAnswerState.isQuickSearchHelp && quickAnswerState.answer == null) {
+                                    Text(
+                                        text = stringResource(R.string.quick_search_help_intro),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                                quickAnswerState.answer?.let { answer ->
+                                    Box(modifier = Modifier.fillMaxWidth()) {
+                                        ClickableQuickAnswerText(
+                                            text = answer,
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            onPhoneNumberClick = onPhoneNumberClick,
+                                            onEmailClick = onEmailClick,
+                                            onLongClick = {
+                                                clipboardManager.setText(AnnotatedString(answer))
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                            QuickAnswerStatus.Error -> {
+                                Text(
+                                    text = quickAnswerState.errorMessage
+                                        ?: stringResource(R.string.quick_answer_error_generic),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                            }
+                            QuickAnswerStatus.Idle -> {}
+                        }
+                    }
+                    if (showHelpContact) {
+                        QuickSearchHelpContactButton(
+                            question = quickAnswerState.activeQuery.orEmpty(),
+                            modifier = Modifier.padding(top = DesignTokens.SpacingMedium),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Opens the feedback email prefilled with the `@help` question, minus the alias. */
+@Composable
+private fun QuickSearchHelpContactButton(
+    question: String,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    AppTonalButton(
+        onClick = {
+            FeedbackUtils.launchFeedbackEmail(context, QuickSearchHelp.stripAlias(question))
+        },
+        modifier = modifier,
+        tone = AppButtonTone.Secondary,
+        size = AppButtonSize.ExtraSmall,
+        icon = MaterialSymbols.MailOutline,
+    ) {
+        Text(
+            text = stringResource(R.string.quick_search_help_contact_developer),
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
+
+/** Composable that displays text with clickable phone numbers and email IDs. */
+@Composable
+private fun ClickableQuickAnswerText(
+        text: String,
+        style: androidx.compose.ui.text.TextStyle,
+        color: Color,
+        onPhoneNumberClick: (String) -> Unit,
+        onEmailClick: (String) -> Unit,
+        onLongClick: () -> Unit,
+) {
+    PhoneEmailLinkifiedText(
+            text = text,
+            style = style,
+            color = color,
+            linkColor = MaterialTheme.colorScheme.primary,
+            onPhoneNumberClick = onPhoneNumberClick,
+            onEmailClick = onEmailClick,
+            onLongClick = onLongClick,
+    )
+}

@@ -159,11 +159,11 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
                 .apply()
     }
 
-    fun isAiSearchSetupExpanded(): Boolean =
-            getBooleanPref(UiPreferences.KEY_AI_SEARCH_SETUP_EXPANDED, false)
+    fun isQuickAnswerSetupExpanded(): Boolean =
+            getBooleanPref(UiPreferences.KEY_QUICK_ANSWER_SETUP_EXPANDED, false)
 
-    fun setAiSearchSetupExpanded(expanded: Boolean) {
-        setBooleanPref(UiPreferences.KEY_AI_SEARCH_SETUP_EXPANDED, expanded)
+    fun setQuickAnswerSetupExpanded(expanded: Boolean) {
+        setBooleanPref(UiPreferences.KEY_QUICK_ANSWER_SETUP_EXPANDED, expanded)
     }
 
     fun isDisabledSearchEnginesExpanded(): Boolean =

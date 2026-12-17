@@ -2,7 +2,7 @@ package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import com.tk.quicksearch.search.core.AiSearchStatus
+import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SectionRenderParams
 import com.tk.quicksearch.search.core.SearchUiState
@@ -59,7 +59,7 @@ internal fun submitSearchBarAction(
                     }
                     // An explicit @help question is never meant for a web search engine.
                     if (isQuickSearchHelpQuery) {
-                        if (state.AiSearchState.status == AiSearchStatus.Idle) onQuickSearchHelpClick()
+                        if (state.QuickAnswerState.status == QuickAnswerStatus.Idle) onQuickSearchHelpClick()
                         return true // keep keyboard open
                     }
 

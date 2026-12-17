@@ -21,9 +21,9 @@ import com.tk.quicksearch.search.core.WorldClockState
 import com.tk.quicksearch.search.core.WorldClockStatus
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.InformationCardLoadingAnimation
-import com.tk.quicksearch.tools.aiSearch.GeminiResultCard
-import com.tk.quicksearch.tools.aiSearch.ToolAttribution
+import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
+import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
+import com.tk.quicksearch.tools.quickAnswer.ToolAttribution
 import com.tk.quicksearch.widgets.worldClockWidget.WorldClockFormats
 import java.time.Instant
 import java.time.ZoneId
@@ -124,7 +124,7 @@ fun WorldClockResult(
                     WorldClockStatus.Error -> {
                         Text(
                                 text = worldClockState.errorMessage
-                                        ?: stringResource(R.string.direct_search_error_generic),
+                                        ?: stringResource(R.string.quick_answer_error_generic),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.error,
                         )

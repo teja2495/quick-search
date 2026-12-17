@@ -32,7 +32,7 @@ internal fun toolCardConfig(
                 when {
                     showAiFollowUpAction ->
                             ToolCardConfig(
-                                    label = stringResource(R.string.direct_search_ask_follow_up),
+                                    label = stringResource(R.string.quick_answer_ask_follow_up),
                                     icon = MaterialSymbols.QuestionAnswer,
                                     onClick = { onShowAiFollowUpInput() },
                             )

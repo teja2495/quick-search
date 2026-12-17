@@ -10,12 +10,14 @@ import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.preferences.*
 import com.tk.quicksearch.shared.util.isPhysicalKeyboardConnected
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
-import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
-import com.tk.quicksearch.tools.aiSearch.WebSearchCredentials
-import com.tk.quicksearch.tools.aiSearch.WebSearchMode
-import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.CustomLlmProviderConfig
+import com.tk.quicksearch.tools.quickAnswer.LlmModelSelection
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.quickAnswer.isAvailable
+import com.tk.quicksearch.tools.quickAnswer.WebSearchCredentials
+import com.tk.quicksearch.tools.quickAnswer.WebSearchMode
+import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderId
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore(context) {
@@ -122,11 +124,25 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     // AI Provider Preferences
     // ============================================================================
 
-    fun getAiSearchProviderId(): AiSearchLlmProviderId =
-            llmPreferences.getAiSearchProviderId()
+    fun getQuickAnswerProviderId(): QuickAnswerLlmProviderId =
+            llmPreferences.getQuickAnswerProviderId()
 
-    fun setAiSearchProviderId(providerId: AiSearchLlmProviderId) =
-            llmPreferences.setAiSearchProviderId(providerId)
+    fun setQuickAnswerProviderId(providerId: QuickAnswerLlmProviderId) =
+            llmPreferences.setQuickAnswerProviderId(providerId)
+
+    /** [hasApiKey] must come from [hasAnyLlmApiKey]: it decides the default for users who never chose. */
+    fun getQuickAnswerSource(hasApiKey: Boolean): QuickAnswerSource =
+            llmPreferences.getQuickAnswerSource(hasApiKey)
+
+    fun getQuickAnswerSourceChoice(): QuickAnswerSource? =
+            llmPreferences.getQuickAnswerSourceChoice()
+
+    fun setQuickAnswerSource(source: QuickAnswerSource) =
+            llmPreferences.setQuickAnswerSource(source)
+
+    /** Whether Quick Answer can answer; opens encrypted storage unless [hasApiKey] is given. */
+    fun isQuickAnswerAvailable(hasApiKey: Boolean = hasAnyLlmApiKey()): Boolean =
+            getQuickAnswerSource(hasApiKey).isAvailable(hasApiKey)
 
     fun shouldShowWebSearchFallbackTip(): Boolean =
             uiPreferences.shouldShowWebSearchFallbackTip()
@@ -134,14 +150,14 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun recordWebSearchFallbackTipShown() =
             uiPreferences.recordWebSearchFallbackTipShown()
 
-    fun getLlmApiKey(providerId: AiSearchLlmProviderId): String? =
+    fun getLlmApiKey(providerId: QuickAnswerLlmProviderId): String? =
         if (providerId.isCustom) {
             customLlmProviderPreferences.getProvider(providerId)?.apiKey?.takeIf { it.isNotBlank() }
         } else {
             llmPreferences.getApiKey(providerId)
         }
 
-    fun setLlmApiKey(providerId: AiSearchLlmProviderId, key: String?) {
+    fun setLlmApiKey(providerId: QuickAnswerLlmProviderId, key: String?) {
         when {
             !providerId.isCustom -> llmPreferences.setApiKey(providerId, key)
             key.isNullOrBlank() -> customLlmProviderPreferences.removeProvider(providerId)
@@ -150,14 +166,14 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
         refreshConfiguredAiProviderHint()
     }
 
-    fun getLlmModel(providerId: AiSearchLlmProviderId): String =
+    fun getLlmModel(providerId: QuickAnswerLlmProviderId): String =
         if (providerId.isCustom) {
             customLlmProviderPreferences.getProvider(providerId)?.modelId.orEmpty()
         } else {
             llmPreferences.getModel(providerId)
         }
 
-    fun setLlmModel(providerId: AiSearchLlmProviderId, modelId: String?) {
+    fun setLlmModel(providerId: QuickAnswerLlmProviderId, modelId: String?) {
         if (providerId.isCustom) {
             customLlmProviderPreferences.setProviderModel(providerId, modelId)
         } else {
@@ -170,14 +186,14 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setMultiModelSelections(selections: List<LlmModelSelection>) =
         llmPreferences.setMultiModelSelections(selections)
 
-    fun isLlmGroundingEnabled(providerId: AiSearchLlmProviderId): Boolean =
+    fun isLlmGroundingEnabled(providerId: QuickAnswerLlmProviderId): Boolean =
         if (providerId.isCustom) {
             customLlmProviderPreferences.getProvider(providerId)?.groundingEnabled ?: true
         } else {
             llmPreferences.isGroundingEnabled(providerId)
         }
 
-    fun setLlmGroundingEnabled(providerId: AiSearchLlmProviderId, enabled: Boolean) {
+    fun setLlmGroundingEnabled(providerId: QuickAnswerLlmProviderId, enabled: Boolean) {
         if (providerId.isCustom) {
             customLlmProviderPreferences.setProviderGroundingEnabled(providerId, enabled)
         } else {
@@ -185,21 +201,21 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
         }
     }
 
-    fun isLlmThinkingEnabled(providerId: AiSearchLlmProviderId): Boolean =
+    fun isLlmThinkingEnabled(providerId: QuickAnswerLlmProviderId): Boolean =
         llmPreferences.isThinkingEnabled(providerId)
 
-    fun setLlmThinkingEnabled(providerId: AiSearchLlmProviderId, enabled: Boolean) =
+    fun setLlmThinkingEnabled(providerId: QuickAnswerLlmProviderId, enabled: Boolean) =
         llmPreferences.setThinkingEnabled(providerId, enabled)
 
-    fun getLlmPersonalContext(providerId: AiSearchLlmProviderId): String? =
-        llmPreferences.getPersonalContext(if (providerId.isCustom) AiSearchLlmProviderId.OPENAI else providerId)
+    fun getLlmPersonalContext(providerId: QuickAnswerLlmProviderId): String? =
+        llmPreferences.getPersonalContext(if (providerId.isCustom) QuickAnswerLlmProviderId.OPENAI else providerId)
 
-    fun setLlmPersonalContext(providerId: AiSearchLlmProviderId, context: String?) =
-        llmPreferences.setPersonalContext(if (providerId.isCustom) AiSearchLlmProviderId.OPENAI else providerId, context)
+    fun setLlmPersonalContext(providerId: QuickAnswerLlmProviderId, context: String?) =
+        llmPreferences.setPersonalContext(if (providerId.isCustom) QuickAnswerLlmProviderId.OPENAI else providerId, context)
 
     /** Returns true if any supported LLM provider has a stored API key. */
     fun hasAnyLlmApiKey(): Boolean =
-        AiSearchLlmProviderId.entries.any { !llmPreferences.getApiKey(it).isNullOrBlank() } ||
+        QuickAnswerLlmProviderId.entries.any { !llmPreferences.getApiKey(it).isNullOrBlank() } ||
             customLlmProviderPreferences.getProviders().any { it.apiKey.isNotBlank() }
 
     /** Cheap cached hint of [hasAnyLlmApiKey]; does not open encrypted storage. */
@@ -225,36 +241,36 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
 
     fun setSelectedWebSearchProvider(providerId: WebSearchProviderId) = webSearchPreferences.setSelectedProvider(providerId)
 
-    /** The web search provider AI search uses and its key, or null when none has a key. */
+    /** The web search provider Quick Answer uses and its key, or null when none has a key. */
     fun getActiveWebSearchCredentials(): WebSearchCredentials? = webSearchPreferences.getActiveCredentials()
 
     fun getWebSearchMode(): WebSearchMode = webSearchPreferences.getWebSearchMode()
 
     fun setWebSearchMode(mode: WebSearchMode) = webSearchPreferences.setWebSearchMode(mode)
 
-    fun getLlmApiKeyLast4ByProvider(): Map<AiSearchLlmProviderId, String> =
+    fun getLlmApiKeyLast4ByProvider(): Map<QuickAnswerLlmProviderId, String> =
         getConfiguredLlmProviderIds().mapNotNull { providerId ->
             getLlmApiKey(providerId)?.trim()?.takeIf { it.isNotBlank() }?.takeLast(4)?.let { last4 ->
                 providerId to last4
             }
         }.toMap()
 
-    fun getCustomLlmBaseUrlByProvider(): Map<AiSearchLlmProviderId, String> =
+    fun getCustomLlmBaseUrlByProvider(): Map<QuickAnswerLlmProviderId, String> =
         customLlmProviderPreferences.getProviders().associate { provider ->
-            AiSearchLlmProviderId.custom(provider.id) to provider.baseUrl
+            QuickAnswerLlmProviderId.custom(provider.id) to provider.baseUrl
         }
 
-    fun getCustomLlmAdvancedPayloadByProvider(): Map<AiSearchLlmProviderId, Pair<Boolean, String>> =
+    fun getCustomLlmAdvancedPayloadByProvider(): Map<QuickAnswerLlmProviderId, Pair<Boolean, String>> =
         customLlmProviderPreferences.getProviders().mapNotNull { provider ->
             val payload = provider.advancedPayload?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            AiSearchLlmProviderId.custom(provider.id) to (provider.advancedPayloadEnabled to payload)
+            QuickAnswerLlmProviderId.custom(provider.id) to (provider.advancedPayloadEnabled to payload)
         }.toMap()
 
-    fun getConfiguredLlmProviderIds(): List<AiSearchLlmProviderId> =
-        AiSearchLlmProviderId.entries +
-            customLlmProviderPreferences.getProviders().map { AiSearchLlmProviderId.custom(it.id) }
+    fun getConfiguredLlmProviderIds(): List<QuickAnswerLlmProviderId> =
+        QuickAnswerLlmProviderId.entries +
+            customLlmProviderPreferences.getProviders().map { QuickAnswerLlmProviderId.custom(it.id) }
 
-    fun getCustomLlmProvider(providerId: AiSearchLlmProviderId): CustomLlmProviderConfig? =
+    fun getCustomLlmProvider(providerId: QuickAnswerLlmProviderId): CustomLlmProviderConfig? =
         customLlmProviderPreferences.getProvider(providerId)
 
     fun addCustomLlmProvider(
@@ -266,7 +282,7 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
         }
 
     fun setCustomLlmAdvancedPayload(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         payload: String?,
         enabled: Boolean,
     ) = customLlmProviderPreferences.setProviderAdvancedPayload(providerId, payload, enabled)
@@ -544,10 +560,10 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
 
     fun setCustomAccentColorArgb(argb: Int) = uiPreferences.setCustomAccentColorArgb(argb)
 
-    fun isAiSearchSetupExpanded(): Boolean = uiPreferences.isAiSearchSetupExpanded()
+    fun isQuickAnswerSetupExpanded(): Boolean = uiPreferences.isQuickAnswerSetupExpanded()
 
-    fun setAiSearchSetupExpanded(expanded: Boolean) =
-            uiPreferences.setAiSearchSetupExpanded(expanded)
+    fun setQuickAnswerSetupExpanded(expanded: Boolean) =
+            uiPreferences.setQuickAnswerSetupExpanded(expanded)
 
     fun isDisabledSearchEnginesExpanded(): Boolean = uiPreferences.isDisabledSearchEnginesExpanded()
 

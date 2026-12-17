@@ -1,7 +1,7 @@
 package com.tk.quicksearch.customInfo
 
 import android.content.Context
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -20,7 +20,7 @@ data class CustomInfoItem(
     val id: Int,
     val title: String,
     val prompt: String,
-    val providerId: AiSearchLlmProviderId,
+    val providerId: QuickAnswerLlmProviderId,
     val modelId: String,
     val webSearch: Boolean,
     val thinking: Boolean,
@@ -130,7 +130,7 @@ class CustomInfoRepository(context: Context) {
                     id = item.getInt("id"),
                     title = item.optString("title").ifBlank { item.getString("prompt") },
                     prompt = item.getString("prompt"),
-                    providerId = AiSearchLlmProviderId.fromStorageValue(item.getString("provider")),
+                    providerId = QuickAnswerLlmProviderId.fromStorageValue(item.getString("provider")),
                     modelId = item.getString("model"),
                     webSearch = item.optBoolean("webSearch"),
                     thinking = item.optBoolean("thinking"),

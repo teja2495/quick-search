@@ -23,7 +23,7 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenCallbacks
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import com.tk.quicksearch.settings.shared.settingsContentWidth
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -221,7 +221,7 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
                                         title = context.getString(R.string.weather_toggle_title),
                                         // Weather has no model settings; the editor hides these.
                                         modelId = "",
-                                        providerId = state.aiSearchLlmProviderId,
+                                        providerId = state.quickAnswerLlmProviderId,
                                         groundingEnabled = false,
                                         thinkingEnabled = false,
                                         advancedPayload = false to "",
@@ -267,7 +267,7 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
                     existingWindSpeedUnit =
                         builtInToolConfig?.windSpeedUnit
                             ?: com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit.KILOMETERS_PER_HOUR,
-                    selectedProviderId = state.aiSearchLlmProviderId,
+                    selectedProviderId = state.quickAnswerLlmProviderId,
                     defaultModelId = state.activeLlmModel,
                     defaultThinkingEnabled = state.activeLlmThinkingEnabled,
                     thinkingEnabledByProvider = loadedPreferences.thinkingEnabledByProvider,
@@ -321,14 +321,14 @@ internal fun ColumnScope.CustomToolEditorDetailContent(
 
 private data class ToolEditorPreferences(
     val builtInToolConfig: BuiltInToolConfig?,
-    val thinkingEnabledByProvider: Map<AiSearchLlmProviderId, Boolean>,
+    val thinkingEnabledByProvider: Map<QuickAnswerLlmProviderId, Boolean>,
 )
 
 private data class BuiltInToolConfig(
     val toolId: AiBackedToolConfigId,
     val title: String,
     val modelId: String,
-    val providerId: AiSearchLlmProviderId,
+    val providerId: QuickAnswerLlmProviderId,
     val groundingEnabled: Boolean,
     val thinkingEnabled: Boolean,
     val advancedPayload: Pair<Boolean, String>,

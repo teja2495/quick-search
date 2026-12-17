@@ -1,7 +1,7 @@
 package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
-import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
+import com.tk.quicksearch.tools.quickAnswer.LlmModelSelection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -37,13 +37,13 @@ internal interface SearchViewModelSearchEngineApi {
         searchEngineApiDelegate.dismissAccessibilityPermissionDisclaimer()
 
 
-    fun requestAiSearch(query: String) = searchEngineApiDelegate.requestAiSearch(query)
+    fun requestQuickAnswer(query: String) = searchEngineApiDelegate.requestQuickAnswer(query)
 
     /** Reads the models last checked in the multi-model picker. Call off Main. */
     fun getMultiModelSelections(): List<LlmModelSelection> = searchEngineApiDelegate.getMultiModelSelections()
 
-    fun requestMultiModelAiSearch(query: String, selections: List<LlmModelSelection>) =
-        searchEngineApiDelegate.requestMultiModelAiSearch(query, selections)
+    fun requestMultiModelQuickAnswer(query: String, selections: List<LlmModelSelection>) =
+        searchEngineApiDelegate.requestMultiModelQuickAnswer(query, selections)
 
     fun getEnabledSearchTargets(): List<SearchTarget> = searchEngineApiDelegate.getEnabledSearchTargets()
 
@@ -92,7 +92,7 @@ class SearchViewModelSearchEngineApiDelegate internal constructor(
     private val sectionManager: () -> SectionManager,
     private val messagingHandler: () -> com.tk.quicksearch.search.contacts.MessagingHandler,
     private val searchEngineManager: () -> com.tk.quicksearch.searchEngines.SearchEngineManager,
-    private val aiSearchHandler: () -> com.tk.quicksearch.tools.aiSearch.AiSearchHandler,
+    private val quickAnswerHandler: () -> com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler,
     private val releaseNotesHandler: () -> com.tk.quicksearch.app.ReleaseNotesHandler,
     private val permissionStateProvider: () -> SearchPermissionState,
     private val configStateProvider: () -> SearchUiConfigState,
@@ -129,15 +129,15 @@ class SearchViewModelSearchEngineApiDelegate internal constructor(
         releaseNotesHandler().dismissAccessibilityPermissionDisclaimer()
     }
 
-    fun requestAiSearch(query: String) = aiSearchHandler().requestAiSearch(query)
+    fun requestQuickAnswer(query: String) = quickAnswerHandler().requestQuickAnswer(query)
 
     fun getMultiModelSelections(): List<LlmModelSelection> = userPreferences.getMultiModelSelections()
 
     /** Remembers [selections] for next time, then asks all of them [query] at once. */
-    fun requestMultiModelAiSearch(query: String, selections: List<LlmModelSelection>) {
+    fun requestMultiModelQuickAnswer(query: String, selections: List<LlmModelSelection>) {
         if (selections.isEmpty()) return
         scope.launch(Dispatchers.IO) { userPreferences.setMultiModelSelections(selections) }
-        aiSearchHandler().requestMultiModelAiSearch(query, selections)
+        quickAnswerHandler().requestMultiModelQuickAnswer(query, selections)
     }
 
     fun getEnabledSearchTargets(): List<SearchTarget> = searchEngineManager().getEnabledSearchTargets()

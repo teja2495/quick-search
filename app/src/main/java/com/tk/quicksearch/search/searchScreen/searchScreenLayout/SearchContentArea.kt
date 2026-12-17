@@ -113,7 +113,7 @@ internal fun SearchContentArea(
     onSearchTargetClick: (String, SearchTarget) -> Unit = { _, _ -> },
     onSearchEngineLongPress: () -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
-    onOpenAiSearchConfigure: () -> Unit = {},
+    onOpenQuickAnswerConfigure: () -> Unit = {},
     searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
     onGeminiModelInfoClick: () -> Unit = {},
     onSearchHistoryExpandedChange: (Boolean) -> Unit = {},
@@ -121,7 +121,7 @@ internal fun SearchContentArea(
     clearRevealKey: Int = 0,
     onSearchHistoryCollapseRequested: () -> Unit = {},
     toolResults: ToolResultVisibility,
-    aiSearchState: AiSearchState? = null,
+    quickAnswerState: QuickAnswerState? = null,
     onOpenPermissionsSettings: () -> Unit = {},
     onHomePinnedSectionOrderChange: (List<SearchSection>) -> Unit = {},
     onChangeWallpaperClick: () -> Unit = {},
@@ -142,7 +142,7 @@ internal fun SearchContentArea(
     val currentOnHomeDoubleTap by rememberUpdatedState(onHomeDoubleTap)
     val isOverlayPresentation = layout.isOverlay
     val isSearchHistoryExpanded = layout.isSearchHistoryExpanded
-    val showAiSearch = layout.showsAiAnswer
+    val showQuickAnswer = layout.showsAiAnswer
     val alignResultsToBottom = layout.resultsAnchoredToBottom
     val hideOtherResults = hidesRegularResults(state, toolResults)
     val hasQuery = state.query.isNotBlank()
@@ -188,9 +188,9 @@ internal fun SearchContentArea(
     val hasInlineSearchEngines = layout.hasInlineEngines(isUrlQuery)
 
     val showRetryButton =
-        showAiSearch &&
-                aiSearchState?.status == AiSearchStatus.Error &&
-                !aiSearchState.activeQuery.isNullOrBlank() && aiSearchState.canRetry &&
+        showQuickAnswer &&
+                quickAnswerState?.status == QuickAnswerStatus.Error &&
+                !quickAnswerState.activeQuery.isNullOrBlank() && quickAnswerState.canRetry &&
                 !layout.isSectionExpanded
     val isSectionAliasMode = state.detectedAliasSearchSection != null
     val isDarkMode = MaterialTheme.colorScheme.background.luminance() < 0.5f
@@ -323,7 +323,7 @@ internal fun SearchContentArea(
             val shouldHideScrollView =
                 shouldShowNoResults &&
                         !toolResults.any &&
-                        !showAiSearch &&
+                        !showQuickAnswer &&
                         !com.tk.quicksearch.search.other.OtherSearchItemRegistry.hasVisibleResult(
                             query = state.query,
                             pinnedItemOrder = state.pinnedNonAppItemOrder,
@@ -571,8 +571,8 @@ internal fun SearchContentArea(
                                 resultCardBottomGap = resultCardBottomGap,
                                 hideResults = hideOtherResults,
                                 toolResults = toolResults,
-                                showAiSearch = showAiSearch,
-                                aiSearchState = aiSearchState,
+                                showQuickAnswer = showQuickAnswer,
+                                quickAnswerState = quickAnswerState,
                                 isOverlayPresentation = isOverlayPresentation,
                                 onPhoneNumberClick = onPhoneNumberClick,
                                 onEmailClick = onEmailClick,
@@ -582,7 +582,7 @@ internal fun SearchContentArea(
                                 onSearchEngineLongPress = onSearchEngineLongPress,
                                 onCustomizeSearchEnginesClick =
                                 onCustomizeSearchEnginesClick,
-                                onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+                                onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
                                 onSearchTargetClick = onSearchTargetClick,
                                 onDeleteRecentItem = searchHistoryActions.onDeleteItem,
                                 onClearRecentItems = searchHistoryActions.onClearAll,
@@ -711,9 +711,9 @@ internal fun SearchContentArea(
             }
 
             if (showRetryButton) {
-                RetryAiSearchButton(
+                RetryQuickAnswerButton(
                     onClick = {
-                        val retryQuery = aiSearchState.activeQuery.trim()
+                        val retryQuery = quickAnswerState.activeQuery.trim()
                         if (retryQuery.isNotEmpty()) {
                             onSearchTargetClick(
                                 retryQuery,

@@ -536,7 +536,7 @@ abstract class BasePreferences(
                 "feature_flag_app_settings_search",
             )
         const val KEY_LAST_SEEN_VERSION = "last_seen_version"
-        const val KEY_AI_SEARCH_SETUP_EXPANDED = "direct_search_setup_expanded"
+        const val KEY_QUICK_ANSWER_SETUP_EXPANDED = "direct_search_setup_expanded"
         const val KEY_DISABLED_SEARCH_ENGINES_EXPANDED = "disabled_search_engines_expanded"
         const val KEY_HAS_SEEN_SEARCH_BAR_WELCOME = "has_seen_search_bar_welcome"
         const val KEY_FORCE_SEARCH_BAR_WELCOME_ON_NEXT_OPEN =
@@ -555,7 +555,7 @@ abstract class BasePreferences(
 
         // In-App Browser: sites where the ad blocker is turned off
         const val KEY_IN_APP_BROWSER_AD_ALLOWED_SITES = "in_app_browser_ad_allowed_sites"
-        const val KEY_AI_SEARCH_LLM_PROVIDER = "direct_search_llm_provider"
+        const val KEY_QUICK_ANSWER_LLM_PROVIDER = "direct_search_llm_provider"
         const val KEY_CUSTOM_LLM_PROVIDERS = "custom_llm_providers"
 
         // AI web search provider keys. The Tavily names predate Keenable and stay for compatibility.

@@ -3,7 +3,7 @@ package com.tk.quicksearch.search.data.userAppPreferences
 import android.content.Context
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.data.preferences.*
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 
 /** User-facing preference facade, grouped across the core and feature preference classes. */
 class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context) {
@@ -120,9 +120,9 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun clearCurrencyConverterModel() = uiPreferences.clearCurrencyConverterModel()
     fun getCurrencyConverterAdvancedPayload(): Pair<Boolean, String> = uiPreferences.getCurrencyConverterAdvancedPayload()
     fun setCurrencyConverterAdvancedPayload(payload: String?, enabled: Boolean) = uiPreferences.setCurrencyConverterAdvancedPayload(payload, enabled)
-    fun getCurrencyConverterProviderId(): AiSearchLlmProviderId =
+    fun getCurrencyConverterProviderId(): QuickAnswerLlmProviderId =
         uiPreferences.getCurrencyConverterProviderId()
-    fun setCurrencyConverterProviderId(providerId: AiSearchLlmProviderId) =
+    fun setCurrencyConverterProviderId(providerId: QuickAnswerLlmProviderId) =
         uiPreferences.setCurrencyConverterProviderId(providerId)
     fun isCurrencyConverterGroundingEnabled(): Boolean =
         uiPreferences.isCurrencyConverterGroundingEnabled()
@@ -145,14 +145,14 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun clearWorldClockModel() = uiPreferences.clearWorldClockModel()
     fun getWorldClockAdvancedPayload(): Pair<Boolean, String> = uiPreferences.getWorldClockAdvancedPayload()
     fun setWorldClockAdvancedPayload(payload: String?, enabled: Boolean) = uiPreferences.setWorldClockAdvancedPayload(payload, enabled)
-    fun getWorldClockProviderId(): AiSearchLlmProviderId =
+    fun getWorldClockProviderId(): QuickAnswerLlmProviderId =
         uiPreferences.getWorldClockProviderIdOverride()
             ?: if (uiPreferences.getWorldClockModel().isBlank()) {
-                getAiSearchProviderId()
+                getQuickAnswerProviderId()
             } else {
-                AiSearchLlmProviderId.GEMINI
+                QuickAnswerLlmProviderId.GEMINI
             }
-    fun setWorldClockProviderId(providerId: AiSearchLlmProviderId) =
+    fun setWorldClockProviderId(providerId: QuickAnswerLlmProviderId) =
         uiPreferences.setWorldClockProviderId(providerId)
     fun isWorldClockGroundingEnabled(): Boolean =
         uiPreferences.isWorldClockGroundingEnabled()
@@ -177,14 +177,14 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun clearDictionaryModel() = uiPreferences.clearDictionaryModel()
     fun getDictionaryAdvancedPayload(): Pair<Boolean, String> = uiPreferences.getDictionaryAdvancedPayload()
     fun setDictionaryAdvancedPayload(payload: String?, enabled: Boolean) = uiPreferences.setDictionaryAdvancedPayload(payload, enabled)
-    fun getDictionaryProviderId(): AiSearchLlmProviderId =
+    fun getDictionaryProviderId(): QuickAnswerLlmProviderId =
         uiPreferences.getDictionaryProviderIdOverride()
             ?: if (uiPreferences.getDictionaryModel().isBlank()) {
-                getAiSearchProviderId()
+                getQuickAnswerProviderId()
             } else {
-                AiSearchLlmProviderId.GEMINI
+                QuickAnswerLlmProviderId.GEMINI
             }
-    fun setDictionaryProviderId(providerId: AiSearchLlmProviderId) =
+    fun setDictionaryProviderId(providerId: QuickAnswerLlmProviderId) =
         uiPreferences.setDictionaryProviderId(providerId)
     fun isDictionaryGroundingEnabled(): Boolean =
         uiPreferences.isDictionaryGroundingEnabled()

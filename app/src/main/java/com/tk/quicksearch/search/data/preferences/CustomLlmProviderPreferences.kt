@@ -2,8 +2,8 @@ package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
 import android.util.Log
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.CustomLlmProviderConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -53,7 +53,7 @@ class CustomLlmProviderPreferences(
         }
     }
 
-    fun getProvider(providerId: AiSearchLlmProviderId): CustomLlmProviderConfig? =
+    fun getProvider(providerId: QuickAnswerLlmProviderId): CustomLlmProviderConfig? =
         providerId.customId?.let { customId ->
             getProviders().firstOrNull { it.id == customId }
         }
@@ -86,7 +86,7 @@ class CustomLlmProviderPreferences(
         return provider
     }
 
-    fun removeProvider(providerId: AiSearchLlmProviderId) {
+    fun removeProvider(providerId: QuickAnswerLlmProviderId) {
         val securePrefs =
             encryptedPrefs ?: run {
                 Log.e(TAG, "EncryptedSharedPreferences unavailable; custom LLM provider not removed")
@@ -102,7 +102,7 @@ class CustomLlmProviderPreferences(
     }
 
     fun setProviderApiKey(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         apiKey: String,
     ) {
         val securePrefs =
@@ -141,7 +141,7 @@ class CustomLlmProviderPreferences(
     }
 
     fun setProviderModel(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String?,
     ) {
         val securePrefs =
@@ -163,7 +163,7 @@ class CustomLlmProviderPreferences(
     }
 
     fun setProviderGroundingEnabled(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         enabled: Boolean,
     ) {
         val securePrefs =
@@ -180,7 +180,7 @@ class CustomLlmProviderPreferences(
     }
 
     fun setProviderAdvancedPayload(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         payload: String?,
         enabled: Boolean,
     ) {

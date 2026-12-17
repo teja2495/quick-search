@@ -3,10 +3,10 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.search.core.CurrencyConverterStatus
 import com.tk.quicksearch.search.core.DictionaryStatus
 import com.tk.quicksearch.search.core.WeatherStatus
-import com.tk.quicksearch.search.core.AiSearchStatus
+import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.WorldClockStatus
 import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.tools.aiTools.CurrencyConversionIntentParser
 import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
 import com.tk.quicksearch.tools.aiTools.ConfirmedWeatherQuery
@@ -112,10 +112,11 @@ internal fun searchCardVisibility(
             activeCustomToolPresent &&
                     state.hasApiKey &&
                     !toolResults.calculator &&
-                    state.AiSearchState.status == AiSearchStatus.Idle
+                    state.QuickAnswerState.status == QuickAnswerStatus.Idle
     val showAiFollowUpAction =
-            state.AiSearchState.status == AiSearchStatus.Success &&
-                    !state.AiSearchState.answer.isNullOrBlank() &&
+            state.QuickAnswerState.status == QuickAnswerStatus.Success &&
+                    !state.QuickAnswerState.answer.isNullOrBlank() &&
+                    !state.QuickAnswerState.isWikipedia &&
                     state.detectedCustomToolId == null
     // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.
     val isQuickSearchHelpQuery =
@@ -130,7 +131,7 @@ internal fun searchCardVisibility(
                     state.detectedTaskerIntentId == null &&
                     QuickSearchHelp.questionOrNull(trimmedQuery) != null
     val showQuickSearchHelpCard =
-            isQuickSearchHelpQuery && state.AiSearchState.status == AiSearchStatus.Idle
+            isQuickSearchHelpQuery && state.QuickAnswerState.status == QuickAnswerStatus.Idle
 
     return SearchCardVisibility(
         toolResults = toolResults,

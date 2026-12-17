@@ -5,7 +5,8 @@ import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 
 internal fun SearchUiState.toSettingsScreenState(): SettingsScreenState {
     val searchResults = toSearchResultsSettingsState()
@@ -50,11 +51,12 @@ internal fun SearchUiState.toSettingsScreenState(): SettingsScreenState {
         isAliasTriggerAfterSpaceEnabled = searchEngines.isAliasTriggerAfterSpaceEnabled,
         amazonDomain = searchEngines.amazonDomain,
         hasApiKey = searchEngines.hasApiKey,
+        quickAnswerSource = searchEngines.quickAnswerSource,
         activeLlmApiKeyLast4 = searchEngines.activeLlmApiKeyLast4,
         llmApiKeyLast4ByProvider = searchEngines.llmApiKeyLast4ByProvider,
         customLlmBaseUrlByProvider = searchEngines.customLlmBaseUrlByProvider,
         customLlmAdvancedPayloadByProvider = searchEngines.customLlmAdvancedPayloadByProvider,
-        aiSearchLlmProviderId = searchEngines.aiSearchLlmProviderId,
+        quickAnswerLlmProviderId = searchEngines.quickAnswerLlmProviderId,
         isSavingLlmApiKey = searchEngines.isSavingLlmApiKey,
         personalContext = searchEngines.personalContext,
         activeLlmModel = searchEngines.activeLlmModel,
@@ -195,18 +197,19 @@ private data class SearchEngineMapperState(
     val isAliasTriggerAfterSpaceEnabled: Boolean,
     val amazonDomain: String?,
     val hasApiKey: Boolean,
+    val quickAnswerSource: QuickAnswerSource,
     val activeLlmApiKeyLast4: String?,
-    val llmApiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String>,
-    val customLlmBaseUrlByProvider: Map<AiSearchLlmProviderId, String>,
-    val customLlmAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>>,
-    val aiSearchLlmProviderId: AiSearchLlmProviderId,
+    val llmApiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String>,
+    val customLlmBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String>,
+    val customLlmAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>>,
+    val quickAnswerLlmProviderId: QuickAnswerLlmProviderId,
     val isSavingLlmApiKey: Boolean,
     val personalContext: String,
     val activeLlmModel: String,
     val activeLlmGroundingEnabled: Boolean,
     val activeLlmThinkingEnabled: Boolean,
-    val activeLlmAvailableModels: List<com.tk.quicksearch.tools.aiSearch.LlmTextModel>,
-    val availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<com.tk.quicksearch.tools.aiSearch.LlmTextModel>>,
+    val activeLlmAvailableModels: List<com.tk.quicksearch.tools.quickAnswer.LlmTextModel>,
+    val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<com.tk.quicksearch.tools.quickAnswer.LlmTextModel>>,
 )
 
 private fun SearchUiState.toSearchEngineSettingsState() =
@@ -221,11 +224,12 @@ private fun SearchUiState.toSearchEngineSettingsState() =
         isAliasTriggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
         amazonDomain = amazonDomain,
         hasApiKey = hasApiKey,
+        quickAnswerSource = quickAnswerSource,
         activeLlmApiKeyLast4 = activeLlmApiKeyLast4,
         llmApiKeyLast4ByProvider = llmApiKeyLast4ByProvider,
         customLlmBaseUrlByProvider = customLlmBaseUrlByProvider,
         customLlmAdvancedPayloadByProvider = customLlmAdvancedPayloadByProvider,
-        aiSearchLlmProviderId = aiSearchLlmProviderId,
+        quickAnswerLlmProviderId = quickAnswerLlmProviderId,
         isSavingLlmApiKey = isSavingLlmApiKey,
         personalContext = personalContext,
         activeLlmModel = activeLlmModel,

@@ -17,13 +17,13 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.tools.aiSearch.AiProviderBadge
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.aiProviderDisplayName
-import com.tk.quicksearch.tools.aiSearch.ModelPickerDialog
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.isWebSearchAvailable
-import com.tk.quicksearch.tools.aiSearch.modelSupportsGrounding
+import com.tk.quicksearch.tools.quickAnswer.AiProviderBadge
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
+import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.isWebSearchAvailable
+import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -61,11 +61,11 @@ fun rememberWebSearchKeyState(): WebSearchKeyState {
 @Composable
 fun ModelFeatureSettingsCard(
     selectedModelId: String,
-    selectedProviderId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+    selectedProviderId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
     availableModels: List<LlmTextModel>,
-    availableModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>> =
+    availableModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> =
         mapOf(selectedProviderId to availableModels),
-    configuredProviderIds: Set<AiSearchLlmProviderId> = setOf(selectedProviderId),
+    configuredProviderIds: Set<QuickAnswerLlmProviderId> = setOf(selectedProviderId),
     thinkingLabel: String,
     webSearchLabel: String,
     thinkingEnabled: Boolean,
@@ -73,7 +73,7 @@ fun ModelFeatureSettingsCard(
     onModelSelected: (String) -> Unit,
     onThinkingChange: (Boolean) -> Unit,
     onGroundingChange: (Boolean) -> Unit,
-    onProviderModelSelected: (AiSearchLlmProviderId, String) -> Unit = { _, modelId ->
+    onProviderModelSelected: (QuickAnswerLlmProviderId, String) -> Unit = { _, modelId ->
         onModelSelected(modelId)
     },
     modifier: Modifier = Modifier,

@@ -52,8 +52,8 @@ class SearchEngineManager(
 
     private var isInitialized = false
 
-    private fun loadFromPreferences(hasLlmApiKey: Boolean = userPreferences.hasAnyLlmApiKey()) {
-        val availableEngines = getAvailableEngines(hasLlmApiKey)
+    private fun loadFromPreferences(quickAnswerAvailable: Boolean = userPreferences.isQuickAnswerAvailable()) {
+        val availableEngines = getAvailableEngines(quickAnswerAvailable)
         val availableBrowsers = loadInstalledBrowsers()
         val resolvedPackage = defaultBrowserPackage
         onStateUpdate { it.copy(defaultBrowserPackage = resolvedPackage) }
@@ -65,7 +65,7 @@ class SearchEngineManager(
                 availableEngines = availableEngines,
                 availableBrowsers = availableBrowsers,
                 customEngines = customSearchEngines,
-                hasLlmApiKey = hasLlmApiKey,
+                quickAnswerAvailable = quickAnswerAvailable,
             )
         disabledSearchTargetIds =
             loadDisabledSearchTargetIds(
@@ -73,19 +73,19 @@ class SearchEngineManager(
                 availableEngines,
                 availableBrowsers,
                 customSearchEngines,
-                hasLlmApiKey,
+                quickAnswerAvailable,
             )
         isSearchEngineCompactMode = userPreferences.isSearchEngineCompactMode()
         searchEngineCompactRowCount = userPreferences.getSearchEngineCompactRowCount()
     }
 
-    suspend fun ensureInitialized(hasLlmApiKey: Boolean? = null) = mutationMutex.withLock {
-        ensureInitializedLocked(hasLlmApiKey)
+    suspend fun ensureInitialized(quickAnswerAvailable: Boolean? = null) = mutationMutex.withLock {
+        ensureInitializedLocked(quickAnswerAvailable)
     }
 
-    private fun ensureInitializedLocked(hasLlmApiKey: Boolean? = null) {
+    private fun ensureInitializedLocked(quickAnswerAvailable: Boolean? = null) {
         if (!isInitialized) {
-            loadFromPreferences(hasLlmApiKey ?: userPreferences.hasAnyLlmApiKey())
+            loadFromPreferences(quickAnswerAvailable ?: userPreferences.isQuickAnswerAvailable())
             isInitialized = true
         }
     }
@@ -108,8 +108,8 @@ class SearchEngineManager(
                     target.engine == SearchEngine.DIRECT_SEARCH &&
                     enabled
                 ) {
-                    val hasApiKey = userPreferences.hasAnyLlmApiKey()
-                    if (!hasApiKey) {
+                    val quickAnswerAvailable = userPreferences.isQuickAnswerAvailable()
+                    if (!quickAnswerAvailable) {
                         return@withLock
                     }
                 }
@@ -313,11 +313,11 @@ class SearchEngineManager(
         }
     }
 
-    suspend fun updateSearchTargetsForLlmAvailability(hasLlmApiKey: Boolean) = mutationMutex.withLock {
+    suspend fun updateSearchTargetsForQuickAnswerAvailability(quickAnswerAvailable: Boolean) = mutationMutex.withLock {
         ensureInitializedLocked()
-        val updatedOrder = applyAiSearchAvailability(searchTargetsOrder, hasLlmApiKey)
+        val updatedOrder = applyQuickAnswerAvailability(searchTargetsOrder, quickAnswerAvailable)
         searchTargetsOrder = updatedOrder
-        if (!hasLlmApiKey) {
+        if (!quickAnswerAvailable) {
             disabledSearchTargetIds =
                 disabledSearchTargetIds
                     .filterNot { it == SearchEngine.DIRECT_SEARCH.name }
@@ -345,8 +345,8 @@ class SearchEngineManager(
         withContext(Dispatchers.IO) {
             mutationMutex.withLock {
                 ensureInitializedLocked()
-                val hasLlmApiKey = userPreferences.hasAnyLlmApiKey()
-                val availableEngines = getAvailableEngines(hasLlmApiKey)
+                val quickAnswerAvailable = userPreferences.isQuickAnswerAvailable()
+                val availableEngines = getAvailableEngines(quickAnswerAvailable)
                 val availableEngineNames = availableEngines.map { it.name }.toSet()
                 val availableBrowsers = loadInstalledBrowsers()
                 val resolvedPackage = defaultBrowserPackage
@@ -361,9 +361,9 @@ class SearchEngineManager(
                         target is SearchTarget.Engine && target.engine !in availableEngines
                     }
                 val withAvailableEngines =
-                    applyAiSearchAvailability(
+                    applyQuickAnswerAvailability(
                         mergeMissingEngines(orderWithoutUnavailableEngines, availableEngines),
-                        hasLlmApiKey,
+                        quickAnswerAvailable,
                     )
                 val updatedOrder = mergeBrowsers(withAvailableEngines, availableBrowsers)
                 val browserIds =
@@ -404,11 +404,11 @@ class SearchEngineManager(
         onStateUpdate { it.copy(defaultBrowserPackage = resolvedPackage) }
     }
 
-    private fun getAvailableEngines(hasLlmApiKey: Boolean): List<SearchEngine> {
+    private fun getAvailableEngines(quickAnswerAvailable: Boolean): List<SearchEngine> {
         val packageManager = context.packageManager
         return SearchEngine.visibleEntries().filter { engine ->
             when (engine) {
-                SearchEngine.DIRECT_SEARCH -> hasLlmApiKey
+                SearchEngine.DIRECT_SEARCH -> quickAnswerAvailable
                 else ->
                     if (engine.isInstallOnlyEngine()) {
                         engine
@@ -426,7 +426,7 @@ class SearchEngineManager(
         availableEngines: List<SearchEngine>,
         availableBrowsers: List<BrowserApp>,
         customEngines: List<CustomSearchEngine>,
-        hasLlmApiKey: Boolean,
+        quickAnswerAvailable: Boolean,
     ): List<SearchTarget> {
         val browserMap = availableBrowsers.associateBy { it.packageName }
         val customMap = customEngines.associateBy { it.id }
@@ -450,7 +450,7 @@ class SearchEngineManager(
                     customMap = customMap,
                 )
             }
-        val aiAdjusted = applyAiSearchAvailability(savedTargets, hasLlmApiKey)
+        val aiAdjusted = applyQuickAnswerAvailability(savedTargets, quickAnswerAvailable)
         val withNewEngines = mergeMissingEngines(aiAdjusted, availableEngines)
         val withCustomTargets = mergeMissingCustomTargets(withNewEngines, customEngines)
         val finalOrder = mergeBrowsers(withCustomTargets, availableBrowsers)
@@ -469,7 +469,7 @@ class SearchEngineManager(
         availableEngines: List<SearchEngine>,
         availableBrowsers: List<BrowserApp>,
         customEngines: List<CustomSearchEngine>,
-        hasLlmApiKey: Boolean,
+        quickAnswerAvailable: Boolean,
     ): Set<String> {
         val hasPreference = userPreferences.hasDisabledSearchEnginesPreference()
         val disabledNames = userPreferences.getDisabledSearchEngines()
@@ -511,7 +511,7 @@ class SearchEngineManager(
                 }
 
             val filteredDefault =
-                if (hasLlmApiKey) {
+                if (quickAnswerAvailable) {
                     defaultDisabled
                 } else {
                     defaultDisabled.filterNot { it == SearchEngine.DIRECT_SEARCH }.toSet()
@@ -750,20 +750,20 @@ class SearchEngineManager(
         packageName: String,
     ): Boolean = packageManager.getLaunchIntentForPackage(packageName) != null
 
-    private fun applyAiSearchAvailability(
+    private fun applyQuickAnswerAvailability(
         order: List<SearchTarget>,
-        hasLlmApiKey: Boolean,
+        quickAnswerAvailable: Boolean,
     ): List<SearchTarget> {
-        val hasAiSearch =
+        val hasQuickAnswer =
             order.any { it is SearchTarget.Engine && it.engine == SearchEngine.DIRECT_SEARCH }
-        val withoutAiSearch =
+        val withoutQuickAnswer =
             order.filterNot {
                 it is SearchTarget.Engine && it.engine == SearchEngine.DIRECT_SEARCH
             }
         return when {
-            hasLlmApiKey && hasAiSearch -> order
-            hasLlmApiKey -> listOf(SearchTarget.Engine(SearchEngine.DIRECT_SEARCH)) + withoutAiSearch
-            else -> withoutAiSearch
+            quickAnswerAvailable && hasQuickAnswer -> order
+            quickAnswerAvailable -> listOf(SearchTarget.Engine(SearchEngine.DIRECT_SEARCH)) + withoutQuickAnswer
+            else -> withoutQuickAnswer
         }
     }
 }

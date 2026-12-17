@@ -69,7 +69,7 @@ internal fun AiFollowUpInputSection(
                     .focusRequester(focusRequester),
             // Borderless, unfilled field with a hint instead of a floating label.
             label = null,
-            placeholder = { Text(stringResource(R.string.direct_search_follow_up_hint)) },
+            placeholder = { Text(stringResource(R.string.quick_answer_follow_up_hint)) },
             trailingIcon = {
                 AppIconButton(
                     onClick = submit,

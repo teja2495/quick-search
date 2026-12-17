@@ -6,9 +6,11 @@ import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.CompactLayoutPriorUi
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.models.FileType
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.LlmDefaultModels
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.LlmDefaultModels
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.quickAnswer.isAvailable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -313,15 +315,26 @@ internal fun SearchPreferencesDelegate.setAmazonDomain(domain: String?) {
         updateFeatureState { state -> state.copy(amazonDomain = stateAccess.amazonDomain) }
     }
 
+internal fun SearchPreferencesDelegate.setQuickAnswerSource(source: QuickAnswerSource) {
+        scope.launch(Dispatchers.IO) {
+            quickAnswerHandler.setQuickAnswerSource(source)
+            val activeSource = quickAnswerHandler.getQuickAnswerSource()
+            searchEngineManager.updateSearchTargetsForQuickAnswerAvailability(
+                activeSource.isAvailable(userPreferences.hasAnyLlmApiKey()),
+            )
+            updateFeatureState { it.copy(quickAnswerSource = activeSource) }
+        }
+    }
+
 internal fun SearchPreferencesDelegate.setLlmApiKeyForDetectedProvider(apiKey: String?) {
         val providerId =
-            apiKey?.takeIf { it.isNotBlank() }?.let(AiSearchLlmProviderId::detectFromApiKey)
-                ?: aiSearchHandler.getAiSearchProviderId()
+            apiKey?.takeIf { it.isNotBlank() }?.let(QuickAnswerLlmProviderId::detectFromApiKey)
+                ?: quickAnswerHandler.getQuickAnswerProviderId()
         setLlmApiKey(providerId, apiKey)
     }
 
 internal fun SearchPreferencesDelegate.setLlmApiKey(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         apiKey: String?,
     ) {
         scope.launch(Dispatchers.IO) {
@@ -330,10 +343,12 @@ internal fun SearchPreferencesDelegate.setLlmApiKey(
                 val hasKey = !apiKey.isNullOrBlank()
                 val isNewKey = hasKey && userPreferences.getLlmApiKey(providerId).isNullOrBlank()
 
-                aiSearchHandler.setLlmApiKey(providerId, apiKey)
+                quickAnswerHandler.setLlmApiKey(providerId, apiKey)
 
                 val hasAnyKey = userPreferences.hasAnyLlmApiKey()
-                searchEngineManager.updateSearchTargetsForLlmAvailability(hasAnyKey)
+                searchEngineManager.updateSearchTargetsForQuickAnswerAvailability(
+                    quickAnswerHandler.getQuickAnswerSource().isAvailable(hasAnyKey),
+                )
 
                 val providerModels =
                     if (hasKey) {
@@ -346,21 +361,21 @@ internal fun SearchPreferencesDelegate.setLlmApiKey(
                     val defaultModelId = LlmDefaultModels.pick(providerId, providerModels)
                     userPreferences.setLlmModel(providerId, defaultModelId)
                     val groundingEnabled =
-                        AiSearchLlmProviderRegistry.definition(providerId)?.defaultGroundingEnabled ?: true
+                        QuickAnswerLlmProviderRegistry.definition(providerId)?.defaultGroundingEnabled ?: true
                     userPreferences.setLlmGroundingEnabled(providerId, groundingEnabled)
                     userPreferences.setLlmThinkingEnabled(providerId, false)
-                    if (providerId == aiSearchHandler.getAiSearchProviderId()) {
-                        aiSearchHandler.setSelectedModelId(defaultModelId)
-                        aiSearchHandler.setGroundingEnabled(groundingEnabled)
-                        aiSearchHandler.setThinkingEnabled(false)
+                    if (providerId == quickAnswerHandler.getQuickAnswerProviderId()) {
+                        quickAnswerHandler.setSelectedModelId(defaultModelId)
+                        quickAnswerHandler.setGroundingEnabled(groundingEnabled)
+                        quickAnswerHandler.setThinkingEnabled(false)
                     }
                 }
                 val availableModels =
-                    if (hasKey && providerId == aiSearchHandler.getAiSearchProviderId()) {
-                        aiSearchHandler.updateAvailableModels(providerModels)
-                        aiSearchHandler.getAvailableModels()
+                    if (hasKey && providerId == quickAnswerHandler.getQuickAnswerProviderId()) {
+                        quickAnswerHandler.updateAvailableModels(providerModels)
+                        quickAnswerHandler.getAvailableModels()
                     } else {
-                        aiSearchHandler.getAvailableModels()
+                        quickAnswerHandler.getAvailableModels()
                     }
 
                 updateFeatureState {
@@ -372,18 +387,19 @@ internal fun SearchPreferencesDelegate.setLlmApiKey(
                         }
                     it.copy(
                         hasApiKey = hasAnyKey,
-                        activeLlmApiKeyLast4 = aiSearchHandler.getLlmApiKey()?.trim()?.takeLast(4),
+                        quickAnswerSource = quickAnswerHandler.getQuickAnswerSource(),
+                        activeLlmApiKeyLast4 = quickAnswerHandler.getLlmApiKey()?.trim()?.takeLast(4),
                         llmApiKeyLast4ByProvider = userPreferences.getLlmApiKeyLast4ByProvider(),
                         customLlmBaseUrlByProvider = userPreferences.getCustomLlmBaseUrlByProvider(),
                         customLlmAdvancedPayloadByProvider = userPreferences.getCustomLlmAdvancedPayloadByProvider(),
-                        aiSearchLlmProviderId = aiSearchHandler.getAiSearchProviderId(),
-                        personalContext = aiSearchHandler.getPersonalContext(),
-                        activeLlmModel = aiSearchHandler.getSelectedModelId(),
-                        activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled(),
-                        activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled(),
+                        quickAnswerLlmProviderId = quickAnswerHandler.getQuickAnswerProviderId(),
+                        personalContext = quickAnswerHandler.getPersonalContext(),
+                        activeLlmModel = quickAnswerHandler.getSelectedModelId(),
+                        activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled(),
+                        activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled(),
                         activeLlmAvailableModels = availableModels,
                         availableLlmModelsByProvider =
-                            modelMap + (aiSearchHandler.getAiSearchProviderId() to availableModels),
+                            modelMap + (quickAnswerHandler.getQuickAnswerProviderId() to availableModels),
                     )
                 }
             } finally {
@@ -400,9 +416,9 @@ internal fun SearchPreferencesDelegate.addCustomLlmProvider(
             updateFeatureState { it.copy(isSavingLlmApiKey = true) }
             try {
                 val provider = userPreferences.addCustomLlmProvider(baseUrl, apiKey) ?: return@launch
-                val providerId = AiSearchLlmProviderId.custom(provider.id)
-                aiSearchHandler.setLlmApiKey(providerId, provider.apiKey)
-                aiSearchHandler.activateIfPreferred(providerId)
+                val providerId = QuickAnswerLlmProviderId.custom(provider.id)
+                quickAnswerHandler.setLlmApiKey(providerId, provider.apiKey)
+                quickAnswerHandler.activateIfPreferred(providerId)
 
                 requestLocalNetworkAccess(providerId)
                 val modelsResult = fetchAvailableModels(providerId, provider.apiKey)
@@ -414,28 +430,31 @@ internal fun SearchPreferencesDelegate.addCustomLlmProvider(
                 userPreferences.setLlmModel(providerId, defaultModelId)
                 userPreferences.setLlmGroundingEnabled(providerId, true)
                 userPreferences.setLlmThinkingEnabled(providerId, false)
-                if (providerId == aiSearchHandler.getAiSearchProviderId()) {
-                    aiSearchHandler.setSelectedModelId(defaultModelId)
-                    aiSearchHandler.setGroundingEnabled(true)
-                    aiSearchHandler.setThinkingEnabled(false)
-                    aiSearchHandler.updateAvailableModels(models)
+                if (providerId == quickAnswerHandler.getQuickAnswerProviderId()) {
+                    quickAnswerHandler.setSelectedModelId(defaultModelId)
+                    quickAnswerHandler.setGroundingEnabled(true)
+                    quickAnswerHandler.setThinkingEnabled(false)
+                    quickAnswerHandler.updateAvailableModels(models)
                 }
                 val hasAnyKey = userPreferences.hasAnyLlmApiKey()
-                searchEngineManager.updateSearchTargetsForLlmAvailability(hasAnyKey)
+                searchEngineManager.updateSearchTargetsForQuickAnswerAvailability(
+                    quickAnswerHandler.getQuickAnswerSource().isAvailable(hasAnyKey),
+                )
 
                 updateFeatureState {
                     it.copy(
                         hasApiKey = hasAnyKey,
-                        activeLlmApiKeyLast4 = aiSearchHandler.getLlmApiKey()?.trim()?.takeLast(4),
+                        quickAnswerSource = quickAnswerHandler.getQuickAnswerSource(),
+                        activeLlmApiKeyLast4 = quickAnswerHandler.getLlmApiKey()?.trim()?.takeLast(4),
                         llmApiKeyLast4ByProvider = userPreferences.getLlmApiKeyLast4ByProvider(),
                         customLlmBaseUrlByProvider = userPreferences.getCustomLlmBaseUrlByProvider(),
                         customLlmAdvancedPayloadByProvider = userPreferences.getCustomLlmAdvancedPayloadByProvider(),
-                        aiSearchLlmProviderId = aiSearchHandler.getAiSearchProviderId(),
-                        personalContext = aiSearchHandler.getPersonalContext(),
-                        activeLlmModel = aiSearchHandler.getSelectedModelId(),
-                        activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled(),
-                        activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled(),
-                        activeLlmAvailableModels = aiSearchHandler.getAvailableModels(),
+                        quickAnswerLlmProviderId = quickAnswerHandler.getQuickAnswerProviderId(),
+                        personalContext = quickAnswerHandler.getPersonalContext(),
+                        activeLlmModel = quickAnswerHandler.getSelectedModelId(),
+                        activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled(),
+                        activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled(),
+                        activeLlmAvailableModels = quickAnswerHandler.getAvailableModels(),
                         availableLlmModelsByProvider =
                             it.availableLlmModelsByProvider + (providerId to models),
                     )
@@ -448,14 +467,14 @@ internal fun SearchPreferencesDelegate.addCustomLlmProvider(
 
 internal fun SearchPreferencesDelegate.setPersonalContext(context: String?) {
         scope.launch(Dispatchers.IO) {
-            aiSearchHandler.setPersonalContext(context)
+            quickAnswerHandler.setPersonalContext(context)
             updateFeatureState { it.copy(personalContext = context?.trim().orEmpty()) }
         }
     }
 
 internal fun SearchPreferencesDelegate.setActiveLlmModel(modelId: String?) {
         scope.launch(Dispatchers.IO) {
-            aiSearchHandler.setSelectedModelId(modelId)
+            quickAnswerHandler.setSelectedModelId(modelId)
             val normalized = modelId?.trim().takeUnless { it.isNullOrBlank() }
             updateFeatureState {
                 it.copy(

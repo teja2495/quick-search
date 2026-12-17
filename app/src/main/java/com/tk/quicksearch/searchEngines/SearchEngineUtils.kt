@@ -46,7 +46,7 @@ fun buildSearchUrl(
     amazonDomain: String? = null,
 ): String {
     if (searchEngine == SearchEngine.DIRECT_SEARCH) {
-        throw IllegalArgumentException("AI Search does not use a browser URL")
+        throw IllegalArgumentException("Quick Answer does not use a browser URL")
     }
 
     val amazonUrlTemplate =

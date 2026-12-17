@@ -21,7 +21,7 @@ import com.tk.quicksearch.searchEngines.engineCards.NoResultsSearchEngineCards
 import com.tk.quicksearch.search.webSuggestions.WebSuggestionsSection
 import com.tk.quicksearch.tools.aiTools.CurrencyConverterResult
 import com.tk.quicksearch.tools.aiTools.DictionaryResult
-import com.tk.quicksearch.tools.aiSearch.AiSearchResult
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerResult
 import com.tk.quicksearch.tools.aiTools.WorldClockResult
 import com.tk.quicksearch.tools.aiTools.WeatherResult
 import com.tk.quicksearch.search.searchScreen.components.InfoBanner
@@ -61,9 +61,9 @@ internal fun NonSectionLayoutItem(
     toolResults: ToolResultVisibility,
     onGeminiModelInfoClick: () -> Unit,
     onOtherSearchItemAction: OtherSearchItemActionHandler,
-    showAiSearch: Boolean,
-    aiSearchState: AiSearchState?,
-    onOpenAiSearchConfigure: () -> Unit,
+    showQuickAnswer: Boolean,
+    quickAnswerState: QuickAnswerState?,
+    onOpenQuickAnswerConfigure: () -> Unit,
     onPhoneNumberClick: (String) -> Unit,
     onEmailClick: (String) -> Unit,
     hideResults: Boolean,
@@ -239,14 +239,14 @@ internal fun NonSectionLayoutItem(
                 }
             }
 
-            ItemPriorityConfig.ItemType.AI_SEARCH_RESULT -> {
-                if (showAiSearch && aiSearchState != null) {
-                    AiSearchResult(
-                        aiSearchState = aiSearchState,
-                        aiSearchLlmProviderId = state.aiSearchLlmProviderId,
+            ItemPriorityConfig.ItemType.QUICK_ANSWER_RESULT -> {
+                if (showQuickAnswer && quickAnswerState != null) {
+                    QuickAnswerResult(
+                        quickAnswerState = quickAnswerState,
+                        quickAnswerLlmProviderId = state.quickAnswerLlmProviderId,
                         showWallpaperBackground = effectiveShowWallpaperBackground,
                         onGeminiModelInfoClick = onGeminiModelInfoClick,
-                        onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+                        onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
                         onPhoneNumberClick = onPhoneNumberClick,
                         onEmailClick = onEmailClick,
                     )

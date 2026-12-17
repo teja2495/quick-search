@@ -48,8 +48,8 @@ import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.settings.shared.ModelFeatureSettingsCard
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -59,18 +59,18 @@ import org.json.JSONObject
 @Composable
 fun AiProviderSettingsSection(
         personalContext: String,
-        aiSearchLlmProviderId: AiSearchLlmProviderId,
+        quickAnswerLlmProviderId: QuickAnswerLlmProviderId,
         activeLlmModel: String,
         activeLlmGroundingEnabled: Boolean,
         activeLlmThinkingEnabled: Boolean,
         activeLlmAvailableModels: List<LlmTextModel>,
-        availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>>,
-        apiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String>,
-        customAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>>,
+        availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>>,
+        apiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String>,
+        customAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>>,
         onSetPersonalContext: (String?) -> Unit,
         onSetActiveLlmModel: (String?) -> Unit,
-        onSetLlmModel: (AiSearchLlmProviderId, String?) -> Unit,
-        onSetCustomAdvancedPayload: (AiSearchLlmProviderId, String?, Boolean) -> Unit,
+        onSetLlmModel: (QuickAnswerLlmProviderId, String?) -> Unit,
+        onSetCustomAdvancedPayload: (QuickAnswerLlmProviderId, String?, Boolean) -> Unit,
         onSetActiveLlmGroundingEnabled: (Boolean) -> Unit,
         onSetActiveLlmThinkingEnabled: (Boolean) -> Unit,
         onRefreshAvailableLlmModels: () -> Unit,
@@ -99,14 +99,14 @@ fun AiProviderSettingsSection(
                 ModelFeatureSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         selectedModelId = selectedModelInput,
-                        selectedProviderId = aiSearchLlmProviderId,
+                        selectedProviderId = quickAnswerLlmProviderId,
                         availableModels = activeLlmAvailableModels,
                         availableModelsByProvider = availableLlmModelsByProvider,
                         configuredProviderIds = apiKeyLast4ByProvider.keys,
                         thinkingLabel =
-                                stringResource(R.string.settings_direct_search_thinking_label),
+                                stringResource(R.string.settings_quick_answer_thinking_label),
                         webSearchLabel =
-                                stringResource(R.string.settings_direct_search_grounding_label),
+                                stringResource(R.string.settings_quick_answer_grounding_label),
                         thinkingEnabled = thinkingEnabledInput,
                         groundingEnabled = groundingEnabledInput,
                         onModelSelected = { modelId ->
@@ -135,7 +135,7 @@ fun AiProviderSettingsSection(
                                                 Modifier.clickable(role = Role.Button) {
                                                         AppMessages.show(context, context.getString(
                                                                                 R.string
-                                                                                        .settings_direct_search_personal_context_unsupported
+                                                                                        .settings_quick_answer_personal_context_unsupported
                                                                         ))
                                                 }
                                         } else {
@@ -156,14 +156,14 @@ fun AiProviderSettingsSection(
                         )
                 }
 
-                if (aiSearchLlmProviderId.isCustom) {
-                        val savedPayload = customAdvancedPayloadByProvider[aiSearchLlmProviderId]
+                if (quickAnswerLlmProviderId.isCustom) {
+                        val savedPayload = customAdvancedPayloadByProvider[quickAnswerLlmProviderId]
                         AdvancedPayloadSettingsSection(
                                 payload = savedPayload?.second.orEmpty(),
                                 enabled = savedPayload?.first == true,
                                 onSave = { payload, enabled ->
                                         onSetCustomAdvancedPayload(
-                                                aiSearchLlmProviderId,
+                                                quickAnswerLlmProviderId,
                                                 payload,
                                                 enabled,
                                         )
@@ -326,7 +326,7 @@ private fun PersonalContextCard(
                         verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
                 ) {
                         Text(
-                                text = stringResource(R.string.settings_direct_search_personal_context),
+                                text = stringResource(R.string.settings_quick_answer_personal_context),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = textAlpha),
                         )
@@ -360,7 +360,7 @@ private fun PersonalContextCard(
                                                 Text(
                                                         text =
                                                                 stringResource(
-                                                                        R.string.settings_direct_search_personal_context_hint
+                                                                        R.string.settings_quick_answer_personal_context_hint
                                                                 ),
                                                         style = MaterialTheme.typography.bodyLarge,
                                                         // Dimmed to match the quick note's hint.

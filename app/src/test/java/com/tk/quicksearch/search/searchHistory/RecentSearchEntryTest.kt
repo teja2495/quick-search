@@ -1,6 +1,6 @@
 package com.tk.quicksearch.search.searchHistory
 
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -30,7 +30,7 @@ class RecentSearchEntryTest {
                 query = "weather tokyo",
                 aiAnswer = "Sunny, 24°C",
                 aiUsedModelId = "gemini-flash",
-                aiLlmProviderId = AiSearchLlmProviderId.GEMINI,
+                aiLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
             )
 
         assertEquals(entry, RecentSearchEntry.fromRaw(entry.toJsonString()))

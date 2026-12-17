@@ -37,9 +37,9 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.settings.aiSettings.AdvancedPayloadSettingsSection
 import com.tk.quicksearch.shared.ui.components.CardTextField
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 import com.tk.quicksearch.shared.ui.components.AppButton
 
 @Composable
@@ -49,16 +49,16 @@ fun CustomToolEditorScreen(
     existingLocation: String = "",
     existingTemperatureUnit: WeatherTemperatureUnit = WeatherTemperatureUnit.CELSIUS,
     existingWindSpeedUnit: WeatherWindSpeedUnit = WeatherWindSpeedUnit.KILOMETERS_PER_HOUR,
-    selectedProviderId: AiSearchLlmProviderId,
+    selectedProviderId: QuickAnswerLlmProviderId,
     defaultModelId: String,
     defaultThinkingEnabled: Boolean,
-    thinkingEnabledByProvider: Map<AiSearchLlmProviderId, Boolean>,
+    thinkingEnabledByProvider: Map<QuickAnswerLlmProviderId, Boolean>,
     availableModels: List<LlmTextModel>,
-    availableModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>>,
-    configuredProviderIds: Set<AiSearchLlmProviderId>,
+    availableModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>>,
+    configuredProviderIds: Set<QuickAnswerLlmProviderId>,
     onRefreshAvailableLlmModels: () -> Unit,
-    onProviderModelSelected: (AiSearchLlmProviderId, String) -> Unit,
-    onSave: (name: String, prompt: String, location: String, providerId: AiSearchLlmProviderId, modelId: String, groundingEnabled: Boolean, aliasCode: String, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean, temperatureUnit: WeatherTemperatureUnit, windSpeedUnit: WeatherWindSpeedUnit) -> Unit,
+    onProviderModelSelected: (QuickAnswerLlmProviderId, String) -> Unit,
+    onSave: (name: String, prompt: String, location: String, providerId: QuickAnswerLlmProviderId, modelId: String, groundingEnabled: Boolean, aliasCode: String, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean, temperatureUnit: WeatherTemperatureUnit, windSpeedUnit: WeatherWindSpeedUnit) -> Unit,
     showNameInput: Boolean = true,
     showPromptInput: Boolean = true,
     showAliasInput: Boolean = true,
@@ -206,8 +206,8 @@ fun CustomToolEditorScreen(
                 availableModels = selectedProviderModels,
                 availableModelsByProvider = availableModelsByProvider,
                 configuredProviderIds = configuredProviderIds,
-                thinkingLabel = stringResource(R.string.settings_direct_search_thinking_label),
-                webSearchLabel = stringResource(R.string.settings_direct_search_grounding_label),
+                thinkingLabel = stringResource(R.string.settings_quick_answer_thinking_label),
+                webSearchLabel = stringResource(R.string.settings_quick_answer_grounding_label),
                 thinkingEnabled = thinkingEnabled,
                 groundingEnabled = if (webSearchAlwaysEnabled) true else groundingEnabled,
                 onModelSelected = { selectedModelId = it },

@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import com.tk.quicksearch.search.utils.lowercaseRange
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import java.util.Arrays
 import java.util.Locale
 

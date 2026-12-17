@@ -25,7 +25,7 @@ internal fun readStartupSettingsTarget(value: String, rowId: String): AppSetting
         AppSettingsRouteAction.entries.firstOrNull { it.name == value }?.let { return it }
     }
     val pageName = when (value) {
-        "AI_SEARCH_CONFIGURE", "GEMINI_API" -> "GEMINI_API_CONFIG"
+        "QUICK_ANSWER_CONFIGURE", "GEMINI_API" -> "GEMINI_API_CONFIG"
         "NOTES_LIST" -> "NOTES"
         "REMINDERS_LIST" -> "REMINDERS"
         "BOOKMARKS_LIST" -> "BOOKMARKS"

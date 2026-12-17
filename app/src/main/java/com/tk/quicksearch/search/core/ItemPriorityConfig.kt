@@ -9,7 +9,7 @@ package com.tk.quicksearch.search.core
  *
  * ### Item Types Covered
  * - **Sections**: Apps, App Shortcuts, Files, Contacts, Settings
- * - **Special Cards**: Calculator Result, Currency Converter Result, AI Search Result
+ * - **Special Cards**: Calculator Result, Currency Converter Result, Quick Answer Result
  * - **Suggestions**: Web Suggestions, Recent Queries
  * - **Search Engines**: Inline/Compact search engine cards
  *
@@ -40,7 +40,7 @@ object ItemPriorityConfig {
         DICTIONARY_RESULT,
         WEATHER_RESULT,
         OTHER_RESULTS,
-        AI_SEARCH_RESULT,
+        QUICK_ANSWER_RESULT,
 
         // Section groups (contain multiple search results)
         APPS_SECTION,
@@ -74,7 +74,7 @@ object ItemPriorityConfig {
      * 1. Error banner (if present)
      * 2. Calculator result (if query matches calculation)
      * 3. Currency converter result (if query matches conversion)
-     * 4. AI search result (if available)
+     * 4. Quick Answer result (if available)
      * 5. Search result sections (in priority order)
      * 6. Web suggestions (if no results)
      * 7. Inline search engines (if enabled)
@@ -94,7 +94,7 @@ object ItemPriorityConfig {
             add(ItemType.DICTIONARY_RESULT)
             add(ItemType.WEATHER_RESULT)
             add(ItemType.OTHER_RESULTS)
-            add(ItemType.AI_SEARCH_RESULT)
+            add(ItemType.QUICK_ANSWER_RESULT)
             addAll(sectionItemTypes)
             add(ItemType.WEB_SUGGESTIONS)
             add(ItemType.SEARCH_ENGINES_INLINE)

@@ -87,7 +87,7 @@ internal fun appSettingInlineControls(
         onCustomAccentColorChange = viewModel::setCustomAccentColorArgb,
         aiModel =
             AiModelInlineState(
-                providerId = uiState.aiSearchLlmProviderId,
+                providerId = uiState.quickAnswerLlmProviderId,
                 selectedModelId = uiState.activeLlmModel,
                 availableModels = uiState.activeLlmAvailableModels,
                 modelsByProvider = uiState.availableLlmModelsByProvider,

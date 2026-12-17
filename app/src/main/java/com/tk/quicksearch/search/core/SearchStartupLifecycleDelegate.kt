@@ -187,7 +187,7 @@ internal class SearchStartupLifecycleDelegate(
     internal val aliasHandler get() = handlersProvider().aliasHandler
     internal val appSearchManager get() = handlersProvider().appSearchManager
     internal val appShortcutSearchHandler get() = handlersProvider().appShortcutSearchHandler
-    internal val aiSearchHandler get() = handlersProvider().aiSearchHandler
+    internal val quickAnswerHandler get() = handlersProvider().quickAnswerHandler
     internal val iconPackHandler get() = handlersProvider().iconPackHandler
     internal val messagingHandler get() = handlersProvider().messagingHandler
     internal val releaseNotesHandler get() = handlersProvider().releaseNotesHandler
@@ -482,11 +482,11 @@ internal class SearchStartupLifecycleDelegate(
 
             val hasApiKey = prefetch.hasApiKey.await()
             prefetch.searchEnginesReady.await()
-            aiSearchHandler.initializeForStartup(hasApiKey)
+            quickAnswerHandler.initializeForStartup(hasApiKey)
             val shortcutsState = aliasHandler.getInitialState()
             val customTools = normalizeCustomToolModels(userPreferences.getCustomTools())
-            val activeProviderId = aiSearchHandler.getAiSearchProviderId()
-            val availableAiModels = aiSearchHandler.getAvailableModels()
+            val activeProviderId = quickAnswerHandler.getQuickAnswerProviderId()
+            val availableAiModels = quickAnswerHandler.getAvailableModels()
 
             updateFeatureState { state ->
                 state.copy(
@@ -512,16 +512,17 @@ internal class SearchStartupLifecycleDelegate(
                     disabledCustomToolIds = userPreferences.getDisabledCustomTools(),
                     taskerIntentTools = userPreferences.getTaskerIntentTools(),
                     hasApiKey = hasApiKey,
-                    activeLlmApiKeyLast4 = aiSearchHandler.getLlmApiKey()?.takeLast(4),
+                    quickAnswerSource = quickAnswerHandler.getQuickAnswerSource(),
+                    activeLlmApiKeyLast4 = quickAnswerHandler.getLlmApiKey()?.takeLast(4),
                     llmApiKeyLast4ByProvider = userPreferences.getLlmApiKeyLast4ByProvider(),
                     customLlmBaseUrlByProvider = userPreferences.getCustomLlmBaseUrlByProvider(),
                     customLlmAdvancedPayloadByProvider =
                         userPreferences.getCustomLlmAdvancedPayloadByProvider(),
-                    aiSearchLlmProviderId = activeProviderId,
-                    personalContext = aiSearchHandler.getPersonalContext(),
-                    activeLlmModel = aiSearchHandler.getSelectedModelId(),
-                    activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled(),
-                    activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled(),
+                    quickAnswerLlmProviderId = activeProviderId,
+                    personalContext = quickAnswerHandler.getPersonalContext(),
+                    activeLlmModel = quickAnswerHandler.getSelectedModelId(),
+                    activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled(),
+                    activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled(),
                     activeLlmAvailableModels = availableAiModels,
                     availableLlmModelsByProvider = emptyMap(),
                 )
@@ -567,17 +568,17 @@ internal class SearchStartupLifecycleDelegate(
                 updateConfigState { it.copy(showSearchBarWelcomeAnimation = true) }
             }
 
-            if (!aiSearchHandler.getLlmApiKey().isNullOrBlank()) {
+            if (!quickAnswerHandler.getLlmApiKey().isNullOrBlank()) {
                 launch(Dispatchers.IO) {
-                    delay(DEFERRED_AI_SEARCH_MODELS_DELAY_MS)
+                    delay(DEFERRED_QUICK_ANSWER_MODELS_DELAY_MS)
                     while (isQueryActive()) delay(OPTIONAL_STARTUP_QUERY_RECHECK_MS)
-                    val models = aiSearchHandler.refreshAvailableModels()
+                    val models = quickAnswerHandler.refreshAvailableModels()
                     updateFeatureState { state ->
                         state.copy(
                             activeLlmAvailableModels = models,
                             availableLlmModelsByProvider =
                                 state.availableLlmModelsByProvider +
-                                    (aiSearchHandler.getAiSearchProviderId() to models),
+                                    (quickAnswerHandler.getQuickAnswerProviderId() to models),
                         )
                     }
                 }
@@ -591,20 +592,20 @@ internal class SearchStartupLifecycleDelegate(
                 }
                 applyLauncherIconSelection()
                 val hasApiKey = userPreferences.refreshConfiguredAiProviderHint()
-                val activeProviderId = aiSearchHandler.getAiSearchProviderId()
-                val activeLlmAvailableModels = aiSearchHandler.getAvailableModels()
+                val activeProviderId = quickAnswerHandler.getQuickAnswerProviderId()
+                val activeLlmAvailableModels = quickAnswerHandler.getAvailableModels()
                 updateFeatureState { state ->
                     state.copy(
                         hasApiKey = hasApiKey,
-                        activeLlmApiKeyLast4 = aiSearchHandler.getLlmApiKey()?.takeLast(4),
+                        activeLlmApiKeyLast4 = quickAnswerHandler.getLlmApiKey()?.takeLast(4),
                         llmApiKeyLast4ByProvider = userPreferences.getLlmApiKeyLast4ByProvider(),
                         customLlmBaseUrlByProvider = userPreferences.getCustomLlmBaseUrlByProvider(),
                         customLlmAdvancedPayloadByProvider = userPreferences.getCustomLlmAdvancedPayloadByProvider(),
-                        aiSearchLlmProviderId = activeProviderId,
-                        personalContext = aiSearchHandler.getPersonalContext(),
-                        activeLlmModel = aiSearchHandler.getSelectedModelId(),
-                        activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled(),
-                        activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled(),
+                        quickAnswerLlmProviderId = activeProviderId,
+                        personalContext = quickAnswerHandler.getPersonalContext(),
+                        activeLlmModel = quickAnswerHandler.getSelectedModelId(),
+                        activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled(),
+                        activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled(),
                         activeLlmAvailableModels = activeLlmAvailableModels,
                         // Keep catalogs already loaded by settings; clearing them here leaves an
                         // open model picker stuck on "Loading Models..." until the refresh throttle expires.

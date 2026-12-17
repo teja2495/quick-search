@@ -15,7 +15,7 @@ internal data class SettingsRouteHandlers(
     val onRemoveCustomImage: () -> Unit,
     val onToggleDirectDial: (Boolean) -> Unit,
     val onToggleSection: (SearchSection, Boolean) -> Unit,
-    val onOpenAiSearchConfigure: () -> Unit,
+    val onOpenQuickAnswerConfigure: () -> Unit,
     val onOpenAddAppShortcutDialog: () -> Unit,
     val onAddAppShortcutFromSource: (AppShortcutSource) -> Unit,
     val onAddAppDeepLinkShortcut: (String, String, String, String?) -> Unit,
@@ -98,6 +98,7 @@ internal fun buildSettingsScreenCallbacks(
         onToggleAliasSuffixEnabled = viewModel::setAliasSuffixEnabled,
         onToggleAliasTriggerAfterSpaceEnabled = viewModel::setAliasTriggerAfterSpaceEnabled,
         onSetAmazonDomain = viewModel::setAmazonDomain,
+        onSetQuickAnswerSource = viewModel::setQuickAnswerSource,
         onSetCurrencyConverterAlias = { code ->
             viewModel.setAlias(AliasHandler.CURRENCY_CONVERTER_ALIAS_FEATURE_ID, code)
         },
@@ -145,7 +146,7 @@ internal fun buildSettingsScreenCallbacks(
         onSetActiveLlmGroundingEnabled = viewModel::setActiveLlmGroundingEnabled,
         onSetActiveLlmThinkingEnabled = viewModel::setActiveLlmThinkingEnabled,
         onRefreshAvailableLlmModels = viewModel::refreshAvailableLlmModels,
-        onOpenAiSearchConfigure = handlers.onOpenAiSearchConfigure,
+        onOpenQuickAnswerConfigure = handlers.onOpenQuickAnswerConfigure,
         onToggleAppShortcutEnabled = viewModel::setAppShortcutEnabled,
         onToggleAllAppShortcutsEnabled = viewModel::setAllAppShortcutsEnabled,
         onLaunchAppShortcut = viewModel::launchAppShortcut,

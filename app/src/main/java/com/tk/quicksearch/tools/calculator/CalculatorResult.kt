@@ -34,7 +34,7 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.width
-import com.tk.quicksearch.tools.aiSearch.CalculatorAttributionRow
+import com.tk.quicksearch.tools.quickAnswer.CalculatorAttributionRow
 import com.tk.quicksearch.search.searchScreen.shared.InformationCard
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardCopyAction
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardFooter

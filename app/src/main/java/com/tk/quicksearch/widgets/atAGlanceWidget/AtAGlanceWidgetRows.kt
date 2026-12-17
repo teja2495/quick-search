@@ -703,7 +703,7 @@ internal class AtAGlanceWidgetRowLoader(
                     title = item.title,
                     subtitle =
                         if (isError) {
-                            string(R.string.direct_search_error_generic)
+                            string(R.string.quick_answer_error_generic)
                         } else {
                             item.answer.trimEnd()
                         },

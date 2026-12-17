@@ -629,7 +629,7 @@ private fun NavigationContent(
                                 onCustomizeSearchEnginesClick = {
                                     navigateToSettings(SettingsDetailType.SEARCH_ENGINES)
                                 },
-                                onOpenAiSearchConfigure = {
+                                onOpenQuickAnswerConfigure = {
                                     navigateToSettings(
                                         if (viewModel.uiState.value.hasApiKey) {
                                             SettingsDetailType.GEMINI_API_CONFIG

@@ -34,9 +34,9 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.readText
-import com.tk.quicksearch.tools.aiSearch.AiProviderBadge
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.aiProviderDisplayName
+import com.tk.quicksearch.tools.quickAnswer.AiProviderBadge
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
 import kotlinx.coroutines.launch
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppTextButton
@@ -47,11 +47,11 @@ import com.tk.quicksearch.shared.ui.components.AppTextButton
  */
 @Composable
 internal fun ProviderApiKeyTile(
-    providerId: AiSearchLlmProviderId,
+    providerId: QuickAnswerLlmProviderId,
     apiKeyLast4: String?,
     configuredBaseUrl: String?,
     isSavingApiKey: Boolean,
-    onSetApiKey: (AiSearchLlmProviderId, String?) -> Unit,
+    onSetApiKey: (QuickAnswerLlmProviderId, String?) -> Unit,
     index: Int,
     count: Int,
 ) {

@@ -32,7 +32,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.rememberSearchSurfaceColors
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
-import com.tk.quicksearch.searchEngines.shared.LocalAiSearchMultiModelLauncher
+import com.tk.quicksearch.searchEngines.shared.LocalQuickAnswerMultiModelLauncher
 import com.tk.quicksearch.searchEngines.shared.LocalSearchTargetAlternateOpen
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -67,7 +67,8 @@ import com.tk.quicksearch.tools.aiTools.CurrencyConversionIntentParser
 import com.tk.quicksearch.tools.aiTools.WorldClockIntentParser
 import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.search.apps.LocalAllAppsDrawerController
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockAuthenticator
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockCredentialAuthenticator
@@ -89,7 +90,7 @@ fun SearchRoute(
     onSettingsClick: () -> Unit = {},
     onSearchEngineLongPress: () -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
-    onOpenAiSearchConfigure: () -> Unit = {},
+    onOpenQuickAnswerConfigure: () -> Unit = {},
     onOpenToolsSettings: () -> Unit = {},
     onOpenCustomToolSettings: (String) -> Unit = {},
     onOpenReleaseNotesPage: (SettingsDetailType) -> Unit = {},
@@ -388,7 +389,11 @@ fun SearchRoute(
             LocalShowUndoSnackbar provides undoActions.showUndoSnackbarWithIcon,
             LocalUndoSnackbarAnchor provides undoActions.snackbarAnchor,
             LocalOpenPopupTracker provides openPopupTracker,
-            LocalAiSearchMultiModelLauncher provides multiModelPicker.open.takeIf { uiState.query.isNotBlank() },
+            // Wikipedia answers have no models to pick, so long press falls back to Search Engines settings.
+            LocalQuickAnswerMultiModelLauncher provides
+                multiModelPicker.open.takeIf {
+                    uiState.query.isNotBlank() && uiState.quickAnswerSource == QuickAnswerSource.AI_PROVIDER
+                },
             LocalSearchTargetAlternateOpen provides openSearchTargetAlternate,
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
@@ -583,7 +588,7 @@ fun SearchRoute(
                 }
             },
             onSearchEngineLongPress = onSearchEngineLongPress,
-            onAiSearchEmailClick = { email: String ->
+            onQuickAnswerEmailClick = { email: String ->
                 viewModel.openEmail(email)
             },
             onSetPersonalContext = viewModel::setPersonalContext,
@@ -657,7 +662,7 @@ fun SearchRoute(
             onRecentQueryClick = viewModel::onRecentQueryTap,
             onContactActionHintDismissed = viewModel::onContactActionHintDismissed,
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
-            onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+            onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             onAiFollowUpSubmit = viewModel::submitAiFollowUp,
             searchHistoryActions = SearchHistoryActions(viewModel::deleteRecentItem, viewModel::clearRecentItems, viewModel::setSearchHistorySelectedTab),
             onCurrencyConversionClick = viewModel::executeCurrencyConversion,

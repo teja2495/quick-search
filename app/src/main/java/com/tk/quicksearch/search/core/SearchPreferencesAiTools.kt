@@ -2,12 +2,12 @@ package com.tk.quicksearch.search.core
 
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.R
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.CustomOpenAiCompatibleLlmProvider
-import com.tk.quicksearch.tools.aiSearch.LlmModelCatalogCache
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.resolveModelSelectionOrDefault
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.CustomOpenAiCompatibleLlmProvider
+import com.tk.quicksearch.tools.quickAnswer.LlmModelCatalogCache
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.resolveModelSelectionOrDefault
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -16,31 +16,31 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 internal fun SearchPreferencesDelegate.setLlmModel(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String?,
     ) {
         scope.launch(Dispatchers.IO) {
-            aiSearchHandler.setSelectedModelId(providerId, modelId)
+            quickAnswerHandler.setSelectedModelId(providerId, modelId)
             var models: List<LlmTextModel> = emptyList()
             updateFeatureState {
                 models = it.availableLlmModelsByProvider[providerId].orEmpty()
                 it.copy(
-                    aiSearchLlmProviderId = aiSearchHandler.getAiSearchProviderId(),
-                    personalContext = aiSearchHandler.getPersonalContext(),
-                    activeLlmModel = aiSearchHandler.getSelectedModelId(),
-                    activeLlmGroundingEnabled = aiSearchHandler.isGroundingEnabled(),
-                    activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled(),
+                    quickAnswerLlmProviderId = quickAnswerHandler.getQuickAnswerProviderId(),
+                    personalContext = quickAnswerHandler.getPersonalContext(),
+                    activeLlmModel = quickAnswerHandler.getSelectedModelId(),
+                    activeLlmGroundingEnabled = quickAnswerHandler.isGroundingEnabled(),
+                    activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled(),
                     activeLlmAvailableModels = models,
                     availableLlmModelsByProvider =
                         it.availableLlmModelsByProvider + (providerId to models),
                 )
             }
-            aiSearchHandler.updateAvailableModels(models)
+            quickAnswerHandler.updateAvailableModels(models)
         }
     }
 
 internal fun SearchPreferencesDelegate.setCustomLlmAdvancedPayload(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         payload: String?,
         enabled: Boolean,
     ) {
@@ -58,7 +58,7 @@ internal fun SearchPreferencesDelegate.setCustomLlmAdvancedPayload(
 
 internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
         toolId: AiBackedToolConfigId,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean,
         thinkingEnabled: Boolean,
@@ -122,16 +122,16 @@ internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
 
 internal fun SearchPreferencesDelegate.setActiveLlmGroundingEnabled(enabled: Boolean) {
         scope.launch(Dispatchers.IO) {
-            aiSearchHandler.setGroundingEnabled(enabled)
+            quickAnswerHandler.setGroundingEnabled(enabled)
             updateFeatureState { it.copy(activeLlmGroundingEnabled = enabled) }
         }
     }
 
 internal fun SearchPreferencesDelegate.setActiveLlmThinkingEnabled(enabled: Boolean) {
         scope.launch(Dispatchers.IO) {
-            aiSearchHandler.setThinkingEnabled(enabled)
+            quickAnswerHandler.setThinkingEnabled(enabled)
             updateFeatureState {
-                it.copy(activeLlmThinkingEnabled = aiSearchHandler.isThinkingEnabled())
+                it.copy(activeLlmThinkingEnabled = quickAnswerHandler.isThinkingEnabled())
             }
         }
     }
@@ -144,7 +144,7 @@ internal fun SearchPreferencesDelegate.refreshAvailableLlmModels() {
             LlmModelCatalogCache.restore(applicationProvider())
             val cachedCatalogs = LlmModelCatalogCache.snapshot().filterKeys { it in configuredProviderIds }
             if (cachedCatalogs.isNotEmpty()) {
-                val activeProviderId = aiSearchHandler.getAiSearchProviderId()
+                val activeProviderId = quickAnswerHandler.getQuickAnswerProviderId()
                 updateFeatureState { state ->
                     state.copy(
                         activeLlmAvailableModels =
@@ -167,7 +167,7 @@ internal fun SearchPreferencesDelegate.refreshAvailableLlmModels() {
             }
             // Keep the cached catalogs visible while refetching; only providers with no cached
             // list show the loading state.
-            val activeProviderId = aiSearchHandler.getAiSearchProviderId()
+            val activeProviderId = quickAnswerHandler.getQuickAnswerProviderId()
             val results =
                 coroutineScope {
                     configuredProviderIds
@@ -189,7 +189,7 @@ internal fun SearchPreferencesDelegate.refreshAvailableLlmModels() {
                     if (resolvedModelId != selectedModelId) {
                         userPreferences.setLlmModel(providerId, resolvedModelId)
                         if (providerId == activeProviderId) {
-                            aiSearchHandler.setSelectedModelId(resolvedModelId)
+                            quickAnswerHandler.setSelectedModelId(resolvedModelId)
                         }
                     }
                     if (userPreferences.getCurrencyConverterProviderId() == providerId &&
@@ -233,13 +233,13 @@ internal fun SearchPreferencesDelegate.refreshAvailableLlmModels() {
                     }
                 activeModels = configuredProviderModels[activeProviderId].orEmpty()
                 it.copy(
-                    activeLlmModel = aiSearchHandler.getSelectedModelId(),
+                    activeLlmModel = quickAnswerHandler.getSelectedModelId(),
                     customTools = refreshedCustomTools,
                     activeLlmAvailableModels = activeModels,
                     availableLlmModelsByProvider = configuredProviderModels,
                 )
             }
-            aiSearchHandler.updateAvailableModels(activeModels)
+            quickAnswerHandler.updateAvailableModels(activeModels)
             if (results.values.all { it.isSuccess }) {
                 lastModelRefreshProviderIds = configuredProviderIds
                 lastModelRefreshAtMillis = now
@@ -256,18 +256,18 @@ internal suspend fun SearchPreferencesDelegate.showCustomProviderModelsError(err
     }
 
 /** Lets the user allow a custom provider on a local server before its models are loaded. */
-internal suspend fun SearchPreferencesDelegate.requestLocalNetworkAccess(providerId: AiSearchLlmProviderId) {
+internal suspend fun SearchPreferencesDelegate.requestLocalNetworkAccess(providerId: QuickAnswerLlmProviderId) {
         val app = applicationProvider()
-        (AiSearchLlmProviderRegistry.get(providerId, app) as? CustomOpenAiCompatibleLlmProvider)
+        (QuickAnswerLlmProviderRegistry.get(providerId, app) as? CustomOpenAiCompatibleLlmProvider)
             ?.requestLocalNetworkAccess(app)
     }
 
 internal suspend fun SearchPreferencesDelegate.fetchAvailableModels(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         apiKey: String,
         maxAgeMs: Long = 0L,
     ): Result<List<LlmTextModel>> {
-        val provider = AiSearchLlmProviderRegistry.get(providerId, applicationProvider())
+        val provider = QuickAnswerLlmProviderRegistry.get(providerId, applicationProvider())
         return LlmModelCatalogCache.fetchIfNeeded(applicationProvider(), providerId, maxAgeMs) {
             provider.fetchAvailableTextModels(apiKey.trim(), applicationProvider())
         }
@@ -287,7 +287,7 @@ internal fun SearchPreferencesDelegate.updateBooleanPreference(
 internal fun SearchPreferencesDelegate.addCustomTool(
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         aliasCode: String = "",
@@ -335,7 +335,7 @@ internal fun SearchPreferencesDelegate.updateCustomTool(
         id: String,
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         thinkingEnabled: Boolean = false,
@@ -404,7 +404,7 @@ internal fun SearchPreferencesDelegate.rerunSecondarySearchIfNeeded() {
     }
 
 internal fun SearchPreferencesDelegate.resolveCustomToolModelId(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
     ): String {
         val normalizedModelId = modelId.trim()

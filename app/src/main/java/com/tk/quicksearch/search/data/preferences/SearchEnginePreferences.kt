@@ -195,7 +195,7 @@ class SearchEnginePreferences(
                     val prompt = item.optString("prompt")
                     val modelId = item.optString("modelId")
                     val providerId =
-                        com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId.fromStorageValue(
+                        com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId.fromStorageValue(
                             item.optString("providerId").takeIf { it.isNotBlank() },
                         )
                     if (id.isBlank() || name.isBlank()) continue

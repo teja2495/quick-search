@@ -25,7 +25,7 @@ import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
+import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 import kotlinx.coroutines.launch
 
 /** Content of the nested settings pages that scroll in the shared settings column. */
@@ -147,7 +147,7 @@ internal fun ColumnScope.SettingsNestedDetailBody(
             if (state.hasApiKey) {
                 AiProviderSettingsSection(
                     personalContext = state.personalContext,
-                    aiSearchLlmProviderId = state.aiSearchLlmProviderId,
+                    quickAnswerLlmProviderId = state.quickAnswerLlmProviderId,
                     activeLlmModel = state.activeLlmModel,
                     activeLlmGroundingEnabled = state.activeLlmGroundingEnabled,
                     activeLlmThinkingEnabled = state.activeLlmThinkingEnabled,
@@ -166,7 +166,7 @@ internal fun ColumnScope.SettingsNestedDetailBody(
                     onRefreshAvailableLlmModels = callbacks.onRefreshAvailableLlmModels,
                     showThinkingCheckbox =
                         supportsThinkingControl(
-                            state.aiSearchLlmProviderId,
+                            state.quickAnswerLlmProviderId,
                             state.activeLlmModel,
                         ),
                     onRequestScrollToBottom = {

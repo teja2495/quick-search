@@ -1,0 +1,32 @@
+package com.tk.quicksearch.tools.quickAnswer
+
+import android.content.Context
+
+object GeminiQuickAnswerLlmProvider : QuickAnswerLlmProvider {
+    override val id: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI
+    override val fallbackTextModels: List<LlmTextModel> = GeminiModelCatalog.FALLBACK_TEXT_MODELS
+
+    override suspend fun fetchAvailableTextModels(
+        apiKey: String,
+        context: Context,
+    ): Result<List<LlmTextModel>> = GeminiClient.fetchAvailableTextModels(apiKey, context)
+
+    override suspend fun fetchAnswer(
+        apiKey: String,
+        context: Context,
+        request: LlmRequest,
+    ): Result<LlmResponse> {
+        val client = GeminiClient(apiKey = apiKey, context = context)
+        return client.fetchAnswer(
+            query = request.query,
+            personalContext = request.personalContext,
+            modelId = request.modelId,
+            useGroundingWithGoogleSearch = request.useGroundingWithGoogleSearch,
+            thinkingEnabled = request.thinkingEnabled,
+            useSystemInstruction = request.useSystemInstruction,
+            systemInstruction = request.systemInstruction,
+            history = request.history,
+            responseMimeType = request.responseMimeType,
+        )
+    }
+}

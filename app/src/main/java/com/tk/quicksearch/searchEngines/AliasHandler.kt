@@ -8,7 +8,7 @@ import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
@@ -22,7 +22,7 @@ class AliasHandler(
     private val userPreferences: UserAppPreferences,
     private val scope: CoroutineScope,
     private val uiStateUpdater: ((SearchUiState) -> SearchUiState) -> Unit,
-    private val aiSearchHandler: AiSearchHandler,
+    private val quickAnswerHandler: QuickAnswerHandler,
     private val searchTargetsProvider: () -> List<SearchTarget>,
     private val isTaskerInstalled: () -> Boolean,
 ) {
@@ -345,7 +345,7 @@ class AliasHandler(
         val targets = searchTargetsProvider()
         val codes = aliasCodes
         val enabled = aliasEnabled
-        val hasLlmApiKey = aiSearchHandler.hasLlmApiKeyCached()
+        val hasLlmApiKey = quickAnswerHandler.isQuickAnswerAvailableCached()
         val tasker = taskerInstalled
         cachedPrefixAliases?.let { cached ->
             if (cached.matches(targets, codes, enabled, hasLlmApiKey, tasker)) return cached.aliases

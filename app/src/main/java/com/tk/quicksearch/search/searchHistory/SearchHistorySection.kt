@@ -533,7 +533,7 @@ private fun ClearAllHistoryRow(onClick: () -> Unit) {
 @Composable
 internal fun RecentQueryRow(
     query: String,
-    showAiSearchIcon: Boolean,
+    showQuickAnswerIcon: Boolean,
     textColor: Color,
     iconColor: Color,
     onClick: () -> Unit,
@@ -564,10 +564,10 @@ internal fun RecentQueryRow(
                 ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showAiSearchIcon) {
+        if (showQuickAnswerIcon) {
             Icon(
                 imageVector = MaterialSymbols.AutoAwesome,
-                contentDescription = stringResource(R.string.settings_direct_search_setup_nav_title),
+                contentDescription = stringResource(R.string.settings_quick_answer_setup_nav_title),
                 tint = AppColors.Accent,
                 modifier =
                     Modifier

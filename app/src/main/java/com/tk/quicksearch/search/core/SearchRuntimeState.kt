@@ -68,5 +68,5 @@ internal data class SearchRuntimeState(
     var pendingNavigationClear: Boolean = false,
     var isStartupComplete: Boolean = false,
     var wallpaperAvailable: Boolean = false,
-    @Volatile var shouldRecordPendingAiSearchQueryInHistory: Boolean = true,
+    @Volatile var shouldRecordPendingQuickAnswerQueryInHistory: Boolean = true,
 )

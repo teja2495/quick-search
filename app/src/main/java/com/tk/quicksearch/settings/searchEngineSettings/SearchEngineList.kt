@@ -58,6 +58,7 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.util.performHapticFeedbackSafely
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import sh.calvin.reorderable.ReorderableColumn
 
 /**
@@ -77,6 +78,10 @@ fun SearchEngineListCard(
     shortcutEnabled: Map<String, Boolean>,
     amazonDomain: String? = null,
     onSetAmazonDomain: ((String?) -> Unit)? = null,
+    quickAnswerSource: QuickAnswerSource? = null,
+    onSetQuickAnswerSource: ((QuickAnswerSource) -> Unit)? = null,
+    onOpenAiProviderSettings: (() -> Unit)? = null,
+    aiProviderName: String? = null,
     showAddSearchEngineButton: Boolean = true,
     onAddCustomSearchEngine: ((String, String, String, String?) -> Unit)? = null,
     onUpdateCustomSearchEngine: ((String, String, String, String?, String?) -> Unit)? = null,
@@ -228,6 +233,10 @@ fun SearchEngineListCard(
                                         } else {
                                             null
                                         },
+                                    quickAnswerSource = quickAnswerSource,
+                                    onSetQuickAnswerSource = onSetQuickAnswerSource,
+                                    onOpenAiProviderSettings = onOpenAiProviderSettings,
+                                    aiProviderName = aiProviderName,
                                     onMoveToTop =
                                         if (index > 0) {
                                             {
@@ -367,6 +376,10 @@ private fun SearchEngineRowContent(
     switchEnabled: Boolean = true,
     amazonDomain: String? = null,
     onSetAmazonDomain: ((String?) -> Unit)? = null,
+    quickAnswerSource: QuickAnswerSource? = null,
+    onSetQuickAnswerSource: ((QuickAnswerSource) -> Unit)? = null,
+    onOpenAiProviderSettings: (() -> Unit)? = null,
+    aiProviderName: String? = null,
     onMoveToTop: (() -> Unit)? = null,
     onMoveToBottom: (() -> Unit)? = null,
     onCustomEngineClick: (() -> Unit)? = null,
@@ -386,155 +399,178 @@ private fun SearchEngineRowContent(
     val rowSpacing = DesignTokens.SpacingSmall
     // The drag handle and switch occupy their own columns, so their 48dp targets need
     // not set the gap between the engine name and its actions.
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .then(
-                    // Tap edits a custom engine; otherwise it opens the move menu. Long-press always
-                    // opens the move menu, so reordering works without the drag handle.
-                    if (rowClick != null) {
-                        Modifier.combinedClickable(
-                            role = Role.Button,
-                            onClick = rowClick,
-                            onLongClickLabel = stringResource(R.string.desc_show_options),
-                            onLongClick = if (onCustomEngineClick != null) openMoveMenu else null,
-                        )
-                    } else {
-                        Modifier
-                    },
-                )
-                .semantics {
-                    customActions =
-                        listOfNotNull(
-                            onMoveToTop?.let { move -> CustomAccessibilityAction(moveUpLabel) { move(); true } },
-                            onMoveToBottom?.let { move -> CustomAccessibilityAction(moveDownLabel) { move(); true } },
-                        )
-                }
-                .padding(
-                    start = if (dragHandle == null) SegmentedTileContentPadding else DesignTokens.SpacingSmall,
-                    end = SegmentedTileContentPadding,
-                    top = DesignTokens.SpacingXSmall,
-                    bottom = DesignTokens.SpacingXSmall,
-                ),
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(rowSpacing),
-    ) {
-        if (dragHandle != null) {
-            Box(
-                modifier = Modifier.size(DesignTokens.MinTouchTarget).then(dragHandle),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = MaterialSymbols.DragHandle,
-                    contentDescription = stringResource(R.string.settings_action_reorder),
-                    tint = if (isDragging) AppColors.Accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(DesignTokens.IconSize),
-                )
-            }
+    val showQuickAnswerSource =
+        engineInfo == SearchEngine.DIRECT_SEARCH &&
+            quickAnswerSource != null &&
+            onSetQuickAnswerSource != null
+    val aliasPill: @Composable (Modifier) -> Unit = { pillModifier ->
+        if (onShortcutCodeChange != null) {
+            AliasCodeDisplay(
+                modifier = pillModifier,
+                shortcutCode = shortcutCode,
+                isEnabled = shortcutEnabled,
+                onCodeChange = onShortcutCodeChange,
+                engineName = engineName,
+                existingShortcuts = existingShortcuts,
+                currentShortcutId = engine.getId(),
+                validateCode = { input -> isValidGeneralAliasCode(input) },
+                validateConflict = { input, existing -> !hasExactAliasConflict(input, existing) },
+            )
         }
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(top = (DesignTokens.MinTouchTarget - DesignTokens.IconSize) / 2),
+    }
+    Column {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .then(
+                        // Tap edits a custom engine; otherwise it opens the move menu. Long-press always
+                        // opens the move menu, so reordering works without the drag handle.
+                        if (rowClick != null) {
+                            Modifier.combinedClickable(
+                                role = Role.Button,
+                                onClick = rowClick,
+                                onLongClickLabel = stringResource(R.string.desc_show_options),
+                                onLongClick = if (onCustomEngineClick != null) openMoveMenu else null,
+                            )
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .semantics {
+                        customActions =
+                            listOfNotNull(
+                                onMoveToTop?.let { move -> CustomAccessibilityAction(moveUpLabel) { move(); true } },
+                                onMoveToBottom?.let { move -> CustomAccessibilityAction(moveDownLabel) { move(); true } },
+                            )
+                    }
+                    .padding(
+                        start = if (dragHandle == null) SegmentedTileContentPadding else DesignTokens.SpacingSmall,
+                        end = SegmentedTileContentPadding,
+                        top = DesignTokens.SpacingXSmall,
+                        bottom = DesignTokens.SpacingXSmall,
+                    ),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(rowSpacing),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(rowSpacing),
-            ) {
+            if (dragHandle != null) {
                 Box(
-                    modifier = Modifier.heightIn(min = DesignTokens.IconSize),
+                    modifier = Modifier.size(DesignTokens.MinTouchTarget).then(dragHandle),
                     contentAlignment = Alignment.Center,
                 ) {
-                    SearchTargetIcon(
-                        target = engine,
-                        iconSize = DesignTokens.IconSize,
-                        style = IconRenderStyle.ADVANCED,
+                    Icon(
+                        imageVector = MaterialSymbols.DragHandle,
+                        contentDescription = stringResource(R.string.settings_action_reorder),
+                        tint = if (isDragging) AppColors.Accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(DesignTokens.IconSize),
                     )
                 }
+            }
 
-                Text(
-                    text = engineName,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            if (onShortcutCodeChange != null) {
-                val isSearchEngineAlias =
-                    engine is SearchTarget.Engine || engine is SearchTarget.Browser
-                AliasCodeDisplay(
-                    shortcutCode = shortcutCode,
-                    isEnabled = shortcutEnabled,
-                    onCodeChange = onShortcutCodeChange,
-                    engineName = engineName,
-                    existingShortcuts = existingShortcuts,
-                    currentShortcutId = engine.getId(),
-                    validateCode = { input -> isValidGeneralAliasCode(input) },
-                    validateConflict =
-                        if (isSearchEngineAlias) {
-                            { input, existing -> !hasExactAliasConflict(input, existing) }
-                        } else {
-                            { input, existing ->
-                                !hasExactAliasConflict(input, existing)
-                            }
-                        },
-                )
-            }
-            if (engineInfo == SearchEngine.AMAZON && onSetAmazonDomain != null) {
-                AmazonDomainLink(
-                    amazonDomain = amazonDomain,
-                    onSetAmazonDomain = onSetAmazonDomain,
-                )
-            }
-        }
-
-        Box {
-            if (hasMoveMenu) {
-                AppDropdownMenu(
-                    expanded = showMenu,
-                    onDismissRequest = { showMenu = false },
-                    focusable = true,
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = (DesignTokens.MinTouchTarget - DesignTokens.IconSize) / 2),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(rowSpacing),
                 ) {
-                    if (onMoveToTop != null) {
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.settings_action_move_up),
-                            icon = MaterialSymbols.ArrowUpward,
-                            onClick = {
-                                onMoveToTop.invoke()
-                                showMenu = false
-                            },
+                    Box(
+                        modifier = Modifier.heightIn(min = DesignTokens.IconSize),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        SearchTargetIcon(
+                            target = engine,
+                            iconSize = DesignTokens.IconSize,
+                            style = IconRenderStyle.ADVANCED,
                         )
                     }
 
-                    if (onMoveToTop != null && onMoveToBottom != null) {
-                        AppDropdownMenuDivider()
-                    }
-
-                    if (onMoveToBottom != null) {
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.settings_action_move_down),
-                            icon = MaterialSymbols.ArrowDownward,
-                            onClick = {
-                                onMoveToBottom.invoke()
-                                showMenu = false
-                            },
-                        )
-                    }
+                    Text(
+                        text = engineName,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                // Quick Answer shows its alias under the Source box instead.
+                if (!showQuickAnswerSource) aliasPill(Modifier)
+                if (engineInfo == SearchEngine.AMAZON && onSetAmazonDomain != null) {
+                    AmazonDomainLink(
+                        amazonDomain = amazonDomain,
+                        onSetAmazonDomain = onSetAmazonDomain,
+                    )
                 }
             }
 
-            if (showToggle) {
-                AppSwitch(
-                    checked = isEnabled,
-                    onCheckedChange = { enabled ->
-                        hapticToggle(view)()
-                        onToggle(enabled)
-                    },
-                    enabled = switchEnabled,
-                )
+            Box {
+                if (hasMoveMenu) {
+                    AppDropdownMenu(
+                        expanded = showMenu,
+                        onDismissRequest = { showMenu = false },
+                        focusable = true,
+                    ) {
+                        if (onMoveToTop != null) {
+                            AppDropdownMenuItem(
+                                text = stringResource(R.string.settings_action_move_up),
+                                icon = MaterialSymbols.ArrowUpward,
+                                onClick = {
+                                    onMoveToTop.invoke()
+                                    showMenu = false
+                                },
+                            )
+                        }
+
+                        if (onMoveToTop != null && onMoveToBottom != null) {
+                            AppDropdownMenuDivider()
+                        }
+
+                        if (onMoveToBottom != null) {
+                            AppDropdownMenuItem(
+                                text = stringResource(R.string.settings_action_move_down),
+                                icon = MaterialSymbols.ArrowDownward,
+                                onClick = {
+                                    onMoveToBottom.invoke()
+                                    showMenu = false
+                                },
+                            )
+                        }
+                    }
+                }
+
+                if (showToggle) {
+                    AppSwitch(
+                        checked = isEnabled,
+                        onCheckedChange = { enabled ->
+                            hapticToggle(view)()
+                            onToggle(enabled)
+                        },
+                        enabled = switchEnabled,
+                    )
+                }
             }
+        }
+        if (showQuickAnswerSource && quickAnswerSource != null && onSetQuickAnswerSource != null) {
+            // Under the engine name and lined up with it, with the alias pill below.
+            val contentStart =
+                if (dragHandle == null) {
+                    SegmentedTileContentPadding
+                } else {
+                    DesignTokens.SpacingSmall + DesignTokens.MinTouchTarget + rowSpacing
+                }
+            QuickAnswerSourceOptions(
+                selected = quickAnswerSource,
+                onSelect = onSetQuickAnswerSource,
+                onOpenAiProviderSettings = onOpenAiProviderSettings,
+                aiProviderName = aiProviderName,
+                modifier =
+                    Modifier.padding(
+                        start = contentStart,
+                        end = SegmentedTileContentPadding,
+                    ),
+            )
+            aliasPill(Modifier.padding(start = contentStart, bottom = DesignTokens.SpacingXSmall))
         }
     }
 }

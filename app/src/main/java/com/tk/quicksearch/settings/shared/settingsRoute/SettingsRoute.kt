@@ -269,7 +269,7 @@ fun SettingsRoute(
                     onRemoveCustomImage = {},
                     onToggleDirectDial = onToggleDirectDial,
                     onToggleSection = onToggleSection,
-                    onOpenAiSearchConfigure = {
+                    onOpenQuickAnswerConfigure = {
                         onNavigateToDetail(
                             if (state.hasApiKey) {
                                 com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType.GEMINI_API_CONFIG

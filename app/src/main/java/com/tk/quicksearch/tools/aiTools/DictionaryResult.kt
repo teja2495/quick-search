@@ -22,9 +22,9 @@ import com.tk.quicksearch.search.core.DictionaryState
 import com.tk.quicksearch.search.core.DictionaryStatus
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.InformationCardLoadingAnimation
-import com.tk.quicksearch.tools.aiSearch.GeminiResultCard
-import com.tk.quicksearch.tools.aiSearch.ToolAttribution
+import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
+import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
+import com.tk.quicksearch.tools.quickAnswer.ToolAttribution
 import java.util.Locale
 
 @Composable
@@ -71,7 +71,7 @@ fun DictionaryResult(
                         ) {
                             Text(
                                     text = dictionaryState.errorMessage
-                                            ?: stringResource(R.string.direct_search_error_generic),
+                                            ?: stringResource(R.string.quick_answer_error_generic),
                                     textAlign = TextAlign.Center,
                                     style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading),
                                     color = MaterialTheme.colorScheme.error,

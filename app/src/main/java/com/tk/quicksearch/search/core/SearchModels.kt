@@ -3,9 +3,9 @@ package com.tk.quicksearch.search.core
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
 import com.tk.quicksearch.search.models.ContactInfo
-import com.tk.quicksearch.tools.aiSearch.AiModelAnswerPage
+import com.tk.quicksearch.tools.quickAnswer.AiModelAnswerPage
 import com.tk.quicksearch.searchEngines.SearchEngine
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.aiTools.DictionarySense
 import com.tk.quicksearch.tools.aiTools.WeatherReport
 import com.tk.quicksearch.tools.inlineSearch.InlineToolData
@@ -34,7 +34,7 @@ data class CustomTool(
         val name: String,
         val prompt: String,
         val modelId: String,
-        val providerId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+        val providerId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
         val groundingEnabled: Boolean = false,
         val thinkingEnabled: Boolean = false,
         val advancedPayload: String? = null,
@@ -147,7 +147,7 @@ enum class StartupPhase {
         COMPLETE,
 }
 
-enum class AiSearchStatus {
+enum class QuickAnswerStatus {
         Idle,
         Loading,
         Success,
@@ -204,8 +204,8 @@ data class ScreenTimeAppUsage(
         val durationMillis: Long,
 )
 
-data class AiSearchState(
-        val status: AiSearchStatus = AiSearchStatus.Idle,
+data class QuickAnswerState(
+        val status: QuickAnswerStatus = QuickAnswerStatus.Idle,
         val answer: String? = null,
         val isFollowUp: Boolean = false,
         val webSearchDisabledForRequest: Boolean = false,
@@ -213,8 +213,12 @@ data class AiSearchState(
         val errorMessage: String? = null,
         val activeQuery: String? = null,
         val usedModelId: String? = null,
-        val llmProviderId: AiSearchLlmProviderId? = null,
+        val llmProviderId: QuickAnswerLlmProviderId? = null,
         val isQuickSearchHelp: Boolean = false,
+        /** True when the answer came from Wikipedia rather than an AI model; no follow-ups then. */
+        val isWikipedia: Boolean = false,
+        /** The Wikipedia article a Wikipedia answer summarizes. */
+        val wikipediaArticleUrl: String? = null,
         /** False for setup errors (missing key or model) where retrying the request can't help. */
         val canRetry: Boolean = true,
         /** One page per model when the question was sent to several models at once; empty otherwise. */

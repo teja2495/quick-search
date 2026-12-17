@@ -16,23 +16,23 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
-import com.tk.quicksearch.tools.aiSearch.aiProviderDisplayName
+import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
 import com.tk.quicksearch.settings.shared.rememberWebSearchKeyState
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
-import com.tk.quicksearch.tools.aiSearch.isWebSearchAvailable
-import com.tk.quicksearch.tools.aiSearch.modelSupportsGrounding
-import com.tk.quicksearch.tools.aiSearch.supportsThinkingControl
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.isWebSearchAvailable
+import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
+import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 
 /** Active AI model state for the searchable model row; tapping the row opens the model picker. */
 data class AiModelInlineState(
-    val providerId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+    val providerId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
     val selectedModelId: String = "",
     val availableModels: List<LlmTextModel> = emptyList(),
-    val modelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>> = emptyMap(),
-    val configuredProviderIds: Set<AiSearchLlmProviderId> = emptySet(),
+    val modelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
+    val configuredProviderIds: Set<QuickAnswerLlmProviderId> = emptySet(),
     val thinkingEnabled: Boolean = false,
     val groundingEnabled: Boolean = false,
     val onThinkingChange: (Boolean) -> Unit = {},
@@ -89,14 +89,14 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
     ) {
         if (showThinking) {
             CompactCheckChip(
-                label = stringResource(R.string.settings_direct_search_thinking_label),
+                label = stringResource(R.string.settings_quick_answer_thinking_label),
                 checked = state.thinkingEnabled,
                 onCheckedChange = state.onThinkingChange,
             )
         }
         if (showWebSearch) {
             CompactCheckChip(
-                label = stringResource(R.string.settings_direct_search_grounding_label),
+                label = stringResource(R.string.settings_quick_answer_grounding_label),
                 checked = state.groundingEnabled,
                 onCheckedChange = state.onGroundingChange,
             )

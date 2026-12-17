@@ -221,7 +221,7 @@ internal class SearchToolCoordinator(
                         }
                     },
                     onFailure = { e ->
-                        val msg = e.message ?: appContext.getString(R.string.direct_search_error_generic)
+                        val msg = e.message ?: appContext.getString(R.string.quick_answer_error_generic)
                         updateResultsState { s ->
                             s.copy(
                                 currencyConverterState =
@@ -440,7 +440,7 @@ internal class SearchToolCoordinator(
                         }
                     },
                     onFailure = { e ->
-                        val msg = e.message ?: appContext.getString(R.string.direct_search_error_generic)
+                        val msg = e.message ?: appContext.getString(R.string.quick_answer_error_generic)
                         updateResultsState { s ->
                             s.copy(
                                 dictionaryState =
@@ -541,7 +541,7 @@ internal class SearchToolCoordinator(
                                 weatherState = WeatherState(
                                     status = WeatherStatus.Error,
                                     errorMessage = error.message
-                                        ?: appContext.getString(R.string.direct_search_error_generic),
+                                        ?: appContext.getString(R.string.quick_answer_error_generic),
                                     activeQuery = trimmedQuery,
                                 ),
                             )

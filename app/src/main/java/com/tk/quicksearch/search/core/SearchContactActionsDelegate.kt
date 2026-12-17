@@ -26,7 +26,7 @@ internal class SearchContactActionsDelegate(
     private val contactRepository: ContactRepository,
     private val contactActionHandler: ContactActionHandler,
     private val permissionStateProvider: () -> SearchPermissionState,
-    private val aiSearchActiveProvider: () -> Boolean,
+    private val quickAnswerActiveProvider: () -> Boolean,
     private val currentQueryProvider: () -> String,
     private val updateResultsState: ((SearchResultsState) -> SearchResultsState) -> Unit,
     private val updateConfigState: ((SearchUiConfigState) -> SearchUiConfigState) -> Unit,
@@ -89,7 +89,7 @@ internal class SearchContactActionsDelegate(
         contactInfo: ContactInfo,
         action: ContactCardAction,
     ) {
-        val trackHistory = aiSearchActiveProvider().not()
+        val trackHistory = quickAnswerActiveProvider().not()
 
         when (action) {
             is ContactCardAction.Phone -> {
@@ -285,12 +285,12 @@ internal class SearchContactActionsDelegate(
 
     fun callContact(contactInfo: ContactInfo) {
         recordQueryBeforeContactOpen()
-        contactActionHandler.callContact(contactInfo, trackHistory = aiSearchActiveProvider().not())
+        contactActionHandler.callContact(contactInfo, trackHistory = quickAnswerActiveProvider().not())
     }
 
     fun smsContact(contactInfo: ContactInfo) {
         recordQueryBeforeContactOpen()
-        contactActionHandler.smsContact(contactInfo, trackHistory = aiSearchActiveProvider().not())
+        contactActionHandler.smsContact(contactInfo, trackHistory = quickAnswerActiveProvider().not())
     }
 
     fun handleContactMethod(
@@ -301,7 +301,7 @@ internal class SearchContactActionsDelegate(
         contactActionHandler.handleContactMethod(
             contactInfo,
             method,
-            trackHistory = aiSearchActiveProvider().not(),
+            trackHistory = quickAnswerActiveProvider().not(),
         )
     }
 

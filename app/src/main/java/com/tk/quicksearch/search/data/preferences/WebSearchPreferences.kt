@@ -2,13 +2,13 @@ package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
 import android.util.Log
-import com.tk.quicksearch.tools.aiSearch.WebSearchCredentials
-import com.tk.quicksearch.tools.aiSearch.WebSearchMode
-import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
-import com.tk.quicksearch.tools.aiSearch.resolveActiveWebSearchProvider
+import com.tk.quicksearch.tools.quickAnswer.WebSearchCredentials
+import com.tk.quicksearch.tools.quickAnswer.WebSearchMode
+import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderId
+import com.tk.quicksearch.tools.quickAnswer.resolveActiveWebSearchProvider
 
 /**
- * Preferences for AI search's web search providers (Tavily, Keenable). Each provider keeps its own
+ * Preferences for Quick Answer's web search providers (Tavily, Keenable). Each provider keeps its own
  * API key in encrypted storage; the selected provider and the web search mode are plain prefs.
  */
 class WebSearchPreferences(
@@ -51,7 +51,7 @@ class WebSearchPreferences(
         prefs.edit().putString(BasePreferences.KEY_WEB_SEARCH_PROVIDER, providerId.storageValue).apply()
     }
 
-    /** The provider AI search should use and its key, or null when no provider has a key. */
+    /** The provider Quick Answer should use and its key, or null when no provider has a key. */
     fun getActiveCredentials(): WebSearchCredentials? {
         val keys = WebSearchProviderId.entries.mapNotNull { id -> getApiKey(id)?.let { id to it } }.toMap()
         val active = resolveActiveWebSearchProvider(getSelectedProvider(), keys.keys) ?: return null

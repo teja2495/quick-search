@@ -1,9 +1,9 @@
 package com.tk.quicksearch.search.searchScreen
 
-import com.tk.quicksearch.search.core.AiSearchStatus
+import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 
 /** Which built-in tool results are on screen. Pass this instead of one flag per tool. */
 internal data class ToolResultVisibility(
@@ -190,7 +190,7 @@ internal fun searchLayoutSpec(
         isSectionExpanded = expandedSection != ExpandedSection.NONE,
         isSearchHistoryExpanded = isSearchHistoryExpanded,
         showsToolResult = toolResults.any,
-        showsAiAnswer = state.AiSearchState.status != AiSearchStatus.Idle,
+        showsAiAnswer = state.QuickAnswerState.status != QuickAnswerStatus.Idle,
         hasSearchableAiAnswer = hasSearchableAiAnswer(state),
         hasEngineOrSectionAlias =
             state.detectedShortcutTarget != null || state.detectedAliasSearchSection != null,
@@ -202,14 +202,14 @@ internal fun searchLayoutSpec(
  * Custom tool and `@help` questions don't.
  */
 internal fun hasSearchableAiAnswer(state: SearchUiState): Boolean =
-    (state.AiSearchState.status == AiSearchStatus.Loading ||
-        state.AiSearchState.status == AiSearchStatus.Success) &&
-        !state.AiSearchState.isQuickSearchHelp &&
+    (state.QuickAnswerState.status == QuickAnswerStatus.Loading ||
+        state.QuickAnswerState.status == QuickAnswerStatus.Success) &&
+        !state.QuickAnswerState.isQuickSearchHelp &&
         state.detectedCustomToolId == null
 
 /** Whether a tool, AI answer, or alias takes over the results, leaving the regular ones out. */
 internal fun hidesRegularResults(state: SearchUiState, toolResults: ToolResultVisibility): Boolean =
-    state.AiSearchState.status != AiSearchStatus.Idle ||
+    state.QuickAnswerState.status != QuickAnswerStatus.Idle ||
         toolResults.any ||
         state.detectedShortcutTarget != null ||
         state.detectedAliasSearchSection != null ||

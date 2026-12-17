@@ -2,8 +2,8 @@ package com.tk.quicksearch.tools.aiTools
 
 import android.content.Context
 import com.tk.quicksearch.R
-import com.tk.quicksearch.tools.aiSearch.trackCancellation
-import com.tk.quicksearch.tools.aiSearch.withCancellableHttp
+import com.tk.quicksearch.tools.quickAnswer.trackCancellation
+import com.tk.quicksearch.tools.quickAnswer.withCancellableHttp
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder

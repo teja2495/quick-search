@@ -16,8 +16,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
-import com.tk.quicksearch.tools.aiSearch.LlmModelSelection
-import com.tk.quicksearch.tools.aiSearch.MultiModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.LlmModelSelection
+import com.tk.quicksearch.tools.quickAnswer.MultiModelPickerDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -42,7 +42,7 @@ internal class MultiModelPickerState {
 @Composable
 internal fun rememberMultiModelPickerState(): MultiModelPickerState = remember { MultiModelPickerState() }
 
-/** The picker opened by long pressing the AI search button; Search asks every checked model. */
+/** The picker opened by long pressing the Quick Answer button; Search asks every checked model. */
 @Composable
 internal fun MultiModelPickerHost(
     state: MultiModelPickerState,
@@ -56,7 +56,7 @@ internal fun MultiModelPickerHost(
     val imeInsets = WindowInsets.ime
     LaunchedEffect(Unit) {
         viewModel.refreshAvailableLlmModels()
-        // AI search leaves the search bar's keyboard up. A drawer opened over it keeps the
+        // Quick Answer leaves the search bar's keyboard up. A drawer opened over it keeps the
         // keyboard's height as bottom padding after the keyboard closes, so close it first.
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
@@ -72,12 +72,12 @@ internal fun MultiModelPickerHost(
         }
     MultiModelPickerDialog(
         savedSelections = savedSelections,
-        activeProviderId = uiState.aiSearchLlmProviderId,
+        activeProviderId = uiState.quickAnswerLlmProviderId,
         modelsByProvider = uiState.availableLlmModelsByProvider,
         configuredProviderIds = uiState.llmApiKeyLast4ByProvider.keys,
         onSearch = { selections ->
             state.close()
-            viewModel.requestMultiModelAiSearch(uiState.query, selections)
+            viewModel.requestMultiModelQuickAnswer(uiState.query, selections)
         },
         onDismiss = state::close,
     )

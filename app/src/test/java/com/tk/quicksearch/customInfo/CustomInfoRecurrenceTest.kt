@@ -134,7 +134,7 @@ class CustomInfoRecurrenceTest {
             id = 1,
             title = "t",
             prompt = "p",
-            providerId = com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId.GEMINI,
+            providerId = com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId.GEMINI,
             modelId = "m",
             webSearch = false,
             thinking = false,

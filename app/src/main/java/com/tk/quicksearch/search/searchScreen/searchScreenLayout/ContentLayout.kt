@@ -77,8 +77,8 @@ internal fun ContentLayout(
     resultCardBottomGap: Dp = 0.dp,
     hideResults: Boolean,
     toolResults: ToolResultVisibility,
-    showAiSearch: Boolean = false,
-    aiSearchState: AiSearchState? = null,
+    showQuickAnswer: Boolean = false,
+    quickAnswerState: QuickAnswerState? = null,
     isOverlayPresentation: Boolean = false,
     onPhoneNumberClick: (String) -> Unit = {},
     onEmailClick: (String) -> Unit = {},
@@ -87,7 +87,7 @@ internal fun ContentLayout(
     onRecentQueryClick: (RecentSearchEntry.Query) -> Unit = {},
     onSearchEngineLongPress: () -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
-    onOpenAiSearchConfigure: () -> Unit = {},
+    onOpenQuickAnswerConfigure: () -> Unit = {},
     onSearchTargetClick: (String, SearchTarget) -> Unit = { _, _ -> },
     onDeleteRecentItem: (RecentSearchEntry) -> Unit = {},
     onClearRecentItems: () -> Unit = {},
@@ -245,7 +245,7 @@ internal fun ContentLayout(
     val showWebSuggestions =
         hasQuery &&
                 !isUrlQuery &&
-                !showAiSearch &&
+                !showQuickAnswer &&
                 !toolResults.any &&
                 suggestionsNotEmpty &&
                 suggestionsEnabled &&
@@ -685,9 +685,9 @@ internal fun ContentLayout(
             toolResults = toolResults,
             onGeminiModelInfoClick = onGeminiModelInfoClick,
             onOtherSearchItemAction = onOtherSearchItemAction,
-            showAiSearch = showAiSearch,
-            aiSearchState = aiSearchState,
-            onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+            showQuickAnswer = showQuickAnswer,
+            quickAnswerState = quickAnswerState,
+            onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             onPhoneNumberClick = onPhoneNumberClick,
             onEmailClick = onEmailClick,
             hideResults = hideResults,

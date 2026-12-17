@@ -1,5 +1,6 @@
 package com.tk.quicksearch.onboarding
 
+import com.tk.quicksearch.tools.quickAnswer.isAvailable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -128,6 +129,7 @@ fun SearchEngineSetupScreen(
                     viewModel.reorderSearchTargets(newOrder)
                 },
                 showTitle = false, // We have our own title
+                quickAnswerAvailable = uiState.quickAnswerSource.isAvailable(uiState.hasApiKey),
                 showAddSearchEngineButton = false,
                 modifier = Modifier.fillMaxWidth(),
             )

@@ -28,7 +28,7 @@ class NavigationHandler(
     private val userPreferences: UserAppPreferences,
     private val settingsSearchHandler: DeviceSettingsSearchHandler,
     private val currentQueryProvider: () -> String,
-    private val onRequestAiSearch: (String, Boolean) -> Unit,
+    private val onRequestQuickAnswer: (String, Boolean) -> Unit,
     private val onClearQuery: () -> Unit,
     private val onExternalNavigation: () -> Unit,
     private val onAppLaunched: (AppInfo) -> Unit,
@@ -146,7 +146,7 @@ class NavigationHandler(
         val trimmedQuery = query.trim()
 
         if (searchEngine == SearchEngine.DIRECT_SEARCH) {
-            onRequestAiSearch(trimmedQuery, addToSearchHistory)
+            onRequestQuickAnswer(trimmedQuery, addToSearchHistory)
             return
         }
 

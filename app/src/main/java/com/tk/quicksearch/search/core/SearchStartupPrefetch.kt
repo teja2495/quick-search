@@ -44,7 +44,7 @@ internal fun SearchStartupLifecycleDelegate.startStartupBackgroundPrefetch(): St
             hasApiKey = hasApiKeyDeferred,
             searchEnginesReady =
                 scope.async(Dispatchers.IO) {
-                    searchEngineManager.ensureInitialized(hasApiKeyDeferred.await())
+                    searchEngineManager.ensureInitialized(userPreferences.isQuickAnswerAvailable(hasApiKeyDeferred.await()))
                 },
             cachedShortcutsLoaded =
                 scope.async(Dispatchers.IO) {

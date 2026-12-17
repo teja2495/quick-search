@@ -27,8 +27,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.CurrencyConverterState
 import com.tk.quicksearch.search.core.CurrencyConverterStatus
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.InformationCardLoadingAnimation
-import com.tk.quicksearch.tools.aiSearch.GeminiResultCard
+import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
+import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
 import java.util.Currency
 import java.util.Locale
 import java.text.NumberFormat
@@ -121,7 +121,7 @@ fun CurrencyConverterResult(
                             Text(
                                     text =
                                             currencyConverterState.errorMessage
-                                                    ?: stringResource(R.string.direct_search_error_generic),
+                                                    ?: stringResource(R.string.quick_answer_error_generic),
                                     textAlign = TextAlign.Center,
                                     // Balanced wrapping avoids a lone word on the second line.
                                     style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading),

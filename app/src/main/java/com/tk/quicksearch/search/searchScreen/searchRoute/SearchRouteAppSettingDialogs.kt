@@ -29,7 +29,7 @@ import com.tk.quicksearch.settings.settingsScreen.SettingsBackupFlow
 import com.tk.quicksearch.settings.settingsScreen.SettingsBackupRequest
 import com.tk.quicksearch.settings.shared.applySettingsCommand
 import com.tk.quicksearch.shared.util.AppLanguageManager
-import com.tk.quicksearch.tools.aiSearch.ModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
 
 /** Settings dialogs opened directly from app-setting search results. */
 internal enum class AppSettingRouteDialog {
@@ -124,7 +124,7 @@ internal fun AppSettingRouteDialogs(
                 onProviderModelSelected = viewModel::setLlmModel,
                 onDismiss = onDismiss,
                 showGroundingToggle = false,
-                selectedProviderId = uiState.aiSearchLlmProviderId,
+                selectedProviderId = uiState.quickAnswerLlmProviderId,
                 modelsByProvider = uiState.availableLlmModelsByProvider,
                 configuredProviderIds = uiState.llmApiKeyLast4ByProvider.keys,
             )

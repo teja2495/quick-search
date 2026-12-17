@@ -52,8 +52,8 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.aiSearch.GeminiResultCard
-import com.tk.quicksearch.tools.aiSearch.InformationCardLoadingAnimation
+import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
+import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
 import java.util.Locale
 
 // "Now" plus the next six hours fit across a phone-width card without scrolling.
@@ -97,7 +97,7 @@ fun WeatherResult(
                     ) {
                         Text(
                             text = weatherState.errorMessage
-                                ?: stringResource(R.string.direct_search_error_generic),
+                                ?: stringResource(R.string.quick_answer_error_generic),
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyMedium.copy(lineBreak = LineBreak.Heading),
                             color = MaterialTheme.colorScheme.error,

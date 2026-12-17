@@ -3,7 +3,8 @@ package com.tk.quicksearch.search.core
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
 
 internal interface SearchViewModelPreferencesApi {
@@ -21,7 +22,7 @@ internal interface SearchViewModelPreferencesApi {
     fun addCustomTool(
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         aliasCode: String = "",
@@ -34,7 +35,7 @@ internal interface SearchViewModelPreferencesApi {
         id: String,
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         thinkingEnabled: Boolean = false,
@@ -250,10 +251,12 @@ internal interface SearchViewModelPreferencesApi {
 
     fun setAmazonDomain(domain: String?) = preferencesApiDelegate.setAmazonDomain(domain)
 
+    fun setQuickAnswerSource(source: QuickAnswerSource) = preferencesApiDelegate.setQuickAnswerSource(source)
+
     fun setLlmApiKeyForDetectedProvider(apiKey: String?) = preferencesApiDelegate.setLlmApiKeyForDetectedProvider(apiKey)
 
     fun setLlmApiKey(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         apiKey: String?,
     ) = preferencesApiDelegate.setLlmApiKey(providerId, apiKey)
 
@@ -267,19 +270,19 @@ internal interface SearchViewModelPreferencesApi {
     fun setActiveLlmModel(modelId: String?) = preferencesApiDelegate.setActiveLlmModel(modelId)
 
     fun setLlmModel(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String?,
     ) = preferencesApiDelegate.setLlmModel(providerId, modelId)
 
     fun setCustomLlmAdvancedPayload(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         payload: String?,
         enabled: Boolean,
     ) = preferencesApiDelegate.setCustomLlmAdvancedPayload(providerId, payload, enabled)
 
     fun setAiBackedToolSettings(
         toolId: AiBackedToolConfigId,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean,
         thinkingEnabled: Boolean,
@@ -336,7 +339,7 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
     fun addCustomTool(
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         aliasCode: String = "",
@@ -349,7 +352,7 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
         id: String,
         name: String,
         prompt: String,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean = false,
         thinkingEnabled: Boolean = false,
@@ -563,10 +566,12 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
 
     fun setAmazonDomain(domain: String?) = preferencesDelegate.setAmazonDomain(domain)
 
+    fun setQuickAnswerSource(source: QuickAnswerSource) = preferencesDelegate.setQuickAnswerSource(source)
+
     fun setLlmApiKeyForDetectedProvider(apiKey: String?) = preferencesDelegate.setLlmApiKeyForDetectedProvider(apiKey)
 
     fun setLlmApiKey(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         apiKey: String?,
     ) = preferencesDelegate.setLlmApiKey(providerId, apiKey)
 
@@ -580,19 +585,19 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
     fun setActiveLlmModel(modelId: String?) = preferencesDelegate.setActiveLlmModel(modelId)
 
     fun setLlmModel(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String?,
     ) = preferencesDelegate.setLlmModel(providerId, modelId)
 
     fun setCustomLlmAdvancedPayload(
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         payload: String?,
         enabled: Boolean,
     ) = preferencesDelegate.setCustomLlmAdvancedPayload(providerId, payload, enabled)
 
     fun setAiBackedToolSettings(
         toolId: AiBackedToolConfigId,
-        providerId: AiSearchLlmProviderId,
+        providerId: QuickAnswerLlmProviderId,
         modelId: String,
         groundingEnabled: Boolean,
         thinkingEnabled: Boolean,

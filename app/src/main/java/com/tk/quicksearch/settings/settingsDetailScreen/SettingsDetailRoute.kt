@@ -288,7 +288,7 @@ fun SettingsDetailRoute(
                                     },
                                     onToggleDirectDial = viewModel::setDirectDialEnabled,
                                     onToggleSection = onToggleSection,
-                                    onOpenAiSearchConfigure = {
+                                    onOpenQuickAnswerConfigure = {
                                         onNavigateToDetail(
                                             if (state.hasApiKey) {
                                                 SettingsDetailType.GEMINI_API_CONFIG

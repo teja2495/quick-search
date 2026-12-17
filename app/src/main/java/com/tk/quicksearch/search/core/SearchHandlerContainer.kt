@@ -40,7 +40,7 @@ import com.tk.quicksearch.tools.aiTools.CurrencyConverterHandler
 import com.tk.quicksearch.tools.aiTools.DictionaryHandler
 import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WorldClockHandler
-import com.tk.quicksearch.tools.aiSearch.AiSearchHandler
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.tools.tasker.TaskerIntegration
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import kotlinx.coroutines.CoroutineDispatcher
@@ -72,12 +72,12 @@ internal class SearchHandlerContainer(
     private val showToast: (Int) -> Unit,
     private val currentStateProvider: () -> SearchUiState,
     private val isLowRamDevice: Boolean,
-    private val onAiSearchHandlerCreated: (Flow<AiSearchState>) -> Unit,
+    private val onQuickAnswerHandlerCreated: (Flow<QuickAnswerState>) -> Unit,
     private val getDirectDialEnabled: () -> Boolean,
     private val getHasSeenDirectDialChoice: () -> Boolean,
     private val clearQuery: () -> Unit,
     private val externalNavigation: () -> Unit,
-    private val onRequestAiSearch: (query: String, addToSearchHistory: Boolean) -> Unit,
+    private val onRequestQuickAnswer: (query: String, addToSearchHistory: Boolean) -> Unit,
     private val showFormattedToast: (Int, String?) -> Unit,
 ) {
     val appManager by lazy {
@@ -246,13 +246,13 @@ internal class SearchHandlerContainer(
         FileSearchHandler(fileRepository = fileRepository, userPreferences = userPreferences)
     }
 
-    val aiSearchHandler by lazy {
-        AiSearchHandler(
+    val quickAnswerHandler by lazy {
+        QuickAnswerHandler(
             context = appContext,
             userPreferences = userPreferences,
             scope = scope,
             showToastCallback = showToast,
-        ).also { onAiSearchHandlerCreated(it.aiSearchState) }
+        ).also { onQuickAnswerHandlerCreated(it.quickAnswerState) }
     }
 
     val aliasHandler by lazy {
@@ -260,7 +260,7 @@ internal class SearchHandlerContainer(
             userPreferences = userPreferences,
             scope = scope,
             uiStateUpdater = updateUiState,
-            aiSearchHandler = aiSearchHandler,
+            quickAnswerHandler = quickAnswerHandler,
             searchTargetsProvider = { searchEngineManager.searchTargetsOrder },
             isTaskerInstalled = {
                 runCatching {
@@ -309,7 +309,7 @@ internal class SearchHandlerContainer(
             userPreferences = userPreferences,
             settingsSearchHandler = settingsSearchHandler,
             currentQueryProvider = { currentStateProvider().query },
-            onRequestAiSearch = onRequestAiSearch,
+            onRequestQuickAnswer = onRequestQuickAnswer,
             onClearQuery = clearQuery,
             onExternalNavigation = externalNavigation,
             onAppLaunched = { appInfo -> appSearchManager.recordAppLaunch(appInfo) },

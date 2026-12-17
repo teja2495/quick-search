@@ -21,16 +21,16 @@ import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.tools.aiSearch.WebSearchMode
-import com.tk.quicksearch.tools.aiSearch.WebSearchProviderBadge
-import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
-import com.tk.quicksearch.tools.aiSearch.resolveActiveWebSearchProvider
+import com.tk.quicksearch.tools.quickAnswer.WebSearchMode
+import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderBadge
+import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderId
+import com.tk.quicksearch.tools.quickAnswer.resolveActiveWebSearchProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Web search providers for AI search, laid out like the AI provider keys: one [ApiKeyTile] per
+ * Web search providers for Quick Answer, laid out like the AI provider keys: one [ApiKeyTile] per
  * provider, in an expandable card whose header holds the title and description. Keys for every
  * provider can be saved, but only one is used: with two or more saved, a choice tile picks it. The
  * mode tile (always / as fallback) appears once any key is saved.
@@ -86,7 +86,7 @@ internal fun WebSearchProvidersSection() {
         1 + WebSearchProviderId.entries.size + (if (showProviderChoice) 1 else 0) + (if (showMode) 1 else 0)
 
     ExpandableSegmentedGroup(
-        title = stringResource(R.string.settings_direct_search_grounding_label),
+        title = stringResource(R.string.settings_quick_answer_grounding_label),
         icon = MaterialSymbols.Public,
         description = stringResource(R.string.settings_web_search_providers_desc),
         descriptionMaxLines = Int.MAX_VALUE,

@@ -89,7 +89,7 @@ data class SearchResultCardStyleOverrides(
  */
 object SearchResultCardDefaults {
     /**
-     * Base corner shape used by result/history/web/direct-search/search-on cards and their row
+     * Base corner shape used by result/history/web/Quick Answer/search-on cards and their row
      * ripples. Tighter when the card layout is off, where it only shapes press feedback.
      */
     val shape: Shape
@@ -209,7 +209,7 @@ private fun readableFrostedScrim(
 
 /**
  * Search-screen card wrapper.
- * Used only on the search result surface: sections, suggestions, engine cards, AI search, etc.
+ * Used only on the search result surface: sections, suggestions, engine cards, Quick Answer, etc.
  * Styling is centralized via [SearchResultCardDefaults].
  */
 @Composable

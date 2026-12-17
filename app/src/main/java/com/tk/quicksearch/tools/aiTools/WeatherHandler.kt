@@ -6,8 +6,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit
 import com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.tools.aiSearch.trackCancellation
-import com.tk.quicksearch.tools.aiSearch.withCancellableHttp
+import com.tk.quicksearch.tools.quickAnswer.trackCancellation
+import com.tk.quicksearch.tools.quickAnswer.withCancellableHttp
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.net.HttpURLConnection

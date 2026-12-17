@@ -78,10 +78,17 @@ class AppSettingsRepository(
             )
             addPageShortcut(SettingsDetailType.SEARCH_RESULTS)
             addPageShortcut(SettingsDetailType.SEARCH_ENGINES)
+            // Its on/off switch and Wikipedia / AI provider choice live in the search engine list.
+            addNavigation(
+                id = "app_settings_quick_answer",
+                titleRes = R.string.settings_quick_answer_setup_nav_title,
+                destination = AppSettingsTarget.Page(SettingsDetailType.SEARCH_ENGINES),
+                keywords = listOf("wikipedia", "ai search", "answer", "summary", "ai provider"),
+            )
             addPageShortcut(SettingsDetailType.GEMINI_API_CONFIG)
             addNavigation(
                 id = AI_MODEL_SETTING_ID,
-                titleRes = R.string.settings_direct_search_model_label,
+                titleRes = R.string.settings_quick_answer_model_label,
                 destination = AppSettingsRouteAction.AI_MODEL,
                 keywords = listOf("ai model", "llm", "thinking", "web search", "grounding"),
             )

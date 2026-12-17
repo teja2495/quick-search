@@ -21,9 +21,10 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.GeminiModelCatalog
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 // SearchViewModel keeps its state in these four classes so each keystroke only copies
@@ -102,14 +103,14 @@ data class SearchResultsState(
         val bookmarksSectionState: BookmarksSectionVisibility = BookmarksSectionVisibility.Hidden,
         val notedSectionState: NotedSectionVisibility = NotedSectionVisibility.Hidden,
         val searchEnginesState: SearchEnginesVisibility = SearchEnginesVisibility.Hidden,
-        // Transient search state (calculator answer, AI search, web suggestions)
+        // Transient search state (calculator answer, Quick Answer, web suggestions)
         val calculatorState: CalculatorState = CalculatorState(),
         val currencyConverterState: CurrencyConverterState = CurrencyConverterState(),
         val worldClockState: WorldClockState = WorldClockState(),
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
-        val AiSearchState: AiSearchState = AiSearchState(),
+        val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
         val webSuggestions: List<String> = emptyList(),
         val webSuggestionsLoading: Boolean = false,
         val webSuggestionWasSelected: Boolean = false,
@@ -181,20 +182,21 @@ data class SearchFeatureState(
         val disabledAppShortcutIds: Set<String> = emptySet(),
         // Section visibility preferences (which sections are enabled/disabled)
         val disabledSections: Set<SearchSection> = emptySet(),
-        // AI Search
+        // Quick Answer
         val hasApiKey: Boolean = false,
+        val quickAnswerSource: QuickAnswerSource = QuickAnswerSource.WIKIPEDIA,
         val activeLlmApiKeyLast4: String? = null,
-        val llmApiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-        val customLlmBaseUrlByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-        val customLlmAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>> = emptyMap(),
-        val aiSearchLlmProviderId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+        val llmApiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+        val customLlmBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+        val customLlmAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>> = emptyMap(),
+        val quickAnswerLlmProviderId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
         val isSavingLlmApiKey: Boolean = false,
         val personalContext: String = "",
         val activeLlmModel: String = "",
         val activeLlmGroundingEnabled: Boolean = GeminiModelCatalog.DEFAULT_GROUNDING_ENABLED,
         val activeLlmThinkingEnabled: Boolean = false,
         val activeLlmAvailableModels: List<LlmTextModel> = emptyList(),
-        val availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>> = emptyMap(),
+        val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
         // Web suggestions
         val webSuggestionsEnabled: Boolean = true,
         val webSuggestionsCount: Int = 3,

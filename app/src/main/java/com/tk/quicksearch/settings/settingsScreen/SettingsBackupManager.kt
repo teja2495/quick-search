@@ -21,10 +21,10 @@ import com.tk.quicksearch.widgets.utils.requestNoteWidgetsRefresh
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.WebSearchProviderId
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderRegistry
-import com.tk.quicksearch.tools.aiSearch.CustomLlmProviderConfig
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderId
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
+import com.tk.quicksearch.tools.quickAnswer.CustomLlmProviderConfig
 import java.io.File
 import java.io.IOException
 import java.io.Writer
@@ -212,7 +212,7 @@ object SettingsBackupManager {
             "default_engine_hint_banner_dismissed",
             "last_overlay_keyboard_open_height_dp",
             "update_check_shown_this_session",
-        ) + AiSearchLlmProviderRegistry.definitions.map { it.personalContextPreference }
+        ) + QuickAnswerLlmProviderRegistry.definitions.map { it.personalContextPreference }
 
     fun exportToUri(
         context: Context,
@@ -581,7 +581,7 @@ object SettingsBackupManager {
         val userPreferences = UserAppPreferences(context)
 
         root.optJSONObject(FIELD_LLM_API_KEYS)?.let { keys ->
-            AiSearchLlmProviderId.entries.forEach { providerId ->
+            QuickAnswerLlmProviderId.entries.forEach { providerId ->
                 keys.optString(providerId.storageValue, "").takeIf { it.isNotBlank() }?.let {
                     userPreferences.setLlmApiKey(providerId, it)
                 }
@@ -594,7 +594,7 @@ object SettingsBackupManager {
             }
         }
         root.optJSONObject(FIELD_LLM_PERSONAL_CONTEXTS)?.let { contexts ->
-            AiSearchLlmProviderId.entries.forEach { providerId ->
+            QuickAnswerLlmProviderId.entries.forEach { providerId ->
                 if (contexts.has(providerId.storageValue)) {
                     userPreferences.setLlmPersonalContext(providerId, contexts.optString(providerId.storageValue))
                 }
@@ -612,7 +612,7 @@ object SettingsBackupManager {
 
     private fun serializeApiKeys(userPreferences: UserAppPreferences): JSONObject =
         JSONObject().apply {
-            AiSearchLlmProviderId.entries.forEach { providerId ->
+            QuickAnswerLlmProviderId.entries.forEach { providerId ->
                 userPreferences.getLlmApiKey(providerId)?.takeIf { it.isNotBlank() }?.let {
                     put(providerId.storageValue, it)
                 }
@@ -626,7 +626,7 @@ object SettingsBackupManager {
 
     private fun serializePersonalContexts(userPreferences: UserAppPreferences): JSONObject =
         JSONObject().apply {
-            AiSearchLlmProviderId.entries.forEach { providerId ->
+            QuickAnswerLlmProviderId.entries.forEach { providerId ->
                 userPreferences.getLlmPersonalContext(providerId)?.takeIf { it.isNotBlank() }?.let {
                     put(providerId.storageValue, it)
                 }

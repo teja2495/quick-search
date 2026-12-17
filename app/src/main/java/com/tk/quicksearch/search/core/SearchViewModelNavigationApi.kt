@@ -13,7 +13,7 @@ import com.tk.quicksearch.search.models.ContactInfo
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.searchEngines.SearchEngine
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 
 internal interface SearchViewModelNavigationApi {
     val navigationApiDelegate: SearchViewModelNavigationApiDelegate
@@ -235,10 +235,10 @@ class SearchViewModelNavigationApiDelegate internal constructor(
         onQueryChange(trimmedQuery)
         updateResultsState { state ->
             state.copy(
-                AiSearchState =
+                QuickAnswerState =
                     if (entry.hasAiSnapshot) {
-                        AiSearchState(
-                            status = AiSearchStatus.Success,
+                        QuickAnswerState(
+                            status = QuickAnswerStatus.Success,
                             answer = entry.aiAnswer,
                             activeQuery = trimmedQuery,
                             usedModelId = entry.aiUsedModelId,
@@ -246,7 +246,7 @@ class SearchViewModelNavigationApiDelegate internal constructor(
                             isQuickSearchHelp = QuickSearchHelp.questionOrNull(trimmedQuery) != null,
                         )
                     } else {
-                        AiSearchState()
+                        QuickAnswerState()
                     },
                 webSuggestionWasSelected = false,
             )

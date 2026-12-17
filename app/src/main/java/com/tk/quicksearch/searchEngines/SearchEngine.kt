@@ -33,8 +33,8 @@ enum class SearchEngine(
     val featureFlag: FeatureFlag? = null,
 ) {
     DIRECT_SEARCH(
-        drawableResId = R.drawable.direct_search,
-        contentDescriptionResId = R.string.settings_direct_search_setup_nav_title,
+        drawableResId = R.drawable.quick_answer,
+        contentDescriptionResId = R.string.settings_quick_answer_setup_nav_title,
         urlTemplate = "",
         defaultShortcutCode = "dsh",
     ),

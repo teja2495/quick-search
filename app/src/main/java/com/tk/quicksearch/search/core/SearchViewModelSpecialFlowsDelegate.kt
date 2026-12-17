@@ -15,34 +15,34 @@ import kotlinx.coroutines.withContext
 internal class SearchViewModelSpecialFlowsDelegate(
     private val scope: CoroutineScope,
     private val userPreferences: com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences,
-    private val clearAiSearchState: () -> Unit,
+    private val clearQuickAnswerState: () -> Unit,
     private val cancelInactiveTools: (SearchViewModel.ActiveInformationCard) -> Unit,
-    private val shouldRecordPendingAiSearchQueryInHistory: () -> Boolean,
-    private val setShouldRecordPendingAiSearchQueryInHistory: (Boolean) -> Unit,
+    private val shouldRecordPendingQuickAnswerQueryInHistory: () -> Boolean,
+    private val setShouldRecordPendingQuickAnswerQueryInHistory: (Boolean) -> Unit,
     private val updateResultsState: ((SearchResultsState) -> SearchResultsState) -> Unit,
     private val updateConfigState: ((SearchUiConfigState) -> SearchUiConfigState) -> Unit,
     private val updateFeatureState: ((SearchFeatureState) -> SearchFeatureState) -> Unit,
     private val resultsStateProvider: () -> SearchResultsState,
 ) {
     private var lastAiHistoryWrite: Job? = null
-    private val aiSearchListenerStarted = AtomicBoolean(false)
+    private val quickAnswerListenerStarted = AtomicBoolean(false)
 
     fun clearInformationCardsExcept(activeCard: SearchViewModel.ActiveInformationCard) {
         cancelInactiveTools(activeCard)
         if (
-            activeCard != SearchViewModel.ActiveInformationCard.AI_SEARCH &&
-                resultsStateProvider().AiSearchState.status != AiSearchStatus.Idle
+            activeCard != SearchViewModel.ActiveInformationCard.QUICK_ANSWER &&
+                resultsStateProvider().QuickAnswerState.status != QuickAnswerStatus.Idle
         ) {
-            clearAiSearchState()
+            clearQuickAnswerState()
         }
 
         updateResultsState { state ->
             state.copy(
-                AiSearchState =
-                    if (activeCard == SearchViewModel.ActiveInformationCard.AI_SEARCH) {
-                        state.AiSearchState
+                QuickAnswerState =
+                    if (activeCard == SearchViewModel.ActiveInformationCard.QUICK_ANSWER) {
+                        state.QuickAnswerState
                     } else {
-                        AiSearchState()
+                        QuickAnswerState()
                     },
                 calculatorState =
                     if (activeCard == SearchViewModel.ActiveInformationCard.CALCULATOR) {
@@ -78,22 +78,22 @@ internal class SearchViewModelSpecialFlowsDelegate(
         }
     }
 
-    fun setupAiSearchStateListener(aiSearchStateFlow: Flow<AiSearchState>) {
-        if (!aiSearchListenerStarted.compareAndSet(false, true)) return
+    fun setupQuickAnswerStateListener(quickAnswerStateFlow: Flow<QuickAnswerState>) {
+        if (!quickAnswerListenerStarted.compareAndSet(false, true)) return
         scope.launch {
-            aiSearchStateFlow.collect { aiState ->
-                if (aiState.status == AiSearchStatus.Loading && !aiState.isFollowUp) {
+            quickAnswerStateFlow.collect { aiState ->
+                if (aiState.status == QuickAnswerStatus.Loading && !aiState.isFollowUp) {
                     val activeQuery = aiState.activeQuery?.trim().orEmpty()
-                    if (shouldRecordPendingAiSearchQueryInHistory() && activeQuery.isNotEmpty()) {
-                        recordAiSearchHistory(RecentSearchEntry.Query(activeQuery))
+                    if (shouldRecordPendingQuickAnswerQueryInHistory() && activeQuery.isNotEmpty()) {
+                        recordQuickAnswerHistory(RecentSearchEntry.Query(activeQuery))
                     }
-                    setShouldRecordPendingAiSearchQueryInHistory(true)
+                    setShouldRecordPendingQuickAnswerQueryInHistory(true)
                 }
-                if (aiState.status == AiSearchStatus.Success && !aiState.isFollowUp) {
+                if (aiState.status == QuickAnswerStatus.Success && !aiState.isFollowUp) {
                     val activeQuery = aiState.activeQuery?.trim().orEmpty()
                     val answer = aiState.answer?.trim().orEmpty()
                     if (activeQuery.isNotEmpty() && answer.isNotEmpty()) {
-                        recordAiSearchHistory(
+                        recordQuickAnswerHistory(
                             RecentSearchEntry.Query(
                                 query = activeQuery,
                                 aiAnswer = answer,
@@ -103,22 +103,22 @@ internal class SearchViewModelSpecialFlowsDelegate(
                         )
                     }
                 }
-                if (aiState.status != AiSearchStatus.Idle) {
-                    clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.AI_SEARCH)
+                if (aiState.status != QuickAnswerStatus.Idle) {
+                    clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.QUICK_ANSWER)
                 }
-                updateResultsState { it.copy(AiSearchState = aiState) }
+                updateResultsState { it.copy(QuickAnswerState = aiState) }
             }
         }
     }
 
     /**
-     * Writes AI search history off the main thread. Each write waits for the previous one so the
+     * Writes Quick Answer history off the main thread. Each write waits for the previous one so the
      * answer snapshot always lands after the pending query entry, and finishes even if the
      * surface closes. Only called from the main-thread collector, so [lastAiHistoryWrite] needs
      * no lock.
      */
     @OptIn(DelicateCoroutinesApi::class)
-    private fun recordAiSearchHistory(entry: RecentSearchEntry) {
+    private fun recordQuickAnswerHistory(entry: RecentSearchEntry) {
         val previous = lastAiHistoryWrite
         lastAiHistoryWrite =
             scope.launch(Dispatchers.IO, start = CoroutineStart.ATOMIC) {

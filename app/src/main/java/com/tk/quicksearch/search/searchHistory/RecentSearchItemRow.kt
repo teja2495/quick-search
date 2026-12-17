@@ -100,7 +100,7 @@ internal fun RecentSearchItemRow(
             is RecentSearchItem.Query -> {
                 RecentQueryRow(
                     query = item.value,
-                    showAiSearchIcon = item.entry.hasAiSnapshot,
+                    showQuickAnswerIcon = item.entry.hasAiSnapshot,
                     textColor = textColor,
                     iconColor = iconColor,
                     onClick = { onRecentQueryClick(item.entry) },

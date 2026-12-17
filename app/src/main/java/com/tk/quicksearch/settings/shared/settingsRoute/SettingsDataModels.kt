@@ -25,8 +25,9 @@ import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.settings.appShortcutsSettings.AppShortcutSource
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
 import com.tk.quicksearch.settings.shared.SettingsCommand
-import com.tk.quicksearch.tools.aiSearch.AiSearchLlmProviderId
-import com.tk.quicksearch.tools.aiSearch.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 /**
@@ -135,18 +136,19 @@ data class SettingsScreenState(
     val fuzzySearchAvailable: Boolean,
     val secondaryRankingSignal: SecondaryRankingSignal,
     val hasApiKey: Boolean = false,
+    val quickAnswerSource: QuickAnswerSource = QuickAnswerSource.WIKIPEDIA,
     val activeLlmApiKeyLast4: String? = null,
-    val llmApiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-    val customLlmBaseUrlByProvider: Map<AiSearchLlmProviderId, String> = emptyMap(),
-    val customLlmAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>> = emptyMap(),
-    val aiSearchLlmProviderId: AiSearchLlmProviderId = AiSearchLlmProviderId.GEMINI,
+    val llmApiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+    val customLlmBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String> = emptyMap(),
+    val customLlmAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>> = emptyMap(),
+    val quickAnswerLlmProviderId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
     val isSavingLlmApiKey: Boolean = false,
     val personalContext: String = "",
     val activeLlmModel: String,
     val activeLlmGroundingEnabled: Boolean,
     val activeLlmThinkingEnabled: Boolean = false,
     val activeLlmAvailableModels: List<LlmTextModel>,
-    val availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>> = emptyMap(),
+    val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
 ) {
     val searchResults: SearchResultsSettingsState
         get() =
@@ -189,11 +191,12 @@ data class SettingsScreenState(
                 isAliasTriggerAfterSpaceEnabled = isAliasTriggerAfterSpaceEnabled,
                 amazonDomain = amazonDomain,
                 hasApiKey = hasApiKey,
+                quickAnswerSource = quickAnswerSource,
                 activeLlmApiKeyLast4 = activeLlmApiKeyLast4,
                 llmApiKeyLast4ByProvider = llmApiKeyLast4ByProvider,
                 customLlmBaseUrlByProvider = customLlmBaseUrlByProvider,
                 customLlmAdvancedPayloadByProvider = customLlmAdvancedPayloadByProvider,
-                aiSearchLlmProviderId = aiSearchLlmProviderId,
+                quickAnswerLlmProviderId = quickAnswerLlmProviderId,
                 isSavingLlmApiKey = isSavingLlmApiKey,
                 personalContext = personalContext,
                 activeLlmModel = activeLlmModel,
@@ -346,6 +349,7 @@ data class SettingsScreenCallbacks(
     val onToggleAliasSuffixEnabled: (Boolean) -> Unit,
     val onToggleAliasTriggerAfterSpaceEnabled: (Boolean) -> Unit,
     val onSetAmazonDomain: (String?) -> Unit,
+    val onSetQuickAnswerSource: (QuickAnswerSource) -> Unit,
     val onSetCurrencyConverterAlias: (String) -> Unit,
     val onSetWorldClockAlias: (String) -> Unit,
     val onSetDictionaryAlias: (String) -> Unit,
@@ -354,8 +358,8 @@ data class SettingsScreenCallbacks(
     val onToggleWorldClock: (Boolean) -> Unit,
     val onToggleDictionary: (Boolean) -> Unit,
     val onToggleWeather: (Boolean) -> Unit,
-    val onAddCustomTool: (name: String, prompt: String, providerId: AiSearchLlmProviderId, modelId: String, groundingEnabled: Boolean, aliasCode: String, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
-    val onUpdateCustomTool: (id: String, name: String, prompt: String, providerId: AiSearchLlmProviderId, modelId: String, groundingEnabled: Boolean, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
+    val onAddCustomTool: (name: String, prompt: String, providerId: QuickAnswerLlmProviderId, modelId: String, groundingEnabled: Boolean, aliasCode: String, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
+    val onUpdateCustomTool: (id: String, name: String, prompt: String, providerId: QuickAnswerLlmProviderId, modelId: String, groundingEnabled: Boolean, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
     val onDeleteCustomTool: (String) -> Unit,
     val onAddTaskerIntentTool: (String, String, String) -> Unit,
     val onDeleteTaskerIntentTool: (String) -> Unit,
@@ -371,17 +375,17 @@ data class SettingsScreenCallbacks(
     val onSetCustomAccentColor: (Int) -> Unit,
     val onToggleRecentQueries: (Boolean) -> Unit,
     val onSetLlmApiKeyForDetectedProvider: (String?) -> Unit,
-    val onSetLlmApiKey: (AiSearchLlmProviderId, String?) -> Unit,
+    val onSetLlmApiKey: (QuickAnswerLlmProviderId, String?) -> Unit,
     val onAddCustomLlmProvider: (baseUrl: String, apiKey: String) -> Unit,
     val onSetPersonalContext: (String?) -> Unit,
     val onSetActiveLlmModel: (String?) -> Unit,
-    val onSetLlmModel: (AiSearchLlmProviderId, String?) -> Unit,
-    val onSetCustomLlmAdvancedPayload: (AiSearchLlmProviderId, String?, Boolean) -> Unit,
-    val onSetAiToolSettings: (AiBackedToolConfigId, AiSearchLlmProviderId, String, Boolean, Boolean, String?, Boolean, String, com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit, com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit) -> Unit,
+    val onSetLlmModel: (QuickAnswerLlmProviderId, String?) -> Unit,
+    val onSetCustomLlmAdvancedPayload: (QuickAnswerLlmProviderId, String?, Boolean) -> Unit,
+    val onSetAiToolSettings: (AiBackedToolConfigId, QuickAnswerLlmProviderId, String, Boolean, Boolean, String?, Boolean, String, com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit, com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit) -> Unit,
     val onSetActiveLlmGroundingEnabled: (Boolean) -> Unit,
     val onSetActiveLlmThinkingEnabled: (Boolean) -> Unit,
     val onRefreshAvailableLlmModels: () -> Unit,
-    val onOpenAiSearchConfigure: () -> Unit,
+    val onOpenQuickAnswerConfigure: () -> Unit,
     val onToggleAppShortcutEnabled: (StaticShortcut, Boolean) -> Unit,
     val onToggleAllAppShortcutsEnabled: (String, Boolean) -> Unit,
     val onLaunchAppShortcut: (StaticShortcut) -> Unit,
@@ -454,6 +458,7 @@ data class SettingsScreenCallbacks(
                 onToggleAliasSuffixEnabled = onToggleAliasSuffixEnabled,
                 onToggleAliasTriggerAfterSpaceEnabled = onToggleAliasTriggerAfterSpaceEnabled,
                 onSetAmazonDomain = onSetAmazonDomain,
+                onSetQuickAnswerSource = onSetQuickAnswerSource,
                 onSetSearchSectionAlias = onSetSearchSectionAlias,
                 onSetLlmApiKeyForDetectedProvider = onSetLlmApiKeyForDetectedProvider,
                 onSetLlmApiKey = onSetLlmApiKey,
@@ -465,7 +470,7 @@ data class SettingsScreenCallbacks(
                 onSetActiveLlmGroundingEnabled = onSetActiveLlmGroundingEnabled,
                 onSetActiveLlmThinkingEnabled = onSetActiveLlmThinkingEnabled,
                 onRefreshAvailableLlmModels = onRefreshAvailableLlmModels,
-                onOpenAiSearchConfigure = onOpenAiSearchConfigure,
+                onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             )
 
     val appearance: AppearanceSettingsCallbacks
@@ -544,18 +549,19 @@ data class SearchEngineSettingsState(
     val isAliasTriggerAfterSpaceEnabled: Boolean,
     val amazonDomain: String?,
     val hasApiKey: Boolean,
+    val quickAnswerSource: QuickAnswerSource,
     val activeLlmApiKeyLast4: String?,
-    val llmApiKeyLast4ByProvider: Map<AiSearchLlmProviderId, String>,
-    val customLlmBaseUrlByProvider: Map<AiSearchLlmProviderId, String>,
-    val customLlmAdvancedPayloadByProvider: Map<AiSearchLlmProviderId, Pair<Boolean, String>>,
-    val aiSearchLlmProviderId: AiSearchLlmProviderId,
+    val llmApiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String>,
+    val customLlmBaseUrlByProvider: Map<QuickAnswerLlmProviderId, String>,
+    val customLlmAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>>,
+    val quickAnswerLlmProviderId: QuickAnswerLlmProviderId,
     val isSavingLlmApiKey: Boolean,
     val personalContext: String,
     val activeLlmModel: String,
     val activeLlmGroundingEnabled: Boolean,
     val activeLlmThinkingEnabled: Boolean,
     val activeLlmAvailableModels: List<LlmTextModel>,
-    val availableLlmModelsByProvider: Map<AiSearchLlmProviderId, List<LlmTextModel>>,
+    val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>>,
 )
 
 data class FileSearchSettingsState(
@@ -663,18 +669,19 @@ data class SearchEngineSettingsCallbacks(
     val onToggleAliasSuffixEnabled: (Boolean) -> Unit,
     val onToggleAliasTriggerAfterSpaceEnabled: (Boolean) -> Unit,
     val onSetAmazonDomain: (String?) -> Unit,
+    val onSetQuickAnswerSource: (QuickAnswerSource) -> Unit,
     val onSetSearchSectionAlias: (String, String) -> Unit,
     val onSetLlmApiKeyForDetectedProvider: (String?) -> Unit,
-    val onSetLlmApiKey: (AiSearchLlmProviderId, String?) -> Unit,
+    val onSetLlmApiKey: (QuickAnswerLlmProviderId, String?) -> Unit,
     val onAddCustomLlmProvider: (baseUrl: String, apiKey: String) -> Unit,
     val onSetPersonalContext: (String?) -> Unit,
     val onSetActiveLlmModel: (String?) -> Unit,
-    val onSetLlmModel: (AiSearchLlmProviderId, String?) -> Unit,
-    val onSetCustomLlmAdvancedPayload: (AiSearchLlmProviderId, String?, Boolean) -> Unit,
+    val onSetLlmModel: (QuickAnswerLlmProviderId, String?) -> Unit,
+    val onSetCustomLlmAdvancedPayload: (QuickAnswerLlmProviderId, String?, Boolean) -> Unit,
     val onSetActiveLlmGroundingEnabled: (Boolean) -> Unit,
     val onSetActiveLlmThinkingEnabled: (Boolean) -> Unit,
     val onRefreshAvailableLlmModels: () -> Unit,
-    val onOpenAiSearchConfigure: () -> Unit,
+    val onOpenQuickAnswerConfigure: () -> Unit,
 )
 
 data class AppearanceSettingsCallbacks(

@@ -11,7 +11,7 @@ import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.AliasTarget
-import com.tk.quicksearch.tools.aiSearch.QuickSearchHelp
+import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 
@@ -273,7 +273,7 @@ internal class SearchQueryCoordinator(
         }
         // Handle custom tool aliases
         if (featureId.startsWith("custom_tool:")) {
-            if (!handlers.aiSearchHandler.hasAnyLlmApiKeyCached()) {
+            if (!handlers.quickAnswerHandler.hasAnyLlmApiKeyCached()) {
                 clearDetectedAliasMode()
                 return
             }
@@ -300,7 +300,7 @@ internal class SearchQueryCoordinator(
             return
         }
 
-        if (definition.requiresLlmApiKey && !handlers.aiSearchHandler.hasAnyLlmApiKeyCached()) {
+        if (definition.requiresLlmApiKey && !handlers.quickAnswerHandler.hasAnyLlmApiKeyCached()) {
             clearDetectedAliasMode()
             return
         }
@@ -388,13 +388,13 @@ internal class SearchQueryCoordinator(
             }
             return
         }
-        val aiSearchState = currentResultsStateProvider().AiSearchState
-        if (aiSearchState.status != AiSearchStatus.Idle &&
-            (aiSearchState.activeQuery == null ||
-                aiSearchState.activeQuery != trimmedQuery)
+        val quickAnswerState = currentResultsStateProvider().QuickAnswerState
+        if (quickAnswerState.status != QuickAnswerStatus.Idle &&
+            (quickAnswerState.activeQuery == null ||
+                quickAnswerState.activeQuery != trimmedQuery)
         ) {
-            handlers.aiSearchHandler.clearAiSearchState()
-            updateResultsState { it.copy(AiSearchState = AiSearchState()) }
+            handlers.quickAnswerHandler.clearQuickAnswerState()
+            updateResultsState { it.copy(QuickAnswerState = QuickAnswerState()) }
         }
 
         val currencyState = currentResultsStateProvider().currencyConverterState
@@ -444,7 +444,7 @@ internal class SearchQueryCoordinator(
                         bookmarkResults = emptyList(),
                         notedResults = emptyList(),
                         noteResults = emptyList(),
-                        AiSearchState = AiSearchState(),
+                        QuickAnswerState = QuickAnswerState(),
                         currencyConverterState = CurrencyConverterState(),
                         worldClockState = WorldClockState(),
                         dictionaryState = DictionaryState(),
@@ -491,7 +491,7 @@ internal class SearchQueryCoordinator(
                     bookmarkResults = emptyList(),
                     notedResults = emptyList(),
                     noteResults = emptyList(),
-                    AiSearchState = AiSearchState(),
+                    QuickAnswerState = QuickAnswerState(),
                     currencyConverterState = CurrencyConverterState(),
                     worldClockState = WorldClockState(),
                     dictionaryState = DictionaryState(),
