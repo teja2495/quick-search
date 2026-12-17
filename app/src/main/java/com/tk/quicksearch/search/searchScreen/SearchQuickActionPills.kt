@@ -113,7 +113,7 @@ internal fun SearchQuickActionPills(
                     keyboardSwitchText != null,
                     shouldShowPhoneCallAction,
                     detectedAlarmTime != null,
-                    detectedAlarmTime != null,
+                    detectedAlarmTime != null && detectedReminderSchedule == null,
                     detectedTimerSeconds != null,
                     detectedTimerSeconds != null,
                     detectedTimerSeconds != null,
@@ -225,6 +225,9 @@ onClick = {
                                     }
                                 },
                         )
+                    }
+                    // A titled schedule gets its own reminder pill below; a bare time gets an untitled one.
+                    if (detectedAlarmTime != null && detectedReminderSchedule == null) {
                         CreateReminderPill(
                                 modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
@@ -301,6 +304,7 @@ useShortLabel = true,
                         CreateReminderPill(
                                 modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
+                                useShortLabel = buttonCount >= 3,
 onClick = {
                                     val schedule = detectedReminderSchedule
                                     val dateTime = schedule.date.atTime(

@@ -43,16 +43,18 @@ internal fun rememberQuickActionInputs(
     keyboardSwitchText: String?,
     shouldShowPhoneCallAction: Boolean,
 ): QuickActionInputs {
-    val detectedAlarmTime = remember(query, isToolAliasMode) {
-        if (isToolAliasMode) null else SetAlarmHandler.detectAlarmTime(query)
-    }
     val detectedTimerSeconds = remember(query, isToolAliasMode) {
         if (isToolAliasMode) null else StartTimerHandler.detectTimerSeconds(query)
     }
-    val detectedReminderSchedule = remember(query, isToolAliasMode) {
-        if (isToolAliasMode) null
-        else ReminderNaturalLanguageParser.parse(query)?.takeIf { it.title.isNotBlank() }
+    val parsedSchedule = remember(query, isToolAliasMode) {
+        if (isToolAliasMode) null else ReminderNaturalLanguageParser.parse(query)
     }
+    // A timer query already offers its own alarm for when the timer ends.
+    val detectedAlarmTime = remember(query, isToolAliasMode, parsedSchedule, detectedTimerSeconds) {
+        if (isToolAliasMode || detectedTimerSeconds != null) null
+        else SetAlarmHandler.detectAlarmTime(query, parsedSchedule)
+    }
+    val detectedReminderSchedule = parsedSchedule?.takeIf { it.title.isNotBlank() }
     return QuickActionInputs(
         keyboardSwitchText,
         shouldShowPhoneCallAction,

@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.AlarmClock
+import com.tk.quicksearch.reminders.ReminderNaturalLanguageParser
 import com.tk.quicksearch.tools.dateCalculator.DateCalculatorUtils
 import java.time.LocalTime
 
@@ -21,6 +22,14 @@ object SetAlarmHandler {
         if (trimmed.isEmpty()) return null
         return DateCalculatorUtils.parseTimeString(trimmed)
     }
+
+    /**
+     * Returns the time to offer an alarm for: a standalone time in [query], otherwise the time of
+     * day in [schedule] (parsed from the same query). The rest of the query, which a reminder uses
+     * as its title, is ignored, so "call mom at 7pm" offers a 7:00 PM alarm.
+     */
+    internal fun detectAlarmTime(query: String, schedule: ReminderNaturalLanguageParser.Schedule?): LocalTime? =
+        detectAlarmTime(query) ?: schedule?.time
 
     /**
      * Opens the system clock app prefilled with [time]. The clock app's own UI is shown so the user
