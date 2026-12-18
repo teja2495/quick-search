@@ -9,16 +9,16 @@ class LlmModelPickerFilterTest {
     private fun List<LlmTextModel>.ids() = map { it.id }.toSet()
 
     @Test
-    fun geminiKeepsOnlyLatestHydrogenCarbonNeon() {
+    fun geminiKeepsOnlyLatestHeliumCarbonNeon() {
         val catalog =
             models(
                 "gemini-flash-latest",
                 "gemini-pro-latest",
                 "gemini-3.8-flash",
                 "gemma-4-31b-it",
-                "gemini-3-hydrogen",
-                "gemini-3.5-hydrogen-preview",
-                "gemini-3.5-hydrogen",
+                "gemini-4-hydrogen",
+                "gemini-helium-preview",
+                "gemini-helium",
                 "gemini-3-carbon-preview",
                 "gemini-2.5-argon",
                 "gemini-3.1-argon",
@@ -27,7 +27,7 @@ class LlmModelPickerFilterTest {
             )
         assertEquals(
             setOf(
-                "gemini-3.5-hydrogen",
+                "gemini-helium",
                 "gemini-3-carbon-preview",
                 "gemini-3.1-neon-preview",
             ),

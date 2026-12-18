@@ -8,21 +8,27 @@ class LlmDefaultModelsTest {
     private fun models(vararg ids: String) = ids.map { LlmTextModel(it, it) }
 
     @Test
-    fun geminiPicksLatestHydrogen() {
+    fun geminiPicksHeliumOverHydrogen() {
         val catalog =
             models(
                 "gemini-3.8-flash",
                 "gemini-flash-latest",
-                "gemini-3.5-hydrogen",
-                "gemini-4-hydrogen-preview",
                 "gemini-4-hydrogen",
+                "gemini-helium-preview",
+                "gemini-helium",
                 "gemini-4-carbon",
             )
-        assertEquals("gemini-4-hydrogen", LlmDefaultModels.pick(QuickAnswerLlmProviderId.GEMINI, catalog))
+        assertEquals("gemini-helium", LlmDefaultModels.pick(QuickAnswerLlmProviderId.GEMINI, catalog))
     }
 
     @Test
-    fun geminiFallsBackToFlashLatestWithoutHydrogen() {
+    fun geminiPicksVersionedHeliumOverUnversioned() {
+        val catalog = models("gemini-helium", "gemini-5-helium")
+        assertEquals("gemini-5-helium", LlmDefaultModels.pick(QuickAnswerLlmProviderId.GEMINI, catalog))
+    }
+
+    @Test
+    fun geminiFallsBackToFlashLatestWithoutHelium() {
         val catalog = models("gemini-2.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-pro-latest")
         assertEquals("gemini-flash-latest", LlmDefaultModels.pick(QuickAnswerLlmProviderId.GEMINI, catalog))
     }
@@ -83,7 +89,7 @@ class LlmDefaultModelsTest {
     fun builtInDefaultsComeFromFallbackLists() {
         val expected =
             mapOf(
-                QuickAnswerLlmProviderId.GEMINI to "gemini-4-hydrogen",
+                QuickAnswerLlmProviderId.GEMINI to "gemini-helium",
                 QuickAnswerLlmProviderId.OPENAI to "gpt-6-luna",
                 QuickAnswerLlmProviderId.ANTHROPIC to "claude-sonnet-5-5",
                 QuickAnswerLlmProviderId.GROQ to "openai/gpt-oss-120b",

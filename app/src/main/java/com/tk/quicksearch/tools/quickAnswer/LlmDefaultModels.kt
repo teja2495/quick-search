@@ -7,8 +7,9 @@ package com.tk.quicksearch.tools.quickAnswer
  */
 object LlmDefaultModels {
     private const val GEMINI_FLASH_LATEST_ID = "gemini-flash-latest"
-    private val geminiHydrogenRegex =
-        Regex("^gemini-(\\d+(?:\\.\\d+)*)-hydrogen(?:-preview)?$", RegexOption.IGNORE_CASE)
+    /** The version is optional: Helium shipped as plain "gemini-helium", which ranks as version 0. */
+    private val geminiHeliumRegex =
+        Regex("^gemini-(?:(\\d+(?:\\.\\d+)*)-)?helium(?:-preview)?$", RegexOption.IGNORE_CASE)
     private val metaMuseSparkRegex = Regex("^muse-spark-(\\d+(?:\\.\\d+)*)$", RegexOption.IGNORE_CASE)
     private val anthropicSonnetRegex = Regex("^claude-sonnet-(\\d+(?:-\\d+)*)$", RegexOption.IGNORE_CASE)
     private val openAiLunaRegex = Regex("^gpt-(\\d+(?:\\.\\d+)*)-luna$", RegexOption.IGNORE_CASE)
@@ -21,9 +22,9 @@ object LlmDefaultModels {
         QuickAnswerLlmProviderRegistry.definition(providerId)?.preferredModel?.invoke(models)
             ?: models.firstOrNull()?.id.orEmpty()
 
-    /** Latest Gemini Hydrogen (stable over preview of the same version), else Flash Latest. */
+    /** Latest Gemini Helium (stable over preview of the same version), else Flash Latest. */
     internal fun gemini(models: List<LlmTextModel>): String? =
-        latestVersion(models) { id -> geminiHydrogenRegex.find(id)?.groupValues?.get(1)?.split('.') }
+        latestVersion(models) { id -> geminiHeliumRegex.find(id)?.groupValues?.get(1)?.ifEmpty { "0" }?.split('.') }
             ?: models.firstOrNull { it.id == GEMINI_FLASH_LATEST_ID }?.id
 
     internal fun meta(models: List<LlmTextModel>): String? =

@@ -11,8 +11,8 @@ object GeminiModelCatalog {
         val FALLBACK_TEXT_MODELS: List<LlmTextModel> =
                 listOf(
                                 LlmTextModel(
-                                        id = "gemini-4-hydrogen",
-                                        displayName = "Gemini 4 Hydrogen",
+                                        id = "gemini-helium",
+                                        displayName = "Gemini Helium",
                                 ),
                                 LlmTextModel(
                                         id = "gemini-flash-latest",
@@ -31,16 +31,16 @@ object GeminiModelCatalog {
                         .filter { isLikelyTextModel(it.id) }
 
         private val pickerFamilyRegex =
-                Regex("^gemini-(\\d+(?:\\.\\d+)*)-(hydrogen|carbon|neon)(?:-preview)?$")
+                Regex("^gemini-(?:(\\d+(?:\\.\\d+)*)-)?(helium|carbon|neon)(?:-preview)?$")
 
         /**
-         * Picker list: only the newest Hydrogen, Carbon, and Neon. Every other Gemini and Gemma
-         * model stays reachable through search.
+         * Picker list: only the newest Helium, Carbon, and Neon. Every other Gemini and Gemma
+         * model stays reachable through search. Ids without a version (gemini-helium) rank as 0.
          */
         fun pickerModels(models: List<LlmTextModel>): List<LlmTextModel> =
                 LlmModelVersions.filterLatest(models) { id ->
                         pickerFamilyRegex.find(id)?.groupValues?.let {
-                                LlmModelVersions.familyVersion(it[2], it[1].split('.'))
+                                LlmModelVersions.familyVersion(it[2], it[1].ifEmpty { "0" }.split('.'))
                         }
                 }
 
