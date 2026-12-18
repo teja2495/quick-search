@@ -84,6 +84,7 @@ internal object StartupSurfaceSnapshotJson {
     private const val KEY_CUSTOM_NAME = "name"
     private const val KEY_CUSTOM_URL_TEMPLATE = "urlTemplate"
     private const val KEY_CUSTOM_BROWSER_PACKAGE = "browserPackage"
+    private const val KEY_CUSTOM_BROWSER_RESET = "browserReset"
 
     private const val KEY_APP_NAME = "appName"
     private const val KEY_PACKAGE_NAME = "packageName"
@@ -259,6 +260,7 @@ internal object StartupSurfaceSnapshotJson {
                     put(KEY_CUSTOM_NAME, custom.name)
                     put(KEY_CUSTOM_URL_TEMPLATE, custom.urlTemplate)
                     custom.browserPackage?.let { put(KEY_CUSTOM_BROWSER_PACKAGE, it) }
+                    if (custom.browserReset) put(KEY_CUSTOM_BROWSER_RESET, true)
                 }
             }
         }
@@ -301,6 +303,7 @@ internal object StartupSurfaceSnapshotJson {
                         faviconBase64 = null,
                         browserPackage =
                             optString(KEY_CUSTOM_BROWSER_PACKAGE).takeIf { it.isNotBlank() },
+                        browserReset = optBoolean(KEY_CUSTOM_BROWSER_RESET),
                     ),
                 )
             }

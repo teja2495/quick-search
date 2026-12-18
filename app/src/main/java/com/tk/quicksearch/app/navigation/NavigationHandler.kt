@@ -11,6 +11,8 @@ import com.tk.quicksearch.search.apps.appLock.SearchTargetAppLock
 import com.tk.quicksearch.search.contacts.utils.ContactIntentHelpers
 import com.tk.quicksearch.search.core.intentHelpers.IntentHelpers
 import com.tk.quicksearch.searchEngines.SearchEngine
+import com.tk.quicksearch.searchEngines.CustomEngineOpen
+import com.tk.quicksearch.searchEngines.customEngineOpen
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.shared.util.normalizeToBrowsableUrl
@@ -136,7 +138,7 @@ class NavigationHandler(
         }
     }
 
-    /** [alternate] (long press) opens it the opposite way: app ↔ In-App Browser. */
+    /** [alternate] (long press) opens it the opposite way: app ↔ browser, or does nothing without an app. */
     fun openSearchUrl(
         query: String,
         searchEngine: SearchEngine,
@@ -156,6 +158,7 @@ class NavigationHandler(
             } else {
                 null
             }
+        if (alternate && !IntentHelpers.hasAlternateSearchUrl(application, trimmedQuery, searchEngine, amazonDomain)) return
         val targetPackages = SearchTargetAppLock.enginePackages(application, trimmedQuery, searchEngine, amazonDomain)
         AppLockGate.runAfterUnlockAny(application, targetPackages) {
             // Save the query to recent queries
@@ -187,7 +190,8 @@ class NavigationHandler(
             }
 
             is SearchTarget.Browser -> {
-                // Long press on another browser opens the In-App Browser; on the In-App Browser, the same as a tap.
+                // Long press on another browser opens the In-App Browser; on the In-App Browser it does nothing.
+                if (alternate && target.app.packageName == IN_APP_BROWSER_PACKAGE) return
                 val browserPackage = if (alternate) IN_APP_BROWSER_PACKAGE else target.app.packageName
                 AppLockGate.runAfterUnlockAny(application, SearchTargetAppLock.packagesFor(application, trimmedQuery, target)) {
                     if (addToSearchHistory && trimmedQuery.isNotEmpty()) {
@@ -213,37 +217,21 @@ class NavigationHandler(
             }
 
             is SearchTarget.Custom -> {
-                val lockedPackages =
-                    SearchTargetAppLock.packagesFor(application, trimmedQuery, target) +
-                        if (alternate) {
-                            // A long press may open the app that handles the link instead.
-                            SearchTargetAppLock.customLinkPackages(application, trimmedQuery, target.custom.urlTemplate)
-                        } else {
-                            emptyList()
-                        }
-                AppLockGate.runAfterUnlockAny(application, lockedPackages.distinct()) {
+                val urlTemplate = target.custom.urlTemplate
+                val open = customEngineOpen(application, target.custom, longPress = alternate)
+                val browserPackage = (open as? CustomEngineOpen.InBrowser ?: return).browser
+                val lockedPackages = SearchTargetAppLock.customPackages(application, trimmedQuery, urlTemplate, browserPackage)
+                AppLockGate.runAfterUnlockAny(application, lockedPackages) {
                     if (addToSearchHistory && trimmedQuery.isNotEmpty()) {
                         userPreferences.addRecentItem(RecentSearchEntry.Query(trimmedQuery))
                     }
 
-                    val showToast: (Int, String?) -> Unit = { stringResId, formatArg -> showToastCallback(stringResId, formatArg) }
-                    if (alternate) {
-                        IntentHelpers.openCustomSearchUrlAlternate(
-                            application,
-                            trimmedQuery,
-                            target.custom.urlTemplate,
-                            target.custom.browserPackage,
-                            showToast,
-                        )
-                    } else {
-                        IntentHelpers.openCustomSearchUrl(
-                            application,
-                            trimmedQuery,
-                            target.custom.urlTemplate,
-                            target.custom.browserPackage,
-                            showToast,
-                        )
-                    }
+                    IntentHelpers.openCustomSearchUrl(
+                        application,
+                        trimmedQuery,
+                        urlTemplate,
+                        browserPackage,
+                    ) { stringResId, formatArg -> showToastCallback(stringResId, formatArg) }
 
                     onClearQuery()
                 }

@@ -67,7 +67,15 @@ object IntentHelpers {
         SearchIntents.openSearchUrl(context, query, searchEngine, amazonDomain, onShowToast)
     }
 
-    /** Long press on a search engine: the opposite of [openSearchUrl] when there is one. */
+    /** Whether a long press on a search engine opens it differently from a tap. */
+    fun hasAlternateSearchUrl(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        amazonDomain: String? = null,
+    ): Boolean = SearchIntents.hasAlternateSearchUrl(context, query, searchEngine, amazonDomain)
+
+    /** Long press on a search engine: the opposite of [openSearchUrl]. Check [hasAlternateSearchUrl] first. */
     fun openSearchUrlAlternate(
         context: Application,
         query: String,
@@ -76,16 +84,6 @@ object IntentHelpers {
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
         SearchIntents.openSearchUrlAlternate(context, query, searchEngine, amazonDomain, onShowToast)
-    }
-
-    fun openCustomSearchUrlAlternate(
-        context: Application,
-        query: String,
-        urlTemplate: String,
-        browserPackage: String? = null,
-        onShowToast: ((Int, String?) -> Unit)? = null,
-    ) {
-        SearchIntents.openCustomSearchUrlAlternate(context, query, urlTemplate, browserPackage, onShowToast)
     }
 
     fun openBrowserSearch(

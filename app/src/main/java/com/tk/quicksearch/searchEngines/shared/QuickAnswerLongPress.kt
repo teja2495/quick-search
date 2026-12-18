@@ -15,7 +15,8 @@ import com.tk.quicksearch.searchEngines.SearchEngine
 val LocalQuickAnswerMultiModelLauncher = compositionLocalOf<(() -> Unit)?> { null }
 
 /**
- * Opens a search target the opposite way from a tap (app ↔ In-App Browser) for the given query.
+ * Opens a search target the opposite way from a tap (app ↔ In-App Browser, or In-App Browser ↔
+ * default browser for custom engines) for the given query. Does nothing when that would repeat the tap.
  * Provided by the search screen; null elsewhere (settings previews), where long press keeps its
  * fallback.
  */
@@ -50,6 +51,8 @@ fun searchTargetLongPressLabel(target: SearchTarget?): String {
                 } else {
                     R.string.customize_search_engines
                 }
+            target is SearchTarget.Custom && LocalSearchTargetAlternateOpen.current != null ->
+                R.string.in_app_browser_open_in_browser
             target != null && LocalSearchTargetAlternateOpen.current != null ->
                 R.string.search_engine_open_alternate_action
             else -> R.string.customize_search_engines

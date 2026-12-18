@@ -58,6 +58,7 @@ class SearchEngineManager(
         val resolvedPackage = defaultBrowserPackage
         onStateUpdate { it.copy(defaultBrowserPackage = resolvedPackage) }
         customSearchEngines = userPreferences.getCustomSearchEngines()
+        resetMissingCustomEngineBrowsers()
         val savedOrder = userPreferences.getSearchEngineOrder()
         searchTargetsOrder =
             loadSearchTargetsOrder(
@@ -226,6 +227,7 @@ class SearchEngineManager(
                         urlTemplate = normalizedTemplate,
                         faviconBase64 = faviconBase64,
                         browserPackage = browserPackage,
+                        browserReset = false,
                     )
 
                 customSearchEngines =
@@ -365,7 +367,13 @@ class SearchEngineManager(
                         mergeMissingEngines(orderWithoutUnavailableEngines, availableEngines),
                         quickAnswerAvailable,
                     )
-                val updatedOrder = mergeBrowsers(withAvailableEngines, availableBrowsers)
+                resetMissingCustomEngineBrowsers()
+                val customById = customSearchEngines.associateBy { it.id }
+                val withCurrentCustomEngines =
+                    withAvailableEngines.map { target ->
+                        (target as? SearchTarget.Custom)?.let { customById[it.custom.id] }?.let(SearchTarget::Custom) ?: target
+                    }
+                val updatedOrder = mergeBrowsers(withCurrentCustomEngines, availableBrowsers)
                 val browserIds =
                     availableBrowsers.map { buildBrowserId(it.packageName) }.toSet()
                 val updatedDisabled =
@@ -396,6 +404,18 @@ class SearchEngineManager(
                 }
             }
         }
+    }
+
+    /** Saves the In-App Browser for custom engines whose browser is uninstalled or has no default. */
+    private fun resetMissingCustomEngineBrowsers() {
+        val updated =
+            customSearchEngines.map {
+                val browser = resolveCustomEngineBrowser(context, it.urlTemplate, it.browserPackage)
+                if (browser == it.browserPackage) it else it.copy(browserPackage = browser, browserReset = true)
+            }
+        if (updated == customSearchEngines) return
+        customSearchEngines = updated
+        userPreferences.setCustomSearchEngines(updated)
     }
 
     suspend fun refreshDefaultBrowserPackage() = mutationMutex.withLock {

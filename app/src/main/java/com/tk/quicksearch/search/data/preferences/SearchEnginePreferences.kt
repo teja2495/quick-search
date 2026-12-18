@@ -161,6 +161,7 @@ class SearchEnginePreferences(
                                 faviconBase64 = inlineFavicon ?: assetStore.getBase64(faviconAssetId(id)),
                                 browserPackage =
                                     decodeCustomEngineBrowserPackage(item.optString("browserPackage")),
+                                browserReset = item.optBoolean("browserReset"),
                             ),
                         )
                     }
@@ -265,6 +266,7 @@ class SearchEnginePreferences(
                     put("urlTemplate", engine.urlTemplate)
                     put("faviconBase64", inlineFavicon)
                     put("browserPackage", encodeCustomEngineBrowserPackage(engine.browserPackage))
+                    if (engine.browserReset) put("browserReset", true)
                 }
             array.put(item)
         }

@@ -27,6 +27,8 @@ data class CustomSearchEngine(
         val urlTemplate: String,
         val faviconBase64: String? = null,
         val browserPackage: String? = null,
+        /** [browserPackage] became the In-App Browser because the picked one is gone; cleared on save. */
+        val browserReset: Boolean = false,
 )
 
 data class CustomTool(

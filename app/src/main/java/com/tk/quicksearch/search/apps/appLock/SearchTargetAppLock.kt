@@ -10,8 +10,9 @@ import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
 import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
 import com.tk.quicksearch.searchEngines.buildSearchUrl
 import com.tk.quicksearch.searchEngines.getAppPackageCandidates
+import com.tk.quicksearch.searchEngines.isWebSearchTemplate
+import com.tk.quicksearch.searchEngines.resolveCustomEngineBrowser
 import com.tk.quicksearch.searchEngines.resolveDefaultBrowserPackage
-import java.util.Locale
 
 /**
  * Works out which installed apps a search target could open, so a locked app (YouTube, Spotify, a
@@ -53,25 +54,18 @@ object SearchTargetAppLock {
         urlTemplate: String,
         browserPackage: String?,
     ): List<String> {
-        if (!browserPackage.isNullOrBlank()) return browserPackages(browserPackage)
-        // "Default Browser" opens web links (a template without a scheme is one) in the default browser
-        // even when an app claims them.
-        val scheme = Uri.parse(urlTemplate).scheme?.lowercase(Locale.ROOT)
-        val defaultBrowser =
-            if (scheme == null || scheme == "http" || scheme == "https") {
-                resolveDefaultBrowserPackage(context)?.takeUnless { it == "android" }
+        val browser = resolveCustomEngineBrowser(context, urlTemplate, browserPackage)
+        if (browser != null) return browserPackages(browser)
+        // "Default Browser" opens web links in the default browser even when an app claims them; other
+        // links open the app that handles them.
+        val opened =
+            if (isWebSearchTemplate(urlTemplate)) {
+                resolveDefaultBrowserPackage(context)
             } else {
-                null
+                context.resolveUrlHandler(buildCustomSearchUrl(query, urlTemplate))
             }
-        return if (defaultBrowser != null) listOf(defaultBrowser) else customLinkPackages(context, query, urlTemplate)
+        return listOfNotNull(opened)
     }
-
-    /** The app that handles a custom engine's link, which a long press may open. */
-    fun customLinkPackages(
-        context: Context,
-        query: String,
-        urlTemplate: String,
-    ): List<String> = listOfNotNull(context.resolveUrlHandler(buildCustomSearchUrl(query, urlTemplate)))
 
     private fun Context.isInstalled(packageName: String): Boolean =
         packageManager.getLaunchIntentForPackage(packageName) != null

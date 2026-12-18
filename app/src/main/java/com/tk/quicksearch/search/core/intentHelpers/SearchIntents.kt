@@ -18,6 +18,7 @@ import com.tk.quicksearch.searchEngines.IN_APP_BROWSER_PACKAGE
 import com.tk.quicksearch.searchEngines.buildCustomSearchUrl
 import com.tk.quicksearch.searchEngines.buildSearchUrl
 import com.tk.quicksearch.searchEngines.getDisplayNameResId
+import com.tk.quicksearch.searchEngines.resolveCustomEngineBrowser
 import com.tk.quicksearch.searchEngines.resolveDefaultBrowserPackage
 import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import java.util.Locale
@@ -64,10 +65,23 @@ internal object SearchIntents {
         }
     }
 
+    /** Whether the engine can open both in an app and in a browser, so a long press differs from a tap. */
+    fun hasAlternateSearchUrl(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        amazonDomain: String? = null,
+    ): Boolean {
+        val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
+        if (!isWebUrl(searchUrl)) return false
+        return (searchEngine.nativeLaunch != null && isEngineAppInstalled(context, searchEngine)) ||
+            hasNativeAppForUrl(context, searchUrl)
+    }
+
     /**
      * Long press on a search engine: the opposite of [openSearchUrl]. A tap that opens the engine's app
      * opens the selected browser instead, and a tap that opens a browser opens the engine's app instead.
-     * With no app to open, does what a tap does.
+     * Callers check [hasAlternateSearchUrl] first; with no app to open there is nothing to do.
      */
     fun openSearchUrlAlternate(
         context: Application,
@@ -77,10 +91,7 @@ internal object SearchIntents {
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
         val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
-        if (!isWebUrl(searchUrl)) {
-            openSearchUrl(context, query, searchEngine, amazonDomain, onShowToast)
-            return
-        }
+        if (!isWebUrl(searchUrl)) return
         val nativeLaunch = searchEngine.nativeLaunch?.takeIf { isEngineAppInstalled(context, searchEngine) }
         val tapOpensApp =
             allowsApp(context, searchEngine) && (nativeLaunch != null || hasNativeAppForUrl(context, searchUrl))
@@ -92,25 +103,7 @@ internal object SearchIntents {
             nativeLaunch(context, query)
             return
         }
-        if (tryOpenInNativeApp(context, searchUrl)) return
-        openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
-    }
-
-    /**
-     * Long press on a custom search engine: opens the app that handles the link when there is one,
-     * since a tap always opens the engine's own browser. Otherwise does what a tap does.
-     */
-    fun openCustomSearchUrlAlternate(
-        context: Application,
-        query: String,
-        urlTemplate: String,
-        browserPackage: String? = null,
-        onShowToast: ((Int, String?) -> Unit)? = null,
-    ) {
-        val rawUrl = buildCustomSearchUrl(query, urlTemplate)
-        val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
-        if (isWebUrl(url) && tryOpenInNativeApp(context, url)) return
-        openCustomSearchUrl(context, query, urlTemplate, browserPackage, onShowToast)
+        tryOpenInNativeApp(context, searchUrl)
     }
 
     fun openBrowserSearch(
@@ -217,7 +210,8 @@ internal object SearchIntents {
 
     /**
      * Opens a custom search engine in the browser picked for that engine; a null [browserPackage] is
-     * "Default Browser". The global "Open results in" settings apply only to built-in engines.
+     * "Default Browser". A browser that is gone is replaced by the In-App Browser.
+     * The global "Open results in" settings apply only to built-in engines.
      */
     fun openCustomSearchUrl(
         context: Application,
@@ -227,8 +221,9 @@ internal object SearchIntents {
         onShowToast: ((Int, String?) -> Unit)? = null,
     ) {
         val rawUrl = buildCustomSearchUrl(query, urlTemplate)
-        if (!browserPackage.isNullOrBlank()) {
-            openBrowserUrl(context, rawUrl, browserPackage, onShowToast)
+        val browser = resolveCustomEngineBrowser(context, urlTemplate, browserPackage)
+        if (browser != null) {
+            openBrowserUrl(context, rawUrl, browser, onShowToast)
             return
         }
         val url = normalizeToBrowsableUrl(rawUrl) ?: rawUrl
