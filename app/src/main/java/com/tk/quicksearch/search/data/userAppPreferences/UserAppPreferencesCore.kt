@@ -480,6 +480,10 @@ open class UserAppPreferencesCore(protected val context: Context) {
     fun actionFor(gesture: HomeGesture, isDefaultLauncher: Boolean = true): HomeSwipeGestureAction =
         gesturesPreferences.actionFor(gesture, isDefaultLauncher)
 
+    fun savedActionFor(gesture: HomeGesture): HomeSwipeGestureAction? = gesturesPreferences.savedActionFor(gesture)
+
+    fun clearActionFor(gesture: HomeGesture) = gesturesPreferences.clearActionFor(gesture)
+
     fun setActionFor(direction: SwipeDirection, action: SwipeGestureAction) =
         gesturesPreferences.setActionFor(direction, action)
 

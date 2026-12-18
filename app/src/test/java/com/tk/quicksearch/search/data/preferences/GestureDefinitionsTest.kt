@@ -17,6 +17,13 @@ class GestureDefinitionsTest {
     }
 
     @Test
+    fun doubleTapSleepsByDefaultOnlyAsLauncherWithAccessibility() {
+        assertEquals(HomeSwipeGestureAction.LOCK_SCREEN, homeDoubleTapDefaultAction(true) { true })
+        assertEquals(HomeSwipeGestureAction.NONE, homeDoubleTapDefaultAction(true) { false })
+        assertEquals(HomeSwipeGestureAction.NONE, homeDoubleTapDefaultAction(false) { true })
+    }
+
+    @Test
     fun notchRowsAppendOnlyOnSupportedDevices() {
         val homeIds = GestureSettingTarget.searchableRows(false).map { it.searchId }
         val allIds = GestureSettingTarget.searchableRows(true).map { it.searchId }

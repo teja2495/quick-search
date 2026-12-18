@@ -242,6 +242,7 @@ internal fun SearchScreenContent(
     }
     val isCalculatorMode = state.calculatorState.isCalculatorMode
     val isDefaultLauncher = context.cachedDefaultHomeAppStatus()
+    val promptDoubleTapAccessibility = rememberDoubleTapAccessibilityPrompt()
 
     LaunchedEffect(state.hasUsagePermission, state.pinnedNonAppItemOrder) {
         if (
@@ -693,7 +694,7 @@ internal fun SearchScreenContent(
                 onLauncherOverscrollUp = onLauncherSwipeUp,
                 onLauncherOverscrollDown = onLauncherSwipeDown,
                 onHomeDoubleTap = {
-                    if (!areHomeGesturesBlocked() && state.query.isBlank()) {
+                    if (!areHomeGesturesBlocked() && state.query.isBlank() && !promptDoubleTapAccessibility()) {
                         homeDoubleTapAction.performHomeGesture(
                             homeDoubleTapCustomActionJson,
                             homeDoubleTapAliasTarget,

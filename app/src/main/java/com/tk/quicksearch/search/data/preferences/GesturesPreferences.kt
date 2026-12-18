@@ -55,9 +55,15 @@ class GesturesPreferences(
             ?: direction.defaultAction
 
     fun actionFor(gesture: HomeGesture, isDefaultLauncher: Boolean = true): HomeSwipeGestureAction =
+        savedActionFor(gesture) ?: gesture.defaultAction(isDefaultLauncher)
+
+    /** The action saved for [gesture], or null when it still uses its default. */
+    fun savedActionFor(gesture: HomeGesture): HomeSwipeGestureAction? =
         prefs.getString(gesture.actionKey, null)
             ?.let { stored -> HomeSwipeGestureAction.entries.firstOrNull { it.name == stored } }
-            ?: gesture.defaultAction(isDefaultLauncher)
+
+    /** Returns [gesture] to its default action. */
+    fun clearActionFor(gesture: HomeGesture) = setOptionalValue(gesture.actionKey, null)
 
     fun setActionFor(direction: SwipeDirection, action: SwipeGestureAction) =
         setAction(direction.actionKey, action.name)

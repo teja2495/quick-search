@@ -102,6 +102,12 @@ enum class HomeGesture(
         listOf(NONE) + if (isDefaultLauncher) actions.filterNot { it == CLOSE_QUICK_SEARCH } else actions
 }
 
+/** Double tap sleeps by default only where it can work: as the launcher, with accessibility granted. */
+internal inline fun homeDoubleTapDefaultAction(
+    isDefaultLauncher: Boolean,
+    hasAccessibility: () -> Boolean,
+): HomeSwipeGestureAction = if (isDefaultLauncher && hasAccessibility()) LOCK_SCREEN else NONE
+
 internal val SwipeDirection.actionKey: String get() = "${preferencePrefix}_action"
 internal val HomeGesture.actionKey: String get() = "${preferencePrefix}_action"
 internal val SwipeDirection.customActionKey: String get() = "${preferencePrefix}_custom_action"

@@ -50,6 +50,7 @@ import com.tk.quicksearch.search.data.preferences.resolveLauncherSwipeRightActio
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
+import com.tk.quicksearch.search.searchScreen.homeDoubleTapDefault
 import com.tk.quicksearch.search.searchScreen.shouldCloseSearchSurfaceAfterExternalNavigation
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
@@ -167,6 +168,8 @@ internal fun rememberRouteGestures(
     var homeSwipeDownAction by remember {
         mutableStateOf(gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, isDefaultLauncher))
     }
+    // Resolved off the main thread on resume, which also runs when the screen first opens.
+    var homeDoubleTapDefaultAction by remember { mutableStateOf(HomeSwipeGestureAction.NONE) }
     var homeDoubleTapAction by remember {
         mutableStateOf(gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP))
     }
@@ -210,7 +213,7 @@ internal fun rememberRouteGestures(
             swipeAliasTargets = listOf(gesturePreferences.aliasTargetFor(SwipeDirection.RIGHT), gesturePreferences.aliasTargetFor(SwipeDirection.LEFT), gesturePreferences.aliasTargetFor(SwipeDirection.UP), gesturePreferences.aliasTargetFor(SwipeDirection.DOWN))
             homeSwipeUpAction = gesturePreferences.actionFor(HomeGesture.SWIPE_UP, isDefaultLauncher)
             homeSwipeDownAction = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, isDefaultLauncher)
-            homeDoubleTapAction = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
+            homeDoubleTapAction = gesturePreferences.savedActionFor(HomeGesture.DOUBLE_TAP) ?: homeDoubleTapDefaultAction
             homeCustomSwipeActions =
                 listOf(
                     gesturePreferences.customActionFor(HomeGesture.SWIPE_UP),
@@ -235,20 +238,22 @@ internal fun rememberRouteGestures(
                     val swipeDown = gesturePreferences.actionFor(HomeGesture.SWIPE_DOWN, defaultLauncher)
                     // Clear the lock action only when the user turned the service off. A service that is
                     // on but not running yet (or stopped by Android) must not wipe the user's choice.
+                    // Clearing (not saving None) lets Sleep come back when the service is turned on again.
                     // Check the saved action first so the accessibility lookups only run when it matters.
                     if (
-                        gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP) == HomeSwipeGestureAction.LOCK_SCREEN &&
+                        gesturePreferences.savedActionFor(HomeGesture.DOUBLE_TAP) == HomeSwipeGestureAction.LOCK_SCREEN &&
                         !LockScreenAccessibilityService.isEnabled(context) &&
                         !LockScreenAccessibilityService.isTurnedOnInSettings(context)
                     ) {
-                        gesturePreferences.setActionFor(HomeGesture.DOUBLE_TAP, HomeSwipeGestureAction.NONE)
+                        gesturePreferences.clearActionFor(HomeGesture.DOUBLE_TAP)
                     }
-                    val doubleTap = gesturePreferences.actionFor(HomeGesture.DOUBLE_TAP)
+                    val doubleTapDefault = homeDoubleTapDefault(context, defaultLauncher)
                     withContext(Dispatchers.Main.immediate) {
                         isDefaultLauncher = defaultLauncher
                         homeSwipeUpAction = swipeUp
                         homeSwipeDownAction = swipeDown
-                        homeDoubleTapAction = doubleTap
+                        homeDoubleTapDefaultAction = doubleTapDefault
+                        homeDoubleTapAction = gesturePreferences.savedActionFor(HomeGesture.DOUBLE_TAP) ?: doubleTapDefault
                     }
                 }
             }

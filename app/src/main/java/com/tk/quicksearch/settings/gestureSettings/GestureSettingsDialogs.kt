@@ -20,6 +20,7 @@ import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.resolveLauncherSwipeRightAction
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
+import com.tk.quicksearch.search.searchScreen.homeDoubleTapDefault
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.permissions.LockScreenAccessibilityDisclosureDialog
 import com.tk.quicksearch.shared.permissions.shouldShowAccessibilityDisclosure
@@ -39,6 +40,7 @@ internal class GestureSettingsState(
     var aliasTargets by mutableStateOf(SwipeDirection.entries.associateWith(preferences::aliasTargetFor))
     var isLauncherSwipeRightEnabled by mutableStateOf(preferences.isLauncherSwipeRightEnabled())
         private set
+    private var doubleTapDefaultAction = HomeSwipeGestureAction.NONE
     var homeActions by mutableStateOf(
         HomeGesture.entries.associateWith { gesture -> preferences.actionFor(gesture, isDefaultLauncher) },
     )
@@ -108,7 +110,24 @@ internal class GestureSettingsState(
             }
             pendingLockScreenGesture = null
         }
-        homeActions = homeActions + (HomeGesture.DOUBLE_TAP to preferences.actionFor(HomeGesture.DOUBLE_TAP))
+        refreshDoubleTap(context)
+    }
+
+    fun refreshDoubleTap(context: Context) {
+        doubleTapDefaultAction = homeDoubleTapDefault(context, isDefaultLauncher)
+        val action = preferences.savedActionFor(HomeGesture.DOUBLE_TAP) ?: doubleTapDefaultAction
+        homeActions = homeActions + (HomeGesture.DOUBLE_TAP to action)
+    }
+
+    /** Double tap's default depends on permissions, so it is cleared instead of saved as a choice. */
+    private fun resetHome(gesture: HomeGesture) {
+        if (gesture == HomeGesture.DOUBLE_TAP) {
+            preferences.clearActionFor(gesture)
+            homeActions = homeActions + (gesture to doubleTapDefaultAction)
+        } else {
+            preferences.setActionFor(gesture, gesture.defaultAction)
+            homeActions = homeActions + (gesture to gesture.defaultAction)
+        }
     }
 
     fun save(
@@ -186,9 +205,8 @@ internal class GestureSettingsState(
         }
         HomeGesture.entries.forEach { gesture ->
             if (homeCustomActions[gesture] == actionJson) {
-                preferences.setActionFor(gesture, gesture.defaultAction)
+                resetHome(gesture)
                 preferences.setCustomActionFor(gesture, null)
-                homeActions = homeActions + (gesture to gesture.defaultAction)
                 homeCustomActions = homeCustomActions + (gesture to null)
             }
         }
@@ -199,7 +217,10 @@ internal class GestureSettingsState(
             if (aliasTargets[direction] == targetId) save(direction, direction.defaultAction)
         }
         HomeGesture.entries.forEach { gesture ->
-            if (homeAliasTargets[gesture] == targetId) saveHome(gesture, gesture.defaultAction)
+            if (homeAliasTargets[gesture] == targetId) {
+                saveHome(gesture, gesture.defaultAction)
+                resetHome(gesture)
+            }
         }
     }
 
@@ -254,7 +275,10 @@ internal fun rememberGestureSettingsState(
                 isDefaultLauncher = isDefaultLauncher,
                 isLockScreenAccessibilityEnabled = LockScreenAccessibilityService.isEnabled(context),
                 onSwipeLeftMovedOffSettings = { searchViewModel.setSettingsIconEnabled(true) },
-            ).also { state -> initialTarget?.let { target -> state.open(target, context) } }
+            ).also { state ->
+                state.refreshDoubleTap(context)
+                initialTarget?.let { target -> state.open(target, context) }
+            }
         }
     DisposableEffect(lifecycleOwner, context) {
         val observer =
