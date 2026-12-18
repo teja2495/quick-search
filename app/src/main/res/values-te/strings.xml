@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">నేపథ్యం</string>
     <string name="widget_slider_transparency_border">అంచు</string>
     <string name="widget_text_icon_color">టెక్స్ట్ &amp; ఐకాన్ రంగు</string>
+    <string name="widget_outer_layer_color">బయటి పొర రంగు</string>
     <string name="widget_text_icon_color_black">నలుపు</string>
     <string name="widget_text_icon_color_white">తెలుపు</string>
     <string name="widget_text_color">టెక్స్ట్ రంగు</string>

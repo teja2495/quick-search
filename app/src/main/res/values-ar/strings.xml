@@ -1382,6 +1382,7 @@
     <string name="widget_slider_transparency_background">الخلفية</string>
     <string name="widget_slider_transparency_border">الإطار</string>
     <string name="widget_text_icon_color">لون النص والأيقونات</string>
+    <string name="widget_outer_layer_color">لون الطبقة الخارجية</string>
     <string name="widget_text_icon_color_black">أسود</string>
     <string name="widget_text_icon_color_white">أبيض</string>
     <string name="widget_text_color">لون النص</string>

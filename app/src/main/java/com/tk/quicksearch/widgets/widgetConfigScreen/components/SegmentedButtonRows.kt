@@ -11,6 +11,9 @@ import com.tk.quicksearch.widgets.searchWidget.MicAction
 import com.tk.quicksearch.widgets.utils.BorderColorOption
 import com.tk.quicksearch.widgets.utils.SearchIconDisplay
 import com.tk.quicksearch.widgets.utils.TextIconColorOverride
+import com.tk.quicksearch.widgets.utils.LocalWidgetAccent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.platform.LocalContext
 import com.tk.quicksearch.widgets.utils.WidgetTheme
 
 /** Light, Dark or System; nothing is selected while a background color overrides the theme. */
@@ -70,29 +73,40 @@ fun TextIconColorChoiceSegmentedButtonRow(
     selectedOverride: TextIconColorOverride,
     onSelectionChange: (TextIconColorOverride) -> Unit,
 ) {
+    val accent =
+        if (LocalWidgetAccent.current != null) listOf(accentChoiceOption(TextIconColorOverride.ACCENT)) else emptyList()
     ConnectedChoiceGroup(
         options =
-            listOf(
-                ChoiceOption(TextIconColorOverride.THEME, stringResource(R.string.settings_app_theme_title)),
+            listOf(ChoiceOption(TextIconColorOverride.THEME, stringResource(R.string.settings_app_theme_title))) +
+                accent +
                 ChoiceOption(
                     TextIconColorOverride.WHITE,
                     stringResource(R.string.widget_text_icon_color_white),
                     icon = MaterialSymbols.LightMode,
-                ),
+                ) +
                 ChoiceOption(
                     TextIconColorOverride.BLACK,
                     stringResource(R.string.widget_text_icon_color_black),
                     icon = MaterialSymbols.DarkMode,
                 ),
-            ),
         selected = selectedOverride,
         onSelect = onSelectionChange,
     )
 }
 
+/** The wallpaper accent choice, shown with the accent as its swatch. */
+@Composable
+private fun <T> accentChoiceOption(value: T): ChoiceOption<T> =
+    ChoiceOption(
+        value,
+        stringResource(R.string.settings_search_bar_color_accent),
+        swatch = LocalWidgetAccent.current?.color(LocalContext.current, isSystemInDarkTheme()),
+    )
+
 /**
- * Border color choice: White, Black (or Device with the device theme background) and Custom. Custom
- * shows a palette icon until a color is saved, then that color as a swatch.
+ * Border color choice: Accent where the wallpaper accent can be read, White, Black (or Device with
+ * the device theme background) and Custom. Custom shows a palette icon until a color is saved, then
+ * that color as a swatch.
  */
 @Composable
 fun BorderColorChoiceSegmentedButtonRow(
@@ -103,7 +117,10 @@ fun BorderColorChoiceSegmentedButtonRow(
     onWhiteClick: () -> Unit,
     onBlackClick: () -> Unit,
     onCustomClick: () -> Unit,
+    onAccentClick: () -> Unit,
 ) {
+    val accent =
+        if (LocalWidgetAccent.current != null) listOf(accentChoiceOption(BorderColorOption.ACCENT)) else emptyList()
     val fixed =
         if (useDeviceTheme) {
             listOf(ChoiceOption(BorderColorOption.DEVICE_THEME, stringResource(R.string.common_theme_device)))
@@ -123,7 +140,7 @@ fun BorderColorChoiceSegmentedButtonRow(
         }
     ConnectedChoiceGroup(
         options =
-            fixed +
+            accent + fixed +
                 ChoiceOption(
                     BorderColorOption.CUSTOM,
                     stringResource(R.string.common_custom),
@@ -137,6 +154,7 @@ fun BorderColorChoiceSegmentedButtonRow(
                 BorderColorOption.WHITE -> onWhiteClick()
                 BorderColorOption.BLACK -> onBlackClick()
                 BorderColorOption.CUSTOM -> onCustomClick()
+                BorderColorOption.ACCENT -> onAccentClick()
             }
         },
     )

@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">پس منظر</string>
     <string name="widget_slider_transparency_border">بارڈر</string>
     <string name="widget_text_icon_color">متن اور آئیکن کا رنگ</string>
+    <string name="widget_outer_layer_color">بیرونی پرت کا رنگ</string>
     <string name="widget_text_icon_color_black">سیاہ</string>
     <string name="widget_text_icon_color_white">سفید</string>
     <string name="widget_text_color">متن کا رنگ</string>

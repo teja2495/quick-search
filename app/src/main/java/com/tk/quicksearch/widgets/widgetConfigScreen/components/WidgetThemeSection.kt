@@ -8,6 +8,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.platform.LocalContext
+import com.tk.quicksearch.widgets.utils.LocalWidgetAccent
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -34,7 +37,14 @@ fun WidgetThemeSection(
             onStateChange = onStateChange,
             // Picking a background makes text and icons follow it again, so a white override can't
             // leave them invisible on a light background; they can still be overridden afterwards.
-            onBackgroundChange = { it.copy(textIconColorOverride = TextIconColorOverride.THEME) },
+            // Accent already picks the shade that reads on the new background, so it stays.
+            onBackgroundChange = {
+                if (it.textIconColorOverride == TextIconColorOverride.ACCENT) {
+                    it
+                } else {
+                    it.copy(textIconColorOverride = TextIconColorOverride.THEME)
+                }
+            },
         )
         WidgetSettingTile(title = stringResource(R.string.widget_border_color), index = 1, count = 2) {
             BorderColorChoiceSegmentedButtonRow(
@@ -53,6 +63,9 @@ fun WidgetThemeSection(
                 onCustomClick = {
                     showCustomBorderColorDialog = true
                 },
+                onAccentClick = {
+                    onStateChange(state.copy(borderColorOption = BorderColorOption.ACCENT))
+                },
             )
         }
     }
@@ -65,6 +78,9 @@ fun WidgetThemeSection(
                     BorderColorOption.BLACK -> Color.Black
                     BorderColorOption.CUSTOM -> Color(state.borderColor)
                     BorderColorOption.DEVICE_THEME -> MaterialTheme.colorScheme.primary
+                    BorderColorOption.ACCENT ->
+                        LocalWidgetAccent.current?.color(LocalContext.current, isSystemInDarkTheme())
+                            ?: MaterialTheme.colorScheme.primary
                 },
             onDismiss = { showCustomBorderColorDialog = false },
             onConfirm = { color ->

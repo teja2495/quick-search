@@ -1324,6 +1324,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_slider_transparency_background">Achtergrond</string>
     <string name="widget_slider_transparency_border">Rand</string>
     <string name="widget_text_icon_color">Tekst- en icoonkleur</string>
+    <string name="widget_outer_layer_color">Kleur buitenste laag</string>
     <string name="widget_text_icon_color_black">Zwart</string>
     <string name="widget_text_icon_color_white">Wit</string>
     <string name="widget_text_color">Tekstkleur</string>

@@ -55,7 +55,7 @@ internal fun WidgetPreferences.mediaControlsColors(
             ?: when (textIconColorOverride) {
                 TextIconColorOverride.BLACK -> Color.Black
                 TextIconColorOverride.WHITE -> Color.White
-                TextIconColorOverride.THEME -> if (background.luminance() > LightColorLuminance) Color.Black else Color.White
+                TextIconColorOverride.THEME, TextIconColorOverride.ACCENT -> if (background.luminance() > LightColorLuminance) Color.Black else Color.White
             }
     return MediaControlsColors(background = background, content = content)
 }

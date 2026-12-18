@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -25,6 +26,7 @@ import androidx.glance.layout.width
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.color.ColorProvider as DayNightColorProvider
 import androidx.glance.unit.ColorProvider
+import com.tk.quicksearch.R
 import com.tk.quicksearch.app.MainActivity
 import com.tk.quicksearch.widgets.utils.BorderColorOption
 import com.tk.quicksearch.widgets.utils.TextIconColorOverride
@@ -37,6 +39,9 @@ import com.tk.quicksearch.widgets.utils.WidgetTheme
 import com.tk.quicksearch.widgets.utils.enforceVariantConstraints
 import com.tk.quicksearch.widgets.utils.toWidgetPreferences
 import com.tk.quicksearch.widgets.utils.withSearchBarDefaults
+import com.tk.quicksearch.search.data.preferences.UiPreferences
+import com.tk.quicksearch.widgets.utils.WidgetAccent
+import com.tk.quicksearch.widgets.utils.OuterLayerColor
 import kotlin.math.roundToInt
 
 internal const val MIN_RENDERABLE_WIDTH_DP = 48f
@@ -68,10 +73,15 @@ class SearchWidget(
         val prefs = currentState<Preferences>()
         val context = LocalContext.current
         val storedConfig = prefs.toWidgetPreferences(context).enforceVariantConstraints(variant)
+        // The app's accent; the widgets redraw when it changes.
+        val accent = WidgetAccent.resolve(context)
         // Until it is configured, a search bar draws with the same defaults its settings start from.
         val config =
             if (variant == WidgetVariant.STANDARD && prefs.asMap().isEmpty()) {
-                storedConfig.withSearchBarDefaults()
+                storedConfig.withSearchBarDefaults(
+                    useAccent = WidgetAccent.readsWallpaper(context),
+                    appThemeMode = UiPreferences(context).getAppThemeMode(),
+                )
             } else {
                 storedConfig
             }
@@ -160,7 +170,7 @@ class SearchWidget(
                 .roundToInt()
                 .coerceAtLeast(1)
         val groupHeightPx = (groupHeightDp.value * density).roundToInt().coerceAtLeast(1)
-        val colors = calculateColors(config, borderWidthPx)
+        val colors = calculateColors(config, borderWidthPx, accent)
 
         val hasDefaultBackground = isDefaultBackgroundStyle(config)
         val useDynamicSystemBackground =
@@ -198,7 +208,8 @@ class SearchWidget(
                     widthPx = groupWidthPx,
                     heightPx = groupHeightPx,
                     backgroundColor =
-                        colors.backgroundColor.copy(alpha = colors.backgroundColor.alpha * SEARCH_GROUP_FILL_ALPHA),
+                        (colors.outerLayerColor ?: colors.backgroundColor)
+                            .copy(alpha = colors.backgroundColor.alpha * SEARCH_GROUP_FILL_ALPHA),
                     borderColor = null,
                     borderWidthPx = 0,
                     cornerRadiusPx = groupCornerRadiusPx,
@@ -307,12 +318,15 @@ class SearchWidget(
         val borderColorProvider: ColorProvider? = borderColor?.let(::ColorProvider),
         val textIconColorProvider: ColorProvider = ColorProvider(textIconColor),
         val searchIconColorProvider: ColorProvider = textIconColorProvider,
+        /** The outer layer's opaque color when it isn't the background's; drawn at the background's opacity. */
+        val outerLayerColor: Color? = null,
     )
 
     @Composable
     private fun calculateColors(
         config: WidgetPreferences,
         borderWidthPx: Int,
+        widgetAccent: WidgetAccent?,
     ): WidgetColors {
         val context = LocalContext.current
         val isSystemInDarkTheme =
@@ -347,6 +361,12 @@ class SearchWidget(
                     effectiveTheme,
                     config.backgroundAlpha,
                 )
+        val resolvedAccent = widgetAccent ?: WidgetAccent.System
+        val fixedAccent = resolvedAccent as? WidgetAccent.Fixed
+
+        fun accent(onDarkBackground: Boolean): Color = resolvedAccent.color(context, onDarkBackground)
+        val isDarkBackground =
+            resolvedCustomBackgroundColor?.let { it.luminance() < 0.5f } ?: (effectiveTheme == WidgetTheme.DARK)
         val borderColor =
             if (borderWidthPx > 0) {
                 if (config.borderColorOption == BorderColorOption.DEVICE_THEME && deviceThemeBackgroundColor != null) {
@@ -357,12 +377,13 @@ class SearchWidget(
                         config.borderAlpha,
                         effectiveTheme,
                         config.borderColorOption,
+                        accentColor = accent(isDarkBackground),
                     )
                 }
             } else {
                 null
             }
-        val textIconColor =
+        val themeTextIconColor =
             WidgetColorUtils.getTextIconColor(
                 config.theme,
                 config.backgroundAlpha,
@@ -370,17 +391,31 @@ class SearchWidget(
                 customBackgroundColor = resolvedCustomBackgroundColor,
                 isSystemInDarkTheme,
             )
+        val usesAccentText = config.textIconColorOverride == TextIconColorOverride.ACCENT
+        // Accent text takes the accent shade that reads where the theme would put white or black.
+        val textIconColor =
+            if (usesAccentText) accent(themeTextIconColor.luminance() > 0.5f) else themeTextIconColor
+        val textIconFollowsSystem =
+            useDynamicSystemColors && config.textIconColorOverride == TextIconColorOverride.THEME
 
         val searchIconColorRes =
             WidgetColorUtils.searchIconAccentColorRes(
-                textIconColor = textIconColor,
-                followsSystem = useDynamicSystemColors && config.textIconColorOverride == TextIconColorOverride.THEME,
+                textIconColor = themeTextIconColor,
+                followsSystem = useDynamicSystemColors && (textIconFollowsSystem || usesAccentText),
             )
         return WidgetColors(
             backgroundColor = backgroundColor,
             borderColor = borderColor,
             textIconColor = textIconColor,
-            searchIconColorProvider = ColorProvider(searchIconColorRes),
+            outerLayerColor =
+                if (config.outerLayerColor == OuterLayerColor.ACCENT) accent(isDarkBackground) else null,
+            searchIconColorProvider =
+                when {
+                    fixedAccent == null -> ColorProvider(searchIconColorRes)
+                    useDynamicSystemColors && (textIconFollowsSystem || usesAccentText) ->
+                        DayNightColorProvider(day = accent(false), night = accent(true))
+                    else -> ColorProvider(accent(themeTextIconColor.luminance() > 0.5f))
+                },
             backgroundColorProvider =
                 if (deviceThemeBackgroundColorRes != null) {
                     ColorProvider(deviceThemeBackgroundColorRes)
@@ -404,6 +439,7 @@ class SearchWidget(
                                     config.borderAlpha,
                                     WidgetTheme.LIGHT,
                                     config.borderColorOption,
+                                    accentColor = accent(onDarkBackground = false),
                                 ).compositeOver(lightBackground),
                             night =
                                 WidgetColorUtils.getBorderColor(
@@ -411,6 +447,7 @@ class SearchWidget(
                                     config.borderAlpha,
                                     WidgetTheme.DARK,
                                     config.borderColorOption,
+                                    accentColor = accent(onDarkBackground = true),
                                 ).compositeOver(darkBackground),
                         )
                     } else {
@@ -420,7 +457,14 @@ class SearchWidget(
                     null
                 },
             textIconColorProvider =
-                if (useDynamicSystemColors && config.textIconColorOverride == TextIconColorOverride.THEME) {
+                if (useDynamicSystemColors && usesAccentText) {
+                    if (fixedAccent == null) {
+                        // A resource, so the launcher switches the accent shade with dark mode.
+                        ColorProvider(R.color.quick_search_widget_search_accent)
+                    } else {
+                        DayNightColorProvider(day = accent(false), night = accent(true))
+                    }
+                } else if (textIconFollowsSystem) {
                     DayNightColorProvider(
                         day =
                             WidgetColorUtils.getTextIconColor(

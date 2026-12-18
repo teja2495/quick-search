@@ -1302,6 +1302,7 @@
     <string name="widget_slider_transparency_background">Nền</string>
     <string name="widget_slider_transparency_border">Viền</string>
     <string name="widget_text_icon_color">Màu văn bản và biểu tượng</string>
+    <string name="widget_outer_layer_color">Màu lớp ngoài</string>
     <string name="widget_text_icon_color_black">Đen</string>
     <string name="widget_text_icon_color_white">Trắng</string>
     <string name="widget_text_color">Màu văn bản</string>

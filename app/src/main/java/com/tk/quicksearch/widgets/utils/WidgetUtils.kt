@@ -107,6 +107,15 @@ private const val ONE_UI_RESIZE_RATIO_OPTION = "hsResizeRatio"
 /** Redraws placed At a Glance widgets, e.g. when a notification, device state or reminder changes. */
 suspend fun refreshAtAGlanceWidgets(context: Context) = AtAGlanceWidgetUpdater.refreshAll(context)
 
+/**
+ * Fire-and-forget redraw of the search and custom-buttons widgets, whose Accent option follows the
+ * app's accent, e.g. after the accent mode, custom accent or background changes.
+ */
+fun requestAccentWidgetsRefresh(context: Context) {
+    requestBuiltInWidgetRefresh(context, BuiltInWidget.SEARCH)
+    requestBuiltInWidgetRefresh(context, BuiltInWidget.CUSTOM_BUTTONS)
+}
+
 /** Fire-and-forget [refreshNoteWidgets] for callers outside a coroutine. */
 fun requestNoteWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.NOTE)
 

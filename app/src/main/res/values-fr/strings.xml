@@ -1319,6 +1319,7 @@
     <string name="widget_slider_transparency_background">Arrière-plan</string>
     <string name="widget_slider_transparency_border">Bordure</string>
     <string name="widget_text_icon_color">Couleur du texte &amp; de l\'icône</string>
+    <string name="widget_outer_layer_color">Couleur de la couche extérieure</string>
     <string name="widget_text_icon_color_black">Noir</string>
     <string name="widget_text_icon_color_white">Blanc</string>
     <string name="widget_text_color">Couleur du texte</string>

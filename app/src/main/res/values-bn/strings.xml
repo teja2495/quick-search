@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">পটভূমি</string>
     <string name="widget_slider_transparency_border">বর্ডার</string>
     <string name="widget_text_icon_color">টেক্সট এবং আইকনের রঙ</string>
+    <string name="widget_outer_layer_color">বাইরের স্তরের রং</string>
     <string name="widget_text_icon_color_black">কালো</string>
     <string name="widget_text_icon_color_white">সাদা</string>
     <string name="widget_text_color">টেক্সটের রঙ</string>

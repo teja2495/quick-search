@@ -40,6 +40,8 @@ import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetSearchIcon
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetSlidersSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetTextSizeSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetTextIconColorSection
+import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetOuterLayerColorSection
+import com.tk.quicksearch.widgets.utils.LocalWidgetAccent
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetThemeSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetToggleSection
 
@@ -222,37 +224,49 @@ fun WidgetConfigScreen(
                     }
                 }
                 if (widgetVariant == WidgetVariant.STANDARD) {
-                    // The search bar's own options as one group of tiles.
+                    // The search bar's own options as one group of tiles. The outer layer color is
+                    // only offered while the app's accent can be read.
+                    val showOuterLayerColor = LocalWidgetAccent.current != null
+                    val tileCount = if (showOuterLayerColor) STANDARD_SEARCH_BAR_TILES + 1 else STANDARD_SEARCH_BAR_TILES
+                    var tileIndex = 0
                     SegmentedGroup {
                         WidgetSearchIconSection(
                             state = constrainedState,
-                            index = 0,
-                            count = STANDARD_SEARCH_BAR_TILES,
+                            index = tileIndex++,
+                            count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
                         WidgetMicIconSection(
                             state = constrainedState,
-                            index = 1,
-                            count = STANDARD_SEARCH_BAR_TILES,
+                            index = tileIndex++,
+                            count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
                         WidgetToggleSection(
                             state = constrainedState,
                             hasCustomButtons = constrainedState.hasCustomButtons,
-                            index = 2,
-                            count = STANDARD_SEARCH_BAR_TILES,
+                            index = tileIndex++,
+                            count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
                         WidgetTextIconColorSection(
                             state = constrainedState,
-                            index = 3,
-                            count = STANDARD_SEARCH_BAR_TILES,
+                            index = tileIndex++,
+                            count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
+                        if (showOuterLayerColor) {
+                            WidgetOuterLayerColorSection(
+                                state = constrainedState,
+                                index = tileIndex++,
+                                count = tileCount,
+                                onStateChange = onConstrainedStateChange,
+                            )
+                        }
                         WidgetIconSizeSection(
                             state = constrainedState,
-                            index = 4,
-                            count = STANDARD_SEARCH_BAR_TILES,
+                            index = tileIndex,
+                            count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
                     }

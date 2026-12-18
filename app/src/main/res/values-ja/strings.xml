@@ -1318,6 +1318,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_slider_transparency_background">背景</string>
     <string name="widget_slider_transparency_border">枠線</string>
     <string name="widget_text_icon_color">テキストとアイコンの色</string>
+    <string name="widget_outer_layer_color">外側レイヤーの色</string>
     <string name="widget_text_icon_color_black">黒</string>
     <string name="widget_text_icon_color_white">白</string>
     <string name="widget_text_color">テキストの色</string>

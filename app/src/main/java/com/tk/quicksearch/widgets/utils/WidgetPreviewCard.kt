@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
@@ -219,7 +220,7 @@ private fun SearchBarWidgetPreview(
                         if (isSearchBar) {
                             Modifier
                                 .background(
-                                    colors.background.copy(alpha = colors.background.alpha * PREVIEW_GROUP_CONTAINER_ALPHA),
+                                    colors.outerLayer.copy(alpha = colors.background.alpha * PREVIEW_GROUP_CONTAINER_ALPHA),
                                     groupShape,
                                 )
                                 .then(
@@ -524,6 +525,8 @@ private data class PreviewColors(
     val border: Color,
     val textIcon: Color,
     val searchIcon: Color,
+    /** The outer layer's color; drawn at the background's opacity. */
+    val outerLayer: Color,
 )
 
 @Composable
@@ -561,6 +564,9 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
                 effectiveTheme,
                 state.backgroundAlpha,
             )
+    val accent = LocalWidgetAccent.current ?: WidgetAccent.System
+    val isDarkBackground =
+        resolvedCustomBackgroundColor?.let { it.luminance() < 0.5f } ?: (effectiveTheme == WidgetTheme.DARK)
     val border =
         if (state.borderColorOption == BorderColorOption.DEVICE_THEME && deviceThemeBackgroundColor != null) {
             deviceThemeBackgroundColor.copy(alpha = state.borderAlpha.coerceAtMost(0.4f))
@@ -570,9 +576,10 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
                 state.borderAlpha,
                 effectiveTheme,
                 state.borderColorOption,
+                accentColor = accent.color(context, isDarkBackground),
             )
         }
-    val textIcon =
+    val themeTextIcon =
         WidgetColorUtils.getTextIconColor(
             state.theme,
             state.backgroundAlpha,
@@ -580,13 +587,15 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
             customBackgroundColor = resolvedCustomBackgroundColor,
             isSystemInDarkTheme,
         )
-
-    // textIcon already follows the current light or dark mode, so its tone picks the accent shade.
-    val searchIcon = colorResource(WidgetColorUtils.searchIconAccentColorRes(textIcon, followsSystem = false))
+    // themeTextIcon already follows the current light or dark mode, so its tone picks the accent shade.
+    val searchIcon = accent.color(context, onDarkBackground = themeTextIcon.luminance() > 0.5f)
+    val textIcon = if (state.textIconColorOverride == TextIconColorOverride.ACCENT) searchIcon else themeTextIcon
     return PreviewColors(
         background = background,
         border = border,
         textIcon = textIcon,
         searchIcon = searchIcon,
+        outerLayer =
+            if (state.outerLayerColor == OuterLayerColor.ACCENT) accent.color(context, isDarkBackground) else background,
     )
 }

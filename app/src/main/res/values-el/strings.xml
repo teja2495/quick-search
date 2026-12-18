@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">Φόντο</string>
     <string name="widget_slider_transparency_border">Περίγραμμα</string>
     <string name="widget_text_icon_color">Χρώμα κειμένου &amp; εικονιδίου</string>
+    <string name="widget_outer_layer_color">Χρώμα εξωτερικού επιπέδου</string>
     <string name="widget_text_icon_color_black">Μαύρο</string>
     <string name="widget_text_icon_color_white">Λευκό</string>
     <string name="widget_text_color">Χρώμα κειμένου</string>

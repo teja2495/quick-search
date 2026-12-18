@@ -100,11 +100,13 @@ internal fun WidgetBackgroundThemeTile(
     var showCustomColorDialog by rememberSaveable { mutableStateOf(false) }
 
     fun applyBackground(updated: WidgetPreferences) {
-        // A Device border follows the Device background; it falls back to black without it.
+        // A Device border follows the Device background; it falls back to black without it. Custom
+        // and Accent borders stay as they are.
         val borderColorOption =
             when {
                 updated.useDeviceThemeBackground && !state.useDeviceThemeBackground &&
-                    state.borderColorOption != BorderColorOption.CUSTOM -> BorderColorOption.DEVICE_THEME
+                    state.borderColorOption != BorderColorOption.CUSTOM &&
+                    state.borderColorOption != BorderColorOption.ACCENT -> BorderColorOption.DEVICE_THEME
                 !updated.useDeviceThemeBackground && updated.borderColorOption == BorderColorOption.DEVICE_THEME ->
                     BorderColorOption.BLACK
                 else -> updated.borderColorOption

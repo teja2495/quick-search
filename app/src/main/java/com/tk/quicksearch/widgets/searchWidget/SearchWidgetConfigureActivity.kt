@@ -1,6 +1,11 @@
 package com.tk.quicksearch.widgets.searchWidget
 
 import com.tk.quicksearch.widgets.utils.withSearchBarDefaults
+import com.tk.quicksearch.search.data.preferences.UiPreferences
+import com.tk.quicksearch.widgets.utils.WidgetAccent
+import com.tk.quicksearch.widgets.utils.LocalWidgetAccent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.produceState
 import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -104,6 +109,18 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
             val uiState by searchViewModel.uiState.collectAsStateWithLifecycle()
             val useDarkSystemBars = uiState.appThemeMode.isDarkTheme()
             SideEffect { setSystemBarsDark(useDarkSystemBars) }
+            // The Accent option and preview draw in the app's own accent, read off the main thread.
+            val widgetAccent by
+                produceState<WidgetAccent?>(
+                    null,
+                    uiState.accentColorMode,
+                    uiState.customAccentColorArgb,
+                    uiState.backgroundSource,
+                    uiState.customImageUri,
+                    uiState.deviceThemeEnabled,
+                ) {
+                    value = withContext(Dispatchers.IO) { WidgetAccent.resolve(this@SearchWidgetConfigureActivity) }
+                }
             QuickSearchTheme(
                 fontScaleMultiplier = uiState.fontScaleMultiplier,
                 useSystemFont = uiState.useSystemFont,
@@ -115,6 +132,7 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
                 customAccentColorArgb = uiState.customAccentColorArgb,
                 deviceThemeEnabled = uiState.deviceThemeEnabled,
             ) {
+                CompositionLocalProvider(LocalWidgetAccent provides widgetAccent) {
                 if (configure != null) {
                     configure(
                         appWidgetId,
@@ -132,6 +150,7 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
                         useDarkThemeForDeviceTheme = useDarkSystemBars,
                         onConfigurationComplete = { finish() },
                     )
+                }
                 }
             }
         }
@@ -263,7 +282,12 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
                 config = config.withMaterialYouBackground()
             }
             if (!loaded.hasStoredConfig && widgetVariant == WidgetVariant.STANDARD) {
-                config = config.withSearchBarDefaults()
+                val context = this@SearchWidgetConfigureActivity
+                val (useAccent, appThemeMode) =
+                    withContext(Dispatchers.IO) {
+                        WidgetAccent.readsWallpaper(context) to UiPreferences(context).getAppThemeMode()
+                    }
+                config = config.withSearchBarDefaults(useAccent, appThemeMode)
             }
             isLoaded = true
         }

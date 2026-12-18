@@ -1356,6 +1356,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_slider_transparency_background">Tło</string>
     <string name="widget_slider_transparency_border">Obramowanie</string>
     <string name="widget_text_icon_color">Kolor tekstu i ikon</string>
+    <string name="widget_outer_layer_color">Kolor warstwy zewnętrznej</string>
     <string name="widget_text_icon_color_black">Czarny</string>
     <string name="widget_text_icon_color_white">Biały</string>
     <string name="widget_text_color">Kolor tekstu</string>

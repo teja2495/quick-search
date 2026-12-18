@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.appNotifications.AppNotificationFilters
 import com.tk.quicksearch.appNotifications.AppNotificationFiltersCodec
 import com.tk.quicksearch.search.data.assets.ManagedAssetStore
@@ -35,6 +36,9 @@ enum class TextIconColorOverride(
     WHITE("white"),
     BLACK("black"),
     THEME("theme"),
+
+    /** The wallpaper accent (Android 12+), in the shade that reads on the background. */
+    ACCENT("accent"),
 }
 
 /** Border color options. */
@@ -45,6 +49,20 @@ enum class BorderColorOption(
     WHITE("white"),
     BLACK("black"),
     CUSTOM("custom"),
+
+    /** The wallpaper accent (Android 12+), in the shade that reads on the background. */
+    ACCENT("accent"),
+}
+
+/** Color of the search bar's outer layer, the pill holding the bar and its side buttons. */
+enum class OuterLayerColor(
+    val value: String,
+) {
+    /** The widget background at half its opacity. */
+    THEME("theme"),
+
+    /** The app's accent, at the same opacity. */
+    ACCENT("accent"),
 }
 
 /** Search icon display options. */
@@ -91,8 +109,11 @@ internal object WidgetDefaults {
     val BACKGROUND_COLOR: Int? = null
     const val BACKGROUND_ALPHA = 0.2f
 
-    /** A new search bar widget's background opacity; other widgets start at [BACKGROUND_ALPHA]. */
-    const val SEARCH_BAR_BACKGROUND_ALPHA = 0.6f
+    /** A new search bar widget's look; other widgets start at the defaults above. */
+    const val SEARCH_BAR_BACKGROUND_ALPHA = 0.5f
+    const val SEARCH_BAR_BORDER_ALPHA = 0.5f
+    const val SEARCH_BAR_BORDER_WIDTH_DP = 1f
+    const val SEARCH_BAR_ICON_SIZE_SCALE = 1.1f
     const val BORDER_ALPHA = BACKGROUND_ALPHA
     val MIC_ACTION = MicAction.DEFAULT_VOICE_SEARCH
     val TEXT_ICON_COLOR_OVERRIDE = TextIconColorOverride.WHITE
@@ -140,6 +161,7 @@ private object WidgetKeys {
     val TEXT_ICON_COLOR_OVERRIDE =
         stringPreferencesKey("quick_search_widget_text_icon_color_override")
     val CUSTOM_TEXT_ICON_COLOR = intPreferencesKey("quick_search_widget_custom_text_icon_color")
+    val OUTER_LAYER_COLOR = stringPreferencesKey("quick_search_widget_outer_layer_color")
     val INTERNAL_HORIZONTAL_PADDING =
         floatPreferencesKey("quick_search_widget_internal_horizontal_padding")
     val INTERNAL_VERTICAL_PADDING =
@@ -184,6 +206,8 @@ data class WidgetPreferences(
     val textIconColorOverride: TextIconColorOverride = WidgetDefaults.TEXT_ICON_COLOR_OVERRIDE,
     /** Custom text and icon color (Media Controls widget only); overrides [textIconColorOverride]. */
     val customTextIconColor: Int? = null,
+    /** The search bar's outer layer color. */
+    val outerLayerColor: OuterLayerColor = OuterLayerColor.THEME,
     val internalHorizontalPaddingDp: Float = WidgetDefaults.INTERNAL_HORIZONTAL_PADDING_DP,
     val internalVerticalPaddingDp: Float = WidgetDefaults.INTERNAL_VERTICAL_PADDING_DP,
     val useDeviceThemeBackground: Boolean = WidgetDefaults.USE_DEVICE_THEME_BACKGROUND,
@@ -330,6 +354,9 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
             }
                 ?: WidgetDefaults.TEXT_ICON_COLOR_OVERRIDE,
         customTextIconColor = this[WidgetKeys.CUSTOM_TEXT_ICON_COLOR],
+        outerLayerColor =
+            this[WidgetKeys.OUTER_LAYER_COLOR]?.let { value -> OuterLayerColor.entries.find { it.value == value } }
+                ?: OuterLayerColor.THEME,
         internalHorizontalPaddingDp =
             this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING]
                 ?: WidgetDefaults.INTERNAL_HORIZONTAL_PADDING_DP,
@@ -370,6 +397,7 @@ fun MutablePreferences.applyWidgetPreferences(
     this[WidgetKeys.TEXT_ICON_COLOR_OVERRIDE] = validated.textIconColorOverride.value
     validated.customTextIconColor?.let { this[WidgetKeys.CUSTOM_TEXT_ICON_COLOR] = it }
         ?: remove(WidgetKeys.CUSTOM_TEXT_ICON_COLOR)
+    this[WidgetKeys.OUTER_LAYER_COLOR] = validated.outerLayerColor.value
     this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING] = validated.internalHorizontalPaddingDp
     this[WidgetKeys.INTERNAL_VERTICAL_PADDING] = validated.internalVerticalPaddingDp
     this[WidgetKeys.USE_DEVICE_THEME_BACKGROUND] = validated.useDeviceThemeBackground
@@ -525,11 +553,50 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
 }
 
 /**
- * A new search bar widget's starting look: the background at 60% with text and icons following
- * its theme, so they stay readable on that more solid background.
+ * A new search bar widget's starting look: a 1dp border, background and border at 50%, the search
+ * icon on the left, the Quick Search label shown and icons at 110%. Where Quick Search reads the
+ * wallpaper's accent ([useAccent], see [WidgetAccent.readsWallpaper]), text, icons, border and outer
+ * layer start in that accent; otherwise text and icons follow the theme and the outer layer is the
+ * theme background. Unless a Material You or custom background is already set, the widget's light,
+ * dark or system theme matches the app's [appThemeMode].
  */
-internal fun WidgetPreferences.withSearchBarDefaults(): WidgetPreferences =
-    copy(
-        backgroundAlpha = WidgetDefaults.SEARCH_BAR_BACKGROUND_ALPHA,
-        textIconColorOverride = TextIconColorOverride.THEME,
-    )
+internal fun WidgetPreferences.withSearchBarDefaults(
+    useAccent: Boolean,
+    appThemeMode: AppThemeMode,
+): WidgetPreferences {
+    val keepsBackground = useDeviceThemeBackground || backgroundColor != null
+    val base =
+        copy(
+            theme =
+                if (keepsBackground) {
+                    theme
+                } else {
+                    when (appThemeMode) {
+                        AppThemeMode.LIGHT -> WidgetTheme.LIGHT
+                        AppThemeMode.DARK -> WidgetTheme.DARK
+                        AppThemeMode.SYSTEM -> WidgetTheme.SYSTEM
+                    }
+                },
+            backgroundAlpha = WidgetDefaults.SEARCH_BAR_BACKGROUND_ALPHA,
+            borderAlpha = WidgetDefaults.SEARCH_BAR_BORDER_ALPHA,
+            borderWidthDp = WidgetDefaults.SEARCH_BAR_BORDER_WIDTH_DP,
+            searchIconDisplay = SearchIconDisplay.LEFT,
+            showLabel = true,
+            iconSizeScale = WidgetDefaults.SEARCH_BAR_ICON_SIZE_SCALE,
+        )
+    return if (useAccent) {
+        base.copy(
+            textIconColorOverride = TextIconColorOverride.ACCENT,
+            outerLayerColor = OuterLayerColor.ACCENT,
+            borderColorOption =
+                if (borderColorOption == BorderColorOption.CUSTOM) borderColorOption else BorderColorOption.ACCENT,
+        )
+    } else {
+        base.copy(
+            textIconColorOverride = TextIconColorOverride.THEME,
+            outerLayerColor = OuterLayerColor.THEME,
+            borderColorOption =
+                if (borderColorOption == BorderColorOption.ACCENT) WidgetDefaults.BORDER_COLOR_OPTION else borderColorOption,
+        )
+    }
+}

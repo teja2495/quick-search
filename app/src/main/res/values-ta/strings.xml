@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">பின்னணி</string>
     <string name="widget_slider_transparency_border">எல்லை</string>
     <string name="widget_text_icon_color">உரை &amp; ஐகான் நிறம்</string>
+    <string name="widget_outer_layer_color">வெளிப்புற அடுக்கு நிறம்</string>
     <string name="widget_text_icon_color_black">கருப்பு</string>
     <string name="widget_text_icon_color_white">வெள்ளை</string>
     <string name="widget_text_color">உரை நிறம்</string>

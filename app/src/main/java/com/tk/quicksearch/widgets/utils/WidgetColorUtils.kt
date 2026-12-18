@@ -53,12 +53,14 @@ object WidgetColorUtils {
      * - WHITE: pure white
      * - BLACK: pure black
      * - CUSTOM: the ARGB value stored in [borderColor]
+     * - ACCENT: [accentColor], the wallpaper accent shade resolved by the caller
      */
     fun getBorderColor(
         borderColor: Int,
         borderAlpha: Float,
         effectiveTheme: WidgetTheme = WidgetTheme.DARK,
         borderColorOption: BorderColorOption = BorderColorOption.BLACK,
+        accentColor: Color? = null,
     ): Color {
         // Keep some transparency even if the user picks a fully opaque border.
         val appliedAlpha = borderAlpha.coerceAtMost(0.4f)
@@ -68,6 +70,9 @@ object WidgetColorUtils {
             BorderColorOption.WHITE -> AppColors.WidgetBorder
             BorderColorOption.BLACK -> AppColors.WidgetBorderDefault
             BorderColorOption.CUSTOM -> Color(borderColor)
+            BorderColorOption.ACCENT ->
+                accentColor
+                    ?: if (effectiveTheme == WidgetTheme.DARK) AppColors.WidgetBorder else AppColors.WidgetBorderDefault
         }
         return base.copy(alpha = appliedAlpha)
     }
@@ -111,7 +116,9 @@ object WidgetColorUtils {
                 }
 
                 // black text/icons
-                TextIconColorOverride.THEME -> { // follow theme
+                // Accent picks its light or dark shade the way the theme picks white or black;
+                // callers swap in the accent with [accentColorRes].
+                TextIconColorOverride.THEME, TextIconColorOverride.ACCENT -> { // follow theme
                     if (customBackgroundColor != null) {
                         customBackgroundColor.luminance() < 0.5f
                     } else {
@@ -137,9 +144,18 @@ object WidgetColorUtils {
         textIconColor: Color,
         followsSystem: Boolean,
     ): Int =
-        when {
-            followsSystem -> R.color.quick_search_widget_search_accent
-            textIconColor.luminance() > 0.5f -> R.color.quick_search_widget_search_accent_on_dark
-            else -> R.color.quick_search_widget_search_accent_on_light
+        if (followsSystem) {
+            R.color.quick_search_widget_search_accent
+        } else {
+            accentColorRes(onDarkBackground = textIconColor.luminance() > 0.5f)
+        }
+
+    /** The wallpaper accent shade that reads on a dark or light background. */
+    @ColorRes
+    fun accentColorRes(onDarkBackground: Boolean): Int =
+        if (onDarkBackground) {
+            R.color.quick_search_widget_search_accent_on_dark
+        } else {
+            R.color.quick_search_widget_search_accent_on_light
         }
 }

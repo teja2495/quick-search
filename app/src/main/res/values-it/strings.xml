@@ -1319,6 +1319,7 @@
     <string name="widget_slider_transparency_background">Sfondo</string>
     <string name="widget_slider_transparency_border">Bordo</string>
     <string name="widget_text_icon_color">Colore testo e icone</string>
+    <string name="widget_outer_layer_color">Colore del livello esterno</string>
     <string name="widget_text_icon_color_black">Nero</string>
     <string name="widget_text_icon_color_white">Bianco</string>
     <string name="widget_text_color">Colore testo</string>

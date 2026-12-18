@@ -1350,6 +1350,7 @@
     <string name="widget_slider_transparency_background">Фон</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Цвет текста и значков</string>
+    <string name="widget_outer_layer_color">Цвет внешнего слоя</string>
     <string name="widget_text_icon_color_black">Черный</string>
     <string name="widget_text_icon_color_white">Белый</string>
     <string name="widget_text_color">Цвет текста</string>

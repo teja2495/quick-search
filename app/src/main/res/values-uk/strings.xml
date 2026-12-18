@@ -1334,6 +1334,7 @@
     <string name="widget_slider_transparency_background">Фон</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Колір тексту та значка</string>
+    <string name="widget_outer_layer_color">Колір зовнішнього шару</string>
     <string name="widget_text_icon_color_black">Чорний</string>
     <string name="widget_text_icon_color_white">Білий</string>
     <string name="widget_text_color">Колір тексту</string>

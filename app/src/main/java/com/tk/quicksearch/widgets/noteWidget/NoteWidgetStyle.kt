@@ -92,7 +92,7 @@ internal data class NoteWidgetColors(
                 when (config.textIconColorOverride) {
                     TextIconColorOverride.WHITE -> AppColors.WidgetTextLight
                     TextIconColorOverride.BLACK -> AppColors.WidgetTextDark
-                    TextIconColorOverride.THEME -> if (isDark) AppColors.WidgetTextLight else AppColors.WidgetTextDark
+                    TextIconColorOverride.THEME, TextIconColorOverride.ACCENT -> if (isDark) AppColors.WidgetTextLight else AppColors.WidgetTextDark
                 }
             val background =
                 customBackground

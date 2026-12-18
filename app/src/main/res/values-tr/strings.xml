@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">Arka plan</string>
     <string name="widget_slider_transparency_border">Kenarlık</string>
     <string name="widget_text_icon_color">Metin &amp; simge rengi</string>
+    <string name="widget_outer_layer_color">Dış Katman Rengi</string>
     <string name="widget_text_icon_color_black">Siyah</string>
     <string name="widget_text_icon_color_white">Beyaz</string>
     <string name="widget_text_color">Metin rengi</string>

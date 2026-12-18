@@ -620,6 +620,7 @@ internal class SearchPreferencesDelegate(
         scope.launch(Dispatchers.IO) {
             if (stateAccess.backgroundSource == source) return@launch
             userPreferences.setBackgroundSource(source)
+            com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh(applicationProvider())
             userPreferences.clearHomeTextColorOverride()
             stateAccess.backgroundSource = source
             stateAccess.homeTextColorOverride = null
@@ -659,6 +660,7 @@ internal class SearchPreferencesDelegate(
             val normalized = uri?.trim()?.takeIf { it.isNotEmpty() }
             if (stateAccess.customImageUri == normalized) return@launch
             userPreferences.setCustomImageUri(normalized)
+            com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh(applicationProvider())
             userPreferences.clearHomeTextColorOverride()
             stateAccess.customImageUri = normalized
             stateAccess.homeTextColorOverride = null
@@ -726,6 +728,7 @@ internal class SearchPreferencesDelegate(
         scope.launch(Dispatchers.IO) {
             if (stateAccess.deviceThemeEnabled == enabled) return@launch
             userPreferences.setDeviceThemeEnabled(enabled)
+            com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh(applicationProvider())
             stateAccess.deviceThemeEnabled = enabled
             val shouldSwitchFromCustomToWallpaper =
                 enabled && stateAccess.backgroundSource == BackgroundSource.CUSTOM_IMAGE

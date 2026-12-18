@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">पृष्ठभूमि</string>
     <string name="widget_slider_transparency_border">बॉर्डर</string>
     <string name="widget_text_icon_color">टेक्स्ट और आइकन रंग</string>
+    <string name="widget_outer_layer_color">बाहरी परत का रंग</string>
     <string name="widget_text_icon_color_black">काला</string>
     <string name="widget_text_icon_color_white">सफेद</string>
     <string name="widget_text_color">टेक्स्ट रंग</string>

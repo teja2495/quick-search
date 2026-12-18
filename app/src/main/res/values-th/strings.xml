@@ -1235,6 +1235,7 @@
     <string name="widget_slider_transparency_background">พื้นหลัง</string>
     <string name="widget_slider_transparency_border">เส้นขอบ</string>
     <string name="widget_text_icon_color">สีข้อความและไอคอน</string>
+    <string name="widget_outer_layer_color">สีชั้นนอก</string>
     <string name="widget_text_icon_color_black">ดำ</string>
     <string name="widget_text_icon_color_white">ขาว</string>
     <string name="widget_text_color">สีข้อความ</string>

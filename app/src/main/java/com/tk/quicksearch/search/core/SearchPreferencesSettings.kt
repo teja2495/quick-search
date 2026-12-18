@@ -246,6 +246,7 @@ internal fun SearchPreferencesDelegate.setAccentColorMode(mode: AccentColorMode)
         scope.launch(Dispatchers.IO) {
             if (stateAccess.accentColorMode == mode) return@launch
             userPreferences.setAccentColorMode(mode)
+            com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh(applicationProvider())
             stateAccess.accentColorMode = mode
             updateConfigState { it.copy(accentColorMode = mode) }
             stateAccess.saveStartupSurfaceSnapshotAsync(allowDuringQuery = true)
@@ -256,6 +257,7 @@ internal fun SearchPreferencesDelegate.setCustomAccentColorArgb(argb: Int) {
         scope.launch(Dispatchers.IO) {
             if (stateAccess.customAccentColorArgb == argb) return@launch
             userPreferences.setCustomAccentColorArgb(argb)
+            com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh(applicationProvider())
             stateAccess.customAccentColorArgb = argb
             updateConfigState { it.copy(customAccentColorArgb = argb) }
             stateAccess.saveStartupSurfaceSnapshotAsync(allowDuringQuery = true)

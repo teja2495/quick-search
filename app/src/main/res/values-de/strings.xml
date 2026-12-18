@@ -1318,6 +1318,7 @@
     <string name="widget_slider_transparency_background">Hintergrund</string>
     <string name="widget_slider_transparency_border">Rahmen</string>
     <string name="widget_text_icon_color">Text- &amp; Symbolfarbe</string>
+    <string name="widget_outer_layer_color">Farbe der äußeren Ebene</string>
     <string name="widget_text_icon_color_black">Schwarz</string>
     <string name="widget_text_icon_color_white">Weiß</string>
     <string name="widget_text_color">Textfarbe</string>

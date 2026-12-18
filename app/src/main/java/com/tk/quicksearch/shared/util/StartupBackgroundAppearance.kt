@@ -4,6 +4,7 @@ import android.content.Context
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
 import com.tk.quicksearch.search.data.preferences.BootstrapPreferences.SavedBackgroundAppearance
+import com.tk.quicksearch.widgets.utils.requestAccentWidgetsRefresh
 
 /**
  * The last analysed background appearance (accent colour and darkness), kept across process deaths
@@ -52,5 +53,7 @@ object StartupBackgroundAppearance {
         saved = next
         loaded = true
         BootstrapPreferences.setBackgroundAppearance(context, next)
+        // The widgets' Accent option draws in this accent.
+        requestAccentWidgetsRefresh(context)
     }
 }

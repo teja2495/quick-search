@@ -78,5 +78,9 @@ internal fun WidgetPreferences.withMaterialYouBackground(): WidgetPreferences =
         useDeviceThemeBackground = true,
         textIconColorOverride = TextIconColorOverride.THEME,
         borderColorOption =
-            if (borderColorOption == BorderColorOption.CUSTOM) borderColorOption else BorderColorOption.DEVICE_THEME,
+            if (borderColorOption == BorderColorOption.CUSTOM || borderColorOption == BorderColorOption.ACCENT) {
+                borderColorOption
+            } else {
+                BorderColorOption.DEVICE_THEME
+            },
     )

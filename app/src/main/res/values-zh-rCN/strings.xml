@@ -1302,6 +1302,7 @@
     <string name="widget_slider_transparency_background">背景不透明度</string>
     <string name="widget_slider_transparency_border">边框不透明度</string>
     <string name="widget_text_icon_color">文本及图标色彩</string>
+    <string name="widget_outer_layer_color">外层颜色</string>
     <string name="widget_text_icon_color_black">黑色</string>
     <string name="widget_text_icon_color_white">白色</string>
     <string name="widget_text_color">文本色彩</string>
