@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.search.searchScreen.components.CreateReminderPill
 import com.tk.quicksearch.search.searchScreen.components.KeyboardSwitchPill
 import com.tk.quicksearch.search.searchScreen.components.PhoneCallPill
+import com.tk.quicksearch.search.searchScreen.components.QuickActionPillRow
 import com.tk.quicksearch.search.searchScreen.components.SetAlarmPill
 import com.tk.quicksearch.search.searchScreen.components.StartTimerPill
 import com.tk.quicksearch.search.searchScreen.components.TickTickTaskPill
@@ -25,9 +26,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -122,12 +120,14 @@ internal fun SearchQuickActionPills(
             ).count { it }
     // Three or more buttons drop their icons so the labels keep a readable size on one row.
     val showIcons = buttonCount < 3
+    // Four or more buttons also shorten Set Alarm and Start Timer and reduce TickTick to its icon.
+    val compactLabels = buttonCount >= 4
     // A new set of buttons starts its shared label size over at full size.
     val labelSizing = remember(shown, showTickTickAction) { QuickActionLabelSizing() }
-    val tickTickPill: @Composable RowScope.() -> Unit = {
+    val tickTickPill: @Composable () -> Unit = {
         TickTickTaskPill(
-                modifier = Modifier.weight(1f, fill = false),
                 showIcon = showIcons,
+                iconOnly = compactLabels,
                 onClick = {
                     // TickTick parses the date and time out of the raw text itself.
                     if (TickTickTaskHandler.launchAddTask(context, query.trim())) {
@@ -179,7 +179,8 @@ internal fun SearchQuickActionPills(
                             },
             ) {
                 CompositionLocalProvider(LocalQuickActionLabelSizing provides labelSizing) {
-                Row(
+                QuickActionPillRow(
+                        spacing = DesignTokens.SpacingSmall,
                         modifier =
                                 Modifier.fillMaxWidth()
                                         .padding(
@@ -188,13 +189,9 @@ internal fun SearchQuickActionPills(
                                                 top = topPadding,
                                                 bottom = bottomPadding,
                                         ),
-                        horizontalArrangement =
-                                Arrangement.spacedBy(DesignTokens.SpacingSmall, Alignment.CenterHorizontally),
-                        verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (keyboardSwitchText != null) {
                         KeyboardSwitchPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
 text = keyboardSwitchText,
                                 onClick = onKeyboardSwitchToggle,
@@ -202,7 +199,6 @@ text = keyboardSwitchText,
                     }
                     if (shouldShowPhoneCallAction) {
                         PhoneCallPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
 onClick = {
                                     context.startActivity(
@@ -215,8 +211,8 @@ onClick = {
                     }
                     if (detectedAlarmTime != null) {
                         SetAlarmPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
+                                useShortLabel = compactLabels,
 onClick = {
                                     if (SetAlarmHandler.launchSetAlarm(context, detectedAlarmTime)) {
                                         onQuickActionCompleted()
@@ -229,7 +225,6 @@ onClick = {
                     // A titled schedule gets its own reminder pill below; a bare time gets an untitled one.
                     if (detectedAlarmTime != null && detectedReminderSchedule == null) {
                         CreateReminderPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
 useShortLabel = true,
                                 onClick = {
@@ -251,8 +246,8 @@ useShortLabel = true,
                     }
                     if (detectedTimerSeconds != null) {
                         StartTimerPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
+                                useShortLabel = compactLabels,
 onClick = {
                                     val started =
                                             StartTimerHandler.launchStartTimer(
@@ -270,8 +265,8 @@ onClick = {
                                 },
                         )
                         SetAlarmPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
+                                useShortLabel = compactLabels,
 onClick = {
                                     val alarmTime =
                                             StartTimerHandler.alarmTimeFor(detectedTimerSeconds)
@@ -283,7 +278,6 @@ onClick = {
                                 },
                         )
                         CreateReminderPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
 useShortLabel = true,
                                 onClick = {
@@ -302,7 +296,6 @@ useShortLabel = true,
                     }
                     if (detectedReminderSchedule != null) {
                         CreateReminderPill(
-                                modifier = Modifier.weight(1f, fill = false),
                                 showIcon = showIcons,
                                 useShortLabel = buttonCount >= 3,
 onClick = {

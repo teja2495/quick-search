@@ -1157,6 +1157,8 @@
     <string name="set_alarm_action_label">Setel Alarm</string>
     <string name="set_alarm_no_clock_app">Aplikasi jam tidak ditemukan</string>
     <string name="start_timer_action_label">Mulai Timer</string>
+    <string name="set_alarm_short_label">Alarm</string>
+    <string name="start_timer_short_label">Timer</string>
     <string name="start_timer_started">Timer dimulai</string>
     <string name="color_visualizer_toggle_title">Visualisasi Warna</string>
     <string name="color_visualizer_toggle_desc">Contoh: #FF0000, rgb(255, 0, 0)</string>
@@ -1546,7 +1548,6 @@
     <string name="reminder_name_hint">Pengingat</string>
     <string name="reminder_delete">Hapus pengingat</string>
     <string name="reminder_play_ringtone">Putar nada dering</string>
-    <string name="reminder_all_day">Sepanjang hari</string>
     <string name="reminders_ringtone_channel_name">Pengingat dengan nada dering</string>
     <string name="reminders_ringtone_channel_description">Pengingat yang memutar nada dering saat jatuh tempo</string>
     <string name="reminder_status_done">Selesai</string>

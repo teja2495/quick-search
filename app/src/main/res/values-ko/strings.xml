@@ -1145,6 +1145,8 @@
     <string name="set_alarm_action_label">알람 설정</string>
     <string name="set_alarm_no_clock_app">시계 앱이 없습니다.</string>
     <string name="start_timer_action_label">타이머 시작</string>
+    <string name="set_alarm_short_label">알람</string>
+    <string name="start_timer_short_label">타이머</string>
     <string name="start_timer_started">타이머를 시작했습니다.</string>
     <string name="color_visualizer_toggle_title">색상 미리보기</string>
     <string name="color_visualizer_toggle_desc">예: #FF0000, rgb(255, 0, 0)</string>
@@ -1540,7 +1542,6 @@
     <string name="reminder_name_hint">리마인더</string>
     <string name="reminder_delete">리마인더 삭제</string>
     <string name="reminder_play_ringtone">벨소리 재생</string>
-    <string name="reminder_all_day">하루 종일</string>
     <string name="reminders_ringtone_channel_name">벨소리가 있는 리마인더</string>
     <string name="reminders_ringtone_channel_description">시간이 되면 벨소리를 재생하는 리마인더</string>
     <string name="reminder_status_done">완료</string>

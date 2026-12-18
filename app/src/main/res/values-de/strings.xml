@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">Wecker stellen</string>
     <string name="set_alarm_no_clock_app">Keine Uhren-App gefunden</string>
     <string name="start_timer_action_label">Timer starten</string>
+    <string name="set_alarm_short_label">Wecker</string>
+    <string name="start_timer_short_label">Timer</string>
     <string name="start_timer_started">Timer gestartet</string>
     <string name="color_visualizer_toggle_title">Farbvisualisierung</string>
     <string name="color_visualizer_toggle_desc">Beispiele: #FF0000, rgb(255, 0, 0)</string>
@@ -1551,7 +1553,6 @@
     <string name="reminder_name_hint">Erinnerung</string>
     <string name="reminder_delete">Erinnerung löschen</string>
     <string name="reminder_play_ringtone">Klingelton abspielen</string>
-    <string name="reminder_all_day">Ganztägig</string>
     <string name="reminders_ringtone_channel_name">Erinnerungen mit Klingelton</string>
     <string name="reminders_ringtone_channel_description">Erinnerungen, die bei Fälligkeit deinen Klingelton abspielen</string>
     <string name="reminder_status_done">Erledigt</string>

@@ -1146,6 +1146,8 @@
     <string name="set_alarm_action_label">Đặt báo thức</string>
     <string name="set_alarm_no_clock_app">Không tìm thấy ứng dụng đồng hồ</string>
     <string name="start_timer_action_label">Bắt đầu hẹn giờ</string>
+    <string name="set_alarm_short_label">Báo thức</string>
+    <string name="start_timer_short_label">Hẹn giờ</string>
     <string name="start_timer_started">Đã bắt đầu hẹn giờ</string>
     <string name="color_visualizer_toggle_title">Trình hiển thị màu</string>
     <string name="color_visualizer_toggle_desc">Ví dụ: #FF0000, rgb(255, 0, 0)</string>
@@ -1541,7 +1543,6 @@
     <string name="reminder_name_hint">Lời nhắc</string>
     <string name="reminder_delete">Xóa lời nhắc</string>
     <string name="reminder_play_ringtone">Phát nhạc chuông</string>
-    <string name="reminder_all_day">Cả ngày</string>
     <string name="reminders_ringtone_channel_name">Lời nhắc có nhạc chuông</string>
     <string name="reminders_ringtone_channel_description">Lời nhắc phát nhạc chuông khi đến hạn</string>
     <string name="reminder_status_done">Xong</string>

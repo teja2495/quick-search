@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">అలారం సెట్ చేయండి</string>
     <string name="set_alarm_no_clock_app">గడియారం యాప్ కనుగొనబడలేదు</string>
     <string name="start_timer_action_label">టైమర్ ప్రారంభించు</string>
+    <string name="set_alarm_short_label">అలారం</string>
+    <string name="start_timer_short_label">టైమర్</string>
     <string name="start_timer_started">టైమర్ ప్రారంభమైంది</string>
     <string name="color_visualizer_toggle_title">రంగు విజువలైజర్</string>
     <string name="color_visualizer_toggle_desc">ఉదాహరణలు: #FF0000, rgb(255, 0, 0)</string>
@@ -1551,7 +1553,6 @@
     <string name="reminder_name_hint">రిమైండర్</string>
     <string name="reminder_delete">రిమైండర్‌ను తొలగించండి</string>
     <string name="reminder_play_ringtone">రింగ్‌టోన్ ప్లే చేయండి</string>
-    <string name="reminder_all_day">రోజంతా</string>
     <string name="reminders_ringtone_channel_name">రింగ్‌టోన్‌తో రిమైండర్‌లు</string>
     <string name="reminders_ringtone_channel_description">సమయం వచ్చినప్పుడు మీ రింగ్‌టోన్ ప్లే చేసే రిమైండర్‌లు</string>
     <string name="reminder_status_done">పూర్తయింది</string>

@@ -117,7 +117,7 @@ internal fun ReminderFormDialog(
         initialMinute = initialMinute,
         is24Hour = DateFormat.is24HourFormat(context),
     )
-    // hasTime drives allDay: if user added a time, allDay = false
+    // hasTime drives allDay: no time (cleared with the chip's x) means an all-day reminder
     var hasTime by remember { mutableStateOf(!initialAllDay) }
 
     // Ticks on each clock minute so "in 5 minutes" stays true while the dialog is open.
@@ -272,19 +272,15 @@ internal fun ReminderFormDialog(
                                 onClick = { showTimePicker = true },
                                 modifier = Modifier.weight(1f),
                                 contentPadding = pickerFieldPadding,
+                                onClear = if (hasTime) {
+                                    { hasTime = false }
+                                } else {
+                                    null
+                                },
                             )
                         }
 
                         Column {
-                            ReminderFormSwitchRow(
-                                icon = MaterialSymbols.Sunny,
-                                label = stringResource(R.string.reminder_all_day),
-                                checked = !hasTime,
-                                onCheckedChange = { allDay ->
-                                    hasTime = !allDay
-                                    dateOrTimeChosen = true
-                                },
-                            )
                             belowTime()
                         }
                     }

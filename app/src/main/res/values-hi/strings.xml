@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">अलार्म सेट करें</string>
     <string name="set_alarm_no_clock_app">कोई घड़ी ऐप नहीं मिला</string>
     <string name="start_timer_action_label">टाइमर शुरू करें</string>
+    <string name="set_alarm_short_label">अलार्म</string>
+    <string name="start_timer_short_label">टाइमर</string>
     <string name="start_timer_started">टाइमर शुरू हुआ</string>
     <string name="color_visualizer_toggle_title">रंग विज़ुअलाइज़र</string>
     <string name="color_visualizer_toggle_desc">उदाहरण: #FF0000, rgb(255, 0, 0)</string>
@@ -1551,7 +1553,6 @@
     <string name="reminder_name_hint">रिमाइंडर</string>
     <string name="reminder_delete">रिमाइंडर हटाएं</string>
     <string name="reminder_play_ringtone">रिंगटोन बजाएं</string>
-    <string name="reminder_all_day">पूरे दिन</string>
     <string name="reminders_ringtone_channel_name">रिंगटोन वाले रिमाइंडर</string>
     <string name="reminders_ringtone_channel_description">ऐसे रिमाइंडर जो समय होने पर आपकी रिंगटोन बजाते हैं</string>
     <string name="reminder_status_done">हो गया</string>

@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">அலாரத்தை அமைக்கவும்</string>
     <string name="set_alarm_no_clock_app">கடிகார பயன்பாடு எதுவும் இல்லை</string>
     <string name="start_timer_action_label">டைமரைத் தொடங்கு</string>
+    <string name="set_alarm_short_label">அலாரம்</string>
+    <string name="start_timer_short_label">டைமர்</string>
     <string name="start_timer_started">டைமர் தொடங்கியது</string>
     <string name="color_visualizer_toggle_title">வண்ண காட்சிப்படுத்தி</string>
     <string name="color_visualizer_toggle_desc">எடுத்துக்காட்டுகள்: #FF0000, rgb(255, 0, 0)</string>
@@ -1560,7 +1562,6 @@
     <string name="reminder_name_hint">நினைவூட்டல்</string>
     <string name="reminder_delete">நினைவூட்டலை நீக்கு</string>
     <string name="reminder_play_ringtone">ரிங்டோனை இயக்கு</string>
-    <string name="reminder_all_day">நாள் முழுவதும்</string>
     <string name="reminders_ringtone_channel_name">ரிங்டோனுடன் நினைவூட்டல்கள்</string>
     <string name="reminders_ringtone_channel_description">நேரம் வந்ததும் உங்கள் ரிங்டோனை இயக்கும் நினைவூட்டல்கள்</string>
     <string name="reminder_status_done">முடிந்தது</string>

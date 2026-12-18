@@ -1162,6 +1162,8 @@
     <string name="set_alarm_action_label">Imposta sveglia</string>
     <string name="set_alarm_no_clock_app">Nessuna app orologio trovata</string>
     <string name="start_timer_action_label">Avvia timer</string>
+    <string name="set_alarm_short_label">Sveglia</string>
+    <string name="start_timer_short_label">Timer</string>
     <string name="start_timer_started">Timer avviato</string>
     <string name="color_visualizer_toggle_title">Visualizzatore colori</string>
     <string name="color_visualizer_toggle_desc">Esempi: #FF0000, rgb(255, 0, 0)</string>
@@ -1552,7 +1554,6 @@
     <string name="reminder_name_hint">Promemoria</string>
     <string name="reminder_delete">Elimina promemoria</string>
     <string name="reminder_play_ringtone">Riproduci suoneria</string>
-    <string name="reminder_all_day">Tutto il giorno</string>
     <string name="reminders_ringtone_channel_name">Promemoria con suoneria</string>
     <string name="reminders_ringtone_channel_description">Promemoria che riproducono la tua suoneria alla scadenza</string>
     <string name="reminder_status_done">Fatto</string>

@@ -1176,6 +1176,8 @@
     <string name="set_alarm_action_label">Встановити будильник</string>
     <string name="set_alarm_no_clock_app">Не знайдено застосунку «Годинник»</string>
     <string name="start_timer_action_label">Запустити таймер</string>
+    <string name="set_alarm_short_label">Будильник</string>
+    <string name="start_timer_short_label">Таймер</string>
     <string name="start_timer_started">Таймер запущений</string>
     <string name="color_visualizer_toggle_title">Візуалізатор кольорів</string>
     <string name="color_visualizer_toggle_desc">Приклади: #FF0000, rgb(255, 0, 0)</string>
@@ -1578,7 +1580,6 @@
     <string name="reminder_name_hint">Нагадування</string>
     <string name="reminder_delete">Видалити нагадування</string>
     <string name="reminder_play_ringtone">Відтворювати мелодію дзвінка</string>
-    <string name="reminder_all_day">Увесь день</string>
     <string name="reminders_ringtone_channel_name">Нагадування з мелодією дзвінка</string>
     <string name="reminders_ringtone_channel_description">Нагадування, які відтворюють мелодію дзвінка в призначений час</string>
     <string name="reminder_status_done">Готово</string>

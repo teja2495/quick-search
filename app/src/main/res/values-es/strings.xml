@@ -1162,6 +1162,8 @@
     <string name="set_alarm_action_label">Poner alarma</string>
     <string name="set_alarm_no_clock_app">No se encontró ninguna app de reloj</string>
     <string name="start_timer_action_label">Iniciar temporizador</string>
+    <string name="set_alarm_short_label">Alarma</string>
+    <string name="start_timer_short_label">Temporizador</string>
     <string name="start_timer_started">Temporizador iniciado</string>
     <string name="color_visualizer_toggle_title">Visualizador de colores</string>
     <string name="color_visualizer_toggle_desc">Ejemplos: #FF0000, rgb(255, 0, 0)</string>
@@ -1552,7 +1554,6 @@
     <string name="reminder_name_hint">Recordatorio</string>
     <string name="reminder_delete">Eliminar recordatorio</string>
     <string name="reminder_play_ringtone">Reproducir tono de llamada</string>
-    <string name="reminder_all_day">Todo el día</string>
     <string name="reminders_ringtone_channel_name">Recordatorios con tono de llamada</string>
     <string name="reminders_ringtone_channel_description">Recordatorios configurados para reproducir tu tono de llamada cuando vencen</string>
     <string name="reminder_status_done">Hecho</string>

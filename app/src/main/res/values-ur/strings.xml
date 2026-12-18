@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">الارم سیٹ کریں</string>
     <string name="set_alarm_no_clock_app">کوئی گھڑی ایپ نہیں ملی</string>
     <string name="start_timer_action_label">ٹائمر شروع کریں</string>
+    <string name="set_alarm_short_label">الارم</string>
+    <string name="start_timer_short_label">ٹائمر</string>
     <string name="start_timer_started">ٹائمر شروع ہو گیا</string>
     <string name="color_visualizer_toggle_title">کلر ویژولائزر</string>
     <string name="color_visualizer_toggle_desc">مثالیں: #FF0000، rgb(255, 0, 0)</string>
@@ -1560,7 +1562,6 @@
     <string name="reminder_name_hint">یاد دہانی</string>
     <string name="reminder_delete">یاد دہانی کو حذف کریں</string>
     <string name="reminder_play_ringtone">رنگ ٹون چلائیں</string>
-    <string name="reminder_all_day">پورا دن</string>
     <string name="reminders_ringtone_channel_name">رنگ ٹون والی یاد دہانیاں</string>
     <string name="reminders_ringtone_channel_description">وہ یاد دہانیاں جو وقت ہونے پر آپ کی رنگ ٹون چلاتی ہیں</string>
     <string name="reminder_status_done">ہو گیا</string>

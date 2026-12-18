@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">Ορισμός ξυπνητηριού</string>
     <string name="set_alarm_no_clock_app">Δεν βρέθηκε εφαρμογή ρολογιού</string>
     <string name="start_timer_action_label">Έναρξη χρονομέτρου</string>
+    <string name="set_alarm_short_label">Ξυπνητήρι</string>
+    <string name="start_timer_short_label">Χρονόμετρο</string>
     <string name="start_timer_started">Ο χρονομέτρης ξεκίνησε</string>
     <string name="color_visualizer_toggle_title">Οπτικοποίηση χρώματος</string>
     <string name="color_visualizer_toggle_desc">Παραδείγματα: #FF0000, rgb(255, 0, 0)</string>
@@ -1551,7 +1553,6 @@
     <string name="reminder_name_hint">Υπενθύμιση</string>
     <string name="reminder_delete">Διαγραφή υπενθύμισης</string>
     <string name="reminder_play_ringtone">Αναπαραγωγή ήχου κλήσης</string>
-    <string name="reminder_all_day">Ολοήμερο</string>
     <string name="reminders_ringtone_channel_name">Υπενθυμίσεις με ήχο κλήσης</string>
     <string name="reminders_ringtone_channel_description">Υπενθυμίσεις που παίζουν τον ήχο κλήσης σας όταν λήγουν</string>
     <string name="reminder_status_done">Ολοκληρώθηκε</string>

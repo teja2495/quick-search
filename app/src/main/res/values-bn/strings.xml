@@ -1161,6 +1161,8 @@
     <string name="set_alarm_action_label">অ্যালার্ম সেট করুন</string>
     <string name="set_alarm_no_clock_app">কোনো ঘড়ি অ্যাপ পাওয়া যায়নি</string>
     <string name="start_timer_action_label">টাইমার শুরু করুন</string>
+    <string name="set_alarm_short_label">অ্যালার্ম</string>
+    <string name="start_timer_short_label">টাইমার</string>
     <string name="start_timer_started">টাইমার শুরু হয়েছে</string>
     <string name="color_visualizer_toggle_title">কালার ভিজ্যুয়ালাইজার</string>
     <string name="color_visualizer_toggle_desc">উদাহরণ: #FF0000, rgb(255, 0, 0)</string>
@@ -1560,7 +1562,6 @@
     <string name="reminder_name_hint">রিমাইন্ডার</string>
     <string name="reminder_delete">রিমাইন্ডার মুছুন</string>
     <string name="reminder_play_ringtone">রিংটোন বাজান</string>
-    <string name="reminder_all_day">সারাদিন</string>
     <string name="reminders_ringtone_channel_name">রিংটোনসহ রিমাইন্ডার</string>
     <string name="reminders_ringtone_channel_description">যে রিমাইন্ডারগুলো সময় হলে আপনার রিংটোন বাজায়</string>
     <string name="reminder_status_done">সম্পন্ন</string>

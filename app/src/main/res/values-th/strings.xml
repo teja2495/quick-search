@@ -1083,6 +1083,8 @@
     <string name="set_alarm_action_label">ตั้งนาฬิกาปลุก</string>
     <string name="set_alarm_no_clock_app">ไม่พบแอปนาฬิกา</string>
     <string name="start_timer_action_label">เริ่มตัวจับเวลา</string>
+    <string name="set_alarm_short_label">นาฬิกาปลุก</string>
+    <string name="start_timer_short_label">ตัวจับเวลา</string>
     <string name="start_timer_started">เริ่มตัวจับเวลาแล้ว</string>
     <string name="color_visualizer_toggle_title">ตัวแสดงสี</string>
     <string name="color_visualizer_toggle_desc">ตัวอย่าง: #FF0000, rgb(255, 0, 0)</string>
@@ -1452,7 +1454,6 @@
     <string name="reminder_name_hint">การช่วยเตือน</string>
     <string name="reminder_delete">ลบการช่วยเตือน</string>
     <string name="reminder_play_ringtone">เล่นเสียงเรียกเข้า</string>
-    <string name="reminder_all_day">ทั้งวัน</string>
     <string name="reminders_ringtone_channel_name">การช่วยเตือนพร้อมเสียงเรียกเข้า</string>
     <string name="reminders_ringtone_channel_description">การช่วยเตือนที่เล่นเสียงเรียกเข้าเมื่อถึงเวลา</string>
     <string name="reminder_status_done">เสร็จแล้ว</string>

@@ -6,6 +6,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -23,6 +25,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -46,11 +49,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -64,6 +69,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.ReminderInfo
+import com.tk.quicksearch.settings.settingsScreen.circularAppIconBitmap
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import com.tk.quicksearch.shared.ui.components.AppOutlinedButton
@@ -73,6 +79,8 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * The ringing reminder's full screen, following Material 3's alarm pattern: the reminder's name as
@@ -115,6 +123,7 @@ internal fun ReminderAlertScreen(
                     .padding(horizontal = DesignTokens.SpacingXXLarge, vertical = DesignTokens.SpacingLarge),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            AlertAppBadge()
             Spacer(Modifier.weight(1f))
             RingingBell(isRinging = isRinging)
             Spacer(Modifier.height(DesignTokens.SpacingXXLarge))
@@ -198,6 +207,36 @@ internal fun ReminderAlertScreen(
                 )
             }
         }
+    }
+}
+
+/** The app's icon and name at the top, so it's clear the alert comes from Quick Search. */
+@Composable
+private fun AlertAppBadge() {
+    val context = LocalContext.current
+    val appIcon by
+        produceState<ImageBitmap?>(initialValue = null, context) {
+            value =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        circularAppIconBitmap(context.packageManager.getApplicationIcon(context.packageName)).asImageBitmap()
+                    }.getOrNull()
+                }
+        }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+    ) {
+        appIcon?.let { icon ->
+            // Decorative: the name next to it says the same thing.
+            Image(bitmap = icon, contentDescription = null, modifier = Modifier.size(AppBadgeIconSize).clip(AppShapes.full))
+        }
+        Text(
+            text = stringResource(R.string.app_name),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 
@@ -354,6 +393,7 @@ private val BellAreaSize = 168.dp
 private val BellShapeSize = 96.dp
 private val BellIconSize = 44.dp
 private val DoneButtonHeight = 64.dp
+private val AppBadgeIconSize = 24.dp
 private const val BellPivotY = 0.12f
 
 /** How far the waves grow past the shape, as a fraction of its size. */

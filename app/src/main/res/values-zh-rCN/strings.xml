@@ -1146,6 +1146,8 @@
     <string name="set_alarm_action_label">设置闹钟</string>
     <string name="set_alarm_no_clock_app">未找到时钟应用</string>
     <string name="start_timer_action_label">启动计时器</string>
+    <string name="set_alarm_short_label">闹钟</string>
+    <string name="start_timer_short_label">计时器</string>
     <string name="start_timer_started">计时器已启动</string>
     <string name="color_visualizer_toggle_title">颜色可视化工具</string>
     <string name="color_visualizer_toggle_desc">示例：#FF0000、rgb(255, 0, 0)</string>
@@ -1535,7 +1537,6 @@
     <string name="reminder_name_hint">提醒</string>
     <string name="reminder_delete">删除提醒</string>
     <string name="reminder_play_ringtone">播放铃声</string>
-    <string name="reminder_all_day">全天</string>
     <string name="reminders_ringtone_channel_name">带铃声的提醒</string>
     <string name="reminders_ringtone_channel_description">到期时播放铃声的提醒</string>
     <string name="reminder_status_done">已完成</string>

@@ -52,6 +52,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import kotlin.math.floor
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
@@ -129,6 +131,7 @@ private fun QuickActionButton(
     modifier: Modifier = Modifier,
     leadingIcon: (@Composable () -> Unit)? = null,
     translucent: Boolean = true,
+    iconOnly: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val labelStyle = MaterialTheme.typography.labelLarge
@@ -139,10 +142,15 @@ private fun QuickActionButton(
     val textMeasurer = rememberTextMeasurer()
     val fullLabelWidth =
         remember(label, labelStyle, textMeasurer) {
-            if (labelSizing == null) 0 else textMeasurer.measure(label, labelStyle, maxLines = 1, softWrap = false).size.width
+            if (labelSizing == null || iconOnly) 0 else textMeasurer.measure(label, labelStyle, maxLines = 1, softWrap = false).size.width
         }
     Surface(
-        modifier = modifier.minimumInteractiveComponentSize().heightIn(min = DesignTokens.ButtonHeightExtraSmall),
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .heightIn(min = DesignTokens.ButtonHeightExtraSmall)
+                // An icon-only button still announces its label to screen readers.
+                .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier),
         onClick = onClick,
         interactionSource = interactionSource,
         shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall),
@@ -160,9 +168,9 @@ private fun QuickActionButton(
         ) {
             if (leadingIcon != null) {
                 leadingIcon()
-                Spacer(modifier = Modifier.width(DesignTokens.SpacingSmall))
+                if (!iconOnly) Spacer(modifier = Modifier.width(DesignTokens.SpacingSmall))
             }
-            Text(
+            if (!iconOnly) Text(
                 text = label,
                 style = labelStyle,
                 maxLines = 1,
@@ -261,9 +269,10 @@ internal fun SetAlarmPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    useShortLabel: Boolean = false,
 ) = ClockActionPill(
     icon = MaterialSymbols.Alarm,
-    label = stringResource(R.string.set_alarm_action_label),
+    label = stringResource(if (useShortLabel) R.string.set_alarm_short_label else R.string.set_alarm_action_label),
     onClick = onClick,
     modifier = modifier,
     showIcon = showIcon,
@@ -302,9 +311,10 @@ internal fun StartTimerPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    useShortLabel: Boolean = false,
 ) = ClockActionPill(
     icon = MaterialSymbols.Timer,
-    label = stringResource(R.string.start_timer_action_label),
+    label = stringResource(if (useShortLabel) R.string.start_timer_short_label else R.string.start_timer_action_label),
     onClick = onClick,
     modifier = modifier,
     showIcon = showIcon,
@@ -329,13 +339,15 @@ internal fun TickTickTaskPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    iconOnly: Boolean = false,
 ) {
     val appIcon = rememberAppIcon(TickTickTaskHandler.PACKAGE_NAME).bitmap
     QuickActionButton(
         label = stringResource(R.string.ticktick_app_name),
         onClick = onClick,
         modifier = modifier,
-        leadingIcon = if (!showIcon) null else {
+        iconOnly = iconOnly,
+        leadingIcon = if (!showIcon && !iconOnly) null else {
             {
                 if (appIcon != null) {
                     Image(

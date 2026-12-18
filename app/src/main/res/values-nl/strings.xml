@@ -1167,6 +1167,8 @@ www.google.com/search?q={{query}}</string>
     <string name="set_alarm_action_label">Alarm instellen</string>
     <string name="set_alarm_no_clock_app">Geen klok-app gevonden</string>
     <string name="start_timer_action_label">Timer starten</string>
+    <string name="set_alarm_short_label">Alarm</string>
+    <string name="start_timer_short_label">Timer</string>
     <string name="start_timer_started">Timer gestart</string>
     <string name="color_visualizer_toggle_title">Kleurvisualisatie</string>
     <string name="color_visualizer_toggle_desc">Voorbeelden: #FF0000, rgb(255, 0, 0)</string>
@@ -1568,7 +1570,6 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="reminder_name_hint">Herinnering</string>
     <string name="reminder_delete">Herinnering verwijderen</string>
     <string name="reminder_play_ringtone">Beltoon afspelen</string>
-    <string name="reminder_all_day">Hele dag</string>
     <string name="reminders_ringtone_channel_name">Herinneringen met beltoon</string>
     <string name="reminders_ringtone_channel_description">Herinneringen die je beltoon afspelen wanneer ze verlopen</string>
     <string name="reminder_status_done">Klaar</string>
