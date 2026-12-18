@@ -8,14 +8,6 @@ class SpeedBumpPauseHistoryTest {
     private val today = LocalDate.of(2026, 3, 10)
 
     @Test
-    fun `first three pauses are immediate and later ones wait`() {
-        assertEquals(
-            listOf(0L, 0L, 0L, 30_000L, 30_000L),
-            (0..4).map(SpeedBumpPauseHistory::waitMillis),
-        )
-    }
-
-    @Test
     fun `count only applies to the day it was stored`() {
         val stored = SpeedBumpPauseHistory.encode(today, 2)
         assertEquals(2, SpeedBumpPauseHistory.countOn(today, stored))

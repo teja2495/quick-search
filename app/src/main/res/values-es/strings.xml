@@ -1496,11 +1496,7 @@
     <string name="speed_bump_overlay_prompt">%1$s se abrirá pronto…</string>
     <string name="speed_bump_overlay_title">Respira hondo</string>
     <string name="speed_bump_pause_action">Pausar SpeedBump %1$d min</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">Hoy ya has pausado SpeedBump para %2$s una vez</item>
-        <item quantity="other">Hoy ya has pausado SpeedBump para %2$s %1$d veces</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">Pausar %1$s</string>
+    <string name="speed_bump_pause_limit_reached">Solo puedes pausar SpeedBump %1$d veces al día</string>
     <string name="speed_bump_outside_quick_search_title">Ampliar SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Aplicar SpeedBump cuando las apps se abren fuera de Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Ampliar bloqueo de apps</string>

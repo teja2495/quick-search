@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.apps.speedBump
 
 import android.os.SystemClock
+import android.widget.Toast
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -33,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -44,6 +44,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -54,9 +55,9 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -97,12 +98,6 @@ private const val BreathCycleMillis = 3_400
 private val IconSize = 96.dp
 private val RingSize = 156.dp
 
-/** A repeat pause the user asked for, held back until [waitMillis] has passed. */
-private data class PendingPause(
-    val pausesToday: Int,
-    val waitMillis: Long,
-)
-
 /**
  * Opacity of the words around the usage numbers. Held well below the emphasised values so the
  * "9 min / 9 opens" pair carries the line and the connective text stays in the background.
@@ -124,9 +119,6 @@ private const val VignetteStrength = 0.10f
  * The ring fills over [SpeedBump.DELAY_MILLIS] while the icon breathes; when it completes,
  * [onOpen] launches the app. "Don't Open", system back, and leaving the surface abandon the
  * launch via [onCancel].
- *
- * The first few pauses of the day apply at once. Later ones restart the ring with a longer wait
- * (see [SpeedBumpPauseHistory]) and then have to be confirmed; they never open the app by themselves.
  */
 @Composable
 fun SpeedBumpOverlay(
@@ -145,9 +137,6 @@ fun SpeedBumpOverlay(
     var deadline by remember(appInfo.packageName) {
         mutableStateOf<Long?>(SystemClock.elapsedRealtime() + SpeedBump.DELAY_MILLIS)
     }
-    var pendingPause by remember(appInfo.packageName) { mutableStateOf<PendingPause?>(null) }
-    val countdownMillis = pendingPause?.waitMillis ?: SpeedBump.DELAY_MILLIS
-    var remainingBeforePause by remember(appInfo.packageName) { mutableLongStateOf(0L) }
     val progress = remember(appInfo.packageName) { mutableFloatStateOf(0f) }
     val breathAmount = remember(appInfo.packageName) { mutableFloatStateOf(0.5f) }
     val todayUsage by produceState<TodayAppUsage?>(
@@ -178,9 +167,9 @@ fun SpeedBumpOverlay(
             val frames = launch {
                 while (true) {
                     withFrameNanos { }
-                    val remaining = (runningDeadline - SystemClock.elapsedRealtime()).coerceIn(0, countdownMillis)
-                    val elapsed = countdownMillis - remaining
-                    progress.floatValue = elapsed.toFloat() / countdownMillis
+                    val remaining = (runningDeadline - SystemClock.elapsedRealtime()).coerceIn(0, SpeedBump.DELAY_MILLIS)
+                    val elapsed = SpeedBump.DELAY_MILLIS - remaining
+                    progress.floatValue = elapsed.toFloat() / SpeedBump.DELAY_MILLIS
                     val scale = motionScale?.scaleFactor ?: 1f
                     breathAmount.floatValue =
                         if (scale > 0f) {
@@ -194,16 +183,8 @@ fun SpeedBumpOverlay(
             delay((runningDeadline - SystemClock.elapsedRealtime()).coerceAtLeast(0))
             frames.cancel()
         }
-        // Asking for a pause invalidates the timer immediately, before recomposition cancels it.
-        if (deadline == runningDeadline) {
-            if (pendingPause == null) {
-                currentOnOpen()
-            } else {
-                // The wait is over: leave the ring full and let the user confirm the pause.
-                progress.floatValue = 1f
-                deadline = null
-            }
-        }
+        // Pausing invalidates the timer immediately, before recomposition cancels it.
+        if (deadline == runningDeadline) currentOnOpen()
     }
 
     val iconResult =
@@ -228,8 +209,6 @@ fun SpeedBumpOverlay(
             ),
     ) {
         DialogWindowIgnoresHostKeyboardEffect(hostKeyboardOpen)
-        // The wait can outlast short screen timeouts, and the screen turning off cancels it.
-        if (pendingPause != null && runningDeadline != null) KeepScreenOnEffect()
         BoxWithConstraints(
             modifier =
                 Modifier
@@ -273,7 +252,6 @@ fun SpeedBumpOverlay(
                     BreathingRing(
                         progress = { progress.floatValue },
                         breathAmount = { breathAmount.floatValue },
-                        totalMillis = countdownMillis,
                         ringColor = MaterialTheme.colorScheme.primary,
                         trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = AppColors.TintLightAlpha),
                     )
@@ -309,15 +287,7 @@ fun SpeedBumpOverlay(
                 )
                 Spacer(modifier = Modifier.height(DesignTokens.SpacingSmall))
                 Text(
-                    text =
-                        pendingPause?.let {
-                            pluralStringResource(
-                                R.plurals.speed_bump_pause_repeat_prompt,
-                                it.pausesToday,
-                                it.pausesToday,
-                                appInfo.appName,
-                            )
-                        } ?: stringResource(R.string.speed_bump_overlay_prompt, appInfo.appName),
+                    text = stringResource(R.string.speed_bump_overlay_prompt, appInfo.appName),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -388,84 +358,58 @@ fun SpeedBumpOverlay(
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
-                if (pendingPause != null) {
-                    Spacer(modifier = Modifier.height(DesignTokens.SpacingSmall))
-                    AppTextButton(
-                        onClick = {
-                            SpeedBump.pause(context, appInfo.packageName)
-                            onOpen()
-                        },
-                        enabled = runningDeadline == null,
-                        tone = AppButtonTone.Neutral,
-                        size = AppButtonSize.Medium,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = DesignTokens.Spacing48),
-                    ) {
-                        Text(
-                            stringResource(
-                                R.string.speed_bump_pause_confirm,
-                                pluralStringResource(
-                                    R.plurals.calendar_relative_minutes,
-                                    SpeedBump.PAUSE_MINUTES,
-                                    SpeedBump.PAUSE_MINUTES,
-                                ),
-                            ),
-                        )
-                    }
-                }
             }
 
             // Pausing bypasses the friction, so it lives in the top-end corner as a deliberate
             // reach instead of in the thumb zone next to "Don't Open".
-            val cornerModifier =
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(DesignTokens.SpacingSmall)
-            if (pendingPause == null) {
-                AppTextButton(
-                    onClick = {
-                        val pausesToday = SpeedBump.pausesToday(context, appInfo.packageName)
-                        val waitMillis = SpeedBumpPauseHistory.waitMillis(pausesToday)
-                        if (waitMillis == 0L) {
-                            SpeedBump.pause(context, appInfo.packageName)
-                            onOpen()
-                        } else {
-                            val now = SystemClock.elapsedRealtime()
-                            remainingBeforePause = ((deadline ?: now) - now).coerceAtLeast(0)
-                            pendingPause = PendingPause(pausesToday, waitMillis)
-                            deadline = now + waitMillis
-                        }
-                    },
-                    tone = AppButtonTone.Neutral,
-                    size = AppButtonSize.Small,
-                    modifier = cornerModifier.heightIn(min = DesignTokens.Spacing48),
-                ) {
-                    Text(stringResource(R.string.speed_bump_pause_action, SpeedBump.PAUSE_MINUTES))
-                }
-            } else {
-                // Drops the pause and goes back to the normal countdown.
-                AppTextButton(
-                    onClick = {
-                        pendingPause = null
-                        deadline = SystemClock.elapsedRealtime() + remainingBeforePause
-                    },
-                    tone = AppButtonTone.Neutral,
-                    size = AppButtonSize.Small,
-                    modifier = cornerModifier.heightIn(min = DesignTokens.Spacing48),
-                ) {
-                    Text(stringResource(R.string.dialog_cancel))
-                }
-            }
+            SpeedBumpPauseButton(
+                packageName = appInfo.packageName,
+                onPause = {
+                    deadline = null
+                    SpeedBump.pause(context, appInfo.packageName)
+                    onOpen()
+                },
+                modifier =
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(DesignTokens.SpacingSmall),
+            )
         }
     }
 }
 
+/**
+ * Pauses SpeedBump for the app. Once the day's pauses are used up it looks disabled but still takes
+ * taps, so it can say why. That message is a system toast because this full-screen dialog would
+ * cover the host screen's snackbar.
+ */
 @Composable
-private fun KeepScreenOnEffect() {
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
+private fun SpeedBumpPauseButton(
+    packageName: String,
+    onPause: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val canPause = remember(packageName) { SpeedBump.canPause(context, packageName) }
+    AppTextButton(
+        onClick = {
+            if (canPause) {
+                onPause()
+            } else {
+                val message = context.getString(R.string.speed_bump_pause_limit_reached, SpeedBump.MAX_PAUSES_PER_DAY)
+                Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).show()
+            }
+        },
+        tone = AppButtonTone.Neutral,
+        size = AppButtonSize.Small,
+        modifier =
+            modifier
+                .heightIn(min = DesignTokens.Spacing48)
+                .alpha(if (canPause) 1f else AppColors.DisabledContentAlpha)
+                .semantics { if (!canPause) disabled() },
+    ) {
+        Text(stringResource(R.string.speed_bump_pause_action, SpeedBump.PAUSE_MINUTES))
     }
 }
 
@@ -524,7 +468,6 @@ private fun formatUsageDuration(durationMillis: Long): String {
 private fun BreathingRing(
     progress: () -> Float,
     breathAmount: () -> Float,
-    totalMillis: Long,
     ringColor: Color,
     trackColor: Color,
 ) {
@@ -532,7 +475,7 @@ private fun BreathingRing(
         modifier =
             Modifier.size(RingSize).semantics {
                 // Expose whole seconds of progress while keeping the drawn ring smooth.
-                val totalSeconds = totalMillis / 1_000f
+                val totalSeconds = SpeedBump.DELAY_MILLIS / 1_000f
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     current = kotlin.math.floor(progress() * totalSeconds),
                     range = 0f..totalSeconds,

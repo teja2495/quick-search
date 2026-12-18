@@ -1561,11 +1561,7 @@
     <string name="speed_bump_overlay_title">Take a deep breath</string>
     <string name="speed_bump_title" translatable="false">SpeedBump</string>
     <string name="speed_bump_pause_action">Pause SpeedBump for %1$dmin</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">You’ve already paused SpeedBump for %2$s once today</item>
-        <item quantity="other">You’ve already paused SpeedBump for %2$s %1$d times today</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">Pause for %1$s</string>
+    <string name="speed_bump_pause_limit_reached">You can only pause SpeedBump %1$d times per day</string>
     <string name="speed_bump_outside_quick_search_title">Extend SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Apply SpeedBump when apps are opened outside Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Extend App Lock</string>

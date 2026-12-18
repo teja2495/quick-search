@@ -1485,10 +1485,7 @@
     <string name="speed_bump_overlay_prompt">Sắp mở %1$s…</string>
     <string name="speed_bump_overlay_title">Hít một hơi thật sâu</string>
     <string name="speed_bump_pause_action">Tạm dừng SpeedBump %1$d phút</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="other">Hôm nay bạn đã tạm dừng SpeedBump cho %2$s %1$d lần</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">Tạm dừng trong %1$s</string>
+    <string name="speed_bump_pause_limit_reached">Bạn chỉ có thể tạm dừng SpeedBump %1$d lần mỗi ngày</string>
     <string name="speed_bump_outside_quick_search_title">Mở rộng SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Áp dụng SpeedBump khi mở ứng dụng bên ngoài Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Mở rộng khóa ứng dụng</string>

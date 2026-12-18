@@ -1479,10 +1479,7 @@
     <string name="speed_bump_overlay_prompt">%1$s 即将打开…</string>
     <string name="speed_bump_overlay_title">深呼吸一下</string>
     <string name="speed_bump_pause_action">暂停 SpeedBump %1$d 分钟</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="other">你今天已为 %2$s 暂停 SpeedBump %1$d 次</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">暂停 %1$s</string>
+    <string name="speed_bump_pause_limit_reached">每天最多只能暂停 SpeedBump %1$d 次</string>
     <string name="speed_bump_outside_quick_search_title">扩展 SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">在 Quick Search 之外打开应用时也应用 SpeedBump</string>
     <string name="app_lock_outside_quick_search_title">扩展应用锁</string>

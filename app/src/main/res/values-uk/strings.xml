@@ -1523,13 +1523,7 @@
     <string name="speed_bump_overlay_prompt">Відкриття %1$s незабаром…</string>
     <string name="speed_bump_overlay_title">Зробіть глибокий вдих</string>
     <string name="speed_bump_pause_action">Призупинити SpeedBump на %1$d хв</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">Сьогодні ви вже призупиняли SpeedBump для %2$s %1$d раз</item>
-        <item quantity="few">Сьогодні ви вже призупиняли SpeedBump для %2$s %1$d рази</item>
-        <item quantity="many">Сьогодні ви вже призупиняли SpeedBump для %2$s %1$d разів</item>
-        <item quantity="other">Сьогодні ви вже призупиняли SpeedBump для %2$s %1$d раза</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">Призупинити на %1$s</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump можна призупинити лише %1$d рази на день</string>
     <string name="speed_bump_outside_quick_search_title">Розширити SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Застосовувати SpeedBump, коли застосунки відкриваються поза межами Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Блокування поза Quick Search</string>

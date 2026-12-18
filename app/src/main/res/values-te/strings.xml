@@ -1495,11 +1495,7 @@
     <string name="speed_bump_overlay_prompt">%1$s త్వరలో తెరుచుకుంటుంది…</string>
     <string name="speed_bump_overlay_title">ఒక దీర్ఘ శ్వాస తీసుకోండి</string>
     <string name="speed_bump_pause_action">SpeedBump‌ను %1$d నిమి. తాత్కాలికంగా ఆపండి</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">ఈరోజు %2$s కోసం SpeedBump‌ను ఇప్పటికే %1$d సారి తాత్కాలికంగా ఆపారు</item>
-        <item quantity="other">ఈరోజు %2$s కోసం SpeedBump‌ను ఇప్పటికే %1$d సార్లు తాత్కాలికంగా ఆపారు</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">%1$s పాటు తాత్కాలికంగా ఆపండి</string>
+    <string name="speed_bump_pause_limit_reached">మీరు రోజుకు %1$d సార్లు మాత్రమే SpeedBump‌ను తాత్కాలికంగా ఆపగలరు</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBumpను విస్తరించండి</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search బయట యాప్‌లను తెరిచినప్పుడు SpeedBumpను వర్తింపజేయండి</string>
     <string name="app_lock_outside_quick_search_title">యాప్ లాక్‌ను విస్తరించండి</string>

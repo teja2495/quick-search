@@ -1580,15 +1580,7 @@
     <string name="speed_bump_overlay_prompt">سيُفتح %1$s قريبًا…</string>
     <string name="speed_bump_overlay_title">خذ نفسًا عميقًا</string>
     <string name="speed_bump_pause_action">إيقاف SpeedBump مؤقتًا لمدة %1$d د</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="zero">أوقفت SpeedBump مؤقتًا لتطبيق %2$s %1$d مرة اليوم</item>
-        <item quantity="one">سبق أن أوقفت SpeedBump مؤقتًا لتطبيق %2$s مرة واحدة اليوم</item>
-        <item quantity="two">سبق أن أوقفت SpeedBump مؤقتًا لتطبيق %2$s مرتين اليوم</item>
-        <item quantity="few">سبق أن أوقفت SpeedBump مؤقتًا لتطبيق %2$s %1$d مرات اليوم</item>
-        <item quantity="many">سبق أن أوقفت SpeedBump مؤقتًا لتطبيق %2$s %1$d مرة اليوم</item>
-        <item quantity="other">سبق أن أوقفت SpeedBump مؤقتًا لتطبيق %2$s %1$d مرة اليوم</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">إيقاف مؤقت لمدة %1$s</string>
+    <string name="speed_bump_pause_limit_reached">يمكنك إيقاف SpeedBump مؤقتًا %1$d مرات فقط في اليوم</string>
     <string name="speed_bump_outside_quick_search_title">توسيع SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">تطبيق SpeedBump عند فتح التطبيقات خارج Quick Search</string>
     <string name="app_lock_outside_quick_search_title">توسيع قفل التطبيقات</string>

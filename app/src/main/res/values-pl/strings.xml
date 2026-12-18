@@ -1535,13 +1535,7 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_bump_overlay_prompt">Otwieranie %1$s za chwilę…</string>
     <string name="speed_bump_overlay_title">Weź głęboki oddech</string>
     <string name="speed_bump_pause_action">Wstrzymaj SpeedBump na %1$d min</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">SpeedBump dla %2$s wstrzymano dziś już %1$d raz</item>
-        <item quantity="few">SpeedBump dla %2$s wstrzymano dziś już %1$d razy</item>
-        <item quantity="many">SpeedBump dla %2$s wstrzymano dziś już %1$d razy</item>
-        <item quantity="other">SpeedBump dla %2$s wstrzymano dziś już %1$d razy</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">Wstrzymaj na %1$s</string>
+    <string name="speed_bump_pause_limit_reached">SpeedBump można wstrzymać tylko %1$d razy dziennie</string>
     <string name="speed_bump_outside_quick_search_title">Rozszerz SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Stosuj SpeedBump, gdy aplikacje są otwierane poza Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Rozszerz blokadę aplikacji</string>

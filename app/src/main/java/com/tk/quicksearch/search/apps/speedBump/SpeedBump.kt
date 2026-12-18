@@ -22,6 +22,9 @@ object SpeedBump {
     /** How long pausing SpeedBump for an app lasts. */
     const val PAUSE_MINUTES = 10
 
+    /** How many times SpeedBump can be paused for the same app in one day. */
+    const val MAX_PAUSES_PER_DAY = 3
+
     private const val PreferencesName = "speed_bump_state"
     private const val BumpedPackagesKey = "bumped_packages"
     private const val ExplainerSeenKey = "explainer_seen"
@@ -48,13 +51,16 @@ object SpeedBump {
 
     /**
      * How many times [packageName] was paused today. Turning SpeedBump off and on again keeps the
-     * count, so it can't be used to get back to a wait-free pause.
+     * count, so it can't be used to get more pauses.
      */
-    fun pausesToday(context: Context, packageName: String): Int =
+    private fun pausesToday(context: Context, packageName: String): Int =
         SpeedBumpPauseHistory.countOn(
             LocalDate.now(),
             prefs(context).getString(pauseHistoryKey(packageName), null),
         )
+
+    fun canPause(context: Context, packageName: String): Boolean =
+        pausesToday(context, packageName) < MAX_PAUSES_PER_DAY
 
     /** Flips the bump for [packageName] and returns the resulting state. */
     fun toggle(context: Context, packageName: String): Boolean {

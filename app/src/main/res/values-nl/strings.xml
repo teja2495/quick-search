@@ -1512,11 +1512,7 @@ Gebruik {time} om de huidige datum en tijd in de prompt op te nemen.</string>
     <string name="speed_bump_overlay_prompt">%1$s wordt zo geopend…</string>
     <string name="speed_bump_overlay_title">Haal even adem</string>
     <string name="speed_bump_pause_action">SpeedBump %1$d min pauzeren</string>
-    <plurals name="speed_bump_pause_repeat_prompt">
-        <item quantity="one">Je hebt SpeedBump voor %2$s vandaag al één keer gepauzeerd</item>
-        <item quantity="other">Je hebt SpeedBump voor %2$s vandaag al %1$d keer gepauzeerd</item>
-    </plurals>
-    <string name="speed_bump_pause_confirm">%1$s pauzeren</string>
+    <string name="speed_bump_pause_limit_reached">Je kunt SpeedBump maar %1$d keer per dag pauzeren</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump uitbreiden</string>
     <string name="speed_bump_outside_quick_search_desc">SpeedBump toepassen wanneer apps buiten Quick Search worden geopend</string>
     <string name="app_lock_outside_quick_search_title">App-vergrendeling uitbreiden</string>

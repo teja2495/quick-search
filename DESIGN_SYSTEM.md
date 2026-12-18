@@ -57,7 +57,8 @@ feature, screen, or component starts from the Material 3 guideline for that patt
   a tooltip.
 - **Messages:** show brief feedback with `AppMessages.show(context, …)`, which appears as a
   snackbar on the visible screen. Keep `Toast` only where no app UI is on screen (widgets, Quick
-  Settings tiles, trampoline activities, the accessibility service).
+  Settings tiles, trampoline activities, the accessibility service) or where a full-window dialog
+  would cover the snackbar (`SpeedBumpOverlay`).
 - **Touch targets:** keep Material's 48dp minimum. Don't provide
   `LocalMinimumInteractiveComponentSize provides Dp.Unspecified` unless the layout already
   reserves the touch area (`SettingsNestedCheckbox`), and say so in a comment.
