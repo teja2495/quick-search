@@ -84,7 +84,7 @@ object WhatsAppActions {
 
     /**
      * Initiates a WhatsApp voice call through the contact data row. [whatsAppId] (the row's JID,
-     * e.g. `15551234567@s.whatsapp.net`) lets a stale row fall back to opening the chat.
+     * e.g. `15551234567@s.whatsapp.net`) lets a call that does not start fall back to opening the chat.
      */
     fun openWhatsAppCall(
         context: Application,
@@ -139,6 +139,9 @@ object WhatsAppActions {
                 Log.w("WhatsAppActions", "WhatsApp call row $dataId no longer exists")
                 return openChatForUnavailableCall(context, whatsAppId, failedErrorRes, onShowToast)
             }
+            WhatsAppCallFallback.watch(context) {
+                openChatForUnavailableCall(context, whatsAppId, failedErrorRes, onShowToast)
+            }
             if (
                 launchContactDataIntent(
                     context = context,
@@ -150,13 +153,13 @@ object WhatsAppActions {
                 true
             } else {
                 Log.w("WhatsAppActions", "WhatsApp call intent cannot be resolved ($mimeType)")
-                onShowToast?.invoke(unresolvedErrorRes)
-                false
+                WhatsAppCallFallback.stopWatching()
+                openChatForUnavailableCall(context, whatsAppId, unresolvedErrorRes, onShowToast)
             }
         } catch (e: Exception) {
             Log.e("WhatsAppActions", "Failed to start WhatsApp call ($mimeType)", e)
-            onShowToast?.invoke(failedErrorRes)
-            false
+            WhatsAppCallFallback.stopWatching()
+            openChatForUnavailableCall(context, whatsAppId, failedErrorRes, onShowToast)
         }
     }
 
@@ -167,8 +170,9 @@ object WhatsAppActions {
         onShowToast: ((Int) -> Unit)?,
     ): Boolean {
         val number = whatsAppId?.substringBefore('@')?.takeIf { it.isNotBlank() }
-        if (number == null || !openWhatsAppChat(context, number, onShowToast)) {
-            if (number == null) onShowToast?.invoke(failedErrorRes)
+        // If the chat can't open either, report the call failure the user asked about.
+        if (number == null || !openWhatsAppChat(context, number)) {
+            onShowToast?.invoke(failedErrorRes)
             return false
         }
         onShowToast?.invoke(R.string.error_whatsapp_call_unavailable_opened_chat)
