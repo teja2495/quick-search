@@ -28,8 +28,8 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Invisible edge handle drawn as an accessibility overlay. Tapping or sliding it, according to
- * the user's selection, opens Quick Search from any app. It never reads screen content.
+ * Invisible edge handle drawn as an accessibility overlay. Tapping, double-tapping, or sliding
+ * it, according to the user's selection, opens Quick Search from any app. It never reads screen content.
  */
 class EdgeGestureOverlay(
     private val service: AccessibilityService,
@@ -221,7 +221,15 @@ class EdgeGestureOverlay(
         private var downX = 0f
         private var downY = 0f
         private var triggered = false
+        private val doubleTapSlopPx = ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat()
+
+        /** First tap of a possible double tap; null when the next tap starts a new one. */
+        private var previousTap: Tap? = null
         var activation = EdgeGestureActivation.SLIDE
+            set(value) {
+                if (field != value) previousTap = null
+                field = value
+            }
 
         fun updateGestureExclusion() {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || width <= 0 || height <= 0) return
@@ -232,6 +240,26 @@ class EdgeGestureOverlay(
             if (triggered) return
             triggered = true
             onTrigger(this)
+        }
+
+        private fun onTap(event: MotionEvent) {
+            when (activation) {
+                EdgeGestureActivation.TAP -> trigger()
+                EdgeGestureActivation.DOUBLE_TAP -> {
+                    val previous = previousTap
+                    if (previous != null &&
+                        event.downTime - previous.upTime <= ViewConfiguration.getDoubleTapTimeout() &&
+                        abs(downX - previous.x) <= doubleTapSlopPx &&
+                        abs(downY - previous.y) <= doubleTapSlopPx
+                    ) {
+                        previousTap = null
+                        trigger()
+                    } else {
+                        previousTap = Tap(upTime = event.eventTime, x = downX, y = downY)
+                    }
+                }
+                EdgeGestureActivation.SLIDE -> Unit
+            }
         }
 
         override fun onLayout(
@@ -266,16 +294,17 @@ class EdgeGestureOverlay(
                     }
 
                 MotionEvent.ACTION_UP -> {
-                    if (activation == EdgeGestureActivation.TAP &&
-                        !triggered &&
+                    if (!triggered &&
                         abs(event.rawX - downX) <= tapSlopPx &&
                         abs(event.rawY - downY) <= tapSlopPx
                     ) {
-                        trigger()
+                        onTap(event)
+                    } else {
+                        previousTap = null
                     }
                 }
 
-                MotionEvent.ACTION_CANCEL -> Unit
+                MotionEvent.ACTION_CANCEL -> previousTap = null
             }
             return true
         }
@@ -297,6 +326,12 @@ class EdgeGestureOverlay(
                 )
             }
     }
+
+    private class Tap(
+        val upTime: Long,
+        val x: Float,
+        val y: Float,
+    )
 
     private enum class HandleLocation {
         LEFT_EDGE,

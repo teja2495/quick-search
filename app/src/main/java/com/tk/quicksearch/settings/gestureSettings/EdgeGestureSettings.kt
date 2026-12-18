@@ -156,6 +156,10 @@ fun EdgeGestureSettingsSection(modifier: Modifier = Modifier) {
                                 stringResource(R.string.settings_edge_gesture_activation_tap),
                             ),
                             ChoiceOption(
+                                EdgeGestureActivation.DOUBLE_TAP,
+                                stringResource(R.string.settings_gesture_double_tap_home),
+                            ),
+                            ChoiceOption(
                                 EdgeGestureActivation.SLIDE,
                                 stringResource(R.string.settings_edge_gesture_activation_slide),
                             ),

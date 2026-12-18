@@ -10,6 +10,7 @@ enum class EdgeGestureSide {
 
 enum class EdgeGestureActivation {
     TAP,
+    DOUBLE_TAP,
     SLIDE,
 }
 
