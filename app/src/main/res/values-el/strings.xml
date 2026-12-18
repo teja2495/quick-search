@@ -1494,8 +1494,12 @@
     <string name="speed_bump_explainer_just_enabled">Μόλις το ενεργοποίησες για %1$s</string>
     <string name="speed_bump_overlay_prompt">Το %1$s θα ανοίξει σύντομα…</string>
     <string name="speed_bump_overlay_title">Πάρε μια βαθιά ανάσα</string>
-    <string name="speed_bump_pause_action">Παύση SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Παύση του SpeedBump για την εφαρμογή %1$s</string>
+    <string name="speed_bump_pause_action">Παύση SpeedBump για %1$d λ.</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">Έχεις ήδη κάνει παύση του SpeedBump για την εφαρμογή %2$s %1$d φορά σήμερα</item>
+        <item quantity="other">Έχεις ήδη κάνει παύση του SpeedBump για την εφαρμογή %2$s %1$d φορές σήμερα</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">Παύση για %1$s</string>
     <string name="speed_bump_outside_quick_search_title">Επέκταση SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Εφαρμογή του SpeedBump όταν οι εφαρμογές ανοίγουν εκτός Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Επέκταση κλειδώματος εφαρμογών</string>

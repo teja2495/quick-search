@@ -1503,8 +1503,12 @@
     <string name="speed_bump_explainer_just_enabled">আপনি এইমাত্র %1$s-এর জন্য এটি চালু করেছেন।</string>
     <string name="speed_bump_overlay_prompt">%1$s শীঘ্রই খোলা হচ্ছে…</string>
     <string name="speed_bump_overlay_title">গভীর শ্বাস নিন</string>
-    <string name="speed_bump_pause_action">SpeedBump সাময়িক বন্ধ করুন</string>
-    <string name="speed_bump_pause_menu_title">%1$s-এর জন্য SpeedBump সাময়িক বন্ধ করুন</string>
+    <string name="speed_bump_pause_action">%1$d মিনিটের জন্য SpeedBump সাময়িক বন্ধ করুন</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">আজ %2$s-এর জন্য SpeedBump ইতিমধ্যে %1$d বার সাময়িক বন্ধ করেছেন</item>
+        <item quantity="other">আজ %2$s-এর জন্য SpeedBump ইতিমধ্যে %1$d বার সাময়িক বন্ধ করেছেন</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">%1$s-এর জন্য সাময়িক বন্ধ করুন</string>
     <string name="speed_bump_outside_quick_search_title">অন্য জায়গা থেকেও SpeedBump দেখান</string>
     <string name="speed_bump_outside_quick_search_desc">যখন অ্যাপগুলি Quick Search এর বাইরে খোলা হয় তখন SpeedBump প্রয়োগ করুন।</string>
     <string name="app_lock_outside_quick_search_title">অন্য জায়গা থেকেও অ্যাপ লক করুন</string>

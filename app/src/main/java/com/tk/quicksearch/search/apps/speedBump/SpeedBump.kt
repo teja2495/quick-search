@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.apps.speedBump
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 
 /**
@@ -18,6 +19,9 @@ object SpeedBump {
     /** How long the interstitial runs before the app is launched. */
     const val DELAY_MILLIS = 6_000L
 
+    /** How long pausing SpeedBump for an app lasts. */
+    const val PAUSE_MINUTES = 10
+
     private const val PreferencesName = "speed_bump_state"
     private const val BumpedPackagesKey = "bumped_packages"
     private const val ExplainerSeenKey = "explainer_seen"
@@ -32,10 +36,25 @@ object SpeedBump {
     fun isPaused(context: Context, packageName: String): Boolean =
         prefs(context).getLong(pauseKey(packageName), 0L) > System.currentTimeMillis()
 
-    fun pause(context: Context, packageName: String, minutes: Int) {
-        val expiresAt = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(minutes.toLong())
-        prefs(context).edit().putLong(pauseKey(packageName), expiresAt).apply()
+    fun pause(context: Context, packageName: String) {
+        val expiresAt = System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(PAUSE_MINUTES.toLong())
+        val pausesToday = SpeedBumpPauseHistory.encode(LocalDate.now(), pausesToday(context, packageName) + 1)
+        prefs(context)
+            .edit()
+            .putLong(pauseKey(packageName), expiresAt)
+            .putString(pauseHistoryKey(packageName), pausesToday)
+            .apply()
     }
+
+    /**
+     * How many times [packageName] was paused today. Turning SpeedBump off and on again keeps the
+     * count, so it can't be used to get back to a wait-free pause.
+     */
+    fun pausesToday(context: Context, packageName: String): Int =
+        SpeedBumpPauseHistory.countOn(
+            LocalDate.now(),
+            prefs(context).getString(pauseHistoryKey(packageName), null),
+        )
 
     /** Flips the bump for [packageName] and returns the resulting state. */
     fun toggle(context: Context, packageName: String): Boolean {
@@ -89,6 +108,8 @@ object SpeedBump {
     ) = prefs(context).unregisterOnSharedPreferenceChangeListener(listener)
 
     private fun pauseKey(packageName: String) = "paused_until_$packageName"
+
+    private fun pauseHistoryKey(packageName: String) = "pause_history_$packageName"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PreferencesName, Context.MODE_PRIVATE)

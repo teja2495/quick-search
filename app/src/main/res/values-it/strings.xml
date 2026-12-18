@@ -1495,8 +1495,12 @@
     <string name="speed_bump_explainer_just_enabled">L\u2019hai appena attivata per %1$s</string>
     <string name="speed_bump_overlay_prompt">%1$s si aprirà a breve…</string>
     <string name="speed_bump_overlay_title">Fai un respiro profondo</string>
-    <string name="speed_bump_pause_action">Sospendi SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Sospendi SpeedBump per %1$s</string>
+    <string name="speed_bump_pause_action">Sospendi SpeedBump per %1$d min</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">Oggi hai già sospeso SpeedBump per %2$s una volta</item>
+        <item quantity="other">Oggi hai già sospeso SpeedBump per %2$s %1$d volte</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">Sospendi per %1$s</string>
     <string name="speed_bump_outside_quick_search_title">Estendi SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Applica SpeedBump quando le app vengono aperte fuori da Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Estendi blocco app</string>

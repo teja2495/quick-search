@@ -1399,8 +1399,11 @@
     <string name="speed_bump_explainer_just_enabled">คุณเพิ่งเปิดใช้ฟีเจอร์นี้สำหรับ %1$s</string>
     <string name="speed_bump_overlay_prompt">กำลังจะเปิด %1$s…</string>
     <string name="speed_bump_overlay_title">หายใจเข้าลึกๆ</string>
-    <string name="speed_bump_pause_action">หยุด SpeedBump ชั่วคราว</string>
-    <string name="speed_bump_pause_menu_title">หยุด SpeedBump ชั่วคราวเป็นเวลา %1$s</string>
+    <string name="speed_bump_pause_action">หยุด SpeedBump ชั่วคราว %1$d นาที</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="other">วันนี้คุณหยุด SpeedBump ชั่วคราวสำหรับ %2$s ไปแล้ว %1$d ครั้ง</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">หยุดชั่วคราว %1$s</string>
     <string name="speed_bump_outside_quick_search_title">ขยาย SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">ใช้ SpeedBump เมื่อเปิดแอปจากภายนอก Quick Search</string>
     <string name="app_lock_outside_quick_search_title">ขยายการล็อกแอป</string>

@@ -1489,8 +1489,11 @@
     <string name="speed_bump_explainer_just_enabled">Anda baru saja mengaktifkannya untuk %1$s</string>
     <string name="speed_bump_overlay_prompt">Membuka %1$s sebentar lagi…</string>
     <string name="speed_bump_overlay_title">Tarik napas dalam-dalam</string>
-    <string name="speed_bump_pause_action">Jeda SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Jeda SpeedBump untuk %1$s</string>
+    <string name="speed_bump_pause_action">Jeda SpeedBump %1$d mnt</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="other">Anda sudah menjeda SpeedBump untuk %2$s %1$d kali hari ini</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">Jeda selama %1$s</string>
     <string name="speed_bump_outside_quick_search_title">Perluas SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Terapkan SpeedBump saat aplikasi dibuka di luar Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Perluas Kunci Aplikasi</string>

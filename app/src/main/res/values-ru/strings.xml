@@ -1541,8 +1541,14 @@
     <string name="speed_bump_explainer_just_enabled">Вы только что включили её для %1$s</string>
     <string name="speed_bump_overlay_prompt">%1$s скоро откроется…</string>
     <string name="speed_bump_overlay_title">Сделайте глубокий вдох</string>
-    <string name="speed_bump_pause_action">Приостановить SpeedBump</string>
-    <string name="speed_bump_pause_menu_title">Приостановить SpeedBump для %1$s</string>
+    <string name="speed_bump_pause_action">Приостановить SpeedBump на %1$d мин</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">Сегодня вы уже приостанавливали SpeedBump для %2$s %1$d раз</item>
+        <item quantity="few">Сегодня вы уже приостанавливали SpeedBump для %2$s %1$d раза</item>
+        <item quantity="many">Сегодня вы уже приостанавливали SpeedBump для %2$s %1$d раз</item>
+        <item quantity="other">Сегодня вы уже приостанавливали SpeedBump для %2$s %1$d раза</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">Приостановить на %1$s</string>
     <string name="speed_bump_outside_quick_search_title">Расширить SpeedBump</string>
     <string name="speed_bump_outside_quick_search_desc">Применять SpeedBump при открытии приложений вне Quick Search</string>
     <string name="app_lock_outside_quick_search_title">Расширить блокировку приложений</string>

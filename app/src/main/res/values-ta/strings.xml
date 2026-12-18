@@ -1503,8 +1503,12 @@
     <string name="speed_bump_explainer_just_enabled">%1$s-க்கு இப்போதுதான் அதை இயக்கியுள்ளீர்கள்</string>
     <string name="speed_bump_overlay_prompt">%1$s விரைவில் திறக்கப்படும்…</string>
     <string name="speed_bump_overlay_title">ஆழ்ந்த மூச்சு விடுங்கள்</string>
-    <string name="speed_bump_pause_action">SpeedBump-ஐ இடைநிறுத்து</string>
-    <string name="speed_bump_pause_menu_title">%1$s-க்கு SpeedBump-ஐ இடைநிறுத்து</string>
+    <string name="speed_bump_pause_action">SpeedBump-ஐ %1$d நிமி. இடைநிறுத்து</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">இன்று %2$s-க்கு SpeedBump-ஐ ஏற்கனவே %1$d முறை இடைநிறுத்தியுள்ளீர்கள்</item>
+        <item quantity="other">இன்று %2$s-க்கு SpeedBump-ஐ ஏற்கனவே %1$d முறை இடைநிறுத்தியுள்ளீர்கள்</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">%1$s இடைநிறுத்து</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump-ஐ விரிவுபடுத்து</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search-க்கு வெளியே பயன்பாடுகளைத் திறக்கும்போதும் SpeedBump-ஐப் பயன்படுத்து</string>
     <string name="app_lock_outside_quick_search_title">பயன்பாட்டுப் பூட்டை விரிவுபடுத்து</string>

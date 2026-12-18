@@ -1503,8 +1503,12 @@
     <string name="speed_bump_explainer_just_enabled">آپ نے اسے %1$s کے لیے آن کیا ہے</string>
     <string name="speed_bump_overlay_prompt">%1$s جلد ہی کھل رہا ہے…</string>
     <string name="speed_bump_overlay_title">ایک گہرا سانس لیں</string>
-    <string name="speed_bump_pause_action">SpeedBump کو روکیں</string>
-    <string name="speed_bump_pause_menu_title">%1$s کے لیے SpeedBump کو روکیں</string>
+    <string name="speed_bump_pause_action">SpeedBump کو %1$d منٹ کے لیے روکیں</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="one">آپ آج %2$s کے لیے SpeedBump کو پہلے ہی %1$d بار روک چکے ہیں</item>
+        <item quantity="other">آپ آج %2$s کے لیے SpeedBump کو پہلے ہی %1$d بار روک چکے ہیں</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">%1$s کے لیے روکیں</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump کا دائرہ بڑھائیں</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search کے باہر ایپس کھولنے پر بھی SpeedBump لگائیں</string>
     <string name="app_lock_outside_quick_search_title">ایپ لاک کا دائرہ بڑھائیں</string>

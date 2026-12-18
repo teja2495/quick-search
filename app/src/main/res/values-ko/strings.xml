@@ -1483,8 +1483,11 @@
     <string name="speed_bump_explainer_just_enabled">방금 %1$s에 이 기능을 켰습니다.</string>
     <string name="speed_bump_overlay_prompt">곧 %1$s 열기…</string>
     <string name="speed_bump_overlay_title">잠시 심호흡하세요</string>
-    <string name="speed_bump_pause_action">SpeedBump 일시중지</string>
-    <string name="speed_bump_pause_menu_title">%1$s의 SpeedBump 일시중지</string>
+    <string name="speed_bump_pause_action">SpeedBump %1$d분간 일시중지</string>
+    <plurals name="speed_bump_pause_repeat_prompt">
+        <item quantity="other">오늘 이미 %2$s의 SpeedBump를 %1$d번 일시중지했습니다</item>
+    </plurals>
+    <string name="speed_bump_pause_confirm">%1$s 동안 일시중지</string>
     <string name="speed_bump_outside_quick_search_title">SpeedBump 적용 범위 확장</string>
     <string name="speed_bump_outside_quick_search_desc">Quick Search 외부에서 앱을 열 때도 SpeedBump 적용</string>
     <string name="app_lock_outside_quick_search_title">앱 잠금 적용 범위 확장</string>
