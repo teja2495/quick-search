@@ -1424,7 +1424,8 @@
     <string name="auto_close_overlay_toggle_title">অটো-ক্লোজ অ্যাপ</string>
     <string name="open_keyboard_button_toggle_title">কীবোর্ড খোলার বোতাম</string>
     <string name="open_keyboard_button_toggle_desc">কীবোর্ড খোলা না থাকলে ওপেন কীবোর্ড ও মাইক বোতাম দেখান।</string>
-    <string name="keyboard_recent_apps_only_toggle_title">কীবোর্ড খোলা থাকলে শুধু সাম্প্রতিক অ্যাপ দেখান</string>
+    <string name="keyboard_recent_apps_only_toggle_title">টাইপ করার আগে সাম্প্রতিক অ্যাপ</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">কীবোর্ড খুললে সাম্প্রতিক অ্যাপ দেখান</string>
     <string name="excluded_item_type_app_results">অ্যাপ (ফলাফল)</string>
     <string name="excluded_item_type_app_shortcut">অ্যাপ শর্টকাট</string>
     <string name="excluded_item_type_app_suggestions">অ্যাপ (পরামর্শ)</string>

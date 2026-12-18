@@ -1424,7 +1424,8 @@
     <string name="auto_close_overlay_toggle_title">Uygulamayı otomatik kapat</string>
     <string name="open_keyboard_button_toggle_title">Klavyeyi Aç Düğmesi</string>
     <string name="open_keyboard_button_toggle_desc">Klavye açık değilken klavyeyi aç ve mikrofon düğmesini göster.</string>
-    <string name="keyboard_recent_apps_only_toggle_title">Klavye açıkken yalnızca son kullanılan uygulamaları göster</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Yazmadan önce son kullanılan uygulamalar</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Klavye açıldığında son kullanılan uygulamaları göster</string>
     <string name="excluded_item_type_app_results">Uygulama (Sonuçlar)</string>
     <string name="excluded_item_type_app_shortcut">Uygulama kısayolu</string>
     <string name="excluded_item_type_app_suggestions">Uygulama (Öneriler)</string>

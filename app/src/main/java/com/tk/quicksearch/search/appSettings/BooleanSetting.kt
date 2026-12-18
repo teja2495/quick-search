@@ -77,6 +77,7 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             defaultValue = true,
             searchId = "app_toggle_keyboard_recent_apps_only",
             titleRes = R.string.keyboard_recent_apps_only_toggle_title,
+            descriptionRes = R.string.keyboard_recent_apps_only_toggle_desc,
             keywords = listOf("recents", "suggestions", "app grid", "home", "typing"),
         ),
     ),

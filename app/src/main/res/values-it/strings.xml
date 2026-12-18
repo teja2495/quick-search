@@ -1425,7 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">Chiusura automatica dell\u2019app</string>
     <string name="open_keyboard_button_toggle_title">Pulsante Apri tastiera</string>
     <string name="open_keyboard_button_toggle_desc">Mostra il pulsante per aprire tastiera e microfono quando la tastiera non è aperta.</string>
-    <string name="keyboard_recent_apps_only_toggle_title">Mostra solo le app recenti quando la tastiera è aperta</string>
+    <string name="keyboard_recent_apps_only_toggle_title">App recenti prima di digitare</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Mostra le app recenti quando si apre la tastiera</string>
     <string name="excluded_item_type_app_results">App (Risultati)</string>
     <string name="excluded_item_type_app_shortcut">Scorciatoia app</string>
     <string name="excluded_item_type_app_suggestions">App (Suggerimenti)</string>

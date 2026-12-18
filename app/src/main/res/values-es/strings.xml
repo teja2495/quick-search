@@ -1425,7 +1425,8 @@
     <string name="auto_close_overlay_toggle_title">Cierre automático de la app</string>
     <string name="open_keyboard_button_toggle_title">Botón Abrir teclado</string>
     <string name="open_keyboard_button_toggle_desc">Mostrar el botón de abrir teclado y micrófono cuando el teclado no está abierto.</string>
-    <string name="keyboard_recent_apps_only_toggle_title">Mostrar solo aplicaciones recientes con el teclado abierto</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Aplicaciones recientes antes de escribir</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Mostrar aplicaciones recientes cuando se abre el teclado</string>
     <string name="excluded_item_type_app_results">App (Resultados)</string>
     <string name="excluded_item_type_app_shortcut">Acceso directo de app</string>
     <string name="excluded_item_type_app_suggestions">App (Sugerencias)</string>

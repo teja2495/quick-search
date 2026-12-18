@@ -1408,7 +1408,8 @@
     <string name="auto_close_overlay_toggle_title">Tự động đóng ứng dụng</string>
     <string name="open_keyboard_button_toggle_title">Nút mở bàn phím</string>
     <string name="open_keyboard_button_toggle_desc">Hiển thị nút mở bàn phím và micrô khi bàn phím đang đóng.</string>
-    <string name="keyboard_recent_apps_only_toggle_title">Chỉ hiển thị ứng dụng gần đây khi bàn phím đang mở</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Ứng dụng gần đây trước khi nhập</string>
+    <string name="keyboard_recent_apps_only_toggle_desc">Hiển thị ứng dụng gần đây khi bàn phím mở ra</string>
     <string name="excluded_item_type_app_results">Ứng dụng (Kết quả)</string>
     <string name="excluded_item_type_app_shortcut">Lối tắt ứng dụng</string>
     <string name="excluded_item_type_app_suggestions">Ứng dụng (Gợi ý)</string>
