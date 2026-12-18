@@ -175,6 +175,8 @@ class AppSettingsSearchHandler(
                     repository.isDefaultAssistant()
                 AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON ->
                     !userPreferences.isBottomSearchBarEnabled()
+                AppSettingVisibilityRule.KEYBOARD_RECENT_APPS_ONLY ->
+                    repository.isDefaultLauncher() && !userPreferences.isOpenKeyboardOnLaunchEnabled()
                 AppSettingVisibilityRule.AUTO_OPEN_VOICE_ONLY ->
                     userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
                 AppSettingVisibilityRule.AUTO_OPEN_APPS_ONLY ->
@@ -215,6 +217,7 @@ class AppSettingsSearchHandler(
         val PAGE_TRIGGERS = AppSettingsTarget.Page(SettingsDetailType.TRIGGERS)
         val PAGE_GEMINI_API_CONFIG = AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG)
         val OPEN_KEYBOARD_BUTTON_ID = BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId
+        val KEYBOARD_RECENT_APPS_ONLY_ID = BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting.searchId
         val AUTO_OPEN_VOICE_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting.searchId
         val AUTO_OPEN_APPS_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting.searchId
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
@@ -259,6 +262,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.HOME_SECTION_TITLES
                 setting.id == OPEN_KEYBOARD_BUTTON_ID ->
                     AppSettingVisibilityRule.OPEN_KEYBOARD_BUTTON
+                setting.id == KEYBOARD_RECENT_APPS_ONLY_ID ->
+                    AppSettingVisibilityRule.KEYBOARD_RECENT_APPS_ONLY
                 setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
                     AppSettingVisibilityRule.OVERLAY_TRANSPARENCY
                 else -> AppSettingVisibilityRule.ALWAYS_VISIBLE

@@ -1488,6 +1488,7 @@
     <string name="auto_close_overlay_toggle_title">إغلاق تلقائي للتطبيق</string>
     <string name="open_keyboard_button_toggle_title">زر فتح لوحة المفاتيح</string>
     <string name="open_keyboard_button_toggle_desc">إظهار زر فتح لوحة المفاتيح والميكروفون عندما تكون لوحة المفاتيح مغلقة.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">إظهار التطبيقات الحديثة فقط عند فتح لوحة المفاتيح</string>
     <string name="excluded_item_type_app_results">التطبيقات (النتائج)</string>
     <string name="excluded_item_type_app_shortcut">اختصارات التطبيقات</string>
     <string name="excluded_item_type_app_suggestions">التطبيقات (الاقتراحات)</string>

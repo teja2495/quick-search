@@ -1437,6 +1437,7 @@
     <string name="auto_close_overlay_toggle_title">Автоматично закривати застосунок</string>
     <string name="open_keyboard_button_toggle_title">Кнопка відкриття клавіатури</string>
     <string name="open_keyboard_button_toggle_desc">Показувати кнопку відкриття клавіатури та мікрофона, коли клавіатура закрита.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Показувати лише останні застосунки, коли клавіатура відкрита</string>
     <string name="excluded_item_type_app_results">Застосунок (результати)</string>
     <string name="excluded_item_type_app_shortcut">Ярлик застосунку</string>
     <string name="excluded_item_type_app_suggestions">Застосунок (пропозиції)</string>

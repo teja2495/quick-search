@@ -1488,6 +1488,7 @@
     <string name="auto_close_overlay_toggle_title">Auto-Close App</string>
     <string name="open_keyboard_button_toggle_title">Open Keyboard Button</string>
     <string name="open_keyboard_button_toggle_desc">Show open keyboard &amp; mic button when keyboard is not open.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">Show Only Recent Apps When Keyboard Is Open</string>
     <string name="excluded_item_type_app_results">App (Results)</string>
     <string name="excluded_item_type_app_shortcut">App Shortcut</string>
     <string name="excluded_item_type_app_suggestions">App (Suggestions)</string>

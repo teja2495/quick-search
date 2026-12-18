@@ -1329,6 +1329,7 @@
     <string name="auto_close_overlay_toggle_title">ปิดแอปอัตโนมัติ</string>
     <string name="open_keyboard_button_toggle_title">ปุ่มเปิดแป้นพิมพ์</string>
     <string name="open_keyboard_button_toggle_desc">แสดงปุ่มเปิดแป้นพิมพ์และไมโครโฟนเมื่อแป้นพิมพ์ไม่ได้เปิดอยู่</string>
+    <string name="keyboard_recent_apps_only_toggle_title">แสดงเฉพาะแอปล่าสุดเมื่อแป้นพิมพ์เปิดอยู่</string>
     <string name="excluded_item_type_app_results">แอป (ผลลัพธ์)</string>
     <string name="excluded_item_type_app_shortcut">ทางลัดแอป</string>
     <string name="excluded_item_type_app_suggestions">แอป (รายการแนะนำ)</string>

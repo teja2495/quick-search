@@ -47,14 +47,17 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.searchEngines.*
 import com.tk.quicksearch.searchEngines.SearchEngine
+import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams
 import com.tk.quicksearch.search.searchScreen.ExpandedSection
@@ -155,9 +158,16 @@ internal fun SearchContentArea(
     // frame; waiting for the inset to reach zero left the grid alone on screen before Home faded in.
     val isImeTargetVisible by rememberImeTargetVisible()
     // With Open Keyboard off, focusing the bar means the user is about to type: clear Home
-    // and wait for the query instead of showing suggestions behind the keyboard.
-    val hideHomeWhileAwaitingQuery =
+    // and wait for the query instead of showing suggestions behind the keyboard. The default
+    // launcher can opt out and keep Home; elsewhere the setting is hidden, so it doesn't apply.
+    val showsRecentAppsWhileAwaitingQuery =
         !state.openKeyboardOnLaunch &&
+            (
+                state.isBooleanSettingEnabled(BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting) ||
+                    !LocalContext.current.cachedDefaultHomeAppStatus()
+            )
+    val hideHomeWhileAwaitingQuery =
+        showsRecentAppsWhileAwaitingQuery &&
             isImeVisible &&
             isImeTargetVisible &&
             !hasQuery &&
@@ -520,7 +530,7 @@ internal fun SearchContentArea(
                             contentAlignment = if (alignResultsToBottom) Alignment.BottomCenter else Alignment.TopCenter,
                         ) {
                         // Composed ahead of the keyboard: building the grid on its first frame dropped frames.
-                        if (!state.openKeyboardOnLaunch && !hasQuery && shouldShowAwaitingQueryRecentApps(appsParams)) {
+                        if (showsRecentAppsWhileAwaitingQuery && !hasQuery && shouldShowAwaitingQueryRecentApps(appsParams)) {
                             AwaitingSwapSlot(visible = hideHomeWhileAwaitingQuery, enterOffset = DesignTokens.SpacingLarge, snap = snapHomeSwapOnReturn) {
                                 AwaitingQueryRecentApps(appsParams = appsParams)
                             }

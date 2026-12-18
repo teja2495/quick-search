@@ -226,6 +226,12 @@ fun MoreOptionsSettings(
                         cardPreferences.setAppearanceCardExpanded(CARD_MORE_OPTIONS_SEARCH, expanded)
                     },
                     items = searchToggleItems,
+                    trailingBooleanSettings =
+                        if (isDefaultLauncher && !isToggleEnabled(AppSettingsToggleKey.OPEN_KEYBOARD)) {
+                            listOf(BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting to MaterialSymbols.Apps)
+                        } else {
+                            emptyList()
+                        },
                     // Below Top Result Indicator, or below Enter Opens Top Result while that one is hidden.
                     autoOpenTopResultIndex =
                         searchToggleItems.indexOfLast {

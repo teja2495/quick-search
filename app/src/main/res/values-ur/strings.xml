@@ -1424,6 +1424,7 @@
     <string name="auto_close_overlay_toggle_title">ایپ خودکار بند کریں</string>
     <string name="open_keyboard_button_toggle_title">کی بورڈ کھولنے کا بٹن</string>
     <string name="open_keyboard_button_toggle_desc">جب کی بورڈ کھلا نہ ہو تو اوپن کی بورڈ اور مائک بٹن دکھائیں۔</string>
+    <string name="keyboard_recent_apps_only_toggle_title">کی بورڈ کھلا ہونے پر صرف حالیہ ایپس دکھائیں</string>
     <string name="excluded_item_type_app_results">ایپ (نتائج)</string>
     <string name="excluded_item_type_app_shortcut">ایپ شارٹ کٹ</string>
     <string name="excluded_item_type_app_suggestions">ایپ (تجاویز)</string>

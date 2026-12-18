@@ -1424,6 +1424,7 @@
     <string name="auto_close_overlay_toggle_title">ஆப்ஸை தானாக மூடு</string>
     <string name="open_keyboard_button_toggle_title">விசைப்பலகை பொத்தானைத் திறக்கவும்</string>
     <string name="open_keyboard_button_toggle_desc">விசைப்பலகை திறக்கப்படாதபோது விசைப்பலகை திறப்பு &amp; மைக் பொத்தானைக் காட்டு.</string>
+    <string name="keyboard_recent_apps_only_toggle_title">விசைப்பலகை திறந்திருக்கும்போது சமீபத்திய பயன்பாடுகளை மட்டும் காட்டு</string>
     <string name="excluded_item_type_app_results">பயன்பாடு (முடிவுகள்)</string>
     <string name="excluded_item_type_app_shortcut">பயன்பாட்டுக் குறுக்குவழி</string>
     <string name="excluded_item_type_app_suggestions">பயன்பாடு (பரிந்துரைகள்)</string>
