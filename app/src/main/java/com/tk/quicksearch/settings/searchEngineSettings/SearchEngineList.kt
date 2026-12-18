@@ -551,7 +551,7 @@ private fun SearchEngineRowContent(
                 }
             }
         }
-        if (showQuickAnswerSource && quickAnswerSource != null && onSetQuickAnswerSource != null) {
+        if (showQuickAnswerSource) {
             // Under the engine name and lined up with it, with the alias pill below.
             val contentStart =
                 if (dragHandle == null) {

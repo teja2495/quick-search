@@ -35,6 +35,8 @@ internal sealed interface WidgetAccent {
     data class Fixed(
         val baseArgb: Int,
     ) : WidgetAccent {
+        // Same palette as the app theme (Theme.kt), so the widget accent matches it exactly.
+        @Suppress("DEPRECATION")
         private val palette by lazy { CorePalette.of(baseArgb).a1 }
 
         override fun color(
@@ -80,7 +82,7 @@ internal sealed interface WidgetAccent {
                                     source != BackgroundSource.CUSTOM_IMAGE ||
                                         saved.imageUri == prefs.getCustomImageUri()?.trim()
                                 )
-                        if (matches) return Fixed(saved!!.accentColorArgb) to true
+                        if (matches) return Fixed(saved.accentColorArgb) to true
                     }
                     AccentColorMode.NONE -> Unit
                 }
