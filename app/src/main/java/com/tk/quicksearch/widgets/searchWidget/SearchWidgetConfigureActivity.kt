@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.searchWidget
 
+import com.tk.quicksearch.widgets.utils.withSearchBarDefaults
 import com.tk.quicksearch.widgets.utils.withMaterialYouBackground
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -260,6 +261,9 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
             // The other widgets start on the Device background too while the app uses Material You.
             if (!loaded.hasStoredConfig && deviceThemeEnabled && widgetVariant in MATERIAL_YOU_DEFAULT_VARIANTS) {
                 config = config.withMaterialYouBackground()
+            }
+            if (!loaded.hasStoredConfig && widgetVariant == WidgetVariant.STANDARD) {
+                config = config.withSearchBarDefaults()
             }
             isLoaded = true
         }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,8 +35,10 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -133,7 +136,12 @@ private fun SearchBarWidgetPreview(
     val verticalInset = previewState.internalVerticalPaddingDp.finiteOr(0f).dp
     val innerHorizontalPadding = WidgetConfigConstants.PREVIEW_INNER_PADDING
     val customButtons = previewState.customButtons.filterNotNull()
-    val iconSize = WidgetConfigConstants.PREVIEW_ICON_SIZE * previewState.iconSizeScale
+    val iconSize =
+        if (widgetVariant == WidgetVariant.STANDARD) {
+            WidgetLayoutUtils.SEARCH_BAR_ICON_BASE_DP.dp * previewState.iconSizeScale
+        } else {
+            WidgetConfigConstants.PREVIEW_ICON_SIZE * previewState.iconSizeScale
+        }
     // Shows every row the buttons need at the width the preview has; the placed widget shows as many
     // rows as its height allows.
     val customButtonsGrid =
@@ -164,7 +172,22 @@ private fun SearchBarWidgetPreview(
     } else {
         emptyList()
     }
-    val searchActionsWidth = WidgetLayoutUtils.searchActionsWidth(searchShortcuts.size + if (showMic) 1 else 0)
+    // Mirrors WidgetContent: the bar and its side buttons (the mic, or with the mic off each custom
+    // button) sit inside a pill that carries the theme and border, every corner concentric with it.
+    val isSearchBar = widgetVariant == WidgetVariant.STANDARD
+    val innerBarHeight =
+        if (isSearchBar) WidgetLayoutUtils.searchBarHeightInGroup(previewBarHeight) else previewBarHeight
+    val groupShape =
+        RoundedCornerShape(WidgetLayoutUtils.searchGroupCornerRadius(previewState.borderRadiusDp.dp, previewBarHeight))
+    val innerShape =
+        RoundedCornerShape(WidgetLayoutUtils.searchInnerCornerRadius(previewState.borderRadiusDp.dp, previewBarHeight))
+    val barShape = if (isSearchBar) innerShape else borderShape
+    val actionLayout = WidgetLayoutUtils.searchActionLayout(innerBarHeight)
+    val insideShortcuts = if (showMic) searchShortcuts else emptyList()
+    val sideShortcuts = if (isSearchBar && !showMic) searchShortcuts else emptyList()
+    val showMicCircle = isSearchBar && showMic
+    val actionsReserve = actionLayout.buttonsReserve(insideShortcuts.size)
+    val labelEndPadding = maxOf(innerHorizontalPadding, actionsReserve + DesignTokens.SpacingSmall)
 
     Box(
         modifier =
@@ -183,7 +206,7 @@ private fun SearchBarWidgetPreview(
                 ),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
+        Row(
             modifier =
                 Modifier
                     .fillMaxWidth()
@@ -192,210 +215,147 @@ private fun SearchBarWidgetPreview(
                         end = outerHorizontalPadding + PREVIEW_WALLPAPER_HORIZONTAL_PADDING,
                     )
                     .height(previewBarHeight)
-                    .background(colors.background, shape = borderShape)
                     .then(
-                        if (shouldShowBorder) {
-                            Modifier.border(
-                                width = previewState.borderWidthDp.dp,
-                                color = colors.border,
-                                shape = borderShape,
-                            )
+                        if (isSearchBar) {
+                            Modifier
+                                .background(
+                                    colors.background.copy(alpha = colors.background.alpha * PREVIEW_GROUP_CONTAINER_ALPHA),
+                                    groupShape,
+                                )
+                                .then(
+                                    if (shouldShowBorder) {
+                                        Modifier.border(
+                                            width = previewState.borderWidthDp.dp,
+                                            color = colors.border,
+                                            shape = groupShape,
+                                        )
+                                    } else {
+                                        Modifier
+                                    },
+                                ).padding(WidgetLayoutUtils.searchGroupPadding)
                         } else {
                             Modifier
                         },
                     ),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (widgetVariant == WidgetVariant.STANDARD && previewState.iconAlignLeft) {
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = innerHorizontalPadding),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (previewState.showLabel) {
-                        Box(
-                            modifier = Modifier.fillMaxSize().padding(
-                                start = if (searchActionsWidth > 0.dp && previewState.showSearchIcon) iconSize else 0.dp,
-                                end = searchActionsWidth,
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.app_name),
-                                color = colors.textIcon,
-                                style = MaterialTheme.typography.titleMedium,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-
-                    if (previewState.showSearchIcon) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_widget_search),
-                                contentDescription = stringResource(R.string.common_search),
-                                tint = colors.textIcon,
-                                modifier = Modifier.size(iconSize),
-                            )
-                        }
-                    }
-                }
-            } else {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .padding(
-                                start = innerHorizontalPadding,
-                                end = innerHorizontalPadding + searchActionsWidth,
-                            ),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    if (widgetVariant == WidgetVariant.STANDARD && previewState.showSearchIcon) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_widget_search),
-                            contentDescription = stringResource(R.string.common_search),
-                            tint = colors.textIcon,
-                            modifier = Modifier.size(iconSize),
-                        )
-                    }
-                    if (widgetVariant == WidgetVariant.STANDARD && previewState.showLabel) {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            modifier =
-                                Modifier.padding(
-                                    start =
-                                        if (previewState.showSearchIcon) {
-                                            WidgetConfigConstants.PREVIEW_ICON_TEXT_SPACING
-                                        } else {
-                                            0.dp
-                                        },
-                                ),
-                            color = colors.textIcon,
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
-            }
-
-            when (widgetVariant) {
-                WidgetVariant.STANDARD -> {
-                    if (searchShortcuts.isNotEmpty() || showMic) {
-                        Box(
-                            modifier =
+            Box(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(innerBarHeight)
+                        .background(colors.background, shape = barShape)
+                        .then(
+                            if (shouldShowBorder && !isSearchBar) {
+                                Modifier.border(
+                                    width = previewState.borderWidthDp.dp,
+                                    color = colors.border,
+                                    shape = borderShape,
+                                )
+                            } else {
                                 Modifier
-                                    .fillMaxSize()
-                                    .padding(end = WidgetLayoutUtils.searchActionsInset),
-                            contentAlignment = Alignment.CenterEnd,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(WidgetLayoutUtils.searchActionsGap),
+                            },
+                        ),
+            ) {
+                if (widgetVariant == WidgetVariant.STANDARD && previewState.iconAlignLeft) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (previewState.showLabel) {
+                            Box(
+                                modifier = Modifier.fillMaxSize().padding(
+                                    start =
+                                        if (actionsReserve > 0.dp && previewState.showSearchIcon) {
+                                            actionLayout.searchIconReserve
+                                        } else {
+                                            innerHorizontalPadding
+                                        },
+                                    end = if (actionsReserve > 0.dp) labelEndPadding else innerHorizontalPadding,
+                                ),
+                                contentAlignment = Alignment.Center,
                             ) {
-                                searchShortcuts.forEach { action ->
-                                    Box(
-                                        modifier = Modifier.size(DesignTokens.MinTouchTarget),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        CustomWidgetButtonIcon(
-                                            action = action,
-                                            iconSize = iconSize,
-                                            iconPackPackage = iconPackPackage,
-                                            tintColor = colors.textIcon,
-                                        )
-                                    }
-                                }
-                                if (showMic) {
-                                    Box(
-                                        modifier = Modifier.size(DesignTokens.MinTouchTarget),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.ic_widget_mic),
-                                            contentDescription = stringResource(R.string.desc_voice_search_icon),
-                                            tint = colors.textIcon,
-                                            modifier = Modifier.size(iconSize),
-                                        )
-                                    }
+                                Text(
+                                    text = stringResource(R.string.app_name),
+                                    color = colors.searchIcon,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+
+                        if (previewState.showSearchIcon) {
+                            Box(
+                                modifier = Modifier.fillMaxSize().padding(start = actionLayout.slotEdgeInset),
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
+                                Box(
+                                    modifier = Modifier.size(actionLayout.slotWidth),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    PreviewSearchIcon(iconSize = iconSize, tint = colors.searchIcon)
                                 }
                             }
                         }
                     }
-                }
-                WidgetVariant.CUSTOM_BUTTONS_ONLY -> {
-                    val placeholderIcons =
-                        listOf(
-                            R.drawable.ic_widget_contact,
-                            R.drawable.ic_widget_apps,
-                            R.drawable.ic_widget_folder,
-                            R.drawable.ic_widget_file,
-                            R.drawable.ic_widget_shortcut,
-                            R.drawable.ic_widget_settings,
-                        )
-                    val grid = customButtonsGrid ?: WidgetLayoutUtils.CustomButtonsGrid(columns = 0, rows = 1)
-                    val touchSpace = grid.cellSize
-                    val visibleButtons = customButtons.take(grid.capacity)
-                    Box(
+                } else {
+                    Row(
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = WidgetLayoutUtils.customButtonsInset),
-                        contentAlignment = Alignment.Center,
+                                .padding(
+                                    start = innerHorizontalPadding,
+                                    end = labelEndPadding,
+                                ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            if (visibleButtons.isNotEmpty()) {
-                                // Each row keeps a full row's spacing, so columns line up and a short last row centers.
-                                val columns = minOf(grid.columns, visibleButtons.size).coerceAtLeast(1)
-                                val contentWidth = measuredWidth - (outerHorizontalPadding + WidgetLayoutUtils.customButtonsInset) * 2
-                                val gap = ((contentWidth - touchSpace * columns) / (columns + 1)).coerceAtLeast(0.dp)
-                                visibleButtons.chunked(columns).forEach { rowButtons ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.Center,
-                                    ) {
-                                        rowButtons.forEach { action ->
-                                            Box(
-                                                modifier =
-                                                    Modifier
-                                                        .padding(horizontal = gap / 2)
-                                                        .size(touchSpace),
-                                                contentAlignment = Alignment.Center,
-                                            ) {
-                                                CustomWidgetButtonIcon(
-                                                    action = action,
-                                                    iconSize = iconSize,
-                                                    iconPackPackage = iconPackPackage,
-                                                    tintColor = colors.textIcon,
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            } else {
+                        if (widgetVariant == WidgetVariant.STANDARD && previewState.showSearchIcon) {
+                            PreviewSearchIcon(iconSize = iconSize, tint = colors.searchIcon)
+                        }
+                        if (widgetVariant == WidgetVariant.STANDARD && previewState.showLabel) {
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                modifier =
+                                    Modifier.padding(
+                                        start =
+                                            if (previewState.showSearchIcon) {
+                                                WidgetConfigConstants.PREVIEW_ICON_TEXT_SPACING
+                                            } else {
+                                                0.dp
+                                            },
+                                    ),
+                                color = colors.searchIcon,
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                    }
+                }
+
+                when (widgetVariant) {
+                    WidgetVariant.STANDARD -> {
+                        if (insideShortcuts.isNotEmpty()) {
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .padding(end = actionLayout.slotEdgeInset),
+                                contentAlignment = Alignment.CenterEnd,
+                            ) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                    horizontalArrangement = Arrangement.spacedBy(actionLayout.slotGap),
                                 ) {
-                                    placeholderIcons.take(grid.columns).forEach { iconRes ->
+                                    insideShortcuts.forEach { action ->
                                         Box(
-                                            modifier = Modifier.size(touchSpace),
+                                            modifier = Modifier.size(actionLayout.slotWidth),
                                             contentAlignment = Alignment.Center,
                                         ) {
-                                            Icon(
-                                                painter = painterResource(id = iconRes),
-                                                contentDescription = null,
-                                                tint = colors.textIcon,
-                                                modifier = Modifier.size(iconSize),
+                                            CustomWidgetButtonIcon(
+                                                action = action,
+                                                iconSize = iconSize,
+                                                iconPackPackage = iconPackPackage,
+                                                tintColor = colors.textIcon,
                                             )
                                         }
                                     }
@@ -403,15 +363,145 @@ private fun SearchBarWidgetPreview(
                             }
                         }
                     }
+                    WidgetVariant.CUSTOM_BUTTONS_ONLY -> {
+                        val placeholderIcons =
+                            listOf(
+                                R.drawable.ic_widget_contact,
+                                R.drawable.ic_widget_apps,
+                                R.drawable.ic_widget_folder,
+                                R.drawable.ic_widget_file,
+                                R.drawable.ic_widget_shortcut,
+                                R.drawable.ic_widget_settings,
+                            )
+                        val grid = customButtonsGrid ?: WidgetLayoutUtils.CustomButtonsGrid(columns = 0, rows = 1)
+                        val touchSpace = grid.cellSize
+                        val visibleButtons = customButtons.take(grid.capacity)
+                        Box(
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = WidgetLayoutUtils.customButtonsInset),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                if (visibleButtons.isNotEmpty()) {
+                                    // Each row keeps a full row's spacing, so columns line up and a short last row centers.
+                                    val columns = minOf(grid.columns, visibleButtons.size).coerceAtLeast(1)
+                                    val contentWidth = measuredWidth - (outerHorizontalPadding + WidgetLayoutUtils.customButtonsInset) * 2
+                                    val gap = ((contentWidth - touchSpace * columns) / (columns + 1)).coerceAtLeast(0.dp)
+                                    visibleButtons.chunked(columns).forEach { rowButtons ->
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.Center,
+                                        ) {
+                                            rowButtons.forEach { action ->
+                                                Box(
+                                                    modifier =
+                                                        Modifier
+                                                            .padding(horizontal = gap / 2)
+                                                            .size(touchSpace),
+                                                    contentAlignment = Alignment.Center,
+                                                ) {
+                                                    CustomWidgetButtonIcon(
+                                                        action = action,
+                                                        iconSize = iconSize,
+                                                        iconPackPackage = iconPackPackage,
+                                                        tintColor = colors.textIcon,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceEvenly,
+                                    ) {
+                                        placeholderIcons.take(grid.columns).forEach { iconRes ->
+                                            Box(
+                                                modifier = Modifier.size(touchSpace),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Icon(
+                                                    painter = painterResource(id = iconRes),
+                                                    contentDescription = null,
+                                                    tint = colors.textIcon,
+                                                    modifier = Modifier.size(iconSize),
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    WidgetVariant.MEDIA_CONTROLS,
+                    WidgetVariant.NOTE,
+                    WidgetVariant.AT_A_GLANCE,
+                    -> Unit
                 }
-                WidgetVariant.MEDIA_CONTROLS,
-                WidgetVariant.NOTE,
-                WidgetVariant.AT_A_GLANCE,
-                -> Unit
+            }
+            if (showMicCircle) {
+                PreviewSideButton(actionLayout, colors.background, innerShape) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_widget_mic),
+                        contentDescription = stringResource(R.string.desc_voice_search_icon),
+                        tint = colors.searchIcon,
+                        modifier = Modifier.size(iconSize),
+                    )
+                }
+            }
+            sideShortcuts.forEach { action ->
+                PreviewSideButton(actionLayout, colors.background, innerShape) {
+                    CustomWidgetButtonIcon(
+                        action = action,
+                        iconSize = iconSize,
+                        iconPackPackage = iconPackPackage,
+                        tintColor = colors.textIcon,
+                    )
+                }
             }
         }
     }
 }
+
+@Composable
+private fun PreviewSearchIcon(
+    iconSize: Dp,
+    tint: Color,
+) {
+    Icon(
+        painter = painterResource(id = R.drawable.ic_widget_search),
+        contentDescription = stringResource(R.string.common_search),
+        tint = tint,
+        modifier = Modifier.size(iconSize),
+    )
+}
+
+/** Preview twin of a container beside the search bar, matching the bar's background and corners. */
+@Composable
+private fun PreviewSideButton(
+    layout: WidgetLayoutUtils.SearchActionLayout,
+    background: Color,
+    shape: androidx.compose.ui.graphics.Shape,
+    content: @Composable () -> Unit,
+) {
+    Spacer(modifier = Modifier.width(layout.sideButtonGap))
+    Box(
+        modifier = Modifier.size(layout.sideButtonSize).background(background, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
+}
+
+/** Matches the widget's outer pill, which is the theme background at half its opacity. */
+private const val PREVIEW_GROUP_CONTAINER_ALPHA = 0.5f
 
 private fun computeSafePreviewOuterPadding(
     previewWidth: androidx.compose.ui.unit.Dp,
@@ -433,6 +523,7 @@ private data class PreviewColors(
     val background: Color,
     val border: Color,
     val textIcon: Color,
+    val searchIcon: Color,
 )
 
 @Composable
@@ -490,9 +581,12 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
             isSystemInDarkTheme,
         )
 
+    // textIcon already follows the current light or dark mode, so its tone picks the accent shade.
+    val searchIcon = colorResource(WidgetColorUtils.searchIconAccentColorRes(textIcon, followsSystem = false))
     return PreviewColors(
         background = background,
         border = border,
         textIcon = textIcon,
+        searchIcon = searchIcon,
     )
 }

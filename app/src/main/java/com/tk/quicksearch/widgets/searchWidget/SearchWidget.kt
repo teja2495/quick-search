@@ -36,6 +36,7 @@ import com.tk.quicksearch.widgets.utils.WidgetLayoutUtils
 import com.tk.quicksearch.widgets.utils.WidgetTheme
 import com.tk.quicksearch.widgets.utils.enforceVariantConstraints
 import com.tk.quicksearch.widgets.utils.toWidgetPreferences
+import com.tk.quicksearch.widgets.utils.withSearchBarDefaults
 import kotlin.math.roundToInt
 
 internal const val MIN_RENDERABLE_WIDTH_DP = 48f
@@ -66,7 +67,14 @@ class SearchWidget(
     private fun WidgetBody() {
         val prefs = currentState<Preferences>()
         val context = LocalContext.current
-        val config = prefs.toWidgetPreferences(context).enforceVariantConstraints(variant)
+        val storedConfig = prefs.toWidgetPreferences(context).enforceVariantConstraints(variant)
+        // Until it is configured, a search bar draws with the same defaults its settings start from.
+        val config =
+            if (variant == WidgetVariant.STANDARD && prefs.asMap().isEmpty()) {
+                storedConfig.withSearchBarDefaults()
+            } else {
+                storedConfig
+            }
         val widgetSize = LocalSize.current
         val defaultWidth = WidgetLayoutUtils.DEFAULT_WIDTH_DP.dp
         val defaultHeight = WidgetLayoutUtils.DEFAULT_HEIGHT_DP.dp
@@ -101,14 +109,57 @@ class SearchWidget(
             }
         val heightDp = customButtonsGrid?.barHeight ?: defaultHeight
         val displayedHeightDp = heightDp - (widgetPadding * 2)
-        val renderedBarWidthDp = (displayedWidthDp - (outerHorizontalPadding * 2)).coerceAtLeast(1.dp)
-        val renderedBarHeightDp = (displayedHeightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
+        // The search bar sits inside a pill with its side buttons (the mic, or with the mic off each
+        // custom button) in their own containers beside it, so the bar is that much smaller.
+        val isSearchBar = variant == WidgetVariant.STANDARD
+        val showMic = config.micAction != MicAction.OFF
+        val searchIconSize = (WidgetLayoutUtils.SEARCH_BAR_ICON_BASE_DP * config.iconSizeScale).dp
+        // Hide label only when width is very narrow (≈2 columns) to keep icon visible
+        val showSearchLabel = config.showLabel && !isNarrowWidth
+        val searchBarButtons =
+            if (isSearchBar) {
+                customButtons.take(
+                    WidgetLayoutUtils.searchShortcutCapacity(
+                        widgetWidth = widthDp,
+                        innerWidth = widthDp - outerHorizontalPadding * 2,
+                        showLabel = showSearchLabel,
+                        showSearchIcon = config.showSearchIcon,
+                        iconSize = searchIconSize,
+                        showMic = showMic,
+                    ),
+                )
+            } else {
+                emptyList()
+            }
+        val sideButtonCount = if (!isSearchBar) 0 else if (showMic) 1 else searchBarButtons.size
+        val groupPadding = if (isSearchBar) WidgetLayoutUtils.searchGroupPadding else 0.dp
+        val groupHeightDp = (displayedHeightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
+        val renderedBarHeightDp = (groupHeightDp - groupPadding * 2).coerceAtLeast(1.dp)
+        val sideButtonsReserve =
+            WidgetLayoutUtils.searchActionLayout(renderedBarHeightDp).sideButtonReserve * sideButtonCount
+        val renderedBarWidthDp =
+            (displayedWidthDp - (outerHorizontalPadding * 2) - groupPadding * 2 - sideButtonsReserve)
+                .coerceAtLeast(1.dp)
 
         val density = context.resources.displayMetrics.density
         val widthPx = (renderedBarWidthDp.value * density).roundToInt().coerceAtLeast(1)
         val heightPx = (renderedBarHeightDp.value * density).roundToInt().coerceAtLeast(1)
         val borderWidthPx = (config.borderWidthDp * density).roundToInt()
-        val cornerRadiusPx = config.borderRadiusDp * density
+        // On the search bar the outer pill takes the corner radius and everything inside stays
+        // concentric with it.
+        val cornerRadiusPx =
+            if (isSearchBar) {
+                WidgetLayoutUtils.searchInnerCornerRadius(config.borderRadiusDp.dp, groupHeightDp).value * density
+            } else {
+                config.borderRadiusDp * density
+            }
+        val groupCornerRadiusPx =
+            WidgetLayoutUtils.searchGroupCornerRadius(config.borderRadiusDp.dp, groupHeightDp).value * density
+        val groupWidthPx =
+            ((displayedWidthDp - (outerHorizontalPadding * 2)).coerceAtLeast(1.dp).value * density)
+                .roundToInt()
+                .coerceAtLeast(1)
+        val groupHeightPx = (groupHeightDp.value * density).roundToInt().coerceAtLeast(1)
         val colors = calculateColors(config, borderWidthPx)
 
         val hasDefaultBackground = isDefaultBackgroundStyle(config)
@@ -122,14 +173,60 @@ class SearchWidget(
         val useResourceBackedBackground =
             useDynamicSystemBackground && config.borderColorOption != BorderColorOption.CUSTOM
 
+        // On the search bar the border goes around the pill holding the bar and side buttons, not
+        // around the bar and buttons themselves.
+        val barBorderColor = if (isSearchBar) null else colors.borderColor
+        val barBorderWidthPx = if (isSearchBar) 0 else borderWidthPx
         val backgroundBitmap =
             if (!hasDefaultBackground && !useResourceBackedBackground) {
                 WidgetBitmapUtils.createWidgetBitmap(
                     widthPx = widthPx,
                     heightPx = heightPx,
                     backgroundColor = colors.backgroundColor,
+                    borderColor = barBorderColor,
+                    borderWidthPx = barBorderWidthPx,
+                    cornerRadiusPx = cornerRadiusPx,
+                )
+            } else {
+                null
+            }
+        // The pill is the theme background at half its opacity, so the background opacity slider
+        // changes it too. The color is drawn into the bitmap: a tint drops the color's alpha.
+        val groupFillBitmap =
+            if (isSearchBar) {
+                WidgetBitmapUtils.createWidgetBitmap(
+                    widthPx = groupWidthPx,
+                    heightPx = groupHeightPx,
+                    backgroundColor =
+                        colors.backgroundColor.copy(alpha = colors.backgroundColor.alpha * SEARCH_GROUP_FILL_ALPHA),
+                    borderColor = null,
+                    borderWidthPx = 0,
+                    cornerRadiusPx = groupCornerRadiusPx,
+                )
+            } else {
+                null
+            }
+        val groupBorderBitmap =
+            if (isSearchBar && borderWidthPx > 0 && colors.borderColor != null) {
+                WidgetBitmapUtils.createWidgetBitmap(
+                    widthPx = groupWidthPx,
+                    heightPx = groupHeightPx,
+                    backgroundColor = Color.Transparent,
                     borderColor = colors.borderColor,
                     borderWidthPx = borderWidthPx,
+                    cornerRadiusPx = groupCornerRadiusPx,
+                )
+            } else {
+                null
+            }
+        val sideButtonBackgroundBitmap =
+            if (sideButtonCount > 0 && !hasDefaultBackground && !useResourceBackedBackground) {
+                WidgetBitmapUtils.createWidgetBitmap(
+                    widthPx = heightPx,
+                    heightPx = heightPx,
+                    backgroundColor = colors.backgroundColor,
+                    borderColor = null,
+                    borderWidthPx = 0,
                     cornerRadiusPx = cornerRadiusPx,
                 )
             } else {
@@ -155,25 +252,26 @@ class SearchWidget(
                     widthDp = widthDp,
                     heightDp = displayedHeightDp, // Pass displayed height for strict sizing
                     backgroundBitmap = backgroundBitmap,
+                    sideButtonBackgroundBitmap = sideButtonBackgroundBitmap,
+                    groupFillBitmap = groupFillBitmap,
+                    groupBorderBitmap = groupBorderBitmap,
                     useDefaultBackground = hasDefaultBackground,
                     textIconColor = colors.textIconColor,
                     textIconColorProvider = colors.textIconColorProvider,
+                    searchIconColorProvider = colors.searchIconColorProvider,
                     backgroundColorProvider = colors.backgroundColorProvider,
-                    borderColorProvider = colors.borderColorProvider,
-                    borderWidthDp = config.borderWidthDp.dp,
                     cornerRadius = config.borderRadiusDp.dp,
-                    iconSize = (20f * config.iconSizeScale).dp,
-                    // Hide label only when width is very narrow (≈2 columns) to keep icon visible
-                    showLabel = config.showLabel && !isNarrowWidth,
+                    iconSize = searchIconSize,
+                    showLabel = showSearchLabel,
                     showSearchIcon = config.showSearchIcon,
-                    showMicIcon = config.micAction != MicAction.OFF,
+                    showMicIcon = showMic,
                     // Force left alignment for icons when the widget collapses to ~2 columns.
                     iconAlignLeft = config.iconAlignLeft || isNarrowWidth,
                     internalHorizontalPaddingDp = config.internalHorizontalPaddingDp,
                     internalVerticalPaddingDp = config.internalVerticalPaddingDp,
                     launchIntent = launchIntent,
                     voiceLaunchIntent = voiceLaunchIntent,
-                    customButtons = customButtons,
+                    customButtons = searchBarButtons,
                 )
             WidgetVariant.CUSTOM_BUTTONS_ONLY ->
                 CustomButtonsOnlyWidgetContent(
@@ -208,6 +306,7 @@ class SearchWidget(
         val backgroundColorProvider: ColorProvider = ColorProvider(backgroundColor),
         val borderColorProvider: ColorProvider? = borderColor?.let(::ColorProvider),
         val textIconColorProvider: ColorProvider = ColorProvider(textIconColor),
+        val searchIconColorProvider: ColorProvider = textIconColorProvider,
     )
 
     @Composable
@@ -272,10 +371,16 @@ class SearchWidget(
                 isSystemInDarkTheme,
             )
 
+        val searchIconColorRes =
+            WidgetColorUtils.searchIconAccentColorRes(
+                textIconColor = textIconColor,
+                followsSystem = useDynamicSystemColors && config.textIconColorOverride == TextIconColorOverride.THEME,
+            )
         return WidgetColors(
             backgroundColor = backgroundColor,
             borderColor = borderColor,
             textIconColor = textIconColor,
+            searchIconColorProvider = ColorProvider(searchIconColorRes),
             backgroundColorProvider =
                 if (deviceThemeBackgroundColorRes != null) {
                     ColorProvider(deviceThemeBackgroundColorRes)
@@ -347,3 +452,6 @@ class SearchWidget(
             putExtra(EXTRA_MIC_ACTION, micAction.value)
         }
 }
+
+/** Opacity of the search bar's outer pill relative to the theme background. */
+private const val SEARCH_GROUP_FILL_ALPHA = 0.5f

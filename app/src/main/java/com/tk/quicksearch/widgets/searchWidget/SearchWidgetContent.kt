@@ -26,6 +26,7 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
@@ -256,12 +257,14 @@ internal fun WidgetContent(
     widthDp: Dp,
     heightDp: Dp,
     backgroundBitmap: Bitmap?,
+    sideButtonBackgroundBitmap: Bitmap?,
+    groupFillBitmap: Bitmap?,
+    groupBorderBitmap: Bitmap?,
     useDefaultBackground: Boolean,
     textIconColor: Color,
     textIconColorProvider: ColorProvider,
+    searchIconColorProvider: ColorProvider,
     backgroundColorProvider: ColorProvider,
-    borderColorProvider: ColorProvider?,
-    borderWidthDp: Dp,
     cornerRadius: Dp,
     iconSize: Dp,
     showLabel: Boolean,
@@ -272,10 +275,10 @@ internal fun WidgetContent(
     internalVerticalPaddingDp: Float,
     launchIntent: Intent,
     voiceLaunchIntent: Intent,
+    /** Already limited to what fits, by [WidgetLayoutUtils.searchShortcutCapacity]. */
     customButtons: List<CustomWidgetButtonAction>,
 ) {
     val context = LocalContext.current
-    val micTouchSpace = DesignTokens.MinTouchTarget
     val iconPackPackage =
         remember(context) {
             UserAppPreferences(context).uiPreferences.getSelectedIconPackPackage()
@@ -288,208 +291,294 @@ internal fun WidgetContent(
             requestedPaddingDp = internalHorizontalPaddingDp,
         )
     val verticalInset = internalVerticalPaddingDp.finiteOr(0f).dp
-    val actionsEndInset = WidgetLayoutUtils.searchActionsInset
-    val actionsGap = WidgetLayoutUtils.searchActionsGap
-    val visibleButtons = customButtons.take(
-        WidgetLayoutUtils.searchShortcutCapacity(
-            widgetWidth = widthDp,
-            innerWidth = widthDp - outerHorizontalPadding * 2,
-            showLabel = showLabel,
-            showSearchIcon = showSearchIcon,
-            iconSize = iconSize,
-            showMic = showMicIcon,
-        ),
-    )
-    val actionsWidth = WidgetLayoutUtils.searchActionsWidth(visibleButtons.size + if (showMicIcon) 1 else 0)
-    val contentHorizontalPadding = actionsEndInset
-    val barHeight = (heightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
+    // Laid out like Google's search bar, inside a pill that carries the theme and border: plain
+    // icons in the bar, each end icon centered in the bar's rounded end, and the mic in its own
+    // container beside the bar. With the mic off, each custom button gets that container instead.
+    // The bar and containers' corners stay concentric with the pill's.
+    val insideButtons = if (showMicIcon) customButtons else emptyList()
+    val sideButtons = if (showMicIcon) emptyList() else customButtons
+    val labelEdgePadding = WidgetLayoutUtils.searchActionsInset
+    val groupHeight = (heightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
+    val barHeight = WidgetLayoutUtils.searchBarHeightInGroup(groupHeight)
+    val innerCornerRadius = WidgetLayoutUtils.searchInnerCornerRadius(cornerRadius, groupHeight)
+    val actionLayout = WidgetLayoutUtils.searchActionLayout(barHeight)
+    val buttonsReserve = actionLayout.buttonsReserve(insideButtons.size)
+    val labelEndPadding = maxOf(labelEdgePadding, buttonsReserve + DesignTokens.SpacingSmall)
     Box(
-        modifier = GlanceModifier.fillMaxSize(),
+        modifier =
+            GlanceModifier
+                .fillMaxSize()
+                .padding(start = outerHorizontalPadding, end = outerHorizontalPadding),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
+        if (groupBorderBitmap != null) {
+            Image(
+                provider = ImageProvider(groupBorderBitmap),
+                contentDescription = null,
+                modifier = GlanceModifier.fillMaxWidth().height(groupHeight),
+                contentScale = ContentScale.FillBounds,
+            )
+        }
+        Row(
             modifier =
                 GlanceModifier
-                    .fillMaxSize()
-                    .padding(start = outerHorizontalPadding, end = outerHorizontalPadding),
-            contentAlignment = Alignment.Center,
+                    .fillMaxWidth()
+                    .height(groupHeight)
+                    .then(
+                        groupFillBitmap?.let { GlanceModifier.background(ImageProvider(it)) } ?: GlanceModifier,
+                    ).padding(WidgetLayoutUtils.searchGroupPadding),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (iconAlignLeft) {
-                // Left alignment: icon on left, text centered
+            Box(
+                modifier = GlanceModifier.defaultWeight().height(barHeight),
+                contentAlignment = Alignment.Center,
+            ) {
                 WidgetBarContainer(
                     barHeight = barHeight,
                     backgroundBitmap = backgroundBitmap,
                     useDefaultBackground = useDefaultBackground,
                     backgroundColorProvider = backgroundColorProvider,
-                    borderColorProvider = borderColorProvider,
-                    borderWidthDp = borderWidthDp,
-                    cornerRadius = cornerRadius,
-                    contentHorizontalPadding = contentHorizontalPadding,
+                    borderColorProvider = null,
+                    borderWidthDp = 0.dp,
+                    cornerRadius = innerCornerRadius,
+                    contentHorizontalPadding = 0.dp,
                     contentAlignment = Alignment.Center,
                     onClick = actionStartActivity(launchIntent),
                 ) {
-                    if (showLabel) {
-                        Box(
-                            modifier = GlanceModifier.fillMaxSize().padding(
-                                start = if (actionsWidth > 0.dp && showSearchIcon) iconSize + 10.dp else 0.dp,
-                                end = actionsWidth,
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = context.getString(R.string.app_name),
-                                style = TextStyle(
-                                    color = textIconColorProvider,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Medium,
+                    if (iconAlignLeft) {
+                        if (showLabel) {
+                            // With no buttons in the bar the label centers across the whole bar.
+                            Box(
+                                modifier = GlanceModifier.fillMaxSize().padding(
+                                    start =
+                                        if (buttonsReserve > 0.dp && showSearchIcon) {
+                                            actionLayout.searchIconReserve
+                                        } else {
+                                            labelEdgePadding
+                                        },
+                                    end = if (buttonsReserve > 0.dp) labelEndPadding else labelEdgePadding,
                                 ),
-                                maxLines = 1,
-                            )
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                SearchBarLabel(searchIconColorProvider)
+                            }
                         }
-                    }
-
-                    // Icon on the left
-                    if (showSearchIcon) {
-                        Box(
+                        if (showSearchIcon) {
+                            Box(
+                                modifier =
+                                    GlanceModifier
+                                        .fillMaxSize()
+                                        .padding(start = actionLayout.slotEdgeInset),
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
+                                Box(
+                                    modifier = GlanceModifier.size(actionLayout.slotWidth),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    SearchBarIcon(iconSize, searchIconColorProvider)
+                                }
+                            }
+                        }
+                    } else {
+                        // Center alignment: icon and text together, centered as a unit.
+                        Row(
                             modifier =
                                 GlanceModifier
-                                    .fillMaxSize()
-                                    .padding(start = 10.dp),
-                            contentAlignment = Alignment.CenterStart,
+                                    .fillMaxWidth()
+                                    .padding(start = labelEdgePadding, end = labelEndPadding),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Image(
-                                provider = ImageProvider(R.drawable.ic_widget_search),
-                                contentDescription = context.getString(R.string.common_search),
-                                modifier = GlanceModifier.size(iconSize),
-                                colorFilter = ColorFilter.tint(textIconColorProvider),
-                            )
+                            if (showSearchIcon) {
+                                SearchBarIcon(iconSize, searchIconColorProvider)
+                            }
+                            if (showLabel) {
+                                Box(modifier = GlanceModifier.padding(start = if (showSearchIcon) 8.dp else 0.dp)) {
+                                    SearchBarLabel(searchIconColorProvider)
+                                }
+                            }
                         }
                     }
                 }
-            } else {
-                // Center alignment: icon and text together, centered as a unit
-                WidgetBarContainer(
-                    barHeight = barHeight,
-                    backgroundBitmap = backgroundBitmap,
-                    useDefaultBackground = useDefaultBackground,
-                    backgroundColorProvider = backgroundColorProvider,
-                    borderColorProvider = borderColorProvider,
-                    borderWidthDp = borderWidthDp,
-                    cornerRadius = cornerRadius,
-                    contentHorizontalPadding = contentHorizontalPadding,
-                    contentAlignment = Alignment.Center,
-                    onClick = actionStartActivity(launchIntent),
-                ) {
-                    Row(
-                        modifier = GlanceModifier.fillMaxWidth().padding(end = actionsWidth),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalAlignment = Alignment.CenterHorizontally,
+
+                if (insideButtons.isNotEmpty()) {
+                    Box(
+                        modifier =
+                            GlanceModifier
+                                .fillMaxSize()
+                                .padding(end = actionLayout.slotEdgeInset),
+                        contentAlignment = Alignment.CenterEnd,
                     ) {
-                        if (showSearchIcon) {
-                            Image(
-                                provider = ImageProvider(R.drawable.ic_widget_search),
-                                contentDescription = context.getString(R.string.common_search),
-                                modifier = GlanceModifier.size(iconSize),
-                                colorFilter = ColorFilter.tint(textIconColorProvider),
-                            )
-                        }
-                        if (showLabel) {
-                            Text(
-                                text = context.getString(R.string.app_name),
-                                modifier = GlanceModifier.padding(start = if (showSearchIcon) 8.dp else 0.dp),
-                                style =
-                                    TextStyle(
-                                        color = textIconColorProvider,
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                maxLines = 1,
-                            )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalAlignment = Alignment.End,
+                        ) {
+                            insideButtons.forEachIndexed { index, action ->
+                                Box(
+                                    modifier =
+                                        GlanceModifier
+                                            .size(actionLayout.slotWidth)
+                                            .clickable(context.customButtonWidgetClickAction(action)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    SearchCustomButtonIcon(
+                                        action = action,
+                                        iconSize = iconSize,
+                                        iconSizePx = iconSizePx,
+                                        iconPackPackage = iconPackPackage,
+                                        textIconColor = textIconColor,
+                                        textIconColorProvider = textIconColorProvider,
+                                    )
+                                }
+                                if (index != insideButtons.lastIndex) {
+                                    Spacer(modifier = GlanceModifier.width(actionLayout.slotGap))
+                                }
+                            }
                         }
                     }
                 }
             }
 
-            if (visibleButtons.isNotEmpty() || showMicIcon) {
-                Box(
-                    modifier =
-                        GlanceModifier
-                            .fillMaxSize()
-                            .padding(end = actionsEndInset),
-                    contentAlignment = Alignment.CenterEnd,
+            if (showMicIcon) {
+                SearchSideButton(
+                    layout = actionLayout,
+                    backgroundBitmap = sideButtonBackgroundBitmap,
+                    useDefaultBackground = useDefaultBackground,
+                    backgroundColorProvider = backgroundColorProvider,
+                    cornerRadius = innerCornerRadius,
+                    onClick = actionStartActivity(voiceLaunchIntent),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalAlignment = Alignment.End,
-                    ) {
-                        visibleButtons.forEachIndexed { index, action ->
-                            val icon =
-                                remember(
-                                    action,
-                                    iconPackPackage,
-                                    iconSizePx,
-                                    textIconColor,
-                                    context.commandButtonIconKey(action),
-                                ) {
-                                    rememberWidgetButtonIcon(
-                                        context = context,
-                                        action = action,
-                                        iconSizePx = iconSizePx,
-                                        textIconColor = textIconColor,
-                                        iconPackPackage = iconPackPackage,
-                                    )
-                                }
-                            Box(
-                                modifier =
-                                    GlanceModifier
-                                        .size(micTouchSpace)
-                                        .clickable(context.customButtonWidgetClickAction(action)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val imageProvider =
-                                    when {
-                                        icon.bitmap != null -> ImageProvider(icon.bitmap)
-                                        icon.drawableResId != null -> ImageProvider(icon.drawableResId)
-                                        else -> ImageProvider(R.drawable.ic_widget_search) // Fallback
-                                    }
-                                Image(
-                                    provider = imageProvider,
-                                    contentDescription = action.contentDescription(),
-                                    modifier = GlanceModifier.size(iconSize),
-                                    colorFilter =
-                                        if (icon.shouldTint) {
-                                            ColorFilter.tint(textIconColorProvider)
-                                        } else {
-                                            null
-                                        },
-                                )
-                            }
-                            if (index != visibleButtons.lastIndex || showMicIcon) {
-                                Spacer(modifier = GlanceModifier.width(actionsGap))
-                            }
-                        }
-
-                        if (showMicIcon) {
-                            Box(
-                                modifier =
-                                    GlanceModifier
-                                        .size(micTouchSpace)
-                                        .clickable(actionStartActivity(voiceLaunchIntent)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Image(
-                                    provider = ImageProvider(R.drawable.ic_widget_mic),
-                                    contentDescription = context.getString(R.string.desc_voice_search_icon),
-                                    modifier = GlanceModifier.size(iconSize),
-                                    colorFilter = ColorFilter.tint(textIconColorProvider),
-                                )
-                            }
-                        }
-                    }
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_widget_mic),
+                        contentDescription = context.getString(R.string.desc_voice_search_icon),
+                        modifier = GlanceModifier.size(iconSize),
+                        colorFilter = ColorFilter.tint(searchIconColorProvider),
+                    )
+                }
+            }
+            sideButtons.forEach { action ->
+                SearchSideButton(
+                    layout = actionLayout,
+                    backgroundBitmap = sideButtonBackgroundBitmap,
+                    useDefaultBackground = useDefaultBackground,
+                    backgroundColorProvider = backgroundColorProvider,
+                    cornerRadius = innerCornerRadius,
+                    onClick = context.customButtonWidgetClickAction(action),
+                ) {
+                    SearchCustomButtonIcon(
+                        action = action,
+                        iconSize = iconSize,
+                        iconSizePx = iconSizePx,
+                        iconPackPackage = iconPackPackage,
+                        textIconColor = textIconColor,
+                        textIconColorProvider = textIconColorProvider,
+                    )
                 }
             }
         }
     }
+}
+
+/** A container beside the search bar, matching the bar's background and corners. */
+@Composable
+private fun SearchSideButton(
+    layout: WidgetLayoutUtils.SearchActionLayout,
+    backgroundBitmap: Bitmap?,
+    useDefaultBackground: Boolean,
+    backgroundColorProvider: ColorProvider,
+    cornerRadius: Dp,
+    onClick: Action,
+    content: @Composable () -> Unit,
+) {
+    Spacer(modifier = GlanceModifier.width(layout.sideButtonGap))
+    WidgetBarContainer(
+        barHeight = layout.sideButtonSize,
+        barWidth = layout.sideButtonSize,
+        backgroundBitmap = backgroundBitmap,
+        useDefaultBackground = useDefaultBackground,
+        backgroundColorProvider = backgroundColorProvider,
+        borderColorProvider = null,
+        borderWidthDp = 0.dp,
+        cornerRadius = cornerRadius,
+        contentHorizontalPadding = 0.dp,
+        contentAlignment = Alignment.Center,
+        onClick = onClick,
+        content = content,
+    )
+}
+
+@Composable
+private fun SearchCustomButtonIcon(
+    action: CustomWidgetButtonAction,
+    iconSize: Dp,
+    iconSizePx: Int,
+    iconPackPackage: String?,
+    textIconColor: Color,
+    textIconColorProvider: ColorProvider,
+) {
+    val context = LocalContext.current
+    val icon =
+        remember(
+            action,
+            iconPackPackage,
+            iconSizePx,
+            textIconColor,
+            context.commandButtonIconKey(action),
+        ) {
+            rememberWidgetButtonIcon(
+                context = context,
+                action = action,
+                iconSizePx = iconSizePx,
+                textIconColor = textIconColor,
+                iconPackPackage = iconPackPackage,
+            )
+        }
+    val imageProvider =
+        when {
+            icon.bitmap != null -> ImageProvider(icon.bitmap)
+            icon.drawableResId != null -> ImageProvider(icon.drawableResId)
+            else -> ImageProvider(R.drawable.ic_widget_search) // Fallback
+        }
+    Image(
+        provider = imageProvider,
+        contentDescription = action.contentDescription(),
+        modifier = GlanceModifier.size(iconSize),
+        colorFilter =
+            if (icon.shouldTint) {
+                ColorFilter.tint(textIconColorProvider)
+            } else {
+                null
+            },
+    )
+}
+
+@Composable
+private fun SearchBarIcon(
+    iconSize: Dp,
+    tint: ColorProvider,
+) {
+    val context = LocalContext.current
+    Image(
+        provider = ImageProvider(R.drawable.ic_widget_search),
+        contentDescription = context.getString(R.string.common_search),
+        modifier = GlanceModifier.size(iconSize),
+        colorFilter = ColorFilter.tint(tint),
+    )
+}
+
+@Composable
+private fun SearchBarLabel(color: ColorProvider) {
+    val context = LocalContext.current
+    Text(
+        text = context.getString(R.string.app_name),
+        style =
+            TextStyle(
+                color = color,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+            ),
+        maxLines = 1,
+    )
 }
 
 internal fun computeSafeOuterHorizontalPadding(
@@ -505,6 +594,7 @@ internal fun computeSafeOuterHorizontalPadding(
 @Composable
 private fun WidgetBarContainer(
     barHeight: Dp,
+    barWidth: Dp? = null,
     backgroundBitmap: Bitmap?,
     useDefaultBackground: Boolean,
     backgroundColorProvider: ColorProvider,
@@ -522,8 +612,7 @@ private fun WidgetBarContainer(
     if (useDefaultBackground || backgroundBitmap != null) {
         Box(
             modifier =
-                GlanceModifier
-                    .fillMaxWidth()
+                (barWidth?.let { GlanceModifier.width(it) } ?: GlanceModifier.fillMaxWidth())
                     .height(barHeight)
                     .background(
                         if (useDefaultBackground) {
@@ -545,8 +634,7 @@ private fun WidgetBarContainer(
     val innerRadius = (cornerRadius - safeBorderWidth).coerceAtLeast(0.dp)
     Box(
         modifier =
-            GlanceModifier
-                .fillMaxWidth()
+            (barWidth?.let { GlanceModifier.width(it) } ?: GlanceModifier.fillMaxWidth())
                 .height(barHeight)
                 .background(borderColorProvider ?: backgroundColorProvider)
                 .cornerRadius(cornerRadius)

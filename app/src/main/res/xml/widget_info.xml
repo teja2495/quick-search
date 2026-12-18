@@ -4,7 +4,7 @@
     android:minHeight="1dp"
     android:minResizeHeight="1dp"
     android:minResizeWidth="60dp"
-    android:maxResizeHeight="58dp"
+    android:maxResizeHeight="72dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_quick_search_placeholder"
     android:previewLayout="@layout/widget_quick_search_placeholder"

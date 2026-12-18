@@ -1,7 +1,9 @@
 package com.tk.quicksearch.widgets.utils
 
+import androidx.annotation.ColorRes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.widgets.utils.BorderColorOption
 
@@ -124,4 +126,20 @@ object WidgetColorUtils {
             }
         return getTextIconColor(isWhite, backgroundAlpha)
     }
+
+    /**
+     * Accent color for the search bar's search icon: Material 3 primary, from the wallpaper on
+     * Android 12+. It switches with the system when [followsSystem]; otherwise its shade sits
+     * against [textIconColor], the lighter accent beside light text and the darker beside dark.
+     */
+    @ColorRes
+    fun searchIconAccentColorRes(
+        textIconColor: Color,
+        followsSystem: Boolean,
+    ): Int =
+        when {
+            followsSystem -> R.color.quick_search_widget_search_accent
+            textIconColor.luminance() > 0.5f -> R.color.quick_search_widget_search_accent_on_dark
+            else -> R.color.quick_search_widget_search_accent_on_light
+        }
 }

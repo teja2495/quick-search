@@ -75,7 +75,10 @@ internal object WidgetDefaults {
     val BORDER_COLOR = AppColors.WidgetBorder
     val BORDER_COLOR_ARGB = BORDER_COLOR.toArgb()
     val BORDER_COLOR_OPTION = BorderColorOption.WHITE
-    const val BORDER_RADIUS_DP = 29f
+    const val BORDER_RADIUS_DP = 36f
+
+    /** Earlier defaults, each the pill radius for its bar height; saved widgets move to the new one. */
+    val LEGACY_BORDER_RADII_DP = setOf(29f, 32f)
     const val BORDER_WIDTH_DP = 0f
     const val SHOW_LABEL = true
     const val ICON_SIZE_SCALE = 1.15f
@@ -87,6 +90,9 @@ internal object WidgetDefaults {
     val THEME = WidgetTheme.LIGHT
     val BACKGROUND_COLOR: Int? = null
     const val BACKGROUND_ALPHA = 0.2f
+
+    /** A new search bar widget's background opacity; other widgets start at [BACKGROUND_ALPHA]. */
+    const val SEARCH_BAR_BACKGROUND_ALPHA = 0.6f
     const val BORDER_ALPHA = BACKGROUND_ALPHA
     val MIC_ACTION = MicAction.DEFAULT_VOICE_SEARCH
     val TEXT_ICON_COLOR_OVERRIDE = TextIconColorOverride.WHITE
@@ -294,6 +300,9 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
             } ?: WidgetDefaults.BORDER_COLOR_OPTION,
         borderRadiusDp =
             this[WidgetKeys.BORDER_RADIUS]
+                // Widgets saved with an earlier default (the pill for an earlier bar height) move to
+                // the new default so they stay a pill at the taller 72dp height.
+                ?.takeUnless { it in WidgetDefaults.LEGACY_BORDER_RADII_DP }
                 ?: WidgetDefaults.BORDER_RADIUS_DP,
         borderWidthDp = this[WidgetKeys.BORDER_WIDTH] ?: WidgetDefaults.BORDER_WIDTH_DP,
         showLabel = this[WidgetKeys.SHOW_LABEL] ?: WidgetDefaults.SHOW_LABEL,
@@ -514,3 +523,13 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
             )
     }
 }
+
+/**
+ * A new search bar widget's starting look: the background at 60% with text and icons following
+ * its theme, so they stay readable on that more solid background.
+ */
+internal fun WidgetPreferences.withSearchBarDefaults(): WidgetPreferences =
+    copy(
+        backgroundAlpha = WidgetDefaults.SEARCH_BAR_BACKGROUND_ALPHA,
+        textIconColorOverride = TextIconColorOverride.THEME,
+    )

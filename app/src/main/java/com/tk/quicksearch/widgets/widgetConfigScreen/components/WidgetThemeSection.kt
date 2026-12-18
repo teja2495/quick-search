@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.widgets.utils.BorderColorOption
+import com.tk.quicksearch.widgets.utils.TextIconColorOverride
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
 
 @Composable
@@ -26,7 +27,15 @@ fun WidgetThemeSection(
         if (state.borderColorOption == BorderColorOption.CUSTOM) Color(state.borderColor) else null
 
     SegmentedGroup {
-        WidgetBackgroundThemeTile(state = state, index = 0, count = 2, onStateChange = onStateChange)
+        WidgetBackgroundThemeTile(
+            state = state,
+            index = 0,
+            count = 2,
+            onStateChange = onStateChange,
+            // Picking a background makes text and icons follow it again, so a white override can't
+            // leave them invisible on a light background; they can still be overridden afterwards.
+            onBackgroundChange = { it.copy(textIconColorOverride = TextIconColorOverride.THEME) },
+        )
         WidgetSettingTile(title = stringResource(R.string.widget_border_color), index = 1, count = 2) {
             BorderColorChoiceSegmentedButtonRow(
                 selectedOption = state.borderColorOption,

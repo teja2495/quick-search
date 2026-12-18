@@ -5,7 +5,10 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 object WidgetLayoutUtils {
-    const val DEFAULT_HEIGHT_DP = 58f
+    const val DEFAULT_HEIGHT_DP = 72f
+
+    /** Search bar icon size at 100% icon scale; the Custom Buttons widget keeps 20dp. */
+    const val SEARCH_BAR_ICON_BASE_DP = 22f
 
     /**
      * Default widget width in dp. Keep this aligned with the provider's
@@ -36,8 +39,8 @@ object WidgetLayoutUtils {
     internal fun buttonCapacity(width: Dp, gap: Dp, cellSize: Dp = DesignTokens.MinTouchTarget): Int =
         ((width + gap) / (cellSize + gap)).toInt().coerceAtLeast(0)
 
-    /** Room the bar adds around its rows of custom buttons; one row of 48dp cells makes the default height. */
-    internal val customButtonsBarExtraHeight = (DEFAULT_HEIGHT_DP.dp - DesignTokens.MinTouchTarget).coerceAtLeast(0.dp)
+    /** Room the bar adds around its rows of custom buttons; one row of 48dp cells makes a 58dp bar. */
+    internal val customButtonsBarExtraHeight = 10.dp
 
     /** Glance drops children past this many in a Row or Column. */
     private const val GLANCE_MAX_CHILDREN = 10
@@ -91,6 +94,10 @@ object WidgetLayoutUtils {
         )
     }
 
+    /**
+     * How many custom buttons the search bar shows. With the mic on they sit inside the bar as plain
+     * icons; with it off each gets its own container beside the bar, like the mic.
+     */
     internal fun searchShortcutCapacity(
         widgetWidth: Dp,
         innerWidth: Dp,
@@ -105,14 +112,63 @@ object WidgetLayoutUtils {
             showSearchIcon -> maxOf(DesignTokens.MinTouchTarget, iconSize + DesignTokens.SpacingLarge)
             else -> DesignTokens.MinTouchTarget
         }
-        val micReserve = if (showMic) DesignTokens.MinTouchTarget + searchActionsGap else 0.dp
-        return buttonCapacity(innerWidth - searchActionsInset * 2 - searchReserve - micReserve, searchActionsGap)
+        // Side containers match the bar's height; the default is close enough here.
+        val sideButtonReserve = searchActionLayout(searchBarHeightInGroup(DEFAULT_HEIGHT_DP.dp)).sideButtonReserve
+        val barSpace = innerWidth - searchGroupPadding * 2 - searchActionsInset * 2 - searchReserve
+        if (!showMic) return (barSpace / sideButtonReserve).toInt().coerceAtLeast(0)
+        return buttonCapacity(barSpace - sideButtonReserve, searchActionsGap)
     }
 
-    internal fun searchActionsWidth(count: Int): Dp =
-        if (count == 0) 0.dp
-        else DesignTokens.MinTouchTarget * count + searchActionsGap * (count - 1)
+    /**
+     * Where the search bar's icons sit, in the style of Google's search bar: the search icon and,
+     * with the mic on, the custom buttons are plain icons in [slotWidth] cells inside the bar,
+     * [slotEdgeInset] from its ends so each end icon is centered in the bar's rounded end, [slotGap]
+     * apart. The mic, or with it off each custom button, gets its own [sideButtonSize] container
+     * beside the bar, [sideButtonGap] away.
+     */
+    internal data class SearchActionLayout(
+        val slotWidth: Dp,
+        val slotEdgeInset: Dp,
+        val slotGap: Dp,
+        val sideButtonSize: Dp,
+        val sideButtonGap: Dp,
+    ) {
+        /** Width from the bar's end edge to the far side of [count] custom buttons inside it. */
+        fun buttonsReserve(count: Int): Dp =
+            if (count == 0) 0.dp else slotEdgeInset + slotWidth * count + slotGap * (count - 1)
 
+        /** Width from the bar's start edge to the far side of the search icon. */
+        val searchIconReserve: Dp get() = slotEdgeInset + slotWidth
+
+        /** Width one side container and its gap take beside the bar. */
+        val sideButtonReserve: Dp get() = sideButtonSize + sideButtonGap
+    }
+
+    /** Padding inside the pill that holds the search bar and its side buttons. */
+    internal val searchGroupPadding = 6.dp
+
+    /** The search bar's height inside that pill, for a widget content height of [groupHeight]. */
+    internal fun searchBarHeightInGroup(groupHeight: Dp): Dp = (groupHeight - searchGroupPadding * 2).coerceAtLeast(1.dp)
+
+    /** The outer pill's corner radius: the widget's corner radius, at most a full pill. */
+    internal fun searchGroupCornerRadius(cornerRadius: Dp, groupHeight: Dp): Dp =
+        cornerRadius.coerceIn(0.dp, groupHeight / 2)
+
+    /**
+     * Corner radius of the bar and side containers inside the pill: the pill's radius less its
+     * padding, so every inner corner stays concentric with the outer one.
+     */
+    internal fun searchInnerCornerRadius(cornerRadius: Dp, groupHeight: Dp): Dp =
+        (searchGroupCornerRadius(cornerRadius, groupHeight) - searchGroupPadding).coerceAtLeast(0.dp)
+
+    internal fun searchActionLayout(barHeight: Dp): SearchActionLayout =
+        SearchActionLayout(
+            slotWidth = DesignTokens.MinTouchTarget,
+            slotEdgeInset = (barHeight / 2 - DesignTokens.MinTouchTarget / 2).coerceAtLeast(DesignTokens.SpacingXSmall),
+            slotGap = searchActionsGap,
+            sideButtonSize = barHeight,
+            sideButtonGap = DesignTokens.SpacingSmall,
+        )
 
     fun resolveOr(
         value: Dp,

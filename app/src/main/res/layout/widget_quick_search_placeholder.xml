@@ -1,37 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The search widget at its default settings (light or dark with the system), for the widget picker and while it first loads:
+     a 72dp pill holding the bar (search icon and label in the accent color) and the mic's circle.
+     Keep in step with WidgetContent and WidgetLayoutUtils.searchActionLayout. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="58dp"
-    android:background="@drawable/widget_preview_pill_background"
+    android:layout_height="72dp"
+    android:background="@drawable/widget_preview_search_group_background"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:padding="6dp">
 
-    <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:src="@drawable/ic_widget_search"
-        android:contentDescription="@string/common_search"
-        android:tint="@color/widget_note_placeholder_content" />
-
-    <TextView
+    <FrameLayout
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_height="60dp"
         android:layout_weight="1"
-        android:gravity="center"
-        android:text="@string/app_name"
-        android:textColor="@color/widget_note_placeholder_content"
-        android:textStyle="bold" />
+        android:background="@drawable/widget_preview_search_bar_background">
 
-    <ImageView
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:src="@drawable/ic_widget_mic"
-        android:contentDescription="@string/desc_voice_search_icon"
-        android:tint="@color/widget_note_placeholder_content" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/app_name"
+            android:textColor="@color/quick_search_widget_search_accent"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@string/common_search"
+            android:padding="11.5dp"
+            android:src="@drawable/ic_widget_search"
+            android:tint="@color/quick_search_widget_search_accent" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/widget_preview_search_side_button_background">
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/desc_voice_search_icon"
+            android:src="@drawable/ic_widget_mic"
+            android:tint="@color/quick_search_widget_search_accent" />
+
+    </FrameLayout>
 
 </LinearLayout>

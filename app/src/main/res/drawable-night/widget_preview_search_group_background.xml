@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search widget picker preview: the outer pill at default settings (Dark theme at 60%, in dark mode, halved). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <corners android:radius="36dp" />
+
+    <solid android:color="#4D000000" />
+
+</shape>

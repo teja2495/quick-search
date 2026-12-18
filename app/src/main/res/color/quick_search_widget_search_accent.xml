@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search widget's search icon accent, following the system light or dark mode. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/quick_search_widget_search_accent_on_light" />
+</selector>
