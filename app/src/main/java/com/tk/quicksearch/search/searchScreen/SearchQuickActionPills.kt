@@ -7,6 +7,13 @@ import com.tk.quicksearch.search.searchScreen.components.QuickActionPillRow
 import com.tk.quicksearch.search.searchScreen.components.SetAlarmPill
 import com.tk.quicksearch.search.searchScreen.components.StartTimerPill
 import com.tk.quicksearch.search.searchScreen.components.TickTickTaskPill
+import com.tk.quicksearch.search.searchScreen.components.WhatsAppChatPill
+import com.tk.quicksearch.search.contacts.actions.WhatsAppActions
+import com.tk.quicksearch.search.contacts.dialogs.isPackageInstalled
+import com.tk.quicksearch.search.utils.PhoneNumberUtils
+import com.tk.quicksearch.searchEngines.AmazonRegionDetector
+import com.tk.quicksearch.shared.util.PackageConstants
+import android.app.Application
 import com.tk.quicksearch.search.searchScreen.components.LocalQuickActionLabelSizing
 import com.tk.quicksearch.search.searchScreen.components.QuickActionLabelSizing
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,6 +24,7 @@ import androidx.compose.runtime.produceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.AppMessages
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -69,6 +77,18 @@ internal fun SearchQuickActionPills(
     animateFirstAppearance: Boolean = false,
 ) {
     val context = LocalContext.current
+    // Apps can be installed or removed while Quick Search is in the background.
+    val resumeRefreshKey = rememberResumeRefreshKey()
+    // Looked up as the number is typed, so the pill is ready when the row settles.
+    val whatsAppLookup by
+            produceState<WhatsAppLookup?>(initialValue = null, query, resumeRefreshKey) {
+                value =
+                        if (query.isPhoneNumberQuery()) {
+                            WhatsAppLookup(query, withContext(Dispatchers.IO) { findWhatsAppNumber(context, query) })
+                        } else {
+                            null
+                        }
+            }
     val visible =
             keyboardSwitchText != null ||
                     shouldShowPhoneCallAction ||
@@ -80,6 +100,7 @@ internal fun SearchQuickActionPills(
             QuickActionPillContent(
                     keyboardSwitchText,
                     shouldShowPhoneCallAction,
+                    whatsAppLookup?.takeIf { shouldShowPhoneCallAction && it.query == query }?.number,
                     detectedAlarmTime,
                     detectedTimerSeconds,
                     detectedReminderSchedule,
@@ -91,11 +112,10 @@ internal fun SearchQuickActionPills(
     val shown = lastShown.content
     val keyboardSwitchText = shown.keyboardSwitchText
     val shouldShowPhoneCallAction = shown.shouldShowPhoneCallAction
+    val whatsAppNumber = shown.whatsAppNumber
     val detectedAlarmTime = shown.detectedAlarmTime
     val detectedTimerSeconds = shown.detectedTimerSeconds
     val detectedReminderSchedule = shown.detectedReminderSchedule
-    // TickTick can be installed or removed while Quick Search is in the background.
-    val resumeRefreshKey = rememberResumeRefreshKey()
     val isTickTickInstalled by
             produceState(initialValue = false, resumeRefreshKey) {
                 value = withContext(Dispatchers.IO) { TickTickTaskHandler.isInstalled(context) }
@@ -110,6 +130,7 @@ internal fun SearchQuickActionPills(
             listOf(
                     keyboardSwitchText != null,
                     shouldShowPhoneCallAction,
+                    whatsAppNumber != null,
                     detectedAlarmTime != null,
                     detectedAlarmTime != null && detectedReminderSchedule == null,
                     detectedTimerSeconds != null,
@@ -205,6 +226,18 @@ onClick = {
                                             Intent(Intent.ACTION_DIAL).apply {
                                                 data = Uri.parse("tel:${Uri.encode(query)}")
                                             },
+                                    )
+                                },
+                        )
+                    }
+                    if (whatsAppNumber != null) {
+                        WhatsAppChatPill(
+                                showIcon = showIcons,
+                                onClick = {
+                                    WhatsAppActions.openWhatsAppChat(
+                                            context.applicationContext as Application,
+                                            whatsAppNumber,
+                                            onShowToast = { AppMessages.show(context, context.getString(it)) },
                                     )
                                 },
                         )
@@ -333,9 +366,22 @@ onClick = {
 private data class QuickActionPillContent(
     val keyboardSwitchText: String?,
     val shouldShowPhoneCallAction: Boolean,
+    /** Set only when WhatsApp can open a chat with the typed number. */
+    val whatsAppNumber: String?,
     val detectedAlarmTime: java.time.LocalTime?,
     val detectedTimerSeconds: Int?,
     val detectedReminderSchedule: ReminderNaturalLanguageParser.Schedule?,
 )
+
+/** The WhatsApp [number] found for [query], kept together so a stale result is never shown. */
+private data class WhatsAppLookup(val query: String, val number: String?)
+
+/** [query] with its country code, or null if it is incomplete or WhatsApp isn't installed. Call off the main thread. */
+private fun findWhatsAppNumber(context: Context, query: String): String? =
+    if (context.isPackageInstalled(PackageConstants.WHATSAPP_PACKAGE)) {
+        PhoneNumberUtils.toInternationalNumber(query, AmazonRegionDetector.detectCountryIso(context))
+    } else {
+        null
+    }
 
 private class LastShownPills(var content: QuickActionPillContent)

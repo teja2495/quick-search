@@ -101,6 +101,24 @@ object PhoneNumberUtils {
     }
 
     /**
+     * Returns [phoneNumber] with its country code (E.164, e.g. "+14155552671"), or null unless it is
+     * a complete, valid number. Numbers without a leading + are read as local to [region], an
+     * ISO 3166 country code. The first call loads metadata from disk; call off the main thread.
+     */
+    fun toInternationalNumber(
+        phoneNumber: String,
+        region: String?,
+    ): String? =
+        try {
+            phoneNumberUtil
+                .parse(phoneNumber, region)
+                .takeIf(phoneNumberUtil::isValidNumber)
+                ?.let { phoneNumberUtil.format(it, PhoneNumberUtil.PhoneNumberFormat.E164) }
+        } catch (_: NumberParseException) {
+            null
+        }
+
+    /**
      * Formats a phone number for display in a user-friendly format.
      * Examples:
      * - "+1234567890" -> "+1 234 567 8900"

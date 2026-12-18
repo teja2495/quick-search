@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -117,7 +118,7 @@ internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionL
 
 /**
  * Material 3 Expressive extra-small button for the search screen's quick actions (Number Keyboard,
- * Call, Set Alarm, Start Timer, Reminder, All Apps): 32dp minimum visual height, round corners that square to
+ * Call, WhatsApp, Set Alarm, Start Timer, Reminder, All Apps): 32dp minimum visual height, round corners that square to
  * 8dp on press on the expressive fast spatial spring. Filled tonal
  * (`secondaryContainer`/`onSecondaryContainer`); the search quick actions draw the container 50%
  * transparent, while All Apps keeps it opaque. Content padding is symmetric so the icon and
@@ -263,6 +264,26 @@ internal fun PhoneCallPill(
         },
     )
 }
+
+@Composable
+internal fun WhatsAppChatPill(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    showIcon: Boolean = true,
+) = QuickActionButton(
+    label = stringResource(R.string.contact_method_whatsapp_message_label),
+    onClick = onClick,
+    modifier = modifier,
+    leadingIcon = if (!showIcon) null else {
+        {
+            Image(
+                painter = painterResource(R.drawable.whatsapp),
+                contentDescription = null,
+                modifier = Modifier.size(QuickActionIconSize),
+            )
+        }
+    },
+)
 
 @Composable
 internal fun SetAlarmPill(
