@@ -181,6 +181,8 @@ class AppSettingsSearchHandler(
                     userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
                 AppSettingVisibilityRule.AUTO_OPEN_APPS_ONLY ->
                     userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
+                AppSettingVisibilityRule.AUTO_OPEN_SEARCH_ENGINE ->
+                    userPreferences.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
                 AppSettingVisibilityRule.HOME_SECTION_TITLES ->
                     !userPreferences.isCardLayoutEnabled()
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
@@ -220,6 +222,7 @@ class AppSettingsSearchHandler(
         val KEYBOARD_RECENT_APPS_ONLY_ID = BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting.searchId
         val AUTO_OPEN_VOICE_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting.searchId
         val AUTO_OPEN_APPS_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting.searchId
+        val AUTO_OPEN_SEARCH_ENGINE_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting.searchId
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
@@ -258,6 +261,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.AUTO_OPEN_VOICE_ONLY
                 setting.id == AUTO_OPEN_APPS_ONLY_ID ->
                     AppSettingVisibilityRule.AUTO_OPEN_APPS_ONLY
+                setting.id == AUTO_OPEN_SEARCH_ENGINE_ID ->
+                    AppSettingVisibilityRule.AUTO_OPEN_SEARCH_ENGINE
                 setting.id == HOME_SECTION_TITLES_ID ->
                     AppSettingVisibilityRule.HOME_SECTION_TITLES
                 setting.id == OPEN_KEYBOARD_BUTTON_ID ->

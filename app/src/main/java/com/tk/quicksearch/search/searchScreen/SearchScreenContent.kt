@@ -493,7 +493,14 @@ internal fun SearchScreenContent(
                 calendarParams = calendarParams,
                 notesParams = notesParams,
             )
-        ) keyboardController?.hide()
+        ) {
+            keyboardController?.hide()
+        } else if (hasRegularTopResult && !isOtherSearchResultVisible) {
+            autoOpenSearchTarget(state, enabledTargets)?.let { target ->
+                if (!openMatchingTrigger(state.query)) onSearchTargetClick(state.query.trim(), target)
+                keyboardController?.hide()
+            }
+        }
     }
 
     val bottomArea = layout.bottomArea(

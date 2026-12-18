@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Öffnet das Top-Ergebnis, wenn du fertig getippt hast</string>
     <string name="auto_open_top_result_voice_only">Nur bei Verwendung der Sprachsuche</string>
     <string name="auto_open_top_result_apps_only">Nur App-Ergebnisse</string>
+    <string name="auto_open_top_result_search_engine">Mit Standardsuchmaschine suchen</string>
     <string name="open_top_result_using_keyboard_toggle_title">Eingabetaste öffnet Top-Ergebnis</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Die Eingabe-/Fertig-Taste öffnet das Top-Ergebnis</string>
     <string name="include_non_launchable_apps_toggle_title">Nicht startbare Apps</string>

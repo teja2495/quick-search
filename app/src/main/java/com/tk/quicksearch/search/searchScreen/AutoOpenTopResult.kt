@@ -8,11 +8,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalWindowInfo
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.core.AutoOpenQueryTracker
+import com.tk.quicksearch.search.core.ScreenTimeState
+import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SectionRenderParams
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognitionSession
+import com.tk.quicksearch.searchEngines.defaultBrowserTarget
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -37,8 +40,9 @@ internal fun AutoOpenTopResult(
     val enabled = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT.setting)
     val voiceOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting)
     val appsOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting)
+    val searchEngine = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting)
     // Changing the setting from its search result must not act on the query already entered.
-    LaunchedEffect(enabled, voiceOnly, appsOnly) { queryTracker.consume() }
+    LaunchedEffect(enabled, voiceOnly, appsOnly, searchEngine) { queryTracker.consume() }
     if (!enabled) return
 
     val currentState by rememberUpdatedState(state)
@@ -69,7 +73,7 @@ internal fun AutoOpenTopResult(
 }
 
 /**
- * Opens the result shown first, as Enter would (only an app when App Results Only is on), but never falls back to a web search and never
+ * Opens the result shown first, as Enter would (only an app when App Results Only is on), but never searches the web and never
  * flips a setting. Returns false when there was nothing to open.
  */
 internal fun openTopLocalResult(
@@ -108,4 +112,21 @@ internal fun openTopLocalResult(
         notesParams = notesParams,
         allowSettingToggles = false,
     ) != null
+}
+
+/**
+ * Where to search when the query found nothing at all: the first enabled search engine, or the browser
+ * for an address, as Enter does. Null when Search in Default Search Engine is off or a result is on screen,
+ * including one that App Results Only keeps from opening.
+ */
+internal fun autoOpenSearchTarget(
+    state: SearchUiState,
+    enabledTargets: List<SearchTarget>,
+): SearchTarget? {
+    if (!state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting)) return null
+    val query = state.query.trim()
+    if (query.isEmpty() || state.screenTimeState == ScreenTimeState.Loading || hasAnySearchResults(state)) return null
+    val browser =
+        if (isLikelyWebUrl(query)) defaultBrowserTarget(state.searchTargetsOrder, state.defaultBrowserPackage) else null
+    return browser ?: enabledTargets.firstOrNull()
 }

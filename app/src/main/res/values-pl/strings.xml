@@ -355,6 +355,7 @@
     <string name="auto_open_top_result_toggle_desc">Otwiera najlepszy wynik, gdy skończysz pisać</string>
     <string name="auto_open_top_result_voice_only">Tylko podczas wyszukiwania głosowego</string>
     <string name="auto_open_top_result_apps_only">Tylko wyniki aplikacji</string>
+    <string name="auto_open_top_result_search_engine">Szukaj w domyślnej wyszukiwarce</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter otwiera najlepszy wynik</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Klawisz Enter/Gotowe na klawiaturze otworzy najlepszy wynik</string>
     <string name="include_non_launchable_apps_toggle_title">Aplikacje bez widoku uruchamiania</string>

@@ -141,6 +141,13 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting, enabled),
             )
         },
+        autoOpenSearchEngine =
+            uiState.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting),
+        onAutoOpenSearchEngineChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting, enabled),
+            )
+        },
         aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
         onAliasTriggerAfterSpaceChange = { enabled ->
             viewModel.applySettingsCommand(

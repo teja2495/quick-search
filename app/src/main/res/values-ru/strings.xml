@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Открывает лучший результат, когда вы заканчиваете печатать</string>
     <string name="auto_open_top_result_voice_only">Только при голосовом поиске</string>
     <string name="auto_open_top_result_apps_only">Только приложения</string>
+    <string name="auto_open_top_result_search_engine">Искать в поисковой системе по умолчанию</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter открывает лучший результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавиша Enter/Готово откроет лучший результат</string>
     <string name="include_non_launchable_apps_toggle_title">Не запускаемые приложения</string>

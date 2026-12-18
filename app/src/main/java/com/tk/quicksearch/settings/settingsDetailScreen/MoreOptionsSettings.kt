@@ -262,6 +262,8 @@ internal fun AutoOpenTopResultCheckboxes(
     onVoiceOnlyChange: (Boolean) -> Unit,
     appsOnly: Boolean,
     onAppsOnlyChange: (Boolean) -> Unit,
+    searchEngine: Boolean,
+    onSearchEngineChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -273,14 +275,21 @@ internal fun AutoOpenTopResultCheckboxes(
             checked = appsOnly,
             onCheckedChange = onAppsOnlyChange,
             modifier = Modifier.fillMaxWidth(),
-            shape = AppShapes.segment(index = 0, count = 2, outer = DesignTokens.CornerLarge),
+            shape = AppShapes.segment(index = 0, count = 3, outer = DesignTokens.CornerLarge),
+        )
+        SettingsNestedCheckbox(
+            label = stringResource(R.string.auto_open_top_result_search_engine),
+            checked = searchEngine,
+            onCheckedChange = onSearchEngineChange,
+            modifier = Modifier.fillMaxWidth(),
+            shape = AppShapes.segment(index = 1, count = 3, outer = DesignTokens.CornerLarge),
         )
         SettingsNestedCheckbox(
             label = stringResource(R.string.auto_open_top_result_voice_only),
             checked = voiceOnly,
             onCheckedChange = onVoiceOnlyChange,
             modifier = Modifier.fillMaxWidth(),
-            shape = AppShapes.segment(index = 1, count = 2, outer = DesignTokens.CornerLarge),
+            shape = AppShapes.segment(index = 2, count = 3, outer = DesignTokens.CornerLarge),
         )
     }
 }
@@ -322,11 +331,14 @@ private fun MoreOptionsToggleGroup(
                     expandedContent = {
                         val voiceOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting
                         val appsOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting
+                        val searchEngine = BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting
                         AutoOpenTopResultCheckboxes(
                             voiceOnly = voiceOnly.valueIn(booleanSettings),
                             onVoiceOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(voiceOnly, it)) },
                             appsOnly = appsOnly.valueIn(booleanSettings),
                             onAppsOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(appsOnly, it)) },
+                            searchEngine = searchEngine.valueIn(booleanSettings),
+                            onSearchEngineChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(searchEngine, it)) },
                         )
                     },
                 )

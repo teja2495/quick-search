@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">ٹائپنگ ختم ہونے پر پہلا نتیجہ کھولتا ہے</string>
     <string name="auto_open_top_result_voice_only">صرف آواز سے تلاش کرتے وقت</string>
     <string name="auto_open_top_result_apps_only">صرف ایپ نتائج</string>
+    <string name="auto_open_top_result_search_engine">ڈیفالٹ سرچ انجن میں تلاش کریں</string>
     <string name="open_top_result_using_keyboard_toggle_title">اینٹر سے پہلا نتیجہ کھلے</string>
     <string name="open_top_result_using_keyboard_toggle_desc">کی بورڈ کی اینٹر/ڈن کلید سب سے اوپر والا نتیجہ کھولے گی</string>
     <string name="include_non_launchable_apps_toggle_title">نان لانچ ایبل ایپس</string>

@@ -353,6 +353,7 @@
     <string name="auto_open_top_result_toggle_desc">Відкриває верхній результат, коли ви закінчуєте вводити текст</string>
     <string name="auto_open_top_result_voice_only">Лише під час голосового пошуку</string>
     <string name="auto_open_top_result_apps_only">Лише програми</string>
+    <string name="auto_open_top_result_search_engine">Шукати в пошуковій системі за замовчуванням</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter відкриває верхній результат</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Клавіша Enter/Готово на клавіатурі відкриє верхній результат</string>
     <string name="include_non_launchable_apps_toggle_title">Застосунки, які не запускаються</string>

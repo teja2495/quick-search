@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">টাইপ করা শেষ হলে শীর্ষ ফলাফল খোলে</string>
     <string name="auto_open_top_result_voice_only">শুধু ভয়েস অনুসন্ধান ব্যবহার করার সময়</string>
     <string name="auto_open_top_result_apps_only">শুধু অ্যাপের ফলাফল</string>
+    <string name="auto_open_top_result_search_engine">ডিফল্ট সার্চ ইঞ্জিনে অনুসন্ধান করুন</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter-এ শীর্ষ ফলাফল খুলবে</string>
     <string name="open_top_result_using_keyboard_toggle_desc">কীবোর্ডের Enter/Done কী চাপলে শীর্ষ ফলাফল খুলবে</string>
     <string name="include_non_launchable_apps_toggle_title">অ-লঞ্চযোগ্য অ্যাপ</string>

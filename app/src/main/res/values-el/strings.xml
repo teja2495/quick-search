@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">Ανοίγει το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
     <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
     <string name="auto_open_top_result_apps_only">Μόνο αποτελέσματα εφαρμογών</string>
+    <string name="auto_open_top_result_search_engine">Αναζήτηση στην προεπιλεγμένη μηχανή αναζήτησης</string>
     <string name="open_top_result_using_keyboard_toggle_title">Το Enter ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Το πλήκτρο Enter/Τέλος ανοίγει το κορυφαίο αποτέλεσμα</string>
     <string name="include_non_launchable_apps_toggle_title">Μη εκκινήσιμες εφαρμογές</string>

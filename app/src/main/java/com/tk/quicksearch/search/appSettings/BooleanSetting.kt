@@ -113,6 +113,18 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             descriptionRes = R.string.auto_open_top_result_toggle_title,
         ),
     ),
+    /** Only applies, and only shows, while [AUTO_OPEN_TOP_RESULT] is on. */
+    AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE(
+        BooleanSetting(
+            preferenceKey = "auto_open_top_result_search_engine",
+            defaultValue = false,
+            searchId = "app_toggle_auto_open_top_result_search_engine",
+            titleRes = R.string.auto_open_top_result_search_engine,
+            // Names the setting it belongs to when it shows on its own in search.
+            descriptionRes = R.string.auto_open_top_result_toggle_title,
+            keywords = listOf("no results", "web"),
+        ),
+    ),
     COMPACT_PINNED_CONTACTS(
         BooleanSetting(
             preferenceKey = "compact_pinned_contacts",

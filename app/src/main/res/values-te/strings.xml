@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="auto_open_top_result_voice_only">వాయిస్ సెర్చ్ ఉపయోగించినప్పుడు మాత్రమే</string>
     <string name="auto_open_top_result_apps_only">యాప్ ఫలితాలు మాత్రమే</string>
+    <string name="auto_open_top_result_search_engine">డిఫాల్ట్ సెర్చ్ ఇంజిన్‌లో వెతుకు</string>
     <string name="open_top_result_using_keyboard_toggle_title">ఎంటర్‌తో అగ్ర ఫలితం తెరుచుకుంటుంది</string>
     <string name="open_top_result_using_keyboard_toggle_desc">కీబోర్డ్ Enter/Done కీ అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
     <string name="include_non_launchable_apps_toggle_title">ప్రారంభించలేని యాప్‌లు</string>

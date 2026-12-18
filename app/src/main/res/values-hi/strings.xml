@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर शीर्ष परिणाम खोलता है</string>
     <string name="auto_open_top_result_voice_only">सिर्फ़ वॉइस सर्च इस्तेमाल करते समय</string>
     <string name="auto_open_top_result_apps_only">केवल ऐप परिणाम</string>
+    <string name="auto_open_top_result_search_engine">डिफ़ॉल्ट सर्च इंजन में खोजें</string>
     <string name="open_top_result_using_keyboard_toggle_title">एंटर से शीर्ष परिणाम खुले</string>
     <string name="open_top_result_using_keyboard_toggle_desc">कीबोर्ड की Enter/Done कुंजी शीर्ष परिणाम खोलेगी</string>
     <string name="include_non_launchable_apps_toggle_title">लॉन्च न होने वाले ऐप्स</string>

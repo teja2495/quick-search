@@ -355,6 +355,7 @@
     <string name="auto_open_top_result_toggle_desc">Opent het beste resultaat zodra je klaar bent met typen</string>
     <string name="auto_open_top_result_voice_only">Alleen bij zoeken met spraak</string>
     <string name="auto_open_top_result_apps_only">Alleen app-resultaten</string>
+    <string name="auto_open_top_result_search_engine">Zoeken met standaardzoekmachine</string>
     <string name="open_top_result_using_keyboard_toggle_title">Enter opent beste resultaat</string>
     <string name="open_top_result_using_keyboard_toggle_desc">Enter/Gereed-toets opent het beste resultaat</string>
     <string name="include_non_launchable_apps_toggle_title">Niet-startbare apps</string>

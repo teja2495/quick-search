@@ -111,6 +111,8 @@ data class AppSettingInlineControls(
     val onAutoOpenVoiceOnlyChange: (Boolean) -> Unit = {},
     val autoOpenAppsOnly: Boolean = false,
     val onAutoOpenAppsOnlyChange: (Boolean) -> Unit = {},
+    val autoOpenSearchEngine: Boolean = false,
+    val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -402,6 +404,8 @@ internal fun AutoOpenTopResultInlineCheckboxes() {
         onVoiceOnlyChange = controls.onAutoOpenVoiceOnlyChange,
         appsOnly = controls.autoOpenAppsOnly,
         onAppsOnlyChange = controls.onAutoOpenAppsOnlyChange,
+        searchEngine = controls.autoOpenSearchEngine,
+        onSearchEngineChange = controls.onAutoOpenSearchEngineChange,
         modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
     )
 }

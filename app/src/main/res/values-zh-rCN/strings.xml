@@ -356,6 +356,7 @@
     <string name="auto_open_top_result_toggle_desc">输入完成后打开最佳结果</string>
     <string name="auto_open_top_result_voice_only">仅在使用语音搜索时</string>
     <string name="auto_open_top_result_apps_only">仅应用结果</string>
+    <string name="auto_open_top_result_search_engine">使用默认搜索引擎搜索</string>
     <string name="open_top_result_using_keyboard_toggle_title">回车键打开最佳结果</string>
     <string name="open_top_result_using_keyboard_toggle_desc">键盘回车/完成键将打开最佳结果</string>
     <string name="include_non_launchable_apps_toggle_title">不可启动的应用</string>
