@@ -10,13 +10,11 @@ import com.tk.quicksearch.onboarding.welcomeMorphRunning
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import com.tk.quicksearch.search.searchScreen.components.PersistentSearchBar
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.undoSnackbarAvoidArea
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -209,12 +207,12 @@ internal fun SearchScreenContent(
                 state.searchTargetsOrder.filter { it.getId() !in state.disabledSearchTargetIds }
             }
     // Derived so the keyboard animation does not recompose this whole screen on every frame.
-    val imeInsets = WindowInsets.ime
+    val imeInsets = rememberSlidingIme()
     val isImeVisible by remember(imeInsets, density) {
         derivedStateOf { imeInsets.getBottom(density) > 0 }
     }
     val isImeTargetVisible by rememberImeTargetVisible()
-    val isImeOpening by rememberImeOpening()
+    val isImeOpening by rememberImeOpening(imeInsets)
     LaunchedEffect(isImeVisible) {
         if (isImeVisible) StartupTrace.mark("QS.Home.KeyboardVisible")
     }
@@ -319,6 +317,8 @@ internal fun SearchScreenContent(
     val surfaceColors = rememberSearchSurfaceColors(state)
     val searchColorTheme = surfaceColors.searchColorTheme
     val showInlineNumberPad = numberPad?.isOnScreen == true
+    // The number pad sizes itself from the reported keyboard height, so leave their hand-off alone.
+    SlidingImeEffect(imeInsets, enabled = layout.slidesWithKeyboard && !showInlineNumberPad)
     val openKeyboardText = stringResource(R.string.action_open_keyboard)
     val openKeyboardActionAllowed =
             layout.allowsOpenKeyboardButton &&
@@ -446,7 +446,7 @@ internal fun SearchScreenContent(
             if (isOverlayPresentation) {
                 modifier.fillMaxWidth().padding(start = DesignTokens.SpacingXLarge, top = DesignTokens.Spacing28, end = DesignTokens.SpacingXLarge)
             } else {
-                modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(enabled = layout.slidesWithKeyboard)
+                modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(layout.slidesWithKeyboard, imeInsets)
                         .padding(start = DesignTokens.SpacingLarge, top = DesignTokens.SpacingSmall, end = DesignTokens.SpacingLarge)
             }
 
@@ -715,6 +715,7 @@ internal fun SearchScreenContent(
                 topMatches = topMatchSubmission.topMatches,
                 isBottomChromeAnimating = searchBarGeometry.isInsetEngineStripAnimating,
                 isImeSliding = layout.slidesWithKeyboard,
+                imeInsets = imeInsets,
         )
         }
     }

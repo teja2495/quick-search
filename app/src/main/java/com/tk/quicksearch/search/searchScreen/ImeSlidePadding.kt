@@ -19,7 +19,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -34,19 +33,24 @@ import androidx.compose.ui.unit.offset
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Modifier.safeDrawingPaddingWithImeSlide(enabled: Boolean): Modifier {
+internal fun Modifier.safeDrawingPaddingWithImeSlide(enabled: Boolean, ime: WindowInsets = WindowInsets.ime): Modifier {
     if (!enabled) return safeDrawingPadding()
-    val ime = WindowInsets.ime
     val imeTarget = WindowInsets.imeAnimationTarget
     val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
-    return graphicsLayer {
+    return layout { measurable, constraints ->
         // The keyboard overlaps the navigation bar, so the padding is the larger of the two, not
         // their sum. Slide by the difference in that padding, or the content jumps by the
         // navigation bar height as the keyboard starts opening or closing.
-        val barsBottom = bars.getBottom(this)
-        translationY =
-            (maxOf(imeTarget.getBottom(this), barsBottom) - maxOf(ime.getBottom(this), barsBottom))
-                .toFloat()
+        // This is the padding the content is measured with below. The layer slides against it, not
+        // against the target: a layer can update a frame before the layout does, and would then
+        // shift content that isn't padded yet down by the whole keyboard.
+        val paddedBottom = maxOf(imeTarget.getBottom(this), bars.getBottom(this))
+        val placeable = measurable.measure(constraints)
+        layout(placeable.width, placeable.height) {
+            placeable.placeWithLayer(0, 0) {
+                translationY = (paddedBottom - maxOf(ime.getBottom(this), bars.getBottom(this))).toFloat()
+            }
+        }
     }
         .windowInsetsPadding(bars.union(imeTarget))
         // Children still use imePadding(); consume the live insets so they don't pad twice.
@@ -62,9 +66,8 @@ internal fun Modifier.safeDrawingPaddingWithImeSlide(enabled: Boolean): Modifier
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Modifier.extendAboveImeSlide(enabled: Boolean): Modifier {
+internal fun Modifier.extendAboveImeSlide(enabled: Boolean, ime: WindowInsets = WindowInsets.ime): Modifier {
     if (!enabled) return this
-    val ime = WindowInsets.ime
     val imeTarget = WindowInsets.imeAnimationTarget
     val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     return layout { measurable, constraints ->
@@ -90,9 +93,12 @@ internal fun Modifier.extendAboveImeSlide(enabled: Boolean): Modifier {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun rememberImeSettledHeight(height: Dp, holdWhile: () -> Boolean = { false }): Dp {
+internal fun rememberImeSettledHeight(
+    height: Dp,
+    ime: WindowInsets = WindowInsets.ime,
+    holdWhile: () -> Boolean = { false },
+): Dp {
     val density = LocalDensity.current
-    val ime = WindowInsets.ime
     val imeTarget = WindowInsets.imeAnimationTarget
     val currentHoldWhile by rememberUpdatedState(holdWhile)
     val isHolding by remember(ime, imeTarget, density) {
@@ -114,9 +120,8 @@ internal fun rememberImeTargetVisible(): State<Boolean> {
 /** Whether the keyboard is mid-way through opening (not yet at its target height). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun rememberImeOpening(): State<Boolean> {
+internal fun rememberImeOpening(ime: WindowInsets = WindowInsets.ime): State<Boolean> {
     val density = LocalDensity.current
-    val ime = WindowInsets.ime
     val imeTarget = WindowInsets.imeAnimationTarget
     return remember(ime, imeTarget, density) {
         derivedStateOf {

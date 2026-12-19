@@ -141,6 +141,8 @@ internal fun SearchContentArea(
     isBottomChromeAnimating: () -> Boolean = { false },
     /** True when the screen slides with the keyboard on a layer (see safeDrawingPaddingWithImeSlide). */
     isImeSliding: Boolean = false,
+    /** The keyboard insets the screen slides with (see SlidingIme). */
+    imeInsets: WindowInsets = WindowInsets.ime,
 ) {
     val currentOnHomeDoubleTap by rememberUpdatedState(onHomeDoubleTap)
     val isOverlayPresentation = layout.isOverlay
@@ -149,7 +151,6 @@ internal fun SearchContentArea(
     val alignResultsToBottom = layout.resultsAnchoredToBottom
     val hideOtherResults = hidesRegularResults(state, toolResults)
     val hasQuery = state.query.isNotBlank()
-    val imeInsets = WindowInsets.ime
     val imeDensity = LocalDensity.current
     val isImeVisible by remember(imeInsets, imeDensity) {
         derivedStateOf { imeInsets.getBottom(imeDensity) > 0 }
@@ -316,7 +317,7 @@ internal fun SearchContentArea(
         ) {
             // Card heights follow the area's settled height, so the keyboard sliding in or out (or
             // the bottom chrome resizing with it) does not recompose the results on every frame.
-            val settledMaxHeight = rememberImeSettledHeight(maxHeight, holdWhile = isBottomChromeAnimating)
+            val settledMaxHeight = rememberImeSettledHeight(maxHeight, imeInsets, holdWhile = isBottomChromeAnimating)
             val bottomOverlayInset = LocalInsetCardBackdrop.current?.contentBottomInset() ?: 0.dp
             val topOverlayInset = LocalInsetCardBackdrop.current?.contentTopInset() ?: 0.dp
             val footerBottomPadding = 28.dp + bottomOverlayInset
@@ -454,7 +455,7 @@ internal fun SearchContentArea(
                 Column(
                     modifier =
                         Modifier
-                            .extendAboveImeSlide(isImeSliding)
+                            .extendAboveImeSlide(isImeSliding, imeInsets)
                             .edgeBleed(edgeBleed).fillMaxWidth()
                             .then(heightModifier)
                             .clip(LocalInsetCardBackdrop.current.resultsClipShape(resultsViewportShape(), edgeBleed))
