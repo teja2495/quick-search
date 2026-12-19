@@ -68,7 +68,7 @@ fun AppIconOverrideDrawer(
     val iconOverride = remember(context, packageName) {
         UserAppPreferences(context).getAppIconOverride(packageName)
     }
-    val hasAppliedIconPackIcon by produceState(
+    val isChangedByIconPack by produceState(
         initialValue = false,
         appliedIconPackPackage,
         packageName,
@@ -78,11 +78,11 @@ fun AppIconOverrideDrawer(
             withContext(Dispatchers.IO) {
                 appliedIconPackPackage != null &&
                     iconOverride?.useSystemDefault != true &&
-                    IconPackManager.hasExplicitIcon(context, appliedIconPackPackage, packageName)
+                    IconPackManager.changesAppIcon(context, appliedIconPackPackage, packageName)
             }
     }
     val canResetToDefault = iconOverride?.useSystemDefault != true &&
-        (iconOverride != null || hasAppliedIconPackIcon)
+        (iconOverride != null || isChangedByIconPack)
     val iconPacks by produceState(emptyList(), context) {
         value = withContext(Dispatchers.IO) { IconPackManager.findInstalledIconPacks(context) }
     }

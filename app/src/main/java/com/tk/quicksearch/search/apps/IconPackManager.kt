@@ -191,6 +191,28 @@ object IconPackManager {
         return loadDrawable(resources, iconPackPackage, drawableName) != null
     }
 
+    /** Returns true when the pack changes the app's icon, through its own icon or the pack's mask. */
+    fun changesAppIcon(
+        context: Context,
+        iconPackPackage: String,
+        targetPackage: String,
+    ): Boolean {
+        val resources = getIconPackResources(context, iconPackPackage) ?: return false
+        val renderData = loadAppFilterRenderData(iconPackPackage, resources)
+        if (!renderData.packageMapping[targetPackage].isNullOrBlank()) {
+            return hasExplicitIcon(context, iconPackPackage, targetPackage)
+        }
+        if (!UserAppPreferences(context).isIconPackUnsupportedIconMaskEnabled()) return false
+
+        // Same background choice as buildMaskedFallbackIcon.
+        val backDrawable =
+            renderData.backDrawables.takeIf { it.isNotEmpty() }?.let { backgrounds ->
+                backgrounds[Math.floorMod(targetPackage.hashCode(), backgrounds.size)]
+            }
+        return listOfNotNull(backDrawable, renderData.maskDrawable, renderData.overlayDrawable)
+            .any { loadDrawable(resources, iconPackPackage, it) != null }
+    }
+
     /** Loads one explicitly selected drawable from an icon pack, at most [maxSize] pixels per side. */
     fun loadDrawableBitmap(
         context: Context,
