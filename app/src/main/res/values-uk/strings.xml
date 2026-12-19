@@ -1274,7 +1274,7 @@
     <string name="widget_media_controls_grant_access">Торкніться, щоб дозволити доступ до сповіщень</string>
     <string name="widget_media_controls_permission_hint">Цьому віджету потрібен доступ до сповіщень, щоб показувати та контролювати те, що відтворюється. Торкніться, щоб дозволити.</string>
     <string name="widget_note_widget_title">Віджет нотаток</string>
-    <string name="widget_note_picker_title">Виберіть нотатку</string>
+    <string name="widget_note_picker_title">Виберіть нотатки</string>
     <string name="widget_note_deleted">Нотатку не знайдено. Торкніться, щоб вибрати іншу.</string>
     <string name="widget_countdown_widget_title">Віджет зворотного відліку</string>
     <string name="widget_at_a_glance_widget_title">Віджет «Короткий огляд»</string>

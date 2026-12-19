@@ -1290,7 +1290,7 @@
     <string name="widget_media_controls_grant_access">Нажмите, чтобы разрешить доступ к уведомлениям</string>
     <string name="widget_media_controls_permission_hint">Этому виджету нужен доступ к уведомлениям, чтобы показывать воспроизводимое и управлять им. Нажмите, чтобы разрешить.</string>
     <string name="widget_note_widget_title">Виджет заметки</string>
-    <string name="widget_note_picker_title">Выберите заметку</string>
+    <string name="widget_note_picker_title">Выберите заметки</string>
     <string name="widget_note_deleted">Заметка не найдена. Нажмите, чтобы выбрать другую.</string>
     <string name="widget_countdown_widget_title">Виджет обратного отсчёта</string>
     <string name="widget_at_a_glance_widget_title">Виджет «Кратко»</string>

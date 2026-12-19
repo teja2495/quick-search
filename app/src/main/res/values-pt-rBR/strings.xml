@@ -1261,7 +1261,7 @@
     <string name="widget_media_controls_grant_access">Toque para permitir o acesso às notificações</string>
     <string name="widget_media_controls_permission_hint">Este widget precisa de acesso às notificações para mostrar e controlar o que está tocando. Toque para permitir.</string>
     <string name="widget_note_widget_title">Widget de nota</string>
-    <string name="widget_note_picker_title">Selecionar nota</string>
+    <string name="widget_note_picker_title">Selecionar notas</string>
     <string name="widget_note_deleted">Nota não encontrada. Toque para escolher outra.</string>
     <string name="widget_countdown_widget_title">Widget de contagem regressiva</string>
     <string name="widget_at_a_glance_widget_title">Widget Visão rápida</string>

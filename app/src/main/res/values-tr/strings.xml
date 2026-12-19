@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">Bildirim erişimine izin vermek için dokunun</string>
     <string name="widget_media_controls_permission_hint">Bu widget, çalan içeriği göstermek ve kontrol etmek için bildirim erişimine ihtiyaç duyar. İzin vermek için dokunun.</string>
     <string name="widget_note_widget_title">Not Widget\'ı</string>
-    <string name="widget_note_picker_title">Not Seç</string>
+    <string name="widget_note_picker_title">Notları Seç</string>
     <string name="widget_note_deleted">Not bulunamadı. Başka birini seçmek için dokun.</string>
     <string name="widget_countdown_widget_title">Geri Sayım Widget\'ı</string>
     <string name="widget_at_a_glance_widget_title">Bir Bakışta Widget\'ı</string>

@@ -1261,7 +1261,7 @@
     <string name="widget_media_controls_grant_access">Appuyez pour autoriser l\'accès aux notifications</string>
     <string name="widget_media_controls_permission_hint">Ce widget a besoin de l\'accès aux notifications pour afficher et contrôler la lecture en cours. Appuyez pour l\'autoriser.</string>
     <string name="widget_note_widget_title">Widget de note</string>
-    <string name="widget_note_picker_title">Choisir une note</string>
+    <string name="widget_note_picker_title">Choisir des notes</string>
     <string name="widget_note_deleted">Note introuvable. Appuyez pour en choisir une autre.</string>
     <string name="widget_countdown_widget_title">Widget de compte à rebours</string>
     <string name="widget_at_a_glance_widget_title">Widget En un coup d\'œil</string>

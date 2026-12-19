@@ -1261,7 +1261,7 @@
     <string name="widget_media_controls_grant_access">Toca para permitir el acceso a las notificaciones</string>
     <string name="widget_media_controls_permission_hint">Este widget necesita acceso a las notificaciones para mostrar y controlar lo que se está reproduciendo. Toca para permitirlo.</string>
     <string name="widget_note_widget_title">Widget de nota</string>
-    <string name="widget_note_picker_title">Seleccionar nota</string>
+    <string name="widget_note_picker_title">Seleccionar notas</string>
     <string name="widget_note_deleted">No se encontró la nota. Toca para elegir otra.</string>
     <string name="widget_countdown_widget_title">Widget de cuenta regresiva</string>
     <string name="widget_at_a_glance_widget_title">Widget De un vistazo</string>

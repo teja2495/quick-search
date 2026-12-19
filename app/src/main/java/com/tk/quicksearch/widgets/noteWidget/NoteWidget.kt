@@ -22,12 +22,16 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.lazy.LazyColumn
+import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.currentState
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.state.PreferencesGlanceStateDefinition
@@ -40,6 +44,7 @@ import com.tk.quicksearch.search.data.notes.NotesRoomStore
 import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetDimens
 import com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity
 import com.tk.quicksearch.widgets.utils.WidgetBitmapUtils
 import com.tk.quicksearch.widgets.utils.WidgetLayoutUtils
@@ -72,13 +77,14 @@ class NoteWidget : GlanceAppWidget() {
     @Composable
     private fun WidgetBody(appWidgetId: Int) {
         // Reading the state keeps this composition subscribed to refreshNoteWidgets' revision
-        // bump, so the note below is re-read whenever notes change.
+        // bump, so the notes below are re-read whenever notes change.
         val prefs = currentState<Preferences>()
         val context = LocalContext.current
         val storedConfig = prefs.toWidgetPreferences(context).enforceVariantConstraints(WidgetVariant.NOTE)
         // Until a note is saved, show the look the configure screen starts from.
-        val config = if (storedConfig.noteId == null) storedConfig.withNoteWidgetDefaults() else storedConfig
-        val note = config.noteId?.let { NotesRoomStore(context).getById(it) }
+        val config = if (storedConfig.noteIds.isEmpty()) storedConfig.withNoteWidgetDefaults() else storedConfig
+        val notes = NotesRoomStore(context).getByIds(config.noteIds)
+        val note = notes.singleOrNull()
 
         val size = LocalSize.current
         val widthDp = WidgetLayoutUtils.resolveOr(size.width, DEFAULT_WIDTH_DP.dp)
@@ -115,6 +121,18 @@ class NoteWidget : GlanceAppWidget() {
                     )
             }
 
+        if (notes.size > 1) {
+            NoteList(
+                context = context,
+                notes = notes,
+                backgroundModifier = backgroundModifier,
+                textScale = NoteWidgetDimens.textScale(config),
+                dayColors = dayColors,
+                nightColors = nightColors,
+            )
+            return
+        }
+
         Column(
             modifier =
                 GlanceModifier
@@ -129,11 +147,100 @@ class NoteWidget : GlanceAppWidget() {
             NoteContent(
                 context = context,
                 note = note,
-                hasSelectedNote = config.noteId != null,
+                hasSelectedNote = config.noteIds.isNotEmpty(),
                 heightDp = heightDp.value,
                 fontScale = resources.configuration.fontScale,
+                textScale = NoteWidgetDimens.textScale(config),
                 dayColors = dayColors,
                 nightColors = nightColors,
+            )
+        }
+    }
+
+    /** Several notes as scrolling rows, each opening its own note. */
+    @Composable
+    private fun NoteList(
+        context: Context,
+        notes: List<NoteInfo>,
+        backgroundModifier: GlanceModifier,
+        textScale: Float,
+        dayColors: NoteWidgetColors,
+        nightColors: NoteWidgetColors,
+    ) {
+        val dividerColor =
+            DayNightColorProvider(
+                day = dayColors.title.copy(alpha = AtAGlanceWidgetDimens.DIVIDER_ALPHA),
+                night = nightColors.title.copy(alpha = AtAGlanceWidgetDimens.DIVIDER_ALPHA),
+            )
+        val lastId = notes.last().noteId
+        Column(modifier = GlanceModifier.fillMaxSize().then(backgroundModifier)) {
+            LazyColumn(
+                modifier =
+                    GlanceModifier
+                        .fillMaxSize()
+                        .padding(
+                            horizontal = NoteWidgetDimens.LIST_HORIZONTAL_PADDING,
+                            vertical = NoteWidgetDimens.LIST_VERTICAL_PADDING,
+                        ),
+            ) {
+                items(notes, itemId = { it.noteId }) { note ->
+                    Column(modifier = GlanceModifier.fillMaxWidth()) {
+                        NoteListRow(context, note, textScale, dayColors, nightColors)
+                        if (note.noteId != lastId) {
+                            Box(
+                                modifier =
+                                    GlanceModifier
+                                        .fillMaxWidth()
+                                        .height(AtAGlanceWidgetDimens.DIVIDER_HEIGHT)
+                                        .background(dividerColor),
+                            ) {}
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun NoteListRow(
+        context: Context,
+        note: NoteInfo,
+        textScale: Float,
+        dayColors: NoteWidgetColors,
+        nightColors: NoteWidgetColors,
+    ) {
+        val preview = NoteWidgetDimens.rowPreview(note.markdownContent)
+        Column(
+            modifier =
+                GlanceModifier
+                    .fillMaxWidth()
+                    .padding(vertical = AtAGlanceWidgetDimens.ROW_VERTICAL_PADDING)
+                    .clickable(onClick = openNoteAction(context, note)),
+        ) {
+            Text(
+                text = note.title.ifBlank { context.getString(R.string.notes_untitled) },
+                style =
+                    TextStyle(
+                        color = DayNightColorProvider(day = dayColors.title, night = nightColors.title),
+                        fontSize = AtAGlanceWidgetDimens.TITLE_FONT_SIZE * textScale,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                maxLines = 1,
+            )
+            Spacer(modifier = GlanceModifier.height(AtAGlanceWidgetDimens.TEXT_SPACING))
+            Text(
+                text = preview.ifEmpty { context.getString(R.string.notes_empty_note_subtext) },
+                style =
+                    TextStyle(
+                        color =
+                            if (preview.isEmpty()) {
+                                DayNightColorProvider(day = dayColors.placeholder, night = nightColors.placeholder)
+                            } else {
+                                DayNightColorProvider(day = dayColors.body, night = nightColors.body)
+                            },
+                        fontSize = AtAGlanceWidgetDimens.SUBTITLE_FONT_SIZE * textScale,
+                    ),
+                maxLines = 1,
             )
         }
     }
@@ -145,13 +252,14 @@ class NoteWidget : GlanceAppWidget() {
         hasSelectedNote: Boolean,
         heightDp: Float,
         fontScale: Float,
+        textScale: Float,
         dayColors: NoteWidgetColors,
         nightColors: NoteWidgetColors,
     ) {
         val placeholderStyle =
             TextStyle(
                 color = DayNightColorProvider(day = dayColors.placeholder, night = nightColors.placeholder),
-                fontSize = NoteWidgetDimens.BODY_FONT_SIZE,
+                fontSize = NoteWidgetDimens.BODY_FONT_SIZE * textScale,
             )
         if (note == null) {
             Text(
@@ -171,14 +279,14 @@ class NoteWidget : GlanceAppWidget() {
                 style =
                     TextStyle(
                         color = DayNightColorProvider(day = dayColors.title, night = nightColors.title),
-                        fontSize = NoteWidgetDimens.TITLE_FONT_SIZE,
+                        fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * textScale,
                         fontWeight = FontWeight.Medium,
                     ),
                 maxLines = 1,
             )
             Spacer(modifier = GlanceModifier.height(NoteWidgetDimens.TITLE_BODY_SPACING))
         }
-        val maxLines = NoteWidgetDimens.bodyMaxLines(heightDp, hasTitle = title != null, fontScale = fontScale)
+        val maxLines = NoteWidgetDimens.bodyMaxLines(heightDp, hasTitle = title != null, fontScale = fontScale * textScale)
         val body = NoteWidgetDimens.bodyText(note.markdownContent, maxLines)
         if (body.isBlank()) {
             Text(text = context.getString(R.string.notes_empty_note_subtext), style = placeholderStyle, maxLines = 1)
@@ -188,33 +296,39 @@ class NoteWidget : GlanceAppWidget() {
                 style =
                     TextStyle(
                         color = DayNightColorProvider(day = dayColors.body, night = nightColors.body),
-                        fontSize = NoteWidgetDimens.BODY_FONT_SIZE,
+                        fontSize = NoteWidgetDimens.BODY_FONT_SIZE * textScale,
                     ),
                 maxLines = maxLines,
             )
         }
     }
 
-    /** Opens the note, or the note picker when no note is set or it was deleted. */
+    private fun openNoteAction(
+        context: Context,
+        note: NoteInfo,
+    ): Action =
+        // Straight to MainActivity, not through WidgetActionActivity: that trampoline shares
+        // MainActivity's task, so when Quick Search was still in the background its old task
+        // came forward on the search screen instead of the note. CLEAR_TASK starts the editor
+        // fresh rather than showing the old task's screen and then sliding to the note.
+        actionStartActivity(
+            OverlayModeController.createMainActivityIntent(
+                context = context,
+                openSettings = true,
+                settingsDetailType = SettingsDetailType.NOTE_EDITOR,
+                noteId = note.noteId,
+                returnToOverlay = false,
+            ).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK),
+        )
+
+    /** Opens the note, or the note picker when no note is set or all were deleted. */
     private fun clickAction(
         context: Context,
         note: NoteInfo?,
         appWidgetId: Int,
     ): Action =
         if (note != null) {
-            // Straight to MainActivity, not through WidgetActionActivity: that trampoline shares
-            // MainActivity's task, so when Quick Search was still in the background its old task
-            // came forward on the search screen instead of the note. CLEAR_TASK starts the editor
-            // fresh rather than showing the old task's screen and then sliding to the note.
-            actionStartActivity(
-                OverlayModeController.createMainActivityIntent(
-                    context = context,
-                    openSettings = true,
-                    settingsDetailType = SettingsDetailType.NOTE_EDITOR,
-                    noteId = note.noteId,
-                    returnToOverlay = false,
-                ).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK),
-            )
+            openNoteAction(context, note)
         } else {
             actionStartActivity(
                 Intent(context, SearchWidgetConfigureActivity::class.java).apply {

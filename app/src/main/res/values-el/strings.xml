@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">Πατήστε για να επιτρέψετε την πρόσβαση στις ειδοποιήσεις</string>
     <string name="widget_media_controls_permission_hint">Αυτό το widget χρειάζεται πρόσβαση στις ειδοποιήσεις για να εμφανίζει και να ελέγχει ό,τι αναπαράγεται. Πατήστε για να επιτρέψετε.</string>
     <string name="widget_note_widget_title">Γραφικό στοιχείο σημείωσης</string>
-    <string name="widget_note_picker_title">Επιλογή σημείωσης</string>
+    <string name="widget_note_picker_title">Επιλογή σημειώσεων</string>
     <string name="widget_note_deleted">Η σημείωση δεν βρέθηκε. Πατήστε για να επιλέξετε άλλη.</string>
     <string name="widget_countdown_widget_title">Γραφικό στοιχείο αντίστροφης μέτρησης</string>
     <string name="widget_at_a_glance_widget_title">Γραφικό στοιχείο Με μια ματιά</string>

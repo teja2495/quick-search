@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">Tippen, um Benachrichtigungszugriff zu erlauben</string>
     <string name="widget_media_controls_permission_hint">Dieses Widget benötigt Benachrichtigungszugriff, um die aktuelle Wiedergabe anzuzeigen und zu steuern. Tippen, um zu erlauben.</string>
     <string name="widget_note_widget_title">Notiz-Widget</string>
-    <string name="widget_note_picker_title">Notiz auswählen</string>
+    <string name="widget_note_picker_title">Notizen auswählen</string>
     <string name="widget_note_deleted">Notiz nicht gefunden. Tippen, um eine andere auszuwählen.</string>
     <string name="widget_countdown_widget_title">Countdown-Widget</string>
     <string name="widget_at_a_glance_widget_title">Auf-einen-Blick-Widget</string>

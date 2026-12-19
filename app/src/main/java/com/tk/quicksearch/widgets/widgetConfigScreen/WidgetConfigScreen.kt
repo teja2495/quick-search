@@ -23,7 +23,7 @@ import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonsSection
 import com.tk.quicksearch.widgets.utils.WidgetButtonSlotConfig
 import com.tk.quicksearch.widgets.utils.WidgetRanges
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetBackgroundSection
-import com.tk.quicksearch.widgets.noteWidget.NoteWidgetSelectedNoteSection
+import com.tk.quicksearch.widgets.noteWidget.NoteWidgetSelectedNotesSection
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetTextColorSection
 import com.tk.quicksearch.widgets.utils.WidgetConfigConstants
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
@@ -103,7 +103,7 @@ fun WidgetConfigScreen(
 
             // The media controls widget only offers a background, corner radius and transparency.
             val isMediaControls = widgetVariant == WidgetVariant.MEDIA_CONTROLS
-            // The note widget offers the note, background, text color, corner radius and transparency.
+            // The note widget offers the note, background, text color, corner radius, transparency and text size.
             val isNote = widgetVariant == WidgetVariant.NOTE
             // At a Glance offers the note widget's settings without the note.
             val isAtAGlance = widgetVariant == WidgetVariant.AT_A_GLANCE
@@ -160,7 +160,7 @@ fun WidgetConfigScreen(
 
                 if (isNote || isAtAGlance) {
                     if (isNote) {
-                        NoteWidgetSelectedNoteSection(noteId = constrainedState.noteId, onChangeNote = onChangeNote)
+                        NoteWidgetSelectedNotesSection(noteIds = constrainedState.noteIds, onChangeNotes = onChangeNote)
                     } else {
                         AtAGlanceWidgetItemsSection(
                             state = constrainedState,
@@ -209,7 +209,7 @@ fun WidgetConfigScreen(
                     showBorderControls = !isMediaControls && !isNote && !isAtAGlance,
                     onStateChange = onConstrainedStateChange,
                 )
-                if (isAtAGlance) {
+                if (isNote || isAtAGlance) {
                     WidgetTextSizeSection(state = constrainedState, onStateChange = onConstrainedStateChange)
                 }
                 if (widgetVariant == WidgetVariant.CUSTOM_BUTTONS_ONLY) {

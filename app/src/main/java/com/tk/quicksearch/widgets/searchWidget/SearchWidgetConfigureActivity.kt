@@ -249,19 +249,20 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
 
         LaunchedEffect(appWidgetId, deviceThemeEnabled, useDarkThemeForDeviceTheme) {
             // The note and At a Glance widgets ignore the app theme, so reloading on a theme change would only
-            // discard the note the user just picked.
+            // discard the notes the user just picked.
             if ((widgetVariant == WidgetVariant.NOTE || widgetVariant == WidgetVariant.AT_A_GLANCE) && isLoaded) {
                 return@LaunchedEffect
             }
             val loaded = loadWidgetPreferences(appWidgetId)
             config = loaded.preferences
             if (widgetVariant == WidgetVariant.NOTE) {
-                val noteId = config.noteId
-                if (noteId == null) config = config.withNoteWidgetDefaults()
-                // A new widget, or one whose note was deleted, starts at the note picker.
+                val noteIds = config.noteIds
+                if (noteIds.isEmpty()) config = config.withNoteWidgetDefaults()
+                // A new widget, or one whose notes were all deleted, starts at the note picker.
                 showNotePicker =
-                    noteId == null ||
-                    withContext(Dispatchers.IO) { NotesRoomStore(this@SearchWidgetConfigureActivity).getById(noteId) } == null
+                    withContext(Dispatchers.IO) {
+                        NotesRoomStore(this@SearchWidgetConfigureActivity).getByIds(noteIds).isEmpty()
+                    }
             } else if (!loaded.hasStoredConfig && widgetVariant == WidgetVariant.AT_A_GLANCE) {
                 val glanceItems =
                     withContext(Dispatchers.IO) {
@@ -294,12 +295,12 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
 
         if (showNotePicker) {
             // Closing the picker before any note is chosen leaves nothing to configure.
-            val closePicker = { if (config.noteId == null) onConfigurationComplete() else showNotePicker = false }
+            val closePicker = { if (config.noteIds.isEmpty()) onConfigurationComplete() else showNotePicker = false }
             BackHandler(onBack = closePicker)
             NoteWidgetPickerScreen(
-                selectedNoteId = config.noteId,
-                onSelect = { note ->
-                    config = config.copy(noteId = note.noteId)
+                selectedNoteIds = config.noteIds,
+                onDone = { noteIds ->
+                    config = config.copy(noteIds = noteIds)
                     showNotePicker = false
                 },
                 onClose = closePicker,
@@ -320,7 +321,7 @@ class SearchWidgetConfigureActivity : ComponentActivity() {
                         widgetVariant != WidgetVariant.CUSTOM_BUTTONS_ONLY ||
                             config.hasCustomButtons
                     ) &&
-                    (widgetVariant != WidgetVariant.NOTE || config.noteId != null) &&
+                    (widgetVariant != WidgetVariant.NOTE || config.noteIds.isNotEmpty()) &&
                     hasMediaAccess,
             showNotificationAccessBanner = !hasMediaAccess,
             saveLabelResId =

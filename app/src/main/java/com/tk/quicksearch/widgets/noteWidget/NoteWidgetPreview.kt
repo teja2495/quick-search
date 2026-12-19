@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -27,9 +28,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.models.NoteInfo
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetDimens
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
 
 private val PreviewWallpaperPadding = 16.dp
+
+/** More rows than fit in the preview card, so it looks cut off like the scrolling widget. */
+private const val PREVIEW_MAX_ROWS = 5
 
 /** Settings-screen preview of [NoteWidget], drawn over the wallpaper like the other widget previews. */
 @Composable
@@ -37,8 +43,11 @@ fun NoteWidgetPreview(
     state: WidgetPreferences,
     wallpaperBitmap: ImageBitmap?,
 ) {
-    val note = rememberWidgetNote(state.noteId)
+    val notes = rememberWidgetNotes(state.noteIds)
+    val note = notes?.singleOrNull()
+    val listsNotes = notes != null && notes.size > 1
     val colors = NoteWidgetColors.forWidget(state, isSystemDark = isSystemInDarkTheme(), LocalContext.current)
+    val textScale = NoteWidgetDimens.textScale(state)
     val fontScale = LocalDensity.current.fontScale
 
     Box(
@@ -64,12 +73,23 @@ fun NoteWidgetPreview(
                 Modifier
                     .fillMaxWidth()
                     .height(NoteWidgetDimens.PREVIEW_HEIGHT)
-                    .background(colors.background, RoundedCornerShape(state.borderRadiusDp.dp))
-                    .padding(NoteWidgetDimens.CONTENT_PADDING),
+                    .clip(RoundedCornerShape(state.borderRadiusDp.dp))
+                    .background(colors.background)
+                    .then(
+                        if (listsNotes) {
+                            Modifier.padding(
+                                horizontal = NoteWidgetDimens.LIST_HORIZONTAL_PADDING,
+                                vertical = NoteWidgetDimens.LIST_VERTICAL_PADDING,
+                            )
+                        } else {
+                            Modifier.padding(NoteWidgetDimens.CONTENT_PADDING)
+                        },
+                    ),
         ) {
-            val placeholderStyle = TextStyle(color = colors.placeholder, fontSize = NoteWidgetDimens.BODY_FONT_SIZE)
+            val placeholderStyle = TextStyle(color = colors.placeholder, fontSize = NoteWidgetDimens.BODY_FONT_SIZE * textScale)
             when {
-                state.noteId == null ->
+                notes != null && listsNotes -> NoteRowsPreview(notes, colors, textScale)
+                state.noteIds.isEmpty() ->
                     Text(text = stringResource(R.string.widget_note_picker_title), style = placeholderStyle)
                 // Still loading.
                 note == null -> Unit
@@ -81,7 +101,7 @@ fun NoteWidgetPreview(
                             style =
                                 TextStyle(
                                     color = colors.title,
-                                    fontSize = NoteWidgetDimens.TITLE_FONT_SIZE,
+                                    fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * textScale,
                                     fontWeight = FontWeight.Medium,
                                 ),
                             maxLines = 1,
@@ -93,7 +113,7 @@ fun NoteWidgetPreview(
                         NoteWidgetDimens.bodyMaxLines(
                             heightDp = NoteWidgetDimens.PREVIEW_HEIGHT.value,
                             hasTitle = title != null,
-                            fontScale = fontScale,
+                            fontScale = fontScale * textScale,
                         )
                     val body = NoteWidgetDimens.bodyText(note.markdownContent, maxLines)
                     if (body.isBlank()) {
@@ -105,12 +125,60 @@ fun NoteWidgetPreview(
                     } else {
                         Text(
                             text = body,
-                            style = TextStyle(color = colors.body, fontSize = NoteWidgetDimens.BODY_FONT_SIZE),
+                            style = TextStyle(color = colors.body, fontSize = NoteWidgetDimens.BODY_FONT_SIZE * textScale),
                             maxLines = maxLines,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NoteRowsPreview(
+    notes: List<NoteInfo>,
+    colors: NoteWidgetColors,
+    textScale: Float,
+) {
+    // Unbounded so the last visible row is cut off at the card's edge instead of squashed.
+    Column(modifier = Modifier.fillMaxWidth().wrapContentHeight(align = Alignment.Top, unbounded = true)) {
+        val rows = notes.take(PREVIEW_MAX_ROWS)
+        rows.forEachIndexed { index, note ->
+            val preview = NoteWidgetDimens.rowPreview(note.markdownContent)
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = AtAGlanceWidgetDimens.ROW_VERTICAL_PADDING)) {
+                Text(
+                    text = note.title.ifBlank { stringResource(R.string.notes_untitled) },
+                    style =
+                        TextStyle(
+                            color = colors.title,
+                            fontSize = AtAGlanceWidgetDimens.TITLE_FONT_SIZE * textScale,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(AtAGlanceWidgetDimens.TEXT_SPACING))
+                Text(
+                    text = preview.ifEmpty { stringResource(R.string.notes_empty_note_subtext) },
+                    style =
+                        TextStyle(
+                            color = if (preview.isEmpty()) colors.placeholder else colors.body,
+                            fontSize = AtAGlanceWidgetDimens.SUBTITLE_FONT_SIZE * textScale,
+                        ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (index < rows.lastIndex) {
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(AtAGlanceWidgetDimens.DIVIDER_HEIGHT)
+                            .background(colors.title.copy(alpha = AtAGlanceWidgetDimens.DIVIDER_ALPHA)),
+                )
             }
         }
     }

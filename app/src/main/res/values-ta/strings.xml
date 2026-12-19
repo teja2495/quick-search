@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">அறிவிப்பு அணுகலை அனுமதிக்க தட்டவும்</string>
     <string name="widget_media_controls_permission_hint">தற்போது என்ன இயங்குகிறது என்பதைக் காட்டவும் கட்டுப்படுத்தவும் இந்த விட்ஜெட்டுக்கு அறிவிப்பு அணுகல் தேவை. அனுமதிக்க தட்டவும்.</string>
     <string name="widget_note_widget_title">குறிப்பு விட்ஜெட்</string>
-    <string name="widget_note_picker_title">குறிப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="widget_note_picker_title">குறிப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="widget_note_deleted">குறிப்பு கிடைக்கவில்லை. இன்னொன்றைத் தேர்வுசெய்ய தட்டவும்.</string>
     <string name="widget_countdown_widget_title">கவுண்டவுன் விட்ஜெட்</string>
     <string name="widget_at_a_glance_widget_title">ஒரே பார்வையில் விட்ஜெட்</string>

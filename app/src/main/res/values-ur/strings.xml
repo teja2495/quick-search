@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">اطلاع تک رسائی کی اجازت دینے کے لیے ٹیپ کریں</string>
     <string name="widget_media_controls_permission_hint">کیا چل رہا ہے دکھانے اور کنٹرول کرنے کے لیے اس ویجیٹ کو اطلاع تک رسائی کی ضرورت ہے۔ اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="widget_note_widget_title">نوٹ ویجیٹ</string>
-    <string name="widget_note_picker_title">نوٹ کو منتخب کریں</string>
+    <string name="widget_note_picker_title">نوٹس منتخب کریں</string>
     <string name="widget_note_deleted">نوٹ نہیں ملا۔ دوسرا منتخب کرنے کے لیے ٹیپ کریں۔</string>
     <string name="widget_countdown_widget_title">الٹی گنتی ویجیٹ</string>
     <string name="widget_at_a_glance_widget_title">”ایک نظر میں“ ویجیٹ</string>

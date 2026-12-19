@@ -1261,7 +1261,7 @@
     <string name="widget_media_controls_grant_access">Tocca per consentire l\'accesso alle notifiche</string>
     <string name="widget_media_controls_permission_hint">Questo widget richiede l\'accesso alle notifiche per mostrare e controllare ciò che è in riproduzione. Tocca per consentire.</string>
     <string name="widget_note_widget_title">Widget nota</string>
-    <string name="widget_note_picker_title">Seleziona nota</string>
+    <string name="widget_note_picker_title">Seleziona note</string>
     <string name="widget_note_deleted">Nota non trovata. Tocca per sceglierne un\'altra.</string>
     <string name="widget_countdown_widget_title">Widget conto alla rovescia</string>
     <string name="widget_at_a_glance_widget_title">Widget In breve</string>

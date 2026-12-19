@@ -1300,7 +1300,7 @@
     <string name="widget_media_controls_grant_access">Tap to allow notification access</string>
     <string name="widget_media_controls_permission_hint">This widget needs notification access to show and control what\'s playing. Tap to allow.</string>
     <string name="widget_note_widget_title">Note Widget</string>
-    <string name="widget_note_picker_title">Select Note</string>
+    <string name="widget_note_picker_title">Select Notes</string>
     <string name="widget_note_deleted">Note not found. Tap to choose another.</string>
     <string name="widget_countdown_widget_title">Countdown Widget</string>
     <string name="widget_at_a_glance_widget_title">At a Glance Widget</string>

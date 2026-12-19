@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">నోటిఫికేషన్ యాక్సెస్‌ను అనుమతించడానికి నొక్కండి</string>
     <string name="widget_media_controls_permission_hint">ప్లే అవుతున్నదాన్ని చూపించడానికి మరియు నియంత్రించడానికి ఈ విడ్జెట్‌కు నోటిఫికేషన్ యాక్సెస్ అవసరం. అనుమతించడానికి నొక్కండి.</string>
     <string name="widget_note_widget_title">నోట్ విడ్జెట్</string>
-    <string name="widget_note_picker_title">నోట్‌ను ఎంచుకోండి</string>
+    <string name="widget_note_picker_title">నోట్‌లను ఎంచుకోండి</string>
     <string name="widget_note_deleted">నోట్ కనుగొనబడలేదు. మరొకదాన్ని ఎంచుకోవడానికి నొక్కండి.</string>
     <string name="widget_countdown_widget_title">కౌంట్‌డౌన్ విడ్జెట్</string>
     <string name="widget_at_a_glance_widget_title">ఒక్క చూపులో విడ్జెట్</string>

@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">सूचना एक्सेस की अनुमति देने के लिए टैप करें</string>
     <string name="widget_media_controls_permission_hint">चल रहे मीडिया को दिखाने और नियंत्रित करने के लिए इस विजेट को सूचना एक्सेस चाहिए। अनुमति देने के लिए टैप करें।</string>
     <string name="widget_note_widget_title">नोट विजेट</string>
-    <string name="widget_note_picker_title">नोट चुनें</string>
+    <string name="widget_note_picker_title">नोट्स चुनें</string>
     <string name="widget_note_deleted">नोट नहीं मिला। दूसरा चुनने के लिए टैप करें।</string>
     <string name="widget_countdown_widget_title">काउंटडाउन विजेट</string>
     <string name="widget_at_a_glance_widget_title">एक नज़र में विजेट</string>

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.widgets.noteWidget
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,9 +12,12 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,9 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
@@ -50,21 +54,24 @@ import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 private const val PICKER_PREVIEW_LINES = 2
 private const val SELECTED_TINT_ALPHA = 0.14f
 
-/** The note with [noteId], or null while it loads or when there is none. */
+/** The notes with [noteIds] that still exist, in that order, or null while they load. */
 @Composable
-internal fun rememberWidgetNote(noteId: Long?): NoteInfo? {
+internal fun rememberWidgetNotes(noteIds: List<Long>): List<NoteInfo>? {
     val context = LocalContext.current
-    val note by produceState<NoteInfo?>(initialValue = null, noteId) {
-        value = noteId?.let { id -> withContext(Dispatchers.IO) { NotesRoomStore(context).getById(id) } }
+    val notes by produceState<List<NoteInfo>?>(initialValue = null, noteIds) {
+        value = withContext(Dispatchers.IO) { NotesRoomStore(context).getByIds(noteIds) }
     }
-    return note
+    return notes
 }
 
-/** Full-screen list of the user's notes with a search bar, shown when a Note widget is placed. */
+/**
+ * Full-screen checkbox list of the user's notes with a search bar, shown when a Note widget is
+ * placed. [onDone] gets the checked notes in the order they were checked.
+ */
 @Composable
 fun NoteWidgetPickerScreen(
-    selectedNoteId: Long?,
-    onSelect: (NoteInfo) -> Unit,
+    selectedNoteIds: List<Long>,
+    onDone: (List<Long>) -> Unit,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -72,6 +79,13 @@ fun NoteWidgetPickerScreen(
         value = withContext(Dispatchers.IO) { NotesRepository(context).getAllNotes() }
     }
     var query by rememberSaveable { mutableStateOf("") }
+    var checkedIds by rememberSaveable { mutableStateOf(selectedNoteIds) }
+    // Notes deleted since they were picked have no row to uncheck, so they don't count.
+    val existingCheckedIds =
+        remember(notes, checkedIds) {
+            val existingIds = notes.orEmpty().mapTo(HashSet()) { it.noteId }
+            checkedIds.filter { it in existingIds }
+        }
     val locale = Locale.getDefault()
     val filteredNotes =
         remember(notes, query, locale) {
@@ -86,6 +100,9 @@ fun NoteWidgetPickerScreen(
     WidgetConfigScaffold(
         title = stringResource(R.string.widget_note_picker_title),
         onCancel = onClose,
+        onSave = { onDone(existingCheckedIds) },
+        saveEnabled = existingCheckedIds.isNotEmpty(),
+        saveLabel = stringResource(R.string.dialog_done),
     ) { innerPadding ->
         Column(
             modifier =
@@ -125,11 +142,12 @@ fun NoteWidgetPickerScreen(
                         verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
                     ) {
                         itemsIndexed(items = filteredNotes, key = { _, note -> note.noteId }) { index, note ->
-                            val selected = note.noteId == selectedNoteId
+                            val selected = note.noteId in checkedIds
+                            val interactionSource = remember { MutableInteractionSource() }
                             SegmentedTile(
                                 index = index,
                                 count = filteredNotes.size,
-                                onClick = { onSelect(note) },
+                                interactionSource = interactionSource,
                                 containerColor =
                                     if (selected) {
                                         AppColors.Accent
@@ -140,9 +158,20 @@ fun NoteWidgetPickerScreen(
                                     },
                             ) {
                                 NoteRow(
-                                    note = note,
-                                    trailingIcon = MaterialSymbols.Check.takeIf { selected },
-                                    trailingIconDescription = stringResource(R.string.desc_selected),
+                                    title = note.title.ifBlank { stringResource(R.string.notes_untitled) },
+                                    preview = notePreview(note),
+                                    // The whole row is the checkbox.
+                                    modifier =
+                                        Modifier.toggleable(
+                                            value = selected,
+                                            interactionSource = interactionSource,
+                                            indication = ripple(),
+                                            role = Role.Checkbox,
+                                            onValueChange = { checked ->
+                                                checkedIds = if (checked) checkedIds + note.noteId else checkedIds - note.noteId
+                                            },
+                                        ),
+                                    trailing = { Checkbox(checked = selected, onCheckedChange = null) },
                                 )
                             }
                         }
@@ -152,30 +181,46 @@ fun NoteWidgetPickerScreen(
     }
 }
 
-/** The widget's current note in the configure screen; tapping it reopens the picker. */
+/** The widget's current notes in the configure screen; tapping them reopens the picker. */
 @Composable
-fun NoteWidgetSelectedNoteSection(
-    noteId: Long?,
-    onChangeNote: () -> Unit,
+fun NoteWidgetSelectedNotesSection(
+    noteIds: List<Long>,
+    onChangeNotes: () -> Unit,
 ) {
-    val note = rememberWidgetNote(noteId) ?: return
-    SegmentedTile(index = 0, count = 1, onClick = onChangeNote) {
+    val notes = rememberWidgetNotes(noteIds)
+    if (notes.isNullOrEmpty()) return
+    val untitled = stringResource(R.string.notes_untitled)
+    val single = notes.singleOrNull()
+    SegmentedTile(index = 0, count = 1, onClick = onChangeNotes) {
         NoteRow(
-            note = note,
-            trailingIcon = MaterialSymbols.ChevronRight,
-            trailingIconDescription = null,
+            title = if (single != null) single.title.ifBlank { untitled } else stringResource(R.string.section_notes),
+            preview = if (single != null) notePreview(single) else notes.joinToString { it.title.ifBlank { untitled } },
+            trailing = {
+                Icon(
+                    imageVector = MaterialSymbols.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
         )
     }
 }
 
 @Composable
+private fun notePreview(note: NoteInfo): String =
+    NotesTextUtils
+        .firstLinesPreview(note.markdownContent, PICKER_PREVIEW_LINES)
+        .ifBlank { stringResource(R.string.notes_empty_note_subtext) }
+
+@Composable
 private fun NoteRow(
-    note: NoteInfo,
-    trailingIcon: ImageVector?,
-    trailingIconDescription: String?,
+    title: String,
+    preview: String,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
+        modifier = modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
     ) {
@@ -185,34 +230,20 @@ private fun NoteRow(
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
         ) {
             Text(
-                text = note.title.ifBlank { stringResource(R.string.notes_untitled) },
+                text = title,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text =
-                    NotesTextUtils
-                        .firstLinesPreview(note.markdownContent, PICKER_PREVIEW_LINES)
-                        .ifBlank { stringResource(R.string.notes_empty_note_subtext) },
+                text = preview,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = PICKER_PREVIEW_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        trailingIcon?.let {
-            Icon(
-                imageVector = it,
-                contentDescription = trailingIconDescription,
-                tint =
-                    if (it == MaterialSymbols.Check) {
-                        AppColors.Accent
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            )
-        }
+        trailing()
     }
 }

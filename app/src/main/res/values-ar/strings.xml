@@ -1320,7 +1320,7 @@
     <string name="widget_media_controls_grant_access">انقر للسماح بالوصول إلى الإشعارات</string>
     <string name="widget_media_controls_permission_hint">تحتاج هذه الأداة إلى الوصول إلى الإشعارات لعرض ما يتم تشغيله والتحكم فيه. انقر للسماح.</string>
     <string name="widget_note_widget_title">أداة الملاحظة</string>
-    <string name="widget_note_picker_title">اختر ملاحظة</string>
+    <string name="widget_note_picker_title">اختر الملاحظات</string>
     <string name="widget_note_deleted">لم يتم العثور على الملاحظة. انقر لاختيار ملاحظة أخرى.</string>
     <string name="widget_countdown_widget_title">أداة العد التنازلي</string>
     <string name="widget_at_a_glance_widget_title">أداة نظرة سريعة</string>

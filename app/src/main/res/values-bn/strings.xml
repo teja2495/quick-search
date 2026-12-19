@@ -1260,7 +1260,7 @@
     <string name="widget_media_controls_grant_access">বিজ্ঞপ্তি অ্যাক্সেসের অনুমতি দিতে ট্যাপ করুন</string>
     <string name="widget_media_controls_permission_hint">কি বাজছে তা দেখাতে এবং নিয়ন্ত্রণ করতে এই উইজেটের বিজ্ঞপ্তি অ্যাক্সেসের প্রয়োজন। অনুমতি দিতে ট্যাপ করুন।</string>
     <string name="widget_note_widget_title">নোট উইজেট</string>
-    <string name="widget_note_picker_title">নোট নির্বাচন করুন</string>
+    <string name="widget_note_picker_title">নোটগুলি নির্বাচন করুন</string>
     <string name="widget_note_deleted">নোট পাওয়া যায়নি। অন্যটি বেছে নিতে ট্যাপ করুন।</string>
     <string name="widget_countdown_widget_title">কাউন্টডাউন উইজেট</string>
     <string name="widget_at_a_glance_widget_title">এক নজরে উইজেট</string>

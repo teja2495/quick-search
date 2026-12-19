@@ -180,7 +180,9 @@ private object WidgetKeys {
     val CUSTOM_BUTTON_3 = stringPreferencesKey("quick_search_widget_custom_button_3")
     val CUSTOM_BUTTON_4 = stringPreferencesKey("quick_search_widget_custom_button_4")
     val CUSTOM_BUTTON_5 = stringPreferencesKey("quick_search_widget_custom_button_5")
-    val NOTE_ID = longPreferencesKey("quick_search_widget_note_id")
+    /** The single note of widgets saved before several could be picked; read once, then replaced by [NOTE_IDS]. */
+    val LEGACY_NOTE_ID = longPreferencesKey("quick_search_widget_note_id")
+    val NOTE_IDS = stringPreferencesKey("quick_search_widget_note_ids")
     val GLANCE_ITEMS = stringPreferencesKey("quick_search_widget_glance_items")
     val GLANCE_APP_NOTIFICATION_FILTERS = stringPreferencesKey("quick_search_widget_glance_app_notification_filters")
     val SHOW_EMPTY_DATE = booleanPreferencesKey("quick_search_widget_show_empty_date")
@@ -214,8 +216,8 @@ data class WidgetPreferences(
     /** Keeps this widget's surface in sync with the selected Home appearance. */
     val useHomeScreenAppearance: Boolean = false,
     val customButtons: List<CustomWidgetButtonAction?> = WidgetDefaults.CUSTOM_BUTTONS,
-    /** The note shown by the Note widget; null until one is picked. */
-    val noteId: Long? = null,
+    /** The notes shown by the Note widget, in the order they were picked; empty until one is. */
+    val noteIds: List<Long> = emptyList(),
     /** The At a Glance widget's own item toggles by key; items not in it follow the app's. */
     val glanceItems: Map<String, Boolean> = emptyMap(),
     /** The At a Glance widget's own App notifications apps and keywords; null to follow the app's. */
@@ -368,12 +370,19 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
                 ?: WidgetDefaults.USE_DEVICE_THEME_BACKGROUND,
         useHomeScreenAppearance = this[WidgetKeys.USE_HOME_SCREEN_APPEARANCE] ?: false,
         customButtons = customButtons,
-        noteId = this[WidgetKeys.NOTE_ID],
+        noteIds = storedNoteIds(),
         glanceItems = decodeGlanceItems(this[WidgetKeys.GLANCE_ITEMS]),
         glanceAppNotificationFilters = this[WidgetKeys.GLANCE_APP_NOTIFICATION_FILTERS]?.let(AppNotificationFiltersCodec::decode),
         showEmptyDate = this[WidgetKeys.SHOW_EMPTY_DATE] ?: WidgetDefaults.SHOW_EMPTY_DATE,
     ).coerceToValidRanges()
 }
+
+internal fun Preferences.storedNoteIds(): List<Long> =
+    this[WidgetKeys.NOTE_IDS]?.let(::decodeNoteIds) ?: listOfNotNull(this[WidgetKeys.LEGACY_NOTE_ID])
+
+internal fun encodeNoteIds(noteIds: List<Long>): String = noteIds.joinToString(",")
+
+internal fun decodeNoteIds(value: String): List<Long> = value.split(',').mapNotNull(String::toLongOrNull).distinct()
 
 fun MutablePreferences.applyWidgetPreferences(
     config: WidgetPreferences,
@@ -411,7 +420,12 @@ fun MutablePreferences.applyWidgetPreferences(
         this[WidgetKeys.CUSTOM_BUTTONS] = array.toString()
     }
     LEGACY_CUSTOM_BUTTON_KEYS.forEach { remove(it) }
-    validated.noteId?.let { this[WidgetKeys.NOTE_ID] = it } ?: remove(WidgetKeys.NOTE_ID)
+    if (validated.noteIds.isEmpty()) {
+        remove(WidgetKeys.NOTE_IDS)
+    } else {
+        this[WidgetKeys.NOTE_IDS] = encodeNoteIds(validated.noteIds)
+    }
+    remove(WidgetKeys.LEGACY_NOTE_ID)
     if (validated.glanceItems.isEmpty()) {
         remove(WidgetKeys.GLANCE_ITEMS)
     } else {

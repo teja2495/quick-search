@@ -17,15 +17,27 @@ import kotlin.math.floor
 /** Shared by the placed widget and the configure-screen preview so both render the same card. */
 internal object NoteWidgetDimens {
     val CONTENT_PADDING = 16.dp
+
+    /** Around the rows when several notes are listed; with the rows' own 12dp, 20dp on every side. */
+    val LIST_HORIZONTAL_PADDING = 20.dp
+    val LIST_VERTICAL_PADDING = 8.dp
     val TITLE_BODY_SPACING = 6.dp
     val TITLE_FONT_SIZE = 16.sp
     val BODY_FONT_SIZE = 14.sp
+
+    /** The Note widget's 100% text size, relative to the font sizes it shares with the other widgets. */
+    private const val BASE_TEXT_SCALE = 1.15f
+
+    /** Multiplier for the Note widget's fonts at its text size setting. */
+    fun textScale(config: WidgetPreferences): Float = config.textScale * BASE_TEXT_SCALE
 
     /** Line height of the widget text relative to its font size, rounded up so lines never clip. */
     private const val LINE_HEIGHT_MULTIPLIER = 1.3f
 
     /** Longer bodies are cut before they reach RemoteViews, which caps how much a widget can hold. */
     private const val MAX_BODY_CHARS = 1500
+
+    private const val MAX_ROW_PREVIEW_CHARS = 200
 
     /** Height of the preview card, roughly that of the default 2-row widget on a phone launcher. */
     val PREVIEW_HEIGHT = 170.dp
@@ -54,6 +66,10 @@ internal object NoteWidgetDimens {
         markdownContent: String,
         maxLines: Int,
     ): String = NotesTextUtils.firstLinesPreview(markdownContent, maxLines).take(MAX_BODY_CHARS)
+
+    /** One-line preview under a note's title when the widget lists several. */
+    fun rowPreview(markdownContent: String): String =
+        markdownContent.lineSequence().firstOrNull { it.isNotBlank() }?.trim()?.take(MAX_ROW_PREVIEW_CHARS).orEmpty()
 }
 
 /** Note widget colors; the transparency setting applies to [background]. */
