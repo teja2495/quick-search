@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.zIndex
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.navigation.LocalRootPageSettled
+import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.core.ItemPriorityConfig
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import kotlinx.coroutines.CoroutineScope
@@ -180,6 +181,12 @@ internal fun HomeWidgetStack(
     val windowBounds = remember { mutableMapOf<Int, Rect>() }
     // Widgets laid out with an old fixed gap, written during measure; see the migration below.
     val appliedLegacyGaps = remember { HashSet<Int>() }
+
+    // Told where the content under any widgets on top starts, for the divider above it.
+    val bottomAnchoredList = LocalBottomAnchoredList.current
+    DisposableEffect(bottomAnchoredList) {
+        onDispose { bottomAnchoredList?.contentTop = 0 }
+    }
 
     val displayWidgets = liveWidgets ?: widgets
     val entries =
@@ -721,6 +728,10 @@ internal fun HomeWidgetStack(
             if (id != null && stack.gaps[index] > 0 && placementsByKey[id]?.offsetSteps == null) appliedLegacyGaps += id
         }
         val positions = stack.positions
+        bottomAnchoredList?.contentTop =
+            placeables.indices
+                .filter { widgetIds[it] == null && placeables[it].height > 0 }
+                .minOfOrNull { positions[it] }
         val y = stack.height
         stackHeightPx[0] = y.toFloat()
         val width =

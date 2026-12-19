@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +33,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.ui.res.stringResource
@@ -86,18 +88,36 @@ internal fun Modifier.compactBottomDivider(showWallpaperBackground: Boolean): Mo
     }
 }
 
+/** Records this node as the app grid of the enclosing [BottomAnchoredList], see [reversedListEdgeDividers]. */
+@Composable
+internal fun Modifier.trackAppGridInList(): Modifier {
+    val list = LocalBottomAnchoredList.current ?: return this
+    DisposableEffect(list) {
+        onDispose { list.appGridTop = null }
+    }
+    return onGloballyPositioned { grid ->
+        list.appGridTop =
+            list.coordinates?.takeIf { it.isAttached }?.localPositionOf(grid, Offset.Zero)?.y
+    }
+}
+
 /**
  * Edge dividers of a bottom-anchored ([isReversed]) flat list. Pads this node down by half the stack
- * spacing and draws a full-width divider above its content, so the topmost item is closed off like
- * the last one in a top-down list. Records this node as [list], so the bottom item skips its divider.
+ * spacing and draws a full-width divider above its first item, below any Home widgets on top, so that
+ * item is closed off like the last one in a top-down list. Records this node as [list], so the bottom
+ * item skips its divider. There is no top divider in the overlay, whose card already has an outline,
+ * or on Home ([isHome]) when the app grid comes first, as it has no rows to close off.
  */
 @Composable
 internal fun Modifier.reversedListEdgeDividers(
     isReversed: Boolean,
     showWallpaperBackground: Boolean,
     list: BottomAnchoredList,
+    isHome: Boolean,
+    isOverlayPresentation: Boolean,
 ): Modifier {
     if (!isReversed || !LocalCompactLayoutEnabled.current) return this
+    if (isOverlayPresentation) return onPlaced { list.coordinates = it }
     val dividerColor = SearchResultCardDefaults.dividerColor(showWallpaperBackground)
     val above = LocalCardlessStackSpacing.current / 2
     val edges = remember { EdgeDistances() }
@@ -105,11 +125,17 @@ internal fun Modifier.reversedListEdgeDividers(
         .onPlaced { list.coordinates = it }
         .drawWithContent {
             drawContent()
+            val contentTop = list.contentTop?.toFloat() ?: return@drawWithContent
+            // Sections still loading can leave an empty slot's spacing above the grid; any real item
+            // above it is taller than this.
+            val gridComesFirst = list.appGridTop?.let { it <= contentTop + (above * 4).toPx() } == true
+            if (isHome && gridComesFirst) return@drawWithContent
             val left = edges.leftOr(0).toFloat()
             val right = edges.rightOr(0).toFloat()
             val stroke = DesignTokens.BorderWidth.toPx()
             // Kept inside this node, whose top can sit right at the scrolling viewport's clip.
-            drawLine(dividerColor, Offset(-left, stroke / 2), Offset(size.width + right, stroke / 2), strokeWidth = stroke)
+            val y = contentTop + stroke / 2
+            drawLine(dividerColor, Offset(-left, y), Offset(size.width + right, y), strokeWidth = stroke)
         }.padding(top = above + DesignTokens.BorderWidth / 2)
 }
 

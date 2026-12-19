@@ -275,6 +275,12 @@ fun SearchResultCard(
 internal class BottomAnchoredList {
     var coordinates: LayoutCoordinates? = null
 
+    /** Top of the first item that isn't a Home widget, inside the list's padding. Null without one. */
+    var contentTop by mutableStateOf<Int?>(0)
+
+    /** Top of Home's app grid in this list, or null while it isn't shown. */
+    var appGridTop by mutableStateOf<Float?>(null)
+
     /** Whether [item] reaches the bottom of this list, give or take rounding. */
     fun endsWith(item: LayoutCoordinates): Boolean {
         val list = coordinates?.takeIf { it.isAttached } ?: return false

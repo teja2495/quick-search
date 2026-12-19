@@ -504,7 +504,7 @@ settings and add a property in sorted order.
 
 | Component | Use for |
 |---|---|
-| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalCompactLayoutEnabled` true) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
+| `SearchResultCard`, `SearchResultCardDefaults` (`searchScreen/shared/`) | Every Home and result card. In Compact Layout (`LocalCompactLayoutEnabled` true) it drops its container and border and draws a full-width divider under each card; a bottom-anchored list instead has one above its top item (below any Home widgets; none in the overlay or above a Home app grid) and none under its bottom item. A stack with a gap other than `SpacingMedium` provides `LocalCardlessStackSpacing` |
 | `ResultSegment`, `ResultRowDivider`, `ExpandButtonSegment` (`SegmentedResultRows.kt`) | Segmented result rows: each row is its own tile when cards are on, with dividers on one card otherwise. In Compact Layout, pinned and result rows (Top Matches and Search History included) keep `CompactResultRowInset` between content and dividers, so they share one height. Sections opt in with `segmented = true` on `ExpandableResultsCard` |
 | `ExpandButton`, `CollapseButton` | A section's More and Collapse actions: chevron and `labelLarge` in `primary` |
 | `SectionActionPill` | The Collapse button's frosted pill, reused by other section actions that should match it; `compact` gives a 36dp size with a 16dp icon (All Apps) |

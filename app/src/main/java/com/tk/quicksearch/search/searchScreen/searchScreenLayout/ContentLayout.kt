@@ -723,7 +723,13 @@ internal fun ContentLayout(
     val bottomAnchoredList = remember { BottomAnchoredList() }
     val contentModifier =
         modifier.padding(bottom = bottomGap)
-            .reversedListEdgeDividers(isReversed, effectiveShowWallpaperBackground, bottomAnchoredList)
+            .reversedListEdgeDividers(
+                isReversed = isReversed,
+                showWallpaperBackground = effectiveShowWallpaperBackground,
+                list = bottomAnchoredList,
+                isHome = !hasQuery,
+                isOverlayPresentation = isOverlayPresentation,
+            )
 
     CompositionLocalProvider(LocalBottomAnchoredList provides bottomAnchoredList.takeIf { isReversed }) {
         ContentLayoutColumn(

@@ -30,6 +30,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanc
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceTitle
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.compactBottomDivider
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.trackAppGridInList
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import androidx.compose.foundation.layout.Box
 import kotlinx.coroutines.delay
@@ -202,7 +203,7 @@ private fun renderAppsSection(
                 if (!LocalCompactLayoutEnabled.current) {
                     if (appsParams.isSearching) Modifier.padding(vertical = DesignTokens.SpacingXSmall) else Modifier
                 } else {
-                    Modifier.fillMaxWidth().compactBottomDivider(appsParams.showWallpaperBackground)
+                    Modifier.fillMaxWidth().trackAppGridInList().compactBottomDivider(appsParams.showWallpaperBackground)
                 },
         ) {
             AppGridView(
