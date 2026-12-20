@@ -1,3 +1,13 @@
+### Version 5.5
+
+- Folders in All Apps Drawer: drag one app onto another to create a folder
+- Option to automatically open the top result after you finish typing (in More Options settings)
+- Option to adjust Overlay transparency (in Appearance settings)
+- New search engine: Truecaller
+- Option to hide section titles in Home when using Compact Layout
+- In-app browser refinements
+- Performance improvements and bug fixes
+
 ### Version 5.4
 
 - New Languages: Bengali, Tamil, Thai, Ukrainian, Urdu, and Vietnamese

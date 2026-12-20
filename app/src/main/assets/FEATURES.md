@@ -4,7 +4,7 @@ Everything Quick Search can do, grouped by what you want to do. Tips for feature
 
 Quick Search is open source. If something isn't covered here, the source code is at [github.com/teja2495/quick-search](https://github.com/teja2495/quick-search).
 
-**Version**: 5.5 (Updated December 15, 2026)
+**Version**: 5.6 (Updated December 20, 2026)
 
 ### Search
 
@@ -16,7 +16,7 @@ Quick Search is open source. If something isn't covered here, the source code is
     - **Tip:** Tap the contact photo to edit the contact in your contacts app.
 - **File Search** - Search files and folders on your device. Search a file extension (e.g. `.pdf`) to see all files of that type.
 - **Calendar Events Search** - Search your calendar events.
-- **Reminders** - Create and search reminders directly from the search bar, e.g. `Laundry in 2 hrs`. Reminders can repeat: type a phrase like `every Friday`, `daily`, or `every 2 weeks`, or use the repeat button in the reminder form. Marking a repeating reminder done moves it to its next occurrence.
+- **Reminders** - Create and search reminders directly from the search bar, e.g. `Laundry in 2 hrs`. Reminders can repeat: type a phrase like `every Friday`, `daily`, or `every 2 weeks`, or use the repeat button in the reminder form. Turn on **Play Ringtone** in the form to get a full-screen alert that plays your ringtone when the reminder is due, with **Snooze** and **Dismiss** buttons. Marking a repeating reminder done moves it to its next occurrence.
 - **Notes** - Write notes and search them from the search bar. Quick Note is also available in the Widgets Panel. Search `Create Notification Note` to write a note that stays in your notification panel.
 - **Notification History** - Search notifications you've received, or open the full Notification History screen, where you can filter by app, hide an app's notifications, or clear them all. Only notifications received after you grant notification access are saved.
 - **Bookmarks** - Save any website or link as a bookmark and find it from search. You can also import your Chrome desktop bookmarks from an exported HTML file.
@@ -36,7 +36,7 @@ Quick Search is open source. If something isn't covered here, the source code is
 - **Search Engines** - Type a query, then tap any search engine card to search there. Turn engines on or off, reorder them, and choose a style:
     - **Inline**: Search engines scroll with the results.
     - **Compact**: Search engines stay in one or two rows above the keyboard.
-- **Supported Search Engines** (32): AI Search, Google, ChatGPT, Gemini, Perplexity, Grok, Google Maps, Waze, Google Drive, Google Photos, Google Play, Google Translate, Kagi, Kagi Assistant, Muse, YouTube, YouTube Music, Spotify, Reddit, Amazon, X (Twitter), Facebook Marketplace, Bing, DuckDuckGo, Brave, Startpage, You.com, AI Mode, Claude, Wikipedia, F-Droid, Truecaller. Waze, Kagi Assistant, and Muse require their apps.
+- **Supported Search Engines** (32): Quick Answer, Google, ChatGPT, Gemini, Perplexity, Grok, Google Maps, Waze, Google Drive, Google Photos, Google Play, Google Translate, Kagi, Kagi Assistant, Muse, YouTube, YouTube Music, Spotify, Reddit, Amazon, X (Twitter), Facebook Marketplace, Bing, DuckDuckGo, Brave, Startpage, You.com, AI Mode, Claude, Wikipedia, F-Droid, Truecaller. Waze, Kagi Assistant, and Muse require their apps.
 - **Browsers as Search Engines** - Installed browsers automatically appear as search engines.
 - **Custom Search Engines** - Add any site using a URL with a `{{query}}` placeholder. The name and icon are filled in automatically, and you can choose which browser opens it.
 - **Amazon Region** - Choose your Amazon domain. Once set, Amazon searches open in the Amazon app.
@@ -44,9 +44,12 @@ Quick Search is open source. If something isn't covered here, the source code is
 - **In-App Browser** - Open links inside Quick Search. From its menu, open the page in another browser, copy or share the link, turn on **Block Ads**, or switch to **Desktop Mode**.
 - **YouTube Alternatives** - YouTube searches open YouTube links, so they open in LibreTube, NewPipe, or another client set to open YouTube links in Android's App Info.
 - **Web Search Suggestions** - Suggestions appear as you type. Turn them off or choose how many (1–5) appear.
-- **AI Search** - Get AI answers directly in Quick Search and ask follow-up questions.
-    - **Tip:** Long-press the AI Search button and choose **Search with Multiple Models** to compare answers side by side.
-    - **Tip:** Tap the "Powered by" text in an answer to quickly switch models.
+- **Quick Answer** (previously AI Search) - Get answers directly in Quick Search. Choose the **Source** under Quick Answer in Search Engine settings:
+    - **Wikipedia**: Free article summaries, with no API key needed.
+    - **AI Provider**: AI answers with your own API key, including follow-up questions.
+    - Use the buttons below an answer to read it aloud, copy it, or share it.
+    - **Tip:** With an AI provider set up, long-press the Quick Answer button and choose **Search with Multiple Models** to compare answers side by side.
+    - **Tip:** Tap the "Powered by" text in an AI answer to quickly switch models.
     - **Tip:** Tap emails, phone numbers, or links in an answer to email, call, or open them.
 - **AI Providers** - Add API keys for Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, or OpenRouter, and switch models anytime. Tap **Get Free API Key** for a step-by-step Gemini guide.
 - **Custom AI Providers** - Connect any OpenAI-compatible API, including self-hosted ones, with its base URL, API key, and model. Advanced users can supply a custom JSON payload.
@@ -68,13 +71,14 @@ Type into the search bar to use these. Turn any tool on or off in Tools settings
 - **World Clock** - Search a city name to see its current time.
 - **Dictionary** - Search `define serendipity` or `serendipity meaning`.
 - **Color Visualizer** - Preview a color from its hex code (`#FF0000`) or RGB value (`rgb(255, 0, 0)`).
-- **Alarms, Timers & Reminders** - Type a time or duration, e.g. `2:45pm` or `15 min`, and buttons above the keyboard let you set an alarm, start a timer, or create a reminder. With TickTick installed, you can also add it as a TickTick task.
+- **Alarms, Timers & Reminders** - Type a time or duration, e.g. `2:45pm` or `15 min`, and buttons above the keyboard let you set an alarm, start a timer, or create a reminder. Durations also work with full words in your language, e.g. `10 minutos`. With TickTick installed, you can also add it as a TickTick task.
 - **Call a Number** - Type a phone number and tap the call button above the keyboard.
+- **WhatsApp Any Number** - Type a phone number and tap the **WhatsApp** button above the keyboard to open a chat without saving the number. Numbers without a country code are treated as local. Requires WhatsApp.
 - **Custom AI Tools** - Create your own AI tools with a custom system prompt. Add `{time}` to include the current time.
 - **Tasker Integration** - Trigger Tasker actions from Quick Search with aliases; your query is sent to Tasker as an extra. You can also add Tasker tasks from the App Shortcuts page.
-- **Copy Results** - Long-press an AI Search, calculator, or other tool result to copy it.
+- **Copy Results** - Long-press a Quick Answer, calculator, or other tool result to copy it.
 
-No API key is needed for the weather, world clock, currency, and dictionary tools. AI Search, Custom AI Tools, Custom Info, and `@help` need an AI provider.
+No API key is needed for the weather, world clock, currency, and dictionary tools, or for Quick Answer with Wikipedia. AI answers, Custom AI Tools, Custom Info, and `@help` need an AI provider.
 
 ---
 
@@ -89,7 +93,7 @@ No API key is needed for the weather, world clock, currency, and dictionary tool
 - **Nicknames** - Give apps, app shortcuts, contacts, files, and device settings custom names to search by. Manage all nicknames and triggers in Search Results settings.
 - **Search Filter** - Tap the search icon in the search bar to limit your search to one type of result.
 - **Open Top Result** - Enter opens the top result; turn this off to make Enter search your default engine. Hide the top result marker if you don't need it.
-- **Automatically Open Top Result** - Open the top result about a second after you stop typing. Limit it to voice searches or app results.
+- **Automatically Open Top Result** - Open the top result about a second after you stop typing. Limit it to voice searches or app results, or turn on **Search in default search engine** to search there when nothing is found.
 - **Number Pad** - When you type numbers, tap **Number Keyboard** to use the built-in number pad with calculator buttons. Tap **ABC** to go back.
 - **Physical Keyboard Shortcuts** - Navigate results, open items, and perform actions with a physical keyboard.
 - **Voice Search** - Tap the mic to speak your search right in the search bar. Optionally use English for voice search when the app is in another language.
@@ -155,11 +159,11 @@ Long-press most results for quick actions.
 - **Widgets Panel Pages** - Spread widgets across pages and swipe up or down between them. Drag a widget to the top or bottom edge to move it to another page, or drop it on **New Page**. Reorder pages from the more options button.
 - **Widget Stacks** - Long-press a widget in the panel and tap **+** to stack widgets in the same spot.
 - **Widgets on Home** - Long-press a panel widget to pin it to Home, or long-press an empty area on Home and choose **Widgets**. Long-press a Home widget to move, resize, or remove it.
-- **Search Widget** - Tap to open Quick Search, with a mic button and up to 2 custom buttons. The mic can open another assistant, such as Gemini, Perplexity, or Bixby.
+- **Search Widget** - Tap to open Quick Search, with a mic button and up to 2 custom buttons. The mic can open another assistant, such as Gemini, Perplexity, or Bixby. Customize the color and transparency of the **Outer Layer** around the search bar.
 - **Custom Buttons Widget** - Buttons for apps, app shortcuts, contacts, files, device settings, notes, folders, and media controls.
 - **Calendar Widget** - A month calendar with your events. Move between months, add a new event, and choose which calendar app it opens.
 - **Reminders Widget** - Your upcoming reminders, with an adjustable date range.
-- **Note Widget** - Show any note.
+- **Note Widget** - Show one note, or pick several to show them as a scrolling list. Tap a note to open it.
 - **Countdown Widget** - Count down to, or up from, any date in days, weeks, months, years, a detailed format, or a progress bar.
 - **World Clock Widget** - The current time in multiple cities, with custom names and a tap action.
 - **Media Controls Widget** - The current track and album art, with playback controls. Requires notification access.
@@ -175,7 +179,7 @@ Long-press most results for quick actions.
 - **Overlay Mode** - Show the search bar over the app you're using, with the app blurred behind it. Adjust its transparency, border color, and thickness in Appearance settings.
 - **Home Screen Widget** - Add the search widget from settings.
 - **Quick Settings Tile** - Add a Quick Search tile to Quick Settings.
-- **Edge Swipe** - Swipe from the screen edge anywhere.
+- **Edge Swipe** - Open Quick Search from any app with a handle on the screen edge. Choose **Tap**, **Double Tap**, or **Slide** in Gestures settings.
 - **Floating Button** - Tap a floating button anywhere.
 - **App Icon Shortcuts** - Long-press the Quick Search icon to start **Voice Search** or open **Manage Apps**, **Widgets**, or **Notification History**.
 
@@ -205,10 +209,10 @@ Long-press most results for quick actions.
 ### Privacy & Focus
 
 - **App Lock** - Lock apps with biometrics from their long-press menu when Quick Search is your launcher. If biometrics fail, long-press the unlock button for 4 seconds for other options, such as PIN. Turn on **Extend App Lock** to also lock apps opened outside Quick Search.
-- **SpeedBump** - Add a short delay before an app opens to break habitual opening, including from other launchers. Pause it for an app for 5, 15, or 30 minutes.
+- **SpeedBump** - Add a short delay before an app opens to break habitual opening, including from other launchers. Pause it for 10 minutes at a time, up to 3 times per day for each app.
 - **Hide Apps** - Hide apps from suggestions and results.
 - **Private Space** - Supports Android Private Space.
-- **No Tracking** - No ads, analytics, or tracking. Your data stays on your device unless you use online features such as AI Search, web suggestions, or weather.
+- **No Tracking** - No ads, analytics, or tracking. Your data stays on your device unless you use online features such as Quick Answer, web suggestions, or weather.
 
 ---
 
@@ -229,6 +233,7 @@ Long-press most results for quick actions.
 ### Other Settings
 
 - **Open Keyboard** - Turn off automatic keyboard opening, useful if you mainly use pinned items. When the keyboard is closed, tap **Open Keyboard** to reopen it, or hide that button.
+- **Recent Apps Before Typing** - See your recent apps when the keyboard opens, before you start typing. To change this in More Options, set Quick Search as your launcher and turn off **Open Keyboard**.
 - **Clear Query** - Your last query clears when you reopen the app; turn this off to keep it.
 - **Auto-Close** - Close Quick Search after you open something.
 - **Show in Recents** - Show Quick Search in recent apps.
