@@ -59,3 +59,18 @@ internal fun Color.readableOn(background: Color, minimumContrast: Float = 4.5f):
     val whiteContrast = 1.05f / (backgroundLuminance + 0.05f)
     return if (blackContrast >= whiteContrast) Color.Black else Color.White
 }
+
+/**
+ * Hint color for text drawn in this color: as muted as [DesignTokens.SearchFieldPlaceholderAlpha]
+ * allows, strengthened only as far as 4.5:1 needs. [readableOn] alone would jump to solid black or
+ * white, making the hint look like typed text.
+ */
+internal fun Color.searchPlaceholderOn(background: Color): Color {
+    var alpha = DesignTokens.SearchFieldPlaceholderAlpha
+    while (alpha < 1f) {
+        val candidate = copy(alpha = alpha)
+        if (candidate.readableOn(background) == candidate) return candidate
+        alpha += 0.02f
+    }
+    return readableOn(background)
+}

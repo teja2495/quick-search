@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -63,6 +64,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.ui.theme.pressMorphButtonShape
 import com.tk.quicksearch.shared.ui.components.ConnectedButtonRow
 
@@ -78,24 +80,25 @@ private const val QuickActionTranslucentAlpha = 0.5f
 
 /** How far a dark-mode pill steps up from what it sits on, so it reads as raised. */
 private const val DARK_PILL_LIFT = 0.14f
-private const val LIGHT_PILL_SHADE = 0.06f
 
 /**
  * The quick-action pills' fill: a raised step above the surface they sit on (the overlay's card,
  * or the engine strip, band or wallpaper), not the theme's secondary container, which can nearly
  * match the strip. In the overlay they step up from its row tone; elsewhere a white lift in dark
- * mode and a light shade in light mode work over any surface behind them.
+ * mode and the standard accent tint in light mode work over any surface behind them. The accent
+ * tint is already translucent, so [translucent] only thins the other fills.
  */
 @Composable
-private fun quickActionPillContainer(): Color {
-    val isDark = com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme.current
+private fun quickActionPillContainer(translucent: Boolean): Color {
+    val isDark = LocalAppIsDarkTheme.current
     val overlayRow = com.tk.quicksearch.shared.ui.theme.LocalOverlaySurfaceTones.current?.row
-    return when {
+    if (overlayRow == null && !isDark) return AppColors.AccentTintTonal
+    val container = when {
         overlayRow != null && isDark -> androidx.compose.ui.graphics.lerp(overlayRow, Color.White, DARK_PILL_LIFT / 2)
         overlayRow != null -> Color.White
-        isDark -> Color.White.copy(alpha = DARK_PILL_LIFT)
-        else -> Color.Black.copy(alpha = LIGHT_PILL_SHADE)
+        else -> Color.White.copy(alpha = DARK_PILL_LIFT)
     }
+    return if (translucent) container.copy(alpha = container.alpha * QuickActionTranslucentAlpha) else container
 }
 
 /**
@@ -119,9 +122,8 @@ internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionL
 /**
  * Material 3 Expressive extra-small button for the search screen's quick actions (Number Keyboard,
  * Call, WhatsApp, Set Alarm, Start Timer, Reminder, All Apps): 32dp minimum visual height, round corners that square to
- * 8dp on press on the expressive fast spatial spring. Filled tonal
- * (`secondaryContainer`/`onSecondaryContainer`); the search quick actions draw the container 50%
- * transparent, while All Apps keeps it opaque. Content padding is symmetric so the icon and
+ * 8dp on press on the expressive fast spatial spring. The fill comes from [quickActionPillContainer];
+ * light mode pairs it with an `onSurface` label and an accent icon. Content padding is symmetric so the icon and
  * label stay centered in the button. The label shrinks (down to 10sp) rather than wrapping or
  * ellipsizing, so a row of quick actions always fits on one line.
  */
@@ -155,11 +157,13 @@ private fun QuickActionButton(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall),
-        color =
-            quickActionPillContainer().let { container ->
-                if (translucent) container.copy(alpha = container.alpha * QuickActionTranslucentAlpha) else container
+        color = quickActionPillContainer(translucent),
+        contentColor =
+            if (LocalAppIsDarkTheme.current) {
+                MaterialTheme.colorScheme.onSecondaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurface
             },
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         tonalElevation = DesignTokens.ElevationLevel0,
     ) {
         Row(
@@ -208,6 +212,7 @@ private fun QuickActionVectorIcon(icon: ImageVector) {
     Icon(
         imageVector = icon,
         contentDescription = null,
+        tint = if (LocalAppIsDarkTheme.current) LocalContentColor.current else AppColors.Accent,
         modifier = Modifier.size(QuickActionIconSize),
     )
 }

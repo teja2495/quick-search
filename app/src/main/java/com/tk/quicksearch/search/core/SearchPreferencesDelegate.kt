@@ -686,16 +686,20 @@ internal class SearchPreferencesDelegate(
         iconPackHandler.setIconPackPackage(
             packageName = packageName,
             visiblePackageNames = visiblePackageNames,
+            // Show a new pack's own icon shapes; the user can turn circular icons back on.
+            onIconPackApplied = { applyAppIconShape(AppIconShape.DEFAULT) },
         )
     }
 
     fun setAppIconShape(shape: AppIconShape) {
-        scope.launch(Dispatchers.IO) {
-            if (stateAccess.appIconShape == shape) return@launch
-            userPreferences.setAppIconShape(shape)
-            stateAccess.appIconShape = shape
-            updateConfigState { it.copy(appIconShape = shape) }
-        }
+        scope.launch(Dispatchers.IO) { applyAppIconShape(shape) }
+    }
+
+    private fun applyAppIconShape(shape: AppIconShape) {
+        if (stateAccess.appIconShape == shape) return
+        userPreferences.setAppIconShape(shape)
+        stateAccess.appIconShape = shape
+        updateConfigState { it.copy(appIconShape = shape) }
     }
 
     fun setAppIconCornerPercent(percent: Int) {

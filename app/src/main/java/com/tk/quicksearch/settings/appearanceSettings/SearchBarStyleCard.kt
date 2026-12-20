@@ -45,6 +45,7 @@ import com.tk.quicksearch.search.searchScreen.components.borderColor
 import com.tk.quicksearch.search.searchScreen.components.borderWidth
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
 import com.tk.quicksearch.search.searchScreen.components.readableOn
+import com.tk.quicksearch.search.searchScreen.components.searchPlaceholderOn
 import com.tk.quicksearch.search.searchScreen.components.searchBarContrastBackground
 import com.tk.quicksearch.search.searchScreen.insetCardBackground
 import com.tk.quicksearch.searchEngines.engineStrip.InsetSearchBarGeometry
@@ -459,8 +460,7 @@ private fun SearchBarStylePreview(
     val contrastBackground = searchBarContrastBackground(style, showWallpaperBackground)
     val placeholderColor = AppColors.getSearchBarTextAndIconColor(showWallpaperBackground)
         .readableOn(contrastBackground)
-        .copy(alpha = DesignTokens.SearchFieldPlaceholderAlpha)
-        .readableOn(contrastBackground)
+        .searchPlaceholderOn(contrastBackground)
     val iconTint = AppColors.getSearchBarSecondaryIconTint(showWallpaperBackground).readableOn(contrastBackground, 3f)
     Box(
         modifier =

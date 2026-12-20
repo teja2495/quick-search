@@ -199,8 +199,7 @@ internal fun PersistentSearchBar(
         opaqueBackground = opaqueBackground && !transparentBackground,
     )
     val iconAndTextColor = AppColors.getSearchBarTextAndIconColor(showWallpaperBackground).readableOn(contrastBackground)
-    val placeholderColor = iconAndTextColor.copy(alpha = DesignTokens.SearchFieldPlaceholderAlpha)
-        .readableOn(contrastBackground)
+    val placeholderColor = iconAndTextColor.searchPlaceholderOn(contrastBackground)
     val accentIconColor = accentColor.readableOn(contrastBackground, minimumContrast = 3f)
     val isDarkTheme = LocalAppIsDarkTheme.current
     // In the overlay the bar is one of its floating cards, which bring their own finish.

@@ -52,9 +52,14 @@ class IconPackService(
         }
     }
 
+    /**
+     * [onIconPackApplied] runs just before a newly selected pack (not the system icons) is shown, so
+     * settings the pack should override change together with the icons.
+     */
     fun setIconPackPackage(
         packageName: String?,
         visiblePackageNames: Collection<String> = emptyList(),
+        onIconPackApplied: () -> Unit = {},
     ) {
         scope.launch(Dispatchers.IO) {
             val normalizedSelection =
@@ -95,11 +100,16 @@ class IconPackService(
                     packageNames = packagesToPrefetch,
                     iconPackPackage = normalizedSelection,
                     maxCount = packagesToPrefetch.size.coerceAtMost(30),
+                    // Applying a pack turns the forced shape off; going back to system icons keeps it.
+                    forceCircularMask =
+                        normalizedSelection == null &&
+                            userPreferences.getAppIconShape() == AppIconShape.CIRCLE,
                 )
             }
 
             selectedIconPackPackage = normalizedSelection
             userPreferences.setSelectedIconPackPackage(normalizedSelection)
+            if (normalizedSelection != null) onIconPackApplied()
 
             onStateUpdate { state ->
                 state.copy(selectedIconPackPackage = normalizedSelection)

@@ -32,4 +32,14 @@ class SearchBarContrastTest {
             assertTrue("Insufficient contrast at channel $channel", (lighter + 0.05f) / (darker + 0.05f) >= 4.5f)
         }
     }
+
+    @Test
+    fun `hint stays muted on light fills instead of turning solid black`() {
+        val text = Color(0xFF1F1B24)
+        for (fill in listOf(Color.White, Color(0xFFF3EDF7), Color(0xFFE0E0E0))) {
+            val hint = text.searchPlaceholderOn(fill)
+            assertTrue("Hint is too strong on $fill: $hint", hint.alpha < 0.8f)
+            assertEquals(hint, hint.readableOn(fill))
+        }
+    }
 }
