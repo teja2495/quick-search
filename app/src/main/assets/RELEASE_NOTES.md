@@ -5,3 +5,4 @@
 - Open a WhatsApp chat with any phone number without saving it: just type the number in search
 - SpeedBump pauses are now 10 minutes long and limited to 3 per day
 - Read aloud and share buttons for Quick Answers
+- Edge Swipe Launch option now supports double tap
