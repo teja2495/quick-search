@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.search.pm.PMResultsCard
 import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanceRows
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberAtAGlanceItems
@@ -489,6 +490,12 @@ internal fun ContentLayout(
     }
 
     @Composable
+    fun renderPMResults() {
+        if (!hasQuery || hideResults || isExpanded || isSectionAliasMode || holdRegularSectionsForTopMatches) return
+        PMResultsCard(query = state.query, showWallpaperBackground = effectiveShowWallpaperBackground)
+    }
+
+    @Composable
     fun renderLayoutItem(itemType: ItemPriorityConfig.ItemType) {
         val section = itemType.toSearchSectionOrNull()
         val isSectionItem = section != null
@@ -750,9 +757,19 @@ internal fun ContentLayout(
                     bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
             isScrollInProgress = isScrollInProgress,
             modifier = contentModifier,
-            topMatches = { renderTopMatches() },
+            topMatches = {
+                if (isReversed) renderPMResults()
+                renderTopMatches()
+                if (!isReversed) renderPMResults()
+            },
             deferredSearchHistory = { renderDeferredSearchHistory() },
-            item = { itemType -> renderLayoutItem(itemType) },
+            item = { itemType ->
+                // Right after the best results: Top Matches, or the apps when those are off.
+                val showPMHere = itemType == ItemPriorityConfig.ItemType.APPS_SECTION && !showTopMatches
+                if (showPMHere && isReversed) renderPMResults()
+                renderLayoutItem(itemType)
+                if (showPMHere && !isReversed) renderPMResults()
+            },
         )
     }
 }

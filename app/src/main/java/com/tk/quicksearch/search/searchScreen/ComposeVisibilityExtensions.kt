@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.core.*
+import com.tk.quicksearch.search.pm.PMService
 
 /**
  * Composable extension functions for conditional rendering based on visibility states.
@@ -123,6 +124,7 @@ fun hasAnySearchResults(state: SearchUiState): Boolean {
             hasReminderResults ||
             hasBookmarkResults ||
             hasNotedResults ||
+            PMService.search(state.query).isNotEmpty() ||
             hasNoteResults
 
     return hasResults

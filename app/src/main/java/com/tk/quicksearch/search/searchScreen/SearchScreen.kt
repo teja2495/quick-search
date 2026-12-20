@@ -367,6 +367,7 @@ fun SearchScreen(
         com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.LocalGlanceIconPackPackage provides state.selectedIconPackPackage,
         com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams provides stateResult.sectionParams.bookmarksParams,
         com.tk.quicksearch.search.noted.LocalNotedSectionParams provides stateResult.sectionParams.notedParams,
+        com.tk.quicksearch.search.pm.LocalPMOpener provides com.tk.quicksearch.search.pm.rememberPMOpener(),
     ) {
     Box(modifier = screenModifier.homeWidgetEditTapGuard(homeWidgetEditGuard)) {
         if (!isOverlayPresentation && LocalSharedPageWallpaper.current == null) {

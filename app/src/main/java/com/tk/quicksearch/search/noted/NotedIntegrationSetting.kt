@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.noted
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.layout.layout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,22 +23,28 @@ import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
+/** Whether [NotedIntegrationSettingTile] has anything to show: only while Noted is connected. */
+@Composable
+internal fun isNotedSettingVisible(): Boolean {
+    val context = LocalContext.current
+    return remember(context) { NotedIntegration.ensureChecked(context) }
+}
+
 /**
- * More Options card for the Noted integration; renders nothing unless Noted is connected. The toggle
+ * The Noted tile in More Options' integrations group. The toggle
  * sends new reminders to Noted, lists Noted's reminders in Reminders settings, hides Quick Search's
  * Quick Note from search, and turns on the Quick Note and To Do task aliases shown under it.
  */
 @Composable
-internal fun NotedIntegrationSettingCard(modifier: Modifier = Modifier) {
+internal fun NotedIntegrationSettingTile(index: Int, count: Int) {
     val context = LocalContext.current
-    if (!remember(context) { NotedIntegration.ensureChecked(context) }) return
     val reminderPreferences = remember(context) { ReminderPreferences(context) }
     var enabled by remember { mutableStateOf(reminderPreferences.isUseNotedEnabled()) }
     var quickNoteAlias by remember { mutableStateOf(NotedQuickNoteAlias.get(context)) }
     var taskAlias by remember { mutableStateOf(NotedTaskAlias.get(context)) }
     var editingAlias by remember { mutableStateOf<NotedEndAlias?>(null) }
 
-    SegmentedTile(index = 0, count = 1, modifier = modifier.fillMaxWidth()) {
+    SegmentedTile(index = index, count = count) {
         SettingsToggleRow(
             title = stringResource(R.string.noted_integration_title),
             checked = enabled,

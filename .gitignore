@@ -113,3 +113,6 @@ Thumbs.db
 
 # Promo video tooling (local only)
 marketing/promo-video/
+
+# Local PM product name for vault compatibility
+PMProduct.local.txt

@@ -26,7 +26,10 @@ import com.tk.quicksearch.search.apps.notificationDots.rememberNotificationDotsC
 import com.tk.quicksearch.search.apps.speedBump.SpeedBumpAccessibilityDisclosureHost
 import com.tk.quicksearch.search.apps.speedBump.SpeedBumpOutsideQuickSearchToggleState
 import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpOutsideQuickSearchToggleState
-import com.tk.quicksearch.search.noted.NotedIntegrationSettingCard
+import com.tk.quicksearch.search.pm.PMIntegrationSettingTile
+import com.tk.quicksearch.search.pm.isPMSettingVisible
+import com.tk.quicksearch.search.noted.NotedIntegrationSettingTile
+import com.tk.quicksearch.search.noted.isNotedSettingVisible
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.ExpandableCardStack
@@ -249,9 +252,20 @@ fun MoreOptionsSettings(
                 )
             }
         }
-        if (BuildConfig.NOTED_INTEGRATION) {
-            NotedIntegrationSettingCard(modifier = Modifier.padding(top = DesignTokens.SpacingLarge))
-        }
+        IntegrationSettings()
+    }
+}
+
+/** The author's own integrations, in one card; nothing for everyone else. */
+@Composable
+private fun IntegrationSettings() {
+    val showPM = BuildConfig.PM_INTEGRATION && isPMSettingVisible()
+    val showNoted = BuildConfig.NOTED_INTEGRATION && isNotedSettingVisible()
+    val count = listOf(showPM, showNoted).count { it }
+    if (count == 0) return
+    SegmentedGroup(modifier = Modifier.padding(top = DesignTokens.SpacingLarge)) {
+        if (showPM) PMIntegrationSettingTile(index = 0, count = count)
+        if (showNoted) NotedIntegrationSettingTile(index = count - 1, count = count)
     }
 }
 

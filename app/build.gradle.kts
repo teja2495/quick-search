@@ -7,6 +7,12 @@ plugins {
     alias(libs.plugins.androidx.baselineprofile)
 }
 
+// Personal builds use the same product name as the Mac apps. No local file disables sync.
+val pmProduct = providers.fileContents(rootProject.layout.projectDirectory.file("PMProduct.local.txt"))
+    .asText.orElse("").get().trim()
+require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
+val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
+
 android {
     namespace = "com.tk.quicksearch"
     compileSdk {
@@ -14,6 +20,7 @@ android {
     }
 
     defaultConfig {
+        buildConfigField("String", "PM_NAMESPACE", "\"$pmNamespace\"")
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
@@ -32,10 +39,13 @@ android {
             isDefault = true
             // The author's own Noted app (search/noted/); its manifest entries are in src/standard.
             buildConfigField("boolean", "NOTED_INTEGRATION", "true")
+            // The author's own Toolkit app, which syncs a PM vault (search/pm/).
+            buildConfigField("boolean", "PM_INTEGRATION", pmProduct.isNotEmpty().toString())
         }
         create("fdroid") {
             dimension = "distribution"
             buildConfigField("boolean", "NOTED_INTEGRATION", "false")
+            buildConfigField("boolean", "PM_INTEGRATION", "false")
         }
     }
 

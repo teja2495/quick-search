@@ -2,7 +2,6 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.content.ClipData
-import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
@@ -130,8 +129,8 @@ internal fun copySensitiveText(
 ): Boolean {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
     val clip = ClipData.newPlainText(label, text)
-    if (sensitive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
+    if (sensitive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
     }
     return runCatching { clipboard.setPrimaryClip(clip) }.isSuccess
 }

@@ -18,5 +18,15 @@
                 <action android:name="com.tk.noted.action.HIDDEN_CALENDAR_EVENTS_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Clears a value copied from the PM vault (search/pm/) after 30 seconds. -->
+        <receiver
+            android:name="com.tk.quicksearch.search.pm.PMClipboardReceiver"
+            android:exported="false" />
+        <!-- Explicit notification only. The signed provider confirms the actual removal. -->
+        <receiver
+            android:name="com.tk.quicksearch.search.pm.PMRemovalReceiver"
+            android:permission="com.tk.myapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+            android:exported="true" />
     </application>
 </manifest>

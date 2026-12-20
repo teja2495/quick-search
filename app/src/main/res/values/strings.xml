@@ -48,6 +48,40 @@
     <string name="noted_item_list" translatable="false">List</string>
     <string name="ticktick_app_name" translatable="false">TickTick</string>
     <string name="noted_integration_title" translatable="false">Noted Integration</string>
+    <string name="pm_title" translatable="false">PM</string>
+    <string name="pm_integration_title" translatable="false">PM Integration</string>
+    <string name="pm_connect" translatable="false">Connect</string>
+    <string name="pm_master_password" translatable="false">Master password</string>
+    <string name="pm_prompt_connect" translatable="false">Connect PM</string>
+    <string name="pm_prompt_unlock" translatable="false">Unlock PM</string>
+    <string name="pm_show_value" translatable="false">Show</string>
+    <string name="pm_hide_value" translatable="false">Hide</string>
+    <string name="pm_field_username" translatable="false">Username</string>
+    <string name="pm_field_email" translatable="false">Email</string>
+    <string name="pm_field_password" translatable="false">Password</string>
+    <string name="pm_field_one_time_code" translatable="false">One-time code</string>
+    <string name="pm_field_note" translatable="false">Note</string>
+    <string name="pm_field_phone" translatable="false">Phone</string>
+    <string name="pm_field_date" translatable="false">Date</string>
+    <string name="pm_field_pin" translatable="false">PIN</string>
+    <string name="pm_field_cardholder" translatable="false">Cardholder</string>
+    <string name="pm_field_card_type" translatable="false">Card type</string>
+    <string name="pm_field_card_number" translatable="false">Card number</string>
+    <string name="pm_field_card_cvc" translatable="false">CVC</string>
+    <string name="pm_field_card_valid_from" translatable="false">Valid from</string>
+    <string name="pm_field_card_expiry" translatable="false">Expiry date</string>
+    <string name="pm_field_card_bank" translatable="false">Bank</string>
+    <string name="pm_field_card_transaction_password" translatable="false">Transaction password</string>
+    <string name="pm_field_other" translatable="false">Field</string>
+    <string name="pm_error_vault_missing" translatable="false">No vault synced from your Mac yet</string>
+    <string name="pm_error_vault_unreadable" translatable="false">Can’t read the PM vault</string>
+    <string name="pm_error_unsupported" translatable="false">Unsupported PM vault format</string>
+    <string name="pm_error_keyfile" translatable="false">Vaults with a keyfile aren’t supported</string>
+    <string name="pm_error_wrong_password" translatable="false">Wrong master password</string>
+    <string name="pm_error_biometrics" translatable="false">Set up fingerprint unlock first</string>
+    <string name="pm_error_reconnect" translatable="false">Reconnect PM in Settings</string>
+    <string name="pm_error_item_missing" translatable="false">No longer in PM</string>
+    <string name="pm_error_copy" translatable="false">Couldn’t copy to clipboard</string>
     <string name="noted_quick_note_alias_info" translatable="false">Type this alias at the end of your query to add the query to the top of Noted\'s Quick Note.</string>
     <string name="noted_quick_note_added" translatable="false">Added to Quick Note</string>
     <string name="noted_quick_note_failed" translatable="false">Couldn\'t add to Quick Note</string>
