@@ -263,7 +263,6 @@ internal fun WidgetContent(
     useDefaultBackground: Boolean,
     textIconColor: Color,
     textIconColorProvider: ColorProvider,
-    searchIconColorProvider: ColorProvider,
     backgroundColorProvider: ColorProvider,
     cornerRadius: Dp,
     iconSize: Dp,
@@ -360,7 +359,7 @@ internal fun WidgetContent(
                                 ),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                SearchBarLabel(searchIconColorProvider)
+                                SearchBarLabel(textIconColorProvider)
                             }
                         }
                         if (showSearchIcon) {
@@ -375,7 +374,7 @@ internal fun WidgetContent(
                                     modifier = GlanceModifier.size(actionLayout.slotWidth),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    SearchBarIcon(iconSize, searchIconColorProvider)
+                                    SearchBarIcon(iconSize, textIconColorProvider)
                                 }
                             }
                         }
@@ -390,11 +389,11 @@ internal fun WidgetContent(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             if (showSearchIcon) {
-                                SearchBarIcon(iconSize, searchIconColorProvider)
+                                SearchBarIcon(iconSize, textIconColorProvider)
                             }
                             if (showLabel) {
                                 Box(modifier = GlanceModifier.padding(start = if (showSearchIcon) 8.dp else 0.dp)) {
-                                    SearchBarLabel(searchIconColorProvider)
+                                    SearchBarLabel(textIconColorProvider)
                                 }
                             }
                         }
@@ -452,7 +451,7 @@ internal fun WidgetContent(
                         provider = ImageProvider(R.drawable.ic_widget_mic),
                         contentDescription = context.getString(R.string.desc_voice_search_icon),
                         modifier = GlanceModifier.size(iconSize),
-                        colorFilter = ColorFilter.tint(searchIconColorProvider),
+                        colorFilter = ColorFilter.tint(textIconColorProvider),
                     )
                 }
             }

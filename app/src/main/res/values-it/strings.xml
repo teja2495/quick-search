@@ -1253,7 +1253,7 @@
     <string name="media_command_next">Traccia successiva</string>
     <string name="media_seek_back">Indietro di 15 secondi</string>
     <string name="media_seek_forward">Avanti di 15 secondi</string>
-    <string name="widget_custom_buttons_restriction">Non disponibile quando i pulsanti personalizzati sono attivi.</string>
+    <string name="widget_custom_buttons_restriction">Non disponibile con più di un pulsante, microfono incluso.</string>
     <string name="widget_custom_buttons_title">Pulsanti personalizzati</string>
     <string name="widget_custom_buttons_widget_title">Widget pulsanti personalizzati</string>
     <string name="widget_media_controls_widget_title">Widget controlli multimediali</string>
@@ -1318,6 +1318,7 @@
     <string name="widget_slider_internal_padding_vertical">Verticale</string>
     <string name="widget_slider_radius">Raggio dell\u2019angolo</string>
     <string name="widget_slider_transparency_background">Sfondo</string>
+    <string name="widget_slider_transparency_outer_layer">Livello esterno</string>
     <string name="widget_slider_transparency_border">Bordo</string>
     <string name="widget_text_icon_color">Colore testo e icone</string>
     <string name="widget_outer_layer_color">Colore del livello esterno</string>

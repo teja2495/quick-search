@@ -1,7 +1,7 @@
-- Folders in All Apps Drawer: drag one app onto another to create a folder
-- Option to automatically open the top result after you finish typing (in More Options settings)
-- Option to adjust Overlay transparency (in Appearance settings)
-- New search engine: Truecaller
-- Option to hide section titles in Home when using Compact Layout
-- In-app browser refinements
-- Performance improvements and bug fixes
+- AI Search is now called Quick Answer, and it no longer needs an API key: get free answers from Wikipedia, or set up an API key to use an AI provider
+- Reminders now have an option to play your ringtone when they're due
+- Updated design for the Search widget
+- Note widget can now show multiple notes
+- Open a WhatsApp chat with any phone number without saving it: just type the number in search
+- SpeedBump pauses are now 10 minutes long and limited to 3 per day
+- Read aloud and share buttons for Quick Answers

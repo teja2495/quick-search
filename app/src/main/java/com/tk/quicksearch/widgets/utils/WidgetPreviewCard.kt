@@ -220,7 +220,7 @@ private fun SearchBarWidgetPreview(
                         if (isSearchBar) {
                             Modifier
                                 .background(
-                                    colors.outerLayer.copy(alpha = colors.background.alpha * PREVIEW_GROUP_CONTAINER_ALPHA),
+                                    colors.outerLayer.copy(alpha = previewState.outerLayerAlpha),
                                     groupShape,
                                 )
                                 .then(
@@ -278,7 +278,7 @@ private fun SearchBarWidgetPreview(
                             ) {
                                 Text(
                                     text = stringResource(R.string.app_name),
-                                    color = colors.searchIcon,
+                                    color = colors.textIcon,
                                     style = MaterialTheme.typography.titleMedium,
                                     maxLines = 1,
                                 )
@@ -294,7 +294,7 @@ private fun SearchBarWidgetPreview(
                                     modifier = Modifier.size(actionLayout.slotWidth),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    PreviewSearchIcon(iconSize = iconSize, tint = colors.searchIcon)
+                                    PreviewSearchIcon(iconSize = iconSize, tint = colors.textIcon)
                                 }
                             }
                         }
@@ -312,7 +312,7 @@ private fun SearchBarWidgetPreview(
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         if (widgetVariant == WidgetVariant.STANDARD && previewState.showSearchIcon) {
-                            PreviewSearchIcon(iconSize = iconSize, tint = colors.searchIcon)
+                            PreviewSearchIcon(iconSize = iconSize, tint = colors.textIcon)
                         }
                         if (widgetVariant == WidgetVariant.STANDARD && previewState.showLabel) {
                             Text(
@@ -326,7 +326,7 @@ private fun SearchBarWidgetPreview(
                                                 0.dp
                                             },
                                     ),
-                                color = colors.searchIcon,
+                                color = colors.textIcon,
                                 style = MaterialTheme.typography.titleMedium,
                             )
                         }
@@ -452,7 +452,7 @@ private fun SearchBarWidgetPreview(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_widget_mic),
                         contentDescription = stringResource(R.string.desc_voice_search_icon),
-                        tint = colors.searchIcon,
+                        tint = colors.textIcon,
                         modifier = Modifier.size(iconSize),
                     )
                 }
@@ -501,9 +501,6 @@ private fun PreviewSideButton(
     }
 }
 
-/** Matches the widget's outer pill, which is the theme background at half its opacity. */
-private const val PREVIEW_GROUP_CONTAINER_ALPHA = 0.5f
-
 private fun computeSafePreviewOuterPadding(
     previewWidth: androidx.compose.ui.unit.Dp,
     requestedPaddingDp: Float,
@@ -524,8 +521,7 @@ private data class PreviewColors(
     val background: Color,
     val border: Color,
     val textIcon: Color,
-    val searchIcon: Color,
-    /** The outer layer's color; drawn at the background's opacity. */
+    /** The outer layer's color; drawn at its own opacity. */
     val outerLayer: Color,
 )
 
@@ -588,13 +584,16 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
             isSystemInDarkTheme,
         )
     // themeTextIcon already follows the current light or dark mode, so its tone picks the accent shade.
-    val searchIcon = accent.color(context, onDarkBackground = themeTextIcon.luminance() > 0.5f)
-    val textIcon = if (state.textIconColorOverride == TextIconColorOverride.ACCENT) searchIcon else themeTextIcon
+    val textIcon =
+        if (state.textIconColorOverride == TextIconColorOverride.ACCENT) {
+            accent.color(context, onDarkBackground = themeTextIcon.luminance() > 0.5f)
+        } else {
+            themeTextIcon
+        }
     return PreviewColors(
         background = background,
         border = border,
         textIcon = textIcon,
-        searchIcon = searchIcon,
         outerLayer =
             if (state.outerLayerColor == OuterLayerColor.ACCENT) accent.color(context, isDarkBackground) else background,
     )

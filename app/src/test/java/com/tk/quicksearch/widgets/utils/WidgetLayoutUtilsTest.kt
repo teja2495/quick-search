@@ -18,11 +18,11 @@ class WidgetLayoutUtilsTest {
     }
 
     @Test
-    fun `a single row keeps the default bar height`() {
+    fun `a single row makes a 58dp bar`() {
         val grid = WidgetLayoutUtils.customButtonsGrid(count = 3, availableWidth = 256.dp, gap = gap)
 
         assertEquals(1, grid.rows)
-        assertEquals(WidgetLayoutUtils.DEFAULT_HEIGHT_DP.dp, grid.barHeight)
+        assertEquals(58.dp, grid.barHeight)
     }
 
     @Test

@@ -1252,7 +1252,7 @@
     <string name="media_command_next">अगला ट्रैक</string>
     <string name="media_seek_back">15 सेकंड पीछे</string>
     <string name="media_seek_forward">15 सेकंड आगे</string>
-    <string name="widget_custom_buttons_restriction">जब कस्टम बटन सक्रिय हों, तब उपलब्ध नहीं।</string>
+    <string name="widget_custom_buttons_restriction">माइक सहित एक से अधिक बटन होने पर उपलब्ध नहीं।</string>
     <string name="widget_custom_buttons_title">कस्टम बटन</string>
     <string name="widget_custom_buttons_widget_title">कस्टम बटन विजेट</string>
     <string name="widget_media_controls_widget_title">मीडिया कंट्रोल विजेट</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">ऊर्ध्वाधर</string>
     <string name="widget_slider_radius">कोने की गोलाई</string>
     <string name="widget_slider_transparency_background">पृष्ठभूमि</string>
+    <string name="widget_slider_transparency_outer_layer">बाहरी परत</string>
     <string name="widget_slider_transparency_border">बॉर्डर</string>
     <string name="widget_text_icon_color">टेक्स्ट और आइकन रंग</string>
     <string name="widget_outer_layer_color">बाहरी परत का रंग</string>

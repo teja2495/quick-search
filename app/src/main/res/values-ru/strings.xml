@@ -1282,7 +1282,7 @@
     <string name="media_command_next">Следующий трек</string>
     <string name="media_seek_back">Назад на 15 секунд</string>
     <string name="media_seek_forward">Вперёд на 15 секунд</string>
-    <string name="widget_custom_buttons_restriction">Недоступно, когда активны кастомные кнопки.</string>
+    <string name="widget_custom_buttons_restriction">Недоступно, если кнопок больше одной, включая микрофон.</string>
     <string name="widget_custom_buttons_title">Кастомные кнопки</string>
     <string name="widget_custom_buttons_widget_title">Виджет с кастомными кнопками</string>
     <string name="widget_media_controls_widget_title">Виджет управления медиа</string>
@@ -1349,6 +1349,7 @@
     <string name="widget_slider_internal_padding_vertical">По вертикали</string>
     <string name="widget_slider_radius">Радиус скругления углов</string>
     <string name="widget_slider_transparency_background">Фон</string>
+    <string name="widget_slider_transparency_outer_layer">Внешний слой</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Цвет текста и значков</string>
     <string name="widget_outer_layer_color">Цвет внешнего слоя</string>

@@ -106,16 +106,10 @@ object WidgetColorUtils {
     ): Color {
         val isWhite =
             when (textIconColorOverride) {
-                TextIconColorOverride.WHITE -> {
-                    true
-                }
+                // White and Black are exactly that, whatever the background.
+                TextIconColorOverride.WHITE -> return AppColors.WidgetTextLight
+                TextIconColorOverride.BLACK -> return AppColors.WidgetTextDark
 
-                // white text/icons
-                TextIconColorOverride.BLACK -> {
-                    false
-                }
-
-                // black text/icons
                 // Accent picks its light or dark shade the way the theme picks white or black;
                 // callers swap in the accent with [accentColorRes].
                 TextIconColorOverride.THEME, TextIconColorOverride.ACCENT -> { // follow theme
@@ -133,22 +127,6 @@ object WidgetColorUtils {
             }
         return getTextIconColor(isWhite, backgroundAlpha)
     }
-
-    /**
-     * Accent color for the search bar's search icon: Material 3 primary, from the wallpaper on
-     * Android 12+. It switches with the system when [followsSystem]; otherwise its shade sits
-     * against [textIconColor], the lighter accent beside light text and the darker beside dark.
-     */
-    @ColorRes
-    fun searchIconAccentColorRes(
-        textIconColor: Color,
-        followsSystem: Boolean,
-    ): Int =
-        if (followsSystem) {
-            R.color.quick_search_widget_search_accent
-        } else {
-            accentColorRes(onDarkBackground = textIconColor.luminance() > 0.5f)
-        }
 
     /** The wallpaper accent shade that reads on a dark or light background. */
     @ColorRes

@@ -9,11 +9,10 @@ import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.widgets.utils.WidgetPreferences
 
-/** Show Label switch tile at [index] of [count]; custom buttons leave no room for the label. */
+/** Show Label switch tile at [index] of [count]; more than one button leaves no room for the label. */
 @Composable
 fun WidgetToggleSection(
     state: WidgetPreferences,
-    hasCustomButtons: Boolean,
     index: Int = 0,
     count: Int = 1,
     onStateChange: (WidgetPreferences) -> Unit,
@@ -24,7 +23,7 @@ fun WidgetToggleSection(
         icon = MaterialSymbols.Label,
         checked = state.showLabel,
         onCheckedChange = { enabled ->
-            if (enabled && hasCustomButtons) {
+            if (enabled && state.hasMultipleSearchBarButtons) {
                 AppMessages.show(context, R.string.widget_custom_buttons_restriction)
             } else {
                 onStateChange(state.copy(showLabel = enabled))

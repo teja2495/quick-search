@@ -1266,7 +1266,7 @@
     <string name="media_command_next">Наступний трек</string>
     <string name="media_seek_back">Перемотати на 15 секунд назад</string>
     <string name="media_seek_forward">Уперед на 15 секунд</string>
-    <string name="widget_custom_buttons_restriction">Недоступно, якщо активні спеціальні кнопки.</string>
+    <string name="widget_custom_buttons_restriction">Недоступно, якщо кнопок більше однієї, включно з мікрофоном.</string>
     <string name="widget_custom_buttons_title">Спеціальні кнопки</string>
     <string name="widget_custom_buttons_widget_title">Віджет спеціальних кнопок</string>
     <string name="widget_media_controls_widget_title">Віджет керування медіа</string>
@@ -1333,6 +1333,7 @@
     <string name="widget_slider_internal_padding_vertical">Вертикальний</string>
     <string name="widget_slider_radius">Радіус кута</string>
     <string name="widget_slider_transparency_background">Фон</string>
+    <string name="widget_slider_transparency_outer_layer">Зовнішній шар</string>
     <string name="widget_slider_transparency_border">Рамка</string>
     <string name="widget_text_icon_color">Колір тексту та значка</string>
     <string name="widget_outer_layer_color">Колір зовнішнього шару</string>

@@ -1236,7 +1236,7 @@
     <string name="media_command_next">다음 트랙</string>
     <string name="media_seek_back">15초 뒤로</string>
     <string name="media_seek_forward">15초 앞으로</string>
-    <string name="widget_custom_buttons_restriction">맞춤 버튼이 활성화되어 있을 때는 사용할 수 없습니다.</string>
+    <string name="widget_custom_buttons_restriction">마이크를 포함해 버튼이 두 개 이상이면 사용할 수 없습니다.</string>
     <string name="widget_custom_buttons_title">맞춤 버튼</string>
     <string name="widget_custom_buttons_widget_title">맞춤 버튼 위젯</string>
     <string name="widget_media_controls_widget_title">미디어 제어 위젯</string>
@@ -1300,6 +1300,7 @@
     <string name="widget_slider_internal_padding_vertical">세로</string>
     <string name="widget_slider_radius">모서리 둥글기</string>
     <string name="widget_slider_transparency_background">배경</string>
+    <string name="widget_slider_transparency_outer_layer">바깥 레이어</string>
     <string name="widget_slider_transparency_border">테두리</string>
     <string name="widget_text_icon_color">글자 및 아이콘 색상</string>
     <string name="widget_outer_layer_color">바깥 레이어 색상</string>

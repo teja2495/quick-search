@@ -207,6 +207,7 @@ fun WidgetConfigScreen(
                 WidgetSlidersSection(
                     state = constrainedState,
                     showBorderControls = !isMediaControls && !isNote && !isAtAGlance,
+                    showOuterLayer = widgetVariant == WidgetVariant.STANDARD,
                     onStateChange = onConstrainedStateChange,
                 )
                 if (isNote || isAtAGlance) {
@@ -244,7 +245,6 @@ fun WidgetConfigScreen(
                         )
                         WidgetToggleSection(
                             state = constrainedState,
-                            hasCustomButtons = constrainedState.hasCustomButtons,
                             index = tileIndex++,
                             count = tileCount,
                             onStateChange = onConstrainedStateChange,

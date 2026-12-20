@@ -1252,7 +1252,7 @@
     <string name="media_command_next">اگلا ٹریک</string>
     <string name="media_seek_back">15 سیکنڈ ریوائنڈ کریں</string>
     <string name="media_seek_forward">15 سیکنڈ فارورڈ کریں</string>
-    <string name="widget_custom_buttons_restriction">حسب ضرورت بٹن فعال ہونے پر دستیاب نہیں ہے۔</string>
+    <string name="widget_custom_buttons_restriction">مائیک سمیت ایک سے زیادہ بٹن ہونے پر دستیاب نہیں ہے۔</string>
     <string name="widget_custom_buttons_title">حسب ضرورت بٹن</string>
     <string name="widget_custom_buttons_widget_title">حسب ضرورت بٹن ویجیٹ</string>
     <string name="widget_media_controls_widget_title">میڈیا کنٹرولز ویجیٹ</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">عمودی</string>
     <string name="widget_slider_radius">کونے کا رداس</string>
     <string name="widget_slider_transparency_background">پس منظر</string>
+    <string name="widget_slider_transparency_outer_layer">بیرونی پرت</string>
     <string name="widget_slider_transparency_border">بارڈر</string>
     <string name="widget_text_icon_color">متن اور آئیکن کا رنگ</string>
     <string name="widget_outer_layer_color">بیرونی پرت کا رنگ</string>

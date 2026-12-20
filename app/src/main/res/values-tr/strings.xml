@@ -1252,7 +1252,7 @@
     <string name="media_command_next">Sonraki Parça</string>
     <string name="media_seek_back">15 Saniye Geri</string>
     <string name="media_seek_forward">15 Saniye İleri</string>
-    <string name="widget_custom_buttons_restriction">Özel butonlar aktifken kullanılamaz.</string>
+    <string name="widget_custom_buttons_restriction">Mikrofon dahil birden fazla buton varken kullanılamaz.</string>
     <string name="widget_custom_buttons_title">Özel butonlar</string>
     <string name="widget_custom_buttons_widget_title">Özel butonlar widget\'ı</string>
     <string name="widget_media_controls_widget_title">Medya Kontrolleri Widget\'ı</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">Dikey</string>
     <string name="widget_slider_radius">Köşe yuvarlama</string>
     <string name="widget_slider_transparency_background">Arka plan</string>
+    <string name="widget_slider_transparency_outer_layer">Dış Katman</string>
     <string name="widget_slider_transparency_border">Kenarlık</string>
     <string name="widget_text_icon_color">Metin &amp; simge rengi</string>
     <string name="widget_outer_layer_color">Dış Katman Rengi</string>

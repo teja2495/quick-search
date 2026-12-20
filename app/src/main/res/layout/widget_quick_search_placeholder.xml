@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The search widget at its default settings (light or dark with the system), for the widget picker and while it first loads:
-     a 72dp pill holding the bar (search icon and label in the accent color) and the mic's circle.
+<!-- The search widget at its default settings (light or dark with the system) but without the accent color, for the widget picker and while it first loads:
+     a 72dp pill holding the bar (search icon and label) and the mic's circle.
      Keep in step with WidgetContent and WidgetLayoutUtils.searchActionLayout. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -25,7 +25,7 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:text="@string/app_name"
-            android:textColor="@color/quick_search_widget_search_accent"
+            android:textColor="@color/widget_note_placeholder_content"
             android:textSize="16sp" />
 
         <ImageView
@@ -36,7 +36,7 @@
             android:contentDescription="@string/common_search"
             android:padding="11.5dp"
             android:src="@drawable/ic_widget_search"
-            android:tint="@color/quick_search_widget_search_accent" />
+            android:tint="@color/widget_note_placeholder_content" />
 
     </FrameLayout>
 
@@ -52,7 +52,7 @@
             android:layout_gravity="center"
             android:contentDescription="@string/desc_voice_search_icon"
             android:src="@drawable/ic_widget_mic"
-            android:tint="@color/quick_search_widget_search_accent" />
+            android:tint="@color/widget_note_placeholder_content" />
 
     </FrameLayout>
 

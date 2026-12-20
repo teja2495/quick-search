@@ -1328,7 +1328,7 @@
     <string name="media_command_next">Next Track</string>
     <string name="media_seek_back">Rewind 15 Seconds</string>
     <string name="media_seek_forward">Forward 15 Seconds</string>
-    <string name="widget_custom_buttons_restriction">Not available when custom buttons are active.</string>
+    <string name="widget_custom_buttons_restriction">Not available with more than one button, including the mic.</string>
     <string name="widget_custom_buttons_title">Custom Buttons</string>
     <string name="widget_custom_buttons_widget_title">Custom Buttons Widget</string>
     <string name="widget_media_controls_widget_title">Media Controls Widget</string>
@@ -1393,6 +1393,7 @@
     <string name="widget_slider_internal_padding_vertical">Vertical</string>
     <string name="widget_slider_radius">Corner Radius</string>
     <string name="widget_slider_transparency_background">Background</string>
+    <string name="widget_slider_transparency_outer_layer">Outer Layer</string>
     <string name="widget_slider_transparency_border">Border</string>
     <string name="widget_text_icon_color">Text &amp; Icon Color</string>
     <string name="widget_outer_layer_color">Outer Layer Color</string>

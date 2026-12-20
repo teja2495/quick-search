@@ -1252,7 +1252,7 @@
     <string name="media_command_next">Επόμενο κομμάτι</string>
     <string name="media_seek_back">Πίσω 15 δευτερόλεπτα</string>
     <string name="media_seek_forward">Μπροστά 15 δευτερόλεπτα</string>
-    <string name="widget_custom_buttons_restriction">Μη διαθέσιμο όταν τα προσαρμοσμένα κουμπιά είναι ενεργά.</string>
+    <string name="widget_custom_buttons_restriction">Μη διαθέσιμο με περισσότερα από ένα κουμπιά, μαζί με το μικρόφωνο.</string>
     <string name="widget_custom_buttons_title">Προσαρμοσμένα κουμπιά</string>
     <string name="widget_custom_buttons_widget_title">Widget προσαρμοσμένων κουμπιών</string>
     <string name="widget_media_controls_widget_title">Γραφικό στοιχείο ελέγχου πολυμέσων</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">Κάθετο</string>
     <string name="widget_slider_radius">Ακτίνα γωνίας</string>
     <string name="widget_slider_transparency_background">Φόντο</string>
+    <string name="widget_slider_transparency_outer_layer">Εξωτερικό επίπεδο</string>
     <string name="widget_slider_transparency_border">Περίγραμμα</string>
     <string name="widget_text_icon_color">Χρώμα κειμένου &amp; εικονιδίου</string>
     <string name="widget_outer_layer_color">Χρώμα εξωτερικού επιπέδου</string>

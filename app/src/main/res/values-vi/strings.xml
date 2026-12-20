@@ -1237,7 +1237,7 @@
     <string name="media_command_next">Bài hát tiếp theo</string>
     <string name="media_seek_back">Tua lại 15 giây</string>
     <string name="media_seek_forward">Chuyển tiếp 15 giây</string>
-    <string name="widget_custom_buttons_restriction">Không khả dụng khi các nút tùy chỉnh đang hoạt động.</string>
+    <string name="widget_custom_buttons_restriction">Không khả dụng khi có nhiều hơn một nút, kể cả micrô.</string>
     <string name="widget_custom_buttons_title">Nút tùy chỉnh</string>
     <string name="widget_custom_buttons_widget_title">Tiện ích nút tùy chỉnh</string>
     <string name="widget_media_controls_widget_title">Tiện ích điều khiển phương tiện</string>
@@ -1301,6 +1301,7 @@
     <string name="widget_slider_internal_padding_vertical">Dọc</string>
     <string name="widget_slider_radius">Bán kính góc</string>
     <string name="widget_slider_transparency_background">Nền</string>
+    <string name="widget_slider_transparency_outer_layer">Lớp ngoài</string>
     <string name="widget_slider_transparency_border">Viền</string>
     <string name="widget_text_icon_color">Màu văn bản và biểu tượng</string>
     <string name="widget_outer_layer_color">Màu lớp ngoài</string>

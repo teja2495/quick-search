@@ -1252,7 +1252,7 @@
     <string name="media_command_next">அடுத்த ட்ராக்</string>
     <string name="media_seek_back">15 வினாடிகள் ரீவைண்ட் செய்யவும்</string>
     <string name="media_seek_forward">முன்னோக்கி 15 வினாடிகள்</string>
-    <string name="widget_custom_buttons_restriction">தனிப்பயன் பொத்தான்கள் செயலில் இருக்கும்போது கிடைக்காது.</string>
+    <string name="widget_custom_buttons_restriction">மைக் உட்பட ஒன்றுக்கு மேற்பட்ட பொத்தான்கள் இருக்கும்போது கிடைக்காது.</string>
     <string name="widget_custom_buttons_title">தனிப்பயன் பொத்தான்கள்</string>
     <string name="widget_custom_buttons_widget_title">தனிப்பயன் பொத்தான்கள் விட்ஜெட்</string>
     <string name="widget_media_controls_widget_title">மீடியா கட்டுப்பாடுகள் விட்ஜெட்</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">செங்குத்து</string>
     <string name="widget_slider_radius">மூலை ஆரம்</string>
     <string name="widget_slider_transparency_background">பின்னணி</string>
+    <string name="widget_slider_transparency_outer_layer">வெளிப்புற அடுக்கு</string>
     <string name="widget_slider_transparency_border">எல்லை</string>
     <string name="widget_text_icon_color">உரை &amp; ஐகான் நிறம்</string>
     <string name="widget_outer_layer_color">வெளிப்புற அடுக்கு நிறம்</string>

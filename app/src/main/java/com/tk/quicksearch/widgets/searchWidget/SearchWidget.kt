@@ -200,8 +200,7 @@ class SearchWidget(
             } else {
                 null
             }
-        // The pill is the theme background at half its opacity, so the background opacity slider
-        // changes it too. The color is drawn into the bitmap: a tint drops the color's alpha.
+        // The pill has its own opacity, separate from the background's. The color is drawn into the bitmap: a tint drops the color's alpha.
         val groupFillBitmap =
             if (isSearchBar) {
                 WidgetBitmapUtils.createWidgetBitmap(
@@ -209,7 +208,7 @@ class SearchWidget(
                     heightPx = groupHeightPx,
                     backgroundColor =
                         (colors.outerLayerColor ?: colors.backgroundColor)
-                            .copy(alpha = colors.backgroundColor.alpha * SEARCH_GROUP_FILL_ALPHA),
+                            .copy(alpha = config.outerLayerAlpha),
                     borderColor = null,
                     borderWidthPx = 0,
                     cornerRadiusPx = groupCornerRadiusPx,
@@ -269,7 +268,6 @@ class SearchWidget(
                     useDefaultBackground = hasDefaultBackground,
                     textIconColor = colors.textIconColor,
                     textIconColorProvider = colors.textIconColorProvider,
-                    searchIconColorProvider = colors.searchIconColorProvider,
                     backgroundColorProvider = colors.backgroundColorProvider,
                     cornerRadius = config.borderRadiusDp.dp,
                     iconSize = searchIconSize,
@@ -317,8 +315,7 @@ class SearchWidget(
         val backgroundColorProvider: ColorProvider = ColorProvider(backgroundColor),
         val borderColorProvider: ColorProvider? = borderColor?.let(::ColorProvider),
         val textIconColorProvider: ColorProvider = ColorProvider(textIconColor),
-        val searchIconColorProvider: ColorProvider = textIconColorProvider,
-        /** The outer layer's opaque color when it isn't the background's; drawn at the background's opacity. */
+        /** The outer layer's opaque color when it isn't the background's. */
         val outerLayerColor: Color? = null,
     )
 
@@ -395,27 +392,16 @@ class SearchWidget(
         // Accent text takes the accent shade that reads where the theme would put white or black.
         val textIconColor =
             if (usesAccentText) accent(themeTextIconColor.luminance() > 0.5f) else themeTextIconColor
+        // Backgrounds that switch with the system need text that switches with them.
         val textIconFollowsSystem =
-            useDynamicSystemColors && config.textIconColorOverride == TextIconColorOverride.THEME
-
-        val searchIconColorRes =
-            WidgetColorUtils.searchIconAccentColorRes(
-                textIconColor = themeTextIconColor,
-                followsSystem = useDynamicSystemColors && (textIconFollowsSystem || usesAccentText),
-            )
+            (useDynamicSystemColors || deviceThemeBackgroundColorRes != null) &&
+                (usesAccentText || config.textIconColorOverride == TextIconColorOverride.THEME)
         return WidgetColors(
             backgroundColor = backgroundColor,
             borderColor = borderColor,
             textIconColor = textIconColor,
             outerLayerColor =
                 if (config.outerLayerColor == OuterLayerColor.ACCENT) accent(isDarkBackground) else null,
-            searchIconColorProvider =
-                when {
-                    fixedAccent == null -> ColorProvider(searchIconColorRes)
-                    useDynamicSystemColors && (textIconFollowsSystem || usesAccentText) ->
-                        DayNightColorProvider(day = accent(false), night = accent(true))
-                    else -> ColorProvider(accent(themeTextIconColor.luminance() > 0.5f))
-                },
             backgroundColorProvider =
                 if (deviceThemeBackgroundColorRes != null) {
                     ColorProvider(deviceThemeBackgroundColorRes)
@@ -457,7 +443,7 @@ class SearchWidget(
                     null
                 },
             textIconColorProvider =
-                if (useDynamicSystemColors && usesAccentText) {
+                if (textIconFollowsSystem && usesAccentText) {
                     if (fixedAccent == null) {
                         // A resource, so the launcher switches the accent shade with dark mode.
                         ColorProvider(R.color.quick_search_widget_search_accent)
@@ -496,6 +482,3 @@ class SearchWidget(
             putExtra(EXTRA_MIC_ACTION, micAction.value)
         }
 }
-
-/** Opacity of the search bar's outer pill relative to the theme background. */
-private const val SEARCH_GROUP_FILL_ALPHA = 0.5f

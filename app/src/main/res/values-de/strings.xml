@@ -1252,7 +1252,7 @@
     <string name="media_command_next">Nächster Titel</string>
     <string name="media_seek_back">15 Sekunden zurück</string>
     <string name="media_seek_forward">15 Sekunden vor</string>
-    <string name="widget_custom_buttons_restriction">Nicht verfügbar, wenn benutzerdefinierte Schaltflächen aktiv sind.</string>
+    <string name="widget_custom_buttons_restriction">Nicht verfügbar bei mehr als einer Schaltfläche, einschließlich Mikrofon.</string>
     <string name="widget_custom_buttons_title">Benutzerdefinierte Schaltflächen</string>
     <string name="widget_custom_buttons_widget_title">Widget mit benutzerdefinierten Schaltflächen</string>
     <string name="widget_media_controls_widget_title">Mediensteuerungs-Widget</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">Vertikal</string>
     <string name="widget_slider_radius">Eckenradius</string>
     <string name="widget_slider_transparency_background">Hintergrund</string>
+    <string name="widget_slider_transparency_outer_layer">Äußere Ebene</string>
     <string name="widget_slider_transparency_border">Rahmen</string>
     <string name="widget_text_icon_color">Text- &amp; Symbolfarbe</string>
     <string name="widget_outer_layer_color">Farbe der äußeren Ebene</string>

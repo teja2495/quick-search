@@ -1252,7 +1252,7 @@
     <string name="media_command_next">পরবর্তী ট্র্যাক</string>
     <string name="media_seek_back">15 সেকেন্ড রিওয়াইন্ড করুন</string>
     <string name="media_seek_forward">15 সেকেন্ড ফরওয়ার্ড করুন</string>
-    <string name="widget_custom_buttons_restriction">কাস্টম বোতাম সক্রিয় থাকা অবস্থায় উপলব্ধ নয়।</string>
+    <string name="widget_custom_buttons_restriction">মাইকসহ একটির বেশি বোতাম থাকলে উপলব্ধ নয়।</string>
     <string name="widget_custom_buttons_title">কাস্টম বোতাম</string>
     <string name="widget_custom_buttons_widget_title">কাস্টম বোতাম উইজেট</string>
     <string name="widget_media_controls_widget_title">মিডিয়া কন্ট্রোল উইজেট</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">উল্লম্ব</string>
     <string name="widget_slider_radius">কোণার ব্যাসার্ধ</string>
     <string name="widget_slider_transparency_background">পটভূমি</string>
+    <string name="widget_slider_transparency_outer_layer">বাইরের স্তর</string>
     <string name="widget_slider_transparency_border">বর্ডার</string>
     <string name="widget_text_icon_color">টেক্সট এবং আইকনের রঙ</string>
     <string name="widget_outer_layer_color">বাইরের স্তরের রং</string>

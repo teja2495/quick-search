@@ -40,7 +40,7 @@ fun WidgetSearchIconSection(
         SearchIconChoiceSegmentedButtonRow(
             selectedDisplay = state.searchIconDisplay,
             onSelectionChange = { display ->
-                if (display != SearchIconDisplay.LEFT && state.hasCustomButtons) {
+                if (display != SearchIconDisplay.LEFT && state.hasMultipleSearchBarButtons) {
                     AppMessages.show(context, R.string.widget_custom_buttons_restriction)
                 } else {
                     onStateChange(state.copy(searchIconDisplay = display))

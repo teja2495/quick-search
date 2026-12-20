@@ -1252,7 +1252,7 @@
     <string name="media_command_next">తదుపరి ట్రాక్</string>
     <string name="media_seek_back">15 సెకన్లు వెనక్కి</string>
     <string name="media_seek_forward">15 సెకన్లు ముందుకు</string>
-    <string name="widget_custom_buttons_restriction">కస్టమ్ బటన్‌లు సక్రియంగా ఉన్నప్పుడు అందుబాటులో ఉండదు.</string>
+    <string name="widget_custom_buttons_restriction">మైక్‌తో సహా ఒకటి కంటే ఎక్కువ బటన్‌లు ఉన్నప్పుడు అందుబాటులో ఉండదు.</string>
     <string name="widget_custom_buttons_title">కస్టమ్ బటన్‌లు</string>
     <string name="widget_custom_buttons_widget_title">కస్టమ్ బటన్‌ల విడ్జెట్</string>
     <string name="widget_media_controls_widget_title">మీడియా నియంత్రణల విడ్జెట్</string>
@@ -1317,6 +1317,7 @@
     <string name="widget_slider_internal_padding_vertical">నిలువుగా</string>
     <string name="widget_slider_radius">మూలల వ్యాసార్థం</string>
     <string name="widget_slider_transparency_background">నేపథ్యం</string>
+    <string name="widget_slider_transparency_outer_layer">బయటి పొర</string>
     <string name="widget_slider_transparency_border">అంచు</string>
     <string name="widget_text_icon_color">టెక్స్ట్ &amp; ఐకాన్ రంగు</string>
     <string name="widget_outer_layer_color">బయటి పొర రంగు</string>

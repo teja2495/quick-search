@@ -1253,7 +1253,7 @@
     <string name="media_command_next">Próxima faixa</string>
     <string name="media_seek_back">Voltar 15 segundos</string>
     <string name="media_seek_forward">Avançar 15 segundos</string>
-    <string name="widget_custom_buttons_restriction">Não disponível quando os botões personalizados estão ativos.</string>
+    <string name="widget_custom_buttons_restriction">Não disponível com mais de um botão, incluindo o microfone.</string>
     <string name="widget_custom_buttons_title">Botões personalizados</string>
     <string name="widget_custom_buttons_widget_title">Widget de botões personalizados</string>
     <string name="widget_media_controls_widget_title">Widget de controles de mídia</string>
@@ -1318,6 +1318,7 @@
     <string name="widget_slider_internal_padding_vertical">Vertical</string>
     <string name="widget_slider_radius">Raio do canto</string>
     <string name="widget_slider_transparency_background">Fundo</string>
+    <string name="widget_slider_transparency_outer_layer">Camada externa</string>
     <string name="widget_slider_transparency_border">Borda</string>
     <string name="widget_text_icon_color">Cor do texto e do ícone</string>
     <string name="widget_outer_layer_color">Cor da camada externa</string>

@@ -1170,7 +1170,7 @@
     <string name="media_command_next">แทร็กถัดไป</string>
     <string name="media_seek_back">ย้อนกลับ 15 วินาที</string>
     <string name="media_seek_forward">เดินหน้า 15 วินาที</string>
-    <string name="widget_custom_buttons_restriction">ใช้ไม่ได้เมื่อเปิดใช้ปุ่มที่กำหนดเอง</string>
+    <string name="widget_custom_buttons_restriction">ใช้ไม่ได้เมื่อมีปุ่มมากกว่าหนึ่งปุ่ม รวมถึงไมโครโฟน</string>
     <string name="widget_custom_buttons_title">ปุ่มที่กำหนดเอง</string>
     <string name="widget_custom_buttons_widget_title">วิดเจ็ตปุ่มที่กำหนดเอง</string>
     <string name="widget_media_controls_widget_title">วิดเจ็ตตัวควบคุมสื่อ</string>
@@ -1234,6 +1234,7 @@
     <string name="widget_slider_internal_padding_vertical">แนวตั้ง</string>
     <string name="widget_slider_radius">รัศมีมุม</string>
     <string name="widget_slider_transparency_background">พื้นหลัง</string>
+    <string name="widget_slider_transparency_outer_layer">ชั้นนอก</string>
     <string name="widget_slider_transparency_border">เส้นขอบ</string>
     <string name="widget_text_icon_color">สีข้อความและไอคอน</string>
     <string name="widget_outer_layer_color">สีชั้นนอก</string>

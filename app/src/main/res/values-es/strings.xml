@@ -1253,7 +1253,7 @@
     <string name="media_command_next">Pista siguiente</string>
     <string name="media_seek_back">Retroceder 15 segundos</string>
     <string name="media_seek_forward">Avanzar 15 segundos</string>
-    <string name="widget_custom_buttons_restriction">No disponible cuando los botones personalizados están activos.</string>
+    <string name="widget_custom_buttons_restriction">No disponible con más de un botón, incluido el micrófono.</string>
     <string name="widget_custom_buttons_title">Botones personalizados</string>
     <string name="widget_custom_buttons_widget_title">Widget de botones personalizados</string>
     <string name="widget_media_controls_widget_title">Widget de controles multimedia</string>
@@ -1318,6 +1318,7 @@
     <string name="widget_slider_internal_padding_vertical">Vertical</string>
     <string name="widget_slider_radius">Radio de las esquinas</string>
     <string name="widget_slider_transparency_background">Fondo</string>
+    <string name="widget_slider_transparency_outer_layer">Capa exterior</string>
     <string name="widget_slider_transparency_border">Borde</string>
     <string name="widget_text_icon_color">Color de texto e iconos</string>
     <string name="widget_outer_layer_color">Color de la capa exterior</string>

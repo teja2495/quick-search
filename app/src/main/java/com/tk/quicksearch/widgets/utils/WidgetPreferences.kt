@@ -111,10 +111,15 @@ internal object WidgetDefaults {
 
     /** A new search bar widget's look; other widgets start at the defaults above. */
     const val SEARCH_BAR_BACKGROUND_ALPHA = 0.5f
+    const val SEARCH_BAR_OUTER_LAYER_ALPHA = 0.25f
     const val SEARCH_BAR_BORDER_ALPHA = 0.5f
     const val SEARCH_BAR_BORDER_WIDTH_DP = 1f
     const val SEARCH_BAR_ICON_SIZE_SCALE = 1.1f
     const val BORDER_ALPHA = BACKGROUND_ALPHA
+
+    /** Outer layer opacity relative to the background's, for widgets saved before it had its own. */
+    const val LEGACY_OUTER_LAYER_ALPHA_RATIO = 0.5f
+    const val OUTER_LAYER_ALPHA = BACKGROUND_ALPHA * LEGACY_OUTER_LAYER_ALPHA_RATIO
     val MIC_ACTION = MicAction.DEFAULT_VOICE_SEARCH
     val TEXT_ICON_COLOR_OVERRIDE = TextIconColorOverride.WHITE
     const val INTERNAL_HORIZONTAL_PADDING_DP = 0f
@@ -157,6 +162,7 @@ private object WidgetKeys {
     val BACKGROUND_COLOR = intPreferencesKey("quick_search_widget_background_color")
     val BACKGROUND_ALPHA = floatPreferencesKey("quick_search_widget_background_alpha")
     val BORDER_ALPHA = floatPreferencesKey("quick_search_widget_border_alpha")
+    val OUTER_LAYER_ALPHA = floatPreferencesKey("quick_search_widget_outer_layer_alpha")
     val MIC_ACTION = stringPreferencesKey("quick_search_widget_mic_action")
     val TEXT_ICON_COLOR_OVERRIDE =
         stringPreferencesKey("quick_search_widget_text_icon_color_override")
@@ -210,6 +216,8 @@ data class WidgetPreferences(
     val customTextIconColor: Int? = null,
     /** The search bar's outer layer color. */
     val outerLayerColor: OuterLayerColor = OuterLayerColor.THEME,
+    /** The search bar's outer layer opacity, separate from [backgroundAlpha]. */
+    val outerLayerAlpha: Float = WidgetDefaults.OUTER_LAYER_ALPHA,
     val internalHorizontalPaddingDp: Float = WidgetDefaults.INTERNAL_HORIZONTAL_PADDING_DP,
     val internalVerticalPaddingDp: Float = WidgetDefaults.INTERNAL_VERTICAL_PADDING_DP,
     val useDeviceThemeBackground: Boolean = WidgetDefaults.USE_DEVICE_THEME_BACKGROUND,
@@ -239,9 +247,16 @@ data class WidgetPreferences(
     val hasCustomButtons: Boolean
         get() = customButtons.any { it != null }
 
+    /**
+     * Whether the search bar holds more than one button, counting the mic. Only a lone button leaves
+     * room for the label and a centered or hidden search icon.
+     */
+    val hasMultipleSearchBarButtons: Boolean
+        get() = customButtons.count { it != null } + (if (micAction != OFF) 1 else 0) > 1
+
     fun coerceToValidRanges(): WidgetPreferences {
         val normalizedButtons = customButtons.take(WidgetButtonSlotConfig.MAX_COUNT)
-        val hasCustomButtons = normalizedButtons.any { it != null }
+        val hasMultipleButtons = copy(customButtons = normalizedButtons).hasMultipleSearchBarButtons
         return copy(
             borderRadiusDp =
                 borderRadiusDp.coerceFiniteIn(
@@ -263,6 +278,11 @@ data class WidgetPreferences(
                     WidgetRanges.BACKGROUND_ALPHA_MIN,
                     WidgetRanges.BACKGROUND_ALPHA_MAX,
                 ),
+            outerLayerAlpha =
+                outerLayerAlpha.coerceFiniteIn(
+                    WidgetRanges.BACKGROUND_ALPHA_MIN,
+                    WidgetRanges.BACKGROUND_ALPHA_MAX,
+                ),
             iconSizeScale =
                 iconSizeScale.coerceFiniteIn(
                     WidgetRanges.ICON_SIZE_SCALE_MIN,
@@ -280,9 +300,9 @@ data class WidgetPreferences(
                     WidgetRanges.INTERNAL_VERTICAL_PADDING_MAX,
                 ),
             customButtons = normalizedButtons,
-            showLabel = if (hasCustomButtons) false else showLabel,
+            showLabel = if (hasMultipleButtons) false else showLabel,
             searchIconDisplay =
-                if (hasCustomButtons) {
+                if (hasMultipleButtons) {
                     SearchIconDisplay.LEFT
                 } else {
                     searchIconDisplay
@@ -359,6 +379,7 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
         outerLayerColor =
             this[WidgetKeys.OUTER_LAYER_COLOR]?.let { value -> OuterLayerColor.entries.find { it.value == value } }
                 ?: OuterLayerColor.THEME,
+        outerLayerAlpha = storedOuterLayerAlpha(),
         internalHorizontalPaddingDp =
             this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING]
                 ?: WidgetDefaults.INTERNAL_HORIZONTAL_PADDING_DP,
@@ -376,6 +397,11 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
         showEmptyDate = this[WidgetKeys.SHOW_EMPTY_DATE] ?: WidgetDefaults.SHOW_EMPTY_DATE,
     ).coerceToValidRanges()
 }
+
+/** Widgets saved before the outer layer had its own opacity keep the look they had. */
+internal fun Preferences.storedOuterLayerAlpha(): Float =
+    this[WidgetKeys.OUTER_LAYER_ALPHA]
+        ?: ((this[WidgetKeys.BACKGROUND_ALPHA] ?: WidgetDefaults.BACKGROUND_ALPHA) * WidgetDefaults.LEGACY_OUTER_LAYER_ALPHA_RATIO)
 
 internal fun Preferences.storedNoteIds(): List<Long> =
     this[WidgetKeys.NOTE_IDS]?.let(::decodeNoteIds) ?: listOfNotNull(this[WidgetKeys.LEGACY_NOTE_ID])
@@ -407,6 +433,7 @@ fun MutablePreferences.applyWidgetPreferences(
     validated.customTextIconColor?.let { this[WidgetKeys.CUSTOM_TEXT_ICON_COLOR] = it }
         ?: remove(WidgetKeys.CUSTOM_TEXT_ICON_COLOR)
     this[WidgetKeys.OUTER_LAYER_COLOR] = validated.outerLayerColor.value
+    this[WidgetKeys.OUTER_LAYER_ALPHA] = validated.outerLayerAlpha
     this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING] = validated.internalHorizontalPaddingDp
     this[WidgetKeys.INTERNAL_VERTICAL_PADDING] = validated.internalVerticalPaddingDp
     this[WidgetKeys.USE_DEVICE_THEME_BACKGROUND] = validated.useDeviceThemeBackground
@@ -567,8 +594,8 @@ fun WidgetPreferences.enforceVariantConstraints(variant: WidgetVariant): WidgetP
 }
 
 /**
- * A new search bar widget's starting look: a 1dp border, background and border at 50%, the search
- * icon on the left, the Quick Search label shown and icons at 110%. Where Quick Search reads the
+ * A new search bar widget's starting look: a 1dp border, background and border at 50%, the
+ * outer layer at 25%, the search icon on the left, the Quick Search label shown and icons at 110%. Where Quick Search reads the
  * wallpaper's accent ([useAccent], see [WidgetAccent.readsWallpaper]), text, icons, border and outer
  * layer start in that accent; otherwise text and icons follow the theme and the outer layer is the
  * theme background. Unless a Material You or custom background is already set, the widget's light,
@@ -592,6 +619,7 @@ internal fun WidgetPreferences.withSearchBarDefaults(
                     }
                 },
             backgroundAlpha = WidgetDefaults.SEARCH_BAR_BACKGROUND_ALPHA,
+            outerLayerAlpha = WidgetDefaults.SEARCH_BAR_OUTER_LAYER_ALPHA,
             borderAlpha = WidgetDefaults.SEARCH_BAR_BORDER_ALPHA,
             borderWidthDp = WidgetDefaults.SEARCH_BAR_BORDER_WIDTH_DP,
             searchIconDisplay = SearchIconDisplay.LEFT,

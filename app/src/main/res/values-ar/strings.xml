@@ -1312,7 +1312,7 @@
     <string name="media_command_next">المقطع التالي</string>
     <string name="media_seek_back">ترجيع 15 ثانية</string>
     <string name="media_seek_forward">تقديم 15 ثانية</string>
-    <string name="widget_custom_buttons_restriction">غير متاح عندما تكون الأزرار المخصصة مفعلة.</string>
+    <string name="widget_custom_buttons_restriction">غير متاح عند وجود أكثر من زر واحد، بما في ذلك الميكروفون.</string>
     <string name="widget_custom_buttons_title">أزرار مخصصة</string>
     <string name="widget_custom_buttons_widget_title">عنصر واجهة مستخدم الأزرار المخصصة</string>
     <string name="widget_media_controls_widget_title">أداة التحكم في الوسائط</string>
@@ -1381,6 +1381,7 @@
     <string name="widget_slider_internal_padding_vertical">رأسي</string>
     <string name="widget_slider_radius">استدارة الحواف</string>
     <string name="widget_slider_transparency_background">الخلفية</string>
+    <string name="widget_slider_transparency_outer_layer">الطبقة الخارجية</string>
     <string name="widget_slider_transparency_border">الإطار</string>
     <string name="widget_text_icon_color">لون النص والأيقونات</string>
     <string name="widget_outer_layer_color">لون الطبقة الخارجية</string>

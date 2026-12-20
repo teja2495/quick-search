@@ -27,12 +27,14 @@ import java.util.Locale
 
 /**
  * Corner radius, border width and transparency as one group of tiles. [leadingTile] adds a tile of
- * the caller's own sliders (a widget's font size) at the top of the group.
+ * the caller's own sliders (a widget's font size) at the top of the group. [showOuterLayer] adds
+ * the search bar's outer layer transparency, next to the background's.
  */
 @Composable
 fun WidgetSlidersSection(
     state: WidgetPreferences,
     showBorderControls: Boolean = true,
+    showOuterLayer: Boolean = false,
     leadingTile: (@Composable ColumnScope.() -> Unit)? = null,
     onStateChange: (WidgetPreferences) -> Unit,
 ) {
@@ -78,6 +80,20 @@ fun WidgetSlidersSection(
                     labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     onValueChange = { onStateChange(state.copy(backgroundAlpha = it)) },
                 )
+                if (showOuterLayer) {
+                    SliderRow(
+                        label = stringResource(R.string.widget_slider_transparency_outer_layer),
+                        value = state.outerLayerAlpha,
+                        valueRange = 0f..1f,
+                        // 5% steps: the outer layer is usually faint, and starts at 25%.
+                        steps = 20,
+                        valueFormatter = { "${(it * 100).roundToInt()}%" },
+                        labelTextStyle = MaterialTheme.typography.bodyMedium,
+                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        showTicks = false,
+                        onValueChange = { onStateChange(state.copy(outerLayerAlpha = it)) },
+                    )
+                }
                 SliderRow(
                     label = stringResource(R.string.widget_slider_transparency_border),
                     value = state.borderAlpha,
