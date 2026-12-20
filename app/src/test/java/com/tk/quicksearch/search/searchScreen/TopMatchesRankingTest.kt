@@ -2,7 +2,9 @@ package com.tk.quicksearch.search.searchScreen
 
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.models.AppInfo
+import com.tk.quicksearch.search.models.NotedItem
 import com.tk.quicksearch.search.other.OtherSearchItemId
+import com.tk.quicksearch.search.pm.PMItem
 import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchRankingUtils
@@ -402,6 +404,55 @@ class TopMatchesRankingTest {
             matcher.match(primaryText = "Settings", query = query, nickname = "net, wifi"),
         )
     }
+
+    @Test
+    fun bestNotedAndPMMatchesKeepAPlaceWhenTheLimitCutsThem() {
+        val apps = List(4) { topMatch("app$it", priority = 1, secondaryScore = 10L - it, index = it) }
+        val noted = notedMatch("noted", priority = 1)
+        val pm = pmMatch("pm", priority = 3)
+        val candidates = apps + noted + pm + pmMatch("weaker", priority = 5)
+
+        fun included(limit: Int) = includeIntegrationMatches(rankTopMatches(candidates, limit), candidates, limit)
+
+        assertEquals(listOf(apps[0], noted, pm), included(limit = 3))
+        assertEquals(listOf(apps[0]), included(limit = 1))
+    }
+
+    @Test
+    fun notedItemsThatOnlyMatchInTheirBodyAreNotForcedIn() {
+        val apps = List(3) { topMatch("app$it", priority = 1, secondaryScore = 0L, index = it) }
+        val candidates = apps + notedMatch("body only", priority = SearchRankingUtils.PRIORITY_NO_MATCH)
+
+        assertEquals(apps, includeIntegrationMatches(rankTopMatches(candidates, 3), candidates, 3))
+    }
+
+    private fun notedMatch(name: String, priority: Int) =
+        TopMatchItem.Noted(
+            item =
+                NotedItem(
+                    kind = NotedItem.Kind.NOTE,
+                    id = name,
+                    title = name,
+                    subtitle = null,
+                    listTitle = null,
+                    dueAtMillis = null,
+                    isDueTimeSet = false,
+                    updatedAtMillis = 0L,
+                ),
+            priority = priority,
+            sectionOrder = 9,
+            secondaryScore = 0L,
+            index = 0,
+        )
+
+    private fun pmMatch(name: String, priority: Int) =
+        TopMatchItem.PM(
+            item = PMItem(id = name, title = name, host = null),
+            priority = priority,
+            sectionOrder = Int.MAX_VALUE,
+            secondaryScore = 0L,
+            index = 0,
+        )
 
     private fun topMatch(
         name: String,

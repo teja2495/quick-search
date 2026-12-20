@@ -27,6 +27,8 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
+import com.tk.quicksearch.search.pm.PMItem
+import com.tk.quicksearch.search.pm.PMService
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
 import com.tk.quicksearch.search.utils.CachedSearchMatcher
 import com.tk.quicksearch.search.utils.DefaultSearchMatcher
@@ -132,6 +134,14 @@ internal sealed interface TopMatchItem {
         override val index: Int,
     ) : TopMatchItem
 
+    data class PM(
+        val item: PMItem,
+        override val priority: Int,
+        override val sectionOrder: Int,
+        override val secondaryScore: Long,
+        override val index: Int,
+    ) : TopMatchItem
+
     data class Note(
         val note: NoteInfo,
         override val priority: Int,
@@ -165,6 +175,7 @@ internal data class TopMatchInputs(
     val reminders: List<ReminderInfo>,
     val bookmarks: List<BookmarkInfo>,
     val noted: List<com.tk.quicksearch.search.models.NotedItem>,
+    val pm: List<PMItem>,
     val notes: List<NoteInfo>,
     val recencyIndex: com.tk.quicksearch.search.utils.RecentResultRankingUtils.RecencyIndex,
     val getAppNickname: ((String) -> String?)?,
@@ -176,6 +187,7 @@ internal data class TopMatchInputs(
 )
 
 internal fun topMatchInputs(
+    query: String,
     renderingState: SectionRenderingState,
     context: SectionRenderContext,
     params: SectionRenderParams,
@@ -191,6 +203,7 @@ internal fun topMatchInputs(
         reminders = context.remindersList,
         bookmarks = context.bookmarksList,
         noted = context.notedList,
+        pm = PMService.search(query),
         notes = context.notesList,
         recencyIndex = context.recentResultRecencyIndex,
         getAppNickname = params.appsParams?.getAppNickname,
@@ -227,7 +240,7 @@ internal fun rememberTopMatches(
     if (!enabled) {
         return emptyList()
     }
-    val inputs = topMatchInputs(renderingState, context, params)
+    val inputs = topMatchInputs(query, renderingState, context, params)
     return remember(
         query,
         inputs,
@@ -477,6 +490,16 @@ internal fun buildTopMatches(
             )
         }
     }
+    // PM isn't a search section, so it has no place in the section order and loses ties.
+    inputs.pm.forEachIndexed { index, item ->
+        matches += TopMatchItem.PM(
+            item = item,
+            priority = matcher.match(primaryText = item.title, query = queryContext, nickname = item.host),
+            sectionOrder = Int.MAX_VALUE,
+            secondaryScore = 0L,
+            index = index,
+        )
+    }
     if (isTopMatchesSectionEnabled(SearchSection.NOTES)) {
         val noteOrder = order(SearchSection.NOTES)
         inputs.notes.forEachIndexed { index, note ->
@@ -494,10 +517,42 @@ internal fun buildTopMatches(
         }
     }
 
-    return rankTopMatches(
-        matches = filterTopMatchesForActiveQuery(matches, filterStaleCandidates),
+    val candidates = filterTopMatchesForActiveQuery(matches, filterStaleCandidates)
+    return includeIntegrationMatches(
+        ranked = rankTopMatches(matches = candidates, limit = limit),
+        candidates = candidates,
         limit = limit,
     )
+}
+
+/**
+ * Gives the best Noted and the best PM title match a place in [ranked] when the limit cut them.
+ * Neither has an open history, so they lose every tie to results that do. They take the last places,
+ * never the first one, and only from other kinds of results.
+ */
+internal fun includeIntegrationMatches(
+    ranked: List<TopMatchItem>,
+    candidates: List<TopMatchItem>,
+    limit: Int,
+): List<TopMatchItem> {
+    if (ranked.size < limit) return ranked
+    fun isIntegration(item: TopMatchItem) = item is TopMatchItem.Noted || item is TopMatchItem.PM
+    val missing =
+        listOfNotNull(
+            candidates.filterIsInstance<TopMatchItem.Noted>().takeIf { ranked.none { it is TopMatchItem.Noted } },
+            candidates.filterIsInstance<TopMatchItem.PM>().takeIf { ranked.none { it is TopMatchItem.PM } },
+        ).mapNotNull { items ->
+            items.filterNot { SearchRankingUtils.isOtherMatch(it.priority) }.minWithOrNull(TOP_MATCH_COMPARATOR)
+        }.sortedWith(TOP_MATCH_COMPARATOR)
+    if (missing.isEmpty()) return ranked
+    val result = ranked.toMutableList()
+    for (item in missing) {
+        val replaced = result.indexOfLast { !isIntegration(it) }
+        if (replaced < 1) break
+        result.removeAt(replaced)
+        result += item
+    }
+    return result.sortedWith(TOP_MATCH_COMPARATOR)
 }
 
 internal fun appTopMatchPriority(

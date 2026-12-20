@@ -96,6 +96,7 @@ internal fun rememberTopMatchSubmission(
                     isReversed = state.oneHandedMode,
                     bookmarksParams = com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams.current,
                     notedParams = com.tk.quicksearch.search.noted.LocalNotedSectionParams.current,
+                    onPMItemClick = com.tk.quicksearch.search.pm.LocalPMOpener.current,
             )
     // Contact and file lookups debounce longer than the normal Top Matches deadline.
     val isProviderSearchRefreshing =

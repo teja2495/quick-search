@@ -5,6 +5,10 @@ import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,10 +26,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
@@ -39,12 +46,19 @@ import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val REVEAL_MS = 15_000L
 private const val MASKED_VALUE = "••••••••"
+
+/** The most of the screen the sheet takes up, drag handle included. */
+private const val MAX_HEIGHT_FRACTION = 0.8f
+
+/** [AppBottomSheet]'s 4dp handle and its padding. */
+private val DRAG_HANDLE_HEIGHT = 4.dp + DesignTokens.SpacingMedium * 2
 
 private class OpenItem(val item: PMItem, val fields: List<PMField>)
 
@@ -100,10 +114,13 @@ private fun PMItemSheet(activity: FragmentActivity, open: OpenItem, generation: 
         // Keeps the vault out of screenshots, screen recordings and the recent apps preview.
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+        // The sheet adds its drag handle and the navigation bar around this content.
+        val sheetChrome =
+            DRAG_HANDLE_HEIGHT + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         Column(
             modifier =
                 Modifier
-                    .verticalScroll(rememberScrollState())
+                    .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * MAX_HEIGHT_FRACTION - sheetChrome)
                     .padding(horizontal = DesignTokens.SpacingLarge)
                     .padding(bottom = DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
@@ -111,7 +128,11 @@ private fun PMItemSheet(activity: FragmentActivity, open: OpenItem, generation: 
             AppDrawerHeader(onClose = dismiss) {
                 Text(text = open.item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall / 2)) {
+            // Only the fields scroll, so the title and the close button stay in view.
+            Column(
+                modifier = Modifier.weight(1f, fill = false).clip(AppShapes.large).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall / 2),
+            ) {
                 open.fields.forEachIndexed { index, field ->
                     val revealedValue = revealed[field.id]
                     if (revealedValue != null) {
@@ -208,10 +229,10 @@ private fun rememberOneTimeCode(secret: String): String {
     return text
 }
 
-private suspend fun showingErrors(activity: FragmentActivity, body: suspend () -> Unit) {
+internal suspend fun showingErrors(activity: FragmentActivity, body: suspend () -> Unit) {
     try {
         body()
     } catch (error: PMException) {
-        AppMessages.show(activity, error.error.messageRes, long = true)
+        AppMessages.show(activity, error.error.message(activity), long = true)
     }
 }

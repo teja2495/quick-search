@@ -36,6 +36,7 @@ import com.tk.quicksearch.searchEngines.*
 import com.tk.quicksearch.search.searchScreen.ExpandedSection
 import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
 import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
+import com.tk.quicksearch.search.searchScreen.TopMatchItem
 import com.tk.quicksearch.search.searchScreen.hasAnySearchResults
 import com.tk.quicksearch.search.searchScreen.renderSection
 import com.tk.quicksearch.search.searchScreen.SearchTopMatchesState
@@ -492,7 +493,18 @@ internal fun ContentLayout(
     @Composable
     fun renderPMResults() {
         if (!hasQuery || hideResults || isExpanded || isSectionAliasMode || holdRegularSectionsForTopMatches) return
-        PMResultsCard(query = state.query, showWallpaperBackground = effectiveShowWallpaperBackground)
+        // This card touches Top Matches, so it leaves out the items already shown there.
+        val shownInTopMatches =
+            if (showTopMatches) {
+                displayedTopMatches.mapNotNullTo(mutableSetOf()) { (it as? TopMatchItem.PM)?.item?.id }
+            } else {
+                emptySet()
+            }
+        PMResultsCard(
+            query = state.query,
+            excludedIds = shownInTopMatches,
+            showWallpaperBackground = effectiveShowWallpaperBackground,
+        )
     }
 
     @Composable

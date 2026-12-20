@@ -91,7 +91,8 @@ internal fun openTopLocalResult(
     val appsOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting)
     if (topMatch != null) {
         if (appsOnly && topMatch !is TopMatchItem.App && topMatch !is TopMatchItem.AppGrid) return false
-        if (topMatch is TopMatchItem.Other) return false
+        // A PM item asks for a fingerprint, which must not appear on its own.
+        if (topMatch is TopMatchItem.Other || topMatch is TopMatchItem.PM) return false
         if (topMatch is TopMatchItem.AppSetting && topMatch.setting.isToggleAction) return false
         return openTopMatch(topMatch, params) != null
     }

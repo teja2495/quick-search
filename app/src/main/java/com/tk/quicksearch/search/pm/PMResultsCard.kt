@@ -17,11 +17,9 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
 import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
 import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
@@ -41,11 +39,11 @@ private const val ROW_MIN_HEIGHT_DP = 52
 /** Opens an item, from [rememberPMOpener]; null outside the search screen. */
 internal val LocalPMOpener = compositionLocalOf<((PMItem) -> Unit)?> { null }
 
-/** Vault items whose title or website matches [query]; renders nothing without any. */
+/** Vault items whose title or website matches [query], without [excludedIds]; renders nothing without any. */
 @Composable
-internal fun PMResultsCard(query: String, showWallpaperBackground: Boolean) {
+internal fun PMResultsCard(query: String, excludedIds: Set<String>, showWallpaperBackground: Boolean) {
     val open = LocalPMOpener.current ?: return
-    val items = PMService.search(query)
+    val items = PMService.search(query).filterNot { it.id in excludedIds }
     if (items.isEmpty()) return
     val dividerColor = LocalOverlayDividerColor.current
     ExpandableResultsCard(
@@ -82,7 +80,7 @@ internal fun PMResultsCard(query: String, showWallpaperBackground: Boolean) {
 }
 
 @Composable
-private fun PMRow(item: PMItem, onClick: () -> Unit) {
+internal fun PMRow(item: PMItem, onClick: () -> Unit) {
     val view = LocalView.current
     Row(
         modifier =
@@ -114,7 +112,7 @@ private fun PMRow(item: PMItem, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = item.host ?: stringResource(R.string.pm_title),
+                text = item.host ?: pmDisplayName(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

@@ -179,6 +179,7 @@ internal fun TopMatchItem.stableKey(): String =
         is TopMatchItem.Bookmark -> "bookmark:${bookmark.bookmarkId}"
         is TopMatchItem.Note -> "note:${note.noteId}"
         is TopMatchItem.Noted -> "noted:${item.key}"
+        is TopMatchItem.PM -> "pm:${item.id}"
         is TopMatchItem.Other -> "other:$itemId"
     }
 

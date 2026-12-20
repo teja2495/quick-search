@@ -68,6 +68,8 @@ import com.tk.quicksearch.search.other.OtherSearchItemAction
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.search.other.ScreenTimeResultCard
+import com.tk.quicksearch.search.pm.LocalPMOpener
+import com.tk.quicksearch.search.pm.PMRow
 import com.tk.quicksearch.search.core.ScreenTimeState
 import com.tk.quicksearch.search.searchScreen.components.predictedSubmitHighlight
 import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
@@ -345,6 +347,7 @@ internal fun openTopMatch(
         is TopMatchItem.Bookmark ->
             params.bookmarksParams?.onBookmarkClick?.invoke(item.bookmark) ?: return null
         is TopMatchItem.Noted -> params.notedParams?.onItemClick?.invoke(item.item) ?: return null
+        is TopMatchItem.PM -> params.onPMItemClick?.invoke(item.item) ?: return null
         is TopMatchItem.Other -> return true
     }
     return false
@@ -508,6 +511,10 @@ private fun TopMatchRow(
                         }
                     },
             )
+        }
+
+        is TopMatchItem.PM -> LocalPMOpener.current?.let { open ->
+            PMRow(item = item.item, onClick = { open(item.item) })
         }
 
         is TopMatchItem.Note -> params.notesParams?.let { notesParams ->

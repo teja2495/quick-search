@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
@@ -107,4 +108,16 @@ fun AliasPill(
     }
 }
 
+/**
+ * The pill keeps a 48dp touch target around its 32dp chip; this lets the invisible top inset overlap
+ * the space above, so the visible chip sits right under a row's title.
+ */
+internal fun Modifier.pullUnderTitle(): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val inset = AliasPillTouchInset.roundToPx()
+        layout(placeable.width, placeable.height - inset) { placeable.place(0, -inset) }
+    }
+
+private val AliasPillTouchInset = (DesignTokens.MinTouchTarget - DesignTokens.ButtonHeightExtraSmall) / 2
 private val AliasChipIconSize = DesignTokens.ButtonIconSizeExtraSmall

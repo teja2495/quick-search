@@ -141,7 +141,7 @@ internal object PMKeyLock {
                 prompt.authenticate(
                     BiometricPrompt.PromptInfo
                         .Builder()
-                        .setTitle(activity.getString(title))
+                        .setTitle(activity.getString(title, PMService.displayName(activity)))
                         .setNegativeButtonText(activity.getString(android.R.string.cancel))
                         .setAllowedAuthenticators(BIOMETRIC_STRONG)
                         .build(),

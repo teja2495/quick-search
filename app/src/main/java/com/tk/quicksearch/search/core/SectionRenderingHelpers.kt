@@ -560,6 +560,7 @@ data class SectionRenderParams(
     // LocalBookmarksSectionParams instead.
     val bookmarksParams: com.tk.quicksearch.search.bookmarks.BookmarksSectionParams? = null,
     val notedParams: com.tk.quicksearch.search.noted.NotedSectionParams? = null,
+    val onPMItemClick: ((com.tk.quicksearch.search.pm.PMItem) -> Unit)? = null,
 )
 
 /** Context for rendering sections, containing all the state needed for rendering decisions. */

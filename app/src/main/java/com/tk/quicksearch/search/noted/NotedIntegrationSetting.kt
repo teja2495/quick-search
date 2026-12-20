@@ -1,7 +1,6 @@
 package com.tk.quicksearch.search.noted
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.ui.layout.layout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,10 +17,10 @@ import com.tk.quicksearch.search.data.preferences.ReminderPreferences
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.searchEngineSettings.dialogs.AddEditAliasDialog
 import com.tk.quicksearch.settings.shared.AliasPill
+import com.tk.quicksearch.settings.shared.pullUnderTitle
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 /** Whether [NotedIntegrationSettingTile] has anything to show: only while Noted is connected. */
 @Composable
@@ -128,14 +127,7 @@ private fun NotedAliasPill(
     onEdit: () -> Unit,
     onClear: () -> Unit,
 ) {
-    // The pill keeps a 48dp touch target around its 32dp chip; let the invisible top inset overlap
-    // the title's space so the visible chip sits right under the title.
-    val modifier =
-        Modifier.layout { measurable, constraints ->
-            val placeable = measurable.measure(constraints)
-            val inset = AliasPillTouchInset.roundToPx()
-            layout(placeable.width, placeable.height - inset) { placeable.place(0, -inset) }
-        }
+    val modifier = Modifier.pullUnderTitle()
     if (alias.isNotBlank()) {
         AliasPill(
             text = AnnotatedString(alias),
@@ -153,5 +145,3 @@ private fun NotedAliasPill(
         )
     }
 }
-
-private val AliasPillTouchInset = (DesignTokens.MinTouchTarget - DesignTokens.ButtonHeightExtraSmall) / 2

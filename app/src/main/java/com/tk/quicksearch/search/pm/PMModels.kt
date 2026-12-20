@@ -1,12 +1,13 @@
 package com.tk.quicksearch.search.pm
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import java.net.URI
 import java.util.Locale
 
 /** Only these properties may enter the saved search index. */
-internal data class PMItem(
+data class PMItem(
     val id: String,
     val title: String,
     val host: String?,
@@ -97,4 +98,7 @@ internal enum class PMError(@get:StringRes val messageRes: Int) {
     RECONNECT_NEEDED(R.string.pm_error_reconnect),
     ITEM_MISSING(R.string.pm_error_item_missing),
     COPY_FAILED(R.string.pm_error_copy),
+    ;
+
+    fun message(context: Context): String = context.getString(messageRes, PMService.displayName(context))
 }

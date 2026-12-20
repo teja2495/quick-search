@@ -18,20 +18,32 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.fragment.app.FragmentActivity
 import com.tk.quicksearch.R
+import com.tk.quicksearch.settings.shared.AliasPill
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
+import com.tk.quicksearch.settings.shared.pullUnderTitle
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
 import com.tk.quicksearch.shared.ui.components.AppTextButton
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import kotlinx.coroutines.launch
+
+private const val MAX_NAME_LENGTH = 30
+
+/** PM's name on screen: the user's own, or the default. */
+@Composable
+internal fun pmDisplayName(): String = PMService.customName ?: stringResource(R.string.pm_title)
 
 /** Whether [PMIntegrationSettingTile] has anything to show: only on the author's own phone. */
 @Composable
@@ -48,21 +60,86 @@ internal fun PMIntegrationSettingTile(index: Int, count: Int) {
     val scope = rememberCoroutineScope()
     val activity = remember(context) { context.findFragmentActivity() }
     var isConnecting by remember { mutableStateOf(false) }
+    var isRenaming by remember { mutableStateOf(false) }
+    var isChecking by remember { mutableStateOf(false) }
     if (activity == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
 
     SegmentedTile(index = index, count = count) {
         SettingsToggleRow(
-            title = stringResource(R.string.pm_integration_title),
+            title = stringResource(R.string.pm_integration_title, pmDisplayName()),
             checked = PMService.isConnected,
             onCheckedChange = { checked ->
-                if (checked) isConnecting = true else scope.launch { PMService.disconnect(context) }
+                if (!checked) {
+                    scope.launch { PMService.disconnect(context) }
+                } else if (!isChecking) {
+                    isChecking = true
+                    scope.launch {
+                        try {
+                            showingErrors(activity) {
+                                PMService.requireVault(activity)
+                                isConnecting = true
+                            }
+                        } finally {
+                            isChecking = false
+                        }
+                    }
+                }
             },
+            subtitleContent =
+                if (PMService.isConnected) {
+                    {
+                        AliasPill(
+                            text = AnnotatedString(PMService.customName ?: stringResource(R.string.pm_rename)),
+                            leadingIcon = MaterialSymbols.Edit,
+                            onClick = { isRenaming = true },
+                            onClearClick = PMService.customName?.let { { PMService.rename(context, "") } },
+                            modifier = Modifier.pullUnderTitle(),
+                        )
+                    }
+                } else {
+                    null
+                },
             leadingIcon = MaterialSymbols.Key,
             isFirstItem = true,
             isLastItem = true,
         )
     }
     if (isConnecting) PMConnectDialog(activity, onDismiss = { isConnecting = false })
+    if (isRenaming) PMRenameDialog(onDismiss = { isRenaming = false })
+}
+
+@Composable
+private fun PMRenameDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val focusRequester = remember { FocusRequester() }
+    val currentName = pmDisplayName()
+    var name by remember { mutableStateOf(TextFieldValue(currentName, TextRange(0, currentName.length))) }
+
+    fun save() {
+        // Typing the default name is the same as not having one.
+        PMService.rename(context, name.text.takeIf { it.trim() != context.getString(R.string.pm_title) }.orEmpty())
+        onDismiss()
+    }
+
+    AppAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pm_rename)) },
+        text = {
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
+            AppOutlinedTextField(
+                value = name,
+                onValueChange = { if (it.text.length <= MAX_NAME_LENGTH) name = it },
+                label = stringResource(R.string.pm_name),
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+                singleLine = true,
+                keyboardOptions =
+                    KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { save() }),
+            )
+        },
+        confirmButton = { AppTextButton(onClick = ::save) { Text(stringResource(R.string.dialog_save)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_cancel)) } },
+    )
 }
 
 @RequiresApi(Build.VERSION_CODES.R)
@@ -94,7 +171,7 @@ private fun PMConnectDialog(activity: FragmentActivity, onDismiss: () -> Unit) {
 
     AppAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.pm_prompt_connect)) },
+        title = { Text(stringResource(R.string.pm_prompt_connect, pmDisplayName())) },
         text = {
             LaunchedEffect(Unit) { focusRequester.requestFocus() }
             AppOutlinedTextField(
@@ -108,7 +185,7 @@ private fun PMConnectDialog(activity: FragmentActivity, onDismiss: () -> Unit) {
                 singleLine = true,
                 isError = error != null,
                 readOnly = isWorking,
-                supportingText = error?.let { { Text(stringResource(it.messageRes)) } },
+                supportingText = error?.let { { Text(it.message(activity)) } },
                 keyboardOptions =
                     KeyboardOptions(
                         autoCorrectEnabled = false,
