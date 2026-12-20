@@ -57,6 +57,8 @@ internal fun GeminiResultCard(
         onGeminiModelInfoClick: () -> Unit = {},
         onOpenQuickAnswerConfigure: () -> Unit = {},
         copyText: String? = null,
+        /** Adds read-aloud and share next to copy. For Quick Answers only; tool results just copy. */
+        showSpeakAndShare: Boolean = false,
         toolAttribution: ToolAttribution? = null,
         footerText: String? = null,
         /** Makes [footerText] a button, e.g. to open the source an answer came from. */
@@ -77,6 +79,7 @@ internal fun GeminiResultCard(
             onGeminiModelInfoClick = onGeminiModelInfoClick,
             onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             copyText = copyText,
+            showSpeakAndShare = showSpeakAndShare,
             toolAttribution = toolAttribution,
             footerText = footerText,
             onFooterClick = onFooterClick,
@@ -102,6 +105,7 @@ private fun ColumnWithContent(
         onGeminiModelInfoClick: () -> Unit,
         onOpenQuickAnswerConfigure: () -> Unit,
         copyText: String?,
+        showSpeakAndShare: Boolean,
         toolAttribution: ToolAttribution?,
         footerText: String?,
         onFooterClick: (() -> Unit)?,
@@ -192,9 +196,9 @@ private fun ColumnWithContent(
                     },
                     actions = {
                         copyAnswer?.let {
-                            InformationCardSpeakAction(text = it)
+                            if (showSpeakAndShare) InformationCardSpeakAction(text = it)
                             InformationCardCopyAction(text = it)
-                            InformationCardShareAction(text = it)
+                            if (showSpeakAndShare) InformationCardShareAction(text = it)
                         }
                     },
             )

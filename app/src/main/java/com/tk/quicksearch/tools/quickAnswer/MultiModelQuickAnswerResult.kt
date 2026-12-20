@@ -65,6 +65,7 @@ internal fun MultiModelQuickAnswerResult(
             usedModelId = currentPage?.modelId,
             llmProviderId = currentPage?.providerId ?: QuickAnswerLlmProviderId.GEMINI,
             copyText = currentPage?.answer?.takeIf { currentPage.status == QuickAnswerStatus.Success },
+            showSpeakAndShare = true,
             footerText =
                 currentPage?.let { page ->
                     stringResource(

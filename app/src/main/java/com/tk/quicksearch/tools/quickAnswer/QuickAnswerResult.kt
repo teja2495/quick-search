@@ -102,6 +102,7 @@ fun QuickAnswerResult(
             onGeminiModelInfoClick = onGeminiModelInfoClick,
             onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
             copyText = quickAnswerState.answer,
+            showSpeakAndShare = true,
             footerText = wikipediaFooter,
             onFooterClick = wikipediaArticleUrl?.let { url -> { uriHandler.openUri(url) } },
             footerIconRes = R.drawable.wikipedia.takeIf { wikipediaFooter != null },
