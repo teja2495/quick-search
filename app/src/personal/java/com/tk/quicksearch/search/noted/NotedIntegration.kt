@@ -3,7 +3,6 @@ package com.tk.quicksearch.search.noted
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
-import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.data.preferences.ReminderPreferences
 
 /**
@@ -14,8 +13,8 @@ import com.tk.quicksearch.search.data.preferences.ReminderPreferences
  * It also needs [READ_PERMISSION], a signature permission that Android grants only when Noted was
  * already installed when Quick Search was installed or updated. Until then everything stays hidden.
  *
- * Standard builds only: F-Droid builds set `BuildConfig.NOTED_INTEGRATION` to false and leave out the
- * permission and receiver, which live in `src/standard/AndroidManifest.xml`.
+ * Personal builds only (`src/personal`). Published builds compile the stand-ins in `src/public`
+ * instead, and leave out the permission and receiver.
  *
  * Mirrors `NotedSearchContract` in the Noted app; keep the two in sync.
  */
@@ -81,7 +80,7 @@ object NotedIntegration {
     /** Re-checks for a same-key Noted. Returns true when availability changed. */
     fun refresh(context: Context): Boolean {
         val notedPackage =
-            if (BuildConfig.NOTED_INTEGRATION) sameKeyProviderPackage(context)?.takeIf { hasReadPermission(context) } else null
+            sameKeyProviderPackage(context)?.takeIf { hasReadPermission(context) }
         val available = notedPackage != null
         val changed = checked && available != isAvailable
         packageName = notedPackage

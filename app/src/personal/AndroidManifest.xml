@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Standard builds only: the author's own Noted app integration (search/noted/). F-Droid builds
-     leave it out, along with BuildConfig.NOTED_INTEGRATION. -->
+<!-- Personal builds only: the author's own Noted (search/noted/) and PM (search/pm/) integrations.
+     Published builds leave these out, along with the code. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Noted search: a signature permission, so Android grants it only when Noted is installed

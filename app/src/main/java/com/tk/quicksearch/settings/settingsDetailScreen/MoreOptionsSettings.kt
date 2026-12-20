@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
 import com.tk.quicksearch.search.appSettings.BooleanSetting
@@ -256,11 +255,11 @@ fun MoreOptionsSettings(
     }
 }
 
-/** The author's own integrations, in one card; nothing for everyone else. */
+/** The author's own integrations, in one card; published builds have none (see src/public). */
 @Composable
 private fun IntegrationSettings() {
-    val showPM = BuildConfig.PM_INTEGRATION && isPMSettingVisible()
-    val showNoted = BuildConfig.NOTED_INTEGRATION && isNotedSettingVisible()
+    val showPM = isPMSettingVisible()
+    val showNoted = isNotedSettingVisible()
     val count = listOf(showPM, showNoted).count { it }
     if (count == 0) return
     SegmentedGroup(modifier = Modifier.padding(top = DesignTokens.SpacingLarge)) {

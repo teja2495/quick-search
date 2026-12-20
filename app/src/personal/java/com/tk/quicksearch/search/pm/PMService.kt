@@ -28,7 +28,8 @@ import kotlinx.coroutines.withContext
  *
  * Only for the author's own phone: both apps must be signed with [PERSONAL_KEY_SHA256], which signs
  * neither the published releases nor anyone else's builds, so nobody else sees a setting or results.
- * Release builds only, as a debug build's memory can be read over adb; F-Droid builds leave it out.
+ * Personal release builds only: a debug build's memory can be read over adb, and published builds
+ * compile the stand-ins in `src/public` instead.
  *
  * The master password is asked for once, to connect. After that a fingerprint unlocks the vault for
  * [SESSION_MS], or until Quick Search leaves the screen. Nothing decrypted is ever written.

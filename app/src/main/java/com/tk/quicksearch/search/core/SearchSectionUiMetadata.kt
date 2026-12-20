@@ -83,8 +83,8 @@ object SearchSectionUiMetadataRegistry {
             ),
             SearchSectionUiMetadata(
                 section = SearchSection.NOTED,
-                sectionLabelRes = R.string.section_noted,
-                searchHintRes = R.string.search_hint_noted,
+                sectionLabelRes = com.tk.quicksearch.search.noted.notedSectionLabelRes,
+                searchHintRes = com.tk.quicksearch.search.noted.notedSearchHintRes,
                 searchBarIcon = MaterialSymbols.EditNote,
                 settingsIcon = MaterialSymbols.EditNote,
                 aliasTargetId = SearchSectionRegistry.SEARCH_SECTION_NOTED_ALIAS_ID,

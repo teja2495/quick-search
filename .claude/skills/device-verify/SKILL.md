@@ -10,7 +10,7 @@ description: Check Quick Search behavior on the attached Android device beyond t
 1. Build, install, restart and launch the debug app (`com.tk.quicksearch.debug`, "QS Debug"). It is separate from the user's installed app but holds their real test data.
 
 ```bash
-./gradlew assembleStandardDebug && DEVICE="$(~/.local/bin/android-targets | head -1)" && [ -n "$DEVICE" ] && adb -s "$DEVICE" install --user 0 -r app/build/outputs/apk/standard/debug/app-standard-debug.apk && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch.debug && adb -s "$DEVICE" shell am start -W -n com.tk.quicksearch.debug/com.tk.quicksearch.app.MainActivity
+./gradlew assemblePersonalDebug && DEVICE="$(~/.local/bin/android-targets | head -1)" && [ -n "$DEVICE" ] && adb -s "$DEVICE" install --user 0 -r app/build/outputs/apk/personal/debug/app-personal-debug.apk && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch.debug && adb -s "$DEVICE" shell am start -W -n com.tk.quicksearch.debug/com.tk.quicksearch.app.MainActivity
 ```
 
 2. Both `adb install` and `am force-stop` revoke the app's accessibility service grant (edge gesture, lock action). Check it with:

@@ -27,6 +27,7 @@ import com.tk.quicksearch.search.data.preferences.ReminderPreferences
 import com.tk.quicksearch.search.models.ReminderInfo
 import com.tk.quicksearch.search.noted.NotedIntegration
 import com.tk.quicksearch.search.noted.NotedRepository
+import com.tk.quicksearch.search.noted.notedReminderSetRes
 import com.tk.quicksearch.settings.remindersSettings.ReminderFormDialog
 import com.tk.quicksearch.settings.remindersSettings.FormDateTimeSuggestion
 import com.tk.quicksearch.settings.remindersSettings.ReminderFormSwitchRow
@@ -129,7 +130,7 @@ fun ReminderEditorHost() {
                                     reminderSetMessage(
                                         appContext,
                                         ReminderInfo(0L, title, date, timeMinutes, repeat = repeat),
-                                        R.string.noted_reminder_set,
+                                        notedReminderSetRes,
                                     )
                                 } else {
                                     reminderSetMessage(appContext, ReminderRepository(appContext).createReminder(title, date, timeMinutes, repeat, playRingtone))

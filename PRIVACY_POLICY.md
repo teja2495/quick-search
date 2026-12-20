@@ -1,6 +1,6 @@
 # Quick Search – Privacy Policy
 
-Last updated: 2026-12-14
+Last updated: 2026-12-20
 
 Quick Search is an Android app and optional home screen launcher that lets you search apps, contacts, calendar events, device files, notes, bookmarks, settings, notifications, and the web from a single screen, and to see an optional At a Glance summary, reminders, and widgets on your Home screen. This policy explains what data the app accesses, how it is used, and your choices.
 
@@ -18,7 +18,6 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Calendar (optional): Event titles, start and end times, all-day status, and recurrence rules from your device calendars, to search and show events in search, At a Glance, and the Calendar widget. Quick Search only reads your device calendars; it does not create, change, or delete events in them. The Calendar widget's new event button opens your calendar app, and custom events you create in Quick Search are stored only in Quick Search. When you check off one of today's events in At a Glance, that choice is stored only in Quick Search on your device.
 - Files (optional): File names, types, URIs, and basic metadata to show matching files. File contents are not searched or indexed. Files are only opened on your device to show thumbnails, APK icons, and previews of images and PDFs.
 - Notes, bookmarks, reminders, and countdowns: Notes, bookmarks (including any you import from a Chrome bookmarks HTML file), reminders, countdown widgets, and scheduled Custom Info items you create in Quick Search are stored locally on your device.
-- Noted integration (Google Play and GitHub versions only): If the Noted app by the same developer is installed, Quick Search can search its notes, tasks, and Quick Note, and add tasks or Quick Note text to it at your request. This uses a private Android permission that only apps signed by the same developer can hold, and the data passes only between the two apps on your device.
 - Notification access (optional): If you grant notification access, Quick Search uses Android's NotificationListenerService to read the notifications on your device, including the app, title, and text. This is used to:
   - Show notification dots on app icons.
   - Keep a searchable notification history. The title and text of recent notifications (up to the latest 500) are stored in a local database on your device. You can hide apps from history or clear it at any time in settings, and it is excluded from device backups.

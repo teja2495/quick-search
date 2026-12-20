@@ -7,16 +7,12 @@ plugins {
     alias(libs.plugins.androidx.baselineprofile)
 }
 
-// Only personal builds pass -PpmIntegration=true, so published APKs never contain the product name.
-// It is the same name the Mac apps use, kept in a local file.
+// The PM product name, the same one the Mac apps use, kept in a local file. Only the personal flavor
+// reads it into its code, so published APKs never contain it. Without the file PM stays off.
 val pmProduct =
-    if (providers.gradleProperty("pmIntegration").orNull == "true") {
-        providers.fileContents(rootProject.layout.projectDirectory.file("PMProduct.local.txt"))
-            .asText.orElse("").get().trim()
-            .also { require(it.matches(Regex("[A-Za-z]+"))) { "Missing or invalid PM product name" } }
-    } else {
-        ""
-    }
+    providers.fileContents(rootProject.layout.projectDirectory.file("PMProduct.local.txt"))
+        .asText.orElse("").get().trim()
+require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
 val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
 android {
@@ -26,7 +22,6 @@ android {
     }
 
     defaultConfig {
-        buildConfigField("String", "PM_NAMESPACE", "\"$pmNamespace\"")
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
@@ -43,15 +38,15 @@ android {
         create("standard") {
             dimension = "distribution"
             isDefault = true
-            // The author's own Noted app (search/noted/); its manifest entries are in src/standard.
-            buildConfigField("boolean", "NOTED_INTEGRATION", "true")
-            // The author's own Toolkit app, which syncs a PM vault (search/pm/).
-            buildConfigField("boolean", "PM_INTEGRATION", pmProduct.isNotEmpty().toString())
         }
         create("fdroid") {
             dimension = "distribution"
-            buildConfigField("boolean", "NOTED_INTEGRATION", "false")
-            buildConfigField("boolean", "PM_INTEGRATION", "false")
+        }
+        // The author's own phone: standard, plus the Noted and PM integrations in src/personal. Never publish it.
+        create("personal") {
+            dimension = "distribution"
+            buildConfigField("String", "PM_NAMESPACE", "\"$pmNamespace\"")
+            buildConfigField("boolean", "PM_INTEGRATION", pmProduct.isNotEmpty().toString())
         }
     }
 
@@ -83,6 +78,13 @@ android {
         buildConfig = true
         resValues = true
     }
+    // Published flavors share no-op stand-ins for the integrations in src/personal.
+    listOf("standard", "fdroid").forEach { sourceSets.getByName(it).kotlin.directories.add("src/public/java") }
+    sourceSets.getByName("personal") {
+        kotlin.directories.add("src/standard/java")
+        res.srcDir("src/standard/res")
+    }
+    sourceSets.maybeCreate("personalRelease").baselineProfiles.srcDir("src/standardRelease/generated/baselineProfiles")
     // Room's exported schemas, for migration tests.
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     compileOptions {
@@ -181,6 +183,8 @@ dependencies {
     implementation(libs.okhttp)
     "standardImplementation"(libs.play.review.ktx)
     "standardImplementation"(libs.play.app.update)
+    "personalImplementation"(libs.play.review.ktx)
+    "personalImplementation"(libs.play.app.update)
     implementation(libs.libphonenumber)
     implementation(libs.reorderable)
     implementation(libs.androidx.browser)

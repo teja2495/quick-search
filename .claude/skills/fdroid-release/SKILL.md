@@ -36,7 +36,7 @@ Confirm the APK exists at `app/build/outputs/apk/fdroid/release/app-fdroid-relea
 Then run Quick Search's required device verification exactly:
 
 ```bash
-./gradlew assembleStandardDebug && DEVICE="$(~/.local/bin/android-targets | head -1)" && [ -n "$DEVICE" ] && adb -s "$DEVICE" install --user 0 -r app/build/outputs/apk/standard/debug/app-standard-debug.apk && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch.debug && adb -s "$DEVICE" shell am start -W -n com.tk.quicksearch.debug/com.tk.quicksearch.app.MainActivity
+./gradlew assemblePersonalDebug && DEVICE="$(~/.local/bin/android-targets | head -1)" && [ -n "$DEVICE" ] && adb -s "$DEVICE" install --user 0 -r app/build/outputs/apk/personal/debug/app-personal-debug.apk && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch && adb -s "$DEVICE" shell am force-stop com.tk.quicksearch.debug && adb -s "$DEVICE" shell am start -W -n com.tk.quicksearch.debug/com.tk.quicksearch.app.MainActivity
 ```
 
 If an Android device is unavailable or either check fails, report the exact blocker and do not tag or push.

@@ -205,7 +205,7 @@ class SearchViewModelNavigationApiDelegate internal constructor(
     fun openNotedItem(item: com.tk.quicksearch.search.models.NotedItem) {
         val app = applicationProvider()
         if (!com.tk.quicksearch.search.noted.NotedLauncher.open(app, item)) {
-            showToastText(app.getString(com.tk.quicksearch.R.string.common_error_unable_to_open, app.getString(com.tk.quicksearch.R.string.section_noted)))
+            showToastText(app.getString(com.tk.quicksearch.R.string.common_error_unable_to_open, app.getString(com.tk.quicksearch.search.noted.notedSectionLabelRes)))
             return
         }
         val query = currentQueryProvider().trim()

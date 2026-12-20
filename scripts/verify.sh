@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-shot verification for a finished change. Run from anywhere in the repo.
 #
-#   scripts/verify.sh               compile standard flavor, run checks, build debug APK
+#   scripts/verify.sh               compile the personal flavor, run checks, build its debug APK
 #   scripts/verify.sh --no-assemble same, but skip building the APK (and the device install)
 #   scripts/verify.sh --no-device   build the APK but don't install it on a connected device
 #
@@ -61,7 +61,8 @@ read_version_code() {
     sed -nE 's@^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*(//.*)?$@\1@p' "$@"
 }
 
-tasks=(:app:compileStandardDebugKotlin)
+# Only the personal flavor, which is what gets installed.
+tasks=(:app:compilePersonalDebugKotlin)
 app_gradle=app/build.gradle.kts
 head_version_code=$(git show "HEAD:$app_gradle" | read_version_code)
 version_code=$(read_version_code "$app_gradle")
@@ -71,12 +72,12 @@ if [[ ! "$head_version_code" =~ ^[0-9]+$ || ! "$version_code" =~ ^[0-9]+$ ]]; th
 fi
 if [[ "$head_version_code" != "$version_code" ]]; then
     echo "==> Unit tests: versionCode changed ($head_version_code to $version_code)"
-    tasks+=(:app:testStandardDebugUnitTest)
+    tasks+=(:app:testPersonalDebugUnitTest)
 else
     echo "==> Unit tests skipped: versionCode unchanged ($version_code)"
 fi
 if $assemble; then
-    tasks+=(assembleStandardDebug)
+    tasks+=(assemblePersonalDebug)
 fi
 
 # Pulls the actionable part out of a failed Gradle log.
@@ -139,7 +140,7 @@ android_target_serials() {
 installed=false
 installed_serials=()
 debug_package=com.tk.quicksearch.debug
-apk=app/build/outputs/apk/standard/debug/app-standard-debug.apk
+apk=app/build/outputs/apk/personal/debug/app-personal-debug.apk
 if $assemble && $device && ((${#failures[@]} == 0)) && command -v adb >/dev/null; then
     target_serials=$(android_target_serials)
     while IFS= read -r device_serial; do

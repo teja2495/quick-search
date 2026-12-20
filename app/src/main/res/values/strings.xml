@@ -44,53 +44,7 @@
     <string name="search_hint_notes">Search Notes…</string>
     <string name="search_hint_reminders">Search Reminders…</string>
     <string name="search_hint_bookmarks">Search Bookmarks…</string>
-    <string name="search_hint_noted" translatable="false">Search Noted…</string>
-    <string name="noted_item_list" translatable="false">List</string>
     <string name="ticktick_app_name" translatable="false">TickTick</string>
-    <string name="noted_integration_title" translatable="false">Noted Integration</string>
-    <string name="pm_title" translatable="false">PM</string>
-    <string name="pm_integration_title" translatable="false">%1$s Integration</string>
-    <string name="pm_rename" translatable="false">Rename</string>
-    <string name="pm_name" translatable="false">Name</string>
-    <string name="pm_connect" translatable="false">Connect</string>
-    <string name="pm_master_password" translatable="false">Master password</string>
-    <string name="pm_prompt_connect" translatable="false">Connect %1$s</string>
-    <string name="pm_prompt_unlock" translatable="false">Unlock %1$s</string>
-    <string name="pm_show_value" translatable="false">Show</string>
-    <string name="pm_hide_value" translatable="false">Hide</string>
-    <string name="pm_field_username" translatable="false">Username</string>
-    <string name="pm_field_email" translatable="false">Email</string>
-    <string name="pm_field_password" translatable="false">Password</string>
-    <string name="pm_field_one_time_code" translatable="false">One-time code</string>
-    <string name="pm_field_note" translatable="false">Note</string>
-    <string name="pm_field_phone" translatable="false">Phone</string>
-    <string name="pm_field_date" translatable="false">Date</string>
-    <string name="pm_field_pin" translatable="false">PIN</string>
-    <string name="pm_field_cardholder" translatable="false">Cardholder</string>
-    <string name="pm_field_card_type" translatable="false">Card type</string>
-    <string name="pm_field_card_number" translatable="false">Card number</string>
-    <string name="pm_field_card_cvc" translatable="false">CVC</string>
-    <string name="pm_field_card_valid_from" translatable="false">Valid from</string>
-    <string name="pm_field_card_expiry" translatable="false">Expiry date</string>
-    <string name="pm_field_card_bank" translatable="false">Bank</string>
-    <string name="pm_field_card_transaction_password" translatable="false">Transaction password</string>
-    <string name="pm_field_other" translatable="false">Field</string>
-    <string name="pm_error_vault_missing" translatable="false">No vault synced from your Mac yet</string>
-    <string name="pm_error_vault_unreadable" translatable="false">Can’t read the %1$s vault</string>
-    <string name="pm_error_unsupported" translatable="false">Unsupported %1$s vault format</string>
-    <string name="pm_error_keyfile" translatable="false">Vaults with a keyfile aren’t supported</string>
-    <string name="pm_error_wrong_password" translatable="false">Wrong master password</string>
-    <string name="pm_error_biometrics" translatable="false">Set up fingerprint unlock first</string>
-    <string name="pm_error_reconnect" translatable="false">Reconnect %1$s in Settings</string>
-    <string name="pm_error_item_missing" translatable="false">No longer in %1$s</string>
-    <string name="pm_error_copy" translatable="false">Couldn’t copy to clipboard</string>
-    <string name="noted_quick_note_alias_info" translatable="false">Type this alias at the end of your query to add the query to the top of Noted\'s Quick Note.</string>
-    <string name="noted_quick_note_added" translatable="false">Added to Quick Note</string>
-    <string name="noted_quick_note_failed" translatable="false">Couldn\'t add to Quick Note</string>
-    <string name="noted_task_alias_target" translatable="false">To Do</string>
-    <string name="noted_task_alias_info" translatable="false">Type this alias at the end of your query to add the query as a task to Noted\'s To Do list.</string>
-    <string name="noted_task_added" translatable="false">Added to To Do</string>
-    <string name="noted_task_failed" translatable="false">Couldn\'t add to To Do</string>
     <string name="search_hint_settings">Search Device Settings…</string>
     <string name="search_hint_static">Search Anything</string>
     <string name="search_hint_world_clock">Enter any place to get their local time</string>
@@ -391,7 +345,6 @@
     <string name="section_calendar">Calendar Events</string>
     <string name="section_files">Files</string>
     <string name="section_notes">Notes</string>
-    <string name="section_noted" translatable="false">Noted</string>
     <string name="section_media">Media Controls</string>
     <string name="section_settings">Device Settings</string>
     <string name="search_section_menu_title">Search in</string>
@@ -1630,7 +1583,6 @@
     <string name="home_copied">Copied</string>
     <string name="home_event_marked_done">Event marked as done</string>
     <string name="home_reminder_set">Reminder set for %1$s</string>
-    <string name="noted_reminder_set" translatable="false">Noted reminder created for %1$s</string>
     <string name="home_reminder_set_today">today</string>
     <string name="home_reminder_set_tomorrow">tomorrow</string>
     <string name="home_reminder_snoozed">Reminder snoozed for 30 minutes</string>

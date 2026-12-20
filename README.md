@@ -117,7 +117,7 @@ All permissions are optional and only unlock the features that need them. Search
 - **Architecture**: MVVM with `StateFlow` and unidirectional data flow
 - **Persistence**: Modular SharedPreferences (encrypted for API keys) and Room for notes, bookmarks, and notification history
 - **Widgets**: Jetpack Glance
-- **Build**: Gradle Kotlin DSL with version catalogs; `standard` and `fdroid` flavors; `:benchmark` module for baseline profiles
+- **Build**: Gradle Kotlin DSL with version catalogs; `standard` and `fdroid` flavors (plus the author's own `personal`); `:benchmark` module for baseline profiles
 - **Min SDK**: 24 (Android 7.0) | **Target SDK**: 37
 
 ### Project Structure
