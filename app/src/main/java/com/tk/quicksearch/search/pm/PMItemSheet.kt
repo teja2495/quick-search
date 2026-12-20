@@ -55,7 +55,7 @@ private const val REVEAL_MS = 15_000L
 private const val MASKED_VALUE = "••••••••"
 
 /** The most of the screen the sheet takes up, drag handle included. */
-private const val MAX_HEIGHT_FRACTION = 0.8f
+private const val MAX_HEIGHT_FRACTION = 0.85f
 
 /** [AppBottomSheet]'s 4dp handle and its padding. */
 private val DRAG_HANDLE_HEIGHT = 4.dp + DesignTokens.SpacingMedium * 2
