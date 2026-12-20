@@ -7,10 +7,16 @@ plugins {
     alias(libs.plugins.androidx.baselineprofile)
 }
 
-// Personal builds use the same product name as the Mac apps. No local file disables sync.
-val pmProduct = providers.fileContents(rootProject.layout.projectDirectory.file("PMProduct.local.txt"))
-    .asText.orElse("").get().trim()
-require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
+// Only personal builds pass -PpmIntegration=true, so published APKs never contain the product name.
+// It is the same name the Mac apps use, kept in a local file.
+val pmProduct =
+    if (providers.gradleProperty("pmIntegration").orNull == "true") {
+        providers.fileContents(rootProject.layout.projectDirectory.file("PMProduct.local.txt"))
+            .asText.orElse("").get().trim()
+            .also { require(it.matches(Regex("[A-Za-z]+"))) { "Missing or invalid PM product name" } }
+    } else {
+        ""
+    }
 val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
 android {
