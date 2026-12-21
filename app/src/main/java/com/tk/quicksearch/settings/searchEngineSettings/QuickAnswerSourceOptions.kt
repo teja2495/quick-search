@@ -79,7 +79,7 @@ internal fun QuickAnswerSourceOptions(
     onOpenAiProviderSettings: (() -> Unit)? = null,
     aiProviderName: String? = null,
 ) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(QuickAnswerSourceExpandRequest.consume()) }
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = AppMotion.defaultSpatial(),

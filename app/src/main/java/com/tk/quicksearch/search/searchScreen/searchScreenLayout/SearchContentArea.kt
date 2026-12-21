@@ -117,6 +117,7 @@ internal fun SearchContentArea(
     onSearchEngineLongPress: () -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
     onOpenQuickAnswerConfigure: () -> Unit = {},
+    onSearchWithAiProvider: (String) -> Unit = {},
     searchHistoryActions: SearchHistoryActions = SearchHistoryActions(),
     onGeminiModelInfoClick: () -> Unit = {},
     onSearchHistoryExpandedChange: (Boolean) -> Unit = {},
@@ -594,6 +595,7 @@ internal fun SearchContentArea(
                                 onCustomizeSearchEnginesClick =
                                 onCustomizeSearchEnginesClick,
                                 onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+                                onSearchWithAiProvider = onSearchWithAiProvider,
                                 onSearchTargetClick = onSearchTargetClick,
                                 onDeleteRecentItem = searchHistoryActions.onDeleteItem,
                                 onClearRecentItems = searchHistoryActions.onClearAll,

@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">Aggiungi una chiave API nelle impostazioni (Fornitore AI) per ricevere le risposte dell\u2019AI.</string>
     <string name="quick_answer_wikipedia_no_match">Nessun articolo di Wikipedia trovato per questa ricerca.</string>
     <string name="quick_answer_wikipedia_error">Impossibile raggiungere Wikipedia. Riprova.</string>
+    <string name="quick_answer_search_with_ai_provider">Cerca con fornitore AI</string>
+    <string name="quick_answer_search_with_wikipedia">Cerca con Wikipedia</string>
     <string name="settings_quick_answer_source_label">Fonte</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Gratuito, nessuna chiave API necessaria</string>
     <string name="settings_quick_answer_source_ai_desc">Usa la tua chiave API</string>

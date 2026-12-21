@@ -63,7 +63,7 @@ import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
-import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.rememberSearchTargetLongPress
 import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.searchEngines.engineCards.SearchEngineCard
@@ -326,7 +326,7 @@ private fun SearchEngineContent(
 ) {
     val view = LocalView.current
     val singleEngine = enabledEngines.singleOrNull()
-    val singleEngineLongPress = searchTargetLongPress(singleEngine, { query }, onSearchEngineLongPress)
+    val singleEngineLongPress = rememberSearchTargetLongPress(singleEngine, { query }, onSearchEngineLongPress)
     Row(
         modifier =
             Modifier
@@ -340,7 +340,7 @@ private fun SearchEngineContent(
                                 onSearchEngineClick(query, singleEngine)
                             },
                             onLongClickLabel = searchTargetLongPressLabel(singleEngine),
-                            onLongClick = singleEngineLongPress,
+                            onLongClick = singleEngineLongPress.onLongClick,
                         )
                     } else {
                         Modifier
@@ -368,6 +368,7 @@ private fun SearchEngineContent(
             appIconShape = appIconShape,
             iconPackPackage = iconPackPackage,
         )
+        singleEngineLongPress.Menu()
     }
 }
 

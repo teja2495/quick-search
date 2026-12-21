@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">AI yanıtlarını almak için ayarlardan (AI Sağlayıcısı) bir API anahtarı ekleyin.</string>
     <string name="quick_answer_wikipedia_no_match">Bu arama için Wikipedia makalesi bulunamadı.</string>
     <string name="quick_answer_wikipedia_error">Wikipedia\'ya ulaşılamadı. Tekrar deneyin.</string>
+    <string name="quick_answer_search_with_ai_provider">AI Sağlayıcısı ile ara</string>
+    <string name="quick_answer_search_with_wikipedia">Wikipedia ile ara</string>
     <string name="settings_quick_answer_source_label">Kaynak</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Ücretsiz, API anahtarı gerekmez</string>
     <string name="settings_quick_answer_source_ai_desc">API anahtarınızı kullanır</string>

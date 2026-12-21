@@ -8,6 +8,8 @@
     <string name="quick_answer_error_no_key">เพิ่มคีย์ API ในการตั้งค่า (ผู้ให้บริการ AI) เพื่อรับคำตอบจาก AI</string>
     <string name="quick_answer_wikipedia_no_match">ไม่พบบทความ Wikipedia สำหรับการค้นหานี้</string>
     <string name="quick_answer_wikipedia_error">ไม่สามารถเชื่อมต่อ Wikipedia ได้ โปรดลองอีกครั้ง</string>
+    <string name="quick_answer_search_with_ai_provider">ค้นหาด้วยผู้ให้บริการ AI</string>
+    <string name="quick_answer_search_with_wikipedia">ค้นหาด้วย Wikipedia</string>
     <string name="settings_quick_answer_source_label">แหล่งที่มา</string>
     <string name="settings_quick_answer_source_wikipedia_desc">ฟรี ไม่ต้องใช้คีย์ API</string>
     <string name="settings_quick_answer_source_ai_desc">ใช้คีย์ API ของคุณ</string>

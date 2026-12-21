@@ -5,6 +5,7 @@ import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -30,6 +32,7 @@ import com.tk.quicksearch.shared.ui.components.TipBanner
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.tk.quicksearch.shared.util.FeedbackUtils
 import com.tk.quicksearch.shared.util.PhoneEmailLinkifiedText
 import com.tk.quicksearch.shared.ui.components.AppTonalButton
@@ -42,6 +45,9 @@ fun QuickAnswerResult(
         showWallpaperBackground: Boolean = false,
         onGeminiModelInfoClick: () -> Unit = {},
         onOpenQuickAnswerConfigure: () -> Unit = {},
+        hasApiKey: Boolean = false,
+        onSearchOnGoogle: (String) -> Unit = {},
+        onSearchWithAiProvider: (String) -> Unit = {},
         onPhoneNumberClick: (String) -> Unit = {},
         onEmailClick: (String) -> Unit = {},
 ) {
@@ -72,6 +78,12 @@ fun QuickAnswerResult(
     val showHelpContact =
             quickAnswerState.isQuickSearchHelp && quickAnswerState.status != QuickAnswerStatus.Loading
     val effectiveProviderId = quickAnswerState.llmProviderId ?: quickAnswerLlmProviderId
+    val noMatchQuery =
+            quickAnswerState.activeQuery?.trim()?.takeIf {
+                it.isNotEmpty() &&
+                    quickAnswerState.isWikipediaNoMatch &&
+                    quickAnswerState.status == QuickAnswerStatus.Error
+            }
     var fallbackTipDismissed by remember(quickAnswerState.activeQuery) {
         mutableStateOf(false)
     }
@@ -108,12 +120,16 @@ fun QuickAnswerResult(
             footerIconRes = R.drawable.wikipedia.takeIf { wikipediaFooter != null },
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
-                // Help cards fill the card's minimum height so Contact Developer sits at the bottom.
+                // Help and no-match cards fill the card's minimum height so their buttons sit at the bottom.
                 Column(
                     modifier =
                         Modifier.fillMaxWidth()
                             .then(
-                                if (showHelpContact) Modifier.heightIn(min = AiResultCardMinHeight) else Modifier,
+                                if (showHelpContact || noMatchQuery != null) {
+                                    Modifier.heightIn(min = AiResultCardMinHeight)
+                                } else {
+                                    Modifier
+                                },
                             ).padding(DesignTokens.SpacingLarge),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -165,6 +181,14 @@ fun QuickAnswerResult(
                             modifier = Modifier.padding(top = DesignTokens.SpacingMedium),
                         )
                     }
+                    if (noMatchQuery != null) {
+                        WikipediaNoMatchActions(
+                            showAiProvider = hasApiKey,
+                            onSearchOnGoogle = { onSearchOnGoogle(noMatchQuery) },
+                            onSearchWithAiProvider = { onSearchWithAiProvider(noMatchQuery) },
+                            modifier = Modifier.padding(top = DesignTokens.SpacingMedium),
+                        )
+                    }
                 }
             }
         }
@@ -191,6 +215,55 @@ private fun QuickSearchHelpContactButton(
             text = stringResource(R.string.quick_search_help_contact_developer),
             style = MaterialTheme.typography.labelMedium,
         )
+    }
+}
+
+/**
+ * Subtle fallbacks under "No Wikipedia article found", centered in one row: the AI provider (when a
+ * key is set) on the left and Google on the right. Side by side, the labels drop "Search with".
+ */
+@Composable
+private fun WikipediaNoMatchActions(
+    showAiProvider: Boolean,
+    onSearchOnGoogle: () -> Unit,
+    onSearchWithAiProvider: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall, Alignment.CenterHorizontally),
+    ) {
+        if (showAiProvider) {
+            NoMatchActionButton(
+                label = stringResource(R.string.common_ai_provider),
+                icon = MaterialSymbols.AutoAwesome,
+                onClick = onSearchWithAiProvider,
+            )
+        }
+        NoMatchActionButton(
+            label =
+                stringResource(
+                    if (showAiProvider) R.string.search_engine_google else R.string.dictionary_search_on_google,
+                ),
+            icon = MaterialSymbols.Search,
+            onClick = onSearchOnGoogle,
+        )
+    }
+}
+
+@Composable
+private fun NoMatchActionButton(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+) {
+    AppTonalButton(
+        onClick = onClick,
+        tone = AppButtonTone.Secondary,
+        size = AppButtonSize.ExtraSmall,
+        icon = icon,
+    ) {
+        Text(text = label, style = MaterialTheme.typography.labelMedium)
     }
 }
 

@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">Adicione uma chave de API nas configurações (Provedor de IA) para obter respostas da IA.</string>
     <string name="quick_answer_wikipedia_no_match">Nenhum artigo da Wikipédia encontrado para esta pesquisa.</string>
     <string name="quick_answer_wikipedia_error">Não foi possível acessar a Wikipédia. Tente novamente.</string>
+    <string name="quick_answer_search_with_ai_provider">Pesquisar com provedor de IA</string>
+    <string name="quick_answer_search_with_wikipedia">Pesquisar com Wikipedia</string>
     <string name="settings_quick_answer_source_label">Fonte</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Grátis, sem chave de API</string>
     <string name="settings_quick_answer_source_ai_desc">Usa sua chave de API</string>

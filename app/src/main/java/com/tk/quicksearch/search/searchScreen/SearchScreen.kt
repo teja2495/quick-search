@@ -192,6 +192,7 @@ fun SearchScreen(
     onSectionSelected: (com.tk.quicksearch.search.core.SearchSection) -> Unit = {},
     onCustomizeSearchEnginesClick: () -> Unit = {},
     onOpenQuickAnswerConfigure: () -> Unit = {},
+    onSearchWithAiProvider: (String) -> Unit = {},
     onAiFollowUpSubmit: (String) -> Unit = {},
     onOpenToolsSettings: () -> Unit = {},
     onOpenCustomToolSettings: (String) -> Unit = {},
@@ -439,6 +440,7 @@ fun SearchScreen(
             onRecentQueryClick = onRecentQueryClick,
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
             onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+            onSearchWithAiProvider = onSearchWithAiProvider,
             onAiFollowUpSubmit = onAiFollowUpSubmit,
             searchHistoryActions = searchHistoryActions,
             onGeminiModelInfoClick = {

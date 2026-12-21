@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -248,9 +249,15 @@ private fun RowScope.ButtonContent(
 @Composable
 private fun AppButtonSize.shapes(): ButtonShapes = ButtonDefaults.shapes(shape = AppShapes.full, pressedShape = pressedShape)
 
+// A leading icon pulls the start padding in by 8dp, but never below 8dp, so ExtraSmall icons don't touch the edge.
 private fun AppButtonSize.padding(hasIcon: Boolean): PaddingValues =
     PaddingValues(
-        start = if (hasIcon) horizontalPadding - DesignTokens.SpacingSmall else horizontalPadding,
+        start =
+            if (hasIcon) {
+                (horizontalPadding - DesignTokens.SpacingSmall).coerceAtLeast(DesignTokens.SpacingSmall)
+            } else {
+                horizontalPadding
+            },
         end = horizontalPadding,
         top = DesignTokens.SpacingXSmall,
         bottom = DesignTokens.SpacingXSmall,

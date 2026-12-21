@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchTarget
-import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.rememberSearchTargetLongPress
 import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
@@ -144,7 +144,7 @@ private fun EvenlySpacedEngineItem(
     modifier: Modifier = Modifier,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(engine, query, onSearchEngineLongPress)
+    val longPress = rememberSearchTargetLongPress(engine, query, onSearchEngineLongPress)
     val highlightBackgroundColor = AppColors.InlineEngineHighlightBackground
     val highlightBorderColor = AppColors.InlineEngineHighlightBorder
     Row(
@@ -185,7 +185,7 @@ private fun EvenlySpacedEngineItem(
                         onSearchEngineClick(query(), engine)
                     },
                     onLongClickLabel = searchTargetLongPressLabel(engine),
-                    onLongClick = longPress,
+                    onLongClick = longPress.onLongClick,
                 ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
@@ -206,6 +206,7 @@ private fun EvenlySpacedEngineItem(
                 iconPackPackage = iconPackPackage,
             )
         }
+        longPress.Menu()
     }
 }
 

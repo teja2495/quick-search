@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">AI సమాధానాలను పొందడానికి సెట్టింగ్‌లలో (AI ప్రొవైడర్) ఒక API కీని జోడించండి.</string>
     <string name="quick_answer_wikipedia_no_match">ఈ శోధనకు Wikipedia వ్యాసం ఏదీ కనుగొనబడలేదు.</string>
     <string name="quick_answer_wikipedia_error">Wikipediaను చేరుకోలేకపోయాము. మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="quick_answer_search_with_ai_provider">AI ప్రొవైడర్‌తో వెతకండి</string>
+    <string name="quick_answer_search_with_wikipedia">Wikipediaతో వెతకండి</string>
     <string name="settings_quick_answer_source_label">మూలం</string>
     <string name="settings_quick_answer_source_wikipedia_desc">ఉచితం, API కీ అవసరం లేదు</string>
     <string name="settings_quick_answer_source_ai_desc">మీ API కీని ఉపయోగిస్తుంది</string>

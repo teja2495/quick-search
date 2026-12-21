@@ -11,6 +11,8 @@
     <string name="quick_answer_error_no_key">AI பதில்களைப் பெற, அமைப்புகளில் (AI வழங்குநர்) API விசையைச் சேர்க்கவும்.</string>
     <string name="quick_answer_wikipedia_no_match">இந்தத் தேடலுக்கு Wikipedia கட்டுரை எதுவும் கிடைக்கவில்லை.</string>
     <string name="quick_answer_wikipedia_error">Wikipedia-வை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="quick_answer_search_with_ai_provider">AI வழங்குநர் மூலம் தேடு</string>
+    <string name="quick_answer_search_with_wikipedia">Wikipedia மூலம் தேடு</string>
     <string name="settings_quick_answer_source_label">மூலம்</string>
     <string name="settings_quick_answer_source_wikipedia_desc">இலவசம், API விசை தேவையில்லை</string>
     <string name="settings_quick_answer_source_ai_desc">உங்கள் API விசையைப் பயன்படுத்தும்</string>

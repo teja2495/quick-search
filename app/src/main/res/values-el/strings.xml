@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">Προσθέστε ένα κλειδί API στις ρυθμίσεις (Πάροχος AI) για να λάβετε απαντήσεις AI.</string>
     <string name="quick_answer_wikipedia_no_match">Δεν βρέθηκε άρθρο της Wikipedia για αυτήν την αναζήτηση.</string>
     <string name="quick_answer_wikipedia_error">Δεν ήταν δυνατή η σύνδεση με τη Wikipedia. Δοκιμάστε ξανά.</string>
+    <string name="quick_answer_search_with_ai_provider">Αναζήτηση με πάροχο AI</string>
+    <string name="quick_answer_search_with_wikipedia">Αναζήτηση με Wikipedia</string>
     <string name="settings_quick_answer_source_label">Πηγή</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Δωρεάν, χωρίς κλειδί API</string>
     <string name="settings_quick_answer_source_ai_desc">Χρησιμοποιεί το κλειδί API σας</string>

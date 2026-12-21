@@ -11,6 +11,8 @@
     <string name="quick_answer_error_no_key">Thêm khóa API trong cài đặt (Nhà cung cấp AI) để nhận câu trả lời AI.</string>
     <string name="quick_answer_wikipedia_no_match">Không tìm thấy bài viết Wikipedia nào cho tìm kiếm này.</string>
     <string name="quick_answer_wikipedia_error">Không thể kết nối với Wikipedia. Hãy thử lại.</string>
+    <string name="quick_answer_search_with_ai_provider">Tìm kiếm bằng nhà cung cấp AI</string>
+    <string name="quick_answer_search_with_wikipedia">Tìm kiếm bằng Wikipedia</string>
     <string name="settings_quick_answer_source_label">Nguồn</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Miễn phí, không cần khóa API</string>
     <string name="settings_quick_answer_source_ai_desc">Dùng khóa API của bạn</string>

@@ -221,6 +221,8 @@ data class QuickAnswerState(
         val isWikipedia: Boolean = false,
         /** The Wikipedia article a Wikipedia answer summarizes. */
         val wikipediaArticleUrl: String? = null,
+        /** Wikipedia had no article for the query (not a network error). */
+        val isWikipediaNoMatch: Boolean = false,
         /** False for setup errors (missing key or model) where retrying the request can't help. */
         val canRetry: Boolean = true,
         /** One page per model when the question was sent to several models at once; empty otherwise. */

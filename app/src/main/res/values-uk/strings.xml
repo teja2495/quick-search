@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">Щоб отримувати відповіді ШІ, додайте ключ API в налаштуваннях постачальника ШІ.</string>
     <string name="quick_answer_wikipedia_no_match">Статтю у Вікіпедії за цим запитом не знайдено.</string>
     <string name="quick_answer_wikipedia_error">Не вдалося підключитися до Вікіпедії. Спробуйте ще раз.</string>
+    <string name="quick_answer_search_with_ai_provider">Шукати з постачальником ШІ</string>
+    <string name="quick_answer_search_with_wikipedia">Шукати у Wikipedia</string>
     <string name="settings_quick_answer_source_label">Джерело</string>
     <string name="settings_quick_answer_source_wikipedia_desc">Безкоштовно, ключ API не потрібен</string>
     <string name="settings_quick_answer_source_ai_desc">Використовує ваш ключ API</string>

@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">設定（AIプロバイダー）でAPIキーを追加して、AIの回答を取得してください。</string>
     <string name="quick_answer_wikipedia_no_match">この検索に一致するWikipediaの記事が見つかりません。</string>
     <string name="quick_answer_wikipedia_error">Wikipediaに接続できませんでした。もう一度お試しください。</string>
+    <string name="quick_answer_search_with_ai_provider">AIプロバイダーで検索</string>
+    <string name="quick_answer_search_with_wikipedia">Wikipedia で検索</string>
     <string name="settings_quick_answer_source_label">ソース</string>
     <string name="settings_quick_answer_source_wikipedia_desc">無料、API キー不要</string>
     <string name="settings_quick_answer_source_ai_desc">あなたの API キーを使用</string>

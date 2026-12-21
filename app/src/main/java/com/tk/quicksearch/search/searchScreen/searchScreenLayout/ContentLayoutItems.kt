@@ -64,6 +64,7 @@ internal fun NonSectionLayoutItem(
     showQuickAnswer: Boolean,
     quickAnswerState: QuickAnswerState?,
     onOpenQuickAnswerConfigure: () -> Unit,
+    onSearchWithAiProvider: (String) -> Unit,
     onPhoneNumberClick: (String) -> Unit,
     onEmailClick: (String) -> Unit,
     hideResults: Boolean,
@@ -247,6 +248,11 @@ internal fun NonSectionLayoutItem(
                         showWallpaperBackground = effectiveShowWallpaperBackground,
                         onGeminiModelInfoClick = onGeminiModelInfoClick,
                         onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+                        hasApiKey = state.hasApiKey,
+                        onSearchOnGoogle = { query ->
+                            onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
+                        },
+                        onSearchWithAiProvider = onSearchWithAiProvider,
                         onPhoneNumberClick = onPhoneNumberClick,
                         onEmailClick = onEmailClick,
                     )

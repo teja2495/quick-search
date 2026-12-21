@@ -51,6 +51,8 @@ class QuickAnswerHandler(
     /** Shared by every request of the current conversation; replaced when a new one starts. */
     private var conversationSessionId: String? = null
     private var isQuickSearchHelpConversation = false
+    /** A source picked for this conversation only (long-press menu, no-match card); follow-ups keep it. */
+    private var conversationSource: QuickAnswerSource? = null
 
     private fun ensureInitialized(configuredApiKey: Boolean? = null) {
         if (isInitialized) return
@@ -322,8 +324,9 @@ class QuickAnswerHandler(
         availableModels = ensureModelExists(models)
     }
 
-    fun requestQuickAnswer(query: String) {
+    fun requestQuickAnswer(query: String, source: QuickAnswerSource? = null) {
         isQuickSearchHelpConversation = false
+        conversationSource = source
         requestQuickAnswerInternal(query = query, isFollowUp = false)
     }
 
@@ -442,7 +445,7 @@ class QuickAnswerHandler(
         // activeQuery keeps the typed `@help` text so query-change clearing and history still match.
         val questionText = if (isHelp) QuickSearchHelp.stripAlias(trimmedQuery) else trimmedQuery
 
-        if (currentQuickAnswerSource() == QuickAnswerSource.WIKIPEDIA && !isHelp) {
+        if ((conversationSource ?: currentQuickAnswerSource()) == QuickAnswerSource.WIKIPEDIA && !isHelp) {
             startWikipediaAnswer(trimmedQuery)
             return
         }
@@ -784,6 +787,7 @@ class QuickAnswerHandler(
         conversationTurns.clear()
         conversationSessionId = null
         isQuickSearchHelpConversation = false
+        conversationSource = null
         _quickAnswerState.update { QuickAnswerState() }
     }
 

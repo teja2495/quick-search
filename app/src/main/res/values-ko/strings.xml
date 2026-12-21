@@ -10,6 +10,8 @@
     <string name="quick_answer_error_no_key">AI 답변을 받으려면 설정의 AI 제공업체에서 API 키를 추가하세요.</string>
     <string name="quick_answer_wikipedia_no_match">이 검색과 일치하는 Wikipedia 문서가 없습니다.</string>
     <string name="quick_answer_wikipedia_error">Wikipedia에 연결하지 못했습니다. 다시 시도하세요.</string>
+    <string name="quick_answer_search_with_ai_provider">AI 제공업체로 검색</string>
+    <string name="quick_answer_search_with_wikipedia">Wikipedia로 검색</string>
     <string name="settings_quick_answer_source_label">출처</string>
     <string name="settings_quick_answer_source_wikipedia_desc">무료, API 키 필요 없음</string>
     <string name="settings_quick_answer_source_ai_desc">내 API 키 사용</string>

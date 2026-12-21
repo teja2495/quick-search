@@ -32,7 +32,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.rememberSearchSurfaceColors
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive
-import com.tk.quicksearch.searchEngines.shared.LocalQuickAnswerMultiModelLauncher
+import com.tk.quicksearch.searchEngines.shared.LocalQuickAnswerMenuActions
+import com.tk.quicksearch.searchEngines.shared.QuickAnswerMenuActions
 import com.tk.quicksearch.searchEngines.shared.LocalSearchTargetAlternateOpen
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -389,11 +390,15 @@ fun SearchRoute(
             LocalShowUndoSnackbar provides undoActions.showUndoSnackbarWithIcon,
             LocalUndoSnackbarAnchor provides undoActions.snackbarAnchor,
             LocalOpenPopupTracker provides openPopupTracker,
-            // Wikipedia answers have no models to pick, so long press falls back to Search Engines settings.
-            LocalQuickAnswerMultiModelLauncher provides
-                multiModelPicker.open.takeIf {
-                    uiState.query.isNotBlank() && uiState.quickAnswerSource == QuickAnswerSource.AI_PROVIDER
-                },
+            // Without an AI provider key there's nothing else to offer, so long press falls back to Search Engines settings.
+            LocalQuickAnswerMenuActions provides
+                rememberQuickAnswerMenuActions(
+                    enabled = uiState.query.isNotBlank() && uiState.hasApiKey,
+                    aiProviderSelected = uiState.quickAnswerSource == QuickAnswerSource.AI_PROVIDER,
+                    openMultiModelPicker = multiModelPicker.open,
+                    requestFromSource = viewModel::requestQuickAnswerFromSource,
+                    openSettings = onCustomizeSearchEnginesClick,
+                ),
             LocalSearchTargetAlternateOpen provides openSearchTargetAlternate,
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
@@ -663,6 +668,7 @@ fun SearchRoute(
             onContactActionHintDismissed = viewModel::onContactActionHintDismissed,
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
             onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+            onSearchWithAiProvider = { query -> viewModel.requestQuickAnswerFromSource(query, QuickAnswerSource.AI_PROVIDER) },
             onAiFollowUpSubmit = viewModel::submitAiFollowUp,
             searchHistoryActions = SearchHistoryActions(viewModel::deleteRecentItem, viewModel::clearRecentItems, viewModel::setSearchHistorySelectedTab),
             onCurrencyConversionClick = viewModel::executeCurrencyConversion,

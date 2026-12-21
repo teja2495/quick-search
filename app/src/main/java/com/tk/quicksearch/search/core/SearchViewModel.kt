@@ -28,6 +28,7 @@ import com.tk.quicksearch.search.startup.StartupSurfaceStore
 import com.tk.quicksearch.searchEngines.getId
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isLowRamDevice
+import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
@@ -632,6 +633,14 @@ class SearchViewModel(
             isQuickSearchHelp = currentAiState.isQuickSearchHelp,
         )
     }
+    /** Answers [query] from [source] whichever source is selected, recorded in history like a Quick Answer tap. */
+    fun requestQuickAnswerFromSource(query: String, source: QuickAnswerSource) {
+        val trimmedQuery = query.trim()
+        if (trimmedQuery.isEmpty()) return
+        shouldRecordPendingQuickAnswerQueryInHistory = true
+        handlers.quickAnswerHandler.requestQuickAnswer(trimmedQuery, source)
+    }
+
     fun askQuickSearch() {
         val query = _resultsState.value.query.trim()
         if (QuickSearchHelp.questionOrNull(query) == null) return

@@ -40,6 +40,7 @@ internal fun CoroutineScope.launchWikipediaAnswer(
                         ),
                     activeQuery = query,
                     isWikipedia = true,
+                    isWikipediaNoMatch = error == null,
                     // Retrying can't find an article that doesn't exist.
                     canRetry = error != null,
                 )

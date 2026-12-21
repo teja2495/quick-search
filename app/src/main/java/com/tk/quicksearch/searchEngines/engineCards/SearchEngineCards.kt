@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchTarget
-import com.tk.quicksearch.searchEngines.shared.searchTargetLongPress
+import com.tk.quicksearch.searchEngines.shared.rememberSearchTargetLongPress
 import com.tk.quicksearch.searchEngines.shared.searchTargetLongPressLabel
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.searchEngines.getDisplayName
@@ -139,7 +139,7 @@ fun SearchEngineCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(target, { query }, onLongClick)
+    val longPress = rememberSearchTargetLongPress(target, { query }, onLongClick)
     val targetName = target.getDisplayName()
     val actionLabelResId =
         if (isLikelyWebUrl(query)) {
@@ -164,7 +164,7 @@ fun SearchEngineCard(
                         onClick()
                     },
                     onLongClickLabel = searchTargetLongPressLabel(target),
-                    onLongClick = longPress,
+                    onLongClick = longPress.onLongClick,
                 ),
         showWallpaperBackground = showWallpaperBackground,
         styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
@@ -197,6 +197,7 @@ fun SearchEngineCard(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
+            longPress.Menu()
 
             if (onClear != null) {
                 AppIconButton(
@@ -230,7 +231,7 @@ private fun SearchTargetCard(
     iconPackPackage: String? = null,
 ) {
     val view = LocalView.current
-    val longPress = searchTargetLongPress(target, query, onLongClick)
+    val longPress = rememberSearchTargetLongPress(target, query, onLongClick)
     SearchResultCard(
         modifier =
             modifier
@@ -248,7 +249,7 @@ private fun SearchTargetCard(
                         onClick()
                     },
                     onLongClickLabel = searchTargetLongPressLabel(target),
-                    onLongClick = longPress,
+                    onLongClick = longPress.onLongClick,
                 ),
         showWallpaperBackground = showWallpaperBackground,
         styleOverrides = SearchResultCardStyleOverrides(showBorder = false),
@@ -285,6 +286,7 @@ private fun SearchTargetCard(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
             )
+            longPress.Menu()
         }
     }
 }
