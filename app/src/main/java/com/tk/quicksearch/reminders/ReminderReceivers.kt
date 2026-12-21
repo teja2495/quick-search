@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.customInfo.CustomInfoScheduler
 import com.tk.quicksearch.search.data.ReminderRepository
 import kotlinx.coroutines.CoroutineScope
@@ -19,7 +20,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         val reminder = ReminderRepository(context).getReminderById(reminderId) ?: return
         if (reminder.isDone) return
         ReminderScheduler.showNotification(context, reminder)
-        if (reminder.playRingtone) ReminderAlertActivity.showIfAppInForeground(context, reminder.reminderId)
+        if (reminder.playRingtone && BuildConfig.REMINDER_FULL_SCREEN_ALERT) ReminderAlertActivity.showIfAppInForeground(context, reminder.reminderId)
         ReminderRepository.notifyChanged()
     }
 }

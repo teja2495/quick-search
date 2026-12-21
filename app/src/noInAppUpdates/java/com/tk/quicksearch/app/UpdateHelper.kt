@@ -2,7 +2,7 @@ package com.tk.quicksearch.app
 
 import android.app.Activity
 
-/** No-op for F-Droid builds (Google Play in-app updates are unavailable). */
+/** No-op for every build except Google Play, which alone uses Play in-app updates. */
 object UpdateHelper {
     fun checkForUpdates(
         activity: Activity,

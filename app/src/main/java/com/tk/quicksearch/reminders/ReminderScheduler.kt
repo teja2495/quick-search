@@ -12,6 +12,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.search.models.ReminderInfo
@@ -121,6 +122,7 @@ object ReminderScheduler {
         createChannels(context)
         val reminderId = reminder.reminderId
         val ringing = reminder.playRingtone && !silent
+        val opensAlert = reminder.playRingtone && BuildConfig.REMINDER_FULL_SCREEN_ALERT
         val channelId = if (reminder.playRingtone) RINGTONE_CHANNEL_ID else CHANNEL_ID
         val notification =
             NotificationCompat.Builder(context, channelId)
@@ -133,9 +135,9 @@ object ReminderScheduler {
                 .setCategory(if (reminder.playRingtone) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 // A ringing reminder keeps ringing when tapped, which opens its full-screen alert.
-                .setAutoCancel(!reminder.playRingtone)
+                .setAutoCancel(!opensAlert)
                 .setContentIntent(
-                    if (reminder.playRingtone) alertPendingIntent(context, reminderId) else contentPendingIntent(context, reminderId),
+                    if (opensAlert) alertPendingIntent(context, reminderId) else contentPendingIntent(context, reminderId),
                 )
                 .addAction(
                     0,
@@ -154,7 +156,7 @@ object ReminderScheduler {
                         @Suppress("DEPRECATION")
                         setSound(Settings.System.DEFAULT_RINGTONE_URI, AudioManager.STREAM_ALARM)
                         // Takes over a locked or idle screen; otherwise shows as a heads-up.
-                        setFullScreenIntent(alertPendingIntent(context, reminderId), true)
+                        if (BuildConfig.REMINDER_FULL_SCREEN_ALERT) setFullScreenIntent(alertPendingIntent(context, reminderId), true)
                     }
                 }
                 .build()

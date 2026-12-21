@@ -13,6 +13,7 @@ import com.tk.quicksearch.search.data.preferences.HomeSwipeGestureAction
 import com.tk.quicksearch.search.data.preferences.homeDoubleTapDefaultAction
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.permissions.LockScreenAccessibilityDisclosureDialog
+import com.tk.quicksearch.shared.permissions.shouldShowAccessibilityDisclosure
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 
 /**
@@ -70,7 +71,14 @@ internal fun rememberDoubleTapAccessibilityPrompt(): () -> Boolean {
         {
             UserAppPreferences(context.applicationContext)
                 .homeDoubleTapNeedsAccessibility(context, context.cachedDefaultHomeAppStatus())
-                .also { needsAccessibility -> if (needsAccessibility) isVisible = true }
+                .also { needsAccessibility ->
+                    if (!needsAccessibility) return@also
+                    if (shouldShowAccessibilityDisclosure) {
+                        isVisible = true
+                    } else {
+                        LockScreenAccessibilityService.openAccessibilitySettings(context)
+                    }
+                }
         }
     }
 }

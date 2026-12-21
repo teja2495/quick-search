@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.search.data.preferences.ReminderPreferences
@@ -256,6 +257,7 @@ private fun ReminderFormDialog(
  * setting so it can take over the screen when due. Without it the reminder still rings as a heads-up.
  */
 private fun requestFullScreenAlertIfNeeded(context: Context, preferences: ReminderPreferences) {
+    if (!BuildConfig.REMINDER_FULL_SCREEN_ALERT) return
     if (ReminderPermissions.canUseFullScreenIntent(context) || preferences.hasRequestedFullScreenAlert()) return
     preferences.setRequestedFullScreenAlert()
     ReminderPermissions.openFullScreenIntentSettings(context)
