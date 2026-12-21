@@ -24,9 +24,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * Searches the PM vault that the author's own Toolkit app copies from the Mac, still encrypted.
+ * Searches the PM vault that the author's own Toolkit app copies from the Mac, still encrypted, or
+ * without one the vault in a backup file the user chooses.
  *
- * Only for the author's own phone: both apps must be signed with [PERSONAL_KEY_SHA256], which signs
+ * Only for the author's own phone: this app (and Toolkit, to read from it) must be signed with [PERSONAL_KEY_SHA256], which signs
  * neither the published releases nor anyone else's builds, so nobody else sees a setting or results.
  * Personal release builds only: a debug build's memory can be read over adb, and published builds
  * compile the stand-ins in `src/public` instead.
@@ -79,12 +80,12 @@ internal object PMService {
         vaultAccess.withLock {
             val (available, index, state) =
                 withContext(Dispatchers.IO) {
-                    val available = isToolkitInstalled(appContext)
-                    val saved = available && PMKeyLock.hasSavedKey(appContext)
+                    val hasSource = PMImportStore.exists(appContext) || isToolkitInstalled(appContext)
+                    val saved = hasSource && PMKeyLock.hasSavedKey(appContext)
                     Triple(
-                        available,
+                        isPersonalBuild(appContext, appContext.packageName),
                         if (saved) PMIndexStore.load(appContext) else null,
-                        if (saved || (available && PMIndexStore.exists(appContext))) vaultState(appContext) else null,
+                        if (saved || (hasSource && PMIndexStore.exists(appContext))) sourceState(appContext) else null,
                     )
                 }
             if (available && !isNameLoaded) {
@@ -127,24 +128,41 @@ internal object PMService {
         return results
     }
 
-    /** Throws when there is no vault to connect to, or it can't be used, before asking for its password. */
+    /** Throws when Toolkit has no vault to connect to, or it can't be used, before asking for its password. */
     suspend fun requireVault(context: Context) {
         val appContext = context.applicationContext
         withContext(Dispatchers.IO) {
             if (vaultState(appContext)?.present == false) throw PMException(PMError.VAULT_MISSING)
-            readVault(appContext)
+            readSyncedVault(appContext)
         }
     }
 
-    /** Checks the master password, then keeps the key it derives behind a fingerprint. False when cancelled. */
+    /** The vault in a backup file, for [connect]. Throws when it isn't one or can't be used. */
+    suspend fun readBackup(context: Context, uri: Uri): ByteArray =
+        withContext(Dispatchers.IO) {
+            val input =
+                try {
+                    context.contentResolver.openInputStream(uri)
+                } catch (error: java.io.IOException) {
+                    null
+                } catch (error: SecurityException) {
+                    null
+                } ?: throw PMException(PMError.BACKUP_UNREADABLE)
+            PMBackupFile.repack(input).also(PMVaultFile::parse)
+        }
+
+    /**
+     * Checks the master password, then keeps the key it derives behind a fingerprint. False when cancelled.
+     * Connects to [backup] (from [readBackup]) when given, otherwise to Toolkit's vault.
+     */
     @RequiresApi(Build.VERSION_CODES.R)
-    suspend fun connect(activity: FragmentActivity, password: ByteArray): Boolean =
+    suspend fun connect(activity: FragmentActivity, password: ByteArray, backup: ByteArray?): Boolean =
         vaultAccess.withLock {
             val (key, index) =
                 withContext(Dispatchers.Default) {
-                    val state = vaultState(activity)
+                    val state = if (backup == null) vaultState(activity) else null
                     if (state?.present == false) throw PMException(PMError.VAULT_MISSING)
-                    val vault = readVault(activity)
+                    val vault = if (backup == null) readSyncedVault(activity) else PMVaultFile.parse(backup)
                     val key = vault.deriveKey(password)
                     try {
                         key to PMIndexStore.Index(vault.sha256, vault.read(key) { it.index() }, state?.removalId.orEmpty())
@@ -156,12 +174,19 @@ internal object PMService {
             var isSaved = false
             try {
                 if (PMKeyLock.save(activity, key)) {
-                    isSaved = withContext(Dispatchers.IO) { PMIndexStore.save(activity, index) }
+                    isSaved =
+                        withContext(Dispatchers.IO) {
+                            if (backup == null) PMImportStore.delete(activity) else PMImportStore.save(activity, backup)
+                            PMIndexStore.save(activity, index)
+                        }
                     if (!isSaved) throw PMException(PMError.VAULT_UNREADABLE)
                 }
             } finally {
                 key.fill(0)
-                if (!isSaved) PMKeyLock.delete(activity)
+                if (!isSaved) {
+                    PMKeyLock.delete(activity)
+                    PMImportStore.delete(activity)
+                }
             }
             if (isSaved) show(index)
             isSaved
@@ -211,7 +236,7 @@ internal object PMService {
                 val (value, newIndex) =
                     withContext(Dispatchers.Default) {
                         try {
-                            val state = vaultState(activity)
+                            val state = sourceState(activity)
                             if (state?.invalidates(removalId) == true) {
                                 throw PMException(PMError.RECONNECT_NEEDED)
                             }
@@ -249,6 +274,7 @@ internal object PMService {
         withContext(Dispatchers.IO) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) PMKeyLock.delete(context)
             PMIndexStore.delete(context)
+            PMImportStore.delete(context)
         }
         show(null)
     }
@@ -264,14 +290,20 @@ internal object PMService {
 
     private fun isToolkitInstalled(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
-        val packageManager = context.packageManager
-        val personalKey = PERSONAL_KEY_SHA256.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-        fun isPersonalBuild(packageName: String) =
-            packageManager.hasSigningCertificate(packageName, personalKey, PackageManager.CERT_INPUT_SHA256)
-        if (!isPersonalBuild(context.packageName)) return false
-        val provider = packageManager.resolveContentProvider(AUTHORITY, 0) ?: return false
-        return isPersonalBuild(provider.packageName)
+        if (!isPersonalBuild(context, context.packageName)) return false
+        val provider = context.packageManager.resolveContentProvider(AUTHORITY, 0) ?: return false
+        return isPersonalBuild(context, provider.packageName)
     }
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private fun isPersonalBuild(context: Context, packageName: String): Boolean {
+        val personalKey = PERSONAL_KEY_SHA256.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        return context.packageManager.hasSigningCertificate(packageName, personalKey, PackageManager.CERT_INPUT_SHA256)
+    }
+
+    /** What Toolkit says about the vault in use; null for one from a backup file, which only disconnecting removes. */
+    private fun sourceState(context: Context): PMVaultState? =
+        if (PMImportStore.exists(context)) null else vaultState(context)
 
     // Only a signed Toolkit provider can confirm removal. Older providers and IPC failures
     // must not be mistaken for a request to erase the connection.
@@ -284,12 +316,15 @@ internal object PMService {
         return if (response.containsKey("present")) PMVaultState(response.getBoolean("present"), id) else null
     }
 
-    private fun readVault(context: Context): PMVaultFile {
+    private fun readVault(context: Context): PMVaultFile =
+        if (PMImportStore.exists(context)) PMVaultFile.parse(PMImportStore.read(context)) else readSyncedVault(context)
+
+    private fun readSyncedVault(context: Context): PMVaultFile {
         if (!isToolkitInstalled(context)) throw PMException(PMError.VAULT_MISSING)
         val bytes =
             try {
                 context.contentResolver.openInputStream(Uri.parse("content://$AUTHORITY/vault"))?.use { stream ->
-                    stream.readNBytesUpTo(PMVaultFile.MAX_FILE_BYTES)
+                    stream.readBytesUpTo(PMVaultFile.MAX_FILE_BYTES) ?: throw PMException(PMError.VAULT_UNREADABLE)
                 }
             } catch (error: java.io.IOException) {
                 null
@@ -297,16 +332,5 @@ internal object PMService {
                 null
             }
         return PMVaultFile.parse(bytes ?: throw PMException(PMError.VAULT_MISSING))
-    }
-
-    private fun java.io.InputStream.readNBytesUpTo(limit: Int): ByteArray {
-        val output = java.io.ByteArrayOutputStream()
-        val buffer = ByteArray(64 * 1024)
-        while (true) {
-            val count = read(buffer)
-            if (count < 0) return output.toByteArray()
-            if (output.size() + count > limit) throw PMException(PMError.VAULT_UNREADABLE)
-            output.write(buffer, 0, count)
-        }
     }
 }

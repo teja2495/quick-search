@@ -1,6 +1,8 @@
 package com.tk.quicksearch.search.pm
 
 import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
@@ -62,6 +64,20 @@ internal fun PMIntegrationSettingTile(index: Int, count: Int) {
     var isConnecting by remember { mutableStateOf(false) }
     var isRenaming by remember { mutableStateOf(false) }
     var isChecking by remember { mutableStateOf(false) }
+    var isFileNeeded by remember { mutableStateOf(false) }
+    // Plain remember: a vault is too large for the screen's saved state.
+    var backup by remember { mutableStateOf<ByteArray?>(null) }
+    val filePicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null && activity != null) {
+                scope.launch {
+                    showingErrors(activity) {
+                        backup = PMService.readBackup(activity, uri)
+                        isConnecting = true
+                    }
+                }
+            }
+        }
     if (activity == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
 
     SegmentedTile(index = index, count = count) {
@@ -76,8 +92,14 @@ internal fun PMIntegrationSettingTile(index: Int, count: Int) {
                     scope.launch {
                         try {
                             showingErrors(activity) {
-                                PMService.requireVault(activity)
-                                isConnecting = true
+                                backup = null
+                                try {
+                                    PMService.requireVault(activity)
+                                    isConnecting = true
+                                } catch (error: PMException) {
+                                    if (error.error != PMError.VAULT_MISSING) throw error
+                                    isFileNeeded = true
+                                }
                             }
                         } finally {
                             isChecking = false
@@ -104,7 +126,26 @@ internal fun PMIntegrationSettingTile(index: Int, count: Int) {
             isLastItem = true,
         )
     }
-    if (isConnecting) PMConnectDialog(activity, onDismiss = { isConnecting = false })
+    if (isFileNeeded) {
+        PMChooseFileDialog(
+            onChoose = {
+                isFileNeeded = false
+                // Backup files have no type of their own that Android knows.
+                filePicker.launch(arrayOf("*/*"))
+            },
+            onDismiss = { isFileNeeded = false },
+        )
+    }
+    if (isConnecting) {
+        PMConnectDialog(
+            activity,
+            backup,
+            onDismiss = {
+                isConnecting = false
+                backup = null
+            },
+        )
+    }
     if (isRenaming) PMRenameDialog(onDismiss = { isRenaming = false })
 }
 
@@ -142,9 +183,20 @@ private fun PMRenameDialog(onDismiss: () -> Unit) {
     )
 }
 
+@Composable
+private fun PMChooseFileDialog(onChoose: () -> Unit, onDismiss: () -> Unit) {
+    AppAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pm_prompt_connect, pmDisplayName())) },
+        text = { Text(stringResource(R.string.pm_error_vault_missing)) },
+        confirmButton = { AppTextButton(onClick = onChoose) { Text(stringResource(R.string.pm_choose_file)) } },
+        dismissButton = { AppTextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_cancel)) } },
+    )
+}
+
 @RequiresApi(Build.VERSION_CODES.R)
 @Composable
-private fun PMConnectDialog(activity: FragmentActivity, onDismiss: () -> Unit) {
+private fun PMConnectDialog(activity: FragmentActivity, backup: ByteArray?, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
     // Plain remember: the password must not be saved with the screen's state.
@@ -159,7 +211,7 @@ private fun PMConnectDialog(activity: FragmentActivity, onDismiss: () -> Unit) {
         scope.launch {
             val bytes = password.toByteArray()
             try {
-                if (PMService.connect(activity, bytes)) onDismiss()
+                if (PMService.connect(activity, bytes, backup)) onDismiss()
             } catch (failure: PMException) {
                 error = failure.error
             } finally {

@@ -98,6 +98,8 @@ internal enum class PMError(@get:StringRes val messageRes: Int) {
     RECONNECT_NEEDED(R.string.pm_error_reconnect),
     ITEM_MISSING(R.string.pm_error_item_missing),
     COPY_FAILED(R.string.pm_error_copy),
+    BACKUP_UNREADABLE(R.string.pm_error_backup),
+    IMPORT_FAILED(R.string.pm_error_import),
     ;
 
     fun message(context: Context): String = context.getString(messageRes, PMService.displayName(context))

@@ -59,6 +59,35 @@ class PMVaultTest {
     }
 
     @Test
+    fun opensAVaultFromABackupFile() {
+        val encrypted = encrypt(database("rowid"), 4096)
+        val info = JSONObject().put("encryption_algo", "aes-256-cbc").put("kdf_algo", "pbkdf2").put("kdf_iter", ITERATIONS)
+            .put("have_keyfile", 0).put("vault_name", "Vault é").toString().toByteArray()
+        val entries =
+            listOf(
+                "primary/one.attachment" to ByteArray(50),
+                PMBackupFile.DATABASE_ENTRY to encrypted,
+                PMBackupFile.INFO_ENTRY to info,
+                "backup.info" to "[]".toByteArray(),
+            )
+        val repacked = PMBackupFile.repack(zip(entries).inputStream())
+        val vault = PMVaultFile.parse(repacked)
+        assertEquals(401, vault.read(vault.deriveKey(password)) { it.index() }.size)
+        assertError(PMError.WRONG_PASSWORD) { vault.read(vault.deriveKey("wrong".toByteArray())) { } }
+        assertTrue("vault_name" !in String(repacked, 4, 300, Charsets.ISO_8859_1))
+
+        fun refuses(file: ByteArray) =
+            assertError(PMError.BACKUP_UNREADABLE) { PMBackupFile.repack(file.inputStream()) }
+        refuses("not a zip".toByteArray())
+        refuses(ByteArray(0))
+        refuses(zip(entries.filter { it.first != PMBackupFile.DATABASE_ENTRY }))
+        refuses(zip(entries.filter { it.first != PMBackupFile.INFO_ENTRY }))
+        refuses(zip(entries.map { (name, data) -> name to if (name == PMBackupFile.INFO_ENTRY) "[".toByteArray() else data }))
+        refuses(zip(entries).copyOf(encrypted.size / 2))
+        refuses(zip(entries).also { it[encrypted.size / 2] = (it[encrypted.size / 2] + 1).toByte() })
+    }
+
+    @Test
     fun boundsMetadataAndRejectsIncompletePages() {
         val bytes = database("rowid")
         assertError(PMError.UNSUPPORTED_VAULT) { PMVaultFile.parse(packaged(bytes) { put("kdf_iter", 2_000_001) }) }
@@ -116,6 +145,17 @@ class PMVaultTest {
 
     private fun assertError(expected: PMError, body: () -> Unit) {
         assertEquals(expected, assertThrows(PMException::class.java) { body() }.error)
+    }
+
+    private fun zip(entries: List<Pair<String, ByteArray>>): ByteArray {
+        val output = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(output).use { zip ->
+            for ((name, data) in entries) {
+                zip.putNextEntry(java.util.zip.ZipEntry(name))
+                zip.write(data)
+            }
+        }
+        return output.toByteArray()
     }
 
     private fun database(name: String): ByteArray =

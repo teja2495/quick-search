@@ -9,6 +9,7 @@
     <string name="pm_rename" translatable="false">Rename</string>
     <string name="pm_name" translatable="false">Name</string>
     <string name="pm_connect" translatable="false">Connect</string>
+    <string name="pm_choose_file" translatable="false">Choose file</string>
     <string name="pm_master_password" translatable="false">Master password</string>
     <string name="pm_prompt_connect" translatable="false">Connect %1$s</string>
     <string name="pm_prompt_unlock" translatable="false">Unlock %1$s</string>
@@ -39,6 +40,8 @@
     <string name="pm_error_biometrics" translatable="false">Set up fingerprint unlock first</string>
     <string name="pm_error_reconnect" translatable="false">Reconnect %1$s in Settings</string>
     <string name="pm_error_item_missing" translatable="false">No longer in %1$s</string>
+    <string name="pm_error_backup" translatable="false">Can’t read this backup</string>
+    <string name="pm_error_import" translatable="false">Couldn’t save the vault</string>
     <string name="pm_error_copy" translatable="false">Couldn’t copy to clipboard</string>
     <string name="noted_quick_note_alias_info" translatable="false">Type this alias at the end of your query to add the query to the top of Noted\'s Quick Note.</string>
     <string name="noted_quick_note_added" translatable="false">Added to Quick Note</string>
