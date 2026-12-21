@@ -1133,6 +1133,10 @@
     <string name="action_update">Обновить</string>
     <string name="update_card_ready_title">Обновление загружено. Перезапустите Quick Search, чтобы завершить установку.</string>
     <string name="action_restart">Перезапустить</string>
+    <string name="settings_github_updates_title">Проверять обновления</string>
+    <string name="settings_github_updates_desc">Показывать карточку на главном экране, когда на GitHub есть новая версия</string>
+    <string name="update_downloading">Загрузка обновления…</string>
+    <string name="update_download_failed">Не удалось загрузить обновление</string>
     <string name="release_notes_title">Примечания к релизу Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Примечания к релизу Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">Вы действуете на свой страх и риск. Экспортируемые API-ключи не зашифрованы и могут быть доступны любому, у кого есть доступ к вашему файлу резервной копии.</string>

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.tk.quicksearch.app.offersGitHubUpdates
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
 import com.tk.quicksearch.search.appSettings.BooleanSetting
@@ -189,11 +190,12 @@ fun MoreOptionsSettings(
             appLockToggle = appLockToggle,
             // The bottom search bar never shows the open keyboard button.
             trailingBooleanSettings =
-                if (bottomSearchBarEnabled) {
-                    emptyList()
-                } else {
-                    listOf(BooleanSettings.OPEN_KEYBOARD_BUTTON.setting to MaterialSymbols.Keyboard)
-                },
+                listOfNotNull(
+                    (BooleanSettings.OPEN_KEYBOARD_BUTTON.setting to MaterialSymbols.Keyboard)
+                        .takeUnless { bottomSearchBarEnabled },
+                    (BooleanSettings.GITHUB_UPDATES.setting to MaterialSymbols.Download)
+                        .takeIf { offersGitHubUpdates },
+                ),
             booleanSettings = booleanSettings,
         )
         ExpandableCardStack(modifier = Modifier.padding(top = DesignTokens.SpacingLarge)) {

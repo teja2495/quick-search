@@ -155,6 +155,17 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("header", "at a glance", "pinned"),
         ),
     ),
+    /** Only applies, and only shows, in the GitHub build; see [offersGitHubUpdates]. */
+    GITHUB_UPDATES(
+        BooleanSetting(
+            preferenceKey = "github_updates_enabled",
+            defaultValue = true,
+            searchId = "app_toggle_github_updates",
+            titleRes = R.string.settings_github_updates_title,
+            descriptionRes = R.string.settings_github_updates_desc,
+            keywords = listOf("update", "version", "release", "apk", "download"),
+        ),
+    ),
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>

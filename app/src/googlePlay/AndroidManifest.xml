@@ -7,4 +7,14 @@
     <uses-permission
         android:name="android.permission.USE_FULL_SCREEN_INTENT"
         tools:node="remove" />
+    <!-- Google Play limits this to alarm and calendar apps; users allow exact alarms in Settings here
+         (SCHEDULE_EXACT_ALARM). -->
+    <uses-permission
+        android:name="android.permission.USE_EXACT_ALARM"
+        tools:node="remove" />
+    <!-- Google Play limits this to apps whose core purpose is installing packages; APK results open
+         their folder here (BuildConfig.APK_INSTALL). -->
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
 </manifest>

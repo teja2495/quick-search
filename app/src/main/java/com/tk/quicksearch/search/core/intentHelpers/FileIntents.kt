@@ -13,11 +13,13 @@ import android.os.Environment
 import android.os.storage.StorageManager
 import android.provider.DocumentsContract
 import android.provider.MediaStore
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.DeviceFile
 
 /** File and directory handling intents. */
 internal object FileIntents {
+    private const val APK_MIME_TYPE = "application/vnd.android.package-archive"
     private const val EXTERNAL_STORAGE_DOCUMENTS_AUTHORITY = "com.android.externalstorage.documents"
 
     /** System file managers that understand externalstorage document URIs. */
@@ -48,8 +50,9 @@ internal object FileIntents {
             return
         }
 
-        // APK Handling: Open containing folder using existing folder-opening logic
+        // APKs start the system installer, or open their folder where that isn't available.
         if (isApk(deviceFile)) {
+            if (BuildConfig.APK_INSTALL && tryInstallApk(context, deviceFile)) return
             openParentDirectory(context, deviceFile, onShowToast)
             return
         }
@@ -102,8 +105,30 @@ internal object FileIntents {
 
     private fun isApk(deviceFile: DeviceFile): Boolean {
         val mime = deviceFile.mimeType?.lowercase(java.util.Locale.getDefault())
-        if (mime == "application/vnd.android.package-archive") return true
+        if (mime == APK_MIME_TYPE) return true
         return deviceFile.displayName.lowercase(java.util.Locale.getDefault()).endsWith(".apk")
+    }
+
+    /** Hands the APK to the system installer, which asks for the unknown apps permission itself if needed. */
+    private fun tryInstallApk(
+        context: Application,
+        deviceFile: DeviceFile,
+    ): Boolean {
+        // Files can be indexed with a generic MIME type, which the installer doesn't handle.
+        val installIntent =
+            Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(deviceFile.uri, APK_MIME_TYPE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+
+        return try {
+            context.startActivity(installIntent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     private fun openParentDirectory(

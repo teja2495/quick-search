@@ -1163,6 +1163,10 @@
     <string name="action_update">تحديث</string>
     <string name="update_card_ready_title">تم تنزيل التحديث. أعد تشغيل Quick Search لإكمال التثبيت.</string>
     <string name="action_restart">إعادة التشغيل</string>
+    <string name="settings_github_updates_title">التحقق من التحديثات</string>
+    <string name="settings_github_updates_desc">عرض بطاقة على الشاشة الرئيسية عند توفر إصدار جديد على GitHub</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="update_download_failed">تعذر تنزيل التحديث</string>
     <string name="release_notes_title">ملاحظات إصدار Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">ملاحظات إصدار Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">المضي قدماً على مسؤوليتك الخاصة. مفاتيح API المصدرة لن تكون مشفرة ويمكن لأي شخص لديه وصول لملف النسخ الاحتياطي رؤيتها.</string>

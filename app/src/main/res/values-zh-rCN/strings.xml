@@ -1088,6 +1088,10 @@
     <string name="action_update">更新</string>
     <string name="update_card_ready_title">更新已下载。重启 Quick Search 以完成安装。</string>
     <string name="action_restart">重启</string>
+    <string name="settings_github_updates_title">检查更新</string>
+    <string name="settings_github_updates_desc">GitHub 有新版本时在主屏幕显示卡片</string>
+    <string name="update_downloading">正在下载更新…</string>
+    <string name="update_download_failed">无法下载更新</string>
     <string name="release_notes_title">Quick Search v%1$s 版本更新日志</string>
     <string name="release_notes_title_no_version">Quick Search 版本更新日志</string>
     <string name="settings_backup_export_api_key_warning_message">继续操作需自行承担风险。导出的 API 密钥未经加密，任何能够访问您备份文件的人均可获取这些密钥。</string>

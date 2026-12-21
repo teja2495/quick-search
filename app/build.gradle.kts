@@ -30,6 +30,9 @@ android {
         // Ringing reminders take over a locked or idle screen with ReminderAlertActivity. Google Play
         // limits the full-screen intent permission to alarm and calling apps, so that build turns it off.
         buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "true")
+        // Tapping an APK result starts the system installer. Google Play restricts the install packages
+        // permission, so that build opens the APK's folder instead.
+        buildConfigField("boolean", "APK_INSTALL", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -38,15 +41,17 @@ android {
 
     flavorDimensions += "distribution"
     productFlavors {
-        // Google Play and GitHub releases are the same app for now. Code they share with personal, such as
+        // Google Play and GitHub releases are nearly the same app. Code they share with personal, such as
         // Google Sans, lives in src/standard; put code for one of them only in src/googlePlay or src/github.
-        // Play in-app updates are Google Play only (src/googlePlay); the Play review prompt is Google Play
-        // and GitHub only (src/playReview).
+        // Play in-app updates are in src/googlePlay and GitHub release updates in src/github; the Play
+        // review prompt is Google Play and GitHub only (src/playReview).
         create("googlePlay") {
             dimension = "distribution"
             isDefault = true
             // Ringing reminders are a notification and ringtone only; src/googlePlay drops the permission.
             buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "false")
+            // APK results open their folder; src/googlePlay drops the install permission.
+            buildConfigField("boolean", "APK_INSTALL", "false")
         }
         create("github") {
             dimension = "distribution"
@@ -101,8 +106,8 @@ android {
             res.srcDir("src/standard/res")
         }
     }
-    // Every flavor except Google Play shares the no-op in-app update helper.
-    listOf("github", "fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noInAppUpdates/java") }
+    // Google Play updates through Play and GitHub through its releases; F-Droid and personal share a no-op.
+    listOf("fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noInAppUpdates/java") }
     // Google Play and GitHub ask for a Play review; F-Droid and personal share a no-op.
     listOf("googlePlay", "github").forEach { sourceSets.getByName(it).kotlin.directories.add("src/playReview/java") }
     listOf("fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noReview/java") }

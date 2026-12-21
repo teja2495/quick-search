@@ -1029,6 +1029,10 @@
     <string name="action_update">อัปเดต</string>
     <string name="update_card_ready_title">ดาวน์โหลดอัปเดตแล้ว รีสตาร์ท Quick Search เพื่อติดตั้งให้เสร็จสิ้น</string>
     <string name="action_restart">รีสตาร์ท</string>
+    <string name="settings_github_updates_title">ตรวจหาอัปเดต</string>
+    <string name="settings_github_updates_desc">แสดงการ์ดบนหน้าแรกเมื่อมีเวอร์ชันใหม่ใน GitHub</string>
+    <string name="update_downloading">กำลังดาวน์โหลดอัปเดต…</string>
+    <string name="update_download_failed">ดาวน์โหลดอัปเดตไม่ได้</string>
     <string name="release_notes_title">บันทึกประจำรุ่น Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">บันทึกประจำรุ่น Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">ดำเนินการโดยยอมรับความเสี่ยงเอง คีย์ API ที่ส่งออกจะไม่ได้เข้ารหัส และทุกคนที่เข้าถึงไฟล์สำรองข้อมูลของคุณได้จะเห็นคีย์เหล่านี้</string>

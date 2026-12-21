@@ -1103,6 +1103,10 @@
     <string name="action_update">అప్‌డేట్ చేయండి</string>
     <string name="update_card_ready_title">అప్‌డేట్ డౌన్‌లోడ్ అయింది. ఇన్‌స్టాలేషన్ పూర్తి చేయడానికి Quick Search‌ను రీస్టార్ట్ చేయండి.</string>
     <string name="action_restart">రీస్టార్ట్ చేయండి</string>
+    <string name="settings_github_updates_title">అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
+    <string name="settings_github_updates_desc">GitHubలో కొత్త వెర్షన్ ఉన్నప్పుడు హోమ్‌లో కార్డ్ చూపండి</string>
+    <string name="update_downloading">అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది…</string>
+    <string name="update_download_failed">అప్‌డేట్‌ను డౌన్‌లోడ్ చేయడం సాధ్యం కాలేదు</string>
     <string name="release_notes_title">Quick Search v%1$s రిలీజ్ నోట్స్</string>
     <string name="release_notes_title_no_version">Quick Search రిలీజ్ నోట్స్</string>
     <string name="settings_backup_export_api_key_warning_message">మీ స్వంత రిస్క్‌తోనే కొనసాగండి. ఎగుమతి చేసిన API కీలు ఎన్‌క్రిప్ట్ చేయబడవు మరియు మీ బ్యాకప్ ఫైల్‌కు యాక్సెస్ ఉన్న ఎవరైనా వాటిని యాక్సెస్ చేయవచ్చు.</string>

@@ -1104,6 +1104,10 @@
     <string name="action_update">Actualizar</string>
     <string name="update_card_ready_title">Actualización descargada. Reinicia Quick Search para terminar la instalación.</string>
     <string name="action_restart">Reiniciar</string>
+    <string name="settings_github_updates_title">Buscar actualizaciones</string>
+    <string name="settings_github_updates_desc">Mostrar una tarjeta en el inicio cuando haya una versión nueva en GitHub</string>
+    <string name="update_downloading">Descargando actualización…</string>
+    <string name="update_download_failed">No se pudo descargar la actualización</string>
     <string name="release_notes_title">Notas de la versión de Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Notas de la versión de Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">Procede bajo tu propio riesgo. Las claves API exportadas no están cifradas y cualquier persona con acceso al archivo de copia de seguridad podría verlas.</string>

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.appSettings
 
+import com.tk.quicksearch.app.offersGitHubUpdates
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
 import android.content.Context
@@ -188,7 +189,9 @@ class AppSettingsRepository(
                 keywords = listOf("phone", "phone number", "contacts"),
             )
             addPageShortcut(SettingsDetailType.FILES)
-            BooleanSettings.entries.forEach { addBooleanSetting(it.setting) }
+            BooleanSettings.entries
+                .filter { it != BooleanSettings.GITHUB_UPDATES || offersGitHubUpdates }
+                .forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",
                 titleRes = R.string.settings_refresh_data_title,

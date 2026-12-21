@@ -1132,6 +1132,10 @@
     <string name="action_update">Update</string>
     <string name="update_card_ready_title">Update downloaded. Restart Quick Search to finish installing.</string>
     <string name="action_restart">Restart</string>
+    <string name="settings_github_updates_title">Check for updates</string>
+    <string name="settings_github_updates_desc">Show a card on Home when GitHub has a new version</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_download_failed">Unable to download the update</string>
     <string name="release_notes_title">Quick Search v%1$s Release Notes</string>
     <string name="release_notes_title_no_version">Quick Search Release Notes</string>
     <string name="settings_backup_export_api_key_warning_message">Proceed at your own risk. Exported API keys are not encrypted and can be accessed by anyone who has access to your backup file.</string>

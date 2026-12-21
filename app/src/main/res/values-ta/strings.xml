@@ -1103,6 +1103,10 @@
     <string name="action_update">புதுப்பிக்கவும்</string>
     <string name="update_card_ready_title">புதுப்பிப்பு பதிவிறக்கப்பட்டது. நிறுவுவதை முடிக்க Quick Search ஐ மறுதொடக்கம் செய்யவும்.</string>
     <string name="action_restart">மறுதொடக்கம்</string>
+    <string name="settings_github_updates_title">புதுப்பிப்புகளைச் சரிபார்</string>
+    <string name="settings_github_updates_desc">GitHub இல் புதிய பதிப்பு வரும்போது முகப்பில் கார்டைக் காட்டு</string>
+    <string name="update_downloading">புதுப்பிப்பு பதிவிறக்கப்படுகிறது…</string>
+    <string name="update_download_failed">புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை</string>
     <string name="release_notes_title">Quick Search v%1$s வெளியீட்டு குறிப்புகள்</string>
     <string name="release_notes_title_no_version">Quick Search வெளியீட்டு குறிப்புகள்</string>
     <string name="settings_backup_export_api_key_warning_message">உங்கள் சொந்த ஆபத்தில் தொடரவும். ஏற்றுமதி செய்யப்பட்ட API விசைகள் குறியாக்கம் செய்யப்படவில்லை மேலும் உங்கள் காப்புப் பிரதி கோப்பினை அணுகக்கூடிய எவரும் அணுகலாம்.</string>

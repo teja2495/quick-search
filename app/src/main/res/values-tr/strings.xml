@@ -1103,6 +1103,10 @@
     <string name="action_update">Güncelle</string>
     <string name="update_card_ready_title">Güncelleme indirildi. Kurulumu tamamlamak için Quick Search’ü yeniden başlatın.</string>
     <string name="action_restart">Yeniden başlat</string>
+    <string name="settings_github_updates_title">Güncellemeleri denetle</string>
+    <string name="settings_github_updates_desc">GitHub’da yeni sürüm olduğunda ana ekranda kart göster</string>
+    <string name="update_downloading">Güncelleme indiriliyor…</string>
+    <string name="update_download_failed">Güncelleme indirilemedi</string>
     <string name="release_notes_title">Quick Search v%1$s sürüm notları</string>
     <string name="release_notes_title_no_version">Quick Search sürüm notları</string>
     <string name="settings_backup_export_api_key_warning_message">Sorumluluk sana aittir. Dışa aktarılan API anahtarları şifrelenmez ve yedek dosyana erişimi olan herkes tarafından görüntülenebilir.</string>

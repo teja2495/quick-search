@@ -1088,6 +1088,10 @@
     <string name="action_update">Cập nhật</string>
     <string name="update_card_ready_title">Đã tải xuống bản cập nhật. Khởi động lại Quick Search để hoàn tất cài đặt.</string>
     <string name="action_restart">Khởi động lại</string>
+    <string name="settings_github_updates_title">Kiểm tra bản cập nhật</string>
+    <string name="settings_github_updates_desc">Hiện thẻ trên Màn hình chính khi GitHub có phiên bản mới</string>
+    <string name="update_downloading">Đang tải bản cập nhật…</string>
+    <string name="update_download_failed">Không thể tải bản cập nhật</string>
     <string name="release_notes_title">Ghi chú phát hành Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Ghi chú phát hành Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">Bạn tự chịu rủi ro khi tiếp tục. Khóa API đã xuất không được mã hóa và bất kỳ ai có quyền truy cập vào tệp sao lưu đều có thể xem được.</string>

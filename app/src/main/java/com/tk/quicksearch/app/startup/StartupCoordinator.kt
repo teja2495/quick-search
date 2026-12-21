@@ -157,7 +157,7 @@ class StartupCoordinator(
     }
 
     /**
-     * Check shortly after the first frame so an available Play update can be represented by the
+     * Check shortly after the first frame so an available update can be represented by the
      * Home card without waiting for unrelated deferred startup work or an empty search query.
      */
     private fun scheduleUpdateCheck() {

@@ -1103,6 +1103,10 @@
     <string name="action_update">আপডেট</string>
     <string name="update_card_ready_title">আপডেট ডাউনলোড হয়েছে। ইনস্টল করা শেষ করতে Quick Search পুনরায় চালু করুন।</string>
     <string name="action_restart">রিস্টার্ট করুন</string>
+    <string name="settings_github_updates_title">আপডেট চেক করুন</string>
+    <string name="settings_github_updates_desc">GitHub-এ নতুন ভার্সন এলে হোমে একটি কার্ড দেখান</string>
+    <string name="update_downloading">আপডেট ডাউনলোড হচ্ছে…</string>
+    <string name="update_download_failed">আপডেট ডাউনলোড করা যায়নি</string>
     <string name="release_notes_title">Quick Search v%1$s রিলিজ নোট</string>
     <string name="release_notes_title_no_version">Quick Search রিলিজ নোট</string>
     <string name="settings_backup_export_api_key_warning_message">আপনার নিজের ঝুঁকিতে এগিয়ে যান। রপ্তানি করা API কী এনক্রিপ্ট করা হয় না এবং আপনার ব্যাকআপ ফাইলে অ্যাক্সেস আছে এমন যে কেউ অ্যাক্সেস করতে পারে।</string>

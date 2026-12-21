@@ -1103,6 +1103,10 @@
     <string name="action_update">Ενημέρωση</string>
     <string name="update_card_ready_title">Η ενημέρωση λήφθηκε. Επανεκκινήστε το Quick Search για να ολοκληρωθεί η εγκατάσταση.</string>
     <string name="action_restart">Επανεκκίνηση</string>
+    <string name="settings_github_updates_title">Έλεγχος για ενημερώσεις</string>
+    <string name="settings_github_updates_desc">Εμφάνιση κάρτας στην αρχική όταν υπάρχει νέα έκδοση στο GitHub</string>
+    <string name="update_downloading">Λήψη ενημέρωσης…</string>
+    <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης</string>
     <string name="release_notes_title">Σημειώσεις έκδοσης Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Σημειώσεις έκδοσης Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">Προχωρήστε με δική σας ευθύνη. Τα εξαγόμενα κλειδιά API δεν είναι κρυπτογραφημένα και μπορούν να προσπελαστούν από οποιονδήποτε έχει πρόσβαση στο αρχείο αντιγράφου ασφαλείας.</string>

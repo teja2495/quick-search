@@ -31,6 +31,8 @@
 
     <!-- Reminders -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Android 13+: exact alarms without asking the user; the Google Play build removes this. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- Ringing reminders take over a locked or idle screen with ReminderAlertActivity. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -45,6 +47,8 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Installs an APK tapped in file results; the Google Play build removes this. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Private Space (Android 15+): the system only exposes the private profile to the default
          launcher, and only when it declares this permission. -->
     <uses-permission

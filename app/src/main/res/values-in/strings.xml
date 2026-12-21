@@ -1099,6 +1099,10 @@
     <string name="action_update">Perbarui</string>
     <string name="update_card_ready_title">Pembaruan telah diunduh. Mulai ulang Quick Search untuk menyelesaikan pemasangan.</string>
     <string name="action_restart">Mulai ulang</string>
+    <string name="settings_github_updates_title">Periksa pembaruan</string>
+    <string name="settings_github_updates_desc">Tampilkan kartu di Beranda saat ada versi baru di GitHub</string>
+    <string name="update_downloading">Mengunduh pembaruan…</string>
+    <string name="update_download_failed">Tidak dapat mengunduh pembaruan</string>
     <string name="release_notes_title">Catatan Rilis Quick Search v%1$s</string>
     <string name="release_notes_title_no_version">Catatan Rilis Quick Search</string>
     <string name="settings_backup_export_api_key_warning_message">Lanjutkan dengan risiko Anda sendiri. Kunci-kunci API yang diekspor tidak dienkripsi dan dapat diakses oleh siapa saja yang memiliki akses ke file cadangan Anda.</string>

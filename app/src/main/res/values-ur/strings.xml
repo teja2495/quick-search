@@ -1103,6 +1103,10 @@
     <string name="action_update">اپڈیٹ کریں</string>
     <string name="update_card_ready_title">اپ ڈیٹ ڈاؤن لوڈ ہو گیا۔ انسٹال کرنے کے لیے Quick Search کو دوبارہ شروع کریں۔</string>
     <string name="action_restart">دوبارہ شروع کریں</string>
+    <string name="settings_github_updates_title">اپ ڈیٹس چیک کریں</string>
+    <string name="settings_github_updates_desc">GitHub پر نیا ورژن آنے پر ہوم پر کارڈ دکھائیں</string>
+    <string name="update_downloading">اپ ڈیٹ ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="update_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکا</string>
     <string name="release_notes_title">Quick Search v%1$s ریلیز نوٹس</string>
     <string name="release_notes_title_no_version">Quick Search ریلیز نوٹس</string>
     <string name="settings_backup_export_api_key_warning_message">اپنی ذمہ داری پر آگے بڑھیں۔ برآمد کی گئی API کلیدیں خفیہ نہیں کی جاتیں۔ آپ کی بیک اپ فائل تک رسائی رکھنے والا کوئی بھی شخص انہیں دیکھ سکتا ہے۔</string>

@@ -2,4 +2,6 @@
 <paths>
     <files-path name="crash_logs" path="crash_logs/" />
     <external-path name="downloads" path="Download/" />
+    <!-- Update APKs handed to the system installer (GitHub build). -->
+    <cache-path name="updates" path="updates/" />
 </paths>
