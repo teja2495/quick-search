@@ -11,7 +11,7 @@ android {
         minSdk = 28
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        missingDimensionStrategy("distribution", "standard")
+        missingDimensionStrategy("distribution", "googlePlay")
     }
 
     targetProjectPath = ":app"

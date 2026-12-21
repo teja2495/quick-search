@@ -1,6 +1,6 @@
 # Google Sans in Quick Search
 
-Quick Search's `standard` distribution bundles Google Sans font files.
+Quick Search's `googlePlay`, `github`, and `personal` builds bundle Google Sans font files.
 
 As of November 2025, Google Fonts states that Google Sans and Google Sans Flex are available under the SIL Open Font License:
 

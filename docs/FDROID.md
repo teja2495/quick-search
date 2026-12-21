@@ -1,13 +1,14 @@
 # F-Droid publishing guide for Quick Search
 
-This project ships two **distribution flavors** from one codebase:
+This project ships three published **distribution flavors** from one codebase:
 
 | Flavor | Gradle task | Use |
 |--------|-------------|-----|
-| `standard` (default) | `assembleStandardRelease` | Google Play, GitHub releases |
+| `googlePlay` (default) | `bundleGooglePlayRelease` | Google Play |
+| `github` | `assembleGithubRelease` | GitHub releases |
 | `fdroid` | `assembleFdroidRelease` | [F-Droid](https://f-droid.org/) |
 
-The `standard` flavor keeps Google Play in-app review and in-app updates. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, uses the system font, and defaults web suggestions to off.
+The `googlePlay` and `github` flavors keep Google Play in-app review and in-app updates. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, uses the system font, and defaults web suggestions to off.
 
 ## Build locally
 
@@ -18,7 +19,7 @@ The `standard` flavor keeps Google Play in-app review and in-app updates. The `f
 APK output: `app/build/outputs/apk/fdroid/release/`
 
 ```bash
-./gradlew assembleStandardRelease
+./gradlew assembleGithubRelease
 ```
 
 ## Upstream metadata (in this repo)
@@ -48,7 +49,7 @@ anti-features change.
 - [ ] Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`
 - [ ] Tag the F-Droid release commit (current scheme: `<versionName>-fdroid`)
 - [ ] `./gradlew assembleFdroidRelease` succeeds
-- [ ] `./gradlew assembleStandardRelease` succeeds
+- [ ] `./gradlew assembleGithubRelease` succeeds
 - [ ] Push the tag; F-Droid discovers and builds it asynchronously
 
 ## Reproducible builds

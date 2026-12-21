@@ -35,14 +35,21 @@ android {
 
     flavorDimensions += "distribution"
     productFlavors {
-        create("standard") {
+        // Google Play and GitHub releases are the same app for now. Code they share, the Play review and
+        // update libraries and Google Sans, lives in src/standard; put code for one of them only in
+        // src/googlePlay or src/github.
+        create("googlePlay") {
             dimension = "distribution"
             isDefault = true
+        }
+        create("github") {
+            dimension = "distribution"
         }
         create("fdroid") {
             dimension = "distribution"
         }
-        // The author's own phone: standard, plus the Noted and PM integrations in src/personal. Never publish it.
+        // The author's own phone: the GitHub build, plus the Noted and PM integrations in src/personal.
+        // Never publish it.
         create("personal") {
             dimension = "distribution"
             buildConfigField("String", "PM_NAMESPACE", "\"$pmNamespace\"")
@@ -79,12 +86,18 @@ android {
         resValues = true
     }
     // Published flavors share no-op stand-ins for the integrations in src/personal.
-    listOf("standard", "fdroid").forEach { sourceSets.getByName(it).kotlin.directories.add("src/public/java") }
-    sourceSets.getByName("personal") {
-        kotlin.directories.add("src/standard/java")
-        res.srcDir("src/standard/res")
+    listOf("googlePlay", "github", "fdroid").forEach { sourceSets.getByName(it).kotlin.directories.add("src/public/java") }
+    // Every flavor except F-Droid shares src/standard, and the baseline profile generated for googlePlayRelease
+    // (see BaselineProfileGenerator).
+    listOf("googlePlay", "github", "personal").forEach { flavor ->
+        sourceSets.getByName(flavor) {
+            kotlin.directories.add("src/standard/java")
+            res.srcDir("src/standard/res")
+        }
     }
-    sourceSets.maybeCreate("personalRelease").baselineProfiles.srcDir("src/standardRelease/generated/baselineProfiles")
+    listOf("githubRelease", "personalRelease").forEach {
+        sourceSets.maybeCreate(it).baselineProfiles.srcDir("src/googlePlayRelease/generated/baselineProfiles")
+    }
     // Room's exported schemas, for migration tests.
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     compileOptions {
@@ -136,31 +149,6 @@ baselineProfile {
     }
 }
 
-// AGP 9 removed the legacy variant API that renamed APK outputs in place. Keep the
-// existing release artifact name as a compatibility copy for release automation.
-androidComponents {
-    onVariants(selector().withBuildType("release")) { variant ->
-        if (variant.name == "standardRelease") {
-            val apkDirectory = variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.APK)
-            val sourceApk = apkDirectory.map { it.file("app-standard-release.apk") }
-            val compatibilityApk =
-                layout.buildDirectory.file("outputs/apk/standard/release/app-release.apk")
-            val copyStandardReleaseApk = tasks.register("copyStandardReleaseApk") {
-                inputs.file(sourceApk).withPropertyName("sourceApk")
-                outputs.file(compatibilityApk)
-
-                doLast {
-                    sourceApk.get().asFile.copyTo(compatibilityApk.get().asFile, overwrite = true)
-                }
-            }
-
-            tasks.matching { it.name == "assembleStandardRelease" }.configureEach {
-                finalizedBy(copyStandardReleaseApk)
-            }
-        }
-    }
-}
-
 dependencies {
     baselineProfile(project(":benchmark"))
 
@@ -181,10 +169,10 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
     implementation(libs.material.color.utilities)
     implementation(libs.okhttp)
-    "standardImplementation"(libs.play.review.ktx)
-    "standardImplementation"(libs.play.app.update)
-    "personalImplementation"(libs.play.review.ktx)
-    "personalImplementation"(libs.play.app.update)
+    listOf("googlePlay", "github", "personal").forEach { flavor ->
+        "${flavor}Implementation"(libs.play.review.ktx)
+        "${flavor}Implementation"(libs.play.app.update)
+    }
     implementation(libs.libphonenumber)
     implementation(libs.reorderable)
     implementation(libs.androidx.browser)

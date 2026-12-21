@@ -427,7 +427,7 @@ stay on screen, `EmphasizedDecelerateEasing` for enters, and `EmphasizedAccelera
 
 `quickSearchTypography(useSystemFont)` returns the app `Typography`. Use the Material 3 type scale
 (`MaterialTheme.typography.*`) rather than ad hoc `TextStyle`s. The font depends on the flavor
-(`DistributionTypography.kt`): `standard` bundles Google Sans and `fdroid` uses the system font.
+(`DistributionTypography.kt`): `app/src/standard/` (shared by `googlePlay`, `github`, and `personal`) bundles Google Sans and `fdroid` uses the system font.
 
 Common roles, following the Material 3 list and dialog specs:
 

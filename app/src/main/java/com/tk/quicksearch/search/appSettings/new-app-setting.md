@@ -75,7 +75,7 @@ If turning the toggle on needs a permission, confirmation, or side effect, inter
 
 ## Validate
 
-- `./gradlew :app:compileStandardDebugKotlin`
+- `./gradlew :app:compileGithubDebugKotlin`
 - Ask the user to check on device:
   - The row appears when searching its title and keywords.
   - A toggle reflects its current state and persists across restart.

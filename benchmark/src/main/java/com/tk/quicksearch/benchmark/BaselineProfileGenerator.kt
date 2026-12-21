@@ -10,7 +10,7 @@ import org.junit.runner.RunWith
  * Generates profiles from the distinct entry points that users encounter at startup.
  *
  * Run the following on a configured API 28+ device:
- * `./gradlew :app:generateStandardReleaseBaselineProfile -PprofileCapture=true`
+ * `./gradlew :app:generateGooglePlayReleaseBaselineProfile -PprofileCapture=true`
  * `-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile`.
  * Keeping startup and broader critical-user-journey collection separate prevents non-startup
  * settings code from being marked for startup DEX layout.

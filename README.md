@@ -85,15 +85,18 @@ APKs on the [Releases](https://github.com/teja2495/quick-search/releases) page a
 21:49:D9:6B:24:B9:F5:14:67:89:3C:9B:BC:85:9D:6C:18:33:60:7E:0A:32:6E:43:1A:F8:E0:23:AE:07:5B:8A
 ```
 
-Check a downloaded APK with `apksigner verify --print-certs app-standard-release.apk` (Android SDK build-tools), or with [AppVerifier](https://github.com/soupslurpr/AppVerifier) on your phone. Play Store and F-Droid builds are signed by their stores, so their fingerprints differ.
+Check a downloaded APK with `apksigner verify --print-certs quick-search-v<version>-<versionCode>.apk` (Android SDK build-tools), or with [AppVerifier](https://github.com/soupslurpr/AppVerifier) on your phone. Play Store and F-Droid builds are signed by their stores, so their fingerprints differ.
 
 ### Build from Source
 ```bash
 git clone https://github.com/teja2495/quick-search.git
 cd quick-search
 
-# Google Play / GitHub releases (includes Play in-app review & updates)
-./gradlew assembleStandardRelease
+# GitHub release APK (includes Play in-app review & updates)
+./gradlew assembleGithubRelease
+
+# Google Play app bundle
+./gradlew bundleGooglePlayRelease
 
 # F-Droid build (no Google Play libraries bundled)
 ./gradlew assembleFdroidRelease
@@ -117,7 +120,7 @@ All permissions are optional and only unlock the features that need them. Search
 - **Architecture**: MVVM with `StateFlow` and unidirectional data flow
 - **Persistence**: Modular SharedPreferences (encrypted for API keys) and Room for notes, bookmarks, and notification history
 - **Widgets**: Jetpack Glance
-- **Build**: Gradle Kotlin DSL with version catalogs; `standard` and `fdroid` flavors (plus the author's own `personal`); `:benchmark` module for baseline profiles
+- **Build**: Gradle Kotlin DSL with version catalogs; `googlePlay`, `github`, and `fdroid` flavors (plus the author's own `personal`); `:benchmark` module for baseline profiles
 - **Min SDK**: 24 (Android 7.0) | **Target SDK**: 37
 
 ### Project Structure
