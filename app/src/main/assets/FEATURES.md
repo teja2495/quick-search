@@ -245,13 +245,11 @@ Long-press most results for quick actions.
 - **Send Feedback** - Send feedback, bug reports, and feature requests to [tejakarlapudi.apps@gmail.com](mailto:tejakarlapudi.apps@gmail.com). **Tip:** Long-press the version number to send feedback with the crash log attached.
 - **About** - Rate the app, view the [source code on GitHub](https://github.com/teja2495/quick-search), read release notes and this feature list, view open source licenses, see more apps from the developer, or tap the developer's name to get in touch.
 
-### Google Play, GitHub & F-Droid Builds
+### Google Play vs Other Builds (GitHub & F-Droid)
 
-Quick Search comes in three builds with nearly the same features. The main differences are:
-
-- **APK files** - Tapping an APK in file results opens the install prompt on GitHub and F-Droid. On Google Play, it opens the folder the APK is in.
-- **Ringing reminders** - On GitHub and F-Droid, a reminder with **Play Ringtone** on can show a full-screen alert. On Google Play, it rings with a notification only.
-- **Accessibility permission** - Google Play shows an extra explanation before you turn on the accessibility service.
+- **APK files** - Tapping an APK in file results opens the install prompt in non-Google Play builds. In the Google Play build, it opens the folder the APK is in.
+- **Ringing reminders** - In non-Google Play builds, a reminder with **Play Ringtone** on can show a full-screen alert. In the Google Play build, it rings with a notification only.
+- **Accessibility permission** - The Google Play build shows an extra explanation before you turn on the accessibility service.
 
 **Tip:** Each build is signed differently, so you can't update from one to another. To switch, export your settings, uninstall Quick Search, install the other build, and import your settings.
 
