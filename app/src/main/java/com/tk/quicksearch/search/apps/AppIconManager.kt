@@ -409,8 +409,10 @@ private fun ImageBitmap.boundedTo(targetSize: Int): ImageBitmap {
 }
 
 /** Applies the forced icon mask to icons that bring their own shape (icon packs, non-adaptive icons). */
-private fun ImageBitmap.masked(maskCornerPercent: Int?): ImageBitmap =
-    maskCornerPercent?.let { asAndroidBitmap().maskCropped(it).asImageBitmap() } ?: this
+private fun ImageBitmap.masked(
+    maskCornerPercent: Int?,
+    fillBackground: Boolean = false,
+): ImageBitmap = maskCornerPercent?.let { asAndroidBitmap().maskCropped(it, fillBackground).asImageBitmap() } ?: this
 
 /**
  * Builds a work profile icon entry: [icon] is mask-cropped first when [maskCornerPercent] is set,
@@ -423,7 +425,8 @@ private fun workProfileIconEntry(
     isLegacy: Boolean,
     maskCornerPercent: Int?,
 ): AppIconEntry {
-    val shaped = maskCornerPercent?.let { icon.maskCropped(it) } ?: icon
+    // System legacy icons get the launcher-style white plate; icon pack icons keep their own look.
+    val shaped = maskCornerPercent?.let { icon.maskCropped(it, fillBackground = isLegacy) } ?: icon
     return AppIconEntry(
         bitmap = addWorkProfileBadge(context, shaped, userHandleId).asImageBitmap(),
         isLegacy = isLegacy && maskCornerPercent == null,
@@ -480,7 +483,7 @@ private fun loadSystemAppIcon(
             } else null
             AppIconEntry(bitmap, isLegacy = false, monochromeData = monochromeData)
         } else {
-            val bitmap = drawable.toBoundedBitmap(targetSize).asImageBitmap().masked(maskCornerPercent)
+            val bitmap = drawable.toBoundedBitmap(targetSize).asImageBitmap().masked(maskCornerPercent, fillBackground = true)
             AppIconEntry(bitmap, isLegacy = Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
         }
     }.onFailure { error ->
