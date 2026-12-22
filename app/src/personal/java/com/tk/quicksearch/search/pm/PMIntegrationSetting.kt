@@ -7,6 +7,8 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,7 +27,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
@@ -35,6 +36,7 @@ import com.tk.quicksearch.settings.shared.AliasPill
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.settings.shared.pullUnderTitle
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
+import com.tk.quicksearch.shared.ui.components.AppOutlinedSecureTextField
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
 import com.tk.quicksearch.shared.ui.components.AppTextButton
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
@@ -200,16 +202,16 @@ private fun PMConnectDialog(activity: FragmentActivity, backup: ByteArray?, onDi
     val scope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
     // Plain remember: the password must not be saved with the screen's state.
-    var password by remember { mutableStateOf("") }
+    val password = remember { TextFieldState() }
     var error by remember { mutableStateOf<PMError?>(null) }
     var isWorking by remember { mutableStateOf(false) }
 
     fun connect() {
-        if (isWorking || password.isEmpty()) return
+        if (isWorking || password.text.isEmpty()) return
         isWorking = true
         error = null
         scope.launch {
-            val bytes = password.toByteArray()
+            val bytes = password.text.toString().toByteArray()
             try {
                 if (PMService.connect(activity, bytes, backup)) onDismiss()
             } catch (failure: PMException) {
@@ -226,17 +228,11 @@ private fun PMConnectDialog(activity: FragmentActivity, backup: ByteArray?, onDi
         title = { Text(stringResource(R.string.pm_prompt_connect, pmDisplayName())) },
         text = {
             LaunchedEffect(Unit) { focusRequester.requestFocus() }
-            AppOutlinedTextField(
-                value = password,
-                onValueChange = {
-                    password = it
-                    error = null
-                },
+            AppOutlinedSecureTextField(
+                state = password,
                 label = stringResource(R.string.pm_master_password),
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-                singleLine = true,
                 isError = error != null,
-                readOnly = isWorking,
                 supportingText = error?.let { { Text(it.message(activity)) } },
                 keyboardOptions =
                     KeyboardOptions(
@@ -244,12 +240,20 @@ private fun PMConnectDialog(activity: FragmentActivity, backup: ByteArray?, onDi
                         keyboardType = KeyboardType.Password,
                         imeAction = ImeAction.Done,
                     ),
-                keyboardActions = KeyboardActions(onDone = { connect() }),
-                visualTransformation = remember { PasswordVisualTransformation() },
+                onKeyboardAction = { connect() },
+                // Secure fields have no read-only mode, so edits are undone while connecting.
+                inputTransformation =
+                    InputTransformation {
+                        if (isWorking) {
+                            revertAllChanges()
+                        } else if (!originalText.contentEquals(asCharSequence())) {
+                            error = null
+                        }
+                    },
             )
         },
         confirmButton = {
-            AppTextButton(onClick = ::connect, enabled = !isWorking && password.isNotEmpty()) {
+            AppTextButton(onClick = ::connect, enabled = !isWorking && password.text.isNotEmpty()) {
                 Text(stringResource(R.string.pm_connect))
             }
         },
