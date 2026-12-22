@@ -1,6 +1,8 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,7 +10,16 @@ import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.AppOutlinedButton
 import com.tk.quicksearch.shared.ui.components.AppIconButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import android.content.Context
+import android.text.format.DateUtils
 import android.content.Intent
 import android.provider.CallLog
 import androidx.compose.foundation.clickable
@@ -29,6 +40,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
@@ -39,10 +52,11 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.sendFromUserTap
 import java.text.NumberFormat
 
+private const val TIME_REFRESH_MILLIS = 10_000L
+
 /**
- * One summary row for missed call notifications, [calls] newest first. It names the callers, with
- * the app in brackets for calls from apps other than the phone app, and counts them in the title
- * when there is more than one. Tapping the row opens the newest call's app; when the calls come from more than
+ * One summary row for missed call notifications, [calls] newest first. It lists each call on its own line
+ * with how long ago it came in, showing the app's icon for calls from apps other than the phone app, and counts them in the title when there is more than one. Tapping the row opens the newest call's app; when the calls come from more than
  * one app, a chip for each app opens that app's calls. A single phone app call gets a call back button.
  */
 @Composable
@@ -51,8 +65,16 @@ internal fun MissedCallsRow(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val callerLabels = calls.map { call -> callerLabel(call) }.filterNotNull().distinct()
-    val subtitle = callerLabels.joinToString(", ").ifBlank { null }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                nowMillis = System.currentTimeMillis()
+                delay(TIME_REFRESH_MILLIS)
+            }
+        }
+    }
     val title =
         if (calls.size == 1) {
             stringResource(R.string.home_missed_call)
@@ -97,15 +119,7 @@ internal fun MissedCallsRow(
                         maxLines = GlanceTextMaxLines,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    if (subtitle != null) {
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = GlanceTextMaxLines,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                    calls.forEach { call -> MissedCallLine(call, nowMillis) }
                 }
             }
             if (hasAppChips) {
@@ -154,12 +168,86 @@ internal fun MissedCallsRow(
     }
 }
 
-/** The caller, followed by the app in brackets when the call did not come through the phone app. */
+/** "Now", "5 min ago", "5 hr ago" or "Yesterday", abbreviated in the device's language. */
 @Composable
-private fun callerLabel(call: MissedCallNotification): String? {
-    if (call.fromPhoneApp) return call.caller
-    val appLabel = rememberAppLabel(call.packageName)
-    return call.caller?.let { stringResource(R.string.home_missed_call_from_app, it, appLabel) } ?: appLabel
+private fun shortAge(
+    callTime: Long,
+    nowMillis: Long,
+): String =
+    if (nowMillis - callTime < DateUtils.MINUTE_IN_MILLIS) {
+        stringResource(R.string.calendar_relative_now)
+    } else {
+        DateUtils.getRelativeTimeSpanString(
+            callTime,
+            nowMillis,
+            DateUtils.MINUTE_IN_MILLIS,
+            DateUtils.FORMAT_ABBREV_RELATIVE,
+        ).toString().replace(".", "")
+    }
+
+/** The single-color logo for a known messaging app, which can be tinted like text. */
+private fun messagingAppLogo(packageName: String): Int? =
+    when {
+        packageName.startsWith("com.whatsapp") -> R.drawable.whatsapp
+        packageName.startsWith("org.telegram") -> R.drawable.telegram
+        packageName == "org.thoughtcrime.securesms" -> R.drawable.signal
+        else -> null
+    }
+
+/**
+ * One call: the caller, the icon of the app for a call that did not come through the phone app, and
+ * how long ago it was. Screen readers hear the app's name in brackets in place of the icon.
+ */
+@Composable
+private fun MissedCallLine(
+    call: MissedCallNotification,
+    nowMillis: Long,
+) {
+    val age = shortAge(call.callTime, nowMillis)
+    val appLabel = if (call.fromPhoneApp) null else rememberAppLabel(call.packageName)
+    val name = call.caller ?: appLabel
+    val spokenName =
+        if (appLabel != null && call.caller != null) {
+            stringResource(R.string.home_missed_call_from_app, call.caller, appLabel)
+        } else {
+            name
+        }
+    val description = spokenName?.let { "$it • $age" } ?: age
+    val style = MaterialTheme.typography.bodyMedium
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = "-", style = style, color = color)
+        if (name != null) {
+            Text(
+                text = name,
+                style = style,
+                color = color,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
+        if (appLabel != null) {
+            Box(modifier = Modifier.size(DesignTokens.ButtonIconSizeExtraSmall), contentAlignment = Alignment.Center) {
+                val logo = messagingAppLogo(call.packageName)
+                if (logo != null) {
+                    Icon(
+                        painter = painterResource(logo),
+                        contentDescription = null,
+                        tint = color,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    NotificationAppIcon(call.packageName)
+                }
+            }
+        }
+        Text(text = if (name != null) "• $age" else age, style = style, color = color, maxLines = 1)
+    }
 }
 
 @Composable

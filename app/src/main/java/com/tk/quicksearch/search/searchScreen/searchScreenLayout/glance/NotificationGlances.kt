@@ -5,6 +5,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
+import androidx.compose.runtime.mutableIntStateOf
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.telecom.TelecomManager
@@ -183,19 +184,16 @@ internal fun rememberNotificationGlances(
             }
         }
     }
+    // TEMP MOCK: remove before committing. Closing the row shows the next variant.
+    var mockVariant by remember { mutableIntStateOf(0) }
+    val mockCalls = remember(mockVariant) { mockMissedCalls(context, mockVariant) }
     return NotificationGlances(
         timers = timers,
         progress = progress,
         finishedProgress = finishedProgress,
         dismissFinishedProgress = { GlanceNotificationsStore.dismissFinishedProgress(it.key) },
-        missedCalls = missedCalls,
-        dismissMissedCalls = {
-            GlanceNotificationsStore.dismissMissedCalls(missedCalls.map { it.key })
-            missedCalls.maxOfOrNull { it.callTime }?.let { newest ->
-                preferences.setMissedCallsDismissedAt(newest)
-                missedCallsDismissedAt = newest
-            }
-        },
+        missedCalls = if (enabled) mockCalls else emptyList(),
+        dismissMissedCalls = { mockVariant = (mockVariant + 1) % 3 },
         ongoingCalls = ongoingCalls,
         workouts = workouts,
         otp = otp,
@@ -569,5 +567,42 @@ internal fun NotificationAppIcon(packageName: String) {
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+/** TEMP MOCK: several apps, then one call with a call back button, then one from yesterday. */
+private fun mockMissedCalls(
+    context: Context,
+    variant: Int,
+): List<MissedCallNotification> {
+    val dialer =
+        context.getSystemService(android.telecom.TelecomManager::class.java)?.defaultDialerPackage
+            ?: "com.google.android.dialer"
+    val now = System.currentTimeMillis()
+
+    fun call(
+        key: String,
+        caller: String,
+        minutesAgo: Long,
+        packageName: String = dialer,
+    ) = MissedCallNotification(
+        key = key,
+        packageName = packageName,
+        fromPhoneApp = packageName == dialer,
+        caller = caller,
+        callTime = now - minutesAgo * 60_000L,
+        contentIntent = null,
+        callBackIntent =
+            PendingIntent.getActivity(
+                context,
+                0,
+                Intent(Intent.ACTION_DIAL),
+                PendingIntent.FLAG_IMMUTABLE,
+            ),
+    )
+    return when (variant) {
+        0 -> listOf(call("mock-1", "Alex Johnson", 5), call("mock-2", "Priya Sharma", 42, "com.whatsapp"))
+        1 -> listOf(call("mock-3", "Sam Lee", 130))
+        else -> listOf(call("mock-4", "Mom", 30 * 60))
     }
 }

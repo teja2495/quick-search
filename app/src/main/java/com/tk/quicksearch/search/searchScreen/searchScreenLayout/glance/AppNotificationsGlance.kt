@@ -45,7 +45,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** Matched notifications shown on home before the rest fold behind "Show N more". */
-private const val COLLAPSED_APP_NOTIFICATION_ROWS = 5
+private const val COLLAPSED_APP_NOTIFICATION_ROWS = 3
 
 /**
  * The matched notifications home shows, newest first: all of them once [expand] is called,
