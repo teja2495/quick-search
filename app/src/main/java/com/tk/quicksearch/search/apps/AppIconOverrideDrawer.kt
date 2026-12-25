@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.core.IconPackInfo
 import com.tk.quicksearch.search.core.intentHelpers.IntentHelpers
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -60,8 +61,6 @@ fun AppIconOverrideDrawer(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val drawerHeight = LocalConfiguration.current.screenHeightDp.dp * 0.75f
-    val iconContainerColor = AppColors.DrawerTileBackground
     val appliedIconPackPackage = remember(context) {
         UserAppPreferences(context).getSelectedIconPackPackage()
     }
@@ -83,7 +82,58 @@ fun AppIconOverrideDrawer(
     }
     val canResetToDefault = iconOverride?.useSystemDefault != true &&
         (iconOverride != null || isChangedByIconPack)
-    val iconPacks by produceState(emptyList(), context) {
+
+    IconPackPickerDrawer(
+        itemName = appName,
+        onDismiss = onDismiss,
+        onIconSelected = { iconPackPackage, drawableName ->
+            UserAppPreferences(context).setAppIconOverride(
+                packageName = packageName,
+                iconPackPackage = iconPackPackage,
+                drawableName = drawableName,
+            )
+            invalidateAppIconCache()
+            onDismiss()
+        },
+        footer = {
+            if (canResetToDefault) {
+                AppButton(
+                    onClick = {
+                        UserAppPreferences(context).setAppIconToSystemDefault(packageName)
+                        invalidateAppIconCache()
+                        onDismiss()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.settings_launcher_icon_reset_default))
+                }
+            }
+        },
+    )
+}
+
+/**
+ * Searchable grid of the icons in the installed icon packs, opened on the applied pack.
+ *
+ * @param initialIconPacks Packs the caller already loaded, shown until they are refreshed here.
+ * @param onIconSelected Called with the icon pack package and drawable name. The caller dismisses.
+ * @param footer Actions pinned below the grid.
+ */
+@Composable
+internal fun IconPackPickerDrawer(
+    itemName: String,
+    onDismiss: () -> Unit,
+    onIconSelected: (iconPackPackage: String, drawableName: String) -> Unit,
+    initialIconPacks: List<IconPackInfo> = emptyList(),
+    footer: @Composable () -> Unit = {},
+) {
+    val context = LocalContext.current
+    val drawerHeight = LocalConfiguration.current.screenHeightDp.dp * 0.75f
+    val iconContainerColor = AppColors.DrawerTileBackground
+    val appliedIconPackPackage = remember(context) {
+        UserAppPreferences(context).getSelectedIconPackPackage()
+    }
+    val iconPacks by produceState(initialIconPacks, context) {
         value = withContext(Dispatchers.IO) { IconPackManager.findInstalledIconPacks(context) }
     }
     var selectedPackPackage by remember { mutableStateOf<String?>(null) }
@@ -104,7 +154,7 @@ fun AppIconOverrideDrawer(
         contentCardColor = AppColors.DialogBackground,
         title = {
             Text(
-                text = stringResource(R.string.icon_picker_title, appName),
+                text = stringResource(R.string.icon_picker_title, itemName),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -239,33 +289,14 @@ fun AppIconOverrideDrawer(
                             onUnavailable = {
                                 unavailableDrawableNames += icon.drawableName
                             },
-                            onClick = {
-                                UserAppPreferences(context).setAppIconOverride(
-                                    packageName = packageName,
-                                    iconPackPackage = pack.packageName,
-                                    drawableName = icon.drawableName,
-                                )
-                                invalidateAppIconCache()
-                                onDismiss()
-                            },
+                            onClick = { onIconSelected(pack.packageName, icon.drawableName) },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
             }
 
-            if (canResetToDefault) {
-                AppButton(
-                    onClick = {
-                        UserAppPreferences(context).setAppIconToSystemDefault(packageName)
-                        invalidateAppIconCache()
-                        onDismiss()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.settings_launcher_icon_reset_default))
-                }
-            }
+            footer()
         }
     }
 }

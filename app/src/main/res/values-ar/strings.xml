@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">تنزيل</string>
     <string name="icon_picker_search">البحث عن الأيقونات</string>
     <string name="icon_picker_title">تغيير أيقونة "%1$s"</string>
+    <string name="icon_picker_choose_file">اختيار ملف صورة</string>
     <string name="action_change_wallpaper">تغيير الخلفية</string>
     <string name="action_clear_all_history">مسح سجل البحث</string>
     <string name="action_copy_content">نسخ المحتوى</string>
-    <string name="action_edit_icon">تعديل الأيقونة</string>
     <string name="action_edit_nickname">تعديل اللقب</string>
     <string name="action_edit_trigger">تعديل كلمة التشغيل</string>
     <string name="action_exclude_extension">إخفاء ملفات .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">اكتب هذا الاسم المستعار في بداية البحث لبدء البحث بسرعة باستخدام %1$s.</string>
     <string name="dialog_alias_info_search_type">اكتب هذا الاسم المستعار في بداية البحث لتشغيل البحث في %1$s.</string>
     <string name="dialog_alias_info_tool">اكتب هذا الاسم المستعار في بداية البحث للدخول في وضع %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">اختر صورة لـ \"%1$s\". سيؤدي هذا فقط إلى تغيير مظهر الاختصار في Quick Search.</string>
     <string name="dialog_cancel">إلغاء</string>
     <string name="dialog_reset">إعادة تعيين</string>
     <string name="dialog_choose_contact_action_title">اختر إجراءً لاستبدال %1$s</string>

@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Descargar</string>
     <string name="icon_picker_search">Buscar iconos</string>
     <string name="icon_picker_title">Cambiar icono de "%1$s"</string>
+    <string name="icon_picker_choose_file">Elegir archivo de imagen</string>
     <string name="action_change_wallpaper">Cambiar fondo de pantalla</string>
     <string name="action_clear_all_history">Borrar historial</string>
     <string name="action_copy_content">Copiar contenido</string>
-    <string name="action_edit_icon">Editar icono</string>
     <string name="action_edit_nickname">Editar apodo</string>
     <string name="action_edit_trigger">Editar activador</string>
     <string name="action_exclude_extension">Ocultar archivos .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Escribe este alias al principio de tu búsqueda para iniciarla rápidamente con %1$s.</string>
     <string name="dialog_alias_info_search_type">Escribe este alias al principio de tu búsqueda para activar la búsqueda de %1$s.</string>
     <string name="dialog_alias_info_tool">Escribe este alias al principio de tu búsqueda para entrar en el modo %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Elige una imagen para \"%1$s\". Esto solo cambia la apariencia del acceso directo en Quick Search.</string>
     <string name="dialog_cancel">Cancelar</string>
     <string name="dialog_reset">Restablecer</string>
     <string name="dialog_choose_contact_action_title">Elige una acción para reemplazar %1$s</string>

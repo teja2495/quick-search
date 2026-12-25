@@ -4,8 +4,6 @@ import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.graphics.BitmapFactory
 import android.util.Base64
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,26 +23,21 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appShortcuts.rememberShortcutIconSourcePicker
 import com.tk.quicksearch.search.apps.rememberAppIcon
-import com.tk.quicksearch.searchEngines.loadCustomIconAsBase64
 import com.tk.quicksearch.searchEngines.shared.IconRenderStyle
 import com.tk.quicksearch.searchEngines.shared.SearchTargetIcon
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -232,7 +225,6 @@ fun AddAppDeepLinkDialog(
     onDismiss: () -> Unit,
     onSave: (String, String, String?) -> Unit,
 ) {
-    val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val nameFocusRequester = remember { FocusRequester() }
     var shortcutName by remember(appLabel) {
@@ -252,17 +244,11 @@ fun AddAppDeepLinkDialog(
         )
     }
     var iconBase64 by remember(packageName) { mutableStateOf<String?>(null) }
-    val scope = rememberCoroutineScope()
-    val pickIconLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
-                val encoded = withContext(Dispatchers.IO) {
-                    loadCustomIconAsBase64(context, uri, maxSizePx = 256)
-                } ?: return@launch
-                iconBase64 = encoded
-            }
-        }
+    val pickIcon =
+        rememberShortcutIconSourcePicker(
+            shortcutName = shortcutName.text.trim().ifBlank { appLabel },
+            onIconPicked = { iconBase64 = it },
+        )
     val iconBitmap =
         remember(iconBase64) {
             val encoded = iconBase64 ?: return@remember null
@@ -297,7 +283,7 @@ fun AddAppDeepLinkDialog(
                     ShortcutIconPicker(
                         iconBitmap = iconBitmap ?: appIconResult.bitmap,
                         contentDescription = appLabel,
-                        onClick = { pickIconLauncher.launch(arrayOf("image/*")) },
+                        onClick = pickIcon,
                     )
                     AppOutlinedTextField(
                         value = shortcutName,

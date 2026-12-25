@@ -34,7 +34,7 @@ import com.tk.quicksearch.search.models.ContactMethod
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.CalendarEventInfo
 import com.tk.quicksearch.search.models.NoteInfo
-import com.tk.quicksearch.search.searchScreen.dialogs.AppShortcutIconEditDialog
+import com.tk.quicksearch.search.appShortcuts.AppShortcutIconDrawer
 import com.tk.quicksearch.search.searchScreen.dialogs.NicknameDialogState
 import com.tk.quicksearch.search.searchScreen.dialogs.TriggerDialogState
 import com.tk.quicksearch.search.searchScreen.dialogs.SearchScreenDialogs
@@ -224,10 +224,9 @@ internal fun SearchScreenDialogLogic(
     }
 
     shortcutIconEdit?.let { shortcut ->
-        AppShortcutIconEditDialog(
+        AppShortcutIconDrawer(
             shortcut = shortcut,
-            iconPackPackage = state.selectedIconPackPackage,
-            currentIconBase64 = getAppShortcutIconOverride(shortcutKey(shortcut)),
+            hasCustomIcon = getAppShortcutIconOverride(shortcutKey(shortcut)) != null,
             onDismiss = onDismissShortcutIconEdit,
             onSave = { iconBase64 ->
                 onSetAppShortcutIconOverride(shortcut, iconBase64)

@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Télécharger</string>
     <string name="icon_picker_search">Rechercher des icônes</string>
     <string name="icon_picker_title">Changer l\'icône de « %1$s »</string>
+    <string name="icon_picker_choose_file">Choisir un fichier image</string>
     <string name="action_change_wallpaper">Changer le fond d\'écran</string>
     <string name="action_clear_all_history">Effacer l\'historique</string>
     <string name="action_copy_content">Copier le contenu</string>
-    <string name="action_edit_icon">Modifier l\'icône</string>
     <string name="action_edit_nickname">Modifier le surnom</string>
     <string name="action_edit_trigger">Modifier le déclencheur</string>
     <string name="action_exclude_extension">Masquer les fichiers .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Saisissez cet alias au début de votre recherche pour lancer rapidement une recherche avec %1$s.</string>
     <string name="dialog_alias_info_search_type">Saisissez cet alias au début de votre recherche pour déclencher la recherche %1$s.</string>
     <string name="dialog_alias_info_tool">Saisissez cet alias au début de votre recherche pour passer en mode %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Choisissez une image pour « %1$s ». Cela modifie uniquement l\'apparence du raccourci dans Quick Search.</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="dialog_reset">Réinitialiser</string>
     <string name="dialog_choose_contact_action_title">Choisir une action pour remplacer %1$s</string>

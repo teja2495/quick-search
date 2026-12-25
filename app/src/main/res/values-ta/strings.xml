@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">பதிவிறக்கவும்</string>
     <string name="icon_picker_search">தேடல் சின்னங்கள்</string>
     <string name="icon_picker_title">\"%1$s\" ஐகானை மாற்று</string>
+    <string name="icon_picker_choose_file">படக் கோப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="action_change_wallpaper">வால்பேப்பரை மாற்றவும்</string>
     <string name="action_clear_all_history">வரலாற்றை அழி</string>
     <string name="action_copy_content">உள்ளடக்கத்தை நகலெடுக்கவும்</string>
-    <string name="action_edit_icon">ஐகானைத் திருத்து</string>
     <string name="action_edit_nickname">புனைப்பெயரை திருத்து</string>
     <string name="action_edit_trigger">தூண்டுதலைத் திருத்து</string>
     <string name="action_exclude_extension">.%s கோப்புகளை மறை</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s மூலம் தேடலை விரைவாகத் தொடங்க, உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
     <string name="dialog_alias_info_search_type">%1$s தேடலைத் தூண்ட உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
     <string name="dialog_alias_info_tool">%1$s பயன்முறையில் நுழைய உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
-    <string name="dialog_app_shortcut_icon_message">\"%1$s\" க்கு ஒரு படத்தைத் தேர்ந்தெடுக்கவும். Quick Search இல் குறுக்குவழி தோன்றும் விதத்தை மட்டுமே இது மாற்றுகிறது.</string>
     <string name="dialog_cancel">ரத்து செய்</string>
     <string name="dialog_reset">மீட்டமை</string>
     <string name="dialog_choose_contact_action_title">%1$s ஐ மாற்ற ஒரு செயலைத் தேர்வு செய்யவும்</string>

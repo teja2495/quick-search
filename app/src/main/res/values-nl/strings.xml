@@ -93,10 +93,10 @@
     <string name="icon_picker_download_icon_packs">Downloaden</string>
     <string name="icon_picker_search">Iconen zoeken</string>
     <string name="icon_picker_title">Icoon wijzigen voor \"%1$s\"</string>
+    <string name="icon_picker_choose_file">Afbeeldingsbestand kiezen</string>
     <string name="action_change_wallpaper">Achtergrond wijzigen</string>
     <string name="action_clear_all_history">Geschiedenis wissen</string>
     <string name="action_copy_content">Inhoud kopiëren</string>
-    <string name="action_edit_icon">Icoon bewerken</string>
     <string name="action_edit_nickname">Bijnaam bewerken</string>
     <string name="action_edit_trigger">Trigger bewerken</string>
     <string name="action_exclude_extension">.%s-bestanden verbergen</string>
@@ -242,7 +242,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Typ deze alias aan het begin van je zoekopdracht om snel te zoeken met %1$s.</string>
     <string name="dialog_alias_info_search_type">Typ deze alias aan het begin van je zoekopdracht om het zoeken naar %1$s te starten.</string>
     <string name="dialog_alias_info_tool">Typ deze alias aan het begin van je zoekopdracht om de %1$s-modus te openen.</string>
-    <string name="dialog_app_shortcut_icon_message">Kies een afbeelding voor \"%1$s\". Dit verandert alleen hoe de snelkoppeling wordt weergegeven in Quick Search.</string>
     <string name="dialog_cancel">Annuleren</string>
     <string name="dialog_reset">Resetten</string>
     <string name="dialog_choose_contact_action_title">Kies een actie om %1$s te vervangen</string>

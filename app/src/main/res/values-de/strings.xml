@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Herunterladen</string>
     <string name="icon_picker_search">Symbole suchen</string>
     <string name="icon_picker_title">Symbol für „%1$s“ ändern</string>
+    <string name="icon_picker_choose_file">Bilddatei auswählen</string>
     <string name="action_change_wallpaper">Hintergrundbild ändern</string>
     <string name="action_clear_all_history">Verlauf löschen</string>
     <string name="action_copy_content">Inhalt kopieren</string>
-    <string name="action_edit_icon">Symbol bearbeiten</string>
     <string name="action_edit_nickname">Spitzname bearbeiten</string>
     <string name="action_edit_trigger">Auslöser bearbeiten</string>
     <string name="action_exclude_extension">.%s-Dateien ausblenden</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Gib diesen Alias am Anfang deiner Suchanfrage ein, um die Suche mit %1$s zu starten.</string>
     <string name="dialog_alias_info_search_type">Gib diesen Alias am Anfang deiner Suchanfrage ein, um die %1$s-Suche auszulösen.</string>
     <string name="dialog_alias_info_tool">Gib diesen Alias am Anfang deiner Suchanfrage ein, um den %1$s-Modus zu aktivieren.</string>
-    <string name="dialog_app_shortcut_icon_message">Wähle ein Bild für „%1$s“. Dies ändert nur die Darstellung der Verknüpfung in Quick Search.</string>
     <string name="dialog_cancel">Abbrechen</string>
     <string name="dialog_reset">Zurücksetzen</string>
     <string name="dialog_choose_contact_action_title">Aktion zum Ersetzen von %1$s auswählen</string>

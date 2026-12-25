@@ -97,10 +97,10 @@
     <string name="icon_picker_download_icon_packs">Download</string>
     <string name="icon_picker_search">Search icons</string>
     <string name="icon_picker_title">Change icon for "%1$s"</string>
+    <string name="icon_picker_choose_file">Choose image file</string>
     <string name="action_change_wallpaper">Change Wallpaper</string>
     <string name="action_clear_all_history">Clear History</string>
     <string name="action_copy_content">Copy Content</string>
-    <string name="action_edit_icon">Edit Icon</string>
     <string name="action_edit_nickname">Edit Nickname</string>
     <string name="action_edit_trigger">Edit Trigger</string>
     <string name="action_exclude_extension">Hide .%s files</string>
@@ -247,7 +247,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Type this alias at the start of your query to quickly initiate search with %1$s.</string>
     <string name="dialog_alias_info_search_type">Type this alias at the start of your query to trigger the %1$s search.</string>
     <string name="dialog_alias_info_tool">Type this alias at the start of your query to enter into %1$s mode.</string>
-    <string name="dialog_app_shortcut_icon_message">Choose an image for \"%1$s\". This only changes how the shortcut appears in Quick Search.</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_reset">Reset</string>
     <string name="dialog_choose_contact_action_title">Choose an Action to Replace %1$s</string>

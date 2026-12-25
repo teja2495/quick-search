@@ -52,7 +52,8 @@ fun EditableIcon(
                     modifier =
                         Modifier
                             .size(DesignTokens.IconSize)
-                            .align(androidx.compose.ui.Alignment.Center),
+                            .align(androidx.compose.ui.Alignment.Center)
+                            .clip(AppShapes.faviconScaled),
                     contentScale = ContentScale.Fit,
                 )
             } else {

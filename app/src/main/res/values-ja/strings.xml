@@ -93,10 +93,10 @@
     <string name="icon_picker_download_icon_packs">ダウンロード</string>
     <string name="icon_picker_search">アイコンを検索</string>
     <string name="icon_picker_title">「%1$s」のアイコンを変更</string>
+    <string name="icon_picker_choose_file">画像ファイルを選択</string>
     <string name="action_change_wallpaper">壁紙を変更</string>
     <string name="action_clear_all_history">履歴を消去</string>
     <string name="action_copy_content">内容をコピー</string>
-    <string name="action_edit_icon">アイコンを編集</string>
     <string name="action_edit_nickname">ニックネームを編集</string>
     <string name="action_edit_trigger">トリガーを編集</string>
     <string name="action_exclude_extension">.%sファイルを非表示</string>
@@ -242,7 +242,6 @@
     <string name="dialog_alias_info_search_engine_start_only">検索キーワードの先頭にこのエイリアスを入力すると、%1$sで素早く検索を開始できます。</string>
     <string name="dialog_alias_info_search_type">検索キーワードの先頭にこのエイリアスを入力すると、%1$sの検索を起動できます。</string>
     <string name="dialog_alias_info_tool">検索キーワードの先頭にこのエイリアスを入力すると、%1$sモードに入ります。</string>
-    <string name="dialog_app_shortcut_icon_message">「%1$s」の画像を選択してください。これはQuick Search内での表示のみを変更します。</string>
     <string name="dialog_cancel">キャンセル</string>
     <string name="dialog_reset">リセット</string>
     <string name="dialog_choose_contact_action_title">「%1$s」の代わりとなる操作を選択</string>

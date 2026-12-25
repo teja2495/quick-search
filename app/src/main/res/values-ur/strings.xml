@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">ڈاؤن لوڈ کریں</string>
     <string name="icon_picker_search">آئیکنز تلاش کریں</string>
     <string name="icon_picker_title">”%1$s“ کا آئیکن تبدیل کریں</string>
+    <string name="icon_picker_choose_file">تصویر کی فائل منتخب کریں</string>
     <string name="action_change_wallpaper">وال پیپر تبدیل کریں</string>
     <string name="action_clear_all_history">سرگزشت صاف کریں</string>
     <string name="action_copy_content">مواد کاپی کریں</string>
-    <string name="action_edit_icon">آئیکن میں ترمیم کریں</string>
     <string name="action_edit_nickname">عرفی نام میں ترمیم کریں</string>
     <string name="action_edit_trigger">محرک میں ترمیم کریں</string>
     <string name="action_exclude_extension">.%s والی فائلیں چھپائیں</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s سے فوری تلاش کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
     <string name="dialog_alias_info_search_type">%1$s کی تلاش شروع کرنے کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
     <string name="dialog_alias_info_tool">%1$s موڈ کھولنے کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
-    <string name="dialog_app_shortcut_icon_message">”%1$s“ کے لیے تصویر منتخب کریں۔ اس سے صرف Quick Search میں شارٹ کٹ کی شکل بدلے گی۔</string>
     <string name="dialog_cancel">منسوخ کریں</string>
     <string name="dialog_reset">دوبارہ ترتیب دیں</string>
     <string name="dialog_choose_contact_action_title">%1$s کی جگہ دوسری کارروائی منتخب کریں</string>

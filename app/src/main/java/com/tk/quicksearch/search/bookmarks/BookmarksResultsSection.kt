@@ -225,7 +225,7 @@ fun BookmarkFavicon(
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
-                modifier = Modifier.size(size).clip(AppShapes.favicon),
+                modifier = Modifier.size(size).clip(AppShapes.faviconScaled),
             )
         } else {
             Icon(

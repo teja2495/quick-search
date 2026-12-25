@@ -87,10 +87,10 @@
     <string name="icon_picker_download_icon_packs">ดาวน์โหลด</string>
     <string name="icon_picker_search">ค้นหาไอคอน</string>
     <string name="icon_picker_title">เปลี่ยนไอคอนของ "%1$s"</string>
+    <string name="icon_picker_choose_file">เลือกไฟล์รูปภาพ</string>
     <string name="action_change_wallpaper">เปลี่ยนวอลเปเปอร์</string>
     <string name="action_clear_all_history">ล้างประวัติ</string>
     <string name="action_copy_content">คัดลอกเนื้อหา</string>
-    <string name="action_edit_icon">แก้ไขไอคอน</string>
     <string name="action_edit_nickname">แก้ไขชื่อเล่น</string>
     <string name="action_edit_trigger">แก้ไขคำสั่งเรียก</string>
     <string name="action_exclude_extension">ซ่อนไฟล์ .%s</string>
@@ -236,7 +236,6 @@
     <string name="dialog_alias_info_search_engine_start_only">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเริ่มค้นหาด้วย %1$s ได้อย่างรวดเร็ว</string>
     <string name="dialog_alias_info_search_type">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเริ่มการค้นหา%1$s</string>
     <string name="dialog_alias_info_tool">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเข้าสู่โหมด %1$s</string>
-    <string name="dialog_app_shortcut_icon_message">เลือกรูปภาพสำหรับ \"%1$s\" การเปลี่ยนนี้มีผลเฉพาะลักษณะที่ทางลัดแสดงใน Quick Search เท่านั้น</string>
     <string name="dialog_cancel">ยกเลิก</string>
     <string name="dialog_reset">รีเซ็ต</string>
     <string name="dialog_choose_contact_action_title">เลือกการกระทำที่จะใช้แทน %1$s</string>

@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Tải xuống</string>
     <string name="icon_picker_search">Tìm kiếm biểu tượng</string>
     <string name="icon_picker_title">Thay đổi biểu tượng cho \"%1$s\"</string>
+    <string name="icon_picker_choose_file">Chọn tệp hình ảnh</string>
     <string name="action_change_wallpaper">Thay đổi hình nền</string>
     <string name="action_clear_all_history">Xóa lịch sử</string>
     <string name="action_copy_content">Sao chép nội dung</string>
-    <string name="action_edit_icon">Chỉnh sửa biểu tượng</string>
     <string name="action_edit_nickname">Chỉnh sửa biệt hiệu</string>
     <string name="action_edit_trigger">Chỉnh sửa trình kích hoạt</string>
     <string name="action_exclude_extension">Ẩn tệp .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Nhập bí danh này khi bắt đầu truy vấn của bạn để nhanh chóng bắt đầu tìm kiếm bằng %1$s.</string>
     <string name="dialog_alias_info_search_type">Nhập bí danh này vào đầu truy vấn của bạn để kích hoạt tìm kiếm %1$s.</string>
     <string name="dialog_alias_info_tool">Nhập bí danh này khi bắt đầu truy vấn của bạn để chuyển sang chế độ %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Chọn hình ảnh cho \"%1$s\". Điều này chỉ thay đổi cách lối tắt xuất hiện trong Quick Search.</string>
     <string name="dialog_cancel">Hủy bỏ</string>
     <string name="dialog_reset">Đặt lại</string>
     <string name="dialog_choose_contact_action_title">Chọn một hành động để thay thế %1$s</string>

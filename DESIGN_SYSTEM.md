@@ -208,7 +208,7 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
   the selected tab is always scrolled to the center; one empty slot pads each end so the first
   and last tabs can reach it.
 - **Search-style fields.** The search bar (`SearchBar.kt`), `SettingsManagementSearchBar`, and the
-  icon search in `AppIconOverrideDrawer` build on Material text fields directly, and the All Apps
+  icon search in `IconPackPickerDrawer` build on Material text fields directly, and the All Apps
   search (`AllAppsSearchRow.kt`) on `BasicTextField`, so they can own their container, shape, and
   focus behavior.
 - **Full-window dialogs.** `HomeAddWidgetSheet`, `SpeedBumpOverlay`, and the onboarding
@@ -349,7 +349,7 @@ Before changing the bar, the area above the keyboard, or result placement, read
   `cardItemTopPadding(isFirstItem)` / `cardItemBottomPadding(isLastItem)`.
 - **Corner scale (Material 3 shape scale):** `CornerNone` 0, `CornerExtraSmall` 4, `CornerSmall`
   8, `CornerMedium` 12, `CornerLarge` 16, `CornerLargeIncreased` 20, `CornerExtraLarge` 28. Role
-  corners: `CornerFavicon` 6, `CornerIconTile` 10, `CornerIconFrame` 14, `CornerEngineHighlight`
+  corners: `CornerIconTile` 10, `CornerIconFrame` 14, `CornerEngineHighlight`
   18, `CornerInlineInput` 24. Every other corner token and `AppShapes` derive from these. Use them
   through `AppShapes`.
 - **Press morphs and connected groups:** `ButtonPressedCornerSmall` 8, `ButtonPressedCornerMedium`
@@ -381,7 +381,7 @@ Before changing the bar, the area above the keyboard, or result placement, read
   `full`, and `material` (the `Shapes` passed to `MaterialTheme`, so stock components use the same
   scale).
 - **Roles:** `card`, `drawerSheet` (rounded top corners only), `resultCard`, `widgetPanelCard`, `segmentGroup`, `iconTile`, `iconFrame`,
-  `favicon`, `faviconScaled` (corner is 20% of the icon, for favicons drawn at several sizes),
+  `faviconScaled` (corner is 20% of the icon, for every favicon),
   `engineHighlight`, `inlineInput`, `field`. Use `full` rather than `CircleShape`.
 - **User card style:** Appearance → Home and Result Cards sets the outer corner radius, background
   transparency and wallpaper blur of result and home cards (`ResultCardStyle`, provided as

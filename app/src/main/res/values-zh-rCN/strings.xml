@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">下载</string>
     <string name="icon_picker_search">搜索图标</string>
     <string name="icon_picker_title">更改“%1$s”的图标</string>
+    <string name="icon_picker_choose_file">选择图片文件</string>
     <string name="action_change_wallpaper">更改壁纸</string>
     <string name="action_clear_all_history">清空历史记录</string>
     <string name="action_copy_content">复制内容</string>
-    <string name="action_edit_icon">编辑图标</string>
     <string name="action_edit_nickname">编辑昵称</string>
     <string name="action_edit_trigger">编辑触发词</string>
     <string name="action_exclude_extension">隐藏 .%s 文件</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">在查询内容的开头输入此别名，即可快速启动 %1$s 搜索。</string>
     <string name="dialog_alias_info_search_type">在查询内容的开头输入此别名，即可触发 %1$s 搜索。</string>
     <string name="dialog_alias_info_tool">在查询内容的开头输入此别名，即可进入 %1$s 模式。</string>
-    <string name="dialog_app_shortcut_icon_message">为“%1$s”选择一张图片。这只会更改该快捷方式在 Quick Search 中的显示外观。</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_reset">重置</string>
     <string name="dialog_choose_contact_action_title">选择一个操作以替换 %1$s</string>

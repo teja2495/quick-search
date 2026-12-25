@@ -93,10 +93,10 @@
     <string name="icon_picker_download_icon_packs">Завантажити</string>
     <string name="icon_picker_search">Пошук значків</string>
     <string name="icon_picker_title">Змінити значок «%1$s»</string>
+    <string name="icon_picker_choose_file">Вибрати файл зображення</string>
     <string name="action_change_wallpaper">Змінити шпалери</string>
     <string name="action_clear_all_history">Очистити історію</string>
     <string name="action_copy_content">Копіювати вміст</string>
-    <string name="action_edit_icon">Редагувати значок</string>
     <string name="action_edit_nickname">Редагувати псевдонім</string>
     <string name="action_edit_trigger">Редагувати тригер</string>
     <string name="action_exclude_extension">Приховати файли .%s</string>
@@ -242,7 +242,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Введіть цей псевдонім на початку запиту, щоб швидко розпочати пошук за допомогою %1$s.</string>
     <string name="dialog_alias_info_search_type">Введіть цей псевдонім на початку запиту, щоб запустити пошук %1$s.</string>
     <string name="dialog_alias_info_tool">Введіть цей псевдонім на початку запиту, щоб увійти в режим %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Виберіть зображення для \"%1$s\". Це лише змінює вигляд ярлика в Quick Search.</string>
     <string name="dialog_cancel">Скасувати</string>
     <string name="dialog_reset">Скинути</string>
     <string name="dialog_choose_contact_action_title">Виберіть дію для заміни %1$s</string>

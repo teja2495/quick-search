@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Unduh</string>
     <string name="icon_picker_search">Cari ikon</string>
     <string name="icon_picker_title">Ubah ikon untuk "%1$s"</string>
+    <string name="icon_picker_choose_file">Pilih file gambar</string>
     <string name="action_change_wallpaper">Ubah Wallpaper</string>
     <string name="action_clear_all_history">Hapus Riwayat</string>
     <string name="action_copy_content">Salin Konten</string>
-    <string name="action_edit_icon">Edit Ikon</string>
     <string name="action_edit_nickname">Edit Nama Panggilan</string>
     <string name="action_edit_trigger">Edit Pemicu</string>
     <string name="action_exclude_extension">Sembunyikan file .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Ketik alias ini di awal kueri untuk memulai pencarian dengan cepat menggunakan %1$s.</string>
     <string name="dialog_alias_info_search_type">Ketik alias ini di awal kueri untuk memicu pencarian %1$s.</string>
     <string name="dialog_alias_info_tool">Ketik alias ini di awal kueri untuk masuk ke mode %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Pilih gambar untuk \"%1$s\". Ini hanya mengubah tampilan pintasan di Quick Search.</string>
     <string name="dialog_cancel">Batal</string>
     <string name="dialog_reset">Atur ulang</string>
     <string name="dialog_choose_contact_action_title">Pilih Tindakan untuk Mengganti %1$s</string>

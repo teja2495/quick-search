@@ -67,10 +67,7 @@ object AppShapes {
     /** Editable icon frames (custom engine and bookmark icons). */
     val iconFrame: RoundedCornerShape = RoundedCornerShape(DesignTokens.CornerIconFrame)
 
-    /** Website favicons. */
-    val favicon: RoundedCornerShape = RoundedCornerShape(DesignTokens.CornerFavicon)
-
-    /** Favicons drawn at varying sizes; the corner scales with the icon (20% of its size). */
+    /** Website favicons and picked icon images; the corner scales with the icon (20% of its size). */
     val faviconScaled: RoundedCornerShape = RoundedCornerShape(percent = 20)
 
     /** Highlight behind the selected search engine icon. */

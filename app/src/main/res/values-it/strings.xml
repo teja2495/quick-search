@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">Scarica</string>
     <string name="icon_picker_search">Cerca icone</string>
     <string name="icon_picker_title">Cambia icona per "%1$s"</string>
+    <string name="icon_picker_choose_file">Scegli file immagine</string>
     <string name="action_change_wallpaper">Cambia sfondo</string>
     <string name="action_clear_all_history">Cancella cronologia</string>
     <string name="action_copy_content">Copia contenuto</string>
-    <string name="action_edit_icon">Modifica icona</string>
     <string name="action_edit_nickname">Modifica soprannome</string>
     <string name="action_edit_trigger">Modifica trigger</string>
     <string name="action_exclude_extension">Nascondi file .%s</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Digita questo alias all\u2019inizio della query per avviare rapidamente la ricerca con %1$s.</string>
     <string name="dialog_alias_info_search_type">Digita questo alias all\u2019inizio della query per attivare la ricerca di tipo %1$s.</string>
     <string name="dialog_alias_info_tool">Digita questo alias all\u2019inizio della query per accedere alla modalità %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Scegli un\u2019immagine per \"%1$s\". Questo cambierà solo l\u2019aspetto della scorciatoia all\u2019interno di Quick Search.</string>
     <string name="dialog_cancel">Annulla</string>
     <string name="dialog_reset">Ripristina</string>
     <string name="dialog_choose_contact_action_title">Scegli un\u2019azione per sostituire %1$s</string>

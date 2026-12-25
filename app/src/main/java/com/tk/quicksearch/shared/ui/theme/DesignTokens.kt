@@ -176,9 +176,6 @@ object DesignTokens {
     /** Corner of editable icon frames. */
     val CornerIconFrame = 14.dp
 
-    /** Corner of website favicons. */
-    val CornerFavicon = 6.dp
-
     /** Corner of the selected search engine highlight. */
     val CornerEngineHighlight = 18.dp
 

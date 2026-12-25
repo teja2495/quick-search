@@ -3,6 +3,10 @@ package com.tk.quicksearch.searchEngines
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Shader
 import android.net.Uri
 import android.util.Base64
 import com.tk.quicksearch.R
@@ -16,6 +20,9 @@ import java.util.Locale
 
 const val CUSTOM_QUERY_PLACEHOLDER = "{{query}}"
 const val CUSTOM_ID_PREFIX = "custom:"
+
+/** Corner of a picked icon image or downloaded engine favicon, relative to its shorter side. Matches `AppShapes.faviconScaled`. */
+private const val ICON_CORNER_FRACTION = 0.2f
 
 sealed class CustomSearchTemplateValidation {
     data class Valid(
@@ -131,7 +138,7 @@ fun fetchFaviconAsBase64(normalizedTemplate: String): String? {
     val googleFaviconUrl = "https://www.google.com/s2/favicons?sz=128&domain=$updatedHost"
     val googleBytes = downloadImageBytes(googleFaviconUrl)
     if (googleBytes != null) {
-        val normalizedBytes = normalizeImage(googleBytes)
+        val normalizedBytes = normalizeImage(googleBytes, roundCorners = true)
         if (normalizedBytes != null) {
             return Base64.encodeToString(normalizedBytes, Base64.NO_WRAP)
         }
@@ -177,8 +184,12 @@ internal fun downloadImageBytes(url: String): ByteArray? {
     }
 }
 
-internal fun normalizeImage(input: ByteArray, maxSizePx: Int? = null): ByteArray? {
-    val bitmap =
+internal fun normalizeImage(
+    input: ByteArray,
+    maxSizePx: Int? = null,
+    roundCorners: Boolean = false,
+): ByteArray? {
+    val decoded =
         if (maxSizePx != null) {
             // Decode bounds first to compute an efficient inSampleSize.
             val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -209,6 +220,7 @@ internal fun normalizeImage(input: ByteArray, maxSizePx: Int? = null): ByteArray
         } else {
             BitmapFactory.decodeByteArray(input, 0, input.size) ?: return null
         }
+    val bitmap = if (roundCorners) decoded.withRoundedCorners().also { decoded.recycle() } else decoded
 
     return ByteArrayOutputStream().use { out ->
         val compressed = bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
@@ -221,6 +233,18 @@ internal fun normalizeImage(input: ByteArray, maxSizePx: Int? = null): ByteArray
     }
 }
 
+private fun Bitmap.withRoundedCorners(): Bitmap {
+    val output = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    val paint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = BitmapShader(this@withRoundedCorners, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        }
+    val radius = minOf(width, height) * ICON_CORNER_FRACTION
+    Canvas(output).drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), radius, radius, paint)
+    return output
+}
+
+/** Loads an image the user picked as an icon, with its corners rounded. */
 fun loadCustomIconAsBase64(
     context: Context,
     uri: Uri,
@@ -234,7 +258,7 @@ fun loadCustomIconAsBase64(
         }.getOrNull()
             ?: return null
 
-    val normalizedBytes = normalizeImage(bytes, maxSizePx) ?: return null
+    val normalizedBytes = normalizeImage(bytes, maxSizePx, roundCorners = true) ?: return null
 
     return Base64.encodeToString(normalizedBytes, Base64.NO_WRAP)
 }

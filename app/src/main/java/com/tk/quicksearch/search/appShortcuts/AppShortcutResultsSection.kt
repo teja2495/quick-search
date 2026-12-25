@@ -652,7 +652,7 @@ private fun AppShortcutDropdownMenu(
                         ))
                 } else {
                         add(AppShortcutMenuItem(
-                                textResId = R.string.action_edit_icon,
+                                textResId = R.string.action_change_icon,
                                 icon = { Icon(imageVector = MaterialSymbols.Image, contentDescription = null, tint = if (hasIconOverride) AppColors.ItemMenuActiveIconTint else LocalContentColor.current) },
                                 onClick = { onDismissRequest(); onEditShortcutIcon(shortcut) },
                                 group = ItemMenuGroup.APPEARANCE,

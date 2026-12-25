@@ -93,10 +93,10 @@
     <string name="icon_picker_download_icon_packs">Pobierz</string>
     <string name="icon_picker_search">Szukaj ikon</string>
     <string name="icon_picker_title">Zmień ikonę dla "%1$s"</string>
+    <string name="icon_picker_choose_file">Wybierz plik obrazu</string>
     <string name="action_change_wallpaper">Zmień tapetę</string>
     <string name="action_clear_all_history">Wyczyść historię</string>
     <string name="action_copy_content">Kopiuj treść</string>
-    <string name="action_edit_icon">Edytuj ikonę</string>
     <string name="action_edit_nickname">Edytuj pseudonim</string>
     <string name="action_edit_trigger">Edytuj wyzwalacz</string>
     <string name="action_exclude_extension">Ukryj pliki .%s</string>
@@ -242,7 +242,6 @@
     <string name="dialog_alias_info_search_engine_start_only">Wpisz ten alias na początku zapytania, aby szybko rozpocząć wyszukiwanie w %1$s.</string>
     <string name="dialog_alias_info_search_type">Wpisz ten alias na początku zapytania, aby uruchomić wyszukiwanie %1$s.</string>
     <string name="dialog_alias_info_tool">Wpisz ten alias na początku zapytania, aby przejść do trybu %1$s.</string>
-    <string name="dialog_app_shortcut_icon_message">Wybierz obraz dla "%1$s". Zmienia to tylko wygląd skrótu w Quick Search.</string>
     <string name="dialog_cancel">Anuluj</string>
     <string name="dialog_reset">Resetuj</string>
     <string name="dialog_choose_contact_action_title">Wybierz działanie zastępujące %1$s</string>

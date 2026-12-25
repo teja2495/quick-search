@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">ডাউনলোড করুন</string>
     <string name="icon_picker_search">আইকন খুঁজুন</string>
     <string name="icon_picker_title">\"%1$s\" এর জন্য আইকন পরিবর্তন করুন</string>
+    <string name="icon_picker_choose_file">ছবির ফাইল বেছে নিন</string>
     <string name="action_change_wallpaper">ওয়ালপেপার পরিবর্তন করুন</string>
     <string name="action_clear_all_history">ইতিহাস সাফ করুন</string>
     <string name="action_copy_content">বিষয়বস্তু কপি করুন</string>
-    <string name="action_edit_icon">আইকন সম্পাদনা করুন</string>
     <string name="action_edit_nickname">ডাকনাম সম্পাদনা করুন</string>
     <string name="action_edit_trigger">ট্রিগার সম্পাদনা করুন</string>
     <string name="action_exclude_extension">.%s ফাইল লুকান</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s দিয়ে দ্রুত অনুসন্ধান শুরু করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_search_type">%1$s অনুসন্ধানটি ট্রিগার করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_tool">%1$s মোডে প্রবেশ করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
-    <string name="dialog_app_shortcut_icon_message">\"%1$s\" এর জন্য একটি ছবি বেছে নিন। এটি শুধুমাত্র Quick Search-এ শর্টকাট কীভাবে প্রদর্শিত হবে তা পরিবর্তন করে।</string>
     <string name="dialog_cancel">বাতিল করুন</string>
     <string name="dialog_reset">রিসেট করুন</string>
     <string name="dialog_choose_contact_action_title">%1$s-এর বদলে একটি অ্যাকশন বেছে নিন</string>

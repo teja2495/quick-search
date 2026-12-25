@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">डाउनलोड करें</string>
     <string name="icon_picker_search">आइकन खोजें</string>
     <string name="icon_picker_title">"%1$s" के लिए आइकन बदलें</string>
+    <string name="icon_picker_choose_file">छवि फ़ाइल चुनें</string>
     <string name="action_change_wallpaper">वॉलपेपर बदलें</string>
     <string name="action_clear_all_history">इतिहास साफ करें</string>
     <string name="action_copy_content">सामग्री कॉपी करें</string>
-    <string name="action_edit_icon">आइकन संपादित करें</string>
     <string name="action_edit_nickname">निकनेम संपादित करें</string>
     <string name="action_edit_trigger">ट्रिगर संपादित करें</string>
     <string name="action_exclude_extension">.%s फाइलों को छिपाएँ</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s के साथ जल्दी खोज शुरू करने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
     <string name="dialog_alias_info_search_type">%1$s खोज ट्रिगर करने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
     <string name="dialog_alias_info_tool">%1$s मोड में जाने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
-    <string name="dialog_app_shortcut_icon_message">\"%1$s\" के लिए एक छवि चुनें। इससे केवल Quick Search में शॉर्टकट का दिखना बदलेगा।</string>
     <string name="dialog_cancel">रद्द करें</string>
     <string name="dialog_reset">रीसेट करें</string>
     <string name="dialog_choose_contact_action_title">%1$s को बदलने के लिए कोई क्रिया चुनें</string>

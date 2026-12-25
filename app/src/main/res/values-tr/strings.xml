@@ -94,10 +94,10 @@
     <string name="icon_picker_download_icon_packs">İndir</string>
     <string name="icon_picker_search">Simgeleri ara</string>
     <string name="icon_picker_title">"%1$s" için simgeyi değiştir</string>
+    <string name="icon_picker_choose_file">Görsel dosyası seç</string>
     <string name="action_change_wallpaper">Duvar kağıdını değiştir</string>
     <string name="action_clear_all_history">Geçmişi temizle</string>
     <string name="action_copy_content">İçeriği kopyala</string>
-    <string name="action_edit_icon">Simgeyi düzenle</string>
     <string name="action_edit_nickname">Takma adı düzenle</string>
     <string name="action_edit_trigger">Tetikleyiciyi düzenle</string>
     <string name="action_exclude_extension">.%s dosyalarını gizle</string>
@@ -243,7 +243,6 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s ile hızlıca arama başlatmak için bu kısaltmayı sorgunuzun başına yazın.</string>
     <string name="dialog_alias_info_search_type">%1$s aramasını tetiklemek için bu kısaltmayı sorgunuzun başına yazın.</string>
     <string name="dialog_alias_info_tool">%1$s moduna geçmek için bu kısaltmayı sorgunuzun başına yazın.</string>
-    <string name="dialog_app_shortcut_icon_message">\"%1$s\" için bir simge seçin. Bu işlem yalnızca kısayolun Quick Search içindeki görünümünü değiştirir.</string>
     <string name="dialog_cancel">İptal</string>
     <string name="dialog_reset">Sıfırla</string>
     <string name="dialog_choose_contact_action_title">"%1$s" işlemini değiştirmek için bir eylem seçin</string>
