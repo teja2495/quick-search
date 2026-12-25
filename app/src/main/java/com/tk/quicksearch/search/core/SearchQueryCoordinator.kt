@@ -254,7 +254,7 @@ internal class SearchQueryCoordinator(
     }
 
     private fun applyFeatureAliasMode(featureId: String) {
-        if (featureId.startsWith("tasker_intent:")) {
+        if (featureId.startsWith(com.tk.quicksearch.tools.tasker.TaskerIntegration.TOOL_ID_PREFIX)) {
             val current = aliasStateProvider()
             updateAliasState(
                 current.copy(

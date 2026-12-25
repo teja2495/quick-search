@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
@@ -38,21 +40,25 @@ import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
+import com.tk.quicksearch.shared.ui.components.ChoiceOption
+import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.components.AppButton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun TaskerIntegrationScreen(
     tools: List<TaskerIntentTool>,
     existingAliases: Map<String, String>,
-    onAdd: (String, String, String) -> Unit,
+    onAdd: (String, String, String, AutomationApp) -> Unit,
     onDelete: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -64,7 +70,14 @@ fun TaskerIntegrationScreen(
     val aliasConflict = hasExactAliasConflict(alias, existingAliases)
     val actionValid = action.isNotBlank() && action.none(Char::isWhitespace)
     val canAdd = isValidGeneralAliasCode(alias) && !aliasConflict && name.isNotBlank() && actionValid
-    val taskerIcon = rememberAppIcon(TaskerIntegration.PACKAGE_NAME).bitmap
+    val context = LocalContext.current
+    var chosenApp by rememberSaveable { mutableStateOf<AutomationApp?>(null) }
+    // Null until checked, so the form appears once with the right app instead of switching.
+    val installedApps by produceState<List<AutomationApp>?>(null, context) {
+        value = withContext(Dispatchers.IO) { AutomationApp.installed(context).toList() }
+    }
+    val apps = installedApps ?: return
+    val selectedApp = chosenApp?.takeIf { it in apps } ?: apps.firstOrNull() ?: AutomationApp.TASKER
 
     val scrollState = rememberScrollState()
     Column(
@@ -79,8 +92,15 @@ fun TaskerIntegrationScreen(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.semantics { heading() },
                 )
+                if (apps.size > 1) {
+                    ConnectedChoiceGroup(
+                        options = apps.map { ChoiceOption(it, stringResource(it.nameRes)) },
+                        selected = selectedApp,
+                        onSelect = { chosenApp = it },
+                    )
+                }
                 Text(
-                    stringResource(R.string.tasker_add_intent_description),
+                    stringResource(selectedApp.setupRes),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -114,7 +134,7 @@ fun TaskerIntegrationScreen(
                 )
                 AppButton(
                     onClick = {
-                        onAdd(normalizedAlias, name.trim(), action.trim())
+                        onAdd(normalizedAlias, name.trim(), action.trim(), selectedApp)
                         alias = ""
                         name = ""
                         action = ""
@@ -143,11 +163,12 @@ fun TaskerIntegrationScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
                     ) {
-                        if (taskerIcon != null) {
+                        val appIcon = rememberAppIcon(tool.app.packageName).bitmap
+                        if (appIcon != null) {
                             Box(modifier = Modifier.size(TaskerLeadingSlotSize), contentAlignment = Alignment.Center) {
                                 Image(
-                                    bitmap = taskerIcon,
-                                    contentDescription = null,
+                                    bitmap = appIcon,
+                                    contentDescription = stringResource(tool.app.nameRes),
                                     modifier = Modifier.size(DesignTokens.IconSize),
                                     contentScale = ContentScale.Fit,
                                 )

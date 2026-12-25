@@ -41,7 +41,7 @@ import com.tk.quicksearch.tools.aiTools.DictionaryHandler
 import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WorldClockHandler
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -262,11 +262,7 @@ internal class SearchHandlerContainer(
             uiStateUpdater = updateUiState,
             quickAnswerHandler = quickAnswerHandler,
             searchTargetsProvider = { searchEngineManager.searchTargetsOrder },
-            isTaskerInstalled = {
-                runCatching {
-                    appContext.packageManager.getPackageInfo(TaskerIntegration.PACKAGE_NAME, 0)
-                }.isSuccess
-            },
+            installedAutomationApps = { AutomationApp.installed(appContext) },
         )
     }
 

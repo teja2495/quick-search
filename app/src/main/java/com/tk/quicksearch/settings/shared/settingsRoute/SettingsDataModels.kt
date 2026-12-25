@@ -29,6 +29,7 @@ import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 /**
@@ -364,7 +365,7 @@ data class SettingsScreenCallbacks(
     val onAddCustomTool: (name: String, prompt: String, providerId: QuickAnswerLlmProviderId, modelId: String, groundingEnabled: Boolean, aliasCode: String, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
     val onUpdateCustomTool: (id: String, name: String, prompt: String, providerId: QuickAnswerLlmProviderId, modelId: String, groundingEnabled: Boolean, thinkingEnabled: Boolean, advancedPayload: String?, advancedPayloadEnabled: Boolean) -> Unit,
     val onDeleteCustomTool: (String) -> Unit,
-    val onAddTaskerIntentTool: (String, String, String) -> Unit,
+    val onAddTaskerIntentTool: (String, String, String, AutomationApp) -> Unit,
     val onDeleteTaskerIntentTool: (String) -> Unit,
     val onToggleCustomTool: (String, Boolean) -> Unit,
     val onToggleAppSuggestions: (Boolean) -> Unit,

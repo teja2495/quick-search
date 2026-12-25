@@ -105,13 +105,13 @@ class AppSettingsRepository(
                 destination = AppSettingsRouteAction.APP_NOTIFICATIONS,
                 keywords = listOf("at a glance", "notification rules", "notification filter", "keywords"),
             )
-            if (context.isTaskerInstalled()) {
+            if (context.hasAutomationApp()) {
                 addNavigation(
                     id = "app_settings_tasker_integration",
                     titleRes = R.string.tasker_integration_title,
                     descriptionRes = R.string.tasker_integration_description,
                     destination = AppSettingsTarget.Page(SettingsDetailType.TASKER_INTEGRATION),
-                    keywords = listOf("tasker", "broadcast", "intent", "automation", "action", "alias"),
+                    keywords = listOf("tasker", "macrodroid", "macro", "broadcast", "intent", "automation", "action", "alias"),
                 )
             }
             addNavigation(

@@ -23,7 +23,7 @@ import com.tk.quicksearch.settings.shared.ToolToggleCardModel
 import com.tk.quicksearch.settings.shared.ToolToggleRows
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
+import com.tk.quicksearch.tools.tasker.AutomationApp
 
 @Composable
 internal fun ToolsSettingsSection(
@@ -35,7 +35,7 @@ internal fun ToolsSettingsSection(
         onToolInfoClick: (String) -> Unit,
         onToolConfigureClick: (String) -> Unit = {},
         onNavigateToLlmApiSetup: () -> Unit = {},
-        showTaskerIntegration: Boolean = false,
+        automationApp: AutomationApp? = null,
         onNavigateToTaskerIntegration: () -> Unit = {},
         customTools: List<CustomTool> = emptyList(),
         disabledCustomToolIds: Set<String> = emptySet(),
@@ -48,7 +48,6 @@ internal fun ToolsSettingsSection(
         scrollState: androidx.compose.foundation.ScrollState =
                 androidx.compose.foundation.rememberScrollState(),
 ) {
-    val taskerIcon = rememberAppIcon(TaskerIntegration.PACKAGE_NAME).bitmap
     var showApiKeyRequiredDialog by remember { mutableStateOf(false) }
 
     val builtInToolRows =
@@ -144,13 +143,13 @@ internal fun ToolsSettingsSection(
                             ),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
-        if (showTaskerIntegration) {
+        if (automationApp != null) {
             SettingsSegmentNavigationRow(
                 item = SettingsCardItem(
                     title = stringResource(R.string.tasker_integration_title),
                     description = stringResource(R.string.tasker_integration_description),
                     icon = MaterialSymbols.Bolt,
-                    iconBitmap = taskerIcon,
+                    iconBitmap = rememberAppIcon(automationApp.packageName).bitmap,
                     actionOnPress = onNavigateToTaskerIntegration,
                 ),
                 index = 0,

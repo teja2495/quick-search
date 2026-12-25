@@ -6,7 +6,7 @@ import com.tk.quicksearch.notchGesture.NotchGestureSupport
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingTarget
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
+import com.tk.quicksearch.tools.tasker.AutomationApp
 
 internal const val AI_MODEL_SETTING_ID = "app_settings_ai_model"
 
@@ -21,8 +21,7 @@ internal fun AppSettingsCatalogBuilder.addGestureSettings(context: Context) {
     }
 }
 
-internal fun Context.isTaskerInstalled(): Boolean =
-    runCatching { packageManager.getPackageInfo(TaskerIntegration.PACKAGE_NAME, 0) }.isSuccess
+internal fun Context.hasAutomationApp(): Boolean = AutomationApp.entries.any { it.isInstalled(this) }
 
 /** Null for sections without a settings toggle (Noted). */
 internal fun searchSectionToggleId(section: SearchSection): String? =

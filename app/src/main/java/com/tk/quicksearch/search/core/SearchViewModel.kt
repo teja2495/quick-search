@@ -665,7 +665,7 @@ class SearchViewModel(
         taskerIntentDelegate.executeCustomToolSearch(lockedCustomToolId)
     }
     fun executeTaskerIntent() = taskerIntentDelegate.executeTaskerIntent(lockedTaskerIntentId)
-    fun addTaskerIntentTool(alias: String, name: String, broadcastAction: String) = taskerIntentDelegate.addTaskerIntentTool(alias, name, broadcastAction)
+    fun addTaskerIntentTool(alias: String, name: String, broadcastAction: String, app: com.tk.quicksearch.tools.tasker.AutomationApp) = taskerIntentDelegate.addTaskerIntentTool(alias, name, broadcastAction, app)
     fun deleteTaskerIntentTool(id: String) = taskerIntentDelegate.deleteTaskerIntentTool(id)
     fun activateSearchSectionFilter(section: SearchSection) =
             queryCoordinator.activateSearchSectionFilter(section)

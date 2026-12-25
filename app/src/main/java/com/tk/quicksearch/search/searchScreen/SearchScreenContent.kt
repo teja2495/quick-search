@@ -433,7 +433,7 @@ internal fun SearchScreenContent(
         customToolName = activeCustomTool?.name,
         onCustomToolSearchClick = onCustomToolSearchClick,
         showTaskerIntentCard = showTaskerIntentCard,
-        taskerIntentName = activeTaskerIntent?.name,
+        taskerIntent = activeTaskerIntent,
         onTaskerIntentClick = onTaskerIntentClick,
     )
     val showOnlyToolActionInCompactSection = activeToolCardConfig != null &&

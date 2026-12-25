@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 @Composable
 internal fun toolCardConfig(
@@ -23,7 +24,7 @@ internal fun toolCardConfig(
     customToolName: String?,
     onCustomToolSearchClick: () -> Unit,
     showTaskerIntentCard: Boolean,
-    taskerIntentName: String?,
+    taskerIntent: TaskerIntentTool?,
     onTaskerIntentClick: () -> Unit,
 ): ToolCardConfig? {
     return if (isSearchHistoryExpanded) {
@@ -69,13 +70,14 @@ internal fun toolCardConfig(
                                     icon = MaterialSymbols.Construction,
                                     onClick = onCustomToolSearchClick,
                             )
-                    showTaskerIntentCard ->
+                    showTaskerIntentCard && taskerIntent != null ->
                             ToolCardConfig(
                                     label = stringResource(
                                             R.string.tasker_intent_action,
-                                            taskerIntentName.orEmpty(),
+                                            stringResource(taskerIntent.app.nameRes),
+                                            taskerIntent.name,
                                     ),
-                                    appIconPackage = com.tk.quicksearch.tools.tasker.TaskerIntegration.PACKAGE_NAME,
+                                    appIconPackage = taskerIntent.app.packageName,
                                     onClick = onTaskerIntentClick,
                             )
                     else -> null

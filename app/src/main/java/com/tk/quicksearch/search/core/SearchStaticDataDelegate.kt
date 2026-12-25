@@ -280,10 +280,10 @@ internal class SearchStaticDataDelegate(
         searchEngineManager.refreshBrowserTargetsNow()
     }
 
-    /** Re-checks Noted and Tasker, rebuilds the Quick Search settings catalog, reloads recents. */
+    /** Re-checks Noted and the automation apps, rebuilds the Quick Search settings catalog, reloads recents. */
     suspend fun refreshQuickSearchDataNow(context: android.content.Context) = withContext(Dispatchers.IO) {
         NotedIntegration.refresh(context)
-        handlersProvider().aliasHandler.refreshTaskerInstalled()
+        handlersProvider().aliasHandler.refreshInstalledAutomationApps()
         handlersProvider().appSettingsSearchHandler.loadSettings()
         withContext(Dispatchers.Main) { refreshRecentItems() }
     }

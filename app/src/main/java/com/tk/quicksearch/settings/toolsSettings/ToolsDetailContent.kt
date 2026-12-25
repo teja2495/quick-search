@@ -17,7 +17,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.searchEngines.AliasHandler
-import com.tk.quicksearch.tools.tasker.TaskerIntegration
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenCallbacks
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
@@ -38,12 +38,8 @@ internal fun ColumnScope.ToolsDetailContent(
     onNavigateToDetail: (SettingsDetailType) -> Unit,
     scrollState: androidx.compose.foundation.ScrollState,
 ) {
-    val taskerInstalled by produceState(false, context) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                context.packageManager.getPackageInfo(TaskerIntegration.PACKAGE_NAME, 0)
-            }.isSuccess
-        }
+    val automationApp by produceState<AutomationApp?>(null, context) {
+        value = withContext(Dispatchers.IO) { AutomationApp.installed(context).firstOrNull() }
     }
 
                 Column(
@@ -139,7 +135,7 @@ internal fun ColumnScope.ToolsDetailContent(
                                     },
                                 )
                             },
-                            showTaskerIntegration = taskerInstalled,
+                            automationApp = automationApp,
                             onNavigateToTaskerIntegration = {
                                 onNavigateToDetail(SettingsDetailType.TASKER_INTEGRATION)
                             },

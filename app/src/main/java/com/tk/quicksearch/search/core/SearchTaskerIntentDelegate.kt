@@ -9,6 +9,7 @@ import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
+import com.tk.quicksearch.tools.tasker.AutomationApp
 import com.tk.quicksearch.tools.tasker.TaskerIntegration
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 import java.util.UUID
@@ -40,20 +41,21 @@ internal class SearchTaskerIntentDelegate(
         val tool = featureStateProvider().taskerIntentTools.find { it.id == toolId } ?: return
         val query = currentQueryProvider().trim()
         if (query.isBlank()) return
-        if (runCatching { appContext.packageManager.getPackageInfo(TaskerIntegration.PACKAGE_NAME, 0) }.isFailure) {
-            showToast(appContext.getString(R.string.tasker_not_installed))
+        val appName = appContext.getString(tool.app.nameRes)
+        if (!tool.app.isInstalled(appContext)) {
+            showToast(appContext.getString(R.string.tasker_not_installed, appName))
             return
         }
         runCatching {
             appContext.sendBroadcast(Intent(tool.broadcastAction).apply {
-                setPackage(TaskerIntegration.PACKAGE_NAME)
+                setPackage(tool.app.packageName)
                 putExtra(TaskerIntegration.QUERY_EXTRA, query)
                 putExtra(TaskerIntegration.SOURCE_EXTRA, TaskerIntegration.SOURCE_VALUE)
             })
-        }.onSuccess { clearQuery() }.onFailure { showToast(appContext.getString(R.string.tasker_broadcast_failed)) }
+        }.onSuccess { clearQuery() }.onFailure { showToast(appContext.getString(R.string.tasker_broadcast_failed, appName)) }
     }
 
-    fun addTaskerIntentTool(alias: String, name: String, broadcastAction: String) = scope.launch(Dispatchers.IO) {
+    fun addTaskerIntentTool(alias: String, name: String, broadcastAction: String, app: AutomationApp) = scope.launch(Dispatchers.IO) {
         val normalizedAlias = normalizeShortcutCodeInput(alias)
         val currentAliasHandler = aliasHandler()
         if (hasExactAliasConflict(normalizedAlias, currentAliasHandler.reloadFromPreferences().shortcutCodes) || hasTriggerAliasConflict(normalizedAlias, userPreferences.getAllTriggerWordsById().values)) {
@@ -61,7 +63,7 @@ internal class SearchTaskerIntentDelegate(
             return@launch
         }
         val id = TaskerIntegration.TOOL_ID_PREFIX + UUID.randomUUID()
-        val updated = userPreferences.getTaskerIntentTools() + TaskerIntentTool(id, name.trim(), broadcastAction.trim())
+        val updated = userPreferences.getTaskerIntentTools() + TaskerIntentTool(id, name.trim(), broadcastAction.trim(), app)
         userPreferences.setTaskerIntentTools(updated)
         userPreferences.setAliasCode(id, normalizedAlias)
         updateFeatureStateWithAliases(updated)

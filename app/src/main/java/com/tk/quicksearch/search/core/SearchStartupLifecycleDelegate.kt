@@ -250,8 +250,8 @@ internal class SearchStartupLifecycleDelegate(
                     loadPinnedAndExcludedCalendarEvents()
                 }
             refreshAppUsageMetadata()
-            // Tasker can be uninstalled while the app is in the background.
-            scope.launch(Dispatchers.IO) { aliasHandler.refreshTaskerInstalled() }
+            // Automation apps can be installed or uninstalled while the app is in the background.
+            scope.launch(Dispatchers.IO) { aliasHandler.refreshInstalledAutomationApps() }
         }
 
         scope.launch(Dispatchers.IO) { searchEngineManager.refreshDefaultBrowserPackage() }
