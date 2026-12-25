@@ -26,7 +26,7 @@ Quick Search is open source. If something isn't covered here, the source code is
 - **Open URLs** - Paste or type a URL to open it in the browser of your choice.
 - **Send Text to Quick Search** - Choose Quick Search from the text-selection menu or share sheet to search the selected text.
 - **Smart Ranking** - Results are ranked by how well they match, and items you open recently rank higher (switch to most opened in Search Results settings). Turn **Fuzzy Search** on or off to control whether typos still find results.
-- **Top Matches** - Show the best non-app results below the app grid. Choose which categories are included and their priority.
+- **Top Matches** - Show the best results of every type, including apps, in one list. Choose how many appear (up to 20), which categories are included, and their priority.
 - **Search History** - Save your recent queries, opened items, and AI answers. Choose how many appear before the list expands (up to 15). Swipe the expanded list to switch between **recent queries** and **recently opened results**. **Tip:** Long-press a history item to remove it.
 
 ---
@@ -109,7 +109,7 @@ Long-press most results for quick actions.
 - **Add to Home Screen** - Add apps, app shortcuts, contacts, files, and device settings to your home screen as shortcuts.
 - **Exclude** - Hide contacts, app shortcuts, files, and device settings from results. Bring them back from **Hidden Items** in Search Results settings.
 - **App Actions** - Open App Info, uninstall, hide, open in Google Play, open in split screen, or change the app's icon (with an icon pack).
-- **App Shortcut Icons** - Set a custom icon for an app shortcut.
+- **App Shortcut Icons** - Set a custom icon for an app shortcut from your icon packs or an image file.
 - **File Actions** - Share a file, open its folder, exclude all files with that extension, or view its details.
 - **Copy Note** - Copy a note's text.
 
@@ -162,7 +162,7 @@ Long-press most results for quick actions.
 - **Search Widget** - Tap to open Quick Search, with a mic button and up to 2 custom buttons. The mic can open another assistant, such as Gemini, Perplexity, or Bixby. Customize the color and transparency of the **Outer Layer** around the search bar.
 - **Custom Buttons Widget** - Buttons for apps, app shortcuts, contacts, files, device settings, notes, folders, and media controls.
 - **Calendar Widget** - A month calendar with your events. Move between months, add a new event, and choose which calendar app it opens.
-- **Reminders Widget** - Your upcoming reminders, with an adjustable date range.
+- **Reminders Widget** - Your upcoming reminders, with an adjustable date range and a button to add a new one.
 - **Note Widget** - Show one note, or pick several to show them as a scrolling list. Tap a note to open it.
 - **Countdown Widget** - Count down to, or up from, any date in days, weeks, months, years, a detailed format, or a progress bar.
 - **World Clock Widget** - The current time in multiple cities, with custom names and a tap action.
@@ -198,7 +198,7 @@ Long-press most results for quick actions.
 - **Font** - Choose small, medium, or big text, and optionally your device's system font.
 - **Home Text Colors** - Customize app label and section title colors.
 - **Result Cards** - Customize card borders, including the overlay card.
-- **App Icons** - Choose apps per row, icon size, corner radius (up to circular), labels, full app names, and themed icons. Apply an icon pack, or change a single app's icon.
+- **App Icons** - Choose apps per row (separately for the All Apps drawer), icon size, corner radius (up to circular), labels, full app names, and themed icons. Apply an icon pack, or change a single app's icon.
 - **Notification Dots** - Show dots or counts on app icons.
 - **Pinned App Shortcuts in App Grid** - Show pinned shortcuts alongside apps.
 - **Launcher Icon** - Choose a different icon for Quick Search.
