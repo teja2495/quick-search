@@ -49,7 +49,8 @@ internal fun homeLayoutOrder(
 
 /**
  * Space under bottom-anchored search results. The app grid's labels already clear the search bar,
- * so only a result card in the bottom slot gets [resultCardGap].
+ * so only a result card in the bottom slot gets [resultCardGap]. With the card layout on, Top Matches
+ * shows its apps on a card too.
  */
 internal fun bottomAnchoredResultsGap(
     resultCardGap: Dp,
@@ -57,23 +58,25 @@ internal fun bottomAnchoredResultsGap(
     showTopMatchesSection: Boolean,
     topMatches: List<TopMatchItem>,
     rendersAppsSection: Boolean,
+    cardLayoutEnabled: Boolean,
 ): Dp {
     if (resultCardGap == 0.dp) return 0.dp
     val endsWithAppGrid =
-        bottomAnchoredResultsEndWithAppGrid(state, showTopMatchesSection, topMatches, rendersAppsSection)
+        bottomAnchoredResultsEndWithAppGrid(state, showTopMatchesSection, topMatches, rendersAppsSection, cardLayoutEnabled)
     return if (endsWithAppGrid) 0.dp else resultCardGap
 }
 
-/** Whether the app grid is the last item of bottom-anchored search results. */
+/** Whether an app grid without a card around it is the last item of bottom-anchored search results. */
 internal fun bottomAnchoredResultsEndWithAppGrid(
     state: SearchUiState,
     showTopMatchesSection: Boolean,
     topMatches: List<TopMatchItem>,
     rendersAppsSection: Boolean,
+    cardLayoutEnabled: Boolean,
 ): Boolean =
     if (showTopMatchesSection) {
         // Reversed top matches place their first match last.
-        topMatches.firstOrNull() is TopMatchItem.AppGrid
+        !cardLayoutEnabled && topMatches.firstOrNull() is TopMatchItem.AppGrid
     } else {
         // The error banner and other-result cards are the only items below the apps section.
         rendersAppsSection &&
@@ -94,12 +97,8 @@ internal fun bottomAnchoredResultsEndWithAppGrid(
  * bottom padding stacks on the card's inset below the grid; above it there is only the stack spacing
  * plus the empty space around the icon (about 9dp). A grid alone in the card is already even.
  */
-internal fun overlayAppGridBottomTrim(isTopMatch: Boolean, hasResultsAbove: Boolean): Dp =
-    when {
-        isTopMatch -> DesignTokens.SpacingMedium
-        hasResultsAbove -> DesignTokens.SpacingSmall
-        else -> 0.dp
-    }
+internal fun overlayAppGridBottomTrim(hasResultsAbove: Boolean): Dp =
+    if (hasResultsAbove) DesignTokens.SpacingSmall else 0.dp
 
 /**
  * Whether Home shows its Search History section (the RECENT_QUERIES layout item). Alias modes

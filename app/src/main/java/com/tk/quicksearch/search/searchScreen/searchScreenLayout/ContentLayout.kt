@@ -742,6 +742,7 @@ internal fun ContentLayout(
             showTopMatchesSection = showTopMatches,
             topMatches = displayedTopMatches,
             rendersAppsSection = rendersAppsSection,
+            cardLayoutEnabled = !LocalCompactLayoutEnabled.current,
         )
     val bottomAnchoredList = remember { BottomAnchoredList() }
     val contentModifier =
@@ -770,7 +771,7 @@ internal fun ContentLayout(
             isOverlayPresentation = isOverlayPresentation,
             endsWithOverlayAppGrid =
                 isOverlayPresentation && isReversed && hasQuery && !isExpanded && !LocalCompactLayoutEnabled.current &&
-                    bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection),
+                    bottomAnchoredResultsEndWithAppGrid(state, showTopMatches, displayedTopMatches, rendersAppsSection, cardLayoutEnabled = true),
             isScrollInProgress = isScrollInProgress,
             modifier = contentModifier,
             topMatches = {

@@ -83,6 +83,8 @@ import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.ui.theme.AppShapes
+import com.tk.quicksearch.shared.ui.theme.LocalHomeTextColorOverride
+import com.tk.quicksearch.shared.ui.theme.LocalImageBackgroundIsDark
 
 @Composable
 internal fun TopMatchesSection(
@@ -104,7 +106,8 @@ internal fun TopMatchesSection(
     val highlightedMatch = selectedMatchIndex?.let(matches::getOrNull) ?: matches.firstOrNull()
     val displayedMatches = if (reverseOrder) matches.asReversed() else matches
     // With cards on, consecutive result rows form one segmented group: tiles 2dp apart with large
-    // outer and small inner corners. The app grid and Screen Time card stay separate cards.
+    // outer and small inner corners. The app grid is one of those tiles; the Screen Time card stays
+    // a separate card.
     val segmented = cardLayoutEnabled
     val segmentPositions = remember(displayedMatches) { topMatchSegmentPositions(displayedMatches) }
 
@@ -143,17 +146,39 @@ internal fun TopMatchesSection(
                             !segmented -> 0.dp
                             index == 0 -> if (showHeader) DesignTokens.SpacingXSmall else 0.dp
                             segment != null && segment.first > 0 -> DesignTokens.SegmentedListGap
-                            // Ends the overlay's results card; paired with overlayAppGridBottomTrim.
-                            reverseOrder && item is TopMatchItem.AppGrid && item == displayedMatches.last() &&
-                                params.appsParams?.isOverlayPresentation == true -> DesignTokens.SpacingSmall
                             else -> DesignTokens.SpacingXSmall
                         }
                     if (topGap > 0.dp) Spacer(modifier = Modifier.height(topGap))
-                    if (item is TopMatchItem.AppGrid) {
+                    if (item is TopMatchItem.AppGrid && segmented) {
+                        // The predicted app is marked inside the grid, so the tile has no highlight.
+                        SearchResultCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            showWallpaperBackground = showWallpaperBackground,
+                            styleOverrides = segmentStyle(segment),
+                        ) {
+                            Box(
+                                modifier =
+                                    Modifier.padding(DesignTokens.SpacingSmall),
+                            ) {
+                                // The labels sit on the card, not on the wallpaper.
+                                CompositionLocalProvider(
+                                    LocalImageBackgroundIsDark provides null,
+                                    LocalHomeTextColorOverride provides null,
+                                ) {
+                                    TopMatchAppGrid(
+                                        apps = item.apps,
+                                        params = params.appsParams,
+                                        isPredicted = isTopPredicted,
+                                        showWallpaperBackground = false,
+                                    )
+                                }
+                            }
+                        }
+                    } else if (item is TopMatchItem.AppGrid) {
                         // Flat rows end in a divider; keep the icons as far off it as the regular app
                         // grid sits below the section above it (half the results stack spacing).
                         val gridTopPadding =
-                            if (!cardLayoutEnabled && item != displayedMatches.first()) {
+                            if (item != displayedMatches.first()) {
                                 (DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall) / 2
                             } else {
                                 0.dp
@@ -162,7 +187,7 @@ internal fun TopMatchesSection(
                         // the next match or, when not bottom-aligned, before the regular results, with
                         // the same gap below the icons as above them.
                         val gridDivider =
-                            if (!cardLayoutEnabled && (item != displayedMatches.last() || !reverseOrder)) {
+                            if (item != displayedMatches.last() || !reverseOrder) {
                                 Modifier.compactBottomDivider(showWallpaperBackground)
                                     .padding(bottom = (DesignTokens.SpacingMedium - DesignTokens.SpacingXSmall) / 2)
                             } else {
@@ -173,6 +198,7 @@ internal fun TopMatchesSection(
                                 apps = item.apps,
                                 params = params.appsParams,
                                 isPredicted = isTopPredicted,
+                                showWallpaperBackground = showWallpaperBackground,
                             )
                         }
                     } else if (item is TopMatchItem.Other) {
@@ -200,29 +226,18 @@ internal fun TopMatchesSection(
                                 )
                         }
                     } else {
-                        val rowShape =
-                            if (segmented && segment != null) {
-                                AppShapes.segment(segment.first, segment.second)
-                            } else {
-                                SearchResultCardDefaults.shape
-                            }
+                        val styleOverrides = if (segmented) segmentStyle(segment) else SearchResultCardStyleOverrides()
                         SearchResultCard(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
                                     .predictedSubmitHighlight(
                                         isPredicted = isTopPredicted,
-                                        shape = rowShape,
+                                        shape = styleOverrides.shape ?: SearchResultCardDefaults.shape,
                                         opaqueCardTopResultBorder = true,
                                     ),
                             showWallpaperBackground = showWallpaperBackground,
-                            styleOverrides =
-                                if (segmented) {
-                                    // Tiles are set apart by their gap, so they drop the wallpaper outline.
-                                    SearchResultCardStyleOverrides(shape = rowShape, border = NoSegmentBorder)
-                                } else {
-                                    SearchResultCardStyleOverrides()
-                                },
+                            styleOverrides = styleOverrides,
                         ) {
                             Column(
                                 modifier =
@@ -248,12 +263,20 @@ internal fun TopMatchesSection(
 
 private val NoSegmentBorder = BorderStroke(0.dp, Color.Transparent)
 
+/** Tile at [segment] (index, count). Tiles are set apart by their gap, so they drop the wallpaper outline. */
+@Composable
+private fun segmentStyle(segment: Pair<Int, Int>?): SearchResultCardStyleOverrides =
+    SearchResultCardStyleOverrides(
+        shape = segment?.let { AppShapes.segment(it.first, it.second) } ?: SearchResultCardDefaults.shape,
+        border = NoSegmentBorder,
+    )
+
 /**
  * Position of each match within its run of consecutive result rows as (index, count), or null for
- * the app grid and other cards, which aren't part of a segmented group.
+ * other cards, which aren't part of a segmented group.
  */
 private fun topMatchSegmentPositions(matches: List<TopMatchItem>): List<Pair<Int, Int>?> {
-    fun isRow(item: TopMatchItem) = item !is TopMatchItem.AppGrid && item !is TopMatchItem.Other
+    fun isRow(item: TopMatchItem) = item !is TopMatchItem.Other
     val positions = MutableList<Pair<Int, Int>?>(matches.size) { null }
     var start = 0
     while (start < matches.size) {
@@ -539,6 +562,7 @@ private fun TopMatchAppGrid(
     apps: List<AppInfo>,
     params: AppsSectionParams?,
     isPredicted: Boolean,
+    showWallpaperBackground: Boolean,
 ) {
     if (params == null || apps.isEmpty()) return
     AppGridView(
@@ -581,7 +605,7 @@ private fun TopMatchAppGrid(
         isOverlayPresentation = params.isOverlayPresentation,
         predictedTarget = if (isPredicted) params.predictedTarget else null,
         suppressTopResultIndicator = !isPredicted,
-        showWallpaperBackground = params.showWallpaperBackground,
+        showWallpaperBackground = showWallpaperBackground,
         notificationDotsEnabled = params.notificationDotsEnabled,
         notificationCountsEnabled = params.notificationCountsEnabled,
     )

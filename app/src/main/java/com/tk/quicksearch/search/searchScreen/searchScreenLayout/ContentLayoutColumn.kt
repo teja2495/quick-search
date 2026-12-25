@@ -24,8 +24,7 @@ private val ContentItemSpacing = DesignTokens.SpacingMedium
  * [isReversed]) and the deferred search history after the items. When Home widgets are pinned the
  * items go through [HomeWidgetStack], which interleaves the widgets.
  *
- * [endsWithOverlayAppGrid] evens out the space around an app grid that ends the overlay's results;
- * a grid shown as a top match sits closer to the row above it than the Apps section does.
+ * [endsWithOverlayAppGrid] evens out the space around an app grid that ends the overlay's results.
  */
 @Composable
 internal fun ContentLayoutColumn(
@@ -87,7 +86,7 @@ internal fun ContentLayoutColumn(
         SpacedNonEmptyColumn(
             spacing = ContentItemSpacing,
             bottomTrim = { shownCount ->
-                if (endsWithOverlayAppGrid) overlayAppGridBottomTrim(isTopMatch = showTopMatchesSection, hasResultsAbove = shownCount > 1) else 0.dp
+                if (endsWithOverlayAppGrid) overlayAppGridBottomTrim(hasResultsAbove = shownCount > 1) else 0.dp
             },
             modifier = modifier,
             content = items,
