@@ -454,7 +454,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         private const val MIN_APP_ICON_SIZE_PERCENT = 50
         private const val DEFAULT_APP_ICON_SIZE_PERCENT = 80
         const val DEFAULT_TOP_MATCHES_LIMIT = 3
-        val TOP_MATCHES_LIMIT_OPTIONS = listOf(1, 3, 5, 7, 10)
+        val TOP_MATCHES_LIMIT_OPTIONS = listOf(1, 3, 5, 7, 10, 15, 20)
         val DEFAULT_TOP_MATCHES_SECTION_ORDER: List<SearchSection>
             get() = SearchSectionRegistry.orderedSections
         const val TOP_MATCHES_SECTION_ORDER_SEPARATOR = ","

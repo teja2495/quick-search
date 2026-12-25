@@ -36,6 +36,7 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
+import kotlin.math.roundToInt
 
 /**
  * The App Suggestions tabs as one connected group of checkboxes: large outer corners, small inner
@@ -163,7 +164,7 @@ private fun TopMatchesLimitSlider(
             SettingsToggleSliderDetails(
                 value = currentIndex.toFloat(),
                 onValueChange = { value ->
-                    val index = value.toInt().coerceIn(0, limitOptions.size - 1)
+                    val index = value.roundToInt().coerceIn(0, limitOptions.size - 1)
                     if (index != lastIndex) {
                         hapticToggle(view)()
                         lastIndex = index
