@@ -12,9 +12,10 @@ internal data class ToolResultVisibility(
     val worldClock: Boolean = false,
     val dictionary: Boolean = false,
     val weather: Boolean = false,
+    val speedTest: Boolean = false,
 ) {
     val any: Boolean
-        get() = calculator || currencyConverter || worldClock || dictionary || weather
+        get() = calculator || currencyConverter || worldClock || dictionary || weather || speedTest
 }
 
 /**

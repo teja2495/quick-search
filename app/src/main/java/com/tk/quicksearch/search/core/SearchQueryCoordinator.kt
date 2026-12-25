@@ -84,6 +84,7 @@ internal class SearchQueryCoordinator(
     fun activateSearchSectionFilter(section: SearchSection) {
         setDetectedAliasMode(shortcutTarget = null, section = section, toolMode = null)
         val currentQuery = currentResultsStateProvider().query
+        toolCoordinator.clearSpeedTest()
         updateResultsState { state ->
             state.copy(
                 detectedShortcutTarget = null,
@@ -421,6 +422,7 @@ internal class SearchQueryCoordinator(
         ) {
             updateResultsState { it.copy(weatherState = WeatherState()) }
         }
+        toolCoordinator.clearStaleSpeedTest(trimmedQuery)
 
         if (trimmedQuery.isBlank()) {
             val aliasState = aliasStateProvider()

@@ -25,12 +25,7 @@ internal fun rememberPredictedSearchTargetState(
     enabledTargets: List<SearchTarget>,
     isImeVisible: Boolean,
     isPhysicalKeyboardConnected: Boolean,
-    isQuickSearchHelpQuery: Boolean,
-    showCurrencyConverterSearchCard: Boolean,
-    showDictionarySearchCard: Boolean,
-    showWeatherSearchCard: Boolean,
-    showWorldClockSearchCard: Boolean,
-    toolResults: ToolResultVisibility,
+    cardVisibility: SearchCardVisibility,
 ): PredictedSearchTargetState {
     val shouldShowPredictedHighlight = isImeVisible
     val isNonSubmittableSuggestionsTab = appsParams.isNonSubmittableSuggestionsTab()
@@ -120,15 +115,16 @@ internal fun rememberPredictedSearchTargetState(
             if (shouldShowTopResultIndicator &&
                     !isNonSubmittableSuggestionsTab &&
                     !isOtherSearchResultVisible &&
-                    !isQuickSearchHelpQuery &&
-                    !showCurrencyConverterSearchCard &&
-                    !showDictionarySearchCard &&
-                    !showWeatherSearchCard &&
-                    !showWorldClockSearchCard &&
+                    !cardVisibility.isQuickSearchHelpQuery &&
+                    !cardVisibility.showCurrencyConverterSearchCard &&
+                    !cardVisibility.showDictionarySearchCard &&
+                    !cardVisibility.showWeatherSearchCard &&
+                    !cardVisibility.showSpeedTestCard &&
+                    !cardVisibility.showWorldClockSearchCard &&
                     !hasSuffixAliasKeywordAtQueryEnd) {
                 predictedTarget
             } else null
-    val hideResultsForTopMatchSubmit = hidesRegularResults(state, toolResults)
+    val hideResultsForTopMatchSubmit = hidesRegularResults(state, cardVisibility.toolResults)
     return PredictedSearchTargetState(
         isNonSubmittableSuggestionsTab,
         firstSubmittableGridApp,

@@ -400,6 +400,7 @@ fun SearchRoute(
                     openSettings = onCustomizeSearchEnginesClick,
                 ),
             LocalSearchTargetAlternateOpen provides openSearchTargetAlternate,
+            com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions provides remember(viewModel) { com.tk.quicksearch.tools.speedTest.SpeedTestActions(viewModel::executeSpeedTest, viewModel::acceptSpeedTestConsent) },
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
             SearchScreenComposable(
@@ -587,6 +588,7 @@ fun SearchRoute(
                                         weatherQuery.requestedLocation?.isNotBlank() == true
                                 } == true ->
                             viewModel.executeWeatherLookup()
+                        uiState.isBooleanSettingEnabled(com.tk.quicksearch.tools.speedTest.SpeedTestSetting) && com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser.matches(trimmedQuery) -> viewModel.executeSpeedTest()
                         else -> viewModel.openSearchTarget(query, target)
                     }
                 } else {

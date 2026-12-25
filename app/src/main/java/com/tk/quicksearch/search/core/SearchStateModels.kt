@@ -26,6 +26,7 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 // SearchViewModel keeps its state in these four classes so each keystroke only copies
@@ -110,6 +111,7 @@ data class SearchResultsState(
         val worldClockState: WorldClockState = WorldClockState(),
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
+        val speedTestState: SpeedTestState = SpeedTestState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
         val webSuggestions: List<String> = emptyList(),

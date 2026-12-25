@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.appSettings
 import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
+import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 
 /** A persisted on/off setting whose search and Settings rows share the same value. */
 data class BooleanSetting(
@@ -169,7 +170,7 @@ enum class BooleanSettings(val setting: BooleanSetting) {
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>
-    get() = BooleanSettings.entries.map { it.setting } + SearchToolType.entries.map { it.setting }
+    get() = BooleanSettings.entries.map { it.setting } + SearchToolType.entries.map { it.setting } + SpeedTestSetting
 
 /** Reuses the startup preference batch. Unset keys are resolved by the definition's default. */
 internal fun readBooleanSettings(preferences: Map<String, *>): Map<String, Boolean> =

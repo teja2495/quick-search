@@ -31,6 +31,7 @@ import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
 import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.other.OtherSearchResults
+import com.tk.quicksearch.tools.speedTest.SpeedTestResult
 
 @Composable
 internal fun NonSectionLayoutItem(
@@ -223,6 +224,15 @@ internal fun NonSectionLayoutItem(
                         onSearchOnGoogle = { query ->
                             onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
                         },
+                    )
+                }
+            }
+
+            ItemPriorityConfig.ItemType.SPEED_TEST_RESULT -> {
+                if (toolResults.speedTest) {
+                    SpeedTestResult(
+                        speedTestState = state.speedTestState,
+                        showWallpaperBackground = effectiveShowWallpaperBackground,
                     )
                 }
             }

@@ -31,6 +31,7 @@ import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isLowRamDevice
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
+import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
@@ -161,6 +162,7 @@ class SearchViewModel(
         WORD_CLOCK,
         DICTIONARY,
         WEATHER,
+        SPEED_TEST,
     }
     private val startupDispatcher = Dispatchers.IO.limitedParallelism(1)
     private val runtimeState =
@@ -274,7 +276,7 @@ class SearchViewModel(
 
     private val handlers: SearchHandlerContainer by lazy { SearchHandlerContainer(application = application, appContext = appContext, userPreferences = userPreferences, scope = viewModelScope, repository = repository, contactRepository = contactRepository, fileRepository = fileRepository, calendarRepository = calendarRepository, notesRepository = notesRepository, appShortcutRepository = appShortcutRepository, settingsShortcutRepository = settingsShortcutRepository, appSettingsRepository = appSettingsRepository, permissionManager = permissionManager, searchOperations = searchOperations, startupDispatcher = startupDispatcher, updateUiState = this::updateUiState, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, refreshSecondarySearches = this::refreshSecondarySearches, refreshAppShortcutsState = this::refreshAppShortcutsState, refreshAppSuggestions = this::refreshAppSuggestions, refreshDerivedState = this::refreshDerivedState, showToast = this::showToast, currentStateProvider = ::currentSearchState, isLowRamDevice = isLowRamDevice(appContext), onQuickAnswerHandlerCreated = { aiFlow -> specialFlowsDelegate.setupQuickAnswerStateListener(aiFlow) }, getDirectDialEnabled = { directDialEnabled }, getHasSeenDirectDialChoice = { hasSeenDirectDialChoice }, clearQuery = this::onNavigationTriggered, externalNavigation = { _externalNavigationEvent.tryEmit(Unit) }, onRequestQuickAnswer = { query, addToSearchHistory -> shouldRecordPendingQuickAnswerQueryInHistory = addToSearchHistory; handlers.quickAnswerHandler.requestQuickAnswer(query) }, showFormattedToast = { resId, formatArg -> showToast(runCatching { if (formatArg != null) getApplication<Application>().getString(resId, formatArg) else getApplication<Application>().getString(resId) }.getOrElse { getApplication<Application>().getString(resId) }) }) }
     private val startupCoordinator by lazy { SearchStartupCoordinator(scope = viewModelScope, hasStartedStartupPhases = hasStartedStartupPhases, updateStartupPhase = { phase -> updateConfigState { it.copy(startupPhase = phase) } }, shouldReserveKeyboardStartupWindow = { openKeyboardOnLaunch }, loadCacheAndMinimalPrefsBlock = this::loadCacheAndMinimalPrefs, loadRemainingStartupPreferencesBlock = this::loadRemainingStartupPreferences, launchDeferredInitializationBlock = this::launchDeferredInitialization, onStartBackgroundPrefetchBlock = { startupLifecycleDelegate.startStartupBackgroundPrefetch() }, onKeyboardWindowEndBlock = { startupLifecycleDelegate.publishPendingSnapshotSuggestions() }) }
-    private val toolCoordinator by lazy { SearchToolCoordinator(appContext = appContext, scope = viewModelScope, workerDispatcher = Dispatchers.Default, userPreferences = userPreferences, currencyConverterHandler = handlers.currencyConverterHandler, worldClockHandler = handlers.worldClockHandler, dictionaryHandler = handlers.dictionaryHandler, weatherHandler = handlers.weatherHandler, toolAliasStateProvider = { ToolAliasState(lockedToolMode = lockedToolMode, lockedCurrencyConverterAlias = lockedCurrencyConverterAlias, lockedWorldClockAlias = lockedWorldClockAlias, lockedDictionaryAlias = lockedDictionaryAlias, lockedWeatherAlias = lockedWeatherAlias, lockedCustomToolId = lockedCustomToolId) }, hasApiKeyProvider = { _featureState.value.hasApiKey }, currentResultsProvider = { _resultsState.value }, currentQueryProvider = { _resultsState.value.query }, clearInformationCardsExcept = this::clearInformationCardsExcept, updateResultsState = this::updateResultsState, showToast = this::showToast, setQuery = this::onQueryChange) }
+    private val toolCoordinator by lazy { SearchToolCoordinator(appContext = appContext, scope = viewModelScope, workerDispatcher = Dispatchers.Default, userPreferences = userPreferences, currencyConverterHandler = handlers.currencyConverterHandler, worldClockHandler = handlers.worldClockHandler, dictionaryHandler = handlers.dictionaryHandler, weatherHandler = handlers.weatherHandler, speedTestClient = { handlers.speedTestClient }, toolAliasStateProvider = { ToolAliasState(lockedToolMode = lockedToolMode, lockedCurrencyConverterAlias = lockedCurrencyConverterAlias, lockedWorldClockAlias = lockedWorldClockAlias, lockedDictionaryAlias = lockedDictionaryAlias, lockedWeatherAlias = lockedWeatherAlias, lockedCustomToolId = lockedCustomToolId) }, hasApiKeyProvider = { _featureState.value.hasApiKey }, currentResultsProvider = { _resultsState.value }, currentQueryProvider = { _resultsState.value.query }, clearInformationCardsExcept = this::clearInformationCardsExcept, updateResultsState = this::updateResultsState, showToast = this::showToast, setQuery = this::onQueryChange) }
     private val queryCoordinator by lazy { SearchQueryCoordinator(scope = viewModelScope, workerDispatcher = Dispatchers.Default, handlers = handlers, toolCoordinator = toolCoordinator, userPreferences = userPreferences, appSearchDebounceMs = APP_SEARCH_DEBOUNCE_MS, aliasStateProvider = { SearchQueryAliasState(lockedShortcutTarget = lockedShortcutTarget, lockedAliasSearchSection = lockedAliasSearchSection, lockedToolMode = lockedToolMode, lockedCurrencyConverterAlias = lockedCurrencyConverterAlias, lockedWorldClockAlias = lockedWorldClockAlias, lockedDictionaryAlias = lockedDictionaryAlias, lockedWeatherAlias = lockedWeatherAlias, lockedCustomToolId = lockedCustomToolId, lockedTaskerIntentId = lockedTaskerIntentId) }, updateAliasState = { state -> lockedShortcutTarget = state.lockedShortcutTarget; lockedAliasSearchSection = state.lockedAliasSearchSection; lockedToolMode = state.lockedToolMode; lockedCurrencyConverterAlias = state.lockedCurrencyConverterAlias; lockedWorldClockAlias = state.lockedWorldClockAlias; lockedDictionaryAlias = state.lockedDictionaryAlias; lockedWeatherAlias = state.lockedWeatherAlias; lockedCustomToolId = state.lockedCustomToolId; lockedTaskerIntentId = state.lockedTaskerIntentId }, currentResultsStateProvider = { _resultsState.value }, updateUiState = this::updateUiState, updateResultsState = this::updateResultsState, clearInformationCardsExcept = this::clearInformationCardsExcept, getSearchableAppsSnapshot = this::getSearchableAppsSnapshot, getGridItemCount = this::getGridItemCount, loadAppShortcuts = this::loadAppShortcuts, refreshRecentItems = this::refreshRecentItems, refreshAliasRecentItems = this::refreshAliasRecentItems, setAliasFileTypeFilter = { historyDelegate.setAliasFileTypeFilter(it) }) }
     internal val visibilityStateResolver by lazy { SearchVisibilityStateResolver() }
     internal val appSuggestionSelector by lazy { AppSuggestionSelector() }
@@ -452,6 +454,8 @@ class SearchViewModel(
         startupLifecycleDelegate.markStartupCoreSurfaceReady()
     }
     fun handleOnStop() {
+        // Nobody is watching a running speed test any more, and it uses a lot of data.
+        if (_resultsState.value.speedTestState.status == SpeedTestStatus.Running) toolCoordinator.clearSpeedTest()
         startupLifecycleDelegate.handleOnStop()
     }
     fun handleInAppBrowserClosed() = startupLifecycleDelegate.handleInAppBrowserClosed()
@@ -661,6 +665,8 @@ class SearchViewModel(
         }
         toolCoordinator.executeWeatherLookup()
     }
+    fun executeSpeedTest() = toolCoordinator.executeSpeedTest()
+    fun acceptSpeedTestConsent() = toolCoordinator.acceptSpeedTestConsent()
     fun executeCustomToolSearch() {
         taskerIntentDelegate.executeCustomToolSearch(lockedCustomToolId)
     }

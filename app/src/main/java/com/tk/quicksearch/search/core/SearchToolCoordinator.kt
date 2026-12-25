@@ -17,6 +17,12 @@ import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.inlineSearch.detectInlineSearchTool
+import com.tk.quicksearch.tools.speedTest.Ndt7SpeedTestClient
+import com.tk.quicksearch.tools.speedTest.SpeedTestException
+import com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser
+import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
+import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -45,6 +51,7 @@ internal class SearchToolCoordinator(
     private val worldClockHandler: WorldClockHandler,
     private val dictionaryHandler: DictionaryHandler,
     private val weatherHandler: WeatherHandler,
+    private val speedTestClient: () -> Ndt7SpeedTestClient,
     private val toolAliasStateProvider: () -> ToolAliasState,
     private val hasApiKeyProvider: () -> Boolean,
     private val currentResultsProvider: () -> SearchResultsState,
@@ -63,6 +70,10 @@ internal class SearchToolCoordinator(
     private var dictionaryQueryVersion: Long = 0L
     private var weatherJob: Job? = null
     private var weatherQueryVersion: Long = 0L
+    private var speedTestJob: Job? = null
+
+    @Volatile
+    private var speedTestVersion: Long = 0L
 
     fun cancelInactive(activeCard: SearchViewModel.ActiveInformationCard) {
         if (activeCard != SearchViewModel.ActiveInformationCard.CURRENCY_CONVERTER) {
@@ -76,6 +87,10 @@ internal class SearchToolCoordinator(
         }
         if (activeCard != SearchViewModel.ActiveInformationCard.WEATHER) {
             weatherJob?.cancel()
+        }
+        if (activeCard != SearchViewModel.ActiveInformationCard.SPEED_TEST) {
+            speedTestVersion++
+            speedTestJob?.cancel()
         }
     }
 
@@ -549,6 +564,55 @@ internal class SearchToolCoordinator(
                     },
                 )
             }
+    }
+
+    /** Starts a speed test, or first asks to agree to what M-Lab publishes about it. */
+    fun executeSpeedTest() {
+        val trimmedQuery = currentQueryProvider().trim()
+        if (!userPreferences.isBooleanSettingEnabled(SpeedTestSetting)) return
+        if (!SpeedTestIntentParser.matches(trimmedQuery)) return
+
+        clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.SPEED_TEST)
+        speedTestJob?.cancel()
+        val version = ++speedTestVersion
+        val hasConsent = userPreferences.hasSpeedTestConsent()
+        val running = SpeedTestState(status = SpeedTestStatus.Running, activeQuery = trimmedQuery)
+        updateResultsState { state ->
+            state.copy(speedTestState = if (hasConsent) running else running.copy(status = SpeedTestStatus.NeedsConsent))
+        }
+        if (!hasConsent) return
+
+        // A cancelled test can still report once more; its version no longer matches by then.
+        fun update(speedTestState: SpeedTestState) =
+            updateResultsState { if (version == speedTestVersion) it.copy(speedTestState = speedTestState) else it }
+        speedTestJob =
+            scope.launch(workerDispatcher) {
+                try {
+                    val result =
+                        speedTestClient().run { progress ->
+                            update(running.copy(phase = progress.phase, progress = progress.fraction, measurement = progress.measurement))
+                        }
+                    update(running.copy(status = SpeedTestStatus.Success, measurement = result))
+                } catch (e: SpeedTestException) {
+                    update(running.copy(status = SpeedTestStatus.Error, error = e.error))
+                }
+            }
+    }
+
+    fun acceptSpeedTestConsent() {
+        userPreferences.setSpeedTestConsent()
+        executeSpeedTest()
+    }
+
+    fun clearStaleSpeedTest(trimmedQuery: String) {
+        if (currentResultsProvider().speedTestState.activeQuery != trimmedQuery) clearSpeedTest()
+    }
+
+    fun clearSpeedTest() {
+        if (currentResultsProvider().speedTestState.status == SpeedTestStatus.Idle) return
+        speedTestVersion++
+        speedTestJob?.cancel()
+        updateResultsState { it.copy(speedTestState = SpeedTestState()) }
     }
 }
 

@@ -82,6 +82,7 @@ class SearchLayoutSpecTest {
             ToolResultVisibility(worldClock = true),
             ToolResultVisibility(dictionary = true),
             ToolResultVisibility(weather = true),
+            ToolResultVisibility(speedTest = true),
         ).forEach { assertTrue("$it", it.any) }
     }
 

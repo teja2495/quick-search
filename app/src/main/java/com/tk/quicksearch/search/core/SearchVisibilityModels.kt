@@ -27,6 +27,7 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
 sealed class ScreenVisibilityState {
@@ -380,6 +381,7 @@ data class SearchUiState(
         val worldClockState: WorldClockState = WorldClockState(),
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
+        val speedTestState: SpeedTestState = SpeedTestState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val webSuggestions: List<String> = emptyList(),
         val webSuggestionsLoading: Boolean = false,
@@ -519,6 +521,7 @@ fun SearchUiState(
                 worldClockState = results.worldClockState,
                 dictionaryState = results.dictionaryState,
                 weatherState = results.weatherState,
+                speedTestState = results.speedTestState,
                 screenTimeState = results.screenTimeState,
                 QuickAnswerState = results.QuickAnswerState,
                 webSuggestions = results.webSuggestions,

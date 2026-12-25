@@ -61,6 +61,7 @@ internal object SearchStateExtractor {
             worldClockState = s.worldClockState,
             dictionaryState = s.dictionaryState,
             weatherState = s.weatherState,
+            speedTestState = s.speedTestState,
             screenTimeState = s.screenTimeState,
             QuickAnswerState = s.QuickAnswerState,
             webSuggestions = s.webSuggestions,

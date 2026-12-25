@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import java.util.concurrent.atomic.AtomicBoolean
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import kotlinx.coroutines.CoroutineScope
@@ -73,6 +74,12 @@ internal class SearchViewModelSpecialFlowsDelegate(
                         state.weatherState
                     } else {
                         WeatherState()
+                    },
+                speedTestState =
+                    if (activeCard == SearchViewModel.ActiveInformationCard.SPEED_TEST) {
+                        state.speedTestState
+                    } else {
+                        SpeedTestState()
                     },
             )
         }

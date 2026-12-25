@@ -20,6 +20,8 @@ internal fun toolCardConfig(
     showWeatherSearchCard: Boolean,
     weatherLocation: String?,
     onWeatherSearchClick: () -> Unit,
+    showSpeedTestCard: Boolean,
+    onSpeedTestClick: () -> Unit,
     showCustomToolSearchCard: Boolean,
     customToolName: String?,
     onCustomToolSearchClick: () -> Unit,
@@ -63,6 +65,12 @@ internal fun toolCardConfig(
                                         } ?: stringResource(R.string.get_weather),
                                     icon = MaterialSymbols.Cloud,
                                     onClick = onWeatherSearchClick,
+                            )
+                    showSpeedTestCard ->
+                            ToolCardConfig(
+                                    label = stringResource(R.string.check_internet_speed),
+                                    icon = MaterialSymbols.Speed,
+                                    onClick = onSpeedTestClick,
                             )
                     showCustomToolSearchCard ->
                             ToolCardConfig(

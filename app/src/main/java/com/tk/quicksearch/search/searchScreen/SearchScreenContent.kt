@@ -289,6 +289,7 @@ internal fun SearchScreenContent(
         }
     }
     val showTaskerIntentCard = activeTaskerIntent != null
+    val speedTestActions = com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions.current
     val isToolAliasMode =
             isCurrencyConverterAliasMode ||
                     isWorldClockAliasMode ||
@@ -383,12 +384,7 @@ internal fun SearchScreenContent(
         enabledTargets = enabledTargets,
         isImeVisible = isImeVisible,
         isPhysicalKeyboardConnected = isPhysicalKeyboardConnected,
-        isQuickSearchHelpQuery = cardVisibility.isQuickSearchHelpQuery,
-        showCurrencyConverterSearchCard = showCurrencyConverterSearchCard,
-        showDictionarySearchCard = showDictionarySearchCard,
-        showWeatherSearchCard = showWeatherSearchCard,
-        showWorldClockSearchCard = showWorldClockSearchCard,
-        toolResults = toolResults,
+        cardVisibility = cardVisibility,
     )
     val isNonSubmittableSuggestionsTab = predictedState.isNonSubmittableSuggestionsTab
     val firstSubmittableGridApp = predictedState.firstSubmittableGridApp
@@ -429,6 +425,8 @@ internal fun SearchScreenContent(
         showWeatherSearchCard = showWeatherSearchCard,
         weatherLocation = cardVisibility.weatherLocation,
         onWeatherSearchClick = onWeatherSearchClick,
+        showSpeedTestCard = cardVisibility.showSpeedTestCard,
+        onSpeedTestClick = speedTestActions.start,
         showCustomToolSearchCard = showCustomToolSearchCard,
         customToolName = activeCustomTool?.name,
         onCustomToolSearchClick = onCustomToolSearchClick,
@@ -589,6 +587,8 @@ internal fun SearchScreenContent(
                         onDictionarySearchClick = onDictionarySearchClick,
                         showWeatherSearchCard = showWeatherSearchCard,
                         onWeatherSearchClick = onWeatherSearchClick,
+                        showSpeedTestCard = cardVisibility.showSpeedTestCard,
+                        onSpeedTestClick = speedTestActions.start,
                         showCustomToolSearchCard = showCustomToolSearchCard,
                         onCustomToolSearchClick = onCustomToolSearchClick,
                         showTaskerIntentCard = showTaskerIntentCard,

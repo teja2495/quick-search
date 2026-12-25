@@ -216,6 +216,9 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
         unit: com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit,
     ) = weatherPreferences.setWindSpeedUnit(unit)
 
+    fun hasSpeedTestConsent(): Boolean = speedTestPreferences.hasConsent()
+    fun setSpeedTestConsent() = speedTestPreferences.setConsent()
+
     // ============================================================================
     // Recent Queries Preferences
     // ============================================================================

@@ -1231,6 +1231,21 @@
     <string name="weather_current_location_error">Couldn\'t find your location. Check that location is turned on.</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
     <string name="get_weather">Get weather</string>
+    <string name="check_internet_speed">Check Internet Speed</string>
+    <string name="speed_test_toggle_title">Internet Speed Test</string>
+    <string name="speed_test_toggle_desc">Measure download and upload speed</string>
+    <string name="speed_test_consent">The test is run by Measurement Lab (M-Lab), which publishes your IP address and results as open data. It can use several hundred MB of data.</string>
+    <string name="speed_test_privacy_policy">Privacy policy</string>
+    <string name="speed_test_start">Agree and start</string>
+    <string name="speed_test_again">Test again</string>
+    <string name="speed_test_download">Download</string>
+    <string name="speed_test_upload">Upload</string>
+    <string name="speed_test_latency">Latency: %1$s ms</string>
+    <string name="speed_test_server">Server: %1$s</string>
+    <string name="speed_test_error_connection">Couldn’t finish the speed test. Check your connection and try again.</string>
+    <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
+    <string name="speed_test_unit" translatable="false">Mbps</string>
+    <string name="speed_test_attribution" translatable="false">Measurement Lab</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
     <string name="weather_temperature_unit_celsius">Celsius (°C)</string>
     <string name="weather_temperature_unit_fahrenheit">Fahrenheit (°F)</string>

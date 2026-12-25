@@ -12,6 +12,9 @@ import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
 import com.tk.quicksearch.tools.aiTools.ConfirmedWeatherQuery
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.aiTools.WorldClockIntentParser
+import com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser
+import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
+import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
 
 internal data class SearchCardVisibility(
     val toolResults: ToolResultVisibility,
@@ -19,6 +22,7 @@ internal data class SearchCardVisibility(
     val showDictionarySearchCard: Boolean,
     val showWorldClockSearchCard: Boolean,
     val showWeatherSearchCard: Boolean,
+    val showSpeedTestCard: Boolean,
     /** The place the "Get weather" button names: the one in the query, else the home location. */
     val weatherLocation: String?,
     val showCustomToolSearchCard: Boolean,
@@ -35,6 +39,7 @@ internal fun searchCardVisibility(
     val isWorldClockAliasMode = state.isWorldClockAliasMode
     val isDictionaryAliasMode = state.isDictionaryAliasMode
     val isWeatherAliasMode = state.isWeatherAliasMode
+    val speedTestEnabled = state.isBooleanSettingEnabled(SpeedTestSetting)
     val toolResults =
             ToolResultVisibility(
                 calculator = state.calculatorState.isVisible,
@@ -50,6 +55,7 @@ internal fun searchCardVisibility(
                 weather =
                     (state.weatherEnabled || isWeatherAliasMode) &&
                         state.weatherState.status != WeatherStatus.Idle,
+                speedTest = speedTestEnabled && state.speedTestState.status != SpeedTestStatus.Idle,
             )
     val trimmedQuery = state.query.trim()
     val showCurrencyConverterSearchCard =
@@ -118,8 +124,7 @@ internal fun searchCardVisibility(
                     !state.QuickAnswerState.answer.isNullOrBlank() &&
                     !state.QuickAnswerState.isWikipedia &&
                     state.detectedCustomToolId == null
-    // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.
-    val isQuickSearchHelpQuery =
+    val hasNoActiveAlias =
             state.detectedShortcutTarget == null &&
                     state.detectedAliasSearchSection == null &&
                     !state.calculatorState.isToolMode &&
@@ -128,7 +133,15 @@ internal fun searchCardVisibility(
                     !isDictionaryAliasMode &&
                     !isWeatherAliasMode &&
                     state.detectedCustomToolId == null &&
-                    state.detectedTaskerIntentId == null &&
+                    state.detectedTaskerIntentId == null
+    val showSpeedTestCard =
+            speedTestEnabled &&
+                    hasNoActiveAlias &&
+                    !toolResults.any &&
+                    SpeedTestIntentParser.matches(trimmedQuery)
+    // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.
+    val isQuickSearchHelpQuery =
+            hasNoActiveAlias &&
                     QuickSearchHelp.questionOrNull(trimmedQuery) != null
     val showQuickSearchHelpCard =
             isQuickSearchHelpQuery && state.QuickAnswerState.status == QuickAnswerStatus.Idle
@@ -139,6 +152,7 @@ internal fun searchCardVisibility(
         showDictionarySearchCard = showDictionarySearchCard,
         showWorldClockSearchCard = showWorldClockSearchCard,
         showWeatherSearchCard = showWeatherSearchCard,
+        showSpeedTestCard = showSpeedTestCard,
         weatherLocation =
             confirmedWeatherQuery?.requestedLocation?.trim()?.takeIf { it.isNotEmpty() }
                 ?: state.weatherLocation.trim().takeIf { it.isNotEmpty() },
