@@ -401,7 +401,8 @@ class SearchWidget(
             borderColor = borderColor,
             textIconColor = textIconColor,
             outerLayerColor =
-                if (config.outerLayerColor == OuterLayerColor.ACCENT) accent(isDarkBackground) else null,
+                config.customOuterLayerColor?.let(::Color)
+                    ?: if (config.outerLayerColor == OuterLayerColor.ACCENT) accent(isDarkBackground) else null,
             backgroundColorProvider =
                 if (deviceThemeBackgroundColorRes != null) {
                     ColorProvider(deviceThemeBackgroundColorRes)

@@ -595,6 +595,7 @@ private fun calculatePreviewColors(state: WidgetPreferences): PreviewColors {
         border = border,
         textIcon = textIcon,
         outerLayer =
-            if (state.outerLayerColor == OuterLayerColor.ACCENT) accent.color(context, isDarkBackground) else background,
+            state.customOuterLayerColor?.let(::Color)
+                ?: if (state.outerLayerColor == OuterLayerColor.ACCENT) accent.color(context, isDarkBackground) else background,
     )
 }

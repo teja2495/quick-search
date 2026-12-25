@@ -41,7 +41,6 @@ import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetSlidersSec
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetTextSizeSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetTextIconColorSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetOuterLayerColorSection
-import com.tk.quicksearch.widgets.utils.LocalWidgetAccent
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetThemeSection
 import com.tk.quicksearch.widgets.widgetConfigScreen.components.WidgetToggleSection
 
@@ -225,10 +224,8 @@ fun WidgetConfigScreen(
                     }
                 }
                 if (widgetVariant == WidgetVariant.STANDARD) {
-                    // The search bar's own options as one group of tiles. The outer layer color is
-                    // only offered while the app's accent can be read.
-                    val showOuterLayerColor = LocalWidgetAccent.current != null
-                    val tileCount = if (showOuterLayerColor) STANDARD_SEARCH_BAR_TILES + 1 else STANDARD_SEARCH_BAR_TILES
+                    // The search bar's own options as one group of tiles.
+                    val tileCount = STANDARD_SEARCH_BAR_TILES
                     var tileIndex = 0
                     SegmentedGroup {
                         WidgetSearchIconSection(
@@ -255,14 +252,12 @@ fun WidgetConfigScreen(
                             count = tileCount,
                             onStateChange = onConstrainedStateChange,
                         )
-                        if (showOuterLayerColor) {
-                            WidgetOuterLayerColorSection(
-                                state = constrainedState,
-                                index = tileIndex++,
-                                count = tileCount,
-                                onStateChange = onConstrainedStateChange,
-                            )
-                        }
+                        WidgetOuterLayerColorSection(
+                            state = constrainedState,
+                            index = tileIndex++,
+                            count = tileCount,
+                            onStateChange = onConstrainedStateChange,
+                        )
                         WidgetIconSizeSection(
                             state = constrainedState,
                             index = tileIndex,
@@ -282,4 +277,4 @@ fun WidgetConfigScreen(
     }
 }
 
-private const val STANDARD_SEARCH_BAR_TILES = 5
+private const val STANDARD_SEARCH_BAR_TILES = 6

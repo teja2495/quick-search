@@ -168,6 +168,7 @@ private object WidgetKeys {
         stringPreferencesKey("quick_search_widget_text_icon_color_override")
     val CUSTOM_TEXT_ICON_COLOR = intPreferencesKey("quick_search_widget_custom_text_icon_color")
     val OUTER_LAYER_COLOR = stringPreferencesKey("quick_search_widget_outer_layer_color")
+    val CUSTOM_OUTER_LAYER_COLOR = intPreferencesKey("quick_search_widget_custom_outer_layer_color")
     val INTERNAL_HORIZONTAL_PADDING =
         floatPreferencesKey("quick_search_widget_internal_horizontal_padding")
     val INTERNAL_VERTICAL_PADDING =
@@ -216,6 +217,8 @@ data class WidgetPreferences(
     val customTextIconColor: Int? = null,
     /** The search bar's outer layer color. */
     val outerLayerColor: OuterLayerColor = OuterLayerColor.THEME,
+    /** Custom outer layer color; overrides [outerLayerColor]. */
+    val customOuterLayerColor: Int? = null,
     /** The search bar's outer layer opacity, separate from [backgroundAlpha]. */
     val outerLayerAlpha: Float = WidgetDefaults.OUTER_LAYER_ALPHA,
     val internalHorizontalPaddingDp: Float = WidgetDefaults.INTERNAL_HORIZONTAL_PADDING_DP,
@@ -379,6 +382,7 @@ fun Preferences.toWidgetPreferences(context: Context): WidgetPreferences {
         outerLayerColor =
             this[WidgetKeys.OUTER_LAYER_COLOR]?.let { value -> OuterLayerColor.entries.find { it.value == value } }
                 ?: OuterLayerColor.THEME,
+        customOuterLayerColor = this[WidgetKeys.CUSTOM_OUTER_LAYER_COLOR],
         outerLayerAlpha = storedOuterLayerAlpha(),
         internalHorizontalPaddingDp =
             this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING]
@@ -433,6 +437,8 @@ fun MutablePreferences.applyWidgetPreferences(
     validated.customTextIconColor?.let { this[WidgetKeys.CUSTOM_TEXT_ICON_COLOR] = it }
         ?: remove(WidgetKeys.CUSTOM_TEXT_ICON_COLOR)
     this[WidgetKeys.OUTER_LAYER_COLOR] = validated.outerLayerColor.value
+    validated.customOuterLayerColor?.let { this[WidgetKeys.CUSTOM_OUTER_LAYER_COLOR] = it }
+        ?: remove(WidgetKeys.CUSTOM_OUTER_LAYER_COLOR)
     this[WidgetKeys.OUTER_LAYER_ALPHA] = validated.outerLayerAlpha
     this[WidgetKeys.INTERNAL_HORIZONTAL_PADDING] = validated.internalHorizontalPaddingDp
     this[WidgetKeys.INTERNAL_VERTICAL_PADDING] = validated.internalVerticalPaddingDp
@@ -619,6 +625,7 @@ internal fun WidgetPreferences.withSearchBarDefaults(
                     }
                 },
             backgroundAlpha = WidgetDefaults.SEARCH_BAR_BACKGROUND_ALPHA,
+            customOuterLayerColor = null,
             outerLayerAlpha = WidgetDefaults.SEARCH_BAR_OUTER_LAYER_ALPHA,
             borderAlpha = WidgetDefaults.SEARCH_BAR_BORDER_ALPHA,
             borderWidthDp = WidgetDefaults.SEARCH_BAR_BORDER_WIDTH_DP,
