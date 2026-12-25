@@ -9,34 +9,46 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.currentState
+import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.Row
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.color.ColorProvider as DayNightColorProvider
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetActionActivity
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetDimens
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetIcons
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetRowColors
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetRowContent
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetTap
+import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetTapType
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetColors
 import com.tk.quicksearch.widgets.noteWidget.NoteWidgetDimens
 import com.tk.quicksearch.widgets.utils.WidgetBitmapUtils
@@ -117,22 +129,7 @@ class RemindersWidget : GlanceAppWidget() {
             }
 
         Column(modifier = GlanceModifier.fillMaxSize().then(backgroundModifier)) {
-            Text(
-                text = context.getString(R.string.section_reminders),
-                style =
-                    TextStyle(
-                        color = DayNightColorProvider(day = dayColors.title, night = nightColors.title),
-                        fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * style.textScale,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                maxLines = 1,
-                modifier =
-                    GlanceModifier.padding(
-                        start = NoteWidgetDimens.CONTENT_PADDING,
-                        top = NoteWidgetDimens.CONTENT_PADDING,
-                        end = NoteWidgetDimens.CONTENT_PADDING,
-                    ),
-            )
+            Header(context, dayColors, nightColors, style.backgroundAlpha, style.textScale)
             if (snapshot.rows.isEmpty()) {
                 Text(
                     text = context.getString(R.string.widget_reminders_empty),
@@ -143,13 +140,68 @@ class RemindersWidget : GlanceAppWidget() {
                         ),
                     modifier =
                         GlanceModifier.padding(
-                            start = NoteWidgetDimens.CONTENT_PADDING,
-                            top = NoteWidgetDimens.TITLE_BODY_SPACING,
+                            start = RemindersWidgetDefaults.HEADER_START_PADDING,
                             end = NoteWidgetDimens.CONTENT_PADDING,
                         ),
                 )
             } else {
                 ReminderList(context, snapshot, dayColors, nightColors, style.backgroundAlpha, style.textScale)
+            }
+        }
+    }
+
+    /** The title, with a button that opens the New Reminder dialog in the app. */
+    @Composable
+    private fun Header(
+        context: Context,
+        dayColors: NoteWidgetColors,
+        nightColors: NoteWidgetColors,
+        backgroundAlpha: Float,
+        textScale: Float,
+    ) {
+        val color = DayNightColorProvider(day = dayColors.title, night = nightColors.title)
+        val newReminder =
+            AtAGlanceWidgetActionActivity.createIntent(
+                context,
+                sourceKey = "reminders-widget-header",
+                tap = AtAGlanceWidgetTap(AtAGlanceWidgetTapType.NEW_REMINDER),
+            )
+        Row(
+            modifier =
+                GlanceModifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = RemindersWidgetDefaults.HEADER_START_PADDING,
+                        top = RemindersWidgetDefaults.HEADER_TOP_PADDING,
+                        // Lines the add icon up with the rows' check icons.
+                        end = AtAGlanceWidgetDimens.rowListHorizontalPadding(backgroundAlpha),
+                    ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = context.getString(R.string.section_reminders),
+                style =
+                    TextStyle(
+                        color = color,
+                        fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * textScale,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                maxLines = 1,
+                modifier = GlanceModifier.defaultWeight(),
+            )
+            Box(
+                modifier =
+                    GlanceModifier
+                        .size(AtAGlanceWidgetDimens.DISMISS_BUTTON_SIZE)
+                        .clickable(actionStartActivity(newReminder)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    provider = ImageProvider(AtAGlanceWidgetIcons.vector(context, MaterialSymbols.Add)),
+                    contentDescription = context.getString(R.string.reminder_new_title),
+                    modifier = GlanceModifier.size(AtAGlanceWidgetDimens.BUTTON_ICON_SIZE),
+                    colorFilter = ColorFilter.tint(color),
+                )
             }
         }
     }

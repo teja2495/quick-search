@@ -426,7 +426,7 @@ internal class AtAGlanceWidgetRowLoader(
     }
 
     /**
-     * An upcoming reminder's time (home also says how soon it is due), then "Now" for a minute, then
+     * An upcoming reminder's time (home also says how soon it is due), with its day when that is not today, then "Now" for a minute, then
      * "Overdue" with its time, or its date once a day late.
      */
     internal fun reminderSubtitle(reminder: ReminderInfo): String {
@@ -436,12 +436,14 @@ internal class AtAGlanceWidgetRowLoader(
         if (isNow) changesAt(reminder.dueMillis + REMINDER_NOW_WINDOW_MILLIS)
         if (isOverdue && reminder.hasTime) changesAt(reminder.dueMillis + DAY_MILLIS)
         val time = formatTime(reminder.dueMillis)
-        val isTomorrow = reminder.date == LocalDate.now().plusDays(1)
+        val tomorrow = LocalDate.now().plusDays(1)
+        val isTomorrow = reminder.date == tomorrow
         val tomorrowLabel = string(R.string.calendar_relative_tomorrow)
         return when {
             isTomorrow && !reminder.hasTime -> tomorrowLabel
             isTomorrow -> "$time • $tomorrowLabel"
             !reminder.hasTime -> reminderSchedule(reminder)
+            reminder.date.isAfter(tomorrow) -> "$time • ${reminderDate(reminder)}"
             sinceDue < DAY_MILLIS -> time
             else -> reminderSchedule(reminder)
         } + when {
@@ -456,12 +458,12 @@ internal class AtAGlanceWidgetRowLoader(
         val time = if (reminder.hasTime) formatTime(reminder.dueMillis) else null
         return when {
             isToday -> time ?: string(R.string.calendar_relative_today)
-            else -> {
-                val date = SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(reminder.dayStartMillis))
-                listOfNotNull(date, time).joinToString(" • ")
-            }
+            else -> listOfNotNull(reminderDate(reminder), time).joinToString(" • ")
         }
     }
+
+    private fun reminderDate(reminder: ReminderInfo): String =
+        SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(reminder.dayStartMillis))
 
     /** One summary row for the missed calls since they were last dismissed on home. */
     fun missedCallRows(): List<AtAGlanceWidgetRow> {

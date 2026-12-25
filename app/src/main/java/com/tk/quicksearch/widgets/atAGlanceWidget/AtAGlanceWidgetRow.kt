@@ -132,6 +132,9 @@ internal enum class AtAGlanceWidgetTapType {
     /** Marks reminder [AtAGlanceWidgetTap.id] done. */
     REMINDER_DONE,
 
+    /** Opens the New Reminder dialog, from the Reminders widget's add button. */
+    NEW_REMINDER,
+
     /** Opens Noted task [AtAGlanceWidgetTap.key] in Noted. */
     NOTED_TASK,
 

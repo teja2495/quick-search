@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -38,6 +39,10 @@ internal object RemindersWidgetDefaults {
 
     /** RemoteViews collections are sent in one parcel, so the list stops well short of its size limit. */
     const val MAX_ROWS = 30
+
+    /** With the add button's 48dp height, sets the title about 20dp in from the card's top and side. */
+    val HEADER_TOP_PADDING = 8.dp
+    val HEADER_START_PADDING = 20.dp
 }
 
 /**

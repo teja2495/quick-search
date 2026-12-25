@@ -121,6 +121,10 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
             AtAGlanceWidgetTapType.FLASHLIGHT -> turnOffFlashlight()
             AtAGlanceWidgetTapType.HANG_UP_CALL -> if (!hangUp(key)) return
             AtAGlanceWidgetTapType.REMINDER_DONE -> ReminderRepository(this).setDone(id, isDone = true)
+            AtAGlanceWidgetTapType.NEW_REMINDER -> {
+                ReminderEditorRequests.openNew()
+                launchApp(this.packageName)
+            }
             AtAGlanceWidgetTapType.NOTED_TASK -> key?.let { openNotedTask(this, it) }
             AtAGlanceWidgetTapType.NOTED_TASK_DONE -> key?.let { NotedGlanceTasks.completeInBackground(this, it) }
             AtAGlanceWidgetTapType.CUSTOM_INFO_RETRY -> CustomInfoScheduler.retry(applicationContext, id.toInt())
@@ -235,10 +239,17 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
             context: Context,
             row: AtAGlanceWidgetRow,
             tap: AtAGlanceWidgetTap = row.tap,
+        ): Intent = createIntent(context, row.key, tap)
+
+        /** For a tap outside any row; [sourceKey] names what was tapped. */
+        fun createIntent(
+            context: Context,
+            sourceKey: String,
+            tap: AtAGlanceWidgetTap,
         ): Intent =
             Intent(context, AtAGlanceWidgetActionActivity::class.java)
                 // A distinct URI per row and tap keeps each PendingIntent from replacing another's.
-                .setData(Uri.parse("quicksearch-glance-widget://row/${Uri.encode(row.key)}/${tap.type.name}/${tap.id}"))
+                .setData(Uri.parse("quicksearch-glance-widget://row/${Uri.encode(sourceKey)}/${tap.type.name}/${tap.id}"))
                 .putExtra(EXTRA_TYPE, tap.type.name)
                 .putExtra(EXTRA_KEY, tap.key)
                 .putExtra(EXTRA_PACKAGE, tap.packageName)

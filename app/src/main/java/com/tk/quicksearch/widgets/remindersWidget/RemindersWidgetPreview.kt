@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetDimens
 import com.tk.quicksearch.widgets.atAGlanceWidget.AtAGlanceWidgetRow
@@ -92,22 +93,37 @@ fun RemindersWidgetPreview(
                         .clip(shape)
                         .background(colors.background, shape),
             ) {
-                Text(
-                    text = stringResource(R.string.section_reminders),
-                    style =
-                        TextStyle(
-                            color = colors.title,
-                            fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * style.textScale,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                    maxLines = 1,
+                Row(
                     modifier =
-                        Modifier.padding(
-                            start = NoteWidgetDimens.CONTENT_PADDING,
-                            top = NoteWidgetDimens.CONTENT_PADDING,
-                            end = NoteWidgetDimens.CONTENT_PADDING,
-                        ),
-                )
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = RemindersWidgetDefaults.HEADER_START_PADDING,
+                                top = RemindersWidgetDefaults.HEADER_TOP_PADDING,
+                                end = AtAGlanceWidgetDimens.rowListHorizontalPadding(style.backgroundAlpha),
+                            ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.section_reminders),
+                        style =
+                            TextStyle(
+                                color = colors.title,
+                                fontSize = NoteWidgetDimens.TITLE_FONT_SIZE * style.textScale,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Box(modifier = Modifier.size(AtAGlanceWidgetDimens.DISMISS_BUTTON_SIZE), contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = MaterialSymbols.Add,
+                            contentDescription = null,
+                            tint = colors.title,
+                            modifier = Modifier.size(AtAGlanceWidgetDimens.BUTTON_ICON_SIZE),
+                        )
+                    }
+                }
                 val loaded = rows
                 when {
                     // Still loading.
@@ -118,8 +134,7 @@ fun RemindersWidgetPreview(
                             style = TextStyle(color = colors.placeholder, fontSize = NoteWidgetDimens.BODY_FONT_SIZE * style.textScale),
                             modifier =
                                 Modifier.padding(
-                                    start = NoteWidgetDimens.CONTENT_PADDING,
-                                    top = NoteWidgetDimens.TITLE_BODY_SPACING,
+                                    start = RemindersWidgetDefaults.HEADER_START_PADDING,
                                     end = NoteWidgetDimens.CONTENT_PADDING,
                                     bottom = NoteWidgetDimens.CONTENT_PADDING,
                                 ),
