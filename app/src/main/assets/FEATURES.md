@@ -4,11 +4,11 @@ Everything Quick Search can do, grouped by what you want to do. Tips for feature
 
 Quick Search is open source. If something isn't covered here, the source code is at [github.com/teja2495/quick-search](https://github.com/teja2495/quick-search).
 
-**Version**: 5.6 (Updated December 20, 2026)
+**Version**: 5.7 (Updated December 25, 2026)
 
 ### Search
 
-- **App Search** - Find and launch apps instantly. Apps also match typos, initials (e.g. `yt` for YouTube), and nicknames you add.
+- **App Search** - Find and launch apps instantly. Apps also match typos, initials (e.g. `yt` for YouTube), and nicknames you add. Your app folders, from Home and from All Apps, appear in the results too when you search their name.
 - **App Shortcuts Search** - Find and launch app shortcuts instantly.
 - **Contact Search** - Find contacts by name or phone number and act on them right away: call, SMS, Google Meet (voice/video call), or WhatsApp, Telegram, and Signal (chat, voice/video call).
     - **Tip:** Long-press the call or message button on a contact card to replace it with any action.
@@ -41,7 +41,7 @@ Quick Search is open source. If something isn't covered here, the source code is
 - **Custom Search Engines** - Add any site using a URL with a `{{query}}` placeholder. The name and icon are filled in automatically, and you can choose which browser opens it.
 - **Amazon Region** - Choose your Amazon domain. Once set, Amazon searches open in the Amazon app.
 - **Open in App or Browser** - Results open in the search engine's app when you have it, otherwise in the **In-App Browser** or your **Default Browser**. Change both in Search Engine settings. **Tip:** Long-press a search engine to open a search the other way just once.
-- **In-App Browser** - Open links inside Quick Search. From its menu, open the page in another browser, copy or share the link, turn on **Block Ads**, or switch to **Desktop Mode**.
+- **In-App Browser** - Open links inside Quick Search. From its menu, open the page in another browser, copy or share the link, turn on **Block Ads**, or switch to **Desktop Mode**. When a website asks for your location, you can choose to allow it (not available in the Google Play build).
 - **YouTube Alternatives** - YouTube searches open YouTube links, so they open in LibreTube, NewPipe, or another client set to open YouTube links in Android's App Info.
 - **Web Search Suggestions** - Suggestions appear as you type. Turn them off or choose how many (1–5) appear.
 - **Quick Answer** (previously AI Search) - Get answers directly in Quick Search. Choose the **Source** under Quick Answer in Search Engine settings:
@@ -51,10 +51,11 @@ Quick Search is open source. If something isn't covered here, the source code is
     - **Tip:** With an AI provider set up, long-press the Quick Answer button and choose **Search with Multiple Models** to compare answers side by side.
     - **Tip:** Tap the "Powered by" text in an AI answer to quickly switch models.
     - **Tip:** Tap emails, phone numbers, or links in an answer to email, call, or open them.
-- **AI Providers** - Add API keys for Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, or OpenRouter, and switch models anytime. Tap **Get Free API Key** for a step-by-step Gemini guide.
+- **AI Providers** - Add API keys for Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, OpenRouter, or Perplexity, and switch models anytime. Tap **Get Free API Key** for a step-by-step Gemini guide.
 - **Custom AI Providers** - Connect any OpenAI-compatible API, including self-hosted ones, with its base URL, API key, and model. Advanced users can supply a custom JSON payload.
 - **Grounding & Web Search** - Let Gemini use Google Search for up-to-date answers, or add a Tavily or Keenable API key to give other models web access. Choose whether to search only when needed or every time.
 - **Personal Context** - Add details about yourself so answers are more relevant. Stored only on your device.
+- **Send Current Location** - Share your location with the AI when you ask a question, so answers can be local. Turn it on in AI settings (not available in the Google Play build).
 - **Ask for Help** - Type `@help` followed by a question to get answers about Quick Search features and settings.
 
 ---
@@ -67,18 +68,20 @@ Type into the search bar to use these. Turn any tool on or off in Tools settings
 - **Unit Converter** - Convert units, e.g. `5 lbs in kgs`. Covers length, mass, temperature, area, volume, time, speed, data, energy, power, pressure, angle, and frequency.
 - **Date & Time Calculator** - Calculate dates and times in plain language, e.g. `in 3 months`, `March 5 to March 20`, `3 hours after 5pm`, or `9am to 5pm`. Tap the row in Tools settings for more examples.
 - **Currency Converter** - Convert at the current exchange rate, e.g. `100 USD to EUR`.
-- **Weather** - Search `Weather in New York City` for current conditions, highs and lows, chance of rain, an hourly outlook, weather alerts, and the next few days.
+- **Weather** - Search `Weather in New York City` for current conditions, highs and lows, chance of rain, an hourly outlook, weather alerts, and the next few days. In the Weather tool's settings, use your **Current Location** (not available in the Google Play build) or set a place.
 - **World Clock** - Search a city name to see its current time.
+- **Internet Speed Test** - Search `speed test` and tap **Check Internet Speed** to measure your download speed, upload speed, and latency. The test is run by Measurement Lab (M-Lab), which publishes your IP address and results as open data, so you're asked to agree before the first test. It can use several hundred MB of data.
+- **Place Finder** - Type the alias `plc` and a place's name to get its address, rating, today's hours, and phone number with AI, with buttons to call it, get directions, or open its website. Needs an AI provider API key and a model that can search the web.
 - **Dictionary** - Search `define serendipity` or `serendipity meaning`.
 - **Color Visualizer** - Preview a color from its hex code (`#FF0000`) or RGB value (`rgb(255, 0, 0)`).
 - **Alarms, Timers & Reminders** - Type a time or duration, e.g. `2:45pm` or `15 min`, and buttons above the keyboard let you set an alarm, start a timer, or create a reminder. Durations also work with full words in your language, e.g. `10 minutos`. With TickTick installed, you can also add it as a TickTick task.
 - **Call a Number** - Type a phone number and tap the call button above the keyboard.
 - **WhatsApp Any Number** - Type a phone number and tap the **WhatsApp** button above the keyboard to open a chat without saving the number. Numbers without a country code are treated as local. Requires WhatsApp.
 - **Custom AI Tools** - Create your own AI tools with a custom system prompt. Add `{time}` to include the current time.
-- **Tasker Integration** - Trigger Tasker actions from Quick Search with aliases; your query is sent to Tasker as an extra. You can also add Tasker tasks from the App Shortcuts page.
+- **Automation Actions** (previously Tasker Integration) - Trigger Tasker or MacroDroid from Quick Search with aliases; your query is sent along as an extra. You can also add Tasker tasks from the App Shortcuts page.
 - **Copy Results** - Long-press a Quick Answer, calculator, or other tool result to copy it.
 
-No API key is needed for the weather, world clock, currency, and dictionary tools, or for Quick Answer with Wikipedia. AI answers, Custom AI Tools, Custom Info, and `@help` need an AI provider.
+No API key is needed for the weather, world clock, currency, and dictionary tools, or for Quick Answer with Wikipedia. AI answers, Place Finder, Custom AI Tools, Custom Info, and `@help` need an AI provider.
 
 ---
 
@@ -111,6 +114,8 @@ Long-press most results for quick actions.
 - **App Actions** - Open App Info, uninstall, hide, open in Google Play, open in split screen, or change the app's icon (with an icon pack).
 - **App Shortcut Icons** - Set a custom icon for an app shortcut from your icon packs or an image file.
 - **File Actions** - Share a file, open its folder, exclude all files with that extension, or view its details.
+- **Convert Files** - Long-press a file and tap **Convert** to save a copy in another format to your downloads. Images convert to PDF, JPG, PNG, or WEBP; PDFs to JPG or PNG; text, Markdown, HTML, and Word (`.docx`) files to PDF; videos to MP4 or M4A; and audio to M4A or WAV. Everything happens on your device, and it can continue in the background.
+- **Reduce File Size** - Long-press an image, PDF, video, audio file, or Office document with pictures and tap **Reduce Size** to save a smaller copy. Pages of a reduced PDF become images, so their text can't be selected.
 - **Copy Note** - Copy a note's text.
 
 ---
@@ -249,7 +254,7 @@ Long-press most results for quick actions.
 
 - **APK files** - Tapping an APK in file results opens the install prompt in non-Google Play builds. In the Google Play build, it opens the folder the APK is in.
 - **Ringing reminders** - In non-Google Play builds, a reminder with **Play Ringtone** on can show a full-screen alert. In the Google Play build, it rings with a notification only.
-- **Location** - In non-Google Play builds, weather can follow your **Current Location**, and websites in the In-App Browser can ask for your location. The Google Play build doesn't use your location, so you set a place for weather yourself.
+- **Location** - In non-Google Play builds, weather can follow your **Current Location**, AI questions can include your location, and websites in the In-App Browser can ask for it. The Google Play build doesn't use your location, so you set a place for weather yourself.
 - **Accessibility permission** - The Google Play build shows an extra explanation before you turn on the accessibility service.
 
 **Tip:** Each build is signed differently, so you can't update from one to another. To switch, export your settings, uninstall Quick Search, install the other build, and import your settings.
