@@ -1197,6 +1197,9 @@
     <string name="weather_toggle_desc">منتخب مقام کے لیے موسم</string>
     <string name="weather_location_label">پہلے سے طے شدہ مقام</string>
     <string name="weather_location_hint">مثال: New York, NY</string>
+    <string name="weather_current_location">موجودہ مقام</string>
+    <string name="weather_location_permission_error">اپنے موجودہ مقام کا موسم دیکھنے کے لیے اجازتوں میں مقام تک رسائی دیں۔</string>
+    <string name="weather_current_location_error">آپ کا مقام نہیں مل سکا۔ دیکھیں کہ لوکیشن آن ہے یا نہیں۔</string>
     <string name="weather_error_location_required">کوئی مقام درج کریں یا ترتیبات میں طے شدہ مقام منتخب کریں</string>
     <string name="get_weather">موسم حاصل کریں</string>
     <string name="weather_temperature_unit_label">درجۂ حرارت کی اکائی</string>
@@ -1373,6 +1376,7 @@
     <string name="permissions_accessibility_lock_screen_desc">اشارے، تیرتا بٹن اور SpeedBump فعال کرتی ہے۔</string>
     <string name="permissions_microphone_title">مائیکروفون</string>
     <string name="permissions_microphone_desc">تلاش کی پٹی میں بول کر لکھنے کے لیے درکار ہے۔ اس میں پوری اسکرین کے پیغام کی جگہ ہلکی سی اینیمیشن دکھائی جاتی ہے۔</string>
+    <string name="permissions_location_desc">مقامی موسم اور آپ کا مقام مانگنے والی ویب سائٹس کے لیے درکار ہے۔</string>
     <string name="permissions_contacts_desc">اپنے رابطوں میں تلاش کرنے کے لیے درکار ہے۔</string>
     <string name="permissions_files_desc">اپنی دستاویزات اور دوسری فائلوں میں تلاش کرنے کے لیے درکار ہے۔</string>
     <string name="permissions_files_title">فائلوں تک رسائی</string>
@@ -1413,6 +1417,9 @@
     <string name="in_app_browser_unblock_ads">اشتہارات کو غیر مسدود کریں</string>
     <string name="in_app_browser_block_ads">اشتہارات کو مسدود کریں</string>
     <string name="in_app_browser_desktop_mode">ڈیسک ٹاپ موڈ</string>
+    <string name="in_app_browser_location_title">مقام تک رسائی کی اجازت دیں؟</string>
+    <string name="in_app_browser_location_message">%1$s آپ کا مقام استعمال کرنا چاہتا ہے۔</string>
+    <string name="in_app_browser_location_allow">اجازت دیں</string>
     <string name="open_with_engine">%1$s کے ساتھ کھولیں</string>
     <string name="search_engine_ai_mode">اے آئی موڈ</string>
     <string name="search_engine_brave">Brave Search</string>

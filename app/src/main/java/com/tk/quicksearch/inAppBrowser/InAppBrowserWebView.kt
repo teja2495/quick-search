@@ -13,6 +13,7 @@ import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.webkit.GeolocationPermissions
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -38,6 +39,7 @@ internal fun createBrowserWebView(
     onPageChanged: (url: String, canGoBack: Boolean) -> Unit,
     onPageVisible: () -> Unit,
     onLocalNetworkBlocked: (url: String) -> Unit,
+    locationRequests: SiteLocationRequests?,
 ): WebView =
     WebView(context).apply {
         // AndroidView defaults to WRAP_CONTENT, and a wrap-content WebView reports 100vh as 0, so
@@ -148,9 +150,21 @@ internal fun createBrowserWebView(
                     onProgress(newProgress)
                     if (newProgress >= 100) onPageVisible()
                 }
+
+                override fun onGeolocationPermissionsShowPrompt(
+                    origin: String,
+                    callback: GeolocationPermissions.Callback,
+                ) {
+                    locationRequests?.onRequest(origin, callback)
+                }
+
+                override fun onGeolocationPermissionsHidePrompt() {
+                    locationRequests?.onCanceled()
+                }
             }
         // The drawer can't save files; let a browser handle downloads.
         setDownloadListener { downloadUrl, _, _, _, _ -> openExternally(context, downloadUrl) }
+        locationRequests?.forgetSitesIfPermissionMissing(appContext)
         loadUrl(url)
     }
 

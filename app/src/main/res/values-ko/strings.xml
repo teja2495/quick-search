@@ -1181,6 +1181,9 @@
     <string name="weather_toggle_desc">선택한 지역의 날씨</string>
     <string name="weather_location_label">기본 지역</string>
     <string name="weather_location_hint">예: New York, NY</string>
+    <string name="weather_current_location">현재 위치</string>
+    <string name="weather_location_permission_error">현재 위치의 날씨를 보려면 권한에서 위치 접근을 허용하세요.</string>
+    <string name="weather_current_location_error">위치를 찾을 수 없습니다. 위치가 켜져 있는지 확인하세요.</string>
     <string name="weather_error_location_required">지역을 입력하거나 설정에서 기본 지역을 지정하세요.</string>
     <string name="get_weather">날씨 확인</string>
     <string name="weather_temperature_unit_label">온도 단위</string>
@@ -1356,6 +1359,7 @@
     <string name="permissions_accessibility_lock_screen_desc">제스처, 플로팅 버튼 및 SpeedBump를 사용할 수 있습니다.</string>
     <string name="permissions_microphone_title">마이크</string>
     <string name="permissions_microphone_desc">전체 화면을 열지 않고 검색창에서 은은한 애니메이션과 함께 음성 입력을 사용하는 데 필요합니다.</string>
+    <string name="permissions_location_desc">현지 날씨와 위치를 요청하는 웹사이트에 필요합니다.</string>
     <string name="permissions_contacts_desc">연락처를 검색하는 데 필요합니다.</string>
     <string name="permissions_files_desc">문서와 기타 파일을 검색하는 데 필요합니다.</string>
     <string name="permissions_files_title">파일 접근</string>
@@ -1396,6 +1400,9 @@
     <string name="in_app_browser_unblock_ads">광고 차단 해제</string>
     <string name="in_app_browser_block_ads">광고 차단</string>
     <string name="in_app_browser_desktop_mode">데스크톱 모드</string>
+    <string name="in_app_browser_location_title">위치 접근을 허용할까요?</string>
+    <string name="in_app_browser_location_message">%1$s에서 내 위치를 사용하려고 합니다.</string>
+    <string name="in_app_browser_location_allow">허용</string>
     <string name="open_with_engine">%1$s에서 열기</string>
     <string name="search_engine_ai_mode">AI 모드</string>
     <string name="search_engine_brave">Brave 검색</string>

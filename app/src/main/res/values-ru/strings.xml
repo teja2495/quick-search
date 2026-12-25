@@ -1227,6 +1227,9 @@
     <string name="weather_toggle_desc">Погода для выбранного места</string>
     <string name="weather_location_label">Место по умолчанию</string>
     <string name="weather_location_hint">Пример: Москва</string>
+    <string name="weather_current_location">Текущее местоположение</string>
+    <string name="weather_location_permission_error">Разрешите доступ к местоположению в разделе разрешений, чтобы видеть погоду там, где вы находитесь.</string>
+    <string name="weather_current_location_error">Не удалось определить местоположение. Проверьте, включена ли геолокация.</string>
     <string name="weather_error_location_required">Введите место или настройте место по умолчанию</string>
     <string name="get_weather">Узнать погоду</string>
     <string name="weather_temperature_unit_label">Единица температуры</string>
@@ -1405,6 +1408,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Включает жесты, плавающую кнопку и SpeedBump.</string>
     <string name="permissions_microphone_title">Микрофон</string>
     <string name="permissions_microphone_desc">Нужно для голосового ввода прямо в строке поиска: вместо полноэкранного окна — ненавязчивая анимация.</string>
+    <string name="permissions_location_desc">Требуется для местной погоды и сайтов, которые запрашивают ваше местоположение.</string>
     <string name="permissions_contacts_desc">Требуется для поиска по вашим контактам.</string>
     <string name="permissions_files_desc">Требуется для поиска по вашим документам и другим файлам.</string>
     <string name="permissions_files_title">Доступ к файлам</string>
@@ -1445,6 +1449,9 @@
     <string name="in_app_browser_unblock_ads">Разблокировать рекламу</string>
     <string name="in_app_browser_block_ads">Блокировать рекламу</string>
     <string name="in_app_browser_desktop_mode">Режим ПК</string>
+    <string name="in_app_browser_location_title">Разрешить доступ к местоположению?</string>
+    <string name="in_app_browser_location_message">Сайт %1$s запрашивает доступ к вашему местоположению.</string>
+    <string name="in_app_browser_location_allow">Разрешить</string>
     <string name="open_with_engine">Открыть с помощью %1$s</string>
     <string name="search_engine_ai_mode">Режим ИИ</string>
     <string name="search_engine_brave">Brave Search</string>

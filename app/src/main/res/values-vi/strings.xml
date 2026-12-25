@@ -1182,6 +1182,9 @@
     <string name="weather_toggle_desc">Thời tiết cho địa điểm đã chọn</string>
     <string name="weather_location_label">Vị trí mặc định</string>
     <string name="weather_location_hint">Ví dụ: New York, NY</string>
+    <string name="weather_current_location">Vị trí hiện tại</string>
+    <string name="weather_location_permission_error">Cho phép truy cập vị trí trong mục Quyền để xem thời tiết tại vị trí hiện tại.</string>
+    <string name="weather_current_location_error">Không tìm thấy vị trí của bạn. Hãy kiểm tra xem vị trí đã bật chưa.</string>
     <string name="weather_error_location_required">Nhập một vị trí hoặc định cấu hình vị trí mặc định trong Cài đặt</string>
     <string name="get_weather">Xem thời tiết</string>
     <string name="weather_temperature_unit_label">Đơn vị nhiệt độ</string>
@@ -1357,6 +1360,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Bật cử chỉ, nút nổi và SpeedBump.</string>
     <string name="permissions_microphone_title">Micrô</string>
     <string name="permissions_microphone_desc">Cần thiết để nhập bằng giọng nói ngay trong thanh tìm kiếm, với hình ảnh động tinh tế thay vì lời nhắc toàn màn hình.</string>
+    <string name="permissions_location_desc">Cần thiết cho thời tiết tại nơi bạn ở và các trang web yêu cầu vị trí của bạn.</string>
     <string name="permissions_contacts_desc">Cần thiết để tìm kiếm danh bạ của bạn.</string>
     <string name="permissions_files_desc">Cần tìm kiếm thông qua các tài liệu của bạn và các tệp khác.</string>
     <string name="permissions_files_title">Quyền truy cập tệp</string>
@@ -1397,6 +1401,9 @@
     <string name="in_app_browser_unblock_ads">Bỏ chặn quảng cáo</string>
     <string name="in_app_browser_block_ads">Chặn quảng cáo</string>
     <string name="in_app_browser_desktop_mode">Giao diện máy tính</string>
+    <string name="in_app_browser_location_title">Cho phép truy cập vị trí?</string>
+    <string name="in_app_browser_location_message">%1$s muốn sử dụng vị trí của bạn.</string>
+    <string name="in_app_browser_location_allow">Cho phép</string>
     <string name="open_with_engine">Mở bằng %1$s</string>
     <string name="search_engine_ai_mode">Chế độ AI</string>
     <string name="search_engine_brave">Brave Search</string>

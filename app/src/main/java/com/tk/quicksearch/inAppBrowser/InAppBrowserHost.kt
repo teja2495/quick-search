@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.platform.LocalDensity
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.shared.ui.components.AppFloatingToolbar
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import android.webkit.WebView
@@ -171,6 +172,8 @@ private fun InAppBrowserDrawer(
     val pageHost = remember(pageUrl) { InAppBrowserAdBlocker.hostOf(pageUrl) }
     val adsBlocked = pageHost?.let { InAppBrowserAdBlocker.isBlockingOn(it, adAllowedSites) }
     val scope = rememberCoroutineScope()
+    // Null in builds without the location permission.
+    val locationRequests = remember { if (BuildConfig.DEVICE_LOCATION) SiteLocationRequests() else null }
 
     // Pause JavaScript and media while the screen behind is paused, as a browser does.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -272,6 +275,7 @@ private fun InAppBrowserDrawer(
                                         }
                                     }
                                 },
+                                locationRequests = locationRequests,
                             ).also { view -> webView = view }
                         },
                         onRelease = { view ->
@@ -372,6 +376,8 @@ private fun InAppBrowserDrawer(
             }
         }
     }
+    // After the sheet, so its dialogs open on top.
+    locationRequests?.let { SiteLocationPrompt(it) }
 }
 
 /**

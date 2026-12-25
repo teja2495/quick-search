@@ -24,11 +24,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.CustomTool
+import com.tk.quicksearch.search.data.preferences.WeatherPreferences
 import com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit
 import com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit
 import com.tk.quicksearch.settings.shared.ModelFeatureSettingsCard
+import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
@@ -85,7 +88,10 @@ fun CustomToolEditorScreen(
         mutableStateOf(existingAlias)
     }
     var locationInput by remember(existingTool?.id) {
-        mutableStateOf(existingLocation)
+        mutableStateOf(existingLocation.takeIf { it != WeatherPreferences.CURRENT_LOCATION }.orEmpty())
+    }
+    var useCurrentLocation by remember(existingTool?.id) {
+        mutableStateOf(existingLocation == WeatherPreferences.CURRENT_LOCATION)
     }
     var temperatureUnit by remember(existingTool?.id) {
         mutableStateOf(existingTemperatureUnit)
@@ -186,6 +192,8 @@ fun CustomToolEditorScreen(
                     showLocationInput = showLocationInput,
                     location = locationInput,
                     onLocationChange = { locationInput = it },
+                    useCurrentLocation = useCurrentLocation,
+                    onUseCurrentLocationChange = { useCurrentLocation = it },
                     showAliasInput = showAliasInput,
                     alias = aliasInput,
                     onAliasChange = { aliasInput = it },
@@ -253,7 +261,7 @@ fun CustomToolEditorScreen(
                         onSave(
                             nameInput.trim(),
                             promptInput.trim(),
-                            locationInput.trim(),
+                            if (useCurrentLocation) WeatherPreferences.CURRENT_LOCATION else locationInput.trim(),
                             selectedProviderInput,
                             selectedModelId,
                             if (webSearchAlwaysEnabled) true else groundingEnabled,
@@ -293,6 +301,8 @@ private fun CustomToolInputsCard(
     showLocationInput: Boolean,
     location: String,
     onLocationChange: (String) -> Unit,
+    useCurrentLocation: Boolean,
+    onUseCurrentLocationChange: (Boolean) -> Unit,
     showAliasInput: Boolean,
     alias: String,
     onAliasChange: (String) -> Unit,
@@ -301,60 +311,64 @@ private fun CustomToolInputsCard(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = DesignTokens.SpacingSmall, vertical = DesignTokens.SpacingXSmall)
-    val rows =
-        buildList<@Composable () -> Unit> {
-            if (showNameInput) {
-                add {
-                    CardTextField(
-                        value = name,
-                        onValueChange = onNameChange,
-                        label = stringResource(R.string.settings_custom_tool_name_label),
-                        singleLine = true,
-                        modifier = rowModifier.focusRequester(nameFocusRequester),
-                    )
-                }
-            }
-            if (showPromptInput) {
-                add {
-                    CardTextField(
-                        value = prompt,
-                        onValueChange = onPromptChange,
-                        label = stringResource(R.string.settings_custom_tool_prompt_label),
-                        placeholder = stringResource(R.string.settings_custom_tool_prompt_hint),
-                        minLines = 3,
-                        maxLines = 10,
-                        modifier = rowModifier.heightIn(min = 120.dp),
-                    )
-                }
-            }
-            if (showLocationInput) {
-                add {
-                    CardTextField(
-                        value = location,
-                        onValueChange = onLocationChange,
-                        label = stringResource(R.string.weather_location_label),
-                        placeholder = stringResource(R.string.weather_location_hint),
-                        singleLine = true,
-                        modifier = rowModifier,
-                    )
-                }
-            }
-            if (showAliasInput) {
-                add {
-                    CardTextField(
-                        value = alias,
-                        onValueChange = onAliasChange,
-                        label = stringResource(R.string.settings_custom_tool_alias_label),
-                        placeholder = stringResource(R.string.settings_custom_tool_alias_hint),
-                        singleLine = true,
-                        modifier = rowModifier,
-                    )
-                }
-            }
-        }
     SegmentedGroup {
-        rows.forEachIndexed { index, row ->
-            SegmentedTile(index = index, count = rows.size) { row() }
+        AnimatedSegmentedTiles {
+            tile(visible = showNameInput) {
+                CardTextField(
+                    value = name,
+                    onValueChange = onNameChange,
+                    label = stringResource(R.string.settings_custom_tool_name_label),
+                    singleLine = true,
+                    modifier = rowModifier.focusRequester(nameFocusRequester),
+                )
+            }
+            tile(visible = showPromptInput) {
+                CardTextField(
+                    value = prompt,
+                    onValueChange = onPromptChange,
+                    label = stringResource(R.string.settings_custom_tool_prompt_label),
+                    placeholder = stringResource(R.string.settings_custom_tool_prompt_hint),
+                    minLines = 3,
+                    maxLines = 10,
+                    modifier = rowModifier.heightIn(min = 120.dp),
+                )
+            }
+            item(visible = showLocationInput && BuildConfig.DEVICE_LOCATION) { index, count ->
+                WeatherLocationChoiceTile(
+                    useCurrentLocation = useCurrentLocation,
+                    onUseCurrentLocationChange = onUseCurrentLocationChange,
+                    index = index,
+                    count = count,
+                )
+            }
+            tile(visible = showLocationInput && !useCurrentLocation) {
+                CardTextField(
+                    value = location,
+                    onValueChange = onLocationChange,
+                    // The choice above already carries the full title.
+                    label =
+                        stringResource(
+                            if (BuildConfig.DEVICE_LOCATION) {
+                                R.string.settings_shortcut_location
+                            } else {
+                                R.string.weather_location_label
+                            },
+                        ),
+                    placeholder = stringResource(R.string.weather_location_hint),
+                    singleLine = true,
+                    modifier = rowModifier,
+                )
+            }
+            tile(visible = showAliasInput) {
+                CardTextField(
+                    value = alias,
+                    onValueChange = onAliasChange,
+                    label = stringResource(R.string.settings_custom_tool_alias_label),
+                    placeholder = stringResource(R.string.settings_custom_tool_alias_hint),
+                    singleLine = true,
+                    modifier = rowModifier,
+                )
+            }
         }
     }
 }

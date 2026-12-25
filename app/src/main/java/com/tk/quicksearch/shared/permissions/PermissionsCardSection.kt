@@ -81,6 +81,7 @@ fun PermissionsCardSection(
     showAccessibilityPermission: Boolean = true,
     showNotificationAccessPermission: Boolean = true,
     showMicrophonePermission: Boolean = false,
+    showLocationPermission: Boolean = false,
     onRequestUsagePermission: () -> Unit = {},
     onRequestFilePermission: () -> Unit = {},
     onRequestNotificationsPermission: () -> Unit = {},
@@ -254,7 +255,12 @@ fun PermissionsCardSection(
     fun runtimeRows(position: RuntimePermissionRow.Position): List<PermissionCardItem> =
         RuntimePermissionRow.entries.filter { row ->
             row.position == position &&
-                row.isVisible(showCallingPermission, showCalendarPermission, showMicrophonePermission)
+                row.isVisible(
+                    showCallingPermission,
+                    showCalendarPermission,
+                    showMicrophonePermission,
+                    showLocationPermission,
+                )
         }.map { row ->
             val state = runtimeStates.getValue(row)
             PermissionCardItem(
@@ -267,7 +273,8 @@ fun PermissionsCardSection(
                     val current = runtimeStates.getValue(row)
                     runtimeStates[row] = current.copy(isEnabled = enabled)
                     if (enabled && !current.isGranted) {
-                        runCatching { multiplePermissionsLauncher.launch(arrayOf(row.permission)) }
+                        val requested = listOfNotNull(row.permission, row.companionPermission).toTypedArray()
+                        runCatching { multiplePermissionsLauncher.launch(requested) }
                             .onFailure { PermissionHelper.launchAppSettingsRequest(context) }
                     }
                 },

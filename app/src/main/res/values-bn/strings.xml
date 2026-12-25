@@ -1197,6 +1197,9 @@
     <string name="weather_toggle_desc">নির্বাচিত অবস্থানের জন্য আবহাওয়া</string>
     <string name="weather_location_label">ডিফল্ট অবস্থান</string>
     <string name="weather_location_hint">উদাহরণ: নিউ ইয়র্ক, NY</string>
+    <string name="weather_current_location">বর্তমান অবস্থান</string>
+    <string name="weather_location_permission_error">বর্তমান অবস্থানের আবহাওয়া পেতে অনুমতি পেজে লোকেশন অ্যাক্সেস দিন।</string>
+    <string name="weather_current_location_error">আপনার অবস্থান খুঁজে পাওয়া যায়নি। লোকেশন চালু আছে কিনা দেখুন।</string>
     <string name="weather_error_location_required">একটি অবস্থান লিখুন বা সেটিংসে ডিফল্ট অবস্থান সেট করুন</string>
     <string name="get_weather">আবহাওয়া দেখুন</string>
     <string name="weather_temperature_unit_label">তাপমাত্রা ইউনিট</string>
@@ -1373,6 +1376,7 @@
     <string name="permissions_accessibility_lock_screen_desc">জেসচার, ভাসমান বোতাম ও SpeedBump চালু করতে দেয়।</string>
     <string name="permissions_microphone_title">মাইক্রোফোন</string>
     <string name="permissions_microphone_desc">পুরো স্ক্রিনে আলাদা উইন্ডো না খুলে, ছোট একটি অ্যানিমেশনসহ অনুসন্ধান বারে মুখে বলে লিখতে এই অনুমতি দরকার।</string>
+    <string name="permissions_location_desc">স্থানীয় আবহাওয়া এবং যেসব ওয়েবসাইট আপনার অবস্থান চায় সেগুলোর জন্য দরকার।</string>
     <string name="permissions_contacts_desc">পরিচিতি খুঁজতে এই অনুমতি দরকার।</string>
     <string name="permissions_files_desc">ডকুমেন্ট ও অন্যান্য ফাইল খুঁজতে এই অনুমতি দরকার।</string>
     <string name="permissions_files_title">ফাইল অ্যাক্সেস</string>
@@ -1413,6 +1417,9 @@
     <string name="in_app_browser_unblock_ads">বিজ্ঞাপনগুলি আনব্লক করুন</string>
     <string name="in_app_browser_block_ads">বিজ্ঞাপন ব্লক করুন</string>
     <string name="in_app_browser_desktop_mode">ডেস্কটপ মোড</string>
+    <string name="in_app_browser_location_title">অবস্থান অ্যাক্সেসের অনুমতি দেবেন?</string>
+    <string name="in_app_browser_location_message">%1$s আপনার অবস্থান ব্যবহার করতে চায়।</string>
+    <string name="in_app_browser_location_allow">অনুমতি দিন</string>
     <string name="open_with_engine">%1$s দিয়ে খুলুন</string>
     <string name="search_engine_ai_mode">AI মোড</string>
     <string name="search_engine_brave">Brave Search</string>

@@ -1182,6 +1182,9 @@
     <string name="weather_toggle_desc">所选地点的天气</string>
     <string name="weather_location_label">默认地点</string>
     <string name="weather_location_hint">示例：北京</string>
+    <string name="weather_current_location">当前位置</string>
+    <string name="weather_location_permission_error">请在“权限”中允许访问位置信息，以获取当前位置的天气。</string>
+    <string name="weather_current_location_error">无法获取您的位置。请检查是否已开启位置信息。</string>
     <string name="weather_error_location_required">请输入地点或在设置中配置默认地点</string>
     <string name="get_weather">获取天气</string>
     <string name="weather_temperature_unit_label">温度单位</string>
@@ -1357,6 +1360,7 @@
     <string name="permissions_accessibility_lock_screen_desc">启用手势、悬浮按钮和 SpeedBump。</string>
     <string name="permissions_microphone_title">麦克风</string>
     <string name="permissions_microphone_desc">用于直接在搜索栏中语音输入，以低调的动画代替全屏提示。</string>
+    <string name="permissions_location_desc">用于获取本地天气，以及向请求位置信息的网站提供您的位置。</string>
     <string name="permissions_contacts_desc">允许检索、匹配并展示您设备通讯录中的联系人信息。</string>
     <string name="permissions_files_desc">用于在您的个人文档、下载内容和其他本地文件中开展精确检索。</string>
     <string name="permissions_files_title">文件读写权限</string>
@@ -1397,6 +1401,9 @@
     <string name="in_app_browser_unblock_ads">取消拦截广告</string>
     <string name="in_app_browser_block_ads">拦截广告</string>
     <string name="in_app_browser_desktop_mode">桌面模式</string>
+    <string name="in_app_browser_location_title">允许访问位置信息？</string>
+    <string name="in_app_browser_location_message">%1$s 想要使用您的位置信息。</string>
+    <string name="in_app_browser_location_allow">允许</string>
     <string name="open_with_engine">使用 %1$s 打开</string>
     <string name="search_engine_ai_mode">AI 模式</string>
     <string name="search_engine_brave">Brave 搜索</string>

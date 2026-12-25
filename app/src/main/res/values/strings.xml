@@ -1226,6 +1226,9 @@
     <string name="weather_toggle_desc">Weather for selected location</string>
     <string name="weather_location_label">Default Location</string>
     <string name="weather_location_hint">Example: New York, NY</string>
+    <string name="weather_current_location">Current Location</string>
+    <string name="weather_location_permission_error">Allow location access in Permissions to get weather for your current location.</string>
+    <string name="weather_current_location_error">Couldn\'t find your location. Check that location is turned on.</string>
     <string name="weather_error_location_required">Enter a location or configure a default location in Settings</string>
     <string name="get_weather">Get weather</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
@@ -1402,6 +1405,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Enables gestures, floating button, and SpeedBump.</string>
     <string name="permissions_microphone_title">Microphone</string>
     <string name="permissions_microphone_desc">Needed for voice typing right in the search bar, with a subtle animation instead of a full-screen prompt.</string>
+    <string name="permissions_location_desc">Needed for local weather and websites that ask for your location.</string>
     <string name="permissions_contacts_desc">Needed to search your contacts.</string>
     <string name="permissions_files_desc">Needed to search through your documents and other files.</string>
     <string name="permissions_files_title">Files Access</string>
@@ -1443,6 +1447,9 @@
     <string name="in_app_browser_unblock_ads">Unblock Ads</string>
     <string name="in_app_browser_block_ads">Block Ads</string>
     <string name="in_app_browser_desktop_mode">Desktop Mode</string>
+    <string name="in_app_browser_location_title">Allow Location Access?</string>
+    <string name="in_app_browser_location_message">%1$s wants to use your location.</string>
+    <string name="in_app_browser_location_allow">Allow</string>
     <string name="open_with_engine">Open with %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_amazon" translatable="false">Amazon</string>

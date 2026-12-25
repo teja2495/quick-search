@@ -1197,6 +1197,9 @@
     <string name="weather_toggle_desc">ఎంచుకున్న స్థానానికి వాతావరణం</string>
     <string name="weather_location_label">డిఫాల్ట్ స్థానం</string>
     <string name="weather_location_hint">ఉదాహరణ: హైదరాబాద్</string>
+    <string name="weather_current_location">ప్రస్తుత లొకేషన్</string>
+    <string name="weather_location_permission_error">మీ ప్రస్తుత లొకేషన్ వాతావరణం కోసం అనుమతులలో లొకేషన్ యాక్సెస్‌ను అనుమతించండి.</string>
+    <string name="weather_current_location_error">మీ లొకేషన్ కనుగొనబడలేదు. లొకేషన్ ఆన్‌లో ఉందో లేదో చూడండి.</string>
     <string name="weather_error_location_required">స్థానాన్ని నమోదు చేయండి లేదా సెట్టింగ్‌లలో డిఫాల్ట్ స్థానాన్ని సెట్ చేయండి</string>
     <string name="get_weather">వాతావరణం చూడండి</string>
     <string name="weather_temperature_unit_label">ఉష్ణోగ్రత యూనిట్</string>
@@ -1373,6 +1376,7 @@
     <string name="permissions_accessibility_lock_screen_desc">హావభావాలు, ఫ్లోటింగ్ బటన్ మరియు SpeedBumpను ప్రారంభిస్తుంది.</string>
     <string name="permissions_microphone_title">మైక్రోఫోన్</string>
     <string name="permissions_microphone_desc">సెర్చ్ బార్‌లోనే వాయిస్ టైపింగ్ కోసం అవసరం, ఫుల్-స్క్రీన్ ప్రాంప్ట్‌కు బదులు సున్నితమైన యానిమేషన్‌తో.</string>
+    <string name="permissions_location_desc">స్థానిక వాతావరణం మరియు మీ లొకేషన్‌ను అడిగే వెబ్‌సైట్‌ల కోసం అవసరం.</string>
     <string name="permissions_contacts_desc">మీ పరిచయాలను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_desc">మీ పత్రాలు మరియు ఇతర ఫైళ్లను శోధించడానికి అవసరం.</string>
     <string name="permissions_files_title">ఫైళ్ల యాక్సెస్</string>
@@ -1413,6 +1417,9 @@
     <string name="in_app_browser_unblock_ads">ప్రకటనలను అన్‌బ్లాక్ చేయి</string>
     <string name="in_app_browser_block_ads">ప్రకటనలను బ్లాక్ చేయి</string>
     <string name="in_app_browser_desktop_mode">డెస్క్‌టాప్ మోడ్</string>
+    <string name="in_app_browser_location_title">లొకేషన్ యాక్సెస్‌ను అనుమతించాలా?</string>
+    <string name="in_app_browser_location_message">%1$s మీ లొకేషన్‌ను ఉపయోగించాలనుకుంటోంది.</string>
+    <string name="in_app_browser_location_allow">అనుమతించండి</string>
     <string name="open_with_engine">%1$sతో తెరువు</string>
     <string name="search_engine_ai_mode">AI మోడ్</string>
     <string name="search_engine_brave">Brave శోధన</string>

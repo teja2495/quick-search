@@ -200,6 +200,9 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun isWeatherEnabled(): Boolean = weatherPreferences.isEnabled()
     fun setWeatherEnabled(enabled: Boolean) = weatherPreferences.setEnabled(enabled)
     fun getWeatherLocation(): String = weatherPreferences.getLocation()
+    /** [getWeatherLocation] as text to show or search for. */
+    fun getWeatherLocationLabel(): String =
+        com.tk.quicksearch.tools.aiTools.weatherLocationLabel(context, getWeatherLocation())
     fun setWeatherLocation(location: String) = weatherPreferences.setLocation(location)
     fun getWeatherTemperatureUnit(): com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit =
         weatherPreferences.getTemperatureUnit()

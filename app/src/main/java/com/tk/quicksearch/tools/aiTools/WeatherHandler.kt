@@ -2,10 +2,13 @@ package com.tk.quicksearch.tools.aiTools
 
 import android.content.Context
 import android.util.LruCache
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit
 import com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.shared.location.DeviceLocation
+import com.tk.quicksearch.shared.permissions.hasLocationPermission
 import com.tk.quicksearch.tools.quickAnswer.trackCancellation
 import com.tk.quicksearch.tools.quickAnswer.withCancellableHttp
 import kotlinx.coroutines.currentCoroutineContext
@@ -51,13 +54,21 @@ class WeatherHandler(
                 IllegalStateException(context.getString(R.string.weather_error_location_required)),
             )
         }
+        val useCurrentLocation =
+            BuildConfig.DEVICE_LOCATION &&
+                isCurrentWeatherLocation(location, context.getString(R.string.weather_current_location))
         val temperatureUnit = userPreferences.getWeatherTemperatureUnit()
         val windSpeedUnit = windSpeedUnitFor(temperatureUnit)
         val language = Locale.getDefault().language.ifBlank { "en" }
         return withCancellableHttp {
             try {
-                val place = geocode(location, language)
-                    ?: error(context.getString(R.string.weather_location_not_found, location))
+                val place =
+                    if (useCurrentLocation) {
+                        currentPlace()
+                    } else {
+                        geocode(location, language)
+                            ?: error(context.getString(R.string.weather_location_not_found, location))
+                    }
                 val forecast = forecast(place, temperatureUnit, windSpeedUnit)
                 Result.success(
                     WeatherReport(
@@ -80,6 +91,27 @@ class WeatherHandler(
                 Result.failure(failure)
             }
         }
+    }
+
+    /** Finds the device's position now, so the weather follows it. Throws with a message to show. */
+    private suspend fun currentPlace(): GeocodedLocation {
+        check(hasLocationPermission(context)) { context.getString(R.string.weather_location_permission_error) }
+        val location =
+            checkNotNull(DeviceLocation.current(context)) {
+                context.getString(R.string.weather_current_location_error)
+            }
+        val name =
+            DeviceLocation.placeName(context, location)
+                ?: context.getString(R.string.weather_current_location)
+        // About a kilometer: enough for weather without sending the exact position.
+        return GeocodedLocation(
+            name = name,
+            admin1 = "",
+            country = "",
+            countryCode = "",
+            latitude = location.latitude.roundedToHundredths(),
+            longitude = location.longitude.roundedToHundredths(),
+        )
     }
 
     /**
@@ -196,5 +228,7 @@ private val WeatherWindSpeedUnit.openMeteoValue: String
 
 // Fixed-point so a value near zero never prints as "1.2E-4", which the API rejects.
 private fun Double.coordinate(): String = String.format(Locale.ROOT, "%.4f", this)
+
+private fun Double.roundedToHundredths(): Double = Math.round(this * 100) / 100.0
 
 private fun String.urlEncoded(): String = URLEncoder.encode(this, "UTF-8").replace("+", "%20")

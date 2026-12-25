@@ -1197,6 +1197,9 @@
     <string name="weather_toggle_desc">Seçilen konum için hava durumu</string>
     <string name="weather_location_label">Varsayılan konum</string>
     <string name="weather_location_hint">Örnek: İstanbul</string>
+    <string name="weather_current_location">Mevcut konum</string>
+    <string name="weather_location_permission_error">Mevcut konumunuzun hava durumunu görmek için İzinler bölümünde konum erişimine izin verin.</string>
+    <string name="weather_current_location_error">Konumunuz bulunamadı. Konumun açık olduğundan emin olun.</string>
     <string name="weather_error_location_required">Bir konum girin veya Ayarlar’da varsayılan konum belirleyin</string>
     <string name="get_weather">Hava durumunu getir</string>
     <string name="weather_temperature_unit_label">Sıcaklık birimi</string>
@@ -1373,6 +1376,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Hareketleri, kayan düğmeyi ve SpeedBump’ı etkinleştirir.</string>
     <string name="permissions_microphone_title">Mikrofon</string>
     <string name="permissions_microphone_desc">Tam ekran bir istem yerine sade bir animasyonla, doğrudan arama çubuğunda sesle yazmak için gerekir.</string>
+    <string name="permissions_location_desc">Yerel hava durumu ve konumunuzu isteyen web siteleri için gereklidir.</string>
     <string name="permissions_contacts_desc">Kişilerinde arama yapmak için gereklidir.</string>
     <string name="permissions_files_desc">Belgelerin ve diğer dosyaların arasında arama yapmak için gereklidir.</string>
     <string name="permissions_files_title">Dosya erişimi</string>
@@ -1413,6 +1417,9 @@
     <string name="in_app_browser_unblock_ads">Reklam engelini kaldır</string>
     <string name="in_app_browser_block_ads">Reklamları engelle</string>
     <string name="in_app_browser_desktop_mode">Masaüstü Modu</string>
+    <string name="in_app_browser_location_title">Konum erişimine izin verilsin mi?</string>
+    <string name="in_app_browser_location_message">%1$s konumunuzu kullanmak istiyor.</string>
+    <string name="in_app_browser_location_allow">İzin ver</string>
     <string name="open_with_engine">%1$s ile aç</string>
     <string name="search_engine_ai_mode">AI modu</string>
     <string name="search_engine_brave">Brave Search</string>

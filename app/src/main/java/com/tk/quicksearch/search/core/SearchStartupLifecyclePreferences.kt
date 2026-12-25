@@ -62,7 +62,7 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
                         dictionaryEnabled = userPreferences.isDictionaryEnabled(),
                         weatherEnabled = userPreferences.isWeatherEnabled(),
                         weatherLocationConfigured = userPreferences.getWeatherLocation().isNotBlank(),
-                        weatherLocation = userPreferences.getWeatherLocation(),
+                        weatherLocation = userPreferences.getWeatherLocationLabel(),
                         customTools = customTools,
                         disabledCustomToolIds = userPreferences.getDisabledCustomTools(),
                         taskerIntentTools = userPreferences.getTaskerIntentTools(),

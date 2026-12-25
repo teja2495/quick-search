@@ -485,7 +485,7 @@ internal class SearchToolCoordinator(
         if (!isBlankWeatherAlias() || userPreferences.getWeatherLocation().isBlank()) return
         scope.launch(Dispatchers.Main) {
             if (!isBlankWeatherAlias()) return@launch
-            val home = userPreferences.getWeatherLocation().takeIf { it.isNotBlank() } ?: return@launch
+            val home = userPreferences.getWeatherLocationLabel().takeIf { it.isNotBlank() } ?: return@launch
             setQuery(home)
             executeWeatherLookup()
         }

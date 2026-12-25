@@ -65,6 +65,11 @@
     <!-- Voice search in the search bar (SpeechRecognizer); without it the system voice screen opens. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Current location for weather, and for sites in the In-App Browser that the user allows
+         (BuildConfig.DEVICE_LOCATION); the Google Play build removes these. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
     <!-- Storage Permissions -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"

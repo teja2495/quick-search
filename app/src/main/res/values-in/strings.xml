@@ -1193,6 +1193,9 @@
     <string name="weather_toggle_desc">Cuaca untuk lokasi yang dipilih</string>
     <string name="weather_location_label">Lokasi Default</string>
     <string name="weather_location_hint">Contoh: Jakarta, Indonesia</string>
+    <string name="weather_current_location">Lokasi Saat Ini</string>
+    <string name="weather_location_permission_error">Izinkan akses lokasi di Izin untuk melihat cuaca di lokasi Anda saat ini.</string>
+    <string name="weather_current_location_error">Lokasi Anda tidak ditemukan. Pastikan lokasi aktif.</string>
     <string name="weather_error_location_required">Masukkan lokasi atau atur lokasi default di Pengaturan</string>
     <string name="get_weather">Dapatkan info cuaca</string>
     <string name="weather_temperature_unit_label">Satuan Suhu</string>
@@ -1368,6 +1371,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Mengaktifkan gestur, tombol mengambang, dan SpeedBump.</string>
     <string name="permissions_microphone_title">Mikrofon</string>
     <string name="permissions_microphone_desc">Diperlukan untuk mengetik dengan suara langsung di bilah penelusuran, dengan animasi halus alih-alih layar penuh.</string>
+    <string name="permissions_location_desc">Diperlukan untuk cuaca setempat dan situs web yang meminta lokasi Anda.</string>
     <string name="permissions_contacts_desc">Diperlukan untuk mencari kontak Anda.</string>
     <string name="permissions_files_desc">Diperlukan untuk mencari dokumen dan file lainnya.</string>
     <string name="permissions_files_title">Akses File</string>
@@ -1408,6 +1412,9 @@
     <string name="in_app_browser_unblock_ads">Buka blokir iklan</string>
     <string name="in_app_browser_block_ads">Blokir iklan</string>
     <string name="in_app_browser_desktop_mode">Mode Desktop</string>
+    <string name="in_app_browser_location_title">Izinkan Akses Lokasi?</string>
+    <string name="in_app_browser_location_message">%1$s ingin menggunakan lokasi Anda.</string>
+    <string name="in_app_browser_location_allow">Izinkan</string>
     <string name="open_with_engine">Buka dengan %1$s</string>
     <string name="search_engine_ai_mode">Mode AI</string>
     <string name="search_engine_brave">Brave Search</string>

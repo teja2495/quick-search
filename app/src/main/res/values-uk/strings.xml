@@ -1212,6 +1212,9 @@
     <string name="weather_toggle_desc">Погода для вибраного місця</string>
     <string name="weather_location_label">Місце за замовчуванням</string>
     <string name="weather_location_hint">Приклад: Нью-Йорк, Нью-Йорк</string>
+    <string name="weather_current_location">Поточне розташування</string>
+    <string name="weather_location_permission_error">Дозвольте доступ до розташування в розділі дозволів, щоб бачити погоду там, де ви зараз.</string>
+    <string name="weather_current_location_error">Не вдалося визначити розташування. Перевірте, чи ввімкнено геолокацію.</string>
     <string name="weather_error_location_required">Введіть місце або налаштуйте місце за замовчуванням у налаштуваннях</string>
     <string name="get_weather">Отримати погоду</string>
     <string name="weather_temperature_unit_label">Одиниця вимірювання температури</string>
@@ -1388,6 +1391,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Вмикає жести, плаваючу кнопку та SpeedBump.</string>
     <string name="permissions_microphone_title">Мікрофон</string>
     <string name="permissions_microphone_desc">Потрібен для голосового введення безпосередньо в рядку пошуку з тонкою анімацією замість підказки на весь екран.</string>
+    <string name="permissions_location_desc">Необхідно для місцевої погоди та сайтів, які запитують ваше розташування.</string>
     <string name="permissions_contacts_desc">Необхідно для пошуку ваших контактів.</string>
     <string name="permissions_files_desc">Необхідний для пошуку ваших документів та інших файлів.</string>
     <string name="permissions_files_title">Доступ до файлів</string>
@@ -1427,6 +1431,9 @@
     <string name="in_app_browser_unblock_ads">Розблокувати рекламу</string>
     <string name="in_app_browser_block_ads">Блокувати рекламу</string>
     <string name="in_app_browser_desktop_mode">Версія для ПК</string>
+    <string name="in_app_browser_location_title">Дозволити доступ до розташування?</string>
+    <string name="in_app_browser_location_message">Сайт %1$s хоче використовувати ваше розташування.</string>
+    <string name="in_app_browser_location_allow">Дозволити</string>
     <string name="open_with_engine">Відкрити за допомогою %1$s</string>
     <string name="search_engine_ai_mode">Режим ШІ</string>
     <string name="search_engine_brave">Brave Search</string>

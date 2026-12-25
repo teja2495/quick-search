@@ -1,13 +1,21 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import com.tk.quicksearch.BuildConfig
 
 class WeatherPreferences(context: Context) : BasePreferences(context) {
     fun isEnabled(): Boolean = getBooleanPref(KEY_ENABLED, true)
 
     fun setEnabled(enabled: Boolean) = setBooleanPref(KEY_ENABLED, enabled)
 
-    fun getLocation(): String = prefs.getString(KEY_LOCATION, "").orEmpty().trim()
+    /**
+     * The default place, or [CURRENT_LOCATION] to look up the device's position for every request.
+     * A backup from another build can bring that here, so builds without location treat it as unset.
+     */
+    fun getLocation(): String {
+        val location = prefs.getString(KEY_LOCATION, "").orEmpty().trim()
+        return if (location == CURRENT_LOCATION && !BuildConfig.DEVICE_LOCATION) "" else location
+    }
 
     fun setLocation(location: String) {
         prefs.edit().putString(KEY_LOCATION, location.trim()).apply()
@@ -28,6 +36,9 @@ class WeatherPreferences(context: Context) : BasePreferences(context) {
     }
 
     companion object {
+        /** Stored in place of a place name; never shown (see `weatherLocationLabel`). */
+        const val CURRENT_LOCATION = "@current_location"
+
         private const val KEY_ENABLED = "weather_enabled"
         private const val KEY_LOCATION = "weather_location"
         private const val KEY_TEMPERATURE_UNIT = "weather_temperature_unit"

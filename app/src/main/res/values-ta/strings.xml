@@ -1197,6 +1197,9 @@
     <string name="weather_toggle_desc">தேர்ந்தெடுக்கப்பட்ட இடத்திற்கான வானிலை</string>
     <string name="weather_location_label">இயல்புநிலை இடம்</string>
     <string name="weather_location_hint">உதாரணம்: நியூயார்க், NY</string>
+    <string name="weather_current_location">தற்போதைய இருப்பிடம்</string>
+    <string name="weather_location_permission_error">தற்போதைய இருப்பிடத்தின் வானிலையைப் பெற, அனுமதிகளில் இருப்பிட அணுகலை அனுமதிக்கவும்.</string>
+    <string name="weather_current_location_error">உங்கள் இருப்பிடத்தைக் கண்டறிய முடியவில்லை. இருப்பிடம் இயக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</string>
     <string name="weather_error_location_required">அமைப்புகளில் இருப்பிடத்தை உள்ளிடவும் அல்லது இயல்புநிலை இருப்பிடத்தை உள்ளமைக்கவும்</string>
     <string name="get_weather">வானிலை பெறவும்</string>
     <string name="weather_temperature_unit_label">வெப்பநிலை அலகு</string>
@@ -1373,6 +1376,7 @@
     <string name="permissions_accessibility_lock_screen_desc">சைகைகள், மிதக்கும் பொத்தான் மற்றும் SpeedBump ஆகியவற்றை இயக்குகிறது.</string>
     <string name="permissions_microphone_title">ஒலிவாங்கி</string>
     <string name="permissions_microphone_desc">தேடல் பட்டியில் குரல் தட்டச்சு செய்ய, முழுத் திரை ப்ராம்ட்க்குப் பதிலாக நுட்பமான அனிமேஷனுடன் தேவை.</string>
+    <string name="permissions_location_desc">உள்ளூர் வானிலைக்கும், உங்கள் இருப்பிடத்தைக் கேட்கும் இணையதளங்களுக்கும் இது தேவை.</string>
     <string name="permissions_contacts_desc">உங்கள் தொடர்புகளைத் தேட இது தேவை.</string>
     <string name="permissions_files_desc">உங்கள் ஆவணங்கள் மற்றும் பிற கோப்புகளைத் தேட இது தேவை.</string>
     <string name="permissions_files_title">கோப்புகள் அணுகல்</string>
@@ -1413,6 +1417,9 @@
     <string name="in_app_browser_unblock_ads">விளம்பரங்களை தடைநீக்கு</string>
     <string name="in_app_browser_block_ads">விளம்பரங்களைத் தடு</string>
     <string name="in_app_browser_desktop_mode">டெஸ்க்டாப் பயன்முறை</string>
+    <string name="in_app_browser_location_title">இருப்பிட அணுகலை அனுமதிக்கவா?</string>
+    <string name="in_app_browser_location_message">%1$s உங்கள் இருப்பிடத்தைப் பயன்படுத்த விரும்புகிறது.</string>
+    <string name="in_app_browser_location_allow">அனுமதி</string>
     <string name="open_with_engine">%1$s உடன் திறக்கவும்</string>
     <string name="search_engine_ai_mode">AI பயன்முறை</string>
     <string name="search_engine_brave">Brave தேடல்</string>

@@ -1,6 +1,6 @@
 # Quick Search – Privacy Policy
 
-Last updated: 2026-12-20
+Last updated: 2026-12-24
 
 Quick Search is an Android app and optional home screen launcher that lets you search apps, contacts, calendar events, device files, notes, bookmarks, settings, notifications, and the web from a single screen, and to see an optional At a Glance summary, reminders, and widgets on your Home screen. This policy explains what data the app accesses, how it is used, and your choices.
 
@@ -35,7 +35,11 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Preferences: Hidden/pinned apps, contacts, files, nicknames, section order, layout choices, aliases, custom search engines, custom tools, pinned notification shortcuts, At a Glance options, Home widget panel layout, and widget settings stored locally. Sensitive items such as AI provider API keys are encrypted with a key held in Android Keystore.
 - AI features (optional): If you add an API key for an AI provider (Google Gemini, OpenAI, Anthropic, Groq, Meta, OpenCode, OpenRouter, or a custom OpenAI-compatible endpoint you configure) and use AI answers, `@help` questions, or custom AI tools, your query and any personal context you provide are sent to that provider to generate a response. When you search with multiple models at once, the query is sent to each provider whose model you picked. OpenRouter (openrouter.ai) forwards requests to the underlying model provider according to your OpenRouter account settings; Quick Search identifies itself to OpenRouter only by app name and project URL. Scheduled Custom Info items in At a Glance send their saved prompt to the provider you chose at the times you schedule, in the background. Custom endpoints, such as a server on your local network, use unencrypted HTTP if you enter an http:// address. Request details may be logged to your device's logcat for troubleshooting, with API keys redacted, and are not sent to the developer.
 - Dictionary (optional): When the dictionary tool is enabled and you search for a definition (for example "define serendipity"), the word you look up is sent to the Free Dictionary API (api.dictionaryapi.dev) to fetch its definition. No API key or other personal data is included.
-- Weather (optional): When you look up the weather, the location name you type or save is sent to Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com) to find the place and fetch its forecast. Your device's GPS location is not used, and no API key or other personal data is included.
+- Weather (optional): When you look up the weather, the location name you type or save is sent to Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com) to find the place and fetch its forecast. Your device's location is used only if you choose Current Location, which is not available in the Google Play version (see Location below). No API key or other personal data is included.
+- Location (optional, GitHub and F-Droid versions only): The Google Play version does not request or use your device's location. In the other versions, it is used only after you allow it, and only for:
+  - Weather: If you choose Current Location, your position is looked up when you check the weather. Coordinates rounded to about 1 km are sent to Open-Meteo to fetch the forecast. Your position is also passed to your device's geocoding service, often provided by Google, to find the name of the town, under that service's privacy policy.
+  - Websites: If a website you open in the in-app browser asks for your location, Quick Search asks you first. If you allow it, your location is shared with that website, which handles it under its own policy. The websites you allow are remembered on your device.
+  Quick Search does not access your location in the background, keep a history of it, or send it to the developer.
 - World clock: City times are calculated on your device; no network request is made.
 - Quick Answer web search (optional): If you add a Tavily or Keenable API key, your Quick Answer query may be sent to the provider you use, Tavily (api.tavily.com) or Keenable (api.keenable.ai), to fetch web results for the answer. Only one provider is used per search. Keenable logs search requests (query, results, IP address, user agent) under its default policy.
 - Device status (At a Glance): Battery charging state, free storage, Do Not Disturb, airplane mode, hotspot, flashlight, and whether your Wi-Fi network needs a sign-in page. This is read on-device only to show At a Glance items and is not stored or shared.
@@ -56,7 +60,8 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - We do not sell data, run ads, or use third-party analytics. No backend operated by the developer receives your data.
 - AI requests are sent directly from your device to the AI provider whose API key you added (over HTTPS for all built-in providers), and to Tavily or Keenable if you added one of their keys. These requests never pass through a developer server. How the provider, Tavily, or Keenable handles that data is governed by their own privacy policies and terms, which you should review before adding a key.
 - Web suggestions, when enabled, send your typed text to Google.
-- Weather lookups send the location name you enter to Open-Meteo, and dictionary lookups send the word to the Free Dictionary API.
+- Weather lookups send the location name you enter, or your approximate coordinates if you choose Current Location, to Open-Meteo, and dictionary lookups send the word to the Free Dictionary API.
+- In the GitHub and F-Droid versions, your location is shared with websites you allow in the in-app browser, and with your device's geocoding service when you use Current Location for weather.
 - Queries you open with other search engines, and pages you open in the in-app browser, are sent to those websites at your direction.
 - Notification actions and replies you send from At a Glance go to the app that posted the notification.
 - Diagnostic logs (optional): Quick Search never sends logs automatically. If you choose to share a log from the app, for example to report a bug, it is shared through the app you pick, such as your email app. The log includes your device model, Android version, app version, memory details, the time, and Quick Search's own recent log output, which can include details of recent AI requests (with API keys redacted). Review the log before sending if you're concerned about its contents.
@@ -80,6 +85,7 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Phone calls (optional): Lets Quick Search place a call directly when you tap call on a contact. Without it, calls open in your dialer instead.
 - Answer phone calls (optional): Used only to end an ongoing call when you tap hang up in At a Glance. Without it, the call screen opens instead.
 - Calendar (optional): Needed to search and show your calendar events. Read-only.
+- Location (optional, GitHub and F-Droid versions only): Used only to get weather for your current location and to share your location with websites you allow in the in-app browser, as described above. The Google Play version does not request this permission.
 - Storage/Media and All files access (optional): Needed to search file names across your device storage, and to show thumbnails and previews. File contents are not searched or indexed. On older Android versions, storage write access is used only to save exported backups and the feature list to your Downloads folder. Scheduled auto-backups only write to the folder you pick through Android's folder picker.
 - Notification access (optional): Used for notification dots, notification history, At a Glance, and media controls, as described above. You grant it in Android settings and can revoke it at any time.
 - Accessibility service (optional): Used only for the double-tap lock gesture, edge swipe, floating button, notch gestures, and SpeedBump and App Lock outside Quick Search, as described above. You must explicitly agree before Quick Search opens Android's Accessibility settings, and you can disable the service at any time in Android settings.
@@ -103,7 +109,7 @@ Quick Search is an Android app and optional home screen launcher that lets you s
 - Set “Open results in” to your default browser in Search Engine settings to open web results there instead of the in-app browser.
 - Clear or turn off search history in settings.
 - Don't grant, or revoke, Usage Access to keep app usage data inaccessible.
-- Turn off or decline Contacts, Phone, Microphone, Calendar, and Storage permissions to keep those data types inaccessible.
+- Turn off or decline Contacts, Phone, Microphone, Calendar, Location, and Storage permissions to keep those data types inaccessible.
 - Don't grant, or revoke, Quick Search's notification access in Android settings to stop notification dots, notification history, and notification-based At a Glance items. You can also hide apps from notification history or clear it in settings.
 - Turn off At a Glance items, Custom Info, reminders, or scheduled auto-backups you don't want.
 - Choose “Not now” when asked about Accessibility access, or turn off “Quick Search” in Android's Accessibility settings, to keep the features that depend on it inactive.

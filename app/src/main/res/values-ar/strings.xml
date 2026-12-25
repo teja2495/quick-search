@@ -1257,6 +1257,9 @@
     <string name="weather_toggle_desc">الطقس للموقع المحدد</string>
     <string name="weather_location_label">الموقع الافتراضي</string>
     <string name="weather_location_hint">مثال: نيويورك، نيويورك</string>
+    <string name="weather_current_location">الموقع الحالي</string>
+    <string name="weather_location_permission_error">اسمح بالوصول إلى الموقع في الأذونات لعرض طقس موقعك الحالي.</string>
+    <string name="weather_current_location_error">تعذّر تحديد موقعك. تأكد من تفعيل خدمة الموقع.</string>
     <string name="weather_error_location_required">أدخل موقعًا أو عيّن موقعًا افتراضيًا في الإعدادات</string>
     <string name="get_weather">عرض الطقس</string>
     <string name="weather_temperature_unit_label">وحدة درجة الحرارة</string>
@@ -1437,6 +1440,7 @@
     <string name="permissions_accessibility_lock_screen_desc">لتفعيل الإيماءات والزر العائم وSpeedBump.</string>
     <string name="permissions_microphone_title">الميكروفون</string>
     <string name="permissions_microphone_desc">مطلوب للكتابة الصوتية مباشرة في شريط البحث، مع رسوم متحركة بسيطة بدلاً من شاشة كاملة.</string>
+    <string name="permissions_location_desc">مطلوب لعرض الطقس المحلي وللمواقع الإلكترونية التي تطلب موقعك.</string>
     <string name="permissions_contacts_desc">مطلوب للبحث في جهات الاتصال الخاصة بك.</string>
     <string name="permissions_files_desc">مطلوب للبحث في ملفاتك ومستنداتك المختلفة.</string>
     <string name="permissions_files_title">إذن الوصول إلى الملفات</string>
@@ -1477,6 +1481,9 @@
     <string name="in_app_browser_unblock_ads">إلغاء حظر الإعلانات</string>
     <string name="in_app_browser_block_ads">حظر الإعلانات</string>
     <string name="in_app_browser_desktop_mode">وضع سطح المكتب</string>
+    <string name="in_app_browser_location_title">هل تريد السماح بالوصول إلى الموقع؟</string>
+    <string name="in_app_browser_location_message">يريد %1$s استخدام موقعك.</string>
+    <string name="in_app_browser_location_allow">السماح</string>
     <string name="open_with_engine">فتح باستخدام %1$s</string>
     <string name="search_engine_ai_mode">AI mode</string>
     <string name="search_engine_brave">Brave Search</string>

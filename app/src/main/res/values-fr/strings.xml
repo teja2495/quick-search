@@ -1198,6 +1198,9 @@
     <string name="weather_toggle_desc">Météo du lieu sélectionné</string>
     <string name="weather_location_label">Lieu par défaut</string>
     <string name="weather_location_hint">Exemple : Paris</string>
+    <string name="weather_current_location">Position actuelle</string>
+    <string name="weather_location_permission_error">Autorisez l’accès à la position dans Autorisations pour voir la météo de votre position actuelle.</string>
+    <string name="weather_current_location_error">Position introuvable. Vérifiez que la localisation est activée.</string>
     <string name="weather_error_location_required">Saisissez un lieu ou configurez un lieu par défaut dans les paramètres</string>
     <string name="get_weather">Obtenir la météo</string>
     <string name="weather_temperature_unit_label">Unité de température</string>
@@ -1374,6 +1377,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Active les gestes, le bouton flottant et SpeedBump.</string>
     <string name="permissions_microphone_title">Micro</string>
     <string name="permissions_microphone_desc">Nécessaire pour la saisie vocale directement dans la barre de recherche, avec une animation discrète au lieu d’un écran plein.</string>
+    <string name="permissions_location_desc">Requis pour la météo locale et les sites web qui demandent votre position.</string>
     <string name="permissions_contacts_desc">Requis pour rechercher vos contacts.</string>
     <string name="permissions_files_desc">Requis pour rechercher parmi vos documents et autres fichiers.</string>
     <string name="permissions_files_title">Accès aux fichiers</string>
@@ -1414,6 +1418,9 @@
     <string name="in_app_browser_unblock_ads">Débloquer les pubs</string>
     <string name="in_app_browser_block_ads">Bloquer les pubs</string>
     <string name="in_app_browser_desktop_mode">Mode ordinateur</string>
+    <string name="in_app_browser_location_title">Autoriser l’accès à la localisation ?</string>
+    <string name="in_app_browser_location_message">%1$s souhaite utiliser votre position.</string>
+    <string name="in_app_browser_location_allow">Autoriser</string>
     <string name="open_with_engine">Ouvrir avec %1$s</string>
     <string name="search_engine_ai_mode">Mode AI</string>
     <string name="search_engine_brave">Brave Search</string>

@@ -109,10 +109,9 @@ internal fun SearchPreferencesDelegate.setAiBackedToolSettings(
                     userPreferences.setWeatherTemperatureUnit(temperatureUnit)
                     userPreferences.setWeatherWindSpeedUnit(windSpeedUnit)
                     updateFeatureState {
-                        val normalizedLocation = location.trim()
                         it.copy(
-                            weatherLocationConfigured = normalizedLocation.isNotBlank(),
-                            weatherLocation = normalizedLocation,
+                            weatherLocationConfigured = userPreferences.getWeatherLocation().isNotBlank(),
+                            weatherLocation = userPreferences.getWeatherLocationLabel(),
                         )
                     }
                 }

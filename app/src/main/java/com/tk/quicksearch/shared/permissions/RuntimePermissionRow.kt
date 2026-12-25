@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.core.content.ContextCompat
+import com.tk.quicksearch.R
 import com.tk.quicksearch.search.utils.PermissionUtils
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 
@@ -16,8 +17,14 @@ internal enum class RuntimePermissionRow(
     val description: (Context, PermissionCardTexts) -> String,
     val icon: () -> ImageVector,
     val refreshRevocations: Boolean = false,
-    val isVisible: (showCalling: Boolean, showCalendar: Boolean, showMicrophone: Boolean) -> Boolean =
-        { _, _, _ -> true },
+    /** Asked for together with [permission], whose answer decides the row's state. */
+    val companionPermission: String? = null,
+    val isVisible: (
+        showCalling: Boolean,
+        showCalendar: Boolean,
+        showMicrophone: Boolean,
+        showLocation: Boolean,
+    ) -> Boolean = { _, _, _, _ -> true },
     private val check: ((Context) -> Boolean)? = null,
 ) {
     CONTACTS(
@@ -35,7 +42,7 @@ internal enum class RuntimePermissionRow(
         { _, texts -> texts.callingDescription },
         { MaterialSymbols.Call },
         refreshRevocations = true,
-        isVisible = { showCalling, _, _ -> showCalling },
+        isVisible = { showCalling, _, _, _ -> showCalling },
     ),
     CALENDAR(
         Manifest.permission.READ_CALENDAR,
@@ -43,7 +50,7 @@ internal enum class RuntimePermissionRow(
         { _, texts -> texts.calendarTitle },
         { _, texts -> texts.calendarDescription },
         { MaterialSymbols.CalendarMonth },
-        isVisible = { _, showCalendar, _ -> showCalendar },
+        isVisible = { _, showCalendar, _, _ -> showCalendar },
     ),
     MICROPHONE(
         Manifest.permission.RECORD_AUDIO,
@@ -52,7 +59,18 @@ internal enum class RuntimePermissionRow(
         { _, texts -> texts.microphoneDescription },
         { MaterialSymbols.Mic },
         refreshRevocations = true,
-        isVisible = { _, _, showMicrophone -> showMicrophone },
+        isVisible = { _, _, showMicrophone, _ -> showMicrophone },
+    ),
+    // Approximate location is enough, so it decides the state; precise is offered in the same prompt.
+    LOCATION(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Position.LAST,
+        { context, _ -> context.getString(R.string.settings_shortcut_location) },
+        { context, _ -> context.getString(R.string.permissions_location_desc) },
+        { MaterialSymbols.MyLocation },
+        refreshRevocations = true,
+        companionPermission = Manifest.permission.ACCESS_FINE_LOCATION,
+        isVisible = { _, _, _, showLocation -> showLocation },
     ),
     ;
 

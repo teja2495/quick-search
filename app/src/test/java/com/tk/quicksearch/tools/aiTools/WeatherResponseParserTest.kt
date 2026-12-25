@@ -1,5 +1,6 @@
 package com.tk.quicksearch.tools.aiTools
 
+import com.tk.quicksearch.search.data.preferences.WeatherPreferences
 import com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit
 import com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit
 import java.time.LocalDate
@@ -129,5 +130,12 @@ class WeatherResponseParserTest {
     fun windSpeedFollowsTemperatureUnit() {
         assertEquals(WeatherWindSpeedUnit.MILES_PER_HOUR, windSpeedUnitFor(WeatherTemperatureUnit.FAHRENHEIT))
         assertEquals(WeatherWindSpeedUnit.KILOMETERS_PER_HOUR, windSpeedUnitFor(WeatherTemperatureUnit.CELSIUS))
+    }
+
+    @Test
+    fun currentLocationIsRecognizedFromTheSettingAndTheSearchBar() {
+        assertTrue(isCurrentWeatherLocation(WeatherPreferences.CURRENT_LOCATION, "Current Location"))
+        assertTrue(isCurrentWeatherLocation("current location", "Current Location"))
+        assertFalse(isCurrentWeatherLocation("Austin, Texas", "Current Location"))
     }
 }

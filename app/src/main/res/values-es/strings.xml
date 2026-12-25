@@ -1198,6 +1198,9 @@
     <string name="weather_toggle_desc">El clima de la ubicación seleccionada</string>
     <string name="weather_location_label">Ubicación predeterminada</string>
     <string name="weather_location_hint">Ejemplo: Madrid</string>
+    <string name="weather_current_location">Ubicación actual</string>
+    <string name="weather_location_permission_error">Permite el acceso a la ubicación en Permisos para ver el tiempo de tu ubicación actual.</string>
+    <string name="weather_current_location_error">No se encontró tu ubicación. Comprueba que la ubicación esté activada.</string>
     <string name="weather_error_location_required">Introduce una ubicación o configura una predeterminada en Ajustes</string>
     <string name="get_weather">Obtener clima</string>
     <string name="weather_temperature_unit_label">Unidad de temperatura</string>
@@ -1374,6 +1377,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Activa los gestos, el botón flotante y SpeedBump.</string>
     <string name="permissions_microphone_title">Micrófono</string>
     <string name="permissions_microphone_desc">Necesario para el dictado por voz directamente en la barra de búsqueda, con una animación discreta en lugar de una pantalla completa.</string>
+    <string name="permissions_location_desc">Necesario para el tiempo local y los sitios web que piden tu ubicación.</string>
     <string name="permissions_contacts_desc">Necesario para buscar tus contactos.</string>
     <string name="permissions_files_desc">Necesario para buscar en tus documentos y otros archivos.</string>
     <string name="permissions_files_title">Acceso a archivos</string>
@@ -1414,6 +1418,9 @@
     <string name="in_app_browser_unblock_ads">Desbloquear anuncios</string>
     <string name="in_app_browser_block_ads">Bloquear anuncios</string>
     <string name="in_app_browser_desktop_mode">Modo escritorio</string>
+    <string name="in_app_browser_location_title">¿Permitir acceso a la ubicación?</string>
+    <string name="in_app_browser_location_message">%1$s quiere usar tu ubicación.</string>
+    <string name="in_app_browser_location_allow">Permitir</string>
     <string name="open_with_engine">Abrir con %1$s</string>
     <string name="search_engine_ai_mode">Modo IA</string>
     <string name="search_engine_brave">Brave Search</string>

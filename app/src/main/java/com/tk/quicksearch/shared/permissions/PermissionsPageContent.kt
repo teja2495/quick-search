@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -73,6 +74,7 @@ internal fun PermissionsPageContent(
             // Voice search in the search bar needs a speech recognition service; without one the
             // system voice screen is used, which needs no permission.
             showMicrophonePermission = !isOnboarding && VoiceRecognition.isSupported(context),
+            showLocationPermission = !isOnboarding && BuildConfig.DEVICE_LOCATION,
             segmented = true,
             showItemIcons = false,
             cardContainer = { cardModifier, content ->

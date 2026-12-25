@@ -1,7 +1,9 @@
 package com.tk.quicksearch.tools.aiTools
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.data.preferences.WeatherPreferences
 import com.tk.quicksearch.search.data.preferences.WeatherTemperatureUnit
 import com.tk.quicksearch.search.data.preferences.WeatherWindSpeedUnit
 import java.time.LocalDate
@@ -152,6 +154,21 @@ internal fun splitLocationQuery(query: String): Pair<String, String?> {
     val parts = query.split(',').map(String::trim).filter(String::isNotEmpty)
     return (parts.firstOrNull().orEmpty()) to parts.drop(1).joinToString(", ").ifBlank { null }
 }
+
+/** What to show for a saved default location, and what a typed one is matched against. */
+internal fun weatherLocationLabel(context: Context, location: String): String =
+    if (location == WeatherPreferences.CURRENT_LOCATION) {
+        context.getString(R.string.weather_current_location)
+    } else {
+        location
+    }
+
+/**
+ * Whether [location], saved or typed, means the device's position. The search bar holds
+ * [currentLocationLabel] after the weather alias runs, so that text counts too.
+ */
+internal fun isCurrentWeatherLocation(location: String, currentLocationLabel: String): Boolean =
+    location == WeatherPreferences.CURRENT_LOCATION || location.equals(currentLocationLabel, ignoreCase = true)
 
 /** Returns geocoding matches in API order; an unmatched search has no `results` key. */
 internal fun parseGeocodingResults(body: String): List<GeocodedLocation> =
