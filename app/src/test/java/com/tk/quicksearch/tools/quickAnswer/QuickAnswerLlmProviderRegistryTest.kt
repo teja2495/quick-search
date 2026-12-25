@@ -22,6 +22,7 @@ class QuickAnswerLlmProviderRegistryTest {
     fun existingProvidersRetainTheirIdsAndPreferenceNames() {
         val legacy = listOf(
             QuickAnswerLlmProviderId.GEMINI to "gemini",
+            QuickAnswerLlmProviderId.PERPLEXITY to "perplexity",
             QuickAnswerLlmProviderId.OPENAI to "openai",
             QuickAnswerLlmProviderId.ANTHROPIC to "anthropic",
             QuickAnswerLlmProviderId.GROQ to "groq",
@@ -51,7 +52,16 @@ class QuickAnswerLlmProviderRegistryTest {
         assertEquals(QuickAnswerLlmProviderId.OPENAI, QuickAnswerLlmProviderId.detectFromApiKey("sk-test"))
         assertEquals(QuickAnswerLlmProviderId.GROQ, QuickAnswerLlmProviderId.detectFromApiKey("gsk_test"))
         assertEquals(QuickAnswerLlmProviderId.META, QuickAnswerLlmProviderId.detectFromApiKey("LLM|test"))
+        assertEquals(QuickAnswerLlmProviderId.PERPLEXITY, QuickAnswerLlmProviderId.detectFromApiKey("pplx-test"))
         assertEquals(QuickAnswerLlmProviderId.GEMINI, QuickAnswerLlmProviderId.detectFromApiKey("unknown-prefix"))
+    }
+
+    @Test
+    fun perplexityIsListedDirectlyBelowGemini() {
+        assertEquals(
+            listOf(QuickAnswerLlmProviderId.GEMINI, QuickAnswerLlmProviderId.PERPLEXITY),
+            QuickAnswerLlmProviderRegistry.ids.take(2),
+        )
     }
 
     @Test

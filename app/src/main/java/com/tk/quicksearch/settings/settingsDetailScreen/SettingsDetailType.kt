@@ -193,6 +193,7 @@ enum class SettingsDetailType(
                     "ai provider",
                     "personal context",
                     "gemini",
+                    "perplexity",
                     "openai",
                     "groq",
                     "openrouter",
@@ -211,7 +212,7 @@ enum class SettingsDetailType(
         searchShortcut = SettingsPageSearchShortcut(
             id = "app_settings_api_key_setup",
             descriptionRes = R.string.settings_api_key_setup_nav_desc,
-            keywords = listOf("api key", "token", "gemini", "openai", "groq", "openrouter", "claude", "meta ai", "tavily", "keenable", "web search", "custom provider"),
+            keywords = listOf("api key", "token", "gemini", "perplexity", "openai", "groq", "openrouter", "claude", "meta ai", "tavily", "keenable", "web search", "custom provider"),
         ),
     ),
     FEATURES_LIST(

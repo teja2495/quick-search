@@ -65,6 +65,7 @@ data class QuickAnswerLlmProviderId(
         private const val CUSTOM_PREFIX = "custom:"
 
         val GEMINI = QuickAnswerLlmProviderId("gemini")
+        val PERPLEXITY = QuickAnswerLlmProviderId("perplexity")
         val OPENAI = QuickAnswerLlmProviderId("openai")
         val ANTHROPIC = QuickAnswerLlmProviderId("anthropic")
         val GROQ = QuickAnswerLlmProviderId("groq")

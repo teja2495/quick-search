@@ -90,6 +90,7 @@ class LlmDefaultModelsTest {
         val expected =
             mapOf(
                 QuickAnswerLlmProviderId.GEMINI to "gemini-helium",
+                QuickAnswerLlmProviderId.PERPLEXITY to "perplexity/sonar",
                 QuickAnswerLlmProviderId.OPENAI to "gpt-6-luna",
                 QuickAnswerLlmProviderId.ANTHROPIC to "claude-sonnet-5-5",
                 QuickAnswerLlmProviderId.GROQ to "openai/gpt-oss-120b",

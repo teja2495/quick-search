@@ -39,7 +39,7 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **31 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser; long-press an engine to open it the other way just once.
 - **Web Suggestions**: Suggestions as you type, with a configurable count.
 - **In-App Browser**: Open results in a built-in browser drawer with ad blocking (allow ads per site), desktop mode, and quick hand-off to your default browser.
-- **Quick Answer**: AI answers with follow-up questions and optional personal context. Works with Gemini, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider, including self-hosted servers on your local network. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
+- **Quick Answer**: AI answers with follow-up questions and optional personal context. Works with Gemini, Perplexity, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider, including self-hosted servers on your local network. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
 - **Custom AI Tools**: Build your own AI-powered tools (requires an API key).
 
 ### 🧰 Tools
