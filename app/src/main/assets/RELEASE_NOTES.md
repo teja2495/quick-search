@@ -1,8 +1,8 @@
-- AI Search is now called Quick Answer, and it no longer needs an API key: get free answers from Wikipedia, or set up an API key to use an AI provider
-- Reminders now have an option to play your ringtone when they're due
-- Updated design for the Search widget
-- Note widget can now show multiple notes
-- Open a WhatsApp chat with any phone number without saving it: just type the number in search
-- SpeedBump pauses are now 10 minutes long and limited to 3 per day
-- Read aloud and share buttons for Quick Answers
-- Edge Swipe Launch option now supports double tap
+- New AI provider: Perplexity
+- Options to Convert files or reduce their size when you long press on any image, PDF, document, video, or audio file in the results
+- You can now test your internet speed directly in Quick Search, just search for "Speed test".
+- New tool: Place Finder. Get a place's address, rating, hours, and phone number with AI (needs an API key)
+- Option to use your current location for weather, AI questions, and websites in the In-App Browser (not available in the Google Play version)
+- App folders now show up in search results
+- Support for MacroDroid
+- Reminders widget refinements
