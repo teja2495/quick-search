@@ -5,6 +5,11 @@ import com.tk.quicksearch.search.apps.FuzzyAppSearchStrategy
 import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
+import com.tk.quicksearch.search.core.SearchSection
+import com.tk.quicksearch.search.searchScreen.TopMatchInputs
+import com.tk.quicksearch.search.searchScreen.TopMatchItem
+import com.tk.quicksearch.search.searchScreen.buildTopMatches
+import com.tk.quicksearch.search.utils.RecentResultRankingUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -114,5 +119,46 @@ class FolderSearchResultsTest {
             )
         assertEquals(setOf(folder, photos), matches.take(2).toSet())
         assertEquals(contains, matches.last())
+    }
+
+    @Test
+    fun matchedFolderIsPartOfTheAppsInTopMatches() {
+        val folder = results(listOf(folder("p", "Work", "a", "b"))).entries.single()
+        val inputs =
+            TopMatchInputs(
+                displayApps = listOf(folder),
+                appShortcuts = emptyList(),
+                contacts = emptyList(),
+                files = emptyList(),
+                settings = emptyList(),
+                appSettings = emptyList(),
+                calendarEvents = emptyList(),
+                reminders = emptyList(),
+                bookmarks = emptyList(),
+                noted = emptyList(),
+                pm = emptyList(),
+                notes = emptyList(),
+                recencyIndex = RecentResultRankingUtils.buildRecencyIndex(emptyList()),
+                getAppNickname = null,
+                getShortcutNickname = null,
+                getContactNickname = { null },
+                getFileNickname = { null },
+                getSettingNickname = null,
+                getEventNickname = null,
+            )
+
+        val match =
+            buildTopMatches(
+                query = "work",
+                inputs = inputs,
+                limit = 3,
+                topMatchesSectionOrder = listOf(SearchSection.APPS),
+                disabledTopMatchesSections = emptySet(),
+                secondaryRankingSignal = SecondaryRankingSignal.RECENCY,
+                otherSearchItemIds = emptyList(),
+                filterStaleCandidates = true,
+            ).single()
+
+        assertEquals(listOf(folder), (match as TopMatchItem.AppGrid).apps)
     }
 }
