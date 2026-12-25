@@ -51,7 +51,13 @@ import com.tk.quicksearch.search.apps.AppLabelText
 import com.tk.quicksearch.search.apps.DraggedPinnedAppAlpha
 import com.tk.quicksearch.search.apps.DraggedPinnedAppScale
 import com.tk.quicksearch.search.apps.RegularAppIconSize
+import com.tk.quicksearch.search.apps.FlatResultTileBottomPadding
+import com.tk.quicksearch.search.apps.FlatResultTileTopPadding
+import com.tk.quicksearch.search.apps.TopResultIndicatorBackgroundAlpha
 import com.tk.quicksearch.search.apps.TopResultIndicatorBottomPadding
+import com.tk.quicksearch.search.apps.TopResultIndicatorHorizontalPadding
+import com.tk.quicksearch.search.apps.appResultIndicatorFillBase
+import com.tk.quicksearch.search.searchScreen.components.rememberPredictedSubmitIndicatorAlpha
 import com.tk.quicksearch.search.apps.TopResultIndicatorTopPadding
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.apps.rememberPinnedGridDragModifier
@@ -123,8 +129,16 @@ internal fun FolderGridItem(
         onPinnedDragEnd: ((Boolean) -> Unit)? = null,
         onMoveToWidgetsPanel: (() -> Unit)? = null,
         onPin: (() -> Unit)? = null,
+        /** The search result Enter opens, highlighted like an app's. */
+        isPredicted: Boolean = false,
+        isFlatResult: Boolean = false,
+        showFullName: Boolean = false,
 ) {
     val view = LocalView.current
+    val indicatorAlpha by rememberPredictedSubmitIndicatorAlpha(isPredicted)
+    val indicatorHorizontalPadding =
+            if (indicatorAlpha > 0f) TopResultIndicatorHorizontalPadding else 0.dp
+    val indicatorFillBase = appResultIndicatorFillBase(showWallpaperBackground)
     val sizeScale = UiPreferences.appIconSizeScale(appIconSizeStep)
     val iconSurfaceSize = DesignTokens.AppIconSize * sizeScale
     val iconSize = RegularAppIconSize * sizeScale
@@ -209,9 +223,23 @@ internal fun FolderGridItem(
         Column(
                 modifier =
                         Modifier.fillMaxWidth()
+                                .background(
+                                        color =
+                                                indicatorFillBase.copy(
+                                                        alpha = TopResultIndicatorBackgroundAlpha * indicatorAlpha,
+                                                ),
+                                        shape = AppShapes.large,
+                                )
                                 .padding(
-                                        top = TopResultIndicatorTopPadding,
-                                        bottom = TopResultIndicatorBottomPadding,
+                                        top = if (isFlatResult) FlatResultTileTopPadding else TopResultIndicatorTopPadding,
+                                        bottom =
+                                                when {
+                                                    !isFlatResult -> TopResultIndicatorBottomPadding
+                                                    showLabel -> FlatResultTileBottomPadding
+                                                    else -> FlatResultTileTopPadding
+                                                },
+                                        start = indicatorHorizontalPadding,
+                                        end = indicatorHorizontalPadding,
                                 ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
@@ -256,6 +284,7 @@ internal fun FolderGridItem(
                 AppLabelText(
                         appName = folderLabel,
                         isOverlayPresentation = isOverlayPresentation,
+                        showFullName = showFullName,
                 )
             }
         }

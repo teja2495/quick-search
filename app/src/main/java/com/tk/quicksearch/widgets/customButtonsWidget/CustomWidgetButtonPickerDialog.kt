@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgets.customButtonsWidget
 
+import com.tk.quicksearch.search.folders.isFolderResult
 import com.tk.quicksearch.shared.ui.components.AppFilterChip
 import android.content.Context
 import android.graphics.Bitmap
@@ -504,7 +505,7 @@ private fun buildCustomWidgetSearchResults(
 ): List<CustomWidgetSearchResult> =
     buildList {
         matchingCommandResults(context, query).forEach { add(it) }
-        state.searchResults.forEach { add(CustomWidgetSearchResult.App(it)) }
+        state.searchResults.filterNot { it.isFolderResult() }.forEach { add(CustomWidgetSearchResult.App(it)) }
         state.appShortcutResults.forEach { add(CustomWidgetSearchResult.AppShortcut(it)) }
         state.contactResults.forEach { add(CustomWidgetSearchResult.Contact(it)) }
         state.fileResults.forEach { add(CustomWidgetSearchResult.File(it)) }

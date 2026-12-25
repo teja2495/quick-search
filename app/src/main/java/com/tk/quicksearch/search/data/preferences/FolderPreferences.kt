@@ -2,6 +2,9 @@ package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
 import com.tk.quicksearch.search.folders.AppFolder
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -20,8 +23,16 @@ class FolderPreferences(
     fun setAllAppsFolders(folders: List<AppFolder>) =
         setFolders(BasePreferences.KEY_ALL_APPS_FOLDERS, folders)
 
-    private fun getFolders(key: String): List<AppFolder> {
-        val stored = prefs.getString(key, null)
+    /** Reuses the last parsed value while the stored text is unchanged, as search reads this per query. */
+    private fun getFolders(key: String): List<AppFolder> =
+        synchronized(parsedFolders) {
+            val stored = prefs.getString(key, null)
+            val cached = parsedFolders[key]
+            if (cached != null && cached.first == stored) return cached.second
+            parseFolders(stored).also { remember(key, stored, it) }
+        }
+
+    private fun parseFolders(stored: String?): List<AppFolder> {
         if (stored.isNullOrBlank()) return emptyList()
         val jsonArray = runCatching { JSONArray(stored) }.getOrNull() ?: return emptyList()
         return buildList {
@@ -51,11 +62,17 @@ class FolderPreferences(
     private fun setFolders(
         key: String,
         folders: List<AppFolder>,
-    ) {
-        if (folders.isEmpty()) {
+    ) = synchronized(parsedFolders) {
+        val stored = if (folders.isEmpty()) null else encodeFolders(folders)
+        if (stored == null) {
             prefs.edit().remove(key).apply()
-            return
+        } else {
+            prefs.edit().putString(key, stored).apply()
         }
+        remember(key, stored, folders)
+    }
+
+    private fun encodeFolders(folders: List<AppFolder>): String {
         val jsonArray = JSONArray()
         folders.forEach { folder ->
             jsonArray.put(
@@ -69,14 +86,34 @@ class FolderPreferences(
                     },
             )
         }
-        prefs.edit().putString(key, jsonArray.toString()).apply()
+        return jsonArray.toString()
     }
 
-    private companion object {
-        const val KEY_ID = "id"
-        const val KEY_NAME = "name"
-        const val KEY_MEMBERS = "members"
-        const val KEY_COLOR = "color"
-        const val KEY_IN_WIDGETS_PANEL = "inWidgetsPanel"
+    private fun remember(
+        key: String,
+        stored: String?,
+        folders: List<AppFolder>,
+    ) {
+        parsedFolders[key] = stored to folders
+        if (key == BasePreferences.KEY_ALL_APPS_FOLDERS) _allAppsFolders.value = folders
+    }
+
+    companion object {
+        /** Stored text and parsed folders by preference key; also the lock for reads and writes. */
+        private val parsedFolders = HashMap<String, Pair<String?, List<AppFolder>>>()
+
+        private val _allAppsFolders = MutableStateFlow<List<AppFolder>>(emptyList())
+
+        /**
+         * The All Apps drawer's folders as last read or saved by any instance. Search reads them
+         * before it can return one, so every folder in its results is already here.
+         */
+        val allAppsFolders: StateFlow<List<AppFolder>> = _allAppsFolders.asStateFlow()
+
+        private const val KEY_ID = "id"
+        private const val KEY_NAME = "name"
+        private const val KEY_MEMBERS = "members"
+        private const val KEY_COLOR = "color"
+        private const val KEY_IN_WIDGETS_PANEL = "inWidgetsPanel"
     }
 }

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -74,20 +75,7 @@ internal fun AppGridItem(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val imageBackgroundIsDark = homeBackgroundIsDark()
-    val indicatorUseLightFill =
-            if (showWallpaperBackground && imageBackgroundIsDark != null) {
-                imageBackgroundIsDark
-            } else {
-                LocalAppIsDarkTheme.current
-            }
-    val primary = MaterialTheme.colorScheme.primary
-    val indicatorFillBase =
-            lerp(
-                AppColors.indicatorBase(lightFill = indicatorUseLightFill),
-                primary,
-                DesignTokens.PredictedSubmitHighlightAccentBlend,
-            )
+    val indicatorFillBase = appResultIndicatorFillBase(showWallpaperBackground)
     val iconResult =
             rememberAppIcon(
                     packageName = appInfo.packageName,
@@ -266,4 +254,22 @@ internal fun AppGridItem(
                 onOpenInSplitScreen = appActions.onOpenInSplitScreen,
         )
     }
+}
+
+/** Fill behind the app or folder result that Enter opens. */
+@Composable
+internal fun appResultIndicatorFillBase(showWallpaperBackground: Boolean): Color {
+    val imageBackgroundIsDark = homeBackgroundIsDark()
+    val indicatorUseLightFill =
+            if (showWallpaperBackground && imageBackgroundIsDark != null) {
+                imageBackgroundIsDark
+            } else {
+                LocalAppIsDarkTheme.current
+            }
+    val primary = MaterialTheme.colorScheme.primary
+    return lerp(
+            AppColors.indicatorBase(lightFill = indicatorUseLightFill),
+            primary,
+            DesignTokens.PredictedSubmitHighlightAccentBlend,
+    )
 }

@@ -1,5 +1,10 @@
 package com.tk.quicksearch.search.apps
 
+import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
+import com.tk.quicksearch.search.folders.ResolvedAppFolder
+import com.tk.quicksearch.search.folders.appFolderMemberKey
+import com.tk.quicksearch.search.models.AppInfo
+
 internal fun <T> appsInVisualGridOrder(
         apps: List<T>,
         columns: Int,
@@ -99,4 +104,59 @@ internal fun <T> itemsFillingGaps(
         }
     }
     return result
+}
+
+/**
+ * Interleaves pinned apps, shortcuts and (in the Pinned tab) [folders] by the saved [gridOrder]
+ * while keeping the apps' and shortcuts' own pinned orders authoritative, so reorders made elsewhere
+ * still apply. Folders have no order of their own, so the grid order places them. With [folders],
+ * which is null outside the Pinned tab, it also keeps the empty cells left by drags into empty space
+ * and leaves out items that are already in a folder.
+ */
+internal fun orderedPinnedGridEntries(
+    pinnedApps: List<AppInfo>,
+    pinnedShortcuts: List<StaticShortcut>,
+    folders: List<ResolvedAppFolder>?,
+    gridOrder: List<String>,
+): List<AppGridEntry> {
+    val folderMemberKeys = folders.orEmpty().flatMapTo(HashSet()) { folder -> folder.members.map { it.memberKey } }
+    val appEntries =
+        pinnedApps.filterNot { appFolderMemberKey(it) in folderMemberKeys }.map { AppGridEntry.App(it) }
+    val shortcutEntries =
+        pinnedShortcuts.filterNot { appFolderMemberKey(it) in folderMemberKeys }.map { AppGridEntry.Shortcut(it) }
+    val rank = gridOrder.withIndex().associate { (index, key) -> key to index }
+    val folderEntries =
+        folders.orEmpty().map { AppGridEntry.Folder(it) }.sortedBy { rank[it.key] ?: Int.MAX_VALUE }
+    val gapEntries =
+        if (folders != null) {
+            gapKeysBeforeLastItem(
+                gridOrder,
+                (appEntries + shortcutEntries + folderEntries).mapTo(HashSet()) { it.key },
+            ).map { AppGridEntry.Gap(it) }
+        } else {
+            emptyList()
+        }
+    if (shortcutEntries.isEmpty() && folderEntries.isEmpty() && gapEntries.isEmpty()) return appEntries
+    // Items not in the grid order yet, such as new pins, fill empty cells before new rows.
+    val (placedEntries, newEntries) =
+        (appEntries + shortcutEntries + folderEntries + gapEntries).partition { it.key in rank }
+    val appIterator = placedEntries.filterIsInstance<AppGridEntry.App>().iterator()
+    val shortcutIterator = placedEntries.filterIsInstance<AppGridEntry.Shortcut>().iterator()
+    val folderIterator = placedEntries.filterIsInstance<AppGridEntry.Folder>().iterator()
+    val placedInGridOrder =
+        placedEntries
+            .sortedBy { rank.getValue(it.key) }
+            .map { entry ->
+                when (entry) {
+                    is AppGridEntry.App -> appIterator.next()
+                    is AppGridEntry.Shortcut -> shortcutIterator.next()
+                    is AppGridEntry.Folder -> folderIterator.next()
+                    is AppGridEntry.Gap -> entry
+                }
+            }
+    return itemsFillingGaps(
+        ordered = placedInGridOrder,
+        added = newEntries,
+        isGap = { it is AppGridEntry.Gap },
+    )
 }

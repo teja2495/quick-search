@@ -462,6 +462,7 @@ fun SearchRoute(
                         onDeleteFolder = viewModel::deleteAppFolder,
                         onMoveFolderToWidgetsPanel = viewModel::moveAppFolderToWidgetsPanel,
                         onPinAllAppsFolder = viewModel::pinAllAppsFolder,
+                        onSaveAllAppsFolders = viewModel::saveAllAppsFolders,
                     )
                 },
             onSuggestionTabSelected = viewModel::setSelectedAppSuggestionTab,

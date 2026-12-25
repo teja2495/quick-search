@@ -49,6 +49,7 @@ class SearchViewModelManagementApiDelegate internal constructor(
     private val lockedAliasSearchSectionProvider: () -> SearchSection?,
     private val refreshRecentItems: () -> Unit,
     private val refreshSecondarySearches: () -> Unit,
+    private val refreshAppResults: () -> Unit,
 ) {
     val folderManager by lazy {
         com.tk.quicksearch.search.folders.FolderManager(
@@ -61,6 +62,7 @@ class SearchViewModelManagementApiDelegate internal constructor(
             pinShortcut = ::pinAppShortcut,
             unpinShortcut = ::unpinAppShortcut,
             reorderPinnedAppGrid = ::reorderPinnedAppGrid,
+            refreshAppResults = refreshAppResults,
         )
     }
 

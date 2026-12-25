@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.folders.isFolderResult
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -680,7 +681,7 @@ internal class SearchPreferencesDelegate(
             buildList {
                 addAll(state.pinnedApps.map { it.packageName })
                 addAll(state.recentApps.map { it.packageName })
-                addAll(state.searchResults.map { it.packageName })
+                addAll(state.searchResults.filterNot { it.isFolderResult() }.map { it.packageName })
             }
 
         iconPackHandler.setIconPackPackage(

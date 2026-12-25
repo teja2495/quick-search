@@ -19,6 +19,10 @@ import com.tk.quicksearch.widgetsPanel.homeWidgetEditTapGuard
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.GestureAllAppsDrawer
+import com.tk.quicksearch.search.folders.FolderSearchResultsPopup
+import com.tk.quicksearch.search.folders.LocalFolderSearchHost
+import com.tk.quicksearch.search.folders.rememberFolderSearchHost
+import com.tk.quicksearch.search.folders.rememberOpenAppOrFolder
 import com.tk.quicksearch.shared.ui.theme.LocalImageBackgroundIsDark
 import com.tk.quicksearch.shared.ui.theme.LocalHomeTextColorOverride
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
@@ -236,9 +240,12 @@ fun SearchScreen(
 ) {
     val directAnswerContactName = stringResource(R.string.direct_answer_contact_name)
 
+    val folderSearchHost = rememberFolderSearchHost()
+    val onAppResultClick = folderSearchHost.rememberOpenAppOrFolder(onAppClick)
+
     val stateResult = SearchScreenStateManagement(
         state = state,
-        onAppClick = onAppClick,
+        onAppClick = onAppResultClick,
         onOpenInSplitScreen = onOpenInSplitScreen,
         onAppInfoClick = onAppInfoClick,
         onUninstallClick = onUninstallClick,
@@ -358,6 +365,7 @@ fun SearchScreen(
         LocalImageBackgroundIsDark provides imageBackgroundIsDark,
         LocalHomeTextColorOverride provides state.homeTextColorOverride,
         LocalHomeWidgetEditGuard provides homeWidgetEditGuard,
+        LocalFolderSearchHost provides folderSearchHost,
         LocalCompactLayoutEnabled provides !state.cardLayoutEnabled,
         com.tk.quicksearch.search.searchScreen.shared.LocalHomeSectionTitlesVisible provides
             (state.cardLayoutEnabled ||
@@ -417,7 +425,7 @@ fun SearchScreen(
             onClearQuery = onClearQuery,
             onVoiceClick = onVoiceClick,
             onSettingsClick = onSettingsClick,
-            onAppClick = onAppClick,
+            onAppClick = onAppResultClick,
             onRequestUsagePermission = onRequestUsagePermission,
             onOtherSearchItemAction = onOtherSearchItemAction,
             onSearchTargetClick = onSearchTargetClick,
@@ -513,6 +521,12 @@ fun SearchScreen(
             params = stateResult.sectionParams.appsParams,
             onHideApp = onHideAppFromAllApps,
             searchFocusRequester = stateResult.searchFocusRequester,
+        )
+        FolderSearchResultsPopup(
+            host = folderSearchHost,
+            state = state,
+            params = stateResult.sectionParams.appsParams,
+            onAppClick = onAppClick,
         )
         SearchScreenDialogLogic(
             state = state,

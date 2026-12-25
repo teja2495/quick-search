@@ -39,6 +39,7 @@ class FolderManager(
     private val pinShortcut: (StaticShortcut) -> Unit,
     private val unpinShortcut: (StaticShortcut) -> Unit,
     private val reorderPinnedAppGrid: (List<String>, List<AppInfo>, List<StaticShortcut>) -> Unit,
+    private val refreshAppResults: () -> Unit,
 ) {
     /** Creates a folder holding [targetKey] then [draggedKey], placed at the target's position. */
     fun createFolder(
@@ -298,6 +299,19 @@ class FolderManager(
     private fun saveFolders(folders: List<AppFolder>) {
         updateFeatureState { it.copy(appFolders = folders) }
         userPreferences.setAppFolders(folders)
+        refreshFolderResults()
+    }
+
+    /** Saves changes made to an All Apps drawer folder opened from the search results. */
+    fun saveAllAppsFolders(folders: List<AppFolder>) {
+        userPreferences.setAllAppsFolders(folders)
+        refreshFolderResults()
+    }
+
+    /** Folders are matched with the apps, so a change during a search can alter its results. */
+    private fun refreshFolderResults() {
+        if (resultsStateProvider().query.isBlank()) return
+        scope.launch(Dispatchers.Default) { refreshAppResults() }
     }
 
     private fun unpinMember(memberKey: String) {

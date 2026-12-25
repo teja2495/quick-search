@@ -17,4 +17,6 @@ data class AppGridFolderActions(
     val onMoveFolderToWidgetsPanel: (folderId: String, orderKeys: List<String>) -> Unit = { _, _ -> },
     /** Pins a copy of an All Apps drawer folder to the Pinned tab. */
     val onPinAllAppsFolder: ((AppFolder) -> Unit)? = null,
+    /** Saves the All Apps drawer folders after one found by search is changed. */
+    val onSaveAllAppsFolders: ((List<AppFolder>) -> Unit)? = null,
 )

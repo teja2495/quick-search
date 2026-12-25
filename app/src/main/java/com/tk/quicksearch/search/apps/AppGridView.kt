@@ -35,6 +35,7 @@ import com.tk.quicksearch.shared.util.getAppGridColumns
 import com.tk.quicksearch.search.folders.AppFolder
 import com.tk.quicksearch.search.folders.AppFolderMember
 import com.tk.quicksearch.search.folders.AppGridFolderActions
+import com.tk.quicksearch.search.folders.LocalFolderSearchHost
 import com.tk.quicksearch.search.folders.appFolderMemberKey
 import com.tk.quicksearch.search.folders.homeFolders
 import com.tk.quicksearch.search.folders.ResolvedAppFolder
@@ -245,68 +246,13 @@ fun AppGridView(
                 AppSuggestionTabType.RECENTS in enabledSuggestionTabs -> AppSuggestionTabType.RECENTS
                 else -> AppSuggestionTabType.MOST_USED
             }
-    // Interleaves pinned apps, shortcuts and (in the Pinned tab) folders by the saved grid order
-    // while keeping the apps' and shortcuts' own pinned orders authoritative, so reorders made
-    // elsewhere still apply. Folders have no order of their own, so the grid order places them.
-    // The Pinned tab also keeps the empty cells left by drags into empty space, and fills its last
-    // row with empty cells so items can be dropped there.
-    fun orderedPinnedItems(pinned: List<AppInfo>, includeFolders: Boolean): List<AppGridEntry> {
-        val appEntries =
-                pinned
-                        .filterNot { includeFolders && appFolderMemberKey(it) in folderMemberKeys }
-                        .map { AppGridEntry.App(it) }
-        val shortcutEntries =
-                pinnedGridShortcuts
-                        .filterNot { includeFolders && appFolderMemberKey(it) in folderMemberKeys }
-                        .map { AppGridEntry.Shortcut(it) }
-        val rank = pinnedAppGridOrder.withIndex().associate { (index, key) -> key to index }
-        val folderEntries =
-                if (includeFolders) {
-                    pinnedFolders
-                            .map { AppGridEntry.Folder(it) }
-                            .sortedBy { rank[it.key] ?: Int.MAX_VALUE }
-                } else {
-                    emptyList()
-                }
-        val gapEntries =
-                if (includeFolders) {
-                    gapKeysBeforeLastItem(
-                                    pinnedAppGridOrder,
-                                    (appEntries + shortcutEntries + folderEntries)
-                                            .mapTo(HashSet()) { it.key },
-                            )
-                            .map { AppGridEntry.Gap(it) }
-                } else {
-                    emptyList()
-                }
-        if (shortcutEntries.isEmpty() && folderEntries.isEmpty() && gapEntries.isEmpty()) {
-            return appEntries
-        }
-        // Items not in the grid order yet, such as new pins, fill empty cells before new rows.
-        val (placedEntries, newEntries) =
-                (appEntries + shortcutEntries + folderEntries + gapEntries).partition {
-                    it.key in rank
-                }
-        val appIterator = placedEntries.filterIsInstance<AppGridEntry.App>().iterator()
-        val shortcutIterator = placedEntries.filterIsInstance<AppGridEntry.Shortcut>().iterator()
-        val folderIterator = placedEntries.filterIsInstance<AppGridEntry.Folder>().iterator()
-        val placedInGridOrder =
-                placedEntries
-                        .sortedBy { rank.getValue(it.key) }
-                        .map { entry ->
-                            when (entry) {
-                                is AppGridEntry.App -> appIterator.next()
-                                is AppGridEntry.Shortcut -> shortcutIterator.next()
-                                is AppGridEntry.Folder -> folderIterator.next()
-                                is AppGridEntry.Gap -> entry
-                            }
-                        }
-        return itemsFillingGaps(
-                ordered = placedInGridOrder,
-                added = newEntries,
-                isGap = { it is AppGridEntry.Gap },
-        )
-    }
+    fun orderedPinnedItems(pinned: List<AppInfo>, includeFolders: Boolean): List<AppGridEntry> =
+            orderedPinnedGridEntries(
+                    pinnedApps = pinned,
+                    pinnedShortcuts = pinnedGridShortcuts,
+                    folders = if (includeFolders) pinnedFolders else null,
+                    gridOrder = pinnedAppGridOrder,
+            )
     fun orderedPinnedEntries(pinned: List<AppInfo>, includeFolders: Boolean): List<AppGridEntry> {
         if (!includeFolders) return orderedPinnedItems(pinned, includeFolders = false)
         return itemsFilledToGridRows(
@@ -365,9 +311,11 @@ fun AppGridView(
             )
         }
     }
+    // Matched folders arrive among the app results; the host turns them back into folders.
+    val folderSearchHost = LocalFolderSearchHost.current
     val activeGridEntries =
             if (selectedSuggestionTabItem == null) {
-                remember(activeApps) { activeApps.map { AppGridEntry.App(it) } }
+                remember(activeApps, folderSearchHost.folders) { folderSearchHost.gridEntries(activeApps) }
             } else {
                 gridEntriesFor(selectedSuggestionTabItem.type, activeApps)
             }
@@ -558,9 +506,19 @@ fun AppGridView(
                             reorderPinnedApps =
                                     selectedSuggestionTabType == AppSuggestionTabType.PINNED,
                             onMergeEntries = onMergePinnedEntries,
-                            onFolderClick = { openFolderId = it.id },
-                            onDeleteFolder = onDeletePinnedFolder,
-                            onMoveFolderToWidgetsPanel = onMovePinnedFolderToWidgetsPanel,
+                            onFolderClick = {
+                                if (isSearching) folderSearchHost.open(it.id) else openFolderId = it.id
+                            },
+                            onDeleteFolder = if (isSearching) folderSearchHost::delete else onDeletePinnedFolder,
+                            onMoveFolderToWidgetsPanel =
+                                    if (isSearching) {
+                                        folderSearchHost::moveToWidgetsPanel
+                                    } else {
+                                        onMovePinnedFolderToWidgetsPanel
+                                    },
+                            canMoveFolderToWidgetsPanel = {
+                                !isSearching || folderSearchHost.canMoveToWidgetsPanel(it)
+                            },
                     )
                 }
                 if (shouldShowAllAppsButton) {

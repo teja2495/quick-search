@@ -9,6 +9,8 @@ import com.tk.quicksearch.search.data.PriorAppUsageReader
 import com.tk.quicksearch.search.data.preferences.AppLaunchStats
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.applyCatalogRemoval
+import com.tk.quicksearch.search.folders.FolderSearchResults
+import com.tk.quicksearch.search.folders.SearchableFolders
 import com.tk.quicksearch.search.fuzzy.FuzzySearchConfig
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.utils.SearchQueryContext
@@ -104,10 +106,20 @@ class AppSearchManager(
         val entries: Array<PreparedAppSearchData>,
     )
 
+    /** An app source with the user's folders added, reused until one of its inputs changes. */
+    private class FolderAwareSource(
+        val apps: List<AppInfo>,
+        val catalogVersion: Long,
+        val folders: SearchableFolders,
+        val folderResults: FolderSearchResults,
+        val source: List<AppInfo>,
+    )
+
     private var noMatchPrefix: String? = null
     private val searchTextCache = SearchTextCache()
     @Volatile private var preparedAppSearchData: Map<String, PreparedAppSearchData> = emptyMap()
     @Volatile private var alignedPreparedCatalog: AlignedPreparedCatalog? = null
+    @Volatile private var folderAwareSource: FolderAwareSource? = null
 
     private var fuzzySearchStrategy =
         FuzzyAppSearchStrategy(
@@ -374,7 +386,7 @@ class AppSearchManager(
         )
     }
 
-    /** Query-path variant used by the keystroke search. */
+    /** Query-path variant used by the keystroke search. Folders are matched along with [source]. */
     fun deriveMatches(
         queryContext: SearchQueryContext,
         source: List<AppInfo>,
@@ -382,11 +394,12 @@ class AppSearchManager(
         ensureActive: () -> Unit = {},
     ): List<AppInfo> {
         val prepared = preparedAppSearchDataForQuery()
-        val aligned = alignedPreparedDataFor(source, prepared)
-        return AppSearchAlgorithm.findMatches(
+        val folderAware = folderAwareSourceFor(source)
+        val aligned = alignedPreparedDataFor(folderAware.source, prepared)
+        val matches = AppSearchAlgorithm.findMatches(
             queryContext = queryContext,
-            source = source,
-            limit = limit,
+            source = folderAware.source,
+            limit = limit + folderAware.folderResults.duplicateCount,
             fuzzySearchStrategy = fuzzySearchStrategy,
             appNicknames = cachedAppNicknames,
             secondaryRankingSignal = userPreferences.getSecondaryRankingSignal(),
@@ -394,6 +407,25 @@ class AppSearchManager(
             textCache = searchTextCache,
             ensureActive = ensureActive,
         )
+        return folderAware.folderResults.withoutDuplicates(matches).take(limit)
+    }
+
+    private fun folderAwareSourceFor(apps: List<AppInfo>): FolderAwareSource {
+        val version = catalogVersion
+        val folders =
+            SearchableFolders(
+                pinned = userPreferences.getAppFolders(),
+                allApps = userPreferences.getAllAppsFolders(),
+                allAppsHiddenKeys = userPreferences.getAllAppsHiddenPackages(),
+            )
+        folderAwareSource
+            ?.takeIf { it.apps === apps && it.catalogVersion == version && it.folders == folders }
+            ?.let { return it }
+        val folderResults = FolderSearchResults.from(folders, cachedApps)
+        // Folders go first so the fuzzy candidate budget, spent in source order, never skips them.
+        val source = if (folderResults.entries.isEmpty()) apps else folderResults.entries + apps
+        return FolderAwareSource(apps, version, folders, folderResults, source)
+            .also { folderAwareSource = it }
     }
 
     private fun alignedPreparedDataFor(

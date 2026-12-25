@@ -94,6 +94,7 @@ internal fun AppGrid(
         onFolderClick: (ResolvedAppFolder) -> Unit = {},
         onDeleteFolder: (ResolvedAppFolder) -> Unit = {},
         onMoveFolderToWidgetsPanel: ((ResolvedAppFolder) -> Unit)? = null,
+        canMoveFolderToWidgetsPanel: (ResolvedAppFolder) -> Boolean = { true },
         dropTarget: AppGridDropTarget? = null,
 ) {
     var displayedEntries by remember(reorderPinnedApps) { mutableStateOf(entries) }
@@ -524,7 +525,13 @@ internal fun AppGrid(
                                 folder = entry.folder,
                                 onClick = { onFolderClick(entry.folder) },
                                 onDelete = { onDeleteFolder(entry.folder) },
-                                onMoveToWidgetsPanel = onMoveFolderToWidgetsPanel?.let { move -> { move(entry.folder) } },
+                                onMoveToWidgetsPanel =
+                                        onMoveFolderToWidgetsPanel
+                                                ?.takeIf { canMoveFolderToWidgetsPanel(entry.folder) }
+                                                ?.let { move -> { move(entry.folder) } },
+                                isPredicted = entry.key == predictedAppKey,
+                                isFlatResult = isFlatResult,
+                                showFullName = showFullAppNames,
                                 iconPackPackage = iconPackPackage,
                                 showLabel = showAppLabels,
                                 isOverlayPresentation = isOverlayPresentation,
@@ -634,7 +641,13 @@ internal fun AppGrid(
                                     folder = entry.folder,
                                     onClick = { onFolderClick(entry.folder) },
                                     onDelete = { onDeleteFolder(entry.folder) },
-                                    onMoveToWidgetsPanel = onMoveFolderToWidgetsPanel?.let { move -> { move(entry.folder) } },
+                                    onMoveToWidgetsPanel =
+                                        onMoveFolderToWidgetsPanel
+                                                ?.takeIf { canMoveFolderToWidgetsPanel(entry.folder) }
+                                                ?.let { move -> { move(entry.folder) } },
+                                isPredicted = entry.key == predictedAppKey,
+                                isFlatResult = isFlatResult,
+                                showFullName = showFullAppNames,
                                     iconPackPackage = iconPackPackage,
                                     showLabel = showAppLabels,
                                     isOverlayPresentation = isOverlayPresentation,

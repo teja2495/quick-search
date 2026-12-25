@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.apps
 
+import com.tk.quicksearch.search.folders.isFolderResult
 import android.app.Application
 import com.tk.quicksearch.search.core.IconPackInfo
 import com.tk.quicksearch.search.core.SearchUiState
@@ -147,7 +148,7 @@ class IconPackService(
     ) {
         searchResultIconPrefetchJob?.cancel()
         if (searchResults.isEmpty()) return
-        val requests = searchResults.map { AppIconRequest(it.packageName, it.userHandleId) }
+        val requests = searchResults.filterNot { it.isFolderResult() }.map { AppIconRequest(it.packageName, it.userHandleId) }
         val iconPack = selectedIconPackPackage
         searchResultIconPrefetchJob =
             scope.launch(Dispatchers.IO) {
@@ -198,6 +199,7 @@ class IconPackService(
         // Same cache-key inputs as the grid's rememberAppIcon (shape, work profile), or nothing hits.
         val requests =
             (pinnedApps + recents + searchResults.take(10)) // 10 is default GRID_ITEM_COUNT
+                .filterNot { it.isFolderResult() }
                 .map { AppIconRequest(it.packageName, it.userHandleId) }
         if (requests.isEmpty()) return
 
