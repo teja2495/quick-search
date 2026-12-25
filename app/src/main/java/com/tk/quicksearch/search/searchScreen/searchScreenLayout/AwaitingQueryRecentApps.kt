@@ -169,7 +169,7 @@ internal fun AwaitingQueryRecentApps(
         disabledShortcutIds = appsParams.disabledAppShortcutIds,
         modifier = modifier.fillMaxWidth(),
         rowCount = appsParams.rowCount,
-        phoneColumnOverride = appsParams.phoneColumnOverride,
+        appColumns = appsParams.appColumns,
         appIconSizeStep = appsParams.appIconSizeStep,
         iconPackPackage = appsParams.iconPackPackage,
         appIconShape = appsParams.appIconShape,

@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">आप यहां से Quick Search अनइंस्टॉल नहीं कर सकते।</string>
     <string name="failed_to_refresh_apps">ऐप्स रिफ्रेश नहीं हो सके</string>
     <string name="settings_app_columns_title">प्रति पंक्ति ऐप्स</string>
+    <string name="settings_app_columns_suggestions_and_results">ऐप सुझाव और परिणाम</string>
+    <string name="settings_app_columns_all_apps_drawer">सभी ऐप्स ड्रॉअर</string>
     <string name="settings_app_result_rows_title">ऐप परिणाम पंक्तियाँ</string>
     <string name="settings_app_icon_size_title">ऐप आइकन आकार</string>
     <string name="settings_app_info_install_date">इंस्टॉल की तारीख</string>

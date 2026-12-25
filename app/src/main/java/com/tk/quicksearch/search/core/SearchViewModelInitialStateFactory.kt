@@ -328,9 +328,9 @@ internal object SearchViewModelInitialStateFactory {
                         ?: startupPreferencesReader.getAppIconSizeStep(),
                 // Without this the first frame lays the grid out at the default column count, then
                 // every tile slides into place once the saved count loads.
-                phoneAppGridColumns =
-                    startupSnapshot?.phoneAppGridColumns
-                        ?: startupPreferencesReader.getPhoneAppGridColumns(),
+                appGridColumns =
+                    startupSnapshot?.appGridColumns
+                        ?: startupPreferencesReader.getAppGridColumns(),
                 appIconShape = startupPreferencesReader.getAppIconShape(),
                 themedIconsEnabled = startupPreferencesReader.isThemedIconsEnabled(),
                 deviceThemeEnabled = startupPreferencesReader.isDeviceThemeEnabled(),

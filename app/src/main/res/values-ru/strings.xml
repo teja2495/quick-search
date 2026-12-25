@@ -398,6 +398,8 @@
     <string name="error_uninstall_self">Вы не можете удалить Quick Search отсюда.</string>
     <string name="failed_to_refresh_apps">Не удалось обновить список приложений</string>
     <string name="settings_app_columns_title">Приложений в строке</string>
+    <string name="settings_app_columns_suggestions_and_results">Подсказки приложений и результаты</string>
+    <string name="settings_app_columns_all_apps_drawer">Панель всех приложений</string>
     <string name="settings_app_result_rows_title">Строки результатов приложений</string>
     <string name="settings_app_icon_size_title">Размер значков</string>
     <string name="settings_app_info_install_date">Дата установки</string>

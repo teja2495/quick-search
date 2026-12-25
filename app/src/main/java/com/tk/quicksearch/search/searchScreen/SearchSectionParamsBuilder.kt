@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -44,8 +45,8 @@ internal fun buildSectionParams(
     onAppSettingWebSuggestionsCountChange: (Int) -> Unit,
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
     appSettingWebSuggestionsCount: Int,
-    appSettingPhoneAppGridColumns: Int,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     appSettingAppResultRowCount: Int,
     onAppSettingAppResultRowCountChange: (Int) -> Unit,
     onPinSetting: (DeviceSetting) -> Unit,
@@ -305,8 +306,8 @@ internal fun buildSectionParams(
             state.settingResults, state.appSettingResults, derivedState.pinnedSettingIds,
             derivedState.isSearching, state.showWallpaperBackground, onSettingClick, onAppSettingClick,
             onAppSettingToggle, onAppSettingWebSuggestionsCountChange, isAppSettingToggleChecked,
-            appSettingWebSuggestionsCount, appSettingPhoneAppGridColumns,
-            onAppSettingPhoneAppGridColumnsChange, appSettingAppResultRowCount,
+            appSettingWebSuggestionsCount, appSettingAppGridColumns,
+            onAppSettingAppGridColumnsChange, appSettingAppResultRowCount,
             onAppSettingAppResultRowCountChange, onPinSetting, onUnpinSetting, onMovePinnedSetting,
             onExcludeSetting, getSettingNickname, onUpdateNicknameDialogState, onUpdateTriggerDialogState,
             getSettingTrigger, onUpdateExpandedSection, expandedSection,
@@ -322,8 +323,8 @@ internal fun buildSectionParams(
                 onAppSettingWebSuggestionsCountChange = onAppSettingWebSuggestionsCountChange,
                 isAppSettingToggleChecked = isAppSettingToggleChecked,
                 appSettingWebSuggestionsCount = appSettingWebSuggestionsCount,
-                appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-                onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+                appSettingAppGridColumns = appSettingAppGridColumns,
+                onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
                 appSettingAppResultRowCount = appSettingAppResultRowCount,
                 onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
                 onTogglePin = { setting ->
@@ -525,7 +526,7 @@ internal fun buildSectionParams(
             derivedState.isSearching, state.hasUsagePermission, state.selectedAppSuggestionTab,
             state.appSuggestionsEnabled, state.enabledAppSuggestionTabs, derivedState.hasAppResults,
             state.showAllAppsButton, derivedState.pinnedPackageNames, state.disabledAppShortcutIds,
-            derivedState.visibleRowCount, state.phoneAppGridColumns, state.appIconSizeStep,
+            derivedState.visibleRowCount, state.appGridColumns, state.appIconSizeStep,
             state.selectedIconPackPackage, state.appIconShape, state.themedIconsEnabled, state.showAppLabels,
             state.oneHandedMode, state.isInitializing, state.startupPhase, state.showWallpaperBackground,
             state.notificationDotsEnabled, state.notificationCountsEnabled, state.showUpdateCard, state.isUpdateReadyToInstall,
@@ -575,7 +576,7 @@ internal fun buildSectionParams(
                 getAppNickname = getAppNickname,
                 getAppTrigger = getAppTrigger,
                 rowCount = derivedState.visibleRowCount,
-                phoneColumnOverride = state.phoneAppGridColumns,
+                appColumns = state.appGridColumns,
                 appIconSizeStep = state.appIconSizeStep,
                 iconPackPackage = state.selectedIconPackPackage,
                 appIconShape = state.appIconShape,

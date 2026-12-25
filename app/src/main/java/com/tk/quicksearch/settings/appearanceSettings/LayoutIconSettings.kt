@@ -1,6 +1,7 @@
 package com.tk.quicksearch.settings.appearanceSettings
 
 import androidx.compose.material3.Icon
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +55,7 @@ import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.settings.shared.SettingsToggleWithCheckbox
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
-import com.tk.quicksearch.shared.util.isTablet
+import com.tk.quicksearch.shared.util.currentAppColumnsRange
 
 /**
  * Collapsible Apps card: icon size, grid columns, app labels (with full names), icon shape, icon
@@ -66,8 +67,10 @@ fun AppIconCard(
         onToggleAppLabels: (Boolean) -> Unit,
         showFullAppNames: Boolean = false,
         onToggleFullAppNames: (Boolean) -> Unit = {},
-        phoneAppGridColumns: Int = UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
-        onSetPhoneAppGridColumns: (Int) -> Unit = {},
+        appGridColumns: AppColumns = AppColumns.Default,
+        onSetAppGridColumns: (AppColumns) -> Unit = {},
+        allAppsColumns: AppColumns = AppColumns.Default,
+        onSetAllAppsColumns: (AppColumns) -> Unit = {},
         appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         onSetAppIconSizeStep: (Int) -> Unit = {},
         iconPackTitle: String,
@@ -89,9 +92,8 @@ fun AppIconCard(
         lastIconSizeStep = appIconSizeStep
     }
 
-    val showColumns = !isTablet()
     // The header tile, then size, labels, icon pack and shape, plus columns and themed icons.
-    val count = 5 + (if (showColumns) 1 else 0) + (if (showThemedIconsToggle) 1 else 0)
+    val count = 6 + (if (showThemedIconsToggle) 1 else 0)
     ExpandableSegmentedGroup(
         title = stringResource(R.string.section_apps),
         icon = MaterialSymbols.Apps,
@@ -137,11 +139,18 @@ fun AppIconCard(
                 )
         }
 
-        if (showColumns) {
-            SegmentedTile(index = index++, count = count) {
-                AppColumnsSelector(
-                        selectedColumns = phoneAppGridColumns,
-                        onSelectColumns = onSetPhoneAppGridColumns,
+        SegmentedTile(index = index++, count = count) {
+            SegmentedTileContent {
+                Text(
+                        text = stringResource(R.string.settings_app_columns_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                )
+                AppColumnsChoices(
+                        appColumns = appGridColumns,
+                        onSelectAppColumns = onSetAppGridColumns,
+                        allAppsColumns = allAppsColumns,
+                        onSelectAllAppsColumns = onSetAllAppsColumns,
                 )
             }
         }
@@ -297,26 +306,50 @@ private fun AppIconCornerPreview(cornerPercent: Int) {
     }
 }
 
+/**
+ * Apps Per Row choices: one for the app suggestions and app results, one for the All Apps drawer.
+ * Offers the options for the current window width; each width range keeps its own choice.
+ * Shared by the settings tile and the setting's search result.
+ */
 @Composable
-private fun AppColumnsSelector(
-        selectedColumns: Int,
-        onSelectColumns: (Int) -> Unit,
+internal fun AppColumnsChoices(
+        appColumns: AppColumns,
+        onSelectAppColumns: (AppColumns) -> Unit,
+        allAppsColumns: AppColumns,
+        onSelectAllAppsColumns: (AppColumns) -> Unit,
+        modifier: Modifier = Modifier,
 ) {
-    // Same layout as the App Result Rows setting: title above full-width, equal choices.
-    SegmentedTileContent {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium)) {
+        AppColumnsChoice(
+                label = stringResource(R.string.settings_app_columns_suggestions_and_results),
+                columns = appColumns,
+                onSelectColumns = onSelectAppColumns,
+        )
+        AppColumnsChoice(
+                label = stringResource(R.string.settings_app_columns_all_apps_drawer),
+                columns = allAppsColumns,
+                onSelectColumns = onSelectAllAppsColumns,
+        )
+    }
+}
+
+@Composable
+private fun AppColumnsChoice(
+        label: String,
+        columns: AppColumns,
+        onSelectColumns: (AppColumns) -> Unit,
+) {
+    val range = currentAppColumnsRange()
+    Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
         Text(
-                text = stringResource(R.string.settings_app_columns_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         ConnectedChoiceGroup(
-                options =
-                        listOf(
-                                ChoiceOption(4, stringResource(R.string.settings_app_columns_4)),
-                                ChoiceOption(5, stringResource(R.string.settings_app_columns_5)),
-                        ),
-                selected = if (selectedColumns == 4) 4 else 5,
-                onSelect = onSelectColumns,
+                options = range.options.map { ChoiceOption(it, it.toString()) },
+                selected = columns[range],
+                onSelect = { count -> if (count != columns[range]) onSelectColumns(columns.with(range, count)) },
         )
     }
 }

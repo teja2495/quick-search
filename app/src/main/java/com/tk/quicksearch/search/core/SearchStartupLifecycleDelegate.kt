@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -87,7 +88,7 @@ internal data class SearchLoadedPreferencesSnapshot(
     val selectedAppSuggestionTab: AppSuggestionTabType,
     val enabledAppSuggestionTabs: Set<AppSuggestionTabType>,
     val showAppLabels: Boolean,
-    val phoneAppGridColumns: Int,
+    val appGridColumns: AppColumns,
     val appIconSizeStep: Int,
     val appIconShape: AppIconShape,
     val launcherAppIcon: LauncherAppIcon,

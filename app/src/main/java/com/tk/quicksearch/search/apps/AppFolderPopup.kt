@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.apps
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.notificationDots.NotificationBadges
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.data.preferences.ResultTrigger
@@ -42,7 +43,7 @@ internal fun AppFolderPopup(
         pinnedPackageNames: Set<String>,
         shortcutsByPackage: Map<String, List<StaticShortcut>>,
         shortcutActions: AppGridShortcutActions?,
-        phoneColumnOverride: Int,
+        appColumns: AppColumns,
         appIconSizeStep: Int,
         iconPackPackage: String?,
         appIconShape: AppIconShape,
@@ -106,7 +107,7 @@ internal fun AppFolderPopup(
                 getAppTrigger = getAppTrigger,
                 pinnedPackageNames = pinnedPackageNames,
                 shortcutsByPackage = shortcutsByPackage,
-                phoneColumnOverride = phoneColumnOverride,
+                appColumns = appColumns,
                 appIconSizeStep = appIconSizeStep,
                 iconPackPackage = iconPackPackage,
                 showAppLabels = true,

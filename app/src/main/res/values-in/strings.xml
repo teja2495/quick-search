@@ -395,6 +395,8 @@
     <string name="error_uninstall_self">Anda tidak dapat mencopot pemasangan Quick Search dari sini.</string>
     <string name="failed_to_refresh_apps">Gagal memperbarui aplikasi</string>
     <string name="settings_app_columns_title">Aplikasi Per Baris</string>
+    <string name="settings_app_columns_suggestions_and_results">Saran Aplikasi dan Hasil</string>
+    <string name="settings_app_columns_all_apps_drawer">Laci Semua Aplikasi</string>
     <string name="settings_app_result_rows_title">Baris Hasil Aplikasi</string>
     <string name="settings_app_icon_size_title">Ukuran Ikon Aplikasi</string>
     <string name="settings_app_info_install_date">Tanggal Pemasangan</string>

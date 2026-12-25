@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.startup
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.search.data.preferences.AppColumnsRange
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.BrowserApp
@@ -32,6 +34,7 @@ class StartupSurfaceSnapshotJsonTest {
                 openKeyboardOnLaunch = true,
                 fontScaleMultiplier = 1.02f,
                 showAppLabels = false,
+                appGridColumns = AppColumns.Default.with(AppColumnsRange.NARROW, 5).with(AppColumnsRange.MEDIUM, 8),
                 appSuggestionsEnabled = true,
                 suggestedApps =
                     listOf(

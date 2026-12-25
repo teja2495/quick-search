@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -286,7 +287,8 @@ data class SearchUiConfigState(
         val overlayTransparency: Float = UiPreferences.DEFAULT_OVERLAY_TRANSPARENCY,
         // App display preferences
         val showAppLabels: Boolean = true,
-        val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+        val appGridColumns: AppColumns = AppColumns.Default,
+        val allAppsColumns: AppColumns = AppColumns.Default,
         val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         val appIconShape: AppIconShape = AppIconShape.DEFAULT,
         val launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,

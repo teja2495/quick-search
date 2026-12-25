@@ -90,7 +90,7 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
     // Pinned shortcuts shown in the app grid do not also render as a pinned section.
     val hasPinnedAppShortcuts =
         state.pinnedAppShortcuts.isNotEmpty() && !state.pinnedAppShortcutsInAppGrid
-    val columns = getAppGridColumns(state.phoneAppGridColumns)
+    val columns = getAppGridColumns(state.appGridColumns)
     val visibleRowCount =
         if (isSearching) {
             state.appResultRowCount

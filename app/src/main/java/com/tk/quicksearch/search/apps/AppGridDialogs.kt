@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.apps
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.R
 import androidx.compose.animation.EnterExitState
 import androidx.activity.compose.BackHandler
@@ -142,11 +143,13 @@ internal fun AllAppsDrawer(
     var selectedSort by remember { mutableStateOf(AppSortOption.NAME to AppSortOption.NAME.defaultAscending) }
     var isLoaded by remember(preferences) { mutableStateOf(false) }
     var showPrivateSpaceApps by remember(preferences) { mutableStateOf(true) }
+    var drawerColumns by remember(preferences) { mutableStateOf(AppColumns.Default) }
     val folderState = remember(preferences) { AllAppsFoldersState(save = preferences::setAllAppsFolders) }
     LaunchedEffect(preferences) {
         withContext(Dispatchers.IO) {
             folderState.load(preferences.getAllAppsFolders())
             showPrivateSpaceApps = preferences.uiPreferences.isAllAppsPrivateSpaceShown()
+            drawerColumns = preferences.uiPreferences.getAllAppsColumns()
         }
         isLoaded = true
     }
@@ -454,7 +457,7 @@ internal fun AllAppsDrawer(
         ) {
             LazyVerticalGrid(
                     state = gridState,
-                    columns = GridCells.Fixed(getAppGridColumns(phoneColumnOverride = AllAppsPhoneColumns)),
+                    columns = GridCells.Fixed(getAppGridColumns(appColumns = drawerColumns)),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(
                         bottom = if (!isSelecting) 0.dp else SelectionToolbarAreaHeight,
@@ -716,7 +719,7 @@ internal fun AllAppsDrawer(
             pinnedPackageNames = pinnedPackageNames,
             shortcutsByPackage = shortcutsByPackage,
             shortcutActions = null,
-            phoneColumnOverride = AllAppsPhoneColumns,
+            appColumns = drawerColumns,
             appIconSizeStep = appIconSizeStep,
             iconPackPackage = iconPackPackage,
             appIconShape = appIconShape,
@@ -725,8 +728,6 @@ internal fun AllAppsDrawer(
             notificationBadges = notificationBadges,
     )
 }
-
-private const val AllAppsPhoneColumns = 4
 
 /** Grid scale at the start of the sort fade-through; it grows to full size as it fades in. */
 private const val SortRevealStartScale = 0.96f

@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.search.data.preferences.AppColumnsRange
 
 /**
  * Utility functions for device detection and configuration.
@@ -105,17 +107,13 @@ fun rememberPhysicalKeyboardConnected(): Boolean {
     }
 }
 
-/**
- * Gets the appropriate number of columns for app grid based on device type and orientation.
- * Tablets show 7 columns in portrait, 9 columns in landscape. Phones use [phoneColumnOverride].
- */
+/** The Apps Per Row range for the current window width. */
 @Composable
-fun getAppGridColumns(phoneColumnOverride: Int = 5): Int =
-    if (isTablet()) {
-        if (isLandscape()) 9 else 7
-    } else {
-        phoneColumnOverride
-    }
+fun currentAppColumnsRange(): AppColumnsRange = LocalConfiguration.current.appColumnsRange()
+
+/** Apps per row from [appColumns] at the current window width. */
+@Composable
+fun getAppGridColumns(appColumns: AppColumns): Int = appColumns[currentAppColumnsRange()]
 
 /**
  * Checks if the device is a tablet using Context.
@@ -124,15 +122,6 @@ fun getAppGridColumns(phoneColumnOverride: Int = 5): Int =
 fun isTablet(context: Context): Boolean {
     val configuration = context.resources.configuration
     return configuration.smallestScreenWidthDp >= 600
-}
-
-/**
- * Checks if the device is in landscape orientation using Context.
- * Useful when not in a Composable context.
- */
-fun isLandscape(context: Context): Boolean {
-    val configuration = context.resources.configuration
-    return configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 }
 
 fun Context.isPhysicalKeyboardConnected(): Boolean =
@@ -150,16 +139,12 @@ private fun hasAlphabeticPhysicalKeyboardInputDevice(): Boolean =
             (device.sources and InputDevice.SOURCE_KEYBOARD) == InputDevice.SOURCE_KEYBOARD
     }
 
-/**
- * Gets the appropriate number of columns for app grid based on device type and orientation using Context.
- * Tablets show 7 columns in portrait, 9 columns in landscape. Phones use [phoneColumnOverride].
- */
-fun getAppGridColumns(context: Context, phoneColumnOverride: Int = 5): Int =
-    if (isTablet(context)) {
-        if (isLandscape(context)) 9 else 7
-    } else {
-        phoneColumnOverride
-    }
+/** [getAppGridColumns] for use outside composables. */
+fun getAppGridColumns(context: Context, appColumns: AppColumns): Int =
+    appColumns[context.resources.configuration.appColumnsRange()]
+
+private fun Configuration.appColumnsRange(): AppColumnsRange =
+    AppColumnsRange.forWindow(widthDp = screenWidthDp, smallestWidthDp = smallestScreenWidthDp)
 
 /**
  * Checks whether the device is classified by Android as low-RAM.

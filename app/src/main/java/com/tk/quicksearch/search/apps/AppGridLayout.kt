@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.common.AddToHomeHandler
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -75,7 +76,7 @@ internal fun AppGrid(
         pinnedPackageNames: Set<String>,
         shortcutsByPackage: Map<String, List<StaticShortcut>>,
         rowCount: Int = ROW_COUNT,
-        phoneColumnOverride: Int = 5,
+        appColumns: AppColumns,
         appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         iconPackPackage: String?,
         showAppLabels: Boolean,
@@ -120,7 +121,7 @@ internal fun AppGrid(
                     ?.size
                     ?.let { it >= FolderPreviewSlotCount } == true
     var measuredItemHeightPx by remember { mutableStateOf(0f) }
-    val maxVisibleColumns = getAppGridColumns(phoneColumnOverride)
+    val maxVisibleColumns = getAppGridColumns(appColumns)
     val columns =
             remember(entries, maxVisibleColumns) {
                 if (entries.isEmpty()) {

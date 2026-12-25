@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
 import com.tk.quicksearch.search.contacts.utils.ContactButtonResolver
@@ -120,8 +121,8 @@ internal fun SearchScreenStateManagement(
     onAppSettingWebSuggestionsCountChange: (Int) -> Unit,
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
     appSettingWebSuggestionsCount: Int,
-    appSettingPhoneAppGridColumns: Int,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     appSettingAppResultRowCount: Int,
     onAppSettingAppResultRowCountChange: (Int) -> Unit,
     onPinSetting: (DeviceSetting) -> Unit,
@@ -425,8 +426,8 @@ internal fun SearchScreenStateManagement(
             onAppSettingWebSuggestionsCountChange = onAppSettingWebSuggestionsCountChange,
             isAppSettingToggleChecked = isAppSettingToggleChecked,
             appSettingWebSuggestionsCount = appSettingWebSuggestionsCount,
-            appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-            onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+            appSettingAppGridColumns = appSettingAppGridColumns,
+            onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
             appSettingAppResultRowCount = appSettingAppResultRowCount,
             onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
             onPinSetting = onPinSetting,

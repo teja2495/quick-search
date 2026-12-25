@@ -4,7 +4,6 @@ import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import android.content.Context
 import android.os.Build
 import com.tk.quicksearch.R
-import com.tk.quicksearch.shared.util.isTablet
 import com.tk.quicksearch.settings.toolsSettings.ToolSettingsRegistry
 
 /**
@@ -324,12 +323,10 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
             toggleKey = AppSettingsToggleKey.THEMED_ICONS,
         )
     }
-    if (!isTablet(context)) {
-        addToggle(
-            id = "app_setting_apps_per_row",
-            titleRes = R.string.settings_app_columns_title,
-            toggleKey = AppSettingsToggleKey.APPS_PER_ROW,
-            keywords = listOf("grid", "layout"),
-        )
-    }
+    addToggle(
+        id = "app_setting_apps_per_row",
+        titleRes = R.string.settings_app_columns_title,
+        toggleKey = AppSettingsToggleKey.APPS_PER_ROW,
+        keywords = listOf("grid", "layout", "columns", "all apps", "drawer", "suggestions", "results"),
+    )
 }

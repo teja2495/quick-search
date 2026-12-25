@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.appSettings.readBooleanSettings
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -114,8 +115,8 @@ internal fun decodeStartupPreferences(
         customAccentColorArgb = allPrefs[UiPreferences.KEY_CUSTOM_ACCENT_COLOR_ARGB] as? Int
             ?: UiPreferences.DEFAULT_CUSTOM_ACCENT_COLOR_ARGB,
         maskUnsupportedIconPackIcons = boolean(UiPreferences.KEY_ICON_PACK_UNSUPPORTED_ICON_MASK_ENABLED, true),
-        phoneAppGridColumns = allPrefs[UiPreferences.KEY_PHONE_APP_GRID_COLUMNS] as? Int
-            ?: UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+        appGridColumns = AppColumns.read(UiPreferences.KEY_PHONE_APP_GRID_COLUMNS) { allPrefs[it] as? Int },
+        allAppsColumns = AppColumns.read(UiPreferences.KEY_ALL_APPS_COLUMNS) { allPrefs[it] as? Int },
         appIconSizeStep = allPrefs[UiPreferences.KEY_APP_ICON_SIZE_STEP] as? Int
             ?: UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     )

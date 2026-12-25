@@ -399,9 +399,9 @@
     <string name="error_uninstall_app">Unable to uninstall %1$s</string>
     <string name="error_uninstall_self">You can\u2019t uninstall Quick Search from here.</string>
     <string name="failed_to_refresh_apps">Failed to refresh apps</string>
-    <string name="settings_app_columns_4" translatable="false">4</string>
-    <string name="settings_app_columns_5" translatable="false">5</string>
     <string name="settings_app_columns_title">Apps Per Row</string>
+    <string name="settings_app_columns_suggestions_and_results">App Suggestions and Results</string>
+    <string name="settings_app_columns_all_apps_drawer">All Apps Drawer</string>
     <string name="settings_app_result_rows_title">App Result Rows</string>
     <string name="settings_app_icon_size_percent" translatable="false">%1$d%%</string>
     <string name="settings_app_icon_size_title">App Icon Size</string>

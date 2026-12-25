@@ -1,5 +1,7 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.search.data.preferences.AppColumnsRange
 import com.tk.quicksearch.settings.shared.settingsScrollClip
 import androidx.compose.material3.IconButtonDefaults
 import com.tk.quicksearch.shared.ui.components.AppIconButton
@@ -590,7 +592,7 @@ private fun NotificationHistoryAppFilterDialog(
                 )
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(getAppGridColumns()),
+                    columns = GridCells.Fixed(getAppGridColumns(NotificationHistoryAppColumns)),
                     modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp),
                     horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
                     verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
@@ -711,3 +713,6 @@ private class NotificationTimeFormatters(
         return runCatching { formatter.format(Date(postTime)) }.getOrElse { "" }
     }
 }
+
+/** The app picker always shows 5 apps per row on phones; wider windows use their default count. */
+private val NotificationHistoryAppColumns = AppColumns.Default.with(AppColumnsRange.NARROW, 5)

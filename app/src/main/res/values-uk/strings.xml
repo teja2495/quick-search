@@ -394,6 +394,8 @@
     <string name="error_uninstall_self">Ви не можете видалити Quick Search звідси.</string>
     <string name="failed_to_refresh_apps">Не вдалося оновити застосунки</string>
     <string name="settings_app_columns_title">Застосунків у рядку</string>
+    <string name="settings_app_columns_suggestions_and_results">Пропозиції застосунків і результати</string>
+    <string name="settings_app_columns_all_apps_drawer">Панель усіх застосунків</string>
     <string name="settings_app_result_rows_title">Рядки застосунків у результатах</string>
     <string name="settings_app_icon_size_title">Розмір значків застосунків</string>
     <string name="settings_app_info_install_date">Дата встановлення</string>

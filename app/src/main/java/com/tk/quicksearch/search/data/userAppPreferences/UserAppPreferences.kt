@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.data.preferences.*
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
@@ -66,9 +67,9 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
 
     fun setShowAppLabels(show: Boolean) = uiPreferences.setShowAppLabels(show)
 
-    fun getPhoneAppGridColumns(): Int = uiPreferences.getPhoneAppGridColumns()
+    fun getAppGridColumns(): AppColumns = uiPreferences.getAppGridColumns()
 
-    fun setPhoneAppGridColumns(columns: Int) = uiPreferences.setPhoneAppGridColumns(columns)
+    fun setAppGridColumns(columns: AppColumns) = uiPreferences.setAppGridColumns(columns)
 
     fun getAppIconSizeStep(): Int = uiPreferences.getAppIconSizeStep()
 

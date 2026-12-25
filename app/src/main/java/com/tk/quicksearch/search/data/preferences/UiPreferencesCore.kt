@@ -53,7 +53,7 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
     /** Remembers the grid and text sizes in use before compact layout replaced them. */
     fun saveCompactLayoutPriorUi(prior: CompactLayoutPriorUi) {
         prefs.edit()
-                .putInt(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS, prior.phoneAppGridColumns)
+                .putAppColumns(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS, prior.appGridColumns)
                 .putInt(UiPreferences.KEY_COMPACT_PRIOR_APP_ICON_SIZE_STEP, prior.appIconSizeStep)
                 .putFloat(UiPreferences.KEY_COMPACT_PRIOR_FONT_SCALE_MULTIPLIER, prior.fontScaleMultiplier)
                 .putFloat(UiPreferences.KEY_COMPACT_PRIOR_LIGHT_WALLPAPER_ALPHA, prior.lightWallpaperBackgroundAlpha)
@@ -62,10 +62,10 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
 
     /** Returns and clears the sizes saved by [saveCompactLayoutPriorUi], or null if none were saved. */
     fun takeCompactLayoutPriorUi(): CompactLayoutPriorUi? {
-        if (!prefs.contains(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS)) return null
+        if (!prefs.contains(UiPreferences.KEY_COMPACT_PRIOR_APP_ICON_SIZE_STEP)) return null
         val prior =
                 CompactLayoutPriorUi(
-                        phoneAppGridColumns = prefs.getInt(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS, 0),
+                        appGridColumns = prefs.getAppColumns(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS),
                         appIconSizeStep = prefs.getInt(UiPreferences.KEY_COMPACT_PRIOR_APP_ICON_SIZE_STEP, 0),
                         fontScaleMultiplier =
                                 prefs.getFloat(UiPreferences.KEY_COMPACT_PRIOR_FONT_SCALE_MULTIPLIER, 0f),
@@ -76,7 +76,7 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                                 ),
                 )
         prefs.edit()
-                .remove(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS)
+                .removeAppColumns(UiPreferences.KEY_COMPACT_PRIOR_APP_GRID_COLUMNS)
                 .remove(UiPreferences.KEY_COMPACT_PRIOR_APP_ICON_SIZE_STEP)
                 .remove(UiPreferences.KEY_COMPACT_PRIOR_FONT_SCALE_MULTIPLIER)
                 .remove(UiPreferences.KEY_COMPACT_PRIOR_LIGHT_WALLPAPER_ALPHA)

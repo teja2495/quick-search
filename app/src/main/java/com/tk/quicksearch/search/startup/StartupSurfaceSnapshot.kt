@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.startup
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.BrowserApp
@@ -35,7 +36,7 @@ data class StartupSurfaceSnapshot(
     val useSystemFont: Boolean = false,
     val showAppLabels: Boolean,
     val appSuggestionsEnabled: Boolean,
-    val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+    val appGridColumns: AppColumns = AppColumns.Default,
     val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val suggestedApps: List<AppInfo>,
     val homeSurface: StartupHomeSurfaceSnapshot = StartupHomeSurfaceSnapshot(),
@@ -120,7 +121,7 @@ internal object StartupSurfaceSnapshotJson {
                 put(KEY_USE_SYSTEM_FONT, snapshot.useSystemFont)
                 put(KEY_SHOW_APP_LABELS, snapshot.showAppLabels)
                 put(KEY_APP_SUGGESTIONS, snapshot.appSuggestionsEnabled)
-                put(KEY_PHONE_APP_GRID_COLUMNS, snapshot.phoneAppGridColumns)
+                snapshot.appGridColumns.write(KEY_PHONE_APP_GRID_COLUMNS) { key, columns -> put(key, columns) }
                 put(KEY_APP_ICON_SIZE_STEP, snapshot.appIconSizeStep)
                 put(KEY_SEARCH_ENGINE_COMPACT_MODE, snapshot.isSearchEngineCompactMode)
                 put(KEY_SEARCH_ENGINE_COMPACT_ROW_COUNT, snapshot.searchEngineCompactRowCount)
@@ -215,7 +216,7 @@ internal object StartupSurfaceSnapshotJson {
                 useSystemFont = root.optBoolean(KEY_USE_SYSTEM_FONT, false),
                 showAppLabels = root.optBoolean(KEY_SHOW_APP_LABELS, true),
                 appSuggestionsEnabled = root.optBoolean(KEY_APP_SUGGESTIONS, true),
-                phoneAppGridColumns = root.optInt(KEY_PHONE_APP_GRID_COLUMNS, com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS),
+                appGridColumns = AppColumns.read(KEY_PHONE_APP_GRID_COLUMNS) { key -> if (root.has(key)) root.optInt(key) else null },
                 appIconSizeStep =
                     root.optInt(
                         KEY_APP_ICON_SIZE_STEP,

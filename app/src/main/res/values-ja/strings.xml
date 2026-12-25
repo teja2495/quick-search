@@ -394,6 +394,8 @@
     <string name="error_uninstall_self">ここからQuick Searchをアンインストールすることはできません。</string>
     <string name="failed_to_refresh_apps">アプリの更新に失敗しました</string>
     <string name="settings_app_columns_title">1行あたりのアプリ数</string>
+    <string name="settings_app_columns_suggestions_and_results">アプリ候補と検索結果</string>
+    <string name="settings_app_columns_all_apps_drawer">すべてのアプリのドロワー</string>
     <string name="settings_app_result_rows_title">アプリ結果の行数</string>
     <string name="settings_app_icon_size_title">アプリアイコンのサイズ</string>
     <string name="settings_app_info_install_date">インストール日</string>

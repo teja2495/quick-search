@@ -138,11 +138,11 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
         setBooleanPref(UiPreferences.KEY_SHOW_APP_LABELS, show)
     }
 
-    fun getPhoneAppGridColumns(): Int =
-            prefs.getInt(UiPreferences.KEY_PHONE_APP_GRID_COLUMNS, UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS)
+    fun getAppGridColumns(): AppColumns =
+            prefs.getAppColumns(UiPreferences.KEY_PHONE_APP_GRID_COLUMNS)
 
-    fun setPhoneAppGridColumns(columns: Int) {
-        prefs.edit().putInt(UiPreferences.KEY_PHONE_APP_GRID_COLUMNS, columns.coerceIn(4, 5)).apply()
+    fun setAppGridColumns(columns: AppColumns) {
+        prefs.edit().putAppColumns(UiPreferences.KEY_PHONE_APP_GRID_COLUMNS, columns).apply()
     }
 
     fun getAppIconSizeStep(): Int =

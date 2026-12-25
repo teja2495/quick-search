@@ -54,6 +54,8 @@ internal fun appSettingInlineControls(
         },
         appIconSizeStep = uiState.appIconSizeStep,
         onAppIconSizeStepChange = viewModel::setAppIconSizeStep,
+        allAppsColumns = uiState.allAppsColumns,
+        onAllAppsColumnsChange = viewModel::setAllAppsColumns,
         homeTextColorOverride = uiState.homeTextColorOverride,
         onHomeTextColorChange = viewModel::setHomeTextColorOverride,
         backgroundSource = uiState.backgroundSource,

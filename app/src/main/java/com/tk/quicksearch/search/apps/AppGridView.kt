@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.apps
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -74,7 +75,7 @@ fun AppGridView(
         disabledShortcutIds: Set<String>,
         modifier: Modifier = Modifier,
         rowCount: Int = ROW_COUNT,
-        phoneColumnOverride: Int = 5,
+        appColumns: AppColumns,
         appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         iconPackPackage: String? = null,
         showAppLabels: Boolean = true,
@@ -109,7 +110,7 @@ fun AppGridView(
     val recentsTitle = stringResource(R.string.app_suggestions_tab_recent)
     val newUpdatedTitle = stringResource(R.string.app_suggestions_tab_new_updated)
     val mostUsedTitle = stringResource(R.string.common_most_used)
-    val gridColumns = getAppGridColumns(phoneColumnOverride)
+    val gridColumns = getAppGridColumns(appColumns)
     val suggestionSlotCount = (rowCount * gridColumns).coerceAtLeast(1)
     // Folders only live in the Pinned tab, which can't be turned off while suggestions are on.
     val pinnedFolders =
@@ -450,7 +451,7 @@ fun AppGridView(
                                 pinnedPackageNames = effectivePinnedPackageNames,
                                 shortcutsByPackage = shortcutsByPackage,
                                 rowCount = rowCount,
-                                phoneColumnOverride = phoneColumnOverride,
+                                appColumns = appColumns,
                                 appIconSizeStep = appIconSizeStep,
                                 iconPackPackage = iconPackPackage,
                                 showAppLabels = showAppLabels,
@@ -491,7 +492,7 @@ fun AppGridView(
                             pinnedPackageNames = effectivePinnedPackageNames,
                             shortcutsByPackage = shortcutsByPackage,
                             rowCount = rowCount,
-                            phoneColumnOverride = phoneColumnOverride,
+                            appColumns = appColumns,
                             appIconSizeStep = appIconSizeStep,
                             iconPackPackage = iconPackPackage,
                             showAppLabels = showAppLabels,
@@ -562,7 +563,7 @@ fun AppGridView(
                 pinnedPackageNames = effectivePinnedPackageNames,
                 shortcutsByPackage = shortcutsByPackage,
                 shortcutActions = pinnedGridShortcutActions,
-                phoneColumnOverride = phoneColumnOverride,
+                appColumns = appColumns,
                 appIconSizeStep = appIconSizeStep,
                 iconPackPackage = iconPackPackage,
                 appIconShape = appIconShape,

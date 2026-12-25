@@ -395,6 +395,8 @@
     <string name="error_uninstall_self">您无法在此处卸载 Quick Search。</string>
     <string name="failed_to_refresh_apps">刷新应用失败</string>
     <string name="settings_app_columns_title">每行应用数</string>
+    <string name="settings_app_columns_suggestions_and_results">应用建议和搜索结果</string>
+    <string name="settings_app_columns_all_apps_drawer">所有应用抽屉</string>
     <string name="settings_app_result_rows_title">应用结果行数</string>
     <string name="settings_app_icon_size_title">应用图标大小</string>
     <string name="settings_app_info_install_date">安装日期</string>

@@ -134,7 +134,7 @@ internal fun SearchStartupLifecycleDelegate.initializeWithCacheMinimal(
         val startupPrefs = getStartupConfig()?.startupPreferences
         val labelsEnabled = startupPrefs?.showAppLabels ?: userPreferences.shouldShowAppLabels()
         val columnsForPhone =
-            startupPrefs?.phoneAppGridColumns ?: userPreferences.getPhoneAppGridColumns()
+            startupPrefs?.appGridColumns ?: userPreferences.getAppGridColumns()
         val appIconSizeStep =
             startupPrefs?.appIconSizeStep ?: userPreferences.getAppIconSizeStep()
 
@@ -160,7 +160,7 @@ internal fun SearchStartupLifecycleDelegate.initializeWithCacheMinimal(
                 selectedAppSuggestionTab = userPreferences.getSelectedAppSuggestionTab(),
                 enabledAppSuggestionTabs = userPreferences.getEnabledAppSuggestionTabs(),
                 showAppLabels = labelsEnabled,
-                phoneAppGridColumns = columnsForPhone,
+                appGridColumns = columnsForPhone,
                 appIconSizeStep = appIconSizeStep,
                 isStartupCoreSurfaceReady = true,
             )

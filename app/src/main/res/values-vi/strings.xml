@@ -395,6 +395,8 @@
     <string name="error_uninstall_self">Bạn không thể gỡ cài đặt Quick Search từ đây.</string>
     <string name="failed_to_refresh_apps">Không làm mới được ứng dụng</string>
     <string name="settings_app_columns_title">Ứng dụng trên mỗi hàng</string>
+    <string name="settings_app_columns_suggestions_and_results">Đề xuất ứng dụng và kết quả</string>
+    <string name="settings_app_columns_all_apps_drawer">Ngăn tất cả ứng dụng</string>
     <string name="settings_app_result_rows_title">Hàng kết quả ứng dụng</string>
     <string name="settings_app_icon_size_title">Kích thước biểu tượng ứng dụng</string>
     <string name="settings_app_info_install_date">Ngày cài đặt</string>

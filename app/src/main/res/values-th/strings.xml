@@ -376,6 +376,8 @@
     <string name="error_uninstall_self">คุณไม่สามารถถอนการติดตั้ง Quick Search จากที่นี่ได้</string>
     <string name="failed_to_refresh_apps">รีเฟรชแอปไม่สำเร็จ</string>
     <string name="settings_app_columns_title">จำนวนแอปต่อแถว</string>
+    <string name="settings_app_columns_suggestions_and_results">แอปที่แนะนำและผลการค้นหา</string>
+    <string name="settings_app_columns_all_apps_drawer">ลิ้นชักแอปทั้งหมด</string>
     <string name="settings_app_result_rows_title">จำนวนแถวผลลัพธ์แอป</string>
     <string name="settings_app_icon_size_title">ขนาดไอคอนแอป</string>
     <string name="settings_app_info_install_date">วันที่ติดตั้ง</string>

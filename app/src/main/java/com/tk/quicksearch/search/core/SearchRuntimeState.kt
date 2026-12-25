@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.userAppPreferences.StartupPreferencesFacade
@@ -39,7 +40,7 @@ internal data class SearchRuntimeState(
     var hasSeenDirectDialChoice: Boolean = false,
     var appSuggestionsEnabled: Boolean = true,
     var showAppLabels: Boolean = true,
-    var phoneAppGridColumns: Int,
+    var appGridColumns: AppColumns,
     var appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     var appIconShape: AppIconShape = AppIconShape.DEFAULT,
     var launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,

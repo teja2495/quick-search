@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
 import com.tk.quicksearch.onboarding.welcomeContentReveal
@@ -116,8 +117,8 @@ fun SearchScreen(
     onAppSettingWebSuggestionsCountChange: (Int) -> Unit,
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
     appSettingWebSuggestionsCount: Int,
-    appSettingPhoneAppGridColumns: Int,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     appSettingAppResultRowCount: Int,
     onAppSettingAppResultRowCountChange: (Int) -> Unit,
     onPinSetting: (DeviceSetting) -> Unit,
@@ -298,8 +299,8 @@ fun SearchScreen(
         onAppSettingWebSuggestionsCountChange = onAppSettingWebSuggestionsCountChange,
         isAppSettingToggleChecked = isAppSettingToggleChecked,
         appSettingWebSuggestionsCount = appSettingWebSuggestionsCount,
-        appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-        onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+        appSettingAppGridColumns = appSettingAppGridColumns,
+        onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
         appSettingAppResultRowCount = appSettingAppResultRowCount,
         onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
         onPinSetting = onPinSetting,

@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">آپ یہاں سے Quick Search کو ان انسٹال نہیں کر سکتے۔</string>
     <string name="failed_to_refresh_apps">ایپس کو ریفریش کرنے میں ناکام</string>
     <string name="settings_app_columns_title">ایپس فی قطار</string>
+    <string name="settings_app_columns_suggestions_and_results">تجویز کردہ ایپس اور نتائج</string>
+    <string name="settings_app_columns_all_apps_drawer">تمام ایپس کا ڈراور</string>
     <string name="settings_app_result_rows_title">ایپ کے نتائج کی قطاریں</string>
     <string name="settings_app_icon_size_title">ایپ آئیکن کا سائز</string>
     <string name="settings_app_info_install_date">انسٹال کرنے کی تاریخ</string>

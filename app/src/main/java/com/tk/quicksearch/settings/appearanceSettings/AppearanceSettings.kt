@@ -2,6 +2,7 @@ package com.tk.quicksearch.settings.appearanceSettings
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
@@ -103,8 +104,10 @@ fun AppearanceSettingsSection(
         onToggleAppLabels: (Boolean) -> Unit,
         showFullAppNames: Boolean = false,
         onToggleFullAppNames: (Boolean) -> Unit = {},
-        phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
-        onSetPhoneAppGridColumns: (Int) -> Unit = {},
+        appGridColumns: AppColumns = AppColumns.Default,
+        onSetAppGridColumns: (AppColumns) -> Unit = {},
+        allAppsColumns: AppColumns = AppColumns.Default,
+        onSetAllAppsColumns: (AppColumns) -> Unit = {},
         appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
         onSetAppIconSizeStep: (Int) -> Unit = {},
         onSelectIconPack: (String?) -> Unit,
@@ -420,8 +423,10 @@ fun AppearanceSettingsSection(
                     onToggleAppLabels = onToggleAppLabels,
                     showFullAppNames = showFullAppNames,
                     onToggleFullAppNames = onToggleFullAppNames,
-                    phoneAppGridColumns = phoneAppGridColumns,
-                    onSetPhoneAppGridColumns = onSetPhoneAppGridColumns,
+                    appGridColumns = appGridColumns,
+                    onSetAppGridColumns = onSetAppGridColumns,
+                    allAppsColumns = allAppsColumns,
+                    onSetAllAppsColumns = onSetAllAppsColumns,
                     appIconSizeStep = appIconSizeStep,
                     onSetAppIconSizeStep = onSetAppIconSizeStep,
                     iconPackTitle =

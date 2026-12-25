@@ -198,7 +198,7 @@ internal fun FolderSearchResultsPopup(
                 params.appShortcuts.enabledByPackage(params.disabledAppShortcutIds)
             },
         shortcutActions = params.pinnedGridShortcutActions.takeIf { isPinnedFolder },
-        phoneColumnOverride = params.phoneColumnOverride,
+        appColumns = params.appColumns,
         appIconSizeStep = params.appIconSizeStep,
         iconPackPackage = params.iconPackPackage,
         appIconShape = params.appIconShape,

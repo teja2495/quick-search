@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.appSettings
 
 import androidx.compose.foundation.layout.heightIn
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.components.SliderWithValue
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -69,6 +70,8 @@ data class AppSettingInlineControls(
     val onOverlayTransparencyChange: (Float) -> Unit = {},
     val appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val onAppIconSizeStepChange: (Int) -> Unit = {},
+    val allAppsColumns: AppColumns = AppColumns.Default,
+    val onAllAppsColumnsChange: (AppColumns) -> Unit = {},
     val homeTextColorOverride: HomeTextColor? = null,
     val onHomeTextColorChange: (HomeTextColor) -> Unit = {},
     val backgroundSource: BackgroundSource = BackgroundSource.THEME,

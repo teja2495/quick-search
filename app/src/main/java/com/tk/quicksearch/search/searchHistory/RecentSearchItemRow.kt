@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchHistory
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
@@ -81,8 +82,8 @@ internal fun RecentSearchItemRow(
     onAppSettingClick: (AppSettingResult) -> Unit,
     onAppSettingToggle: (AppSettingResult, Boolean) -> Unit,
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
-    appSettingPhoneAppGridColumns: Int,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     appSettingAppResultRowCount: Int,
     onAppSettingAppResultRowCountChange: (Int) -> Unit,
     onDeleteRecentItem: (RecentSearchEntry) -> Unit,
@@ -200,8 +201,8 @@ internal fun RecentSearchItemRow(
                         onWebSuggestionsCountChange = {},
                         onClick = onAppSettingClick,
                         webSuggestionsCount = 0,
-                        appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-                        onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+                        appSettingAppGridColumns = appSettingAppGridColumns,
+                        onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
                         appSettingAppResultRowCount = appSettingAppResultRowCount,
                         onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
                         isPredicted = false,

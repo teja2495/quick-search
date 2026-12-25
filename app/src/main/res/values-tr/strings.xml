@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">Quick Search uygulamasını buradan kaldıramazsın.</string>
     <string name="failed_to_refresh_apps">Uygulamalar yenilenemedi</string>
     <string name="settings_app_columns_title">Satır başına uygulama</string>
+    <string name="settings_app_columns_suggestions_and_results">Uygulama önerileri ve sonuçlar</string>
+    <string name="settings_app_columns_all_apps_drawer">Tüm uygulamalar çekmecesi</string>
     <string name="settings_app_result_rows_title">Uygulama sonuç satırları</string>
     <string name="settings_app_icon_size_title">Uygulama simge boyutu</string>
     <string name="settings_app_info_install_date">Yükleme tarihi</string>

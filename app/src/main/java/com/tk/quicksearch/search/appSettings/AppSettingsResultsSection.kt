@@ -2,6 +2,8 @@ package com.tk.quicksearch.search.appSettings
 
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.clickable
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.settings.appearanceSettings.AppColumnsChoices
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.AppSwitch
@@ -79,8 +81,8 @@ fun AppSettingsResultsSection(
     onWebSuggestionsCountChange: (Int) -> Unit,
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
     webSuggestionsCount: Int,
-    appSettingPhoneAppGridColumns: Int,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     appSettingAppResultRowCount: Int,
     onAppSettingAppResultRowCountChange: (Int) -> Unit,
     showAllResults: Boolean,
@@ -173,8 +175,8 @@ fun AppSettingsResultsSection(
                         onWebSuggestionsCountChange = onWebSuggestionsCountChange,
                         onClick = onAppSettingClick,
                         webSuggestionsCount = webSuggestionsCount,
-                        appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-                        onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+                        appSettingAppGridColumns = appSettingAppGridColumns,
+                        onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
                         appSettingAppResultRowCount = appSettingAppResultRowCount,
                         onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
                         isPredicted = showPredictedOnRow,
@@ -214,8 +216,8 @@ internal fun AppSettingResultRow(
     onWebSuggestionsCountChange: (Int) -> Unit,
     onClick: (AppSettingResult) -> Unit,
     webSuggestionsCount: Int,
-    appSettingPhoneAppGridColumns: Int = 4,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit = {},
+    appSettingAppGridColumns: AppColumns = AppColumns.Default,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit = {},
     appSettingAppResultRowCount: Int = 1,
     onAppSettingAppResultRowCountChange: (Int) -> Unit = {},
     isPredicted: Boolean = false,
@@ -339,6 +341,17 @@ internal fun AppSettingResultRow(
                 AppSettingInlineControlContent(setting = setting)
             }
 
+            if (isAppsPerRowSetting) {
+                val controls = LocalAppSettingInlineControls.current
+                AppColumnsChoices(
+                    appColumns = appSettingAppGridColumns,
+                    onSelectAppColumns = onAppSettingAppGridColumnsChange,
+                    allAppsColumns = controls.allAppsColumns,
+                    onSelectAllAppsColumns = controls.onAllAppsColumnsChange,
+                    modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+                )
+            }
+
             if (isWebSuggestionsToggle && checked) {
                 InlineSliderRow(
                     value = webSuggestionsCount.toFloat(),
@@ -367,19 +380,7 @@ internal fun AppSettingResultRow(
         }
 
         if (isAppsPerRowSetting) {
-            ConnectedChoiceGroup(
-                options =
-                    listOf(
-                        ChoiceOption(4, stringResource(R.string.settings_app_columns_4)),
-                        ChoiceOption(5, stringResource(R.string.settings_app_columns_5)),
-                    ),
-                selected = if (appSettingPhoneAppGridColumns == 4) 4 else 5,
-                onSelect = { columns ->
-                    if (columns != appSettingPhoneAppGridColumns) onAppSettingPhoneAppGridColumnsChange(columns)
-                },
-                fillWidth = false,
-                modifier = Modifier.padding(start = DesignTokens.SpacingSmall),
-            )
+            // The choices are rendered above.
         } else if (isAppResultRowsSetting) {
             AppResultRowsChips(
                 selectedRowCount = appSettingAppResultRowCount,

@@ -400,6 +400,8 @@
     <string name="error_uninstall_self">لا يمكنك إلغاء تثبيت Quick Search من هنا.</string>
     <string name="failed_to_refresh_apps">فشل تحديث التطبيقات</string>
     <string name="settings_app_columns_title">عدد التطبيقات في كل صف</string>
+    <string name="settings_app_columns_suggestions_and_results">اقتراحات التطبيقات والنتائج</string>
+    <string name="settings_app_columns_all_apps_drawer">درج جميع التطبيقات</string>
     <string name="settings_app_result_rows_title">صفوف نتائج التطبيقات</string>
     <string name="settings_app_icon_size_title">حجم أيقونات التطبيقات</string>
     <string name="settings_app_info_install_date">تاريخ التثبيت</string>

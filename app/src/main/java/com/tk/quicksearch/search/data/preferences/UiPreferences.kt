@@ -8,7 +8,7 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 
 /** Apps per row, icon size, font size and light-mode wallpaper transparency in use before compact layout was turned on. */
 data class CompactLayoutPriorUi(
-    val phoneAppGridColumns: Int,
+    val appGridColumns: AppColumns,
     val appIconSizeStep: Int,
     val fontScaleMultiplier: Float,
     val lightWallpaperBackgroundAlpha: Float,
@@ -20,6 +20,14 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
     internal fun isAllAppsPrivateSpaceShown(): Boolean = getBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, true)
 
     internal fun setAllAppsPrivateSpaceShown(shown: Boolean) = setBooleanPref(KEY_ALL_APPS_SHOW_PRIVATE_SPACE, shown)
+
+    /** Apps per row in the All Apps drawer; the app grid and results have their own setting. */
+    fun getAllAppsColumns(): AppColumns =
+            prefs.getAppColumns(KEY_ALL_APPS_COLUMNS)
+
+    fun setAllAppsColumns(columns: AppColumns) {
+        prefs.edit().putAppColumns(KEY_ALL_APPS_COLUMNS, columns).apply()
+    }
 
     fun isCurrencyConverterEnabled(): Boolean =
             getBooleanPref(UiPreferences.KEY_CURRENCY_CONVERTER_ENABLED, true)
@@ -428,15 +436,15 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_SHOW_APP_LABELS = "show_app_labels"
         const val KEY_APPEARANCE_CARD_EXPANDED_PREFIX = "appearance_card_expanded_"
         const val KEY_PHONE_APP_GRID_COLUMNS = "phone_app_grid_columns"
+        const val KEY_ALL_APPS_COLUMNS = "all_apps_columns"
         const val KEY_APP_ICON_SIZE_STEP = "app_icon_size_step"
         private const val KEY_ALL_APPS_SHOW_PRIVATE_SPACE = "all_apps_show_private_space"
-        const val DEFAULT_PHONE_APP_GRID_COLUMNS = 4
         const val MIN_APP_ICON_SIZE_STEP = 0
         const val MAX_APP_ICON_SIZE_STEP = 10
         // Keep the existing default icon rendering while expressing it as 80%.
         const val DEFAULT_APP_ICON_SIZE_STEP = 6
 
-        /** Grid columns, icon size step (65%) and font size (Small) applied when the compact layout is turned on. */
+        /** Grid columns ([AppColumnsRange.NARROW]), icon size step (65%) and font size (Small) applied when the compact layout is turned on. */
         const val COMPACT_LAYOUT_PHONE_APP_GRID_COLUMNS = 5
         const val COMPACT_LAYOUT_APP_ICON_SIZE_STEP = 3
         const val COMPACT_LAYOUT_FONT_SCALE_MULTIPLIER = 0.95f

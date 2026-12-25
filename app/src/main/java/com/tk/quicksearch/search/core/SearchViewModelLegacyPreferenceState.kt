@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.preferences.UiPreferences
@@ -33,7 +34,7 @@ internal class SearchViewModelLegacyPreferenceState(
     var appSuggestionsEnabled: Boolean = true
     var showAllAppsButton: Boolean = false
     var showAppLabels: Boolean = true
-    var phoneAppGridColumns: Int = UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS
+    var appGridColumns: AppColumns = AppColumns.Default
     var appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP
     var appIconShape: AppIconShape = AppIconShape.DEFAULT
     var launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT
@@ -88,7 +89,7 @@ internal class SearchViewModelLegacyPreferenceState(
         appSuggestionsEnabled = prefCache.appSuggestionsEnabled
         showAllAppsButton = prefCache.showAllAppsButton
         showAppLabels = prefCache.showAppLabels
-        phoneAppGridColumns = prefCache.phoneAppGridColumns
+        appGridColumns = prefCache.appGridColumns
         appIconSizeStep = prefCache.appIconSizeStep
         appIconShape = prefCache.appIconShape
         launcherAppIcon = prefCache.launcherAppIcon

@@ -394,6 +394,8 @@
     <string name="error_uninstall_self">여기에서는 Quick Search를 제거할 수 없습니다.</string>
     <string name="failed_to_refresh_apps">앱 목록을 새로고침하지 못했습니다.</string>
     <string name="settings_app_columns_title">한 줄에 표시할 앱 수</string>
+    <string name="settings_app_columns_suggestions_and_results">앱 추천 및 검색 결과</string>
+    <string name="settings_app_columns_all_apps_drawer">모든 앱 서랍</string>
     <string name="settings_app_result_rows_title">앱 결과 줄 수</string>
     <string name="settings_app_icon_size_title">앱 아이콘 크기</string>
     <string name="settings_app_info_install_date">설치 날짜</string>

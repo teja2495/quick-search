@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.shared.settingsRoute
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.contacts.models.ContactActionProvider
 import com.tk.quicksearch.search.contacts.models.ContactButtonAction
 import com.tk.quicksearch.search.core.CustomTool
@@ -92,7 +93,8 @@ data class SettingsScreenState(
     val availableIconPacks: List<IconPackInfo> = emptyList(),
     val maskUnsupportedIconPackIcons: Boolean = true,
     val showAppLabels: Boolean = true,
-    val phoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+    val appGridColumns: AppColumns = AppColumns.Default,
+    val allAppsColumns: AppColumns = AppColumns.Default,
     val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val appIconShape: AppIconShape = AppIconShape.DEFAULT,
     val launcherAppIcon: LauncherAppIcon = LauncherAppIcon.DEFAULT,
@@ -246,7 +248,8 @@ data class SettingsScreenState(
                 availableIconPacks = availableIconPacks,
                 maskUnsupportedIconPackIcons = maskUnsupportedIconPackIcons,
                 showAppLabels = showAppLabels,
-                phoneAppGridColumns = phoneAppGridColumns,
+                appGridColumns = appGridColumns,
+                allAppsColumns = allAppsColumns,
                 appIconSizeStep = appIconSizeStep,
                 appIconShape = appIconShape,
                 launcherAppIcon = launcherAppIcon,
@@ -335,7 +338,7 @@ data class SettingsScreenCallbacks(
     val onSearchIconPacks: () -> Unit,
     val onRefreshIconPacks: () -> Unit,
     val onToggleAppLabels: (Boolean) -> Unit,
-    val onSetPhoneAppGridColumns: (Int) -> Unit,
+    val onSetAppGridColumns: (AppColumns) -> Unit,
     val onSetAppIconSizeStep: (Int) -> Unit,
     val onSetAppIconShape: (AppIconShape) -> Unit,
     val onSetLauncherAppIcon: (LauncherAppIcon) -> Unit,
@@ -497,7 +500,7 @@ data class SettingsScreenCallbacks(
                 onSearchIconPacks = onSearchIconPacks,
                 onRefreshIconPacks = onRefreshIconPacks,
                 onToggleAppLabels = onToggleAppLabels,
-                onSetPhoneAppGridColumns = onSetPhoneAppGridColumns,
+                onSetAppGridColumns = onSetAppGridColumns,
                 onSetAppIconSizeStep = onSetAppIconSizeStep,
                 onSetAppIconShape = onSetAppIconShape,
                 onSetLauncherAppIcon = onSetLauncherAppIcon,
@@ -600,7 +603,8 @@ data class AppearanceSettingsState(
     val availableIconPacks: List<IconPackInfo>,
     val maskUnsupportedIconPackIcons: Boolean,
     val showAppLabels: Boolean,
-    val phoneAppGridColumns: Int,
+    val appGridColumns: AppColumns,
+    val allAppsColumns: AppColumns,
     val appIconSizeStep: Int,
     val appIconShape: AppIconShape,
     val launcherAppIcon: LauncherAppIcon,
@@ -706,7 +710,7 @@ data class AppearanceSettingsCallbacks(
     val onSearchIconPacks: () -> Unit,
     val onRefreshIconPacks: () -> Unit,
     val onToggleAppLabels: (Boolean) -> Unit,
-    val onSetPhoneAppGridColumns: (Int) -> Unit,
+    val onSetAppGridColumns: (AppColumns) -> Unit,
     val onSetAppIconSizeStep: (Int) -> Unit,
     val onSetAppIconShape: (AppIconShape) -> Unit,
     val onSetLauncherAppIcon: (LauncherAppIcon) -> Unit,

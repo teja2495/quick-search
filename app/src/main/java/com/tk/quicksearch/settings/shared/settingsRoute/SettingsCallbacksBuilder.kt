@@ -84,7 +84,7 @@ internal fun buildSettingsScreenCallbacks(
         onSearchIconPacks = viewModel::searchIconPacks,
         onRefreshIconPacks = viewModel::refreshIconPacks,
         onToggleAppLabels = viewModel::setShowAppLabels,
-        onSetPhoneAppGridColumns = viewModel::setPhoneAppGridColumns,
+        onSetAppGridColumns = viewModel::setAppGridColumns,
         onSetAppIconSizeStep = viewModel::setAppIconSizeStep,
         onSetAppIconShape = viewModel::setAppIconShape,
         onSetLauncherAppIcon = viewModel::setLauncherAppIcon,

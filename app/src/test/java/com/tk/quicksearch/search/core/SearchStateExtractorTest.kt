@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
+import com.tk.quicksearch.search.data.preferences.AppColumnsRange
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -104,7 +106,7 @@ class SearchStateExtractorTest {
                 customImageUri = "content://wallpaper",
                 startupBackgroundPreviewPath = "/tmp/preview",
                 fontScaleMultiplier = 1.15f,
-                phoneAppGridColumns = 7,
+                appGridColumns = AppColumns.Default.with(AppColumnsRange.MEDIUM, 8),
                 appIconSizeStep = 2,
                 appIconShape = AppIconShape.CIRCLE,
                 launcherAppIcon = LauncherAppIcon.FOREST_DARK,

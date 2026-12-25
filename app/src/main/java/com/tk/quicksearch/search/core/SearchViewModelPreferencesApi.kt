@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -82,7 +83,9 @@ internal interface SearchViewModelPreferencesApi {
 
     fun setShowAppLabels(show: Boolean) = preferencesApiDelegate.setShowAppLabels(show)
 
-    fun setPhoneAppGridColumns(columns: Int) = preferencesApiDelegate.setPhoneAppGridColumns(columns)
+    fun setAppGridColumns(columns: AppColumns) = preferencesApiDelegate.setAppGridColumns(columns)
+
+    fun setAllAppsColumns(columns: AppColumns) = preferencesApiDelegate.setAllAppsColumns(columns)
 
     fun setAppIconSizeStep(step: Int) = preferencesApiDelegate.setAppIconSizeStep(step)
 
@@ -399,7 +402,9 @@ class SearchViewModelPreferencesApiDelegate internal constructor(
 
     fun setShowAppLabels(show: Boolean) = preferencesDelegate.setShowAppLabels(show)
 
-    fun setPhoneAppGridColumns(columns: Int) = preferencesDelegate.setPhoneAppGridColumns(columns)
+    fun setAppGridColumns(columns: AppColumns) = preferencesDelegate.setAppGridColumns(columns)
+
+    fun setAllAppsColumns(columns: AppColumns) = preferencesDelegate.setAllAppsColumns(columns)
 
     fun setAppIconSizeStep(step: Int) = preferencesDelegate.setAppIconSizeStep(step)
 

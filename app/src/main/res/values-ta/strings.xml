@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">இங்கிருந்து Quick Search ஐ நிறுவல் நீக்க முடியாது.</string>
     <string name="failed_to_refresh_apps">பயன்பாடுகளைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="settings_app_columns_title">ஒரு வரிசைக்கு ஆப்ஸ்</string>
+    <string name="settings_app_columns_suggestions_and_results">பயன்பாட்டு பரிந்துரைகள் மற்றும் முடிவுகள்</string>
+    <string name="settings_app_columns_all_apps_drawer">அனைத்து பயன்பாடுகள் டிராயர்</string>
     <string name="settings_app_result_rows_title">பயன்பாட்டு முடிவு வரிசைகள்</string>
     <string name="settings_app_icon_size_title">பயன்பாட்டு ஐகான் அளவு</string>
     <string name="settings_app_info_install_date">நிறுவல் தேதி</string>

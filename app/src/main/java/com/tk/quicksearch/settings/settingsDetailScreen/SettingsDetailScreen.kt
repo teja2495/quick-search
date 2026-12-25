@@ -505,10 +505,16 @@ internal fun SettingsDetailLevel1Screen(
                                     ),
                                 )
                             },
-                            phoneAppGridColumns = state.phoneAppGridColumns,
-                            onSetPhoneAppGridColumns = { columns ->
+                            appGridColumns = state.appGridColumns,
+                            onSetAppGridColumns = { columns ->
                                 callbacks.onApplySettingsCommand(
-                                    SettingsCommand.PhoneAppGridColumns(columns),
+                                    SettingsCommand.AppGridColumns(columns),
+                                )
+                            },
+                            allAppsColumns = state.allAppsColumns,
+                            onSetAllAppsColumns = { columns ->
+                                callbacks.onApplySettingsCommand(
+                                    SettingsCommand.AllAppsColumns(columns),
                                 )
                             },
                             appIconSizeStep = state.appIconSizeStep,

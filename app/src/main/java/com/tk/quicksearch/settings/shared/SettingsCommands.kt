@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.shared
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
 import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.core.AccentColorMode
@@ -54,7 +55,9 @@ sealed interface SettingsCommand {
         val enabled: Boolean,
     ) : SettingsCommand
 
-    data class PhoneAppGridColumns(val columns: Int) : SettingsCommand
+    data class AppGridColumns(val columns: AppColumns) : SettingsCommand
+
+    data class AllAppsColumns(val columns: AppColumns) : SettingsCommand
 
     data class AppIconSizeStep(val step: Int) : SettingsCommand
 
@@ -214,7 +217,8 @@ internal fun SearchViewModel.applySettingsCommand(command: SettingsCommand) {
         is SettingsCommand.HomePinnedSectionOrder -> setHomePinnedSectionOrder(command.order)
         is SettingsCommand.TopMatchesSectionEnabled ->
             setTopMatchesSectionEnabled(command.section, command.enabled)
-        is SettingsCommand.PhoneAppGridColumns -> setPhoneAppGridColumns(command.columns)
+        is SettingsCommand.AppGridColumns -> setAppGridColumns(command.columns)
+        is SettingsCommand.AllAppsColumns -> setAllAppsColumns(command.columns)
         is SettingsCommand.AppIconSizeStep -> setAppIconSizeStep(command.step)
         is SettingsCommand.SearchEngineCompactRowCount ->
             setSearchEngineCompactRowCount(command.rowCount)

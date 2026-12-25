@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
@@ -251,8 +252,8 @@ data class SettingsSectionParams(
     val onAppSettingWebSuggestionsCountChange: (Int) -> Unit,
     val isAppSettingToggleChecked: (AppSettingResult) -> Boolean,
     val appSettingWebSuggestionsCount: Int,
-    val appSettingPhoneAppGridColumns: Int,
-    val onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit,
+    val appSettingAppGridColumns: AppColumns,
+    val onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
     val appSettingAppResultRowCount: Int,
     val onAppSettingAppResultRowCountChange: (Int) -> Unit,
     val onTogglePin: (DeviceSetting) -> Unit,
@@ -393,7 +394,7 @@ data class AppsSectionParams(
     val getAppNickname: (String) -> String?,
     val getAppTrigger: (String) -> com.tk.quicksearch.search.data.preferences.ResultTrigger?,
     val rowCount: Int,
-    val phoneColumnOverride: Int = 5,
+    val appColumns: AppColumns,
     val appIconSizeStep: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     val iconPackPackage: String?,
     val appIconShape: AppIconShape,

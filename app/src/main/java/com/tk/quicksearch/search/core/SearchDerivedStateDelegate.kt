@@ -52,7 +52,7 @@ internal class SearchDerivedStateDelegate(
 
     fun getGridItemCount(): Int =
         SearchScreenConstants.ROW_COUNT *
-            getAppGridColumns(applicationProvider(), configStateProvider().phoneAppGridColumns)
+            getAppGridColumns(applicationProvider(), configStateProvider().appGridColumns)
 
     fun getSearchableAppsSnapshot(): List<AppInfo> {
         val cachedApps = cachedAllSearchableAppsProvider()
@@ -421,7 +421,7 @@ internal class SearchDerivedStateDelegate(
                     useSystemFont = config.useSystemFont,
                     showAppLabels = config.showAppLabels,
                     appSuggestionsEnabled = config.appSuggestionsEnabled,
-                    phoneAppGridColumns = config.phoneAppGridColumns,
+                    appGridColumns = config.appGridColumns,
                     appIconSizeStep = config.appIconSizeStep,
                     suggestedApps = startupSuggestions,
                     homeSurface =

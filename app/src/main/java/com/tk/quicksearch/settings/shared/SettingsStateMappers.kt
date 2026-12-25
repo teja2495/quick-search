@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.shared
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.contacts.models.ContactActionProvider
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.core.SearchUiState
@@ -101,7 +102,8 @@ internal fun SearchUiState.toSettingsScreenState(): SettingsScreenState {
         availableIconPacks = appearance.availableIconPacks,
         maskUnsupportedIconPackIcons = appearance.maskUnsupportedIconPackIcons,
         showAppLabels = appearance.showAppLabels,
-        phoneAppGridColumns = appearance.phoneAppGridColumns,
+        appGridColumns = appearance.appGridColumns,
+        allAppsColumns = appearance.allAppsColumns,
         appIconSizeStep = appearance.appIconSizeStep,
         appIconShape = appearance.appIconShape,
         launcherAppIcon = appearance.launcherAppIcon,
@@ -286,7 +288,8 @@ private data class AppearanceMapperState(
     val availableIconPacks: List<com.tk.quicksearch.search.core.IconPackInfo>,
     val maskUnsupportedIconPackIcons: Boolean,
     val showAppLabels: Boolean,
-    val phoneAppGridColumns: Int,
+    val appGridColumns: AppColumns,
+    val allAppsColumns: AppColumns,
     val appIconSizeStep: Int,
     val appIconShape: com.tk.quicksearch.search.apps.AppIconShape,
     val launcherAppIcon: com.tk.quicksearch.app.LauncherAppIcon,
@@ -330,7 +333,8 @@ private fun SearchUiState.toAppearanceSettingsState() =
         availableIconPacks = availableIconPacks,
         maskUnsupportedIconPackIcons = maskUnsupportedIconPackIcons,
         showAppLabels = showAppLabels,
-        phoneAppGridColumns = phoneAppGridColumns,
+        appGridColumns = appGridColumns,
+        allAppsColumns = allAppsColumns,
         appIconSizeStep = appIconSizeStep,
         appIconShape = appIconShape,
         launcherAppIcon = launcherAppIcon,

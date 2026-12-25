@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 
@@ -136,10 +137,10 @@ internal class SearchViewModelPreferencesStateAccess(
             state.showAppLabels = value
         }
 
-    override var phoneAppGridColumns: Int
-        get() = state.phoneAppGridColumns
+    override var appGridColumns: AppColumns
+        get() = state.appGridColumns
         set(value) {
-            state.phoneAppGridColumns = value
+            state.appGridColumns = value
         }
 
     override var appIconSizeStep: Int

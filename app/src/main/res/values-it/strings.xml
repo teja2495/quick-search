@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">Non puoi disinstallare Quick Search da qui.</string>
     <string name="failed_to_refresh_apps">Impossibile aggiornare le app</string>
     <string name="settings_app_columns_title">App per riga</string>
+    <string name="settings_app_columns_suggestions_and_results">Suggerimenti app e risultati</string>
+    <string name="settings_app_columns_all_apps_drawer">Drawer di tutte le app</string>
     <string name="settings_app_result_rows_title">Righe dei risultati delle app</string>
     <string name="settings_app_icon_size_title">Dimensione icone app</string>
     <string name="settings_app_info_install_date">Data di installazione</string>

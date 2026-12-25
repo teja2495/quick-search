@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.searchHistory
 
 import androidx.compose.ui.semantics.Role
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import androidx.activity.compose.BackHandler
@@ -108,8 +109,8 @@ fun SearchHistorySection(
     onAppSettingClick: (AppSettingResult) -> Unit = {},
     onAppSettingToggle: (AppSettingResult, Boolean) -> Unit = { _, _ -> },
     isAppSettingToggleChecked: (AppSettingResult) -> Boolean = { false },
-    appSettingPhoneAppGridColumns: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
-    onAppSettingPhoneAppGridColumnsChange: (Int) -> Unit = {},
+    appSettingAppGridColumns: AppColumns = AppColumns.Default,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit = {},
     appSettingAppResultRowCount: Int = com.tk.quicksearch.search.data.preferences.UiPreferences.DEFAULT_APP_RESULT_ROW_COUNT,
     onAppSettingAppResultRowCountChange: (Int) -> Unit = {},
     onDeleteRecentItem: (RecentSearchEntry) -> Unit,
@@ -304,8 +305,8 @@ fun SearchHistorySection(
                         onAppSettingClick = onAppSettingClick,
                         onAppSettingToggle = onAppSettingToggle,
                         isAppSettingToggleChecked = isAppSettingToggleChecked,
-                        appSettingPhoneAppGridColumns = appSettingPhoneAppGridColumns,
-                        onAppSettingPhoneAppGridColumnsChange = onAppSettingPhoneAppGridColumnsChange,
+                        appSettingAppGridColumns = appSettingAppGridColumns,
+                        onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
                         appSettingAppResultRowCount = appSettingAppResultRowCount,
                         onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
                         onDeleteRecentItem = onDeleteRecentItem,

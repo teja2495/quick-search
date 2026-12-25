@@ -396,6 +396,8 @@
     <string name="error_uninstall_self">మీరు ఇక్కడి నుండి Quick Searchని అన్‌ఇన్‌స్టాల్ చేయలేరు.</string>
     <string name="failed_to_refresh_apps">యాప్‌లను రీఫ్రెష్ చేయడం విఫలమైంది</string>
     <string name="settings_app_columns_title">వరుసకు యాప్‌ల సంఖ్య</string>
+    <string name="settings_app_columns_suggestions_and_results">యాప్ సూచనలు మరియు ఫలితాలు</string>
+    <string name="settings_app_columns_all_apps_drawer">అన్ని యాప్‌ల డ్రాయర్</string>
     <string name="settings_app_result_rows_title">యాప్ ఫలితాల వరుసలు</string>
     <string name="settings_app_icon_size_title">యాప్ ఐకాన్ పరిమాణం</string>
     <string name="settings_app_info_install_date">ఇన్‌స్టాల్ చేసిన తేదీ</string>

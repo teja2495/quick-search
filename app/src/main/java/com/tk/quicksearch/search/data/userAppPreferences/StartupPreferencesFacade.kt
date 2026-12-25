@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -70,7 +71,8 @@ class StartupPreferencesFacade(
             val customAccentColorArgb: Int =
                     UiPreferences.DEFAULT_CUSTOM_ACCENT_COLOR_ARGB,
             val maskUnsupportedIconPackIcons: Boolean = true,
-            val phoneAppGridColumns: Int = UiPreferences.DEFAULT_PHONE_APP_GRID_COLUMNS,
+            val appGridColumns: AppColumns = AppColumns.Default,
+            val allAppsColumns: AppColumns = AppColumns.Default,
             val appIconSizeStep: Int = UiPreferences.DEFAULT_APP_ICON_SIZE_STEP,
     )
 

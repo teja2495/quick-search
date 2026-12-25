@@ -210,7 +210,7 @@ private suspend fun SearchStartupLifecycleDelegate.prepareSnapshotSuggestions():
     val pinnedKeys = userPreferences.getPinnedPackages()
     val gridItemCount =
         SearchScreenConstants.ROW_COUNT *
-            getAppGridColumns(applicationProvider(), userPreferences.getPhoneAppGridColumns())
+            getAppGridColumns(applicationProvider(), userPreferences.getAppGridColumns())
     prefetchAppIconRequests(
         context = applicationProvider(),
         requests = recents.take(gridItemCount).map { AppIconRequest(it.packageName, it.userHandleId) },
@@ -322,7 +322,8 @@ internal fun SearchStartupLifecycleDelegate.applyStartupPreferences(
                 selectedAppSuggestionTab = snapshot.selectedAppSuggestionTab,
                 enabledAppSuggestionTabs = snapshot.enabledAppSuggestionTabs,
                 showAppLabels = snapshot.showAppLabels,
-                phoneAppGridColumns = snapshot.phoneAppGridColumns,
+                appGridColumns = snapshot.appGridColumns,
+                allAppsColumns = prefs.allAppsColumns,
                 appIconSizeStep = snapshot.appIconSizeStep,
                 appIconShape = snapshot.appIconShape,
                 launcherAppIcon = snapshot.launcherAppIcon,

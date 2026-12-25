@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.data.preferences.SwipeDirection
 import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.search.data.preferences.SwipeGestureAction
@@ -114,6 +115,13 @@ internal fun SearchPreferencesDelegate.setUnifiedPinnedItemsEnabled(enabled: Boo
         )
     }
 
+internal fun SearchPreferencesDelegate.setAllAppsColumns(columns: AppColumns) {
+        scope.launch(Dispatchers.IO) {
+            userPreferences.uiPreferences.setAllAppsColumns(columns)
+            updateConfigState { state -> state.copy(allAppsColumns = columns) }
+        }
+    }
+
 internal fun SearchPreferencesDelegate.setCardLayoutEnabled(enabled: Boolean) {
         val layoutChanged = userPreferences.isCardLayoutEnabled() != enabled
         updateBooleanPreference(
@@ -129,21 +137,19 @@ internal fun SearchPreferencesDelegate.setCardLayoutEnabled(enabled: Boolean) {
         if (!enabled) {
             userPreferences.saveCompactLayoutPriorUi(
                 CompactLayoutPriorUi(
-                    phoneAppGridColumns = userPreferences.getPhoneAppGridColumns(),
+                    appGridColumns = userPreferences.getAppGridColumns(),
                     appIconSizeStep = userPreferences.getAppIconSizeStep(),
                     fontScaleMultiplier = userPreferences.getFontScaleMultiplier(),
                     lightWallpaperBackgroundAlpha = userPreferences.getWallpaperBackgroundAlpha(isDarkMode = false),
                 ),
             )
-            setPhoneAppGridColumns(UiPreferences.COMPACT_LAYOUT_PHONE_APP_GRID_COLUMNS)
+            setAppGridColumns(AppColumns.Densest)
             setAppIconSizeStep(UiPreferences.COMPACT_LAYOUT_APP_ICON_SIZE_STEP)
             setFontScaleMultiplier(UiPreferences.COMPACT_LAYOUT_FONT_SCALE_MULTIPLIER)
             setLightWallpaperBackgroundAlpha(UiPreferences.COMPACT_LAYOUT_LIGHT_WALLPAPER_BACKGROUND_ALPHA)
         } else {
             val prior = userPreferences.takeCompactLayoutPriorUi() ?: return
-            if (userPreferences.getPhoneAppGridColumns() == UiPreferences.COMPACT_LAYOUT_PHONE_APP_GRID_COLUMNS) {
-                setPhoneAppGridColumns(prior.phoneAppGridColumns)
-            }
+            setAppGridColumns(userPreferences.getAppGridColumns().restoredFromDensest(prior.appGridColumns))
             if (userPreferences.getAppIconSizeStep() == UiPreferences.COMPACT_LAYOUT_APP_ICON_SIZE_STEP) {
                 setAppIconSizeStep(prior.appIconSizeStep)
             }
