@@ -120,6 +120,7 @@ internal fun rememberPredictedSearchTargetState(
                     !cardVisibility.showDictionarySearchCard &&
                     !cardVisibility.showWeatherSearchCard &&
                     !cardVisibility.showSpeedTestCard &&
+                    !cardVisibility.showPlaceFinderSearchCard &&
                     !cardVisibility.showWorldClockSearchCard &&
                     !hasSuffixAliasKeywordAtQueryEnd) {
                 predictedTarget

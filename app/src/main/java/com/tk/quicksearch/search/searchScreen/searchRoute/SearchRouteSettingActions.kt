@@ -32,10 +32,13 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.remember
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingTarget
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.applySettingsCommand
 import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
 import com.tk.quicksearch.settings.toolsSettings.ToolSettingsRegistry
+import com.tk.quicksearch.shared.permissions.hasLocationPermission
+import com.tk.quicksearch.shared.permissions.rememberLocationPermissionRequest
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
 
 /**
@@ -51,6 +54,7 @@ internal fun rememberAppSettingToggleChecked(
     val refreshKey = rememberResumeRefreshKey()
     val hasNotificationAccess =
         remember(context, refreshKey) { NotificationDotsPermission.hasNotificationListenerAccess(context) }
+    val hasLocationAccess = remember(context, refreshKey) { hasLocationPermission(context) }
     val appNotificationsChecked = rememberAppNotificationsConfig()?.enabled == true && hasNotificationAccess
     val speedBumpOn = rememberSpeedBumpOutsideQuickSearchToggleState().isOn
     val appLockOn = rememberAppLockOutsideQuickSearchToggleState().isOn
@@ -71,10 +75,14 @@ internal fun rememberAppSettingToggleChecked(
             AppSettingsToggleKey.entries.associateWith { settingsState.isAppSettingToggleEnabled(it) }
         }
     val booleanSettings = configState.booleanSettings
-    return remember(toggleStates, booleanSettings, appNotificationsChecked, speedBumpOn, appLockOn) {
+    val hasApiKey = featureState.hasApiKey
+    return remember(toggleStates, booleanSettings, hasApiKey, hasLocationAccess, appNotificationsChecked, speedBumpOn, appLockOn) {
         { setting ->
             when (val toggleKey = setting.toggleKey) {
-                null -> setting.booleanSetting?.valueIn(booleanSettings) == true
+                null ->
+                    setting.booleanSetting?.valueIn(booleanSettings) == true &&
+                        (hasApiKey || !setting.requiresLlmApiKey()) &&
+                        (setting.booleanSetting != aiCurrentLocation || hasLocationAccess)
                 AppSettingsToggleKey.APP_NOTIFICATIONS -> appNotificationsChecked
                 AppSettingsToggleKey.SPEED_BUMP_OUTSIDE_QUICK_SEARCH -> speedBumpOn
                 AppSettingsToggleKey.APP_LOCK_OUTSIDE_QUICK_SEARCH -> appLockOn
@@ -133,6 +141,12 @@ internal fun rememberRouteSettingActions(
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.MIC_ICON, enabled))
         }
 
+    val locationPermissionRequest =
+        rememberLocationPermissionRequest { granted, _ ->
+            if (granted) viewModel.applySettingsCommand(SettingsCommand.SetBoolean(aiCurrentLocation, true))
+        }
+
+    val latestLocationPermissionRequest by rememberUpdatedState(locationPermissionRequest)
     val latestHasApiKey by rememberUpdatedState(uiState.hasApiKey)
     val latestHasCallPermission by rememberUpdatedState(uiState.hasCallPermission)
     val latestOnNotificationDotsCheckedChange by rememberUpdatedState(onNotificationDotsCheckedChange)
@@ -166,14 +180,16 @@ internal fun rememberRouteSettingActions(
         remember(viewModel, context, isOverlayPresentation) {
             onAppSettingToggle@{ setting, enabled ->
                 viewModel.trackRecentAppSettingTap(setting.id)
-                setting.booleanSetting?.let {
-                    viewModel.applySettingsCommand(SettingsCommand.SetBoolean(it, enabled))
+                if (setting.requiresLlmApiKey() && !latestHasApiKey) {
+                    activeDialog.value = AppSettingRouteDialog.API_KEY_REQUIRED
                     return@onAppSettingToggle
                 }
-                val requiresLlmApiKey =
-                    ToolSettingsRegistry.definitions.any { it.toggleKey == setting.toggleKey && it.requiresLlmApiKey }
-                if (requiresLlmApiKey && !latestHasApiKey) {
-                    activeDialog.value = AppSettingRouteDialog.API_KEY_REQUIRED
+                if (setting.booleanSetting == aiCurrentLocation && enabled && !hasLocationPermission(context)) {
+                    latestLocationPermissionRequest.launch()
+                    return@onAppSettingToggle
+                }
+                setting.booleanSetting?.let {
+                    viewModel.applySettingsCommand(SettingsCommand.SetBoolean(it, enabled))
                     return@onAppSettingToggle
                 }
                 when (val toggleKey = setting.toggleKey) {
@@ -285,3 +301,13 @@ internal fun rememberRouteSettingActions(
         )
     }
 }
+
+/** Turns on only with the location permission, and shows as off without it. */
+private val aiCurrentLocation = BooleanSettings.AI_CURRENT_LOCATION.setting
+
+/** True for the switch of a tool that only works with an AI provider key. */
+private fun AppSettingResult.requiresLlmApiKey(): Boolean =
+    ToolSettingsRegistry.definitions.any { tool ->
+        tool.requiresLlmApiKey &&
+            if (toggleKey != null) tool.toggleKey == toggleKey else booleanSetting != null && tool.booleanSetting == booleanSetting
+    }

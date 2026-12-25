@@ -224,6 +224,7 @@ class AppSettingsSearchHandler(
         val AUTO_OPEN_APPS_ONLY_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting.searchId
         val AUTO_OPEN_SEARCH_ENGINE_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting.searchId
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
+        val AI_CURRENT_LOCATION_ID = BooleanSettings.AI_CURRENT_LOCATION.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
             when {
@@ -245,6 +246,7 @@ class AppSettingsSearchHandler(
                 setting.id == APP_SUGGESTION_TABS_SETTING_ID ->
                     AppSettingVisibilityRule.APP_SUGGESTION_TABS
                 setting.destination == PAGE_GEMINI_API_CONFIG ||
+                    setting.id == AI_CURRENT_LOCATION_ID ||
                     setting.destination == AppSettingsRouteAction.AI_MODEL ->
                     AppSettingVisibilityRule.AI_PROVIDER
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->

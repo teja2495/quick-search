@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.settings.aiSettings.AiProviderSettingsSection
 import com.tk.quicksearch.settings.aiSettings.ApiKeySetupScreen
 import com.tk.quicksearch.settings.gestureSettings.EdgeGestureSettingsSection
@@ -147,6 +148,8 @@ internal fun ColumnScope.SettingsNestedDetailBody(
             if (state.hasApiKey) {
                 AiProviderSettingsSection(
                     personalContext = state.personalContext,
+                    currentLocationEnabled =
+                        BooleanSettings.AI_CURRENT_LOCATION.setting.valueIn(state.booleanSettings),
                     quickAnswerLlmProviderId = state.quickAnswerLlmProviderId,
                     activeLlmModel = state.activeLlmModel,
                     activeLlmGroundingEnabled = state.activeLlmGroundingEnabled,
@@ -157,6 +160,11 @@ internal fun ColumnScope.SettingsNestedDetailBody(
                     customAdvancedPayloadByProvider =
                         state.customLlmAdvancedPayloadByProvider,
                     onSetPersonalContext = callbacks.onSetPersonalContext,
+                    onSetCurrentLocationEnabled = { enabled ->
+                        callbacks.onApplySettingsCommand(
+                            SettingsCommand.SetBoolean(BooleanSettings.AI_CURRENT_LOCATION.setting, enabled),
+                        )
+                    },
                     onSetActiveLlmModel = callbacks.onSetActiveLlmModel,
                     onSetLlmModel = callbacks.onSetLlmModel,
                     onSetCustomAdvancedPayload =

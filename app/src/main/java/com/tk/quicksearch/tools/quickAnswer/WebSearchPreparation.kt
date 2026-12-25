@@ -15,6 +15,14 @@ data class PreparedWebSearch(
 fun providerSupportsNativeSearch(providerId: QuickAnswerLlmProviderId): Boolean =
     QuickAnswerLlmProviderRegistry.definition(providerId)?.supportsNativeSearch ?: false
 
+/** Whether the provider searches the web for every answer, whatever the saved web search setting says. */
+fun alwaysSearchesWeb(providerId: QuickAnswerLlmProviderId): Boolean =
+    QuickAnswerLlmProviderRegistry.definition(providerId)?.alwaysSearchesWeb ?: false
+
+/** Whether the provider offers a faster web search, shown as Fast Mode in place of Web Search. */
+fun supportsFastMode(providerId: QuickAnswerLlmProviderId): Boolean =
+    QuickAnswerLlmProviderRegistry.definition(providerId)?.supportsFastMode ?: false
+
 /** Whether this provider/model exposes a user-controllable thinking mode. */
 fun supportsThinkingControl(
     providerId: QuickAnswerLlmProviderId,

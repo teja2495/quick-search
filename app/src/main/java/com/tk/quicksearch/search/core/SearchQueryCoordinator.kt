@@ -85,6 +85,7 @@ internal class SearchQueryCoordinator(
         setDetectedAliasMode(shortcutTarget = null, section = section, toolMode = null)
         val currentQuery = currentResultsStateProvider().query
         toolCoordinator.clearSpeedTest()
+        toolCoordinator.clearPlaceFinder()
         updateResultsState { state ->
             state.copy(
                 detectedShortcutTarget = null,
@@ -92,7 +93,7 @@ internal class SearchQueryCoordinator(
                 isCurrencyConverterAliasMode = false,
                 isWorldClockAliasMode = false,
                 isDictionaryAliasMode = false,
-                isWeatherAliasMode = false,
+                isWeatherAliasMode = false, isPlaceFinderAliasMode = false,
                 calculatorState = CalculatorState(),
                 currencyConverterState = CurrencyConverterState(),
                 worldClockState = WorldClockState(),
@@ -147,6 +148,7 @@ internal class SearchQueryCoordinator(
 
     fun clearDetectedShortcut() {
         clearDetectedAliasMode()
+        toolCoordinator.clearPlaceFinder()
         updateResultsState {
             it.copy(
                 detectedShortcutTarget = null,
@@ -154,7 +156,7 @@ internal class SearchQueryCoordinator(
                 isCurrencyConverterAliasMode = false,
                 isWorldClockAliasMode = false,
                 isDictionaryAliasMode = false,
-                isWeatherAliasMode = false,
+                isWeatherAliasMode = false, isPlaceFinderAliasMode = false,
                 detectedCustomToolId = null,
                 detectedTaskerIntentId = null,
                 calculatorState = CalculatorState(),
@@ -196,6 +198,7 @@ internal class SearchQueryCoordinator(
                 lockedWorldClockAlias = if (isExclusive) false else current.lockedWorldClockAlias,
                 lockedDictionaryAlias = if (isExclusive) false else current.lockedDictionaryAlias,
                 lockedWeatherAlias = if (isExclusive) false else current.lockedWeatherAlias,
+                lockedPlaceFinderAlias = if (isExclusive) false else current.lockedPlaceFinderAlias,
                 lockedCustomToolId = if (isExclusive) null else current.lockedCustomToolId,
                 lockedTaskerIntentId = if (isExclusive) null else current.lockedTaskerIntentId,
             ),
@@ -211,7 +214,7 @@ internal class SearchQueryCoordinator(
                 lockedCurrencyConverterAlias = false,
                 lockedWorldClockAlias = false,
                 lockedDictionaryAlias = false,
-                lockedWeatherAlias = false,
+                lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
                 lockedCustomToolId = null,
                 lockedTaskerIntentId = null,
             ),
@@ -231,12 +234,18 @@ internal class SearchQueryCoordinator(
 
         val (queryWithoutAlias, aliasTarget) =
             aliasHandler.detectAliasAtEnd(newQuery) ?: return AliasQueryResolution.None
-        // A search engine alias after the query runs the search right away; others enter their mode.
+        // A search engine or Place Finder alias after the query runs right away; others enter their mode.
         if (aliasTarget is AliasTarget.Search) {
             return AliasQueryResolution.ExecuteSearchTarget(queryWithoutAlias, aliasTarget.target)
         }
         applyAliasTarget(aliasTarget)
-        return AliasQueryResolution.ReprocessQuery(queryWithoutAlias)
+        return AliasQueryResolution.ReprocessQuery(queryWithoutAlias, aliasAfterQuery = true)
+    }
+
+    private fun reprocessQuery(resolution: AliasQueryResolution.ReprocessQuery) {
+        onQueryChangeInternal(resolution.queryWithoutAlias, clearShortcutWhenBlank = false)
+        // Does nothing unless the alias was Place Finder's.
+        if (resolution.aliasAfterQuery) toolCoordinator.executePlaceFinder()
     }
 
     private fun applyAliasTarget(aliasTarget: AliasTarget) {
@@ -265,7 +274,7 @@ internal class SearchQueryCoordinator(
                     lockedCurrencyConverterAlias = false,
                     lockedWorldClockAlias = false,
                     lockedDictionaryAlias = false,
-                    lockedWeatherAlias = false,
+                    lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
                     lockedCustomToolId = null,
                     lockedTaskerIntentId = featureId,
                 ),
@@ -287,7 +296,7 @@ internal class SearchQueryCoordinator(
                     lockedCurrencyConverterAlias = false,
                     lockedWorldClockAlias = false,
                     lockedDictionaryAlias = false,
-                    lockedWeatherAlias = false,
+                    lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
                     lockedCustomToolId = featureId,
                     lockedTaskerIntentId = null,
                 ),
@@ -301,7 +310,7 @@ internal class SearchQueryCoordinator(
             return
         }
 
-        if (definition.requiresLlmApiKey && !handlers.quickAnswerHandler.hasAnyLlmApiKeyCached()) {
+        if (!aliasHandler.isFeatureAliasAvailable(definition)) {
             clearDetectedAliasMode()
             return
         }
@@ -323,6 +332,8 @@ internal class SearchQueryCoordinator(
                         standaloneMode == AliasHandler.StandaloneFeatureAliasMode.DICTIONARY,
                     lockedWeatherAlias =
                         standaloneMode == AliasHandler.StandaloneFeatureAliasMode.WEATHER,
+                    lockedPlaceFinderAlias =
+                        standaloneMode == AliasHandler.StandaloneFeatureAliasMode.PLACE_FINDER,
                     lockedCustomToolId = null,
                     lockedTaskerIntentId = null,
                 ),
@@ -342,7 +353,7 @@ internal class SearchQueryCoordinator(
                 lockedCurrencyConverterAlias = false,
                 lockedWorldClockAlias = false,
                 lockedDictionaryAlias = false,
-                lockedWeatherAlias = false,
+                lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
                 lockedCustomToolId = null,
                 lockedTaskerIntentId = null,
             ),
@@ -367,10 +378,7 @@ internal class SearchQueryCoordinator(
             updateResultsState { it.copy(query = newQuery) }
             when (val aliasResolution = resolveAliasQueryResolution(newQuery)) {
                 is AliasQueryResolution.ReprocessQuery -> {
-                    onQueryChangeInternal(
-                        aliasResolution.queryWithoutAlias,
-                        clearShortcutWhenBlank = false,
-                    )
+                    reprocessQuery(aliasResolution)
                 }
 
                 is AliasQueryResolution.ExecuteSearchTarget -> {
@@ -423,6 +431,7 @@ internal class SearchQueryCoordinator(
             updateResultsState { it.copy(weatherState = WeatherState()) }
         }
         toolCoordinator.clearStaleSpeedTest(trimmedQuery)
+        toolCoordinator.clearStalePlaceFinder(trimmedQuery)
 
         if (trimmedQuery.isBlank()) {
             val aliasState = aliasStateProvider()
@@ -462,7 +471,7 @@ internal class SearchQueryCoordinator(
                         isCurrencyConverterAliasMode = aliasState.lockedCurrencyConverterAlias,
                         isWorldClockAliasMode = aliasState.lockedWorldClockAlias,
                         isDictionaryAliasMode = aliasState.lockedDictionaryAlias,
-                        isWeatherAliasMode = aliasState.lockedWeatherAlias,
+                        isWeatherAliasMode = aliasState.lockedWeatherAlias, isPlaceFinderAliasMode = aliasState.lockedPlaceFinderAlias,
                         detectedCustomToolId = aliasState.lockedCustomToolId,
                         detectedTaskerIntentId = aliasState.lockedTaskerIntentId,
                         webSuggestionWasSelected = false,
@@ -519,6 +528,8 @@ internal class SearchQueryCoordinator(
                         !clearShortcutWhenBlank && updatedAliasState.lockedDictionaryAlias,
                     isWeatherAliasMode =
                         !clearShortcutWhenBlank && updatedAliasState.lockedWeatherAlias,
+                    isPlaceFinderAliasMode =
+                        !clearShortcutWhenBlank && updatedAliasState.lockedPlaceFinderAlias,
                     detectedCustomToolId =
                         if (clearShortcutWhenBlank) null else updatedAliasState.lockedCustomToolId,
                     detectedTaskerIntentId =
@@ -535,10 +546,7 @@ internal class SearchQueryCoordinator(
         // A forced re-run keeps the alias state its original run resolved (resolution has side effects).
         when (val aliasResolution = if (force) AliasQueryResolution.None else resolveAliasQueryResolution(newQuery)) {
             is AliasQueryResolution.ReprocessQuery -> {
-                onQueryChangeInternal(
-                    aliasResolution.queryWithoutAlias,
-                    clearShortcutWhenBlank = false,
-                )
+                reprocessQuery(aliasResolution)
                 return
             }
 
@@ -570,12 +578,7 @@ internal class SearchQueryCoordinator(
                 detectedTarget = detectedTarget,
                 detectedAliasSearchSection = detectedAliasSearchSection,
                 skipLocalTools =
-                    aliasState.lockedCurrencyConverterAlias ||
-                        aliasState.lockedWorldClockAlias ||
-                        aliasState.lockedDictionaryAlias ||
-                        aliasState.lockedWeatherAlias ||
-                        aliasState.lockedCustomToolId != null ||
-                        aliasState.lockedTaskerIntentId != null ||
+                    aliasState.hasStandaloneToolAlias ||
                         QuickSearchHelp.questionOrNull(trimmedQuery) != null,
             )
 
@@ -598,22 +601,12 @@ internal class SearchQueryCoordinator(
         }
         val shouldOnlySearchApps = detectedAliasSearchSection == SearchSection.APPS
         val shouldSkipAppSearchDueToAlias =
-            aliasState.lockedCurrencyConverterAlias ||
-                aliasState.lockedWorldClockAlias ||
-                aliasState.lockedDictionaryAlias ||
-                aliasState.lockedWeatherAlias ||
-                aliasState.lockedCustomToolId != null ||
-                aliasState.lockedTaskerIntentId != null ||
+            aliasState.hasStandaloneToolAlias ||
                 (detectedAliasSearchSection != null && !shouldOnlySearchApps)
         val shouldRunSecondarySearchBatch =
             !showingTool &&
                 detectedTarget == null &&
-                !aliasState.lockedCurrencyConverterAlias &&
-                !aliasState.lockedWorldClockAlias &&
-                !aliasState.lockedDictionaryAlias &&
-                !aliasState.lockedWeatherAlias &&
-                aliasState.lockedCustomToolId == null &&
-                aliasState.lockedTaskerIntentId == null &&
+                !aliasState.hasStandaloneToolAlias &&
                 detectedAliasSearchSection != SearchSection.APPS &&
                 secondarySearchOrchestrator.willRunSecondarySearch(newQuery)
         val shouldRunAppSearch =
@@ -660,7 +653,7 @@ internal class SearchQueryCoordinator(
                 isCurrencyConverterAliasMode = aliasState.lockedCurrencyConverterAlias,
                 isWorldClockAliasMode = aliasState.lockedWorldClockAlias,
                 isDictionaryAliasMode = aliasState.lockedDictionaryAlias,
-                isWeatherAliasMode = aliasState.lockedWeatherAlias,
+                isWeatherAliasMode = aliasState.lockedWeatherAlias, isPlaceFinderAliasMode = aliasState.lockedPlaceFinderAlias,
                 detectedCustomToolId = aliasState.lockedCustomToolId,
                 detectedTaskerIntentId = aliasState.lockedTaskerIntentId,
                 // Keep stale secondary results during debounce so cards don't flicker.
@@ -746,7 +739,7 @@ internal class SearchQueryCoordinator(
         }
 
         if (!showingTool) {
-            if (aliasState.lockedCurrencyConverterAlias || aliasState.lockedWorldClockAlias || aliasState.lockedDictionaryAlias || aliasState.lockedWeatherAlias || aliasState.lockedCustomToolId != null || aliasState.lockedTaskerIntentId != null) {
+            if (aliasState.hasStandaloneToolAlias) {
                 secondarySearchOrchestrator.cancel()
                 updateResultsState { it.withoutSecondaryResults() }
             } else if (detectedTarget != null) {

@@ -33,7 +33,7 @@ android {
         // Tapping an APK result starts the system installer. Google Play restricts the install packages
         // permission, so that build opens the APK's folder instead.
         buildConfigField("boolean", "APK_INSTALL", "true")
-        // Weather can use the current location, and sites in the In-App Browser can ask for it. The Google
+        // Weather and AI questions can use the current location, and sites in the In-App Browser can ask for it. The Google
         // Play build leaves out the location permission, so it turns this off.
         buildConfigField("boolean", "DEVICE_LOCATION", "true")
         manifestPlaceholders["profileCaptureExported"] =
@@ -55,7 +55,7 @@ android {
             buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "false")
             // APK results open their folder; src/googlePlay drops the install permission.
             buildConfigField("boolean", "APK_INSTALL", "false")
-            // No current location for weather or sites; src/googlePlay drops the location permissions.
+            // No current location for weather, AI questions, or sites; src/googlePlay drops the location permissions.
             buildConfigField("boolean", "DEVICE_LOCATION", "false")
         }
         create("github") {

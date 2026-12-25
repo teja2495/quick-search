@@ -16,6 +16,7 @@ internal data class SearchQueryAliasState(
     val lockedWorldClockAlias: Boolean,
     val lockedDictionaryAlias: Boolean,
     val lockedWeatherAlias: Boolean,
+    val lockedPlaceFinderAlias: Boolean,
     val lockedCustomToolId: String? = null,
     val lockedTaskerIntentId: String? = null,
 ) {
@@ -24,10 +25,16 @@ internal data class SearchQueryAliasState(
             lockedShortcutTarget != null ||
                 lockedAliasSearchSection != null ||
                 lockedToolMode != null ||
-                lockedCurrencyConverterAlias ||
+                hasStandaloneToolAlias
+
+    /** An alias for a tool that owns the whole query, so nothing else searches with it. */
+    val hasStandaloneToolAlias: Boolean
+        get() =
+            lockedCurrencyConverterAlias ||
                 lockedWorldClockAlias ||
                 lockedDictionaryAlias ||
                 lockedWeatherAlias ||
+                lockedPlaceFinderAlias ||
                 lockedCustomToolId != null ||
                 lockedTaskerIntentId != null
 }
@@ -67,6 +74,8 @@ internal sealed interface AliasQueryResolution {
 
         data class ReprocessQuery(
             val queryWithoutAlias: String,
+            /** The alias was typed after the query, so the query is already complete. */
+            val aliasAfterQuery: Boolean = false,
         ) : AliasQueryResolution
 
         data class ExecuteSearchTarget(

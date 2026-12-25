@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.appSettings
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.app.offersGitHubUpdates
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
@@ -92,7 +93,7 @@ class AppSettingsRepository(
                 id = AI_MODEL_SETTING_ID,
                 titleRes = R.string.settings_quick_answer_model_label,
                 destination = AppSettingsRouteAction.AI_MODEL,
-                keywords = listOf("ai model", "llm", "thinking", "web search", "grounding"),
+                keywords = listOf("ai model", "llm", "thinking", "web search", "grounding", "fast mode"),
             )
             addPageShortcut(SettingsDetailType.API_KEY_SETUP)
             addPageShortcut(SettingsDetailType.TOOLS)
@@ -191,6 +192,7 @@ class AppSettingsRepository(
             addPageShortcut(SettingsDetailType.FILES)
             BooleanSettings.entries
                 .filter { it != BooleanSettings.GITHUB_UPDATES || offersGitHubUpdates }
+                .filter { it != BooleanSettings.AI_CURRENT_LOCATION || BuildConfig.DEVICE_LOCATION }
                 .forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",

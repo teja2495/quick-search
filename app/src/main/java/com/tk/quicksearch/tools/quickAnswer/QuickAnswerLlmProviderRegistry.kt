@@ -42,6 +42,9 @@ internal data class QuickAnswerLlmProviderDefinition(
     val create: (QuickAnswerLlmProviderId) -> QuickAnswerLlmProvider,
     val apiKeySignature: Regex? = null,
     val supportsNativeSearch: Boolean = false,
+    /** Every answer searches the web, so there is no web search toggle to show. */
+    val alwaysSearchesWeb: Boolean = false,
+    val supportsFastMode: Boolean = false,
     val showGroundingInResultPicker: Boolean = supportsNativeSearch,
     val supportsThinkingRequest: Boolean = false,
     val supportsModelThinking: (String) -> Boolean = { true },
@@ -58,6 +61,7 @@ internal data class QuickAnswerLlmProviderDefinition(
     val modelPreference: String get() = "${id.storageValue}_model"
     val groundingPreference: String get() = "${id.storageValue}_grounding_enabled"
     val thinkingPreference: String get() = "${id.storageValue}_thinking_enabled"
+    val fastModePreference: String get() = "${id.storageValue}_fast_mode_enabled"
 }
 
 /** Built-in providers in settings and model-picker display order. */
@@ -90,6 +94,8 @@ object QuickAnswerLlmProviderRegistry {
                 create = { PerplexityQuickAnswerLlmProvider },
                 apiKeySignature = Regex("pplx-.*", RegexOption.DOT_MATCHES_ALL),
                 supportsNativeSearch = true,
+                alwaysSearchesWeb = true,
+                supportsFastMode = true,
                 supportsThinkingRequest = true,
                 supportsModelThinking = { PerplexityModelCatalog.supportsThinking(it) },
                 featuredModels = { PerplexityModelCatalog.pickerModels(it) },

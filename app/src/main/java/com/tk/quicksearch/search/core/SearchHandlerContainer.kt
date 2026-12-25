@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderHandler
 import com.tk.quicksearch.tools.speedTest.Ndt7SpeedTestClient
 import kotlinx.coroutines.flow.Flow
 import android.app.Application
@@ -198,6 +199,7 @@ internal class SearchHandlerContainer(
 
     val dictionaryHandler by lazy { DictionaryHandler(appContext) }
     val weatherHandler by lazy { WeatherHandler(appContext, userPreferences) }
+    val placeFinderHandler by lazy { PlaceFinderHandler(appContext, userPreferences) }
     val speedTestClient by lazy { Ndt7SpeedTestClient() }
 
     val appSearchManager by lazy {

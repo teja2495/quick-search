@@ -150,6 +150,7 @@ internal fun PersistentSearchBar(
     isWorldClockAliasMode: Boolean = false,
     isDictionaryAliasMode: Boolean = false,
     isWeatherAliasMode: Boolean = false,
+    isPlaceFinderAliasMode: Boolean = false,
     detectedCustomToolId: String? = null,
     detectedTaskerIntentId: String? = null,
     activeToolType: SearchToolType? = null,
@@ -215,6 +216,7 @@ internal fun PersistentSearchBar(
             isWorldClockAliasMode = isWorldClockAliasMode,
             isDictionaryAliasMode = isDictionaryAliasMode,
             isWeatherAliasMode = isWeatherAliasMode,
+            isPlaceFinderAliasMode = isPlaceFinderAliasMode,
             detectedCustomToolId = detectedCustomToolId,
             detectedTaskerIntentId = detectedTaskerIntentId,
         )
@@ -243,6 +245,7 @@ internal fun PersistentSearchBar(
             isWorldClockAliasMode -> LeadingIconState.WorldClock
             isDictionaryAliasMode -> LeadingIconState.Dictionary
             isWeatherAliasMode -> LeadingIconState.Weather
+            isPlaceFinderAliasMode -> LeadingIconState.PlaceFinder
             detectedShortcutTarget != null -> LeadingIconState.Shortcut(detectedShortcutTarget)
             detectedAliasSearchSection != null -> LeadingIconState.Section(detectedAliasSearchSection)
             else -> LeadingIconState.Search
@@ -597,16 +600,7 @@ internal fun PersistentSearchBar(
                                 keyEvent.type == KeyEventType.KeyDown &&
                                     (keyEvent.key == Key.Backspace || keyEvent.key == Key.Delete) &&
                                     textFieldState.text.isEmpty() &&
-                                    (detectedShortcutTarget != null ||
-                                        detectedAliasSearchSection != null ||
-                                        isCurrencyConverterAliasMode ||
-                                        isWorldClockAliasMode ||
-                                        isDictionaryAliasMode ||
-                                        isWeatherAliasMode ||
-                                        detectedCustomToolId != null ||
-                                        detectedTaskerIntentId != null ||
-                                        activeToolType != null ||
-                                        isCalculatorMode) -> {
+                                    (isAliasDetected || isCalculatorMode) -> {
                                     onClearDetectedShortcut()
                                     true
                                 }

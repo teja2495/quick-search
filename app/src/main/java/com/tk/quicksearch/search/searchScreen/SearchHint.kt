@@ -32,6 +32,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
     val isWorldClockAliasMode = state.isWorldClockAliasMode
     val isDictionaryAliasMode = state.isDictionaryAliasMode
     val isWeatherAliasMode = state.isWeatherAliasMode
+    val isPlaceFinderAliasMode = state.isPlaceFinderAliasMode
     val activeCustomTool = state.detectedCustomToolId?.let { id -> state.customTools.find { it.id == id } }
     val hintSearchAnything = stringResource(R.string.search_hint)
     val staticSearchHint =
@@ -112,6 +113,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
                     !isWorldClockAliasMode &&
                     !isDictionaryAliasMode &&
                     !isWeatherAliasMode &&
+                    !isPlaceFinderAliasMode &&
                     activeCustomTool == null &&
                     state.detectedAliasSearchSection == null
 
@@ -140,6 +142,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
                 isWorldClockAliasMode -> stringResource(R.string.search_hint_world_clock)
                 isDictionaryAliasMode -> stringResource(R.string.search_hint_dictionary)
                 isWeatherAliasMode -> stringResource(R.string.search_hint_weather)
+                isPlaceFinderAliasMode -> stringResource(R.string.search_hint_place_finder)
                 activeCustomTool != null -> activeCustomTool.name
                 state.detectedAliasSearchSection != null ->
                     stringResource(

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
 import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import java.util.concurrent.atomic.AtomicBoolean
 import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
@@ -80,6 +81,12 @@ internal class SearchViewModelSpecialFlowsDelegate(
                         state.speedTestState
                     } else {
                         SpeedTestState()
+                    },
+                placeFinderState =
+                    if (activeCard == SearchViewModel.ActiveInformationCard.PLACE_FINDER) {
+                        state.placeFinderState
+                    } else {
+                        PlaceFinderState()
                     },
             )
         }

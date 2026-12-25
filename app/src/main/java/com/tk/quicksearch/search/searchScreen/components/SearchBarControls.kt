@@ -119,6 +119,15 @@ internal fun SearchBarLeadingIcon(
             )
         }
 
+        LeadingIconState.PlaceFinder -> {
+            Icon(
+                imageVector = MaterialSymbols.LocationOn,
+                contentDescription = stringResource(R.string.place_finder_toggle_title),
+                tint = iconTint,
+                modifier = Modifier.padding(start = DesignTokens.SpacingXSmall),
+            )
+        }
+
         is LeadingIconState.Shortcut -> {
             SearchTargetIcon(
                 target = iconState.target,
@@ -188,6 +197,8 @@ internal sealed interface LeadingIconState {
 
     data object Weather : LeadingIconState
 
+    data object PlaceFinder : LeadingIconState
+
     data class Shortcut(
         val target: SearchTarget,
     ) : LeadingIconState
@@ -246,6 +257,7 @@ internal fun isSearchBarAliasActive(
     isWorldClockAliasMode: Boolean,
     isDictionaryAliasMode: Boolean,
     isWeatherAliasMode: Boolean,
+    isPlaceFinderAliasMode: Boolean,
     detectedCustomToolId: String?,
     detectedTaskerIntentId: String?,
 ): Boolean =
@@ -256,6 +268,7 @@ internal fun isSearchBarAliasActive(
         isWorldClockAliasMode ||
         isDictionaryAliasMode ||
         isWeatherAliasMode ||
+        isPlaceFinderAliasMode ||
         detectedCustomToolId != null ||
         detectedTaskerIntentId != null
 

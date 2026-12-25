@@ -45,6 +45,7 @@ internal fun computeShouldShowNoResults(state: SearchUiState): Boolean {
         !state.isWorldClockAliasMode &&
         !state.isDictionaryAliasMode &&
         !state.isWeatherAliasMode &&
+        !state.isPlaceFinderAliasMode &&
         state.detectedCustomToolId == null &&
         state.detectedTaskerIntentId == null &&
         com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp.questionOrNull(state.query) == null &&

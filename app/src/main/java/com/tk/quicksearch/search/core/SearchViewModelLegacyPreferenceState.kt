@@ -59,6 +59,7 @@ internal class SearchViewModelLegacyPreferenceState(
     var lockedWorldClockAlias: Boolean = false
     var lockedDictionaryAlias: Boolean = false
     var lockedWeatherAlias: Boolean = false
+    var lockedPlaceFinderAlias: Boolean = false
     var lockedCustomToolId: String? = null
     var lockedTaskerIntentId: String? = null
     var clearQueryOnLaunch: Boolean = clearQueryOnLaunch
@@ -113,6 +114,7 @@ internal class SearchViewModelLegacyPreferenceState(
         lockedWorldClockAlias = prefCache.lockedWorldClockAlias
         lockedDictionaryAlias = prefCache.lockedDictionaryAlias
         lockedWeatherAlias = prefCache.lockedWeatherAlias
+        lockedPlaceFinderAlias = prefCache.lockedPlaceFinderAlias
         clearQueryOnLaunch = prefCache.clearQueryOnLaunch
         amazonDomain = prefCache.amazonDomain
     }

@@ -24,6 +24,8 @@ import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.isWebSearchAvailable
 import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
+import com.tk.quicksearch.tools.quickAnswer.alwaysSearchesWeb
+import com.tk.quicksearch.tools.quickAnswer.rememberLlmFastMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -111,7 +113,8 @@ fun ModelFeatureSettingsCard(
 
     val showFeatures = !isLoadingModels && selectedModel != null
     val showThinking = showFeatures && showThinkingCheckbox
-    val showGrounding = showFeatures && showGroundingCheckbox && webSearchAvailable
+    val showGrounding = showFeatures && showGroundingCheckbox && webSearchAvailable && !alwaysSearchesWeb(selectedProviderId)
+    val fastMode = rememberLlmFastMode(selectedProviderId)
 
     // The model, then each on/off feature as its own switch tile, as Material 3 lists settings.
     SegmentedGroup(modifier = modifier) {
@@ -153,6 +156,16 @@ fun ModelFeatureSettingsCard(
                     index = index,
                     count = count,
                     enabled = groundingCheckboxEnabled,
+                )
+            }
+            item(visible = showFeatures && fastMode != null) { index, count ->
+                SegmentedToggleTile(
+                    title = stringResource(R.string.settings_quick_answer_fast_mode_label),
+                    icon = MaterialSymbols.Bolt,
+                    checked = fastMode?.enabled == true,
+                    onCheckedChange = { fastMode?.onChange?.invoke(it) },
+                    index = index,
+                    count = count,
                 )
             }
         }

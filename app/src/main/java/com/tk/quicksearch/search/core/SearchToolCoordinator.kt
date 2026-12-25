@@ -17,6 +17,9 @@ import com.tk.quicksearch.tools.aiTools.WeatherHandler
 import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.inlineSearch.detectInlineSearchTool
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderHandler
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus
 import com.tk.quicksearch.tools.speedTest.Ndt7SpeedTestClient
 import com.tk.quicksearch.tools.speedTest.SpeedTestException
 import com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser
@@ -36,6 +39,7 @@ internal data class ToolAliasState(
     val lockedWorldClockAlias: Boolean,
     val lockedDictionaryAlias: Boolean,
     val lockedWeatherAlias: Boolean,
+    val lockedPlaceFinderAlias: Boolean,
     val lockedCustomToolId: String? = null,
 )
 
@@ -51,6 +55,7 @@ internal class SearchToolCoordinator(
     private val worldClockHandler: WorldClockHandler,
     private val dictionaryHandler: DictionaryHandler,
     private val weatherHandler: WeatherHandler,
+    private val placeFinderHandler: () -> PlaceFinderHandler,
     private val speedTestClient: () -> Ndt7SpeedTestClient,
     private val toolAliasStateProvider: () -> ToolAliasState,
     private val hasApiKeyProvider: () -> Boolean,
@@ -74,6 +79,10 @@ internal class SearchToolCoordinator(
 
     @Volatile
     private var speedTestVersion: Long = 0L
+    private var placeFinderJob: Job? = null
+
+    @Volatile
+    private var placeFinderVersion: Long = 0L
 
     fun cancelInactive(activeCard: SearchViewModel.ActiveInformationCard) {
         if (activeCard != SearchViewModel.ActiveInformationCard.CURRENCY_CONVERTER) {
@@ -91,6 +100,10 @@ internal class SearchToolCoordinator(
         if (activeCard != SearchViewModel.ActiveInformationCard.SPEED_TEST) {
             speedTestVersion++
             speedTestJob?.cancel()
+        }
+        if (activeCard != SearchViewModel.ActiveInformationCard.PLACE_FINDER) {
+            placeFinderVersion++
+            placeFinderJob?.cancel()
         }
     }
 
@@ -613,6 +626,48 @@ internal class SearchToolCoordinator(
         speedTestVersion++
         speedTestJob?.cancel()
         updateResultsState { it.copy(speedTestState = SpeedTestState()) }
+    }
+
+    /** Looks up the typed place. Runs only from its alias: on submit, or at once when the alias follows the query. */
+    fun executePlaceFinder() {
+        val trimmedQuery = currentQueryProvider().trim()
+        if (trimmedQuery.isBlank() || !toolAliasStateProvider().lockedPlaceFinderAlias) return
+
+        clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.PLACE_FINDER)
+        placeFinderJob?.cancel()
+        val version = ++placeFinderVersion
+        val loading = PlaceFinderState(status = PlaceFinderStatus.Loading, activeQuery = trimmedQuery)
+        // Set before launching so the "Find place" button never shows between the tap and the card.
+        updateResultsState { it.copy(placeFinderState = loading) }
+        placeFinderJob =
+            scope.launch(workerDispatcher) {
+                val finished =
+                    placeFinderHandler().find(trimmedQuery).fold(
+                        onSuccess = { loading.copy(status = PlaceFinderStatus.Success, place = it) },
+                        onFailure = { error ->
+                            loading.copy(
+                                status = PlaceFinderStatus.Error,
+                                errorMessage = error.message ?: appContext.getString(R.string.quick_answer_error_generic),
+                            )
+                        },
+                    )
+                updateResultsState { if (version == placeFinderVersion) it.copy(placeFinderState = finished) else it }
+            }
+    }
+
+    fun clearStalePlaceFinder(trimmedQuery: String) {
+        if (!toolAliasStateProvider().lockedPlaceFinderAlias ||
+            currentResultsProvider().placeFinderState.activeQuery != trimmedQuery
+        ) {
+            clearPlaceFinder()
+        }
+    }
+
+    fun clearPlaceFinder() {
+        if (currentResultsProvider().placeFinderState.status == PlaceFinderStatus.Idle) return
+        placeFinderVersion++
+        placeFinderJob?.cancel()
+        updateResultsState { it.copy(placeFinderState = PlaceFinderState()) }
     }
 }
 

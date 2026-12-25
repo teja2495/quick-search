@@ -60,6 +60,7 @@ internal data class SearchPreferenceCache(
     val lockedWorldClockAlias: Boolean = false,
     val lockedDictionaryAlias: Boolean = false,
     val lockedWeatherAlias: Boolean = false,
+    val lockedPlaceFinderAlias: Boolean = false,
     val clearQueryOnLaunch: Boolean = false,
     val amazonDomain: String? = null,
 ) {

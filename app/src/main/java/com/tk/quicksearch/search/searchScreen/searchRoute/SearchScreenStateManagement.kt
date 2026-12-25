@@ -558,7 +558,8 @@ internal fun SearchScreenStateManagement(
                     state.isCurrencyConverterAliasMode ||
                     state.isWorldClockAliasMode ||
                     state.isDictionaryAliasMode ||
-                    state.isWeatherAliasMode,
+                    state.isWeatherAliasMode ||
+                    state.isPlaceFinderAliasMode,
             hasReminderResults = derivedState.hasReminderResults,
             hasPinnedReminders = derivedState.hasPinnedReminders,
             shouldShowReminders = derivedState.shouldShowReminders,

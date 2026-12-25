@@ -8,6 +8,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.QuickAnswerState
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.shared.location.UserLocation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -90,6 +91,8 @@ internal fun CoroutineScope.launchMultiModelQuickAnswer(
     val sharedWebSearch: Deferred<Result<List<WebSearchResult>>>? =
         withContext(Dispatchers.IO) { userPreferences.getActiveWebSearchCredentials() }
             ?.let { credentials -> async(start = CoroutineStart.LAZY) { searchWeb(credentials, query) } }
+    // One position for every model.
+    val location = async { aiLocationContext(context, userPreferences) }
     var webSearchFailureShown = false
 
     coroutineScope {
@@ -103,6 +106,7 @@ internal fun CoroutineScope.launchMultiModelQuickAnswer(
                         userPreferences = userPreferences,
                         query = query,
                         selection = selection,
+                        location = location,
                         sharedWebSearch = sharedWebSearch?.let { deferred -> { deferred.await() } },
                         onWebSearchFailure = {
                             if (!webSearchFailureShown) {
@@ -154,6 +158,7 @@ private suspend fun fetchModelAnswer(
     userPreferences: UserAppPreferences,
     query: String,
     selection: LlmModelSelection,
+    location: Deferred<UserLocation?>,
     sharedWebSearch: (suspend () -> Result<List<WebSearchResult>>)?,
     onWebSearchFailure: () -> Unit,
 ): Result<String> {
@@ -194,7 +199,12 @@ private suspend fun fetchModelAnswer(
                 request =
                     LlmRequest(
                         query = webSearch.prompt,
-                        personalContext = settings.personalContext.takeIf { useSystemInstruction && it.isNotBlank() },
+                        personalContext =
+                            if (useSystemInstruction) {
+                                personalContextWithLocation(settings.personalContext, location.await())
+                            } else {
+                                null
+                            },
                         modelId = modelId,
                         useGroundingWithGoogleSearch = webSearch.useNativeSearch,
                         thinkingEnabled = settings.thinkingEnabled && isThinkingRequestSupported(providerId),

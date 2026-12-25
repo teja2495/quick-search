@@ -1,13 +1,16 @@
 package com.tk.quicksearch.shared.ui.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -20,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -28,8 +32,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
 import com.tk.quicksearch.shared.ui.theme.AppColors
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppShapes
+import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 /*
  * The app's buttons. Every button outside this file goes through these wrappers instead of the
@@ -229,6 +233,47 @@ fun TonalButton(
             style = if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+/**
+ * Tonal button with its icon above the label, for three or more equal-width actions in one row, where
+ * an icon beside the label leaves no room for longer languages. A label that still doesn't fit shrinks.
+ */
+@Composable
+fun StackedTonalButton(
+    text: String,
+    onClick: () -> Unit,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    tone: AppButtonTone = AppButtonTone.Accent,
+) {
+    val style = MaterialTheme.typography.labelLarge
+    AppTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        tone = tone,
+        size = AppButtonSize.Medium,
+        contentPadding = PaddingValues(horizontal = DesignTokens.SpacingXSmall, vertical = DesignTokens.SpacingSmall),
+        shapes = ButtonDefaults.shapes(shape = AppShapes.large, pressedShape = AppShapes.small),
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+        ) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(DesignTokens.ButtonIconSizeSmall))
+            Text(
+                text = text,
+                style = style,
+                maxLines = 1,
+                softWrap = false,
+                autoSize =
+                    TextAutoSize.StepBased(
+                        minFontSize = MaterialTheme.typography.labelSmall.fontSize,
+                        maxFontSize = style.fontSize,
+                    ),
+            )
+        }
     }
 }
 

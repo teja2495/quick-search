@@ -21,6 +21,7 @@ import com.tk.quicksearch.reminders.ReminderPermissions
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
 import com.tk.quicksearch.tools.quickAnswer.LlmRequest
+import com.tk.quicksearch.tools.quickAnswer.alwaysSearchesWeb
 import com.tk.quicksearch.tools.quickAnswer.isThinkingRequestSupported
 import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
 import com.tk.quicksearch.tools.quickAnswer.prepareWebSearch
@@ -50,7 +51,7 @@ suspend fun fetchCustomInfoAnswer(context: Context, item: CustomInfoItem): Resul
         prompt = item.prompt,
         nativeSearchSupported = providerSupportsNativeSearch(item.providerId) &&
             modelSupportsGrounding(item.modelId, models, item.providerId),
-        nativeSearchRequested = item.webSearch,
+        nativeSearchRequested = item.webSearch || alwaysSearchesWeb(item.providerId),
     )
     val customPayload = preferences.getCustomLlmAdvancedPayloadByProvider()[item.providerId]
     return provider.fetchAnswer(

@@ -27,6 +27,8 @@ internal fun submitSearchBarAction(
     onWeatherSearchClick: () -> Unit,
     showSpeedTestCard: Boolean,
     onSpeedTestClick: () -> Unit,
+    showPlaceFinderSearchCard: Boolean,
+    onPlaceFinderClick: () -> Unit,
     showCustomToolSearchCard: Boolean,
     onCustomToolSearchClick: () -> Unit,
     showTaskerIntentCard: Boolean,
@@ -89,6 +91,10 @@ internal fun submitSearchBarAction(
                     }
                     if (showSpeedTestCard) {
                         onSpeedTestClick()
+                        return true
+                    }
+                    if (showPlaceFinderSearchCard) {
+                        onPlaceFinderClick()
                         return true
                     }
                     if (showCustomToolSearchCard) {

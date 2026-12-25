@@ -24,6 +24,8 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.isWebSearchAvailable
 import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
+import com.tk.quicksearch.tools.quickAnswer.alwaysSearchesWeb
+import com.tk.quicksearch.tools.quickAnswer.rememberLlmFastMode
 import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 
 /** Active AI model state for the searchable model row; tapping the row opens the model picker. */
@@ -40,7 +42,7 @@ data class AiModelInlineState(
     val onRefreshModels: () -> Unit = {},
 )
 
-/** Mirrors the model card in AI provider settings: selected model and provider, then Thinking / Web Search chips. */
+/** Mirrors the model card in AI provider settings: selected model and provider, then Thinking / Web Search / Fast Mode chips. */
 @Composable
 internal fun AiModelInlineContent(state: AiModelInlineState) {
     LaunchedEffect(Unit) { state.onRefreshModels() }
@@ -75,14 +77,15 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
 
     if (selectedModel == null) return
     val showThinking = supportsThinkingControl(state.providerId, state.selectedModelId)
+    val fastMode = rememberLlmFastMode(state.providerId)
     val showWebSearch =
-        isWebSearchAvailable(
+        !alwaysSearchesWeb(state.providerId) && isWebSearchAvailable(
             providerId = state.providerId,
             modelSupportsGrounding =
                 modelSupportsGrounding(state.selectedModelId, state.availableModels, state.providerId),
             hasWebSearchKey = webSearchKeyState.isPresent,
         )
-    if (!showThinking && !showWebSearch) return
+    if (!showThinking && !showWebSearch && fastMode == null) return
     Row(
         modifier = Modifier.padding(top = DesignTokens.SpacingXSmall),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
@@ -99,6 +102,13 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
                 label = stringResource(R.string.settings_quick_answer_grounding_label),
                 checked = state.groundingEnabled,
                 onCheckedChange = state.onGroundingChange,
+            )
+        }
+        if (fastMode != null) {
+            CompactCheckChip(
+                label = stringResource(R.string.settings_quick_answer_fast_mode_label),
+                checked = fastMode.enabled,
+                onCheckedChange = fastMode.onChange,
             )
         }
     }

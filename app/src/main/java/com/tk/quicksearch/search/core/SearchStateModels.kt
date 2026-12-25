@@ -26,6 +26,7 @@ import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderState
 import com.tk.quicksearch.tools.speedTest.SpeedTestState
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
 
@@ -112,6 +113,7 @@ data class SearchResultsState(
         val dictionaryState: DictionaryState = DictionaryState(),
         val weatherState: WeatherState = WeatherState(),
         val speedTestState: SpeedTestState = SpeedTestState(),
+        val placeFinderState: PlaceFinderState = PlaceFinderState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
         val webSuggestions: List<String> = emptyList(),
@@ -126,6 +128,7 @@ data class SearchResultsState(
         val isWorldClockAliasMode: Boolean = false,
         val isDictionaryAliasMode: Boolean = false,
         val isWeatherAliasMode: Boolean = false,
+        val isPlaceFinderAliasMode: Boolean = false,
         val detectedCustomToolId: String? = null,
         val detectedTaskerIntentId: String? = null,
         // Recent items (shown when query is blank)

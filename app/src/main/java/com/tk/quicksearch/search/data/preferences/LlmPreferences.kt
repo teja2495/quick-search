@@ -86,7 +86,8 @@ class LlmPreferences(
 
     fun isGroundingEnabled(id: QuickAnswerLlmProviderId): Boolean {
         val definition = QuickAnswerLlmProviderRegistry.definition(id) ?: return false
-        return prefs.getBoolean(definition.groundingPreference, definition.defaultGroundingEnabled)
+        return definition.alwaysSearchesWeb ||
+            prefs.getBoolean(definition.groundingPreference, definition.defaultGroundingEnabled)
     }
 
     fun setGroundingEnabled(id: QuickAnswerLlmProviderId, value: Boolean) {
@@ -103,6 +104,18 @@ class LlmPreferences(
         val definition = QuickAnswerLlmProviderRegistry.definition(id) ?: return
         if (definition.supportsThinkingRequest) {
             prefs.edit().putBoolean(definition.thinkingPreference, value).apply()
+        }
+    }
+
+    fun isFastModeEnabled(id: QuickAnswerLlmProviderId): Boolean {
+        val definition = QuickAnswerLlmProviderRegistry.definition(id) ?: return false
+        return definition.supportsFastMode && prefs.getBoolean(definition.fastModePreference, false)
+    }
+
+    fun setFastModeEnabled(id: QuickAnswerLlmProviderId, value: Boolean) {
+        val definition = QuickAnswerLlmProviderRegistry.definition(id) ?: return
+        if (definition.supportsFastMode) {
+            prefs.edit().putBoolean(definition.fastModePreference, value).apply()
         }
     }
 

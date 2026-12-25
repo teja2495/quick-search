@@ -274,7 +274,7 @@ internal object SearchIntents {
      * Opens [url] in the browser picked under "Browser". [skipBrowserDrawer] makes the In-App choice
      * open Chrome Custom Tabs directly instead of the on-screen browser drawer.
      */
-    private fun openInSelectedBrowser(
+    fun openInSelectedBrowser(
         context: Application,
         url: String,
         onShowToast: ((Int, String?) -> Unit)?,

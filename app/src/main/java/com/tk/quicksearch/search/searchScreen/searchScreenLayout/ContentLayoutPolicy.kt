@@ -112,6 +112,7 @@ internal fun shouldShowHomeSearchHistory(state: SearchUiState): Boolean =
         !state.isWorldClockAliasMode &&
         !state.isDictionaryAliasMode &&
         !state.isWeatherAliasMode &&
+        !state.isPlaceFinderAliasMode &&
         state.recentQueriesEnabled &&
         // The collapsed home history starts on the Searches tab. Recently opened
         // results alone must not create an empty Search History section.

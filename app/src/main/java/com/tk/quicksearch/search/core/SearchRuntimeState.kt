@@ -63,6 +63,7 @@ internal data class SearchRuntimeState(
     var lockedWorldClockAlias: Boolean = false,
     var lockedDictionaryAlias: Boolean = false,
     var lockedWeatherAlias: Boolean = false,
+    var lockedPlaceFinderAlias: Boolean = false,
     var lockedCustomToolId: String? = null,
     var clearQueryOnLaunch: Boolean = false,
     var amazonDomain: String? = null,

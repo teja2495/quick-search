@@ -51,6 +51,14 @@ class PerplexityClientTest {
     }
 
     @Test
+    fun fastModeUsesFastSearch() {
+        fun searchTool(request: LlmRequest) = body(request).getJSONArray("tools").getJSONObject(0)
+        assertEquals("fast", searchTool(grounded.copy(fastModeEnabled = true)).getString("search_type"))
+        assertFalse(searchTool(grounded).has("search_type"))
+        assertFalse(body(request.copy(fastModeEnabled = true)).has("tools"))
+    }
+
+    @Test
     fun thinkingIsSentOnlyToModelsThatReason() {
         assertEquals("high", body(request.copy(thinkingEnabled = true)).getJSONObject("reasoning").getString("effort"))
         assertFalse(body(request.copy(thinkingEnabled = true, modelId = "perplexity/sonar")).has("reasoning"))

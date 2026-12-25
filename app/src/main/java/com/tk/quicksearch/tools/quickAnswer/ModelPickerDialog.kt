@@ -73,6 +73,9 @@ fun ModelPickerDialog(
             filterModelPickerOptions(pickerOptions, featuredOptions, searchQuery.text)
         }
     val showProviderLabels = configuredProviderIds.size > 1
+    val fastMode = rememberLlmFastMode(selectedProviderId)
+    val footerChecked = fastMode?.enabled ?: groundingEnabled
+    val onFooterChange = fastMode?.onChange ?: onGroundingChange
 
     LaunchedEffect(Unit) {
         val index =
@@ -97,16 +100,23 @@ fun ModelPickerDialog(
             if (showGroundingToggle && supportsGrounding) {
                 {
                     AppPickerDrawerRow(
-                        title = stringResource(R.string.settings_quick_answer_grounding_label),
-                        onClick = { onGroundingChange(!groundingEnabled) },
+                        title =
+                            stringResource(
+                                if (fastMode != null) {
+                                    R.string.settings_quick_answer_fast_mode_label
+                                } else {
+                                    R.string.settings_quick_answer_grounding_label
+                                },
+                            ),
+                        onClick = { onFooterChange(!footerChecked) },
                         leading = {
                             Icon(
-                                imageVector = MaterialSymbols.Public,
+                                imageVector = if (fastMode != null) MaterialSymbols.Bolt else MaterialSymbols.Public,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         },
-                        trailing = { AppSwitch(checked = groundingEnabled, onCheckedChange = null) },
+                        trailing = { AppSwitch(checked = footerChecked, onCheckedChange = null) },
                     )
                 }
             } else {

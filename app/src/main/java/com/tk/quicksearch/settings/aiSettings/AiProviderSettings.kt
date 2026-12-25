@@ -10,7 +10,6 @@ import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
@@ -43,6 +42,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
@@ -59,6 +59,7 @@ import org.json.JSONObject
 @Composable
 fun AiProviderSettingsSection(
         personalContext: String,
+        currentLocationEnabled: Boolean,
         quickAnswerLlmProviderId: QuickAnswerLlmProviderId,
         activeLlmModel: String,
         activeLlmGroundingEnabled: Boolean,
@@ -68,6 +69,7 @@ fun AiProviderSettingsSection(
         apiKeyLast4ByProvider: Map<QuickAnswerLlmProviderId, String>,
         customAdvancedPayloadByProvider: Map<QuickAnswerLlmProviderId, Pair<Boolean, String>>,
         onSetPersonalContext: (String?) -> Unit,
+        onSetCurrentLocationEnabled: (Boolean) -> Unit,
         onSetActiveLlmModel: (String?) -> Unit,
         onSetLlmModel: (QuickAnswerLlmProviderId, String?) -> Unit,
         onSetCustomAdvancedPayload: (QuickAnswerLlmProviderId, String?, Boolean) -> Unit,
@@ -128,7 +130,9 @@ fun AiProviderSettingsSection(
                         showThinkingCheckbox = showThinkingCheckbox,
                 )
 
-                Box(
+                // Both are sent as instructions, so a model without them turns both off.
+                Column(
+                        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
                         modifier =
                                 Modifier.fillMaxWidth().then(
                                         if (!supportsInstructions) {
@@ -143,6 +147,13 @@ fun AiProviderSettingsSection(
                                         }
                                 ),
                 ) {
+                        if (BuildConfig.DEVICE_LOCATION) {
+                                AiCurrentLocationTile(
+                                        checked = currentLocationEnabled,
+                                        onCheckedChange = onSetCurrentLocationEnabled,
+                                        enabled = supportsInstructions,
+                                )
+                        }
                         PersonalContextCard(
                                 value = personalContextInput,
                                 onValueChange = {

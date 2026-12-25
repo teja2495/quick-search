@@ -535,7 +535,7 @@ class QuickAnswerHandler(
                                     if (isHelp || selectedModel?.supportsSystemInstructions == false) {
                                         null
                                     } else {
-                                        personalContext.takeIf { it.isNotBlank() }
+                                        personalContextWithLocation(personalContext, aiLocationContext(context, userPreferences))
                                     },
                                 modelId = selectedModelId,
                                 useGroundingWithGoogleSearch = webSearch.useNativeSearch,
@@ -700,7 +700,7 @@ class QuickAnswerHandler(
                         searchQuery = trimmedQuery,
                         prompt = trimmedQuery,
                         nativeSearchSupported = providerSupportsNativeSearch(providerId) && supportsGrounding,
-                        nativeSearchRequested = groundingEnabled,
+                        nativeSearchRequested = groundingEnabled || alwaysSearchesWeb(providerId),
                         onWebSearchFailure = { showToastCallback(R.string.web_search_failed_toast) },
                     )
                 val result =

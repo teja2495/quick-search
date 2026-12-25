@@ -1,6 +1,9 @@
 package com.tk.quicksearch.tools.quickAnswer
 
 import android.content.Context
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 object PerplexityQuickAnswerLlmProvider : QuickAnswerLlmProvider {
     override val id: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.PERPLEXITY
@@ -15,5 +18,10 @@ object PerplexityQuickAnswerLlmProvider : QuickAnswerLlmProvider {
         apiKey: String,
         context: Context,
         request: LlmRequest,
-    ): Result<LlmResponse> = PerplexityClient(apiKey).fetchAnswer(request).map(::LlmResponse)
+    ): Result<LlmResponse> {
+        val fastMode = withContext(Dispatchers.IO) { UserAppPreferences(context).isLlmFastModeEnabled(id) }
+        return PerplexityClient(apiKey)
+            .fetchAnswer(request.copy(fastModeEnabled = fastMode))
+            .map(::LlmResponse)
+    }
 }

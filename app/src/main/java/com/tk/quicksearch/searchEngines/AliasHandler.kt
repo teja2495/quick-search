@@ -1,6 +1,7 @@
 package com.tk.quicksearch.searchEngines
 
 import com.tk.quicksearch.searchEngines.SearchEngine
+import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.search.core.SearchTarget
@@ -8,6 +9,7 @@ import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.hasTriggerAliasConflict
@@ -33,6 +35,8 @@ class AliasHandler(
         val toolType: SearchToolType? = null,
         val standaloneMode: StandaloneFeatureAliasMode? = null,
         val requiresLlmApiKey: Boolean = false,
+        /** Set for a tool whose alias stops working, and types normally, while the tool is off. */
+        val requiredSetting: BooleanSetting? = null,
     )
 
     enum class StandaloneFeatureAliasMode {
@@ -40,6 +44,7 @@ class AliasHandler(
         WORD_CLOCK,
         DICTIONARY,
         WEATHER,
+        PLACE_FINDER,
     }
 
     companion object {
@@ -48,6 +53,8 @@ class AliasHandler(
         const val DICTIONARY_ALIAS_FEATURE_ID = "dictionary_mode"
         const val WEATHER_ALIAS_FEATURE_ID = "weather_mode"
         const val DEFAULT_WEATHER_ALIAS = "wtr"
+        const val PLACE_FINDER_ALIAS_FEATURE_ID = "place_finder_mode"
+        const val DEFAULT_PLACE_FINDER_ALIAS = "plc"
         const val SEARCH_SECTION_APPS_ALIAS_ID = SearchSectionRegistry.SEARCH_SECTION_APPS_ALIAS_ID
         const val SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID =
             SearchSectionRegistry.SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID
@@ -85,11 +92,18 @@ class AliasHandler(
                     featureId = WEATHER_ALIAS_FEATURE_ID,
                     standaloneMode = StandaloneFeatureAliasMode.WEATHER,
                 ),
+                FeatureAliasDefinition(
+                    featureId = PLACE_FINDER_ALIAS_FEATURE_ID,
+                    standaloneMode = StandaloneFeatureAliasMode.PLACE_FINDER,
+                    requiresLlmApiKey = true,
+                    requiredSetting = PlaceFinderSetting,
+                ),
             )
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
         private val FEATURE_ALIAS_DEFINITIONS_BY_ID: Map<String, FeatureAliasDefinition> =
             FEATURE_ALIAS_DEFINITIONS.associateBy { it.featureId }
+        private val SWITCHABLE_FEATURE_ALIASES = FEATURE_ALIAS_DEFINITIONS.filter { it.requiredSetting != null }
         val SEARCH_SECTION_ALIAS_IDS = SearchSectionRegistry.searchSectionAliasIds
 
         // File types the Files alias filter chips offer; each alias opens Files with that chip selected.
@@ -124,6 +138,7 @@ class AliasHandler(
         val aliasEnabled: Map<String, Boolean>,
         val hasLlmApiKey: Boolean,
         val automationApps: Set<AutomationApp>,
+        val unavailableFeatureIds: Set<String>,
         val aliases: Map<String, T>,
     ) {
         fun matches(
@@ -132,12 +147,14 @@ class AliasHandler(
             aliasEnabled: Map<String, Boolean>,
             hasLlmApiKey: Boolean,
             automationApps: Set<AutomationApp>,
+            unavailableFeatureIds: Set<String>,
         ): Boolean =
             this.targets === targets &&
                 this.aliasCodes === aliasCodes &&
                 this.aliasEnabled === aliasEnabled &&
                 this.hasLlmApiKey == hasLlmApiKey &&
-                this.automationApps == automationApps
+                this.automationApps == automationApps &&
+                this.unavailableFeatureIds == unavailableFeatureIds
     }
 
     /** Re-checks which automation apps are installed. Call off the main thread. */
@@ -167,6 +184,8 @@ class AliasHandler(
         for (sectionAliasId in SEARCH_SECTION_ALIAS_IDS + FILE_TYPE_ALIAS_IDS.values) {
             codes[sectionAliasId] = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
         }
+
+        seedPlaceFinderAlias(codes)
 
         aliasCodes = codes
         aliasEnabled = codes.mapValues { it.value.isNotEmpty() }
@@ -203,6 +222,16 @@ class AliasHandler(
             userPreferences.setAliasCodeAllowSingleChar(toolAliasId, normalizedAlias)
         }
         return normalizedAlias
+    }
+
+    /** Gives the tool its first alias, unless the user already uses that word for something else. */
+    private fun seedPlaceFinderAlias(codes: MutableMap<String, String>) {
+        if (userPreferences.getAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID) != null) return
+        val alias = DEFAULT_PLACE_FINDER_ALIAS
+        if (hasExactAliasConflict(alias, codes.filterValues { it.isNotBlank() })) return
+        if (hasTriggerAliasConflict(alias, userPreferences.getAllTriggerWordsById().values)) return
+        userPreferences.setAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID, alias)
+        codes[PLACE_FINDER_ALIAS_FEATURE_ID] = alias
     }
 
     private fun ensureInitialized() {
@@ -260,7 +289,8 @@ class AliasHandler(
             if (normalizedCode.isEmpty()) {
                 if (engineTarget != null) {
                     userPreferences.setAliasCode(engineTarget, "")
-                } else if (targetId == WEATHER_ALIAS_FEATURE_ID) {
+                } else if (targetId == WEATHER_ALIAS_FEATURE_ID || targetId == PLACE_FINDER_ALIAS_FEATURE_ID) {
+                    // Stored as empty, so the default alias doesn't come back.
                     userPreferences.setAliasCode(targetId, "")
                 } else {
                     userPreferences.clearAliasCode(targetId)
@@ -349,22 +379,32 @@ class AliasHandler(
         return Pair(match.queryWithoutAlias, match.target)
     }
 
+    /** False while the alias's tool lacks an AI provider key or is turned off. */
+    fun isFeatureAliasAvailable(definition: FeatureAliasDefinition): Boolean =
+        (!definition.requiresLlmApiKey || quickAnswerHandler.hasAnyLlmApiKeyCached()) &&
+            definition.requiredSetting?.let(userPreferences::isBooleanSettingEnabled) != false
+
     private fun leadingAliases(): Map<String, AliasTarget> {
         val targets = searchTargetsProvider()
         val codes = aliasCodes
         val enabled = aliasEnabled
         val hasLlmApiKey = quickAnswerHandler.isQuickAnswerAvailableCached()
         val installedApps = automationApps
+        val unavailableFeatures =
+            SWITCHABLE_FEATURE_ALIASES.filterNot(::isFeatureAliasAvailable).mapTo(HashSet()) { it.featureId }
         cachedPrefixAliases?.let { cached ->
-            if (cached.matches(targets, codes, enabled, hasLlmApiKey, installedApps)) return cached.aliases
+            if (cached.matches(targets, codes, enabled, hasLlmApiKey, installedApps, unavailableFeatures)) {
+                return cached.aliases
+            }
         }
         val aliases = HashMap<String, AliasTarget>(codes.size + 16)
         collectLeadingSearchTargetAliases(aliases, targets, codes, enabled, hasLlmApiKey)
-        collectLeadingFeatureAliases(aliases, codes)
+        collectLeadingFeatureAliases(aliases, codes, unavailableFeatures)
         collectLeadingSectionAliases(aliases, codes, enabled)
         collectLeadingCustomToolAliases(aliases, codes, enabled)
         collectLeadingTaskerIntentAliases(aliases, codes, enabled, installedApps)
-        cachedPrefixAliases = CachedAliasMap(targets, codes, enabled, hasLlmApiKey, installedApps, aliases)
+        cachedPrefixAliases =
+            CachedAliasMap(targets, codes, enabled, hasLlmApiKey, installedApps, unavailableFeatures, aliases)
         return aliases
     }
 
@@ -416,8 +456,10 @@ class AliasHandler(
     private fun collectLeadingFeatureAliases(
         aliases: MutableMap<String, AliasTarget>,
         codes: Map<String, String>,
+        unavailableFeatureIds: Set<String>,
     ) {
         TOOL_ALIAS_IDS.forEach { featureAliasId ->
+            if (featureAliasId in unavailableFeatureIds) return@forEach
             val code = codes[featureAliasId] ?: userPreferences.getAliasCode(featureAliasId).orEmpty()
             if (code.isNotEmpty()) {
                 splitAliasCodes(code).forEach {

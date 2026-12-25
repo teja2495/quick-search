@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.appSettings
 import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 
 /** A persisted on/off setting whose search and Settings rows share the same value. */
@@ -156,6 +157,17 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("header", "at a glance", "pinned"),
         ),
     ),
+    /** Only applies, and only shows, in builds with BuildConfig.DEVICE_LOCATION; needs the location permission. */
+    AI_CURRENT_LOCATION(
+        BooleanSetting(
+            preferenceKey = "ai_current_location_enabled",
+            defaultValue = false,
+            searchId = "app_toggle_ai_current_location",
+            titleRes = R.string.settings_ai_current_location_title,
+            descriptionRes = R.string.settings_ai_current_location_desc,
+            keywords = listOf("ai", "gps", "nearby", "context", "personal context"),
+        ),
+    ),
     /** Only applies, and only shows, in the GitHub build; see [offersGitHubUpdates]. */
     GITHUB_UPDATES(
         BooleanSetting(
@@ -170,7 +182,7 @@ enum class BooleanSettings(val setting: BooleanSetting) {
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>
-    get() = BooleanSettings.entries.map { it.setting } + SearchToolType.entries.map { it.setting } + SpeedTestSetting
+    get() = BooleanSettings.entries.map { it.setting } + SearchToolType.entries.map { it.setting } + SpeedTestSetting + PlaceFinderSetting
 
 /** Reuses the startup preference batch. Unset keys are resolved by the definition's default. */
 internal fun readBooleanSettings(preferences: Map<String, *>): Map<String, Boolean> =

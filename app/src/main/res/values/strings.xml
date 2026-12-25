@@ -1062,11 +1062,14 @@
     <string name="ai_error_selected_model_unavailable">Selected model isn\'t available. Please choose another model in settings.</string>
     <string name="settings_quick_answer_personal_context">Personal Context</string>
     <string name="settings_quick_answer_personal_context_hint">Add any context you want AI to use when generating answers.</string>
+    <string name="settings_ai_current_location_title">Send Current Location</string>
+    <string name="settings_ai_current_location_desc">Share your location with the AI when you ask a question.</string>
     <string name="settings_quick_answer_personal_context_unsupported">Personal context is not available for this model.</string>
     <string name="settings_quick_answer_setup_nav_title">Quick Answer</string>
     <string name="settings_quick_answer_setup_title">Set up Quick Answer</string>
     <string name="settings_quick_answer_setup_desc">Add an API key to get AI answers without leaving the app</string>
     <string name="settings_quick_answer_thinking_label">Thinking</string>
+    <string name="settings_quick_answer_fast_mode_label">Fast Mode</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Search Engine</string>
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>
     <string name="settings_gemini_api_desc">Configure AI provider</string>
@@ -1244,6 +1247,19 @@
     <string name="speed_test_server">Server: %1$s</string>
     <string name="speed_test_error_connection">Couldn’t finish the speed test. Check your connection and try again.</string>
     <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
+    <string name="place_finder_toggle_title">Place Finder</string>
+    <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
+    <string name="search_hint_place_finder">Search for a place</string>
+    <string name="place_finder_find">Find place</string>
+    <string name="place_finder_directions">Directions</string>
+    <string name="place_finder_website">Website</string>
+    <string name="place_finder_hours_today">Today’s hours</string>
+    <string name="place_finder_closed_today">Closed today</string>
+    <string name="place_finder_open_24_hours">Open 24 hours</string>
+    <string name="place_finder_rating_description">Rated %1$s out of 5</string>
+    <string name="place_finder_without_web_search">Answered without web search, so details may be out of date.</string>
+    <string name="place_finder_error_no_web_search">The selected AI model can’t search the web. Choose another model or add a web search provider in AI settings.</string>
+    <string name="place_finder_error_not_found">Couldn’t find that place. Try adding a city or more details.</string>
     <string name="speed_test_unit" translatable="false">Mbps</string>
     <string name="speed_test_attribution" translatable="false">Measurement Lab</string>
     <string name="weather_temperature_unit_label">Temperature Unit</string>
@@ -1420,7 +1436,7 @@
     <string name="permissions_accessibility_lock_screen_desc">Enables gestures, floating button, and SpeedBump.</string>
     <string name="permissions_microphone_title">Microphone</string>
     <string name="permissions_microphone_desc">Needed for voice typing right in the search bar, with a subtle animation instead of a full-screen prompt.</string>
-    <string name="permissions_location_desc">Needed for local weather and websites that ask for your location.</string>
+    <string name="permissions_location_desc">Needed for local weather, AI searches that use your location, and websites that ask for it.</string>
     <string name="permissions_contacts_desc">Needed to search your contacts.</string>
     <string name="permissions_files_desc">Needed to search through your documents and other files.</string>
     <string name="permissions_files_title">Files Access</string>

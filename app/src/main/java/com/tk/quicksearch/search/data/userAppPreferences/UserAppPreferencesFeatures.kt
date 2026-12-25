@@ -207,6 +207,12 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setLlmThinkingEnabled(providerId: QuickAnswerLlmProviderId, enabled: Boolean) =
         llmPreferences.setThinkingEnabled(providerId, enabled)
 
+    fun isLlmFastModeEnabled(providerId: QuickAnswerLlmProviderId): Boolean =
+        llmPreferences.isFastModeEnabled(providerId)
+
+    fun setLlmFastModeEnabled(providerId: QuickAnswerLlmProviderId, enabled: Boolean) =
+        llmPreferences.setFastModeEnabled(providerId, enabled)
+
     fun getLlmPersonalContext(providerId: QuickAnswerLlmProviderId): String? =
         llmPreferences.getPersonalContext(if (providerId.isCustom) QuickAnswerLlmProviderId.OPENAI else providerId)
 

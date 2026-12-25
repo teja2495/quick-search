@@ -88,7 +88,9 @@ class PerplexityClient(
                     put("instructions", instructions)
                 }
                 if (request.useGroundingWithGoogleSearch) {
-                    put("tools", JSONArray().put(JSONObject().put("type", "web_search")))
+                    val webSearch = JSONObject().put("type", "web_search")
+                    if (request.fastModeEnabled) webSearch.put("search_type", "fast")
+                    put("tools", JSONArray().put(webSearch))
                     put("max_steps", WEB_SEARCH_MAX_STEPS)
                 }
                 if (request.thinkingEnabled && PerplexityModelCatalog.supportsThinking(request.modelId)) {
