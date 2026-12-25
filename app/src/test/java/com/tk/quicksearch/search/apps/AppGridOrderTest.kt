@@ -14,6 +14,24 @@ class AppGridOrderTest {
     }
 
     @Test
+    fun `one handed short row is padded so the first row stays at the bottom`() {
+        val apps = listOf("Ubiki", "GitHub", "YouTube", "YT Music", "Games", "Reader", "Duck")
+        fun padded(items: List<String>, oneHandedMode: Boolean = true) =
+                appsInPaddedVisualGridOrder(items, columns = 4, oneHandedMode = oneHandedMode) { "gap$it" }
+
+        assertEquals(
+                listOf(
+                        listOf("Games", "Reader", "Duck", "gap0"),
+                        listOf("Ubiki", "GitHub", "YouTube", "YT Music"),
+                ),
+                padded(apps).chunked(4),
+        )
+        assertEquals(apps.take(3), padded(apps.take(3)))
+        assertEquals(apps.take(4), padded(apps.take(4)))
+        assertEquals(apps, padded(apps, oneHandedMode = false))
+    }
+
+    @Test
     fun `persisted order restores one handed visual order with partial row`() {
         val apps = (0 until 12).toList()
         val visualOrder = appsInVisualGridOrder(apps, columns = 5, oneHandedMode = true)

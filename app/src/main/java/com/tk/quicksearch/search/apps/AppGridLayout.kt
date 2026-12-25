@@ -142,8 +142,15 @@ internal fun AppGrid(
                 displayedEntries.take(visibleAppLimit)
             }
     val orderedEntries =
-            remember(visibleEntries, oneHandedMode, columns) {
-                appsInVisualGridOrder(visibleEntries, columns, oneHandedMode)
+            remember(visibleEntries, oneHandedMode, columns, reorderPinnedApps) {
+                if (reorderPinnedApps) {
+                    // Already filled to whole rows, and drags index into this exact order.
+                    appsInVisualGridOrder(visibleEntries, columns, oneHandedMode)
+                } else {
+                    appsInPaddedVisualGridOrder(visibleEntries, columns, oneHandedMode) {
+                        AppGridEntry.Gap("grid_filler:$it")
+                    }
+                }
             }
     val predictedAppKey = remember(predictedTarget, suppressTopResultIndicator) {
         if (suppressTopResultIndicator) {
@@ -623,7 +630,10 @@ internal fun AppGrid(
                                                 isDragging = isThisDragging,
                                                 dragOffset = entryDragOffset,
                                         )
-                        if (entry is AppGridEntry.Gap) {
+                        if (entry is AppGridEntry.Gap && !reorderPinnedApps) {
+                            // Shares its row with real tiles, which set the height.
+                            Spacer(modifier = Modifier.width(rowItemWidth))
+                        } else if (entry is AppGridEntry.Gap) {
                             // Sized like a tile so a row of only empty cells keeps its height.
                             Spacer(
                                     modifier =

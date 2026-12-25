@@ -14,6 +14,25 @@ internal fun <T> appsInVisualGridOrder(
     return apps.chunked(columns.coerceAtLeast(1)).asReversed().flatten()
 }
 
+/**
+ * [appsInVisualGridOrder] with the last row, which one-handed mode puts on top, padded to a full
+ * row. Grids place items by count alone, so a short row above others would otherwise pull the best
+ * results up from the row below. [filler] creates the empty cell numbered by its index.
+ */
+internal fun <T> appsInPaddedVisualGridOrder(
+        apps: List<T>,
+        columns: Int,
+        oneHandedMode: Boolean,
+        filler: (Int) -> T,
+): List<T> {
+    val rowSize = columns.coerceAtLeast(1)
+    val lastRowSize = apps.size % rowSize
+    if (!oneHandedMode || apps.size <= rowSize || lastRowSize == 0) {
+        return appsInVisualGridOrder(apps, columns, oneHandedMode)
+    }
+    return appsInVisualGridOrder(apps + List(rowSize - lastRowSize, filler), columns, oneHandedMode)
+}
+
 internal fun <T> appsInPersistedGridOrder(
         visualApps: List<T>,
         columns: Int,
