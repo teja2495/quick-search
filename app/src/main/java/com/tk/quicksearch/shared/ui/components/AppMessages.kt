@@ -27,9 +27,15 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
  * Call from any thread.
  */
 object AppMessages {
+    /** A button on the message. Toasts can't have one, so offer the same action elsewhere too. */
+    class Action(
+        val label: String,
+        val onClick: () -> Unit,
+    )
+
     private class Host(
         val priority: Int,
-        val show: (String, SnackbarDuration) -> Unit,
+        val show: (String, SnackbarDuration, Action?) -> Unit,
     )
 
     // Touched on the main thread only.
@@ -40,13 +46,14 @@ object AppMessages {
         context: Context,
         message: CharSequence,
         long: Boolean = false,
+        action: Action? = null,
     ) {
         val appContext = context.applicationContext
         val text = message.toString()
         val run = {
             val host = hosts.maxByOrNull { it.priority }
             if (host != null) {
-                host.show(text, if (long) SnackbarDuration.Long else SnackbarDuration.Short)
+                host.show(text, if (long) SnackbarDuration.Long else SnackbarDuration.Short, action)
             } else {
                 Toast.makeText(appContext, text, if (long) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
             }
@@ -80,7 +87,7 @@ object AppMessages {
     ) {
         val lifecycleOwner = LocalLifecycleOwner.current
         DisposableEffect(lifecycleOwner, controller, priority) {
-            val host = Host(priority) { message, duration -> controller.showMessage(message, duration) }
+            val host = Host(priority) { message, duration, action -> controller.showMessage(message, duration, action) }
             val observer =
                 LifecycleEventObserver { _, event ->
                     when (event) {

@@ -116,6 +116,17 @@
     <string name="action_open">திற</string>
     <string name="action_open_in_split_screen">பிளவு திரை</string>
     <string name="action_open_folder">கோப்புறையைத் திறக்கவும்</string>
+    <string name="action_convert">மாற்று…</string>
+    <string name="file_conversion_title">இதற்கு மாற்று</string>
+    <string name="file_conversion_converting">%1$s ஆக மாற்றப்படுகிறது…</string>
+    <string name="file_conversion_waiting">தொடங்கக் காத்திருக்கிறது</string>
+    <string name="file_conversion_background">பின்னணியில் மாற்று</string>
+    <string name="file_conversion_stop">நிறுத்து</string>
+    <string name="file_conversion_failed">இந்தக் கோப்பை மாற்ற முடியவில்லை</string>
+    <string name="file_conversion_saved">மாற்றப்பட்ட கோப்பு பதிவிறக்கங்களில் சேமிக்கப்பட்டது</string>
+    <string name="file_conversion_unsupported">இந்த மொபைலால் இந்தக் கோப்பை மாற்ற முடியாது.</string>
+    <string name="file_conversion_image_per_page">ஒரு பக்கத்திற்கு ஒரு படம்</string>
+    <string name="file_conversion_channel">கோப்பு மாற்றங்கள்</string>
     <string name="action_open_keyboard">விசைப்பலகையைத் திறக்கவும்</string>
     <string name="action_open_settings">அமைப்புகளைத் திறக்கவும்</string>
     <string name="keyboard_shortcut_open_top_result">மேல் முடிவைத் திறக்கவும் அல்லது தேடவும்</string>

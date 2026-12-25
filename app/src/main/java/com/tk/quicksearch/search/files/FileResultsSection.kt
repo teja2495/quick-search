@@ -59,6 +59,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.intentHelpers.FileIntents
 import com.tk.quicksearch.search.core.LocalItemCustomizationRemover
 import com.tk.quicksearch.search.contacts.components.ContactUiConstants
+import com.tk.quicksearch.search.fileConversion.FileConversionPopup
+import com.tk.quicksearch.search.fileConversion.FileConversionPolicy
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.FileTypeUtils
@@ -629,6 +631,8 @@ internal fun FileResultRow(
     val customizationRemover = LocalItemCustomizationRemover.current
     var showOptions by remember { mutableStateOf(false) }
     var showFileInfoDialog by remember { mutableStateOf(false) }
+    var showConversionPopup by remember { mutableStateOf(false) }
+    val canConvert = remember(deviceFile) { FileConversionPolicy.canConvert(deviceFile) }
     val view = LocalView.current
     val sdCardLabel = stringResource(R.string.file_path_sd_card)
     val displayTitle =
@@ -744,12 +748,14 @@ internal fun FileResultRow(
                     onRemoveNickname = customizationRemover?.let { remover -> { remover.removeFileNickname(deviceFile) } },
                     onRemoveTrigger = customizationRemover?.let { remover -> { remover.removeFileTrigger(deviceFile) } },
                     onOpenFolderClick = { onOpenFolder(deviceFile) },
+                    onConvertClick = if (canConvert) ({ showConversionPopup = true }) else null,
                     onFileInfoClick = { showFileInfoDialog = true },
                     onShareClick = { FileIntents.shareFile(context, deviceFile) },
                     onAddToHome = { com.tk.quicksearch.search.common.AddToHomeHandler(context).addFileToHome(deviceFile) },
                     showPinnedItemMenu = showPinnedItemMenu,
             )
         }
+        if (showConversionPopup) FileConversionPopup(deviceFile, onDismiss = { showConversionPopup = false })
         if (showFileInfoDialog) {
             FileInfoDialog(
                     deviceFile = deviceFile,

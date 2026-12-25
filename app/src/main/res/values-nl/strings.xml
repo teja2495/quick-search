@@ -115,6 +115,17 @@
     <string name="action_open">Openen</string>
     <string name="action_open_in_split_screen">Gesplitst scherm</string>
     <string name="action_open_folder">Map openen</string>
+    <string name="action_convert">Converteren…</string>
+    <string name="file_conversion_title">Converteren naar</string>
+    <string name="file_conversion_converting">Converteren naar %1$s…</string>
+    <string name="file_conversion_waiting">Wacht om te starten</string>
+    <string name="file_conversion_background">Op achtergrond converteren</string>
+    <string name="file_conversion_stop">Stoppen</string>
+    <string name="file_conversion_failed">Kan dit bestand niet converteren</string>
+    <string name="file_conversion_saved">Geconverteerd bestand opgeslagen in Downloads</string>
+    <string name="file_conversion_unsupported">Deze telefoon kan dit bestand niet converteren.</string>
+    <string name="file_conversion_image_per_page">Eén afbeelding per pagina</string>
+    <string name="file_conversion_channel">Bestandsconversies</string>
     <string name="action_open_keyboard">Toetsenbord openen</string>
     <string name="action_open_settings">Instellingen openen</string>
     <string name="keyboard_shortcut_open_top_result">Topresultaat openen of zoeken</string>

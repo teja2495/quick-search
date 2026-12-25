@@ -116,6 +116,17 @@
     <string name="action_open">Öffnen</string>
     <string name="action_open_in_split_screen">Geteilter Bildschirm</string>
     <string name="action_open_folder">Ordner öffnen</string>
+    <string name="action_convert">Konvertieren…</string>
+    <string name="file_conversion_title">Konvertieren in</string>
+    <string name="file_conversion_converting">Wird in %1$s konvertiert…</string>
+    <string name="file_conversion_waiting">Wartet auf Start</string>
+    <string name="file_conversion_background">Im Hintergrund konvertieren</string>
+    <string name="file_conversion_stop">Stoppen</string>
+    <string name="file_conversion_failed">Diese Datei konnte nicht konvertiert werden</string>
+    <string name="file_conversion_saved">Konvertierte Datei in Downloads gespeichert</string>
+    <string name="file_conversion_unsupported">Dieses Smartphone kann diese Datei nicht konvertieren.</string>
+    <string name="file_conversion_image_per_page">Ein Bild pro Seite</string>
+    <string name="file_conversion_channel">Dateikonvertierungen</string>
     <string name="action_open_keyboard">Tastatur öffnen</string>
     <string name="action_open_settings">Einstellungen öffnen</string>
     <string name="keyboard_shortcut_open_top_result">Top-Ergebnis öffnen oder suchen</string>

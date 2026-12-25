@@ -1,0 +1,210 @@
+package com.tk.quicksearch.search.fileConversion
+
+import android.content.Context
+import com.tk.quicksearch.R
+import com.tk.quicksearch.search.models.DeviceFile
+import com.tk.quicksearch.search.utils.FileUtils
+import com.tk.quicksearch.shared.ui.components.AppMessages
+import com.tk.quicksearch.shared.util.AppLanguageManager
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+sealed interface FileConversionState {
+    /** Waiting for an earlier conversion to finish. */
+    data object Queued : FileConversionState
+
+    data class Running(val percent: Int) : FileConversionState
+
+    data class Done(val output: ConversionOutput) : FileConversionState
+
+    data object Failed : FileConversionState
+}
+
+data class FileConversionJob(
+    val id: Long,
+    val source: DeviceFile,
+    val format: ConversionFormat,
+    val state: FileConversionState,
+) {
+    val isActive: Boolean get() = state is FileConversionState.Queued || state is FileConversionState.Running
+}
+
+/**
+ * Runs conversions one at a time, outliving the screen that started them. [FileConversionService]
+ * keeps the process alive meanwhile. A finished job stays in [jobs], and so in At a Glance, until it is
+ * opened or [dismiss]ed there, in its popup or in its notification.
+ */
+internal object FileConversionManager {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val queue = Mutex()
+    /** Not from 1, which would reuse the ids of notifications left by an earlier process. */
+    private val nextId = AtomicLong(System.currentTimeMillis())
+    private val coroutines = ConcurrentHashMap<Long, Job>()
+
+    private val jobsState = MutableStateFlow<List<FileConversionJob>>(emptyList())
+    val jobs: StateFlow<List<FileConversionJob>> = jobsState.asStateFlow()
+
+    /** The job whose popup is open, which needs no message or sound when it finishes. */
+    @Volatile
+    var watchedJobId: Long? = null
+
+    fun start(
+        context: Context,
+        source: DeviceFile,
+        format: ConversionFormat,
+    ): Long {
+        val appContext = context.applicationContext
+        val id = nextId.getAndIncrement()
+        jobsState.update { it + FileConversionJob(id, source, format, FileConversionState.Queued) }
+        val coroutine =
+            scope.launch(start = CoroutineStart.LAZY) {
+                queue.withLock { run(appContext, id, source, format) }
+            }
+        coroutines[id] = coroutine
+        coroutine.invokeOnCompletion { coroutines.remove(id) }
+        FileConversionService.start(appContext)
+        coroutine.start()
+        return id
+    }
+
+    /** Stops the conversion; nothing it wrote is kept. */
+    fun stop(id: Long) {
+        // A finished job has a file to keep, so only an active one goes.
+        jobsState.update { jobs -> jobs.filterNot { it.id == id && it.isActive } }
+        coroutines[id]?.cancel()
+    }
+
+    fun stopAll() = jobs.value.filter { it.isActive }.forEach { stop(it.id) }
+
+    fun dismiss(id: Long) = jobsState.update { jobs -> jobs.filterNot { it.id == id && !it.isActive } }
+
+    private suspend fun run(
+        context: Context,
+        id: Long,
+        source: DeviceFile,
+        format: ConversionFormat,
+    ) {
+        setState(id, FileConversionState.Running(0))
+        val directory = File(context.cacheDir, "file_conversion")
+        var output: ConversionOutput? = null
+        val state =
+            try {
+                withContext(Dispatchers.IO) {
+                    // Also clears what a killed process left; only one job runs at a time.
+                    directory.deleteRecursively()
+                    directory.mkdirs()
+                    try {
+                        val files =
+                            convert(context, source, format, directory) { progress ->
+                                val percent = (progress * CONVERTING_PERCENT).toInt().coerceIn(0, CONVERTING_PERCENT)
+                                setState(id, FileConversionState.Running(percent))
+                            }
+                        val baseName = FileUtils.getFileNameWithoutExtension(source.displayName).ifBlank { format.label }
+                        output = ConversionDownloads.save(context, files, baseName, format)
+                    } finally {
+                        directory.deleteRecursively()
+                    }
+                }
+                FileConversionState.Done(checkNotNull(output))
+            } catch (exception: CancellationException) {
+                // Stopped just as the files were saved.
+                output?.delete(context)
+                throw exception
+            } catch (_: Exception) {
+                FileConversionState.Failed
+            } catch (_: VirtualMachineError) {
+                // Out of memory, or a document nested too deeply to read.
+                FileConversionState.Failed
+            }
+        if (!finish(context, id, state)) output?.delete(context)
+    }
+
+    /** Shows the result. Returns false if the conversion was stopped just before, so its files have to go. */
+    private fun finish(
+        context: Context,
+        id: Long,
+        state: FileConversionState,
+    ): Boolean {
+        setState(id, state)
+        val job = jobs.value.firstOrNull { it.id == id } ?: return false
+        val watched = watchedJobId == id
+        FileConversionNotifications.showResult(context, job, silent = watched)
+        // The open popup already shows the result.
+        if (!watched) {
+            val localizedContext = AppLanguageManager.wrapContext(context)
+            if (state is FileConversionState.Done) {
+                AppMessages.show(
+                    context,
+                    localizedContext.getString(R.string.file_conversion_saved),
+                    long = true,
+                    action =
+                        AppMessages.Action(localizedContext.getString(R.string.action_open)) {
+                            FileConversionNotifications.cancelResult(context, id)
+                            dismiss(id)
+                            ConversionOutputActions.open(localizedContext, state.output)
+                        },
+                )
+            } else {
+                AppMessages.show(context, localizedContext.getString(R.string.file_conversion_failed))
+            }
+        }
+        return true
+    }
+
+    private fun ConversionOutput.delete(context: Context) =
+        uris.forEach { runCatching { context.contentResolver.delete(it, null, null) } }
+
+    private suspend fun convert(
+        context: Context,
+        source: DeviceFile,
+        format: ConversionFormat,
+        directory: File,
+        onProgress: (Float) -> Unit,
+    ): List<File> {
+        val output = File(directory, "output.${format.extension}")
+        when (val kind = FileConversionPolicy.sourceKind(source)) {
+            ConversionSourceKind.IMAGE -> ImageConverter.convert(context, source.uri, format, output, onProgress)
+            ConversionSourceKind.PDF ->
+                return PdfToImagesConverter.convert(context, source.uri, format, directory, onProgress)
+            ConversionSourceKind.PLAIN_TEXT,
+            ConversionSourceKind.MARKDOWN,
+            ConversionSourceKind.HTML,
+            -> {
+                val monospace = FileUtils.getFileExtension(source.displayName) in setOf("csv", "log")
+                TextToPdfConverter.convert(context, source.uri, kind, monospace, output, onProgress)
+            }
+            ConversionSourceKind.DOCX -> DocxToPdfConverter.convert(context, source.uri, output, onProgress)
+            ConversionSourceKind.VIDEO, ConversionSourceKind.AUDIO ->
+                if (format == ConversionFormat.WAV) {
+                    MediaConverter.decodeToWav(context, source.uri, output, onProgress)
+                } else {
+                    MediaConverter.export(context, source.uri, format, output, onProgress)
+                }
+            null -> error("Can't convert this file")
+        }
+        return listOf(output)
+    }
+
+    private fun setState(
+        id: Long,
+        state: FileConversionState,
+    ) = jobsState.update { jobs -> jobs.map { if (it.id == id && it.isActive) it.copy(state = state) else it } }
+
+    /** The rest is for copying the result to Downloads. */
+    private const val CONVERTING_PERCENT = 95
+}

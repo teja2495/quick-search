@@ -116,6 +116,17 @@
     <string name="action_open">Abrir</string>
     <string name="action_open_in_split_screen">Tela dividida</string>
     <string name="action_open_folder">Abrir pasta</string>
+    <string name="action_convert">Converter…</string>
+    <string name="file_conversion_title">Converter para</string>
+    <string name="file_conversion_converting">Convertendo para %1$s…</string>
+    <string name="file_conversion_waiting">Aguardando para começar</string>
+    <string name="file_conversion_background">Converter em segundo plano</string>
+    <string name="file_conversion_stop">Parar</string>
+    <string name="file_conversion_failed">Não foi possível converter este arquivo</string>
+    <string name="file_conversion_saved">Arquivo convertido salvo em Downloads</string>
+    <string name="file_conversion_unsupported">Este celular não consegue converter este arquivo.</string>
+    <string name="file_conversion_image_per_page">Uma imagem por página</string>
+    <string name="file_conversion_channel">Conversões de arquivos</string>
     <string name="action_open_keyboard">Abrir teclado</string>
     <string name="action_open_settings">Abrir configurações</string>
     <string name="keyboard_shortcut_open_top_result">Abrir o primeiro resultado ou pesquisar</string>

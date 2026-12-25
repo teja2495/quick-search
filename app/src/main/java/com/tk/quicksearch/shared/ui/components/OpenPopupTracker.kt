@@ -24,11 +24,19 @@ import androidx.compose.ui.platform.LocalView
 class OpenPopupTracker(
     private val onFirstPopupOpened: () -> Unit = {},
     private val onLastPopupClosed: () -> Unit = {},
+    private val keyboardSpaceHeld: () -> Boolean = { false },
 ) {
     private var openCount by mutableIntStateOf(0)
 
     val hasOpenPopup: Boolean
         get() = openCount > 0
+
+    /**
+     * Whether the surface still leaves room for the keyboard a popup closed. Outlasts the popup
+     * until the keyboard is back.
+     */
+    val isKeyboardSpaceHeld: Boolean
+        get() = keyboardSpaceHeld()
 
     internal fun opened() {
         if (openCount == 0) onFirstPopupOpened()
@@ -89,6 +97,7 @@ fun rememberSearchSurfacePopupTracker(): OpenPopupTracker {
                 }
             },
             onLastPopupClosed = imeHold::onPopupsClosed,
+            keyboardSpaceHeld = { imeHold.isHolding },
         )
     }
 }

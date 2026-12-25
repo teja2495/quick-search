@@ -346,7 +346,7 @@ private fun ItemMenuSectionTitle(text: String) {
 }
 
 @Composable
-private fun ItemMenuTileGrid(tiles: List<ItemMenuTile>) {
+internal fun ItemMenuTileGrid(tiles: List<ItemMenuTile>) {
     // A single short row spreads evenly across the full width; multi-row grids stay aligned.
     val spreadAcrossRow = tiles.size <= ItemMenuGridColumns
     Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
@@ -502,7 +502,7 @@ private fun ItemMenuListRow(row: ItemMenuRow, first: Boolean, last: Boolean) {
 }
 
 @Composable
-private fun ItemMenuButtonRow(buttons: List<ItemMenuRow>) {
+internal fun ItemMenuButtonRow(buttons: List<ItemMenuRow>) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),

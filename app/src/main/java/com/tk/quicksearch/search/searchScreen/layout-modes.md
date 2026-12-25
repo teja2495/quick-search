@@ -32,6 +32,7 @@ Pinned glance mode (`PinnedGlanceMode.kt`) is an overlay with no search bar at a
 ## Surfaces to reuse
 
 - `BottomChromeBand`: full-width strip above the keyboard.
+- `HeldKeyboardBand`: carries that strip or card down through the keyboard's space while a popup has it closed.
 - `InsetSearchCard`: the card a bottom search bar shares with what is below it.
 - `Modifier.overlayCard`: any floating overlay card.
 - `SearchResultCard`, `ExpandableResultsCard`, `ResultSegment`: results. They handle Compact Layout.

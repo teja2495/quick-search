@@ -116,6 +116,17 @@
     <string name="action_open">खोलें</string>
     <string name="action_open_in_split_screen">स्प्लिट स्क्रीन</string>
     <string name="action_open_folder">फोल्डर खोलें</string>
+    <string name="action_convert">बदलें…</string>
+    <string name="file_conversion_title">इसमें बदलें</string>
+    <string name="file_conversion_converting">%1$s में बदला जा रहा है…</string>
+    <string name="file_conversion_waiting">शुरू होने का इंतज़ार है</string>
+    <string name="file_conversion_background">बैकग्राउंड में बदलें</string>
+    <string name="file_conversion_stop">रोकें</string>
+    <string name="file_conversion_failed">यह फ़ाइल बदली नहीं जा सकी</string>
+    <string name="file_conversion_saved">कन्वर्ट की गई फ़ाइल डाउनलोड में सेव की गई</string>
+    <string name="file_conversion_unsupported">यह फ़ोन इस फ़ाइल को नहीं बदल सकता।</string>
+    <string name="file_conversion_image_per_page">हर पेज की एक इमेज</string>
+    <string name="file_conversion_channel">फ़ाइल कन्वर्ज़न</string>
     <string name="action_open_keyboard">कीबोर्ड खोलें</string>
     <string name="action_open_settings">सेटिंग्स खोलें</string>
     <string name="keyboard_shortcut_open_top_result">शीर्ष परिणाम खोलें या खोजें</string>

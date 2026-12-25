@@ -116,6 +116,17 @@
     <string name="action_open">打开</string>
     <string name="action_open_in_split_screen">分屏</string>
     <string name="action_open_folder">打开文件夹</string>
+    <string name="action_convert">转换…</string>
+    <string name="file_conversion_title">转换为</string>
+    <string name="file_conversion_converting">正在转换为 %1$s…</string>
+    <string name="file_conversion_waiting">等待开始</string>
+    <string name="file_conversion_background">在后台转换</string>
+    <string name="file_conversion_stop">停止</string>
+    <string name="file_conversion_failed">无法转换此文件</string>
+    <string name="file_conversion_saved">转换后的文件已保存到“下载”</string>
+    <string name="file_conversion_unsupported">此手机无法转换该文件。</string>
+    <string name="file_conversion_image_per_page">每页一张图片</string>
+    <string name="file_conversion_channel">文件转换</string>
     <string name="action_open_keyboard">打开键盘</string>
     <string name="action_open_settings">打开设置</string>
     <string name="keyboard_shortcut_open_top_result">打开首个结果或搜索</string>

@@ -362,16 +362,20 @@ internal fun SearchScreenBottomChrome(
 
         // The overlay docks its pad under this whole area instead, at the screen's width (OverlaySplitLayout).
         if (!layout.isOverlay) {
+            val bottomSurfaceColor =
+                    if (useInsetEngineStrip) {
+                        rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground).containerColor
+                    } else {
+                        AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground)
+                    }
+            // Only below a surface that meets the keyboard; a search bar on its own floats above it.
+            if (!layout.isSectionExpanded && (engineAreaHostsPills || hasQuickActions)) {
+                HeldKeyboardBand(color = bottomSurfaceColor)
+            }
             Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
                 SearchNumberPadSlot(
                         numberPad = numberPad.takeUnless { layout.isSectionExpanded },
-                        containerColor =
-                                if (useInsetEngineStrip) {
-                                    rememberInsetCardStyle(state.searchBarStyle, state.showWallpaperBackground)
-                                            .containerColor
-                                } else {
-                                    AppColors.getSearchEngineSectionBackground(state.showWallpaperBackground)
-                                },
+                        containerColor = bottomSurfaceColor,
                 )
             }
         }

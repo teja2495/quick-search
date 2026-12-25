@@ -5,6 +5,9 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsAnimation
 import androidx.annotation.RequiresApi
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 /**
  * Holds the keyboard insets a search surface sees at their height from when a popup opened, until
@@ -28,6 +31,10 @@ internal class HostImeInsetsHold(private val composeView: View) {
             null
         }
 
+    /** Whether the layout is keeping the keyboard's space. Backed by snapshot state. */
+    val isHolding: Boolean
+        get() = impl != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && impl.heldIme != null
+
     /** Starts holding when the keyboard is open now; call as the first popup opens. */
     fun onPopupOpened() {
         impl?.onPopupOpened()
@@ -44,7 +51,9 @@ internal class HostImeInsetsHold(private val composeView: View) {
 
     @RequiresApi(Build.VERSION_CODES.R)
     private class Impl(private val target: View) {
-        private var heldIme: android.graphics.Insets? = null
+        // Observable, so the space the keyboard left can be filled for exactly as long as it is held.
+        var heldIme by mutableStateOf<android.graphics.Insets?>(null)
+            private set
         private var popupOpen = false
         private var imeAnimating = false
         private var lastRealInsets: WindowInsets? = null

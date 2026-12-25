@@ -116,6 +116,17 @@
     <string name="action_open">తెరువు</string>
     <string name="action_open_in_split_screen">స్ప్లిట్ స్క్రీన్</string>
     <string name="action_open_folder">ఫోల్డర్ తెరువు</string>
+    <string name="action_convert">మార్చు…</string>
+    <string name="file_conversion_title">దీనికి మార్చు</string>
+    <string name="file_conversion_converting">%1$s కి మారుస్తోంది…</string>
+    <string name="file_conversion_waiting">ప్రారంభం కోసం వేచి ఉంది</string>
+    <string name="file_conversion_background">నేపథ్యంలో మార్చు</string>
+    <string name="file_conversion_stop">ఆపు</string>
+    <string name="file_conversion_failed">ఈ ఫైల్‌ను మార్చడం సాధ్యం కాలేదు</string>
+    <string name="file_conversion_saved">మార్చిన ఫైల్ డౌన్‌లోడ్‌లలో సేవ్ చేయబడింది</string>
+    <string name="file_conversion_unsupported">ఈ ఫోన్ ఈ ఫైల్‌ను మార్చలేదు.</string>
+    <string name="file_conversion_image_per_page">ఒక్కో పేజీకి ఒక చిత్రం</string>
+    <string name="file_conversion_channel">ఫైల్ మార్పిడులు</string>
     <string name="action_open_keyboard">కీబోర్డ్ తెరువు</string>
     <string name="action_open_settings">సెట్టింగ్‌లను తెరువు</string>
     <string name="keyboard_shortcut_open_top_result">అగ్ర ఫలితాన్ని తెరవండి లేదా వెతకండి</string>

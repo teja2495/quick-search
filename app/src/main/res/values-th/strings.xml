@@ -109,6 +109,17 @@
     <string name="action_open">เปิด</string>
     <string name="action_open_in_split_screen">แยกหน้าจอ</string>
     <string name="action_open_folder">เปิดโฟลเดอร์</string>
+    <string name="action_convert">แปลงไฟล์…</string>
+    <string name="file_conversion_title">แปลงเป็น</string>
+    <string name="file_conversion_converting">กำลังแปลงเป็น %1$s…</string>
+    <string name="file_conversion_waiting">กำลังรอเริ่ม</string>
+    <string name="file_conversion_background">แปลงในเบื้องหลัง</string>
+    <string name="file_conversion_stop">หยุด</string>
+    <string name="file_conversion_failed">แปลงไฟล์นี้ไม่ได้</string>
+    <string name="file_conversion_saved">บันทึกไฟล์ที่แปลงแล้วไปยังดาวน์โหลดแล้ว</string>
+    <string name="file_conversion_unsupported">โทรศัพท์นี้แปลงไฟล์นี้ไม่ได้</string>
+    <string name="file_conversion_image_per_page">หนึ่งรูปต่อหนึ่งหน้า</string>
+    <string name="file_conversion_channel">การแปลงไฟล์</string>
     <string name="action_open_keyboard">เปิดแป้นพิมพ์</string>
     <string name="action_open_settings">เปิดการตั้งค่า</string>
     <string name="keyboard_shortcut_open_top_result">เปิดผลลัพธ์แรกหรือค้นหา</string>

@@ -270,6 +270,8 @@ fun FileDropdownMenu(
         onRemoveNickname: (() -> Unit)? = null,
         onRemoveTrigger: (() -> Unit)? = null,
         onOpenFolderClick: () -> Unit = {},
+        /** Null hides Convert, for files that have no format to convert to. */
+        onConvertClick: (() -> Unit)? = null,
         onFileInfoClick: () -> Unit = {},
         onShareClick: () -> Unit = {},
         onAddToHome: () -> Unit,
@@ -314,6 +316,13 @@ fun FileDropdownMenu(
                         icon = { Icon(imageVector = MaterialSymbols.Folder, contentDescription = null) },
                         onClick = { onDismissRequest(); onOpenFolderClick() },
                 ))
+                onConvertClick?.let { onConvert ->
+                    add(FileMenuItem(
+                            textResId = R.string.action_convert,
+                            icon = { Icon(imageVector = MaterialSymbols.SwapHoriz, contentDescription = null) },
+                            onClick = { onDismissRequest(); onConvert() },
+                    ))
+                }
             }
             add(FileMenuItem(
                     textResId = R.string.action_move_up,
@@ -370,6 +379,14 @@ fun FileDropdownMenu(
                     textResId = R.string.action_open_folder,
                     icon = { Icon(imageVector = MaterialSymbols.Folder, contentDescription = null) },
                     onClick = { onDismissRequest(); onOpenFolderClick() },
+                    group = FileMenuGroup.ROWS,
+            ))
+        }
+        onConvertClick?.let { onConvert ->
+            add(FileMenuItem(
+                    textResId = R.string.action_convert,
+                    icon = { Icon(imageVector = MaterialSymbols.SwapHoriz, contentDescription = null) },
+                    onClick = { onDismissRequest(); onConvert() },
                     group = FileMenuGroup.ROWS,
             ))
         }

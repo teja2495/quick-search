@@ -116,6 +116,17 @@
     <string name="action_open">کھولیں</string>
     <string name="action_open_in_split_screen">تقسیم شدہ اسکرین</string>
     <string name="action_open_folder">فولڈر کھولیں</string>
+    <string name="action_convert">تبدیل کریں…</string>
+    <string name="file_conversion_title">اس میں تبدیل کریں</string>
+    <string name="file_conversion_converting">%1$s میں تبدیل ہو رہا ہے…</string>
+    <string name="file_conversion_waiting">شروع ہونے کا انتظار ہے</string>
+    <string name="file_conversion_background">پس منظر میں تبدیل کریں</string>
+    <string name="file_conversion_stop">روکیں</string>
+    <string name="file_conversion_failed">یہ فائل تبدیل نہیں ہو سکی</string>
+    <string name="file_conversion_saved">تبدیل شدہ فائل ڈاؤن لوڈز میں محفوظ کی گئی</string>
+    <string name="file_conversion_unsupported">یہ فون اس فائل کو تبدیل نہیں کر سکتا۔</string>
+    <string name="file_conversion_image_per_page">ہر صفحے کی ایک تصویر</string>
+    <string name="file_conversion_channel">فائل کی تبدیلیاں</string>
     <string name="action_open_keyboard">کی بورڈ کھولیں</string>
     <string name="action_open_settings">ترتیبات کھولیں</string>
     <string name="keyboard_shortcut_open_top_result">پہلا نتیجہ کھولیں یا تلاش کریں</string>

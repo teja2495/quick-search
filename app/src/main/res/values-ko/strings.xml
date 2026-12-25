@@ -115,6 +115,17 @@
     <string name="action_open">열기</string>
     <string name="action_open_in_split_screen">분할 화면</string>
     <string name="action_open_folder">폴더 열기</string>
+    <string name="action_convert">변환…</string>
+    <string name="file_conversion_title">변환할 형식</string>
+    <string name="file_conversion_converting">%1$s(으)로 변환 중…</string>
+    <string name="file_conversion_waiting">시작 대기 중</string>
+    <string name="file_conversion_background">백그라운드에서 변환</string>
+    <string name="file_conversion_stop">중지</string>
+    <string name="file_conversion_failed">이 파일을 변환할 수 없습니다</string>
+    <string name="file_conversion_saved">변환한 파일을 다운로드 폴더에 저장했습니다.</string>
+    <string name="file_conversion_unsupported">이 휴대전화에서는 이 파일을 변환할 수 없습니다.</string>
+    <string name="file_conversion_image_per_page">페이지당 이미지 1개</string>
+    <string name="file_conversion_channel">파일 변환</string>
     <string name="action_open_keyboard">키보드 열기</string>
     <string name="action_open_settings">설정 열기</string>
     <string name="keyboard_shortcut_open_top_result">첫 번째 결과 열기 또는 검색</string>

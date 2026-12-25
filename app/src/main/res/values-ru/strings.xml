@@ -116,6 +116,17 @@
     <string name="action_open">Открыть</string>
     <string name="action_open_in_split_screen">Разделённый экран</string>
     <string name="action_open_folder">Открыть папку</string>
+    <string name="action_convert">Конвертировать…</string>
+    <string name="file_conversion_title">Конвертировать в</string>
+    <string name="file_conversion_converting">Конвертация в %1$s…</string>
+    <string name="file_conversion_waiting">Ожидает начала</string>
+    <string name="file_conversion_background">Конвертировать в фоне</string>
+    <string name="file_conversion_stop">Остановить</string>
+    <string name="file_conversion_failed">Не удалось конвертировать этот файл</string>
+    <string name="file_conversion_saved">Преобразованный файл сохранён в папку «Загрузки»</string>
+    <string name="file_conversion_unsupported">Этот телефон не может конвертировать этот файл.</string>
+    <string name="file_conversion_image_per_page">Одно изображение на страницу</string>
+    <string name="file_conversion_channel">Конвертация файлов</string>
     <string name="action_open_keyboard">Открыть клавиатуру</string>
     <string name="action_open_settings">Открыть настройки</string>
     <string name="keyboard_shortcut_open_top_result">Открыть лучший результат или искать</string>

@@ -100,12 +100,16 @@ class UndoSnackbarController internal constructor(
         show(UndoSnackbarVisuals(message = message, actionLabel = undoLabel, icon = icon), onUndo)
     }
 
-    /** Shows a plain message with no icon or action, replacing the visible snackbar. */
+    /** Shows a plain message with no icon, and an optional [action], replacing the visible snackbar. */
     fun showMessage(
         message: String,
         duration: SnackbarDuration = SnackbarDuration.Short,
+        action: AppMessages.Action? = null,
     ) {
-        show(UndoSnackbarVisuals(message = message, actionLabel = null, icon = null, duration = duration), onUndo = {})
+        show(
+            UndoSnackbarVisuals(message = message, actionLabel = action?.label, icon = null, duration = duration),
+            onUndo = { action?.onClick?.invoke() },
+        )
     }
 
     /** Builds visuals with the Undo label, for callers that need supporting text. */
