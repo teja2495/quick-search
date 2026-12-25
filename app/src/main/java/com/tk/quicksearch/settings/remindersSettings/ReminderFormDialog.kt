@@ -14,7 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimePicker
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +39,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import com.tk.quicksearch.shared.ui.components.AppDatePickerDialog
+import com.tk.quicksearch.shared.ui.components.rememberAppDatePickerState
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import java.time.Instant
@@ -90,7 +90,7 @@ internal fun ReminderFormDialog(
         initialDateTimeMillis?.let { localMidnightToUtcMidnight(it) }
             ?: System.currentTimeMillis()
     }
-    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialUtcMillis)
+    val datePickerState = rememberAppDatePickerState(initialSelectedDateMillis = initialUtcMillis)
     val selectedDateMillis = datePickerState.selectedDateMillis
 
     val initialHour = remember(initialDateTimeMillis, initialAllDay) {
