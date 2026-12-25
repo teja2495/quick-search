@@ -115,7 +115,7 @@
     <string name="action_open">Відкрити</string>
     <string name="action_open_in_split_screen">Відкрити в режимі розділеного екрана</string>
     <string name="action_open_folder">Відкрити папку</string>
-    <string name="action_convert">Конвертувати…</string>
+    <string name="action_convert">Конвертувати</string>
     <string name="file_conversion_title">Конвертувати в</string>
     <string name="file_conversion_converting">Конвертація в %1$s…</string>
     <string name="file_conversion_waiting">Очікує початку</string>
@@ -126,6 +126,14 @@
     <string name="file_conversion_unsupported">Цей телефон не може конвертувати цей файл.</string>
     <string name="file_conversion_image_per_page">Одне зображення на сторінку</string>
     <string name="file_conversion_channel">Конвертація файлів</string>
+    <string name="action_reduce_size">Зменшити розмір</string>
+    <string name="file_size_reduction_large">Великий</string>
+    <string name="file_size_reduction_current">Поточний розмір: %1$s</string>
+    <string name="file_size_reduction_running">Зменшення розміру…</string>
+    <string name="file_size_reduction_background">Продовжити у фоні</string>
+    <string name="file_size_reduction_failed">Не вдалося зменшити розмір цього файлу</string>
+    <string name="file_size_reduction_unsupported">Цей файл не можна зробити значно меншим.</string>
+    <string name="file_size_reduction_pdf_note">Сторінки стануть зображеннями, тому виділити текст буде неможливо.</string>
     <string name="action_open_keyboard">Відкрити клавіатуру</string>
     <string name="action_open_settings">Відкрити налаштування</string>
     <string name="keyboard_shortcut_open_top_result">Відкрити перший результат або запустити пошук</string>

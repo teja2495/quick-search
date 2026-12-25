@@ -116,7 +116,7 @@
     <string name="action_open">打开</string>
     <string name="action_open_in_split_screen">分屏</string>
     <string name="action_open_folder">打开文件夹</string>
-    <string name="action_convert">转换…</string>
+    <string name="action_convert">转换</string>
     <string name="file_conversion_title">转换为</string>
     <string name="file_conversion_converting">正在转换为 %1$s…</string>
     <string name="file_conversion_waiting">等待开始</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">此手机无法转换该文件。</string>
     <string name="file_conversion_image_per_page">每页一张图片</string>
     <string name="file_conversion_channel">文件转换</string>
+    <string name="action_reduce_size">减小文件大小</string>
+    <string name="file_size_reduction_large">大</string>
+    <string name="file_size_reduction_current">当前大小：%1$s</string>
+    <string name="file_size_reduction_running">正在减小文件大小…</string>
+    <string name="file_size_reduction_background">在后台继续</string>
+    <string name="file_size_reduction_failed">无法减小此文件的大小</string>
+    <string name="file_size_reduction_unsupported">此文件无法再明显减小。</string>
+    <string name="file_size_reduction_pdf_note">页面会变成图片，因此无法选择文字。</string>
     <string name="action_open_keyboard">打开键盘</string>
     <string name="action_open_settings">打开设置</string>
     <string name="keyboard_shortcut_open_top_result">打开首个结果或搜索</string>

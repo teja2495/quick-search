@@ -62,9 +62,11 @@ private data class FileMenuItem(
         val longPressOption: ItemMenuLongPressOption? = null,
 )
 
-/** Where an item appears in the long-press [ItemMenuPopup]. */
+/** Where an item appears in the long-press [ItemMenuPopup]. The buttons of a group share one row. */
 private enum class FileMenuGroup {
         ACTIONS,
+        FOLDER_AND_NICKNAME_BUTTONS,
+        FILE_SIZE_AND_FORMAT_BUTTONS,
         ROWS,
 }
 
@@ -272,6 +274,8 @@ fun FileDropdownMenu(
         onOpenFolderClick: () -> Unit = {},
         /** Null hides Convert, for files that have no format to convert to. */
         onConvertClick: (() -> Unit)? = null,
+        /** Null hides Reduce Size, for files that can't be made smaller. */
+        onReduceSizeClick: (() -> Unit)? = null,
         onFileInfoClick: () -> Unit = {},
         onShareClick: () -> Unit = {},
         onAddToHome: () -> Unit,
@@ -323,6 +327,13 @@ fun FileDropdownMenu(
                             onClick = { onDismissRequest(); onConvert() },
                     ))
                 }
+                onReduceSizeClick?.let { onReduceSize ->
+                    add(FileMenuItem(
+                            textResId = R.string.action_reduce_size,
+                            icon = { Icon(imageVector = MaterialSymbols.Compress, contentDescription = null) },
+                            onClick = { onDismissRequest(); onReduceSize() },
+                    ))
+                }
             }
             add(FileMenuItem(
                     textResId = R.string.action_move_up,
@@ -367,27 +378,39 @@ fun FileDropdownMenu(
                 onClick = { onDismissRequest(); onExclude() },
         ))
 
-        add(FileMenuItem(
-                textResId = R.string.common_nickname,
-                icon = { Icon(imageVector = MaterialSymbols.Edit, contentDescription = null, tint = if (nicknameSet) AppColors.ItemMenuActiveIconTint else LocalContentColor.current) },
-                onClick = { onDismissRequest(); onNicknameClick() },
-                group = FileMenuGroup.ROWS,
-                longPressOption = removeNicknameOption,
-        ))
         if (!deviceFile.isDirectory) {
             add(FileMenuItem(
                     textResId = R.string.action_open_folder,
                     icon = { Icon(imageVector = MaterialSymbols.Folder, contentDescription = null) },
                     onClick = { onDismissRequest(); onOpenFolderClick() },
-                    group = FileMenuGroup.ROWS,
+                    group = FileMenuGroup.FOLDER_AND_NICKNAME_BUTTONS,
             ))
         }
+        add(FileMenuItem(
+                textResId = R.string.common_nickname,
+                icon = { Icon(imageVector = MaterialSymbols.Edit, contentDescription = null, tint = if (nicknameSet) AppColors.ItemMenuActiveIconTint else LocalContentColor.current) },
+                onClick = { onDismissRequest(); onNicknameClick() },
+                // A folder has no Open Folder to share the row with.
+                group = if (deviceFile.isDirectory) FileMenuGroup.ROWS else FileMenuGroup.FOLDER_AND_NICKNAME_BUTTONS,
+                longPressOption = removeNicknameOption,
+        ))
+        // One of these alone doesn't fill a row of buttons, so it leads the list below instead.
+        val convertAndReduceGroup =
+                if (onConvertClick != null && onReduceSizeClick != null) FileMenuGroup.FILE_SIZE_AND_FORMAT_BUTTONS else FileMenuGroup.ROWS
         onConvertClick?.let { onConvert ->
             add(FileMenuItem(
                     textResId = R.string.action_convert,
                     icon = { Icon(imageVector = MaterialSymbols.SwapHoriz, contentDescription = null) },
                     onClick = { onDismissRequest(); onConvert() },
-                    group = FileMenuGroup.ROWS,
+                    group = convertAndReduceGroup,
+            ))
+        }
+        onReduceSizeClick?.let { onReduceSize ->
+            add(FileMenuItem(
+                    textResId = R.string.action_reduce_size,
+                    icon = { Icon(imageVector = MaterialSymbols.Compress, contentDescription = null) },
+                    onClick = { onDismissRequest(); onReduceSize() },
+                    group = convertAndReduceGroup,
             ))
         }
         add(FileMenuItem(
@@ -507,6 +530,10 @@ fun FileDropdownMenu(
                             longPressOption = item.longPressOption,
                     )
                 },
+                buttonRows = listOf(
+                        rowsByGroup[FileMenuGroup.FOLDER_AND_NICKNAME_BUTTONS].orEmpty(),
+                        rowsByGroup[FileMenuGroup.FILE_SIZE_AND_FORMAT_BUTTONS].orEmpty(),
+                ),
                 rows = rowsByGroup[FileMenuGroup.ROWS].orEmpty(),
         )
     }

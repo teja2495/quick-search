@@ -116,7 +116,7 @@
     <string name="action_open">کھولیں</string>
     <string name="action_open_in_split_screen">تقسیم شدہ اسکرین</string>
     <string name="action_open_folder">فولڈر کھولیں</string>
-    <string name="action_convert">تبدیل کریں…</string>
+    <string name="action_convert">تبدیل کریں</string>
     <string name="file_conversion_title">اس میں تبدیل کریں</string>
     <string name="file_conversion_converting">%1$s میں تبدیل ہو رہا ہے…</string>
     <string name="file_conversion_waiting">شروع ہونے کا انتظار ہے</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">یہ فون اس فائل کو تبدیل نہیں کر سکتا۔</string>
     <string name="file_conversion_image_per_page">ہر صفحے کی ایک تصویر</string>
     <string name="file_conversion_channel">فائل کی تبدیلیاں</string>
+    <string name="action_reduce_size">سائز کم کریں</string>
+    <string name="file_size_reduction_large">بڑا</string>
+    <string name="file_size_reduction_current">موجودہ سائز: %1$s</string>
+    <string name="file_size_reduction_running">سائز کم ہو رہا ہے…</string>
+    <string name="file_size_reduction_background">پس منظر میں جاری رکھیں</string>
+    <string name="file_size_reduction_failed">اس فائل کا سائز کم نہیں ہو سکا</string>
+    <string name="file_size_reduction_unsupported">اس فائل کو مزید زیادہ چھوٹا نہیں کیا جا سکتا۔</string>
+    <string name="file_size_reduction_pdf_note">صفحات تصاویر بن جاتے ہیں، اس لیے متن منتخب نہیں کیا جا سکے گا۔</string>
     <string name="action_open_keyboard">کی بورڈ کھولیں</string>
     <string name="action_open_settings">ترتیبات کھولیں</string>
     <string name="keyboard_shortcut_open_top_result">پہلا نتیجہ کھولیں یا تلاش کریں</string>

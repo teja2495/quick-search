@@ -116,7 +116,7 @@
     <string name="action_open">فتح</string>
     <string name="action_open_in_split_screen">تقسيم الشاشة</string>
     <string name="action_open_folder">فتح المجلد</string>
-    <string name="action_convert">تحويل…</string>
+    <string name="action_convert">تحويل</string>
     <string name="file_conversion_title">تحويل إلى</string>
     <string name="file_conversion_converting">جارٍ التحويل إلى %1$s…</string>
     <string name="file_conversion_waiting">في انتظار البدء</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">لا يمكن لهذا الهاتف تحويل هذا الملف.</string>
     <string name="file_conversion_image_per_page">صورة واحدة لكل صفحة</string>
     <string name="file_conversion_channel">تحويل الملفات</string>
+    <string name="action_reduce_size">تصغير الحجم</string>
+    <string name="file_size_reduction_large">كبير</string>
+    <string name="file_size_reduction_current">الحجم الحالي: %1$s</string>
+    <string name="file_size_reduction_running">جارٍ تصغير الحجم…</string>
+    <string name="file_size_reduction_background">المتابعة في الخلفية</string>
+    <string name="file_size_reduction_failed">تعذّر تصغير حجم هذا الملف</string>
+    <string name="file_size_reduction_unsupported">لا يمكن تصغير هذا الملف كثيرًا.</string>
+    <string name="file_size_reduction_pdf_note">تتحول الصفحات إلى صور، لذا لا يمكن تحديد النص.</string>
     <string name="action_open_keyboard">فتح لوحة المفاتيح</string>
     <string name="action_open_settings">فتح الإعدادات</string>
     <string name="keyboard_shortcut_open_top_result">فتح أفضل نتيجة أو البحث</string>

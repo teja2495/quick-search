@@ -51,11 +51,12 @@ internal object ImageConverter {
         bitmap: Bitmap,
         format: ConversionFormat,
         output: java.io.OutputStream,
+        quality: Int = LOSSY_QUALITY,
     ) {
         // JPEG has no transparency, and would turn it black.
         val opaque = if (format == ConversionFormat.JPG && bitmap.hasAlpha()) bitmap.onWhite() else bitmap
         try {
-            if (!opaque.compress(compressFormat(format), LOSSY_QUALITY, output)) throw IOException("Encoding failed")
+            if (!opaque.compress(compressFormat(format), quality, output)) throw IOException("Encoding failed")
         } finally {
             if (opaque !== bitmap) opaque.recycle()
         }
@@ -83,20 +84,28 @@ internal object ImageConverter {
             }
         }
 
-    private fun decode(
+    /** Scaled down to fit [maxSide]. [stillOnly] refuses animated images, where Android can tell. */
+    fun decode(
         context: Context,
         source: Uri,
+        maxSide: Int = Int.MAX_VALUE,
+        stillOnly: Boolean = false,
     ): Bitmap {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             return ImageDecoder.decodeBitmap(
                 ImageDecoder.createSource(context.contentResolver, source),
             ) { decoder, info, _ ->
+                if (stillOnly && info.isAnimated) throw IOException("The image is animated")
                 decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
                 // Other apps and the PDF writer assume sRGB.
                 decoder.setTargetColorSpace(ColorSpace.get(ColorSpace.Named.SRGB))
                 val pixels = info.size.width.toLong() * info.size.height
-                if (pixels > MAX_PIXELS) {
-                    val scale = sqrt(MAX_PIXELS.toDouble() / pixels)
+                val scale =
+                    minOf(
+                        sqrt(MAX_PIXELS.toDouble() / pixels),
+                        maxSide.toDouble() / maxOf(info.size.width, info.size.height),
+                    )
+                if (scale < 1) {
                     decoder.setTargetSize(
                         (info.size.width * scale).toInt().coerceAtLeast(1),
                         (info.size.height * scale).toInt().coerceAtLeast(1),
@@ -104,7 +113,8 @@ internal object ImageConverter {
                 }
             }
         }
-        return decodeLegacy(context, source)
+        val bitmap = decodeLegacy(context, source)
+        return bitmap.scaledDownTo(maxSide).also { if (it !== bitmap) bitmap.recycle() }
     }
 
     private fun decodeLegacy(

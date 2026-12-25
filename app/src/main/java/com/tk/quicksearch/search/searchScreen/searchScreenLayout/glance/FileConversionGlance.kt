@@ -52,7 +52,7 @@ internal fun FileConversionRow(job: FileConversionJob) {
     GlanceStatusRow(
         icon = {
             Icon(
-                imageVector = MaterialSymbols.SwapHoriz,
+                imageVector = if (job.reduction == null) MaterialSymbols.SwapHoriz else MaterialSymbols.Compress,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -60,10 +60,10 @@ internal fun FileConversionRow(job: FileConversionJob) {
         title = (state as? FileConversionState.Done)?.output?.displayName ?: job.source.displayName,
         subtitle =
             when (state) {
-                is FileConversionState.Running -> stringResource(R.string.file_conversion_converting, job.format.label)
+                is FileConversionState.Running -> stringResource(job.runningTextRes, job.format.label)
                 FileConversionState.Queued -> stringResource(R.string.file_conversion_waiting)
                 is FileConversionState.Done -> stringResource(R.string.settings_features_saved_to_downloads)
-                FileConversionState.Failed -> stringResource(R.string.file_conversion_failed)
+                FileConversionState.Failed -> stringResource(job.failedTextRes)
             },
         pillText =
             if (state is FileConversionState.Done) {

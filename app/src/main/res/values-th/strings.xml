@@ -109,7 +109,7 @@
     <string name="action_open">เปิด</string>
     <string name="action_open_in_split_screen">แยกหน้าจอ</string>
     <string name="action_open_folder">เปิดโฟลเดอร์</string>
-    <string name="action_convert">แปลงไฟล์…</string>
+    <string name="action_convert">แปลงไฟล์</string>
     <string name="file_conversion_title">แปลงเป็น</string>
     <string name="file_conversion_converting">กำลังแปลงเป็น %1$s…</string>
     <string name="file_conversion_waiting">กำลังรอเริ่ม</string>
@@ -120,6 +120,14 @@
     <string name="file_conversion_unsupported">โทรศัพท์นี้แปลงไฟล์นี้ไม่ได้</string>
     <string name="file_conversion_image_per_page">หนึ่งรูปต่อหนึ่งหน้า</string>
     <string name="file_conversion_channel">การแปลงไฟล์</string>
+    <string name="action_reduce_size">ลดขนาด</string>
+    <string name="file_size_reduction_large">ใหญ่</string>
+    <string name="file_size_reduction_current">ขนาดปัจจุบัน: %1$s</string>
+    <string name="file_size_reduction_running">กำลังลดขนาด…</string>
+    <string name="file_size_reduction_background">ทำต่อในเบื้องหลัง</string>
+    <string name="file_size_reduction_failed">ลดขนาดไฟล์นี้ไม่ได้</string>
+    <string name="file_size_reduction_unsupported">ลดขนาดไฟล์นี้ลงอีกมากไม่ได้</string>
+    <string name="file_size_reduction_pdf_note">หน้าจะกลายเป็นรูปภาพ จึงเลือกข้อความไม่ได้</string>
     <string name="action_open_keyboard">เปิดแป้นพิมพ์</string>
     <string name="action_open_settings">เปิดการตั้งค่า</string>
     <string name="keyboard_shortcut_open_top_result">เปิดผลลัพธ์แรกหรือค้นหา</string>

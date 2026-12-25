@@ -12,9 +12,26 @@ import kotlinx.coroutines.ensureActive
 
 /** Renders each page of a PDF to its own image. */
 internal object PdfToImagesConverter {
-    /** Pages are measured in points (72 per inch). */
-    private const val SCALE = 200f / 72f
+    private const val DPI = 200
+
+    /** Pages are measured in points. */
+    private const val POINTS_PER_INCH = 72f
     private const val MAX_SIDE_PX = 4_096
+
+    /** Fails for a PDF that needs a password. */
+    fun open(
+        context: Context,
+        source: Uri,
+    ): PdfRenderer {
+        val descriptor = context.contentResolver.openFileDescriptor(source, "r") ?: throw IOException("Can't read the PDF")
+        // PdfRenderer closes the descriptor itself, unless its constructor throws.
+        return try {
+            PdfRenderer(descriptor)
+        } catch (exception: Exception) {
+            descriptor.close()
+            throw exception
+        }
+    }
 
     /** Writes the pages into [outputDirectory] in order, and returns them. */
     suspend fun convert(
@@ -24,20 +41,12 @@ internal object PdfToImagesConverter {
         outputDirectory: File,
         onProgress: (Float) -> Unit,
     ): List<File> {
-        val descriptor = context.contentResolver.openFileDescriptor(source, "r") ?: throw IOException("Can't read the PDF")
-        // PdfRenderer closes the descriptor itself, unless its constructor throws.
-        val renderer =
-            try {
-                PdfRenderer(descriptor)
-            } catch (exception: Exception) {
-                descriptor.close()
-                throw exception
-            }
+        val renderer = open(context, source)
         return renderer.use {
             (0 until renderer.pageCount).map { index ->
                 currentCoroutineContext().ensureActive()
                 val file = File(outputDirectory, "$index.${format.extension}")
-                val bitmap = renderer.openPage(index).use(::render)
+                val bitmap = renderer.openPage(index).use { render(it, DPI) }
                 try {
                     file.outputStream().buffered().use { ImageConverter.write(bitmap, format, it) }
                 } finally {
@@ -49,8 +58,11 @@ internal object PdfToImagesConverter {
         }
     }
 
-    private fun render(page: PdfRenderer.Page): Bitmap {
-        val scale = minOf(SCALE, MAX_SIDE_PX.toFloat() / maxOf(page.width, page.height, 1))
+    fun render(
+        page: PdfRenderer.Page,
+        dpi: Int,
+    ): Bitmap {
+        val scale = minOf(dpi / POINTS_PER_INCH, MAX_SIDE_PX.toFloat() / maxOf(page.width, page.height, 1))
         val bitmap =
             Bitmap.createBitmap(
                 (page.width * scale).toInt().coerceAtLeast(1),

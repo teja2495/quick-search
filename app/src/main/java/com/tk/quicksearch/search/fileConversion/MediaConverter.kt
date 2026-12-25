@@ -11,12 +11,18 @@ import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.effect.Presentation
+import androidx.media3.transformer.AudioEncoderSettings
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
+import androidx.media3.transformer.EditedMediaItemSequence
+import androidx.media3.transformer.Effects
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
+import androidx.media3.transformer.VideoEncoderSettings
 import java.io.File
 import java.io.IOException
 import kotlin.coroutines.resume
@@ -50,16 +56,21 @@ internal object MediaConverter {
             }
         }
 
-    /** Makes an MP4, or an M4A from the audio alone. Tracks that already fit are copied, not re-encoded. */
+    /**
+     * Makes an MP4, or an M4A from the audio alone. Tracks that already fit are copied, not re-encoded,
+     * unless [reduction] asks for a lower bitrate.
+     */
     suspend fun export(
         context: Context,
         source: Uri,
         format: ConversionFormat,
         output: File,
         onProgress: (Float) -> Unit,
+        reduction: SizeReduction? = null,
     ) {
+        val video = reduction as? SizeReduction.Video
         val videoMime =
-            if (format == ConversionFormat.MP4) {
+            if (format == ConversionFormat.MP4 && video == null) {
                 withContext(Dispatchers.IO) {
                     trackFormats(context, source).firstOrNull { it.mime.startsWith("video/") }?.mime
                 }
@@ -74,12 +85,17 @@ internal object MediaConverter {
                 if (format == ConversionFormat.MP4 && videoMime != MimeTypes.VIDEO_H265) {
                     builder.setVideoMimeType(MimeTypes.VIDEO_H264)
                 }
+                reduction?.let { builder.setEncoderFactory(encoderFactory(context, it)) }
                 val transformer = builder.build()
                 val item =
                     EditedMediaItem
                         .Builder(MediaItem.fromUri(source))
                         .setRemoveVideo(format == ConversionFormat.M4A)
-                        .build()
+                        .apply {
+                            if (video?.resize == true) {
+                                setEffects(Effects(emptyList(), listOf(Presentation.createForShortSide(video.shortSide))))
+                            }
+                        }.build()
                 val progressJob =
                     launch {
                         val holder = ProgressHolder()
@@ -110,7 +126,11 @@ internal object MediaConverter {
                                 }
                             },
                         )
-                        transformer.start(item, output.absolutePath)
+                        if (video?.isHdr == true) {
+                            transformer.start(inStandardColors(item, video.hasAudio), output.absolutePath)
+                        } else {
+                            transformer.start(item, output.absolutePath)
+                        }
                     }
                 } finally {
                     progressJob.cancel()
@@ -119,6 +139,41 @@ internal object MediaConverter {
                 }
             }
         }
+    }
+
+    private fun encoderFactory(
+        context: Context,
+        reduction: SizeReduction,
+    ): DefaultEncoderFactory {
+        val builder = DefaultEncoderFactory.Builder(context)
+        val audioBitrate =
+            when (reduction) {
+                is SizeReduction.Video -> {
+                    builder.setRequestedVideoEncoderSettings(
+                        VideoEncoderSettings.Builder().setBitrate(reduction.videoBitrate).build(),
+                    )
+                    reduction.audioBitrate
+                }
+                is SizeReduction.Audio -> reduction.bitrate
+                else -> error("Not a media file")
+            }
+        return builder
+            .setRequestedAudioEncoderSettings(AudioEncoderSettings.Builder().setBitrate(audioBitrate).build())
+            .build()
+    }
+
+    /** H.264 players expect standard colors; HDR ones would look washed out. */
+    private fun inStandardColors(
+        item: EditedMediaItem,
+        hasAudio: Boolean,
+    ): Composition {
+        val items = listOf(item)
+        val sequence =
+            if (hasAudio) EditedMediaItemSequence.withAudioAndVideoFrom(items) else EditedMediaItemSequence.withVideoFrom(items)
+        return Composition
+            .Builder(sequence)
+            .setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL)
+            .build()
     }
 
     /** Decodes the audio track to 16-bit PCM. */
@@ -198,7 +253,7 @@ internal object MediaConverter {
         }
     }
 
-    private fun trackFormats(
+    fun trackFormats(
         context: Context,
         source: Uri,
     ): List<MediaFormat> {
@@ -211,7 +266,7 @@ internal object MediaConverter {
         }
     }
 
-    private fun canDecode(format: MediaFormat): Boolean {
+    fun canDecode(format: MediaFormat): Boolean {
         val mime = format.mime
         return MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { info ->
             !info.isEncoder && info.supportedTypes.any { it.equals(mime, ignoreCase = true) }

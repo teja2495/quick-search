@@ -115,7 +115,7 @@
     <string name="action_open">開く</string>
     <string name="action_open_in_split_screen">分割画面</string>
     <string name="action_open_folder">フォルダを開く</string>
-    <string name="action_convert">変換…</string>
+    <string name="action_convert">変換</string>
     <string name="file_conversion_title">変換後の形式</string>
     <string name="file_conversion_converting">%1$s に変換中…</string>
     <string name="file_conversion_waiting">開始待ち</string>
@@ -126,6 +126,14 @@
     <string name="file_conversion_unsupported">このスマートフォンではこのファイルを変換できません。</string>
     <string name="file_conversion_image_per_page">1 ページにつき 1 枚の画像</string>
     <string name="file_conversion_channel">ファイル変換</string>
+    <string name="action_reduce_size">サイズを縮小</string>
+    <string name="file_size_reduction_large">大</string>
+    <string name="file_size_reduction_current">現在のサイズ: %1$s</string>
+    <string name="file_size_reduction_running">サイズを縮小中…</string>
+    <string name="file_size_reduction_background">バックグラウンドで続行</string>
+    <string name="file_size_reduction_failed">このファイルのサイズを縮小できませんでした</string>
+    <string name="file_size_reduction_unsupported">このファイルはこれ以上あまり小さくできません。</string>
+    <string name="file_size_reduction_pdf_note">ページが画像になるため、テキストは選択できなくなります。</string>
     <string name="action_open_keyboard">キーボードを開く</string>
     <string name="action_open_settings">設定を開く</string>
     <string name="keyboard_shortcut_open_top_result">トップの結果を開くか検索</string>

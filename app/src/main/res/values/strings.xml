@@ -119,7 +119,7 @@
     <string name="action_open">Open</string>
     <string name="action_open_in_split_screen">Split Screen</string>
     <string name="action_open_folder">Open Folder</string>
-    <string name="action_convert">Convert…</string>
+    <string name="action_convert">Convert</string>
     <string name="file_conversion_title">Convert to</string>
     <string name="file_conversion_converting">Converting to %1$s…</string>
     <string name="file_conversion_waiting">Waiting to start</string>
@@ -130,6 +130,14 @@
     <string name="file_conversion_unsupported">This phone can’t convert this file.</string>
     <string name="file_conversion_image_per_page">One image per page</string>
     <string name="file_conversion_channel">File conversions</string>
+    <string name="action_reduce_size">Reduce Size</string>
+    <string name="file_size_reduction_large">Large</string>
+    <string name="file_size_reduction_current">Current size: %1$s</string>
+    <string name="file_size_reduction_running">Reducing size…</string>
+    <string name="file_size_reduction_background">Continue in background</string>
+    <string name="file_size_reduction_failed">Couldn’t reduce this file’s size</string>
+    <string name="file_size_reduction_unsupported">This file can’t be made much smaller.</string>
+    <string name="file_size_reduction_pdf_note">Pages become images, so text can’t be selected.</string>
     <string name="action_open_keyboard">Open Keyboard</string>
     <string name="action_open_settings">Open settings</string>
     <string name="keyboard_shortcut_open_top_result">Open top result or search</string>

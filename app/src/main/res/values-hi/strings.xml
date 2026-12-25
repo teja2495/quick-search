@@ -116,7 +116,7 @@
     <string name="action_open">खोलें</string>
     <string name="action_open_in_split_screen">स्प्लिट स्क्रीन</string>
     <string name="action_open_folder">फोल्डर खोलें</string>
-    <string name="action_convert">बदलें…</string>
+    <string name="action_convert">बदलें</string>
     <string name="file_conversion_title">इसमें बदलें</string>
     <string name="file_conversion_converting">%1$s में बदला जा रहा है…</string>
     <string name="file_conversion_waiting">शुरू होने का इंतज़ार है</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">यह फ़ोन इस फ़ाइल को नहीं बदल सकता।</string>
     <string name="file_conversion_image_per_page">हर पेज की एक इमेज</string>
     <string name="file_conversion_channel">फ़ाइल कन्वर्ज़न</string>
+    <string name="action_reduce_size">साइज़ घटाएं</string>
+    <string name="file_size_reduction_large">बड़ा</string>
+    <string name="file_size_reduction_current">मौजूदा साइज़: %1$s</string>
+    <string name="file_size_reduction_running">साइज़ घटाया जा रहा है…</string>
+    <string name="file_size_reduction_background">बैकग्राउंड में जारी रखें</string>
+    <string name="file_size_reduction_failed">इस फ़ाइल का साइज़ घटाया नहीं जा सका</string>
+    <string name="file_size_reduction_unsupported">इस फ़ाइल को और ज़्यादा छोटा नहीं किया जा सकता।</string>
+    <string name="file_size_reduction_pdf_note">पेज इमेज बन जाते हैं, इसलिए टेक्स्ट चुना नहीं जा सकेगा।</string>
     <string name="action_open_keyboard">कीबोर्ड खोलें</string>
     <string name="action_open_settings">सेटिंग्स खोलें</string>
     <string name="keyboard_shortcut_open_top_result">शीर्ष परिणाम खोलें या खोजें</string>

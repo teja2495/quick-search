@@ -16,6 +16,11 @@ enum class ConversionFormat(
     MP4("mp4", "video/mp4"),
     M4A("m4a", "audio/mp4"),
     WAV("wav", "audio/x-wav"),
+
+    // Only reduced in size, never converted to.
+    DOCX("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    PPTX("pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"),
+    XLSX("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
     ;
 
     val label: String get() = extension.uppercase(java.util.Locale.ROOT)
@@ -102,6 +107,16 @@ object FileConversionPolicy {
 
     fun sourceKind(file: DeviceFile): ConversionSourceKind? =
         if (file.isDirectory) null else source(file.displayName, file.mimeType)?.kind
+
+    /** The format [file] is already in, if it is one that files can be converted to. */
+    fun currentFormat(file: DeviceFile): ConversionFormat? = source(file.displayName, file.mimeType)?.current
+
+    /** Null when this version of Android can't read the file. */
+    internal fun readableKind(
+        displayName: String,
+        mimeType: String?,
+        sdkInt: Int,
+    ): ConversionSourceKind? = source(displayName, mimeType)?.takeIf { sdkInt >= it.minSdk }?.kind
 
     fun canConvert(file: DeviceFile): Boolean =
         targets(file).isNotEmpty()

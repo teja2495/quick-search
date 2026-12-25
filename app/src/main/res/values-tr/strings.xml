@@ -116,7 +116,7 @@
     <string name="action_open">Aç</string>
     <string name="action_open_in_split_screen">Bölünmüş ekran</string>
     <string name="action_open_folder">Klasörü aç</string>
-    <string name="action_convert">Dönüştür…</string>
+    <string name="action_convert">Dönüştür</string>
     <string name="file_conversion_title">Şuna dönüştür</string>
     <string name="file_conversion_converting">%1$s biçimine dönüştürülüyor…</string>
     <string name="file_conversion_waiting">Başlamayı bekliyor</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Bu telefon bu dosyayı dönüştüremiyor.</string>
     <string name="file_conversion_image_per_page">Sayfa başına bir görsel</string>
     <string name="file_conversion_channel">Dosya dönüştürmeleri</string>
+    <string name="action_reduce_size">Boyutu küçült</string>
+    <string name="file_size_reduction_large">Büyük</string>
+    <string name="file_size_reduction_current">Geçerli boyut: %1$s</string>
+    <string name="file_size_reduction_running">Boyut küçültülüyor…</string>
+    <string name="file_size_reduction_background">Arka planda devam et</string>
+    <string name="file_size_reduction_failed">Bu dosyanın boyutu küçültülemedi</string>
+    <string name="file_size_reduction_unsupported">Bu dosya daha fazla küçültülemez.</string>
+    <string name="file_size_reduction_pdf_note">Sayfalar görüntüye dönüşür, bu nedenle metin seçilemez.</string>
     <string name="action_open_keyboard">Klavyeyi aç</string>
     <string name="action_open_settings">Ayarları aç</string>
     <string name="keyboard_shortcut_open_top_result">En iyi sonucu aç veya ara</string>

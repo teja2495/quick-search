@@ -47,7 +47,7 @@ internal object FileConversionNotifications {
             )
         return builder(context)
             .setContentTitle(job?.source?.displayName ?: context.getString(R.string.file_conversion_channel))
-            .setContentText(job?.let { context.getString(R.string.file_conversion_converting, it.format.label) })
+            .setContentText(job?.let { context.getString(it.runningTextRes, it.format.label) })
             .setNumber(activeJobs.size)
             .setProgress(100, percent, percent == 0)
             .setContentIntent(openIntent)
@@ -97,7 +97,7 @@ internal object FileConversionNotifications {
         } else {
             builder
                 .setContentTitle(job.source.displayName)
-                .setContentText(context.getString(R.string.file_conversion_failed))
+                .setContentText(context.getString(job.failedTextRes))
         }
         manager.notify(tag(job.id), RESULT_ID, builder.build())
     }

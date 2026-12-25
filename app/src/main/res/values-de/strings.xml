@@ -116,7 +116,7 @@
     <string name="action_open">Öffnen</string>
     <string name="action_open_in_split_screen">Geteilter Bildschirm</string>
     <string name="action_open_folder">Ordner öffnen</string>
-    <string name="action_convert">Konvertieren…</string>
+    <string name="action_convert">Konvertieren</string>
     <string name="file_conversion_title">Konvertieren in</string>
     <string name="file_conversion_converting">Wird in %1$s konvertiert…</string>
     <string name="file_conversion_waiting">Wartet auf Start</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Dieses Smartphone kann diese Datei nicht konvertieren.</string>
     <string name="file_conversion_image_per_page">Ein Bild pro Seite</string>
     <string name="file_conversion_channel">Dateikonvertierungen</string>
+    <string name="action_reduce_size">Verkleinern</string>
+    <string name="file_size_reduction_large">Groß</string>
+    <string name="file_size_reduction_current">Aktuelle Größe: %1$s</string>
+    <string name="file_size_reduction_running">Wird verkleinert…</string>
+    <string name="file_size_reduction_background">Im Hintergrund fortfahren</string>
+    <string name="file_size_reduction_failed">Diese Datei konnte nicht verkleinert werden</string>
+    <string name="file_size_reduction_unsupported">Diese Datei lässt sich kaum weiter verkleinern.</string>
+    <string name="file_size_reduction_pdf_note">Seiten werden zu Bildern, daher lässt sich Text nicht mehr auswählen.</string>
     <string name="action_open_keyboard">Tastatur öffnen</string>
     <string name="action_open_settings">Einstellungen öffnen</string>
     <string name="keyboard_shortcut_open_top_result">Top-Ergebnis öffnen oder suchen</string>

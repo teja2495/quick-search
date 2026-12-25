@@ -116,7 +116,7 @@
     <string name="action_open">খুলুন</string>
     <string name="action_open_in_split_screen">স্প্লিট স্ক্রিন</string>
     <string name="action_open_folder">ফোল্ডার খুলুন</string>
-    <string name="action_convert">রূপান্তর করুন…</string>
+    <string name="action_convert">রূপান্তর করুন</string>
     <string name="file_conversion_title">যে ফরম্যাটে রূপান্তর করবেন</string>
     <string name="file_conversion_converting">%1$s-এ রূপান্তর হচ্ছে…</string>
     <string name="file_conversion_waiting">শুরু হওয়ার অপেক্ষায়</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">এই ফোনে এই ফাইলটি রূপান্তর করা যাবে না।</string>
     <string name="file_conversion_image_per_page">প্রতি পৃষ্ঠায় একটি ছবি</string>
     <string name="file_conversion_channel">ফাইল রূপান্তর</string>
+    <string name="action_reduce_size">সাইজ কমান</string>
+    <string name="file_size_reduction_large">বড়</string>
+    <string name="file_size_reduction_current">বর্তমান সাইজ: %1$s</string>
+    <string name="file_size_reduction_running">সাইজ কমানো হচ্ছে…</string>
+    <string name="file_size_reduction_background">ব্যাকগ্রাউন্ডে চালিয়ে যান</string>
+    <string name="file_size_reduction_failed">এই ফাইলের সাইজ কমানো যায়নি</string>
+    <string name="file_size_reduction_unsupported">এই ফাইলটি আর তেমন ছোট করা যাবে না।</string>
+    <string name="file_size_reduction_pdf_note">পৃষ্ঠাগুলি ছবি হয়ে যায়, তাই টেক্সট সিলেক্ট করা যাবে না।</string>
     <string name="action_open_keyboard">কীবোর্ড খুলুন</string>
     <string name="action_open_settings">সেটিংস খুলুন</string>
     <string name="keyboard_shortcut_open_top_result">শীর্ষ ফলাফল খুলুন বা অনুসন্ধান করুন</string>

@@ -61,6 +61,7 @@ import com.tk.quicksearch.search.core.LocalItemCustomizationRemover
 import com.tk.quicksearch.search.contacts.components.ContactUiConstants
 import com.tk.quicksearch.search.fileConversion.FileConversionPopup
 import com.tk.quicksearch.search.fileConversion.FileConversionPolicy
+import com.tk.quicksearch.search.fileConversion.FileSizeReducer
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.models.FileType
 import com.tk.quicksearch.search.models.FileTypeUtils
@@ -632,6 +633,8 @@ internal fun FileResultRow(
     var showOptions by remember { mutableStateOf(false) }
     var showFileInfoDialog by remember { mutableStateOf(false) }
     var showConversionPopup by remember { mutableStateOf(false) }
+    var showReduceSizePopup by remember { mutableStateOf(false) }
+    val canReduceSize = remember(deviceFile) { FileSizeReducer.canReduce(deviceFile) }
     val canConvert = remember(deviceFile) { FileConversionPolicy.canConvert(deviceFile) }
     val view = LocalView.current
     val sdCardLabel = stringResource(R.string.file_path_sd_card)
@@ -749,6 +752,7 @@ internal fun FileResultRow(
                     onRemoveTrigger = customizationRemover?.let { remover -> { remover.removeFileTrigger(deviceFile) } },
                     onOpenFolderClick = { onOpenFolder(deviceFile) },
                     onConvertClick = if (canConvert) ({ showConversionPopup = true }) else null,
+                    onReduceSizeClick = if (canReduceSize) ({ showReduceSizePopup = true }) else null,
                     onFileInfoClick = { showFileInfoDialog = true },
                     onShareClick = { FileIntents.shareFile(context, deviceFile) },
                     onAddToHome = { com.tk.quicksearch.search.common.AddToHomeHandler(context).addFileToHome(deviceFile) },
@@ -756,6 +760,9 @@ internal fun FileResultRow(
             )
         }
         if (showConversionPopup) FileConversionPopup(deviceFile, onDismiss = { showConversionPopup = false })
+        if (showReduceSizePopup) {
+            FileConversionPopup(deviceFile, onDismiss = { showReduceSizePopup = false }, reduceSize = true)
+        }
         if (showFileInfoDialog) {
             FileInfoDialog(
                     deviceFile = deviceFile,

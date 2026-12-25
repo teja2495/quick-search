@@ -3,13 +3,17 @@ package com.tk.quicksearch.search.fileConversion
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -48,17 +52,29 @@ import com.tk.quicksearch.shared.ui.components.ItemMenuTileGrid
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import java.text.NumberFormat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** About as tall as a row of sizes and its notes, so the popup keeps its shape while loading or with only a message. */
+private val MinMessageHeight = 144.dp
+
+private data class ConversionRequest(
+    val format: ConversionFormat,
+    val reduction: SizeReduction? = null,
+)
 
 /**
- * Lists the formats [file] can be converted to, then the progress of the one picked. Closing the
+ * Lists the formats [file] can be converted to, or with [reduceSize] the sizes it can be reduced to, then the progress of the one picked. Closing the
  * popup leaves a conversion running; opening it again for the same file returns to it.
  */
 @Composable
 internal fun FileConversionPopup(
     file: DeviceFile,
     onDismiss: () -> Unit,
+    reduceSize: Boolean = false,
 ) {
     val context = LocalContext.current
     val jobs by FileConversionManager.jobs.collectAsState()
@@ -67,11 +83,11 @@ internal fun FileConversionPopup(
     }
     // Kept so the format list doesn't flash up between a stop and the popup closing.
     var lastJob by remember { mutableStateOf<FileConversionJob?>(null) }
-    var pendingFormat by remember { mutableStateOf<ConversionFormat?>(null) }
+    var pendingRequest by remember { mutableStateOf<ConversionRequest?>(null) }
     val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
-    fun convert(format: ConversionFormat) {
-        val id = FileConversionManager.start(context, file, format)
+    fun convert(request: ConversionRequest) {
+        val id = FileConversionManager.start(context, file, request.format, request.reduction)
         lastJob = FileConversionManager.jobs.value.firstOrNull { it.id == id }
         jobId = id
         // Asked for after starting, so the conversion doesn't wait on the answer.
@@ -82,9 +98,23 @@ internal fun FileConversionPopup(
 
     val storageLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            pendingFormat?.takeIf { granted }?.let(::convert)
-            pendingFormat = null
+            pendingRequest?.takeIf { granted }?.let(::convert)
+            pendingRequest = null
         }
+
+    fun request(request: ConversionRequest) {
+        // Android 9 and older need permission to write to Downloads.
+        val needsStorage =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+                PackageManager.PERMISSION_GRANTED
+        if (needsStorage) {
+            pendingRequest = request
+            storageLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        } else if (jobId == null) {
+            convert(request)
+        }
+    }
 
     // Not while the app is in the background, where the result needs its notification.
     LifecycleStartEffect(jobId) {
@@ -113,13 +143,13 @@ internal fun FileConversionPopup(
         onDismiss = close,
         leadingContent = {
             Icon(
-                imageVector = job?.format?.icon ?: MaterialSymbols.SwapHoriz,
+                imageVector = job?.format?.icon ?: if (reduceSize) MaterialSymbols.Compress else MaterialSymbols.SwapHoriz,
                 contentDescription = null,
                 modifier = Modifier.size(32.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         },
-        title = { ConversionTitle(file = file, job = job) },
+        title = { ConversionTitle(file = file, job = job, reduceSize = reduceSize) },
         contentCardColor = AppColors.DialogBackground,
         contentSpacing = DesignTokens.SpacingLarge,
         bottomPadding = DesignTokens.SpacingLarge,
@@ -128,26 +158,49 @@ internal fun FileConversionPopup(
         contentHorizontalPadding = 0.dp,
         animateSizeChanges = true,
     ) {
-        if (job == null) {
-            FormatPicker(
-                file = file,
-                onPick = { format ->
-                    // Android 9 and older need permission to write to Downloads.
-                    val needsStorage =
-                        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-                            ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
-                            PackageManager.PERMISSION_GRANTED
-                    if (needsStorage) {
-                        pendingFormat = format
-                        storageLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                    } else if (jobId == null) {
-                        convert(format)
-                    }
-                },
-            )
-        } else {
-            ConversionStatus(job = job, onClose = close)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
+        ) {
+            when {
+                job != null -> ConversionStatus(job = job, onClose = close)
+                reduceSize -> SizePicker(file = file, onPick = { request(ConversionRequest(it.format, it)) })
+                else -> FormatPicker(file = file, onPick = { request(ConversionRequest(it)) })
+            }
         }
+    }
+}
+
+@Composable
+private fun PopupLoading() {
+    Box(
+        modifier = Modifier.fillMaxWidth().heightIn(min = MinMessageHeight),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppLoadingIndicator()
+    }
+}
+
+/** Shown in place of the choices or progress when there are none. */
+@Composable
+private fun PopupMessage(text: String?) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = MinMessageHeight)
+                .padding(horizontal = DesignTokens.SpacingLarge),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium, Alignment.CenterVertically),
+    ) {
+        Icon(
+            imageVector = MaterialSymbols.Info,
+            contentDescription = null,
+            modifier = Modifier.size(40.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (text != null) Text(text = text, textAlign = TextAlign.Center)
     }
 }
 
@@ -156,16 +209,18 @@ internal fun FileConversionPopup(
 private fun ConversionTitle(
     file: DeviceFile,
     job: FileConversionJob?,
+    reduceSize: Boolean,
 ) {
     val state = job?.state
     Column {
         Text(
             when {
-                job == null -> stringResource(R.string.file_conversion_title)
+                job == null ->
+                    stringResource(if (reduceSize) R.string.action_reduce_size else R.string.file_conversion_title)
                 state == FileConversionState.Queued -> stringResource(R.string.file_conversion_waiting)
                 state is FileConversionState.Done -> stringResource(R.string.settings_features_saved_to_downloads)
-                state == FileConversionState.Failed -> stringResource(R.string.file_conversion_failed)
-                else -> stringResource(R.string.file_conversion_converting, job.format.label)
+                state == FileConversionState.Failed -> stringResource(job.failedTextRes)
+                else -> stringResource(job.runningTextRes, job.format.label)
             },
         )
         Text(
@@ -193,9 +248,8 @@ private fun FormatPicker(
     val isPdf = remember(file) { FileConversionPolicy.sourceKind(file) == ConversionSourceKind.PDF }
     val formats = supported
     when {
-        formats == null -> AppLoadingIndicator()
-        formats.isEmpty() ->
-            Text(text = stringResource(R.string.file_conversion_unsupported), modifier = Modifier.fillMaxWidth())
+        formats == null -> PopupLoading()
+        formats.isEmpty() -> PopupMessage(stringResource(R.string.file_conversion_unsupported))
         else ->
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -221,10 +275,88 @@ private fun FormatPicker(
     }
 }
 
+@Composable
+private fun SizePicker(
+    file: DeviceFile,
+    onPick: (SizeReduction) -> Unit,
+) {
+    val context = LocalContext.current
+    // Null while working out the sizes, which for images means making them.
+    val options by produceState<List<SizeReduction>?>(null, file) { value = FileSizeReducer.options(context, file) }
+    val originalBytes by
+        produceState(0L, file) { value = withContext(Dispatchers.IO) { FileSizeReducer.sizeOf(context, file) } }
+    val sizes = options
+    when {
+        sizes == null -> PopupLoading()
+        sizes.isEmpty() -> PopupMessage(stringResource(R.string.file_size_reduction_unsupported))
+        else ->
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+            ) {
+                SizeTiles(sizes, onPick)
+                if (sizes.any { it is SizeReduction.Pdf }) {
+                    Text(
+                        text = stringResource(R.string.file_size_reduction_pdf_note),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+    }
+    if (originalBytes > 0) CurrentSizePill(Formatter.formatShortFileSize(context, originalBytes))
+}
+
+@Composable
+private fun SizeTiles(
+    sizes: List<SizeReduction>,
+    onPick: (SizeReduction) -> Unit,
+) {
+    val context = LocalContext.current
+    ItemMenuTileGrid(
+        sizes.map { option ->
+            val size = Formatter.formatShortFileSize(context, option.bytes)
+            ItemMenuTile(
+                label = option.label,
+                detail = if (option.isExact) size else "~$size",
+                icon = { Icon(imageVector = option.format.icon, contentDescription = null) },
+                onClick = { onPick(option) },
+            )
+        },
+    )
+}
+
+/** Tonal like the app's badges, so it doesn't read as a button. */
+@Composable
+private fun CurrentSizePill(size: String) {
+    Text(
+        text = stringResource(R.string.file_size_reduction_current, size),
+        style = MaterialTheme.typography.labelLarge,
+        color = AppColors.Accent,
+        textAlign = TextAlign.Center,
+        modifier =
+            Modifier
+                .background(AppColors.AccentTintTonal, AppShapes.full)
+                .padding(horizontal = DesignTokens.SpacingLarge, vertical = DesignTokens.SpacingSmall),
+    )
+}
+
+private val SizeReduction.label: String
+    @Composable get() =
+        when (this) {
+            is SizeReduction.Image -> stringResource(size.labelRes)
+            is SizeReduction.Document -> stringResource(size.labelRes)
+            is SizeReduction.Pdf -> stringResource(size.labelRes)
+            // Written the same in every language.
+            is SizeReduction.Video -> "${shortSide}p"
+            is SizeReduction.Audio -> "${bitrate / 1_000} kbps"
+        }
+
 private val ConversionFormat.icon: ImageVector
     get() =
         when (this) {
-            ConversionFormat.PDF -> MaterialSymbols.Description
+            ConversionFormat.PDF, ConversionFormat.DOCX, ConversionFormat.PPTX, ConversionFormat.XLSX -> MaterialSymbols.Description
             ConversionFormat.JPG, ConversionFormat.PNG, ConversionFormat.WEBP -> MaterialSymbols.Image
             ConversionFormat.MP4 -> MaterialSymbols.VideoLibrary
             ConversionFormat.M4A, ConversionFormat.WAV -> MaterialSymbols.AudioFile
@@ -286,15 +418,22 @@ private fun ConversionStatus(
                     ),
                 ),
             )
-        // The header has a close button.
-        FileConversionState.Failed -> Unit
+        // The header says what failed, and has a close button.
+        FileConversionState.Failed -> PopupMessage(text = null)
         else ->
             // Stacked, as "Convert in background" is too long to share a row in many languages.
             Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
                 ItemMenuButtonRow(
                     listOf(
                         ItemMenuRow(
-                            label = stringResource(R.string.file_conversion_background),
+                            label =
+                                stringResource(
+                                    if (job.reduction == null) {
+                                        R.string.file_conversion_background
+                                    } else {
+                                        R.string.file_size_reduction_background
+                                    },
+                                ),
                             icon = { Icon(imageVector = MaterialSymbols.ExpandMore, contentDescription = null) },
                             onClick = onClose,
                         ),

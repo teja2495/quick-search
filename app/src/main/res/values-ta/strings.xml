@@ -116,7 +116,7 @@
     <string name="action_open">திற</string>
     <string name="action_open_in_split_screen">பிளவு திரை</string>
     <string name="action_open_folder">கோப்புறையைத் திறக்கவும்</string>
-    <string name="action_convert">மாற்று…</string>
+    <string name="action_convert">மாற்று</string>
     <string name="file_conversion_title">இதற்கு மாற்று</string>
     <string name="file_conversion_converting">%1$s ஆக மாற்றப்படுகிறது…</string>
     <string name="file_conversion_waiting">தொடங்கக் காத்திருக்கிறது</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">இந்த மொபைலால் இந்தக் கோப்பை மாற்ற முடியாது.</string>
     <string name="file_conversion_image_per_page">ஒரு பக்கத்திற்கு ஒரு படம்</string>
     <string name="file_conversion_channel">கோப்பு மாற்றங்கள்</string>
+    <string name="action_reduce_size">அளவைக் குறை</string>
+    <string name="file_size_reduction_large">பெரியது</string>
+    <string name="file_size_reduction_current">தற்போதைய அளவு: %1$s</string>
+    <string name="file_size_reduction_running">அளவு குறைக்கப்படுகிறது…</string>
+    <string name="file_size_reduction_background">பின்னணியில் தொடர்</string>
+    <string name="file_size_reduction_failed">இந்தக் கோப்பின் அளவைக் குறைக்க முடியவில்லை</string>
+    <string name="file_size_reduction_unsupported">இந்தக் கோப்பை மேலும் அதிகம் குறைக்க முடியாது.</string>
+    <string name="file_size_reduction_pdf_note">பக்கங்கள் படங்களாக மாறும், எனவே உரையைத் தேர்ந்தெடுக்க முடியாது.</string>
     <string name="action_open_keyboard">விசைப்பலகையைத் திறக்கவும்</string>
     <string name="action_open_settings">அமைப்புகளைத் திறக்கவும்</string>
     <string name="keyboard_shortcut_open_top_result">மேல் முடிவைத் திறக்கவும் அல்லது தேடவும்</string>

@@ -116,7 +116,7 @@
     <string name="action_open">Mở</string>
     <string name="action_open_in_split_screen">Chia màn hình</string>
     <string name="action_open_folder">Mở thư mục</string>
-    <string name="action_convert">Chuyển đổi…</string>
+    <string name="action_convert">Chuyển đổi</string>
     <string name="file_conversion_title">Chuyển đổi sang</string>
     <string name="file_conversion_converting">Đang chuyển đổi sang %1$s…</string>
     <string name="file_conversion_waiting">Đang chờ bắt đầu</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Điện thoại này không thể chuyển đổi tệp này.</string>
     <string name="file_conversion_image_per_page">Một hình ảnh mỗi trang</string>
     <string name="file_conversion_channel">Chuyển đổi tệp</string>
+    <string name="action_reduce_size">Giảm kích thước</string>
+    <string name="file_size_reduction_large">Lớn</string>
+    <string name="file_size_reduction_current">Kích thước hiện tại: %1$s</string>
+    <string name="file_size_reduction_running">Đang giảm kích thước…</string>
+    <string name="file_size_reduction_background">Tiếp tục trong nền</string>
+    <string name="file_size_reduction_failed">Không thể giảm kích thước tệp này</string>
+    <string name="file_size_reduction_unsupported">Không thể giảm tệp này nhỏ hơn nhiều.</string>
+    <string name="file_size_reduction_pdf_note">Các trang sẽ thành hình ảnh nên không thể chọn văn bản.</string>
     <string name="action_open_keyboard">Mở bàn phím</string>
     <string name="action_open_settings">Mở cài đặt</string>
     <string name="keyboard_shortcut_open_top_result">Mở kết quả đầu tiên hoặc tìm kiếm</string>

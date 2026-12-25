@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.fileConversion
 
 import android.content.Context
+import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.utils.FileUtils
@@ -40,8 +41,19 @@ data class FileConversionJob(
     val source: DeviceFile,
     val format: ConversionFormat,
     val state: FileConversionState,
+    /** Set when the file is only being made smaller. */
+    val reduction: SizeReduction? = null,
 ) {
     val isActive: Boolean get() = state is FileConversionState.Queued || state is FileConversionState.Running
+
+    /** Takes the format's name. */
+    @get:StringRes
+    val runningTextRes: Int
+        get() = if (reduction == null) R.string.file_conversion_converting else R.string.file_size_reduction_running
+
+    @get:StringRes
+    val failedTextRes: Int
+        get() = if (reduction == null) R.string.file_conversion_failed else R.string.file_size_reduction_failed
 }
 
 /**
@@ -67,13 +79,14 @@ internal object FileConversionManager {
         context: Context,
         source: DeviceFile,
         format: ConversionFormat,
+        reduction: SizeReduction? = null,
     ): Long {
         val appContext = context.applicationContext
         val id = nextId.getAndIncrement()
-        jobsState.update { it + FileConversionJob(id, source, format, FileConversionState.Queued) }
+        jobsState.update { it + FileConversionJob(id, source, format, FileConversionState.Queued, reduction) }
         val coroutine =
             scope.launch(start = CoroutineStart.LAZY) {
-                queue.withLock { run(appContext, id, source, format) }
+                queue.withLock { run(appContext, id, source, format, reduction) }
             }
         coroutines[id] = coroutine
         coroutine.invokeOnCompletion { coroutines.remove(id) }
@@ -98,6 +111,7 @@ internal object FileConversionManager {
         id: Long,
         source: DeviceFile,
         format: ConversionFormat,
+        reduction: SizeReduction?,
     ) {
         setState(id, FileConversionState.Running(0))
         val directory = File(context.cacheDir, "file_conversion")
@@ -109,13 +123,21 @@ internal object FileConversionManager {
                     directory.deleteRecursively()
                     directory.mkdirs()
                     try {
+                        val onProgress = { progress: Float ->
+                            val percent = (progress * CONVERTING_PERCENT).toInt().coerceIn(0, CONVERTING_PERCENT)
+                            setState(id, FileConversionState.Running(percent))
+                        }
                         val files =
-                            convert(context, source, format, directory) { progress ->
-                                val percent = (progress * CONVERTING_PERCENT).toInt().coerceIn(0, CONVERTING_PERCENT)
-                                setState(id, FileConversionState.Running(percent))
+                            if (reduction == null) {
+                                convert(context, source, format, directory, onProgress)
+                            } else {
+                                val file = File(directory, "output.${format.extension}")
+                                FileSizeReducer.reduce(context, source, reduction, file, onProgress)
+                                listOf(file)
                             }
                         val baseName = FileUtils.getFileNameWithoutExtension(source.displayName).ifBlank { format.label }
-                        output = ConversionDownloads.save(context, files, baseName, format)
+                        val suffix = if (reduction == null) "" else REDUCED_SUFFIX
+                        output = ConversionDownloads.save(context, files, baseName + suffix, format)
                     } finally {
                         directory.deleteRecursively()
                     }
@@ -150,7 +172,9 @@ internal object FileConversionManager {
             if (state is FileConversionState.Done) {
                 AppMessages.show(
                     context,
-                    localizedContext.getString(R.string.file_conversion_saved),
+                    localizedContext.getString(
+                        if (job.reduction == null) R.string.file_conversion_saved else R.string.settings_features_saved_to_downloads,
+                    ),
                     long = true,
                     action =
                         AppMessages.Action(localizedContext.getString(R.string.action_open)) {
@@ -160,7 +184,7 @@ internal object FileConversionManager {
                         },
                 )
             } else {
-                AppMessages.show(context, localizedContext.getString(R.string.file_conversion_failed))
+                AppMessages.show(context, localizedContext.getString(job.failedTextRes))
             }
         }
         return true
@@ -204,6 +228,9 @@ internal object FileConversionManager {
         id: Long,
         state: FileConversionState,
     ) = jobsState.update { jobs -> jobs.map { if (it.id == id && it.isActive) it.copy(state = state) else it } }
+
+    /** Tells the smaller copy from the original, which can have the same name and type. */
+    private const val REDUCED_SUFFIX = "_reduced"
 
     /** The rest is for copying the result to Downloads. */
     private const val CONVERTING_PERCENT = 95

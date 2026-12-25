@@ -116,7 +116,7 @@
     <string name="action_open">Abrir</string>
     <string name="action_open_in_split_screen">Pantalla dividida</string>
     <string name="action_open_folder">Abrir carpeta</string>
-    <string name="action_convert">Convertir…</string>
+    <string name="action_convert">Convertir</string>
     <string name="file_conversion_title">Convertir a</string>
     <string name="file_conversion_converting">Convirtiendo a %1$s…</string>
     <string name="file_conversion_waiting">Esperando para empezar</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Este teléfono no puede convertir este archivo.</string>
     <string name="file_conversion_image_per_page">Una imagen por página</string>
     <string name="file_conversion_channel">Conversiones de archivos</string>
+    <string name="action_reduce_size">Reducir tamaño</string>
+    <string name="file_size_reduction_large">Grande</string>
+    <string name="file_size_reduction_current">Tamaño actual: %1$s</string>
+    <string name="file_size_reduction_running">Reduciendo tamaño…</string>
+    <string name="file_size_reduction_background">Continuar en segundo plano</string>
+    <string name="file_size_reduction_failed">No se pudo reducir el tamaño de este archivo</string>
+    <string name="file_size_reduction_unsupported">Este archivo no se puede reducir mucho más.</string>
+    <string name="file_size_reduction_pdf_note">Las páginas se convierten en imágenes, así que no se podrá seleccionar el texto.</string>
     <string name="action_open_keyboard">Abrir teclado</string>
     <string name="action_open_settings">Abrir ajustes</string>
     <string name="keyboard_shortcut_open_top_result">Abrir el primer resultado o buscar</string>

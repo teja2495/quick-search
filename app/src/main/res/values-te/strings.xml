@@ -116,7 +116,7 @@
     <string name="action_open">తెరువు</string>
     <string name="action_open_in_split_screen">స్ప్లిట్ స్క్రీన్</string>
     <string name="action_open_folder">ఫోల్డర్ తెరువు</string>
-    <string name="action_convert">మార్చు…</string>
+    <string name="action_convert">మార్చు</string>
     <string name="file_conversion_title">దీనికి మార్చు</string>
     <string name="file_conversion_converting">%1$s కి మారుస్తోంది…</string>
     <string name="file_conversion_waiting">ప్రారంభం కోసం వేచి ఉంది</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">ఈ ఫోన్ ఈ ఫైల్‌ను మార్చలేదు.</string>
     <string name="file_conversion_image_per_page">ఒక్కో పేజీకి ఒక చిత్రం</string>
     <string name="file_conversion_channel">ఫైల్ మార్పిడులు</string>
+    <string name="action_reduce_size">సైజ్ తగ్గించు</string>
+    <string name="file_size_reduction_large">పెద్దది</string>
+    <string name="file_size_reduction_current">ప్రస్తుత సైజ్: %1$s</string>
+    <string name="file_size_reduction_running">సైజ్ తగ్గిస్తోంది…</string>
+    <string name="file_size_reduction_background">నేపథ్యంలో కొనసాగించు</string>
+    <string name="file_size_reduction_failed">ఈ ఫైల్ సైజ్‌ను తగ్గించడం సాధ్యం కాలేదు</string>
+    <string name="file_size_reduction_unsupported">ఈ ఫైల్‌ను ఇంకా ఎక్కువగా తగ్గించడం సాధ్యం కాదు.</string>
+    <string name="file_size_reduction_pdf_note">పేజీలు చిత్రాలుగా మారతాయి, కాబట్టి టెక్స్ట్‌ను ఎంచుకోలేరు.</string>
     <string name="action_open_keyboard">కీబోర్డ్ తెరువు</string>
     <string name="action_open_settings">సెట్టింగ్‌లను తెరువు</string>
     <string name="keyboard_shortcut_open_top_result">అగ్ర ఫలితాన్ని తెరవండి లేదా వెతకండి</string>

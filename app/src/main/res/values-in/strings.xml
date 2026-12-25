@@ -116,7 +116,7 @@
     <string name="action_open">Buka</string>
     <string name="action_open_in_split_screen">Layar Terpisah</string>
     <string name="action_open_folder">Buka Folder</string>
-    <string name="action_convert">Konversi…</string>
+    <string name="action_convert">Konversi</string>
     <string name="file_conversion_title">Konversi ke</string>
     <string name="file_conversion_converting">Mengonversi ke %1$s…</string>
     <string name="file_conversion_waiting">Menunggu dimulai</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Ponsel ini tidak dapat mengonversi file ini.</string>
     <string name="file_conversion_image_per_page">Satu gambar per halaman</string>
     <string name="file_conversion_channel">Konversi file</string>
+    <string name="action_reduce_size">Perkecil ukuran</string>
+    <string name="file_size_reduction_large">Besar</string>
+    <string name="file_size_reduction_current">Ukuran saat ini: %1$s</string>
+    <string name="file_size_reduction_running">Memperkecil ukuran…</string>
+    <string name="file_size_reduction_background">Lanjutkan di latar belakang</string>
+    <string name="file_size_reduction_failed">Tidak dapat memperkecil ukuran file ini</string>
+    <string name="file_size_reduction_unsupported">File ini tidak dapat diperkecil lebih banyak lagi.</string>
+    <string name="file_size_reduction_pdf_note">Halaman menjadi gambar, jadi teks tidak dapat dipilih.</string>
     <string name="action_open_keyboard">Buka Keyboard</string>
     <string name="action_open_settings">Buka pengaturan</string>
     <string name="keyboard_shortcut_open_top_result">Buka hasil teratas atau cari</string>

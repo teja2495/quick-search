@@ -77,6 +77,8 @@ data class ItemMenuTile(
     val label: String,
     val icon: @Composable () -> Unit,
     val onClick: () -> Unit,
+    /** A quieter second line, such as the size a file would have. */
+    val detail: String? = null,
     val onLongClick: (() -> Unit)? = null,
     /** Shown in a small dropdown on long press when [onLongClick] isn't set. */
     val longPressOption: ItemMenuLongPressOption? = null,
@@ -86,8 +88,8 @@ data class ItemMenuTile(
 
 /**
  * A full-width row with a leading icon, label, optional trailing value and a chevron. Also used for
- * the side-by-side button rows, where only the icon, label, long click, [destructive] style and
- * [anchoredContent] apply.
+ * the side-by-side button rows, where only the icon, label, long click, [longPressOption], [destructive] style
+ * and [anchoredContent] apply.
  */
 data class ItemMenuRow(
     val label: String,
@@ -100,7 +102,7 @@ data class ItemMenuRow(
     val longHoldLabel: String? = null,
     val trailingText: String? = null,
     val destructive: Boolean = false,
-    /** List rows only: shown in a small dropdown on long press when [onLongClick] isn't set. */
+    /** Shown in a small dropdown on long press when [onLongClick] isn't set. */
     val longPressOption: ItemMenuLongPressOption? = null,
     /** Content anchored to a side-by-side button, such as a small dropdown shown on long press. */
     val anchoredContent: (@Composable () -> Unit)? = null,
@@ -418,6 +420,15 @@ internal fun ItemMenuTileButton(
                 textAlign = TextAlign.Center,
                 replayKey = marqueeReplayKey,
             )
+            tile.detail?.let { detail ->
+                ItemMenuMarqueeText(
+                    text = detail,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    replayKey = marqueeReplayKey,
+                )
+            }
         }
         // Matches the tile's bounds so anchored popups position against it.
         Box(modifier = Modifier.matchParentSize()) {
@@ -543,7 +554,9 @@ private fun ItemMenuButton(
         )
         return
     }
+    var showLongPressOption by remember { mutableStateOf(false) }
     var marqueeReplayKey by remember { mutableIntStateOf(0) }
+    val onLongClick = resolveLongClick(button.onLongClick, button.longPressOption) { showLongPressOption = true }
     val longHoldInteractionSource = remember { MutableInteractionSource() }
     val longHoldIndication = LocalIndication.current
     val coroutineScope = rememberCoroutineScope()
@@ -591,7 +604,7 @@ private fun ItemMenuButton(
             Modifier.combinedClickable(
                 role = Role.Button,
                 onClick = button.onClick,
-                onLongClick = button.onLongClick?.let { onLongClick ->
+                onLongClick = onLongClick?.let { onLongClick ->
                     {
                         hapticConfirm(view)()
                         marqueeReplayKey++
@@ -631,6 +644,11 @@ private fun ItemMenuButton(
         button.anchoredContent?.let { content ->
             // Matches the button's bounds so anchored popups position and size against it.
             Box(modifier = Modifier.matchParentSize()) { content() }
+        }
+        button.longPressOption?.let { option ->
+            Box(modifier = Modifier.matchParentSize()) {
+                ItemMenuLongPressDropdown(option, showLongPressOption) { showLongPressOption = false }
+            }
         }
     }
 }

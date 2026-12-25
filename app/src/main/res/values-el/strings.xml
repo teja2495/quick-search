@@ -116,7 +116,7 @@
     <string name="action_open">Άνοιγμα</string>
     <string name="action_open_in_split_screen">Διαιρεμένη οθόνη</string>
     <string name="action_open_folder">Άνοιγμα φακέλου</string>
-    <string name="action_convert">Μετατροπή…</string>
+    <string name="action_convert">Μετατροπή</string>
     <string name="file_conversion_title">Μετατροπή σε</string>
     <string name="file_conversion_converting">Μετατροπή σε %1$s…</string>
     <string name="file_conversion_waiting">Αναμονή για έναρξη</string>
@@ -127,6 +127,14 @@
     <string name="file_conversion_unsupported">Αυτό το τηλέφωνο δεν μπορεί να μετατρέψει το αρχείο.</string>
     <string name="file_conversion_image_per_page">Μία εικόνα ανά σελίδα</string>
     <string name="file_conversion_channel">Μετατροπές αρχείων</string>
+    <string name="action_reduce_size">Μείωση μεγέθους</string>
+    <string name="file_size_reduction_large">Μεγάλο</string>
+    <string name="file_size_reduction_current">Τρέχον μέγεθος: %1$s</string>
+    <string name="file_size_reduction_running">Μείωση μεγέθους…</string>
+    <string name="file_size_reduction_background">Συνέχεια στο παρασκήνιο</string>
+    <string name="file_size_reduction_failed">Δεν ήταν δυνατή η μείωση του μεγέθους του αρχείου</string>
+    <string name="file_size_reduction_unsupported">Αυτό το αρχείο δεν μπορεί να γίνει πολύ μικρότερο.</string>
+    <string name="file_size_reduction_pdf_note">Οι σελίδες γίνονται εικόνες, οπότε δεν είναι δυνατή η επιλογή κειμένου.</string>
     <string name="action_open_keyboard">Άνοιγμα πληκτρολογίου</string>
     <string name="action_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="keyboard_shortcut_open_top_result">Άνοιγμα κορυφαίου αποτελέσματος ή αναζήτηση</string>
