@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -176,21 +176,17 @@ internal fun AppGrid(
                     modifier.fillMaxWidth().onGloballyPositioned { gridCoordinatesHolder[0] = it },
     ) {
         val horizontalSpacing = DesignTokens.SpacingMedium
-        val widthRoundingSlack =
-                if (columns > 1) AppGridWidthRoundingSlack else 0.dp
-        val rowItemWidth =
-                if (columns <= 1) {
-                    maxWidth
-                } else {
-                    (
-                        ((maxWidth - (horizontalSpacing * (columns - 1))) / columns) -
-                            widthRoundingSlack
-                    ).coerceAtLeast(0.dp)
-                }
-        val spacingPx = with(LocalDensity.current) { horizontalSpacing.toPx() }
+        val tileSizing =
+                appGridTileSizing(
+                        gridWidthPx = constraints.maxWidth,
+                        columns = columns,
+                        spacingPx = with(density) { horizontalSpacing.toPx() },
+                )
+        val rowItemWidth = with(density) { tileSizing.tileWidthPx.toDp() }
+        val spacingPx = tileSizing.spacingPx.toFloat()
         val rowSpacingPx = with(LocalDensity.current) { AppGridRowSpacing.toPx() }
         val reorderRestSlopPx = with(LocalDensity.current) { MergeableReorderRestSlop.toPx() }
-        val rowItemWidthPx = with(LocalDensity.current) { rowItemWidth.toPx() }
+        val rowItemWidthPx = tileSizing.tileWidthPx.toFloat()
         val gridWidthPx = with(LocalDensity.current) { maxWidth.toPx() }
         val scrollContainerHeight =
                 scrollableRowCount?.takeIf { it > 0 }?.let { visibleRows ->
@@ -590,13 +586,11 @@ internal fun AppGrid(
                 }
             }
         } else {
-            // The rounding slack trimmed from each tile would otherwise collect on the right, so
-            // half of it goes on the left to center full rows; short rows stay start-aligned.
-            val rowLeftover =
-                    maxWidth - rowItemWidth * columns - horizontalSpacing * (columns - 1)
+            // Centers full rows; short rows stay start-aligned. An offset, unlike padding, leaves
+            // FlowRow the full width, so the last tile can't wrap.
             FlowRow(
-                    modifier = gridModifier.padding(start = (rowLeftover / 2).coerceAtLeast(0.dp)),
-                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
+                    modifier = gridModifier.offset { IntOffset(tileSizing.centeringOffsetPx, 0) },
+                    horizontalArrangement = Arrangement.spacedBy(horizontalSpacing),
                     verticalArrangement = Arrangement.spacedBy(AppGridRowSpacing),
                     maxItemsInEachRow = columns,
             ) {
