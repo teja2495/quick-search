@@ -582,8 +582,11 @@ class SearchViewModel(
     }
 
     fun onQueryChange(newQuery: String) {
+        val isNewQuery = newQuery != uiState.value.query
         inMemoryRetainedQuery = newQuery
         queryCoordinator.onQueryChange(newQuery)
+        // Re-applying the same query must not open it again.
+        if (isNewQuery) NotedEndAlias.openIfTriggered(appContext, newQuery, ::onNavigationTriggered)
         // Clears only if nothing was typed while Noted saved it.
         NotedEndAlias.sendIfTriggered(appContext, newQuery) { if (uiState.value.query == newQuery) clearQuery() }
     }

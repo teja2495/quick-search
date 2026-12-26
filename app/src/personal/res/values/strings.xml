@@ -50,6 +50,9 @@
     <string name="noted_task_alias_info" translatable="false">Type this alias at the end of your query to add the query as a task to Noted\'s To Do list.</string>
     <string name="noted_task_added" translatable="false">Added to To Do</string>
     <string name="noted_task_failed" translatable="false">Couldn\'t add to To Do</string>
+    <string name="shopping_list_alias_target" translatable="false">Shopping List</string>
+    <string name="shopping_list_alias_info" translatable="false">Type this alias on its own to open your Shopping List in TickTick.</string>
+    <string name="shopping_list_open_failed" translatable="false">TickTick isn\'t installed</string>
     <string name="section_noted" translatable="false">Noted</string>
     <string name="noted_reminder_set" translatable="false">Noted reminder created for %1$s</string>
 </resources>

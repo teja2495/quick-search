@@ -7,6 +7,9 @@
          first and is signed with the same key. Everyone else never gets it and never sees Noted results. -->
     <uses-permission android:name="com.tk.noted.permission.READ_CONTENT" />
 
+    <!-- TickTick's list names and ids, to open its Shopping List (search/noted/TickTickShoppingList.kt). -->
+    <uses-permission android:name="com.ticktick.task.permission.READ_TASKS" />
+
     <application>
         <!-- Noted's broadcasts when its dated tasks or hidden calendar events change; Noted sends them
              only to holders of its read permission. They carry no data and only trigger a redraw. -->

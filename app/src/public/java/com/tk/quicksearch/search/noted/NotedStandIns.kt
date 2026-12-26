@@ -65,6 +65,8 @@ internal abstract class NotedEndAlias {
         fun activeAliasesById(context: Context): Map<String, String> = emptyMap()
 
         fun sendIfTriggered(context: Context, query: String, onAdded: () -> Unit) = Unit
+
+        fun openIfTriggered(context: Context, query: String, onOpened: () -> Unit) = Unit
     }
 }
 

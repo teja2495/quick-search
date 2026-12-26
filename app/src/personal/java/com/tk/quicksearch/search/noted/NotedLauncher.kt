@@ -6,13 +6,19 @@ import android.content.Intent
 import android.net.Uri
 import com.tk.quicksearch.search.models.NotedItem
 
-/** Opens a Noted item in the Noted app via `noted://<kind>/<id>`. */
+/**
+ * Opens a Noted item in the Noted app via `noted://<kind>/<id>`. The Shopping List opens in
+ * TickTick instead, or in Noted when TickTick isn't installed.
+ */
 internal object NotedLauncher {
-    /** Returns false when Noted could not be opened. */
+    /** Returns false when the item could not be opened. */
     fun open(
         context: Context,
         item: NotedItem,
-    ): Boolean = open(context, item.kind, item.id)
+    ): Boolean {
+        val isShoppingList = item.kind == NotedItem.Kind.LIST && TickTickShoppingList.isListName(item.title)
+        return (isShoppingList && TickTickShoppingList.open(context)) || open(context, item.kind, item.id)
+    }
 
     fun open(
         context: Context,

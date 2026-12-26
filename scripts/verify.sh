@@ -10,6 +10,8 @@
 # ANDROID_SERIAL overrides this selection. Installation revokes accessibility.
 # Unit tests run when app/build.gradle.kts changes versionCode relative to HEAD.
 #
+# A Gradle build that is already running is stopped first, because concurrent builds get stuck.
+#
 # Extra arguments after the flags are passed to Gradle (e.g. --offline).
 # Output is kept short: Gradle's full log goes to build/verify-gradle.log, and on failure only
 # compiler errors, failing tests, and Gradle's error summary are printed.
@@ -102,6 +104,19 @@ EOF
     echo "Full Gradle log: $log"
 }
 
+# Concurrent Gradle builds get stuck on each other, so stop any that is still running, including
+# one from another terminal or Android Studio. This covers every daemon of this repo's Gradle
+# version. Idle daemons are left alone to keep the next build fast.
+stop_running_gradle_builds() {
+    local status
+    status=$(./gradlew --status 2>/dev/null || true)
+    if grep -qE '^ *[0-9]+ +(BUSY|CANCELED|STOPPING)' <<< "$status"; then
+        echo "==> Stopping the Gradle build that is already running"
+        ./gradlew --stop >/dev/null || echo "Could not stop it; this build may get stuck."
+    fi
+}
+
+stop_running_gradle_builds
 echo "==> Gradle: ${tasks[*]}"
 mkdir -p build
 gradle_log=build/verify-gradle.log

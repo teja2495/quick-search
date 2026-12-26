@@ -32,16 +32,21 @@ internal fun isNotedSettingVisible(): Boolean {
 /**
  * The Noted tile in More Options' integrations group. The toggle
  * sends new reminders to Noted, lists Noted's reminders in Reminders settings, hides Quick Search's
- * Quick Note from search, and turns on the Quick Note and To Do task aliases shown under it.
+ * Quick Note from search, and turns on the Quick Note, To Do task, and shopping list aliases shown
+ * under it.
  */
 @Composable
 internal fun NotedIntegrationSettingTile(index: Int, count: Int) {
     val context = LocalContext.current
     val reminderPreferences = remember(context) { ReminderPreferences(context) }
     var enabled by remember { mutableStateOf(reminderPreferences.isUseNotedEnabled()) }
-    var quickNoteAlias by remember { mutableStateOf(NotedQuickNoteAlias.get(context)) }
-    var taskAlias by remember { mutableStateOf(NotedTaskAlias.get(context)) }
-    var editingAlias by remember { mutableStateOf<NotedEndAlias?>(null) }
+    var aliasCodes by remember { mutableStateOf(NotedEndAlias.all.associateWith { it.get(context) }) }
+    var editingAlias by remember { mutableStateOf<NotedAlias?>(null) }
+
+    fun saveAlias(alias: NotedAlias, code: String) {
+        alias.set(context, code)
+        aliasCodes = aliasCodes + (alias to alias.get(context))
+    }
 
     SegmentedTile(index = index, count = count) {
         SettingsToggleRow(
@@ -56,24 +61,14 @@ internal fun NotedIntegrationSettingTile(index: Int, count: Int) {
             subtitleContent = {
                 // Each pill trims its top touch inset, which leaves an 8dp gap between the stacked chips.
                 Column {
-                    NotedAliasPill(
-                        alias = quickNoteAlias,
-                        icon = MaterialSymbols.EditNote,
-                        onEdit = { editingAlias = NotedQuickNoteAlias },
-                        onClear = {
-                            NotedQuickNoteAlias.set(context, "")
-                            quickNoteAlias = ""
-                        },
-                    )
-                    NotedAliasPill(
-                        alias = taskAlias,
-                        icon = MaterialSymbols.CheckCircle,
-                        onEdit = { editingAlias = NotedTaskAlias },
-                        onClear = {
-                            NotedTaskAlias.set(context, "")
-                            taskAlias = ""
-                        },
-                    )
+                    aliasCodes.forEach { (alias, code) ->
+                        NotedAliasPill(
+                            alias = code,
+                            icon = alias.pillIcon,
+                            onEdit = { editingAlias = alias },
+                            onClear = { saveAlias(alias, "") },
+                        )
+                    }
                 }
             },
             leadingIcon = MaterialSymbols.EditNote,
@@ -83,21 +78,16 @@ internal fun NotedIntegrationSettingTile(index: Int, count: Int) {
     }
 
     editingAlias?.let { target ->
-        val isQuickNote = target === NotedQuickNoteAlias
-        val currentAlias = if (isQuickNote) quickNoteAlias else taskAlias
+        val currentAlias = aliasCodes[target].orEmpty()
         val preferences = remember(context) { UserAppPreferences(context) }
         val existingAliases = remember { preferences.getAllAliasWordsById() }
         val triggerWords = remember { preferences.getAllTriggerWordsById().values.toList() }
-        val targetName =
-            stringResource(if (isQuickNote) R.string.notes_quick_note_title else R.string.noted_task_alias_target)
+        val targetName = stringResource(target.targetNameRes)
         AddEditAliasDialog(
             currentCode = currentAlias,
             existingShortcuts = existingAliases,
             currentShortcutId = target.aliasTargetId,
-            onSave = { code ->
-                target.set(context, code)
-                if (isQuickNote) quickNoteAlias = target.get(context) else taskAlias = target.get(context)
-            },
+            onSave = { code -> saveAlias(target, code) },
             aliasTargetName = targetName,
             dialogTitle =
                 stringResource(
@@ -109,16 +99,39 @@ internal fun NotedIntegrationSettingTile(index: Int, count: Int) {
                     targetName,
                 ),
             existingTriggerWords = triggerWords,
-            infoText =
-                stringResource(if (isQuickNote) R.string.noted_quick_note_alias_info else R.string.noted_task_alias_info),
+            infoText = stringResource(target.infoTextRes),
             onDismiss = { editingAlias = null },
         )
     }
 }
 
+private val NotedAlias.pillIcon: ImageVector
+    get() =
+        when (this) {
+            NotedQuickNoteAlias -> MaterialSymbols.EditNote
+            ShoppingListTrigger -> MaterialSymbols.FormatListBulleted
+            else -> MaterialSymbols.CheckCircle
+        }
+
+private val NotedAlias.targetNameRes: Int
+    get() =
+        when (this) {
+            NotedQuickNoteAlias -> R.string.notes_quick_note_title
+            ShoppingListTrigger -> R.string.shopping_list_alias_target
+            else -> R.string.noted_task_alias_target
+        }
+
+private val NotedAlias.infoTextRes: Int
+    get() =
+        when (this) {
+            NotedQuickNoteAlias -> R.string.noted_quick_note_alias_info
+            ShoppingListTrigger -> R.string.shopping_list_alias_info
+            else -> R.string.noted_task_alias_info
+        }
+
 /**
  * An alias pill, styled like search engine aliases: the code with a clear button, or "Setup Alias".
- * [icon] tells the Quick Note and task pills apart.
+ * [icon] tells the pills apart.
  */
 @Composable
 private fun NotedAliasPill(
