@@ -1,5 +1,6 @@
 package com.tk.quicksearch.widgetsPanel
 
+import com.tk.quicksearch.search.core.ItemPriorityConfig
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -51,6 +52,34 @@ class WidgetStackTest {
     fun promotedPageKeepsStackOnHome() {
         val result = listOf(homeWidget(1, listOf(page(2), page(3)))).withoutStackPage(1, 1, onHome = true)
         assertEquals(listOf(homeWidget(2, listOf(page(3)))), result)
+    }
+
+    @Test
+    fun homePageIdsFindsWidgetsAloneAndInStacksOnHomeOnly() {
+        val target = StackedPanelWidget(3, "pkg", "target")
+        val widgets =
+            listOf(
+                homeWidget(1).copy(providerClassName = "target"),
+                homeWidget(2, listOf(target)),
+                widget(4).copy(providerClassName = "target"),
+            )
+        assertEquals(listOf(1, 3), widgets.homePageIdsOf("target"))
+    }
+
+    @Test
+    fun screenTimeWidgetTakesTheOldCardsPlace() {
+        val slot = ItemPriorityConfig.ItemType.OTHER_RESULTS
+        val afterSlot = ItemPriorityConfig.ItemType.RECENT_QUERIES
+        val placed =
+            listOf(
+                homeWidget(1).copy(home = homePlacement.copy(anchor = slot.name, order = 3)),
+                homeWidget(2).copy(home = homePlacement.copy(anchor = afterSlot.name, order = -1)),
+            )
+        val added = homeWidget(3).let { it.copy(home = legacyScreenTimePlacement(it, placed)) }
+        val layout = listOf(ItemPriorityConfig.ItemType.APPS_SECTION, slot, afterSlot)
+        val keys = homeLayoutEntries(layout, isReversed = false, widgets = placed + added).map { it.key }
+        assertEquals(listOf(layout[0], 1, 3, slot, 2, afterSlot), keys)
+        assertEquals(0, legacyScreenTimePlacement(homeWidget(3), emptyList()).order)
     }
 
     @Test

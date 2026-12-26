@@ -1338,6 +1338,7 @@
     <string name="widget_countdown_progress_hint">Mostra quanto do tempo desde que você definiu a data já passou.</string>
     <string name="widget_world_clock_widget_title">Widget de relógio mundial</string>
     <string name="widget_reminders_widget_title">Widget de lembretes</string>
+    <string name="widget_screen_time_widget_title">Widget de tempo de tela</string>
     <string name="widget_calendar_widget_title">Widget de agenda</string>
     <string name="widget_calendar_previous_month">Mês anterior</string>
     <string name="widget_calendar_next_month">Próximo mês</string>

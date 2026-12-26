@@ -145,6 +145,8 @@ internal fun WidgetPanelGrid(
                                 WidgetGridSpec(
                                     minColumnSpan = maxOf(a.minColumnSpan, b.minColumnSpan),
                                     minRowSpan = maxOf(a.minRowSpan, b.minRowSpan),
+                                    // The tallest page decides, so none is held to another's limit.
+                                    maxRowSpan = maxOf(a.maxRowSpan, b.maxRowSpan),
                                 )
                             }
                 }
@@ -635,6 +637,7 @@ private fun BoxScope.WidgetPanelGridItem(
                 gridUnitHeightPx = gridUnitHeightPx,
                 minColumnSpan = spec?.minColumnSpan ?: 1,
                 minRowSpan = spec?.minRowSpan ?: 1,
+                maxRowSpan = spec?.maxRowSpan ?: WIDGET_PANEL_MAX_ROW_SPAN,
                 hasConfigure = configureIntent != null,
                 // Home has no Quick Note, so a stack holding it stays in the panel.
                 canPinToHome = pageIds.none(::isQuickNotePage),

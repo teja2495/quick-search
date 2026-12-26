@@ -21,6 +21,9 @@ import com.tk.quicksearch.widgets.noteWidget.NoteWidgetReceiver
 import com.tk.quicksearch.widgets.remindersWidget.RemindersWidget
 import com.tk.quicksearch.widgets.remindersWidget.RemindersWidgetConfigContent
 import com.tk.quicksearch.widgets.remindersWidget.RemindersWidgetReceiver
+import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidget
+import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetConfigContent
+import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetReceiver
 import com.tk.quicksearch.widgets.searchWidget.SearchWidget
 import com.tk.quicksearch.widgets.searchWidget.SearchWidgetReceiver
 import com.tk.quicksearch.widgets.worldClockWidget.WorldClockWidget
@@ -88,6 +91,12 @@ internal enum class BuiltInWidget(
         ::CalendarWidget,
         { CalendarWidget.DEFAULT_SIZE },
         configure = { id, save, cancel -> CalendarWidgetConfigContent(id, save, cancel) },
+    ),
+    SCREEN_TIME(
+        ScreenTimeWidgetReceiver::class.java,
+        ::ScreenTimeWidget,
+        { ScreenTimeWidget.DEFAULT_SIZE },
+        configure = { id, save, cancel -> ScreenTimeWidgetConfigContent(id, save, cancel) },
     ),
     AT_A_GLANCE(
         AtAGlanceWidgetReceiver::class.java,

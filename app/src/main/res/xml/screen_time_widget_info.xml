@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI divides these heights by a 74dp cell and rounds up, though its real rows are taller: 60dp
+     allows one row and 120dp stops at two. Keep them on different row counts, or the height can't be
+     changed. Quick Search's Home uses ScreenTimeWidgetDimens.HOME_MAX_HEIGHT as its maximum. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="60dp"
+    android:maxResizeHeight="120dp"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_screen_time_placeholder"
+    android:previewLayout="@layout/widget_screen_time_placeholder"
+    android:configure="com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity"
+    android:widgetCategory="home_screen"
+    android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:description="@string/widget_screen_time_widget_title" />

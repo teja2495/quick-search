@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.other.OtherSearchItemId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 internal fun SearchViewModel.toggleOtherItemPin(itemId: OtherSearchItemId) {
         updateResultsState { state ->
             val updatedOrder =
@@ -16,6 +17,24 @@ internal fun SearchViewModel.toggleOtherItemPin(itemId: OtherSearchItemId) {
                 )
             userPreferences.setPinnedNonAppItemOrder(updatedOrder)
             state.copy(pinnedNonAppItemOrder = updatedOrder)
+        }
+        refreshScreenTimeResult(_resultsState.value.query)
+    }
+
+/** Whether [itemId] is pinned in storage, which another search screen may have changed since this one loaded. */
+internal suspend fun SearchViewModel.isOtherItemPinnedInStorage(itemId: OtherSearchItemId): Boolean =
+        withContext(Dispatchers.IO) {
+            OtherSearchItemRegistry.isPinned(itemId, userPreferences.getPinnedNonAppItemOrder())
+        }
+
+/** Unpins [itemId] if it is pinned. Unlike [toggleOtherItemPin], repeating it is harmless. */
+internal fun SearchViewModel.unpinOtherItem(itemId: OtherSearchItemId) {
+        val storedOrder = userPreferences.getPinnedNonAppItemOrder()
+        if (itemId.pinnedItemKey in storedOrder) {
+            userPreferences.setPinnedNonAppItemOrder(storedOrder - itemId.pinnedItemKey)
+        }
+        updateResultsState { state ->
+            state.copy(pinnedNonAppItemOrder = state.pinnedNonAppItemOrder - itemId.pinnedItemKey)
         }
         refreshScreenTimeResult(_resultsState.value.query)
     }

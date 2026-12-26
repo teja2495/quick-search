@@ -42,6 +42,8 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.openCall
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.openDoNotDisturbSettings
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.openHotspotSettings
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.openWifiPanel
+import com.tk.quicksearch.search.utils.PermissionUtils
+import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.util.sendFromUserTap
 
 /**
@@ -125,6 +127,12 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
                 ReminderEditorRequests.openNew()
                 launchApp(this.packageName)
             }
+            AtAGlanceWidgetTapType.SCREEN_TIME ->
+                if (PermissionUtils.hasUsageStatsPermission(this)) {
+                    launchApp(this.packageName)
+                } else {
+                    PermissionHelper.launchUsageAccessRequest(this)
+                }
             AtAGlanceWidgetTapType.NOTED_TASK -> key?.let { openNotedTask(this, it) }
             AtAGlanceWidgetTapType.NOTED_TASK_DONE -> key?.let { NotedGlanceTasks.completeInBackground(this, it) }
             AtAGlanceWidgetTapType.CUSTOM_INFO_RETRY -> CustomInfoScheduler.retry(applicationContext, id.toInt())

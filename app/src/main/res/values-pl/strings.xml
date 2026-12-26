@@ -1373,6 +1373,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_countdown_progress_hint">Pokazuje, ile czasu upłynęło od ustawienia daty.</string>
     <string name="widget_world_clock_widget_title">Widżet zegara światowego</string>
     <string name="widget_reminders_widget_title">Widżet przypomnień</string>
+    <string name="widget_screen_time_widget_title">Widżet czasu przed ekranem</string>
     <string name="widget_calendar_widget_title">Widżet kalendarza</string>
     <string name="widget_calendar_previous_month">Poprzedni miesiąc</string>
     <string name="widget_calendar_next_month">Następny miesiąc</string>

@@ -31,11 +31,13 @@ private data class PendingWidgetRequest(
  * Binds a picked widget provider (asking for bind permission when needed), runs its configure
  * activity if it has one, and reports the ready widget through [onWidgetAdded]. Cancelled or failed
  * requests release their allocated widget id. Keep the caller composed until the widget is added:
- * the activity-result launchers live in this composition.
+ * the activity-result launchers live in this composition. [skipConfigure] adds the widget without
+ * opening its configure activity.
  */
 @Composable
 internal fun rememberWidgetAddFlow(
     appWidgetHost: AppWidgetHost,
+    skipConfigure: Boolean = false,
     onWidgetAdded: (appWidgetId: Int, provider: AppWidgetProviderInfo, columnSpan: Int, rowSpan: Int) -> Unit,
 ): (AppWidgetProviderInfo) -> Unit {
     val context = LocalContext.current
@@ -82,7 +84,7 @@ internal fun rememberWidgetAddFlow(
         }
 
     fun launchConfigureIfNeeded(request: PendingWidgetRequest) {
-        if (request.provider.configure == null) {
+        if (skipConfigure || request.provider.configure == null) {
             finalizeAddWidget(request)
             return
         }

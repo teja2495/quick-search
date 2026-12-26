@@ -1321,6 +1321,7 @@
     <string name="widget_countdown_progress_hint">날짜를 설정한 시점부터 목표 날짜까지의 시간 중 얼마나 지났는지 표시합니다.</string>
     <string name="widget_world_clock_widget_title">세계 시계 위젯</string>
     <string name="widget_reminders_widget_title">리마인더 위젯</string>
+    <string name="widget_screen_time_widget_title">화면 사용 시간 위젯</string>
     <string name="widget_calendar_widget_title">캘린더 위젯</string>
     <string name="widget_calendar_previous_month">이전 달</string>
     <string name="widget_calendar_next_month">다음 달</string>

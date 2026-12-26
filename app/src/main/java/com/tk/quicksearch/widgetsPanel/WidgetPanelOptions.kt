@@ -3,10 +3,12 @@ package com.tk.quicksearch.widgetsPanel
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import android.util.SizeF
 import kotlin.math.roundToInt
@@ -22,7 +24,18 @@ internal fun initialSpanFor(provider: AppWidgetProviderInfo): Pair<Int, Int> {
     val rowSpan =
         if (targetH > 0) targetH.coerceIn(1, WIDGET_PANEL_MAX_ROW_SPAN)
         else WIDGET_PANEL_DEFAULT_ROW_SPAN
-    return columnSpan to rowSpan
+    // Rows here are shorter than most launchers' cells, so a one-cell widget of ours can need two.
+    val minRowSpan =
+        if (provider.provider.packageName == BuildConfig.APPLICATION_ID) {
+            calculateGridRowSpan(
+                minHeightDp = provider.minHeight / Resources.getSystem().displayMetrics.density,
+                rowHeightDp = WidgetPanelGridRowHeight.value,
+                gapDp = WidgetPanelGridGap.value,
+            )
+        } else {
+            1
+        }
+    return columnSpan to rowSpan.coerceAtLeast(minRowSpan)
 }
 
 internal class WidgetOptionsFactory(

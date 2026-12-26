@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorNode
 import androidx.compose.ui.graphics.vector.VectorPath
+import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.search.apps.appIconCacheVersion
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -30,10 +31,14 @@ internal object AtAGlanceWidgetIcons {
     private val appBitmaps = mutableMapOf<String, Bitmap?>()
     private var appBitmapsVersion = appIconCacheVersion.value
 
-    fun iconSizePx(context: Context): Int =
-        (AtAGlanceWidgetDimens.ICON_SIZE.value * context.resources.displayMetrics.density)
+    fun iconSizePx(
+        context: Context,
+        size: Dp = AtAGlanceWidgetDimens.ICON_SIZE,
+        maxPx: Int = MAX_ICON_PX,
+    ): Int =
+        (size.value * context.resources.displayMetrics.density)
             .roundToInt()
-            .coerceIn(1, MAX_ICON_PX)
+            .coerceIn(1, maxPx)
 
     @Synchronized
     fun vector(
@@ -52,8 +57,10 @@ internal object AtAGlanceWidgetIcons {
     fun app(
         context: Context,
         packageName: String,
+        size: Dp = AtAGlanceWidgetDimens.ICON_SIZE,
+        maxPx: Int = MAX_ICON_PX,
     ): Bitmap? {
-        val sizePx = iconSizePx(context)
+        val sizePx = iconSizePx(context, size, maxPx)
         val version = appIconCacheVersion.value
         if (version != appBitmapsVersion) {
             appBitmaps.clear()

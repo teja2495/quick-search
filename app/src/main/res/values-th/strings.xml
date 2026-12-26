@@ -1255,6 +1255,7 @@
     <string name="widget_countdown_progress_hint">แสดงสัดส่วนของเวลาที่ผ่านไปนับตั้งแต่คุณตั้งวันที่</string>
     <string name="widget_world_clock_widget_title">วิดเจ็ตนาฬิกาโลก</string>
     <string name="widget_reminders_widget_title">วิดเจ็ตการช่วยเตือน</string>
+    <string name="widget_screen_time_widget_title">วิดเจ็ตเวลาหน้าจอ</string>
     <string name="widget_calendar_widget_title">วิดเจ็ตปฏิทิน</string>
     <string name="widget_calendar_previous_month">เดือนก่อนหน้า</string>
     <string name="widget_calendar_next_month">เดือนถัดไป</string>

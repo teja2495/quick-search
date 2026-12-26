@@ -1367,6 +1367,7 @@
     <string name="widget_countdown_progress_hint">Показывает, какая часть времени прошла с момента выбора даты.</string>
     <string name="widget_world_clock_widget_title">Виджет мировых часов</string>
     <string name="widget_reminders_widget_title">Виджет напоминаний</string>
+    <string name="widget_screen_time_widget_title">Виджет экранного времени</string>
     <string name="widget_calendar_widget_title">Виджет календаря</string>
     <string name="widget_calendar_previous_month">Предыдущий месяц</string>
     <string name="widget_calendar_next_month">Следующий месяц</string>

@@ -1366,6 +1366,7 @@
     <string name="widget_countdown_progress_hint">Shows how much of the time from when you set the date has passed.</string>
     <string name="widget_world_clock_widget_title">World Clock Widget</string>
     <string name="widget_reminders_widget_title">Reminders Widget</string>
+    <string name="widget_screen_time_widget_title">Screen Time Widget</string>
     <string name="widget_calendar_widget_title">Calendar Widget</string>
     <string name="widget_calendar_previous_month">Previous month</string>
     <string name="widget_calendar_next_month">Next month</string>

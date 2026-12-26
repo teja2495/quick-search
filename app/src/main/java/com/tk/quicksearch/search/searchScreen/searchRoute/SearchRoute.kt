@@ -174,7 +174,7 @@ fun SearchRoute(
     val getSecondaryContactCardAction: (Long) -> com.tk.quicksearch.search.contacts.models.ContactCardAction? =
         remember(contactActionsVersion) { { contactId -> viewModel.getSecondaryContactCardAction(contactId) } }
 
-    val undoActions = rememberRouteUndoActions(viewModel, uiState, overlaySnackbarHostState)
+    val undoActions = rememberRouteUndoActions(viewModel, uiState, overlaySnackbarHostState, isOverlayPresentation)
     val snackbarHostState = undoActions.snackbarHostState
     val popupUndoSnackbar = undoActions.popupUndoSnackbar
     val onHideAppWithUndo = undoActions.onHideAppWithUndo

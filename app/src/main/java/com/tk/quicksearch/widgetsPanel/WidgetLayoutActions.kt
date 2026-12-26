@@ -33,6 +33,7 @@ internal fun Modifier.widgetLayoutActions(
     layout: WidgetGridResize,
     minColumnSpan: Int,
     minRowSpan: Int,
+    maxRowSpan: Int = WIDGET_PANEL_MAX_ROW_SPAN,
     canMoveUp: Boolean,
     canMoveDown: Boolean,
     onMove: ((columnDelta: Int, rowDelta: Int) -> Boolean)?,
@@ -68,7 +69,7 @@ internal fun Modifier.widgetLayoutActions(
             if (columnSpan > minColumnSpan) {
                 add(CustomAccessibilityAction(shrinkWidth) { onResize(layout.copy(columnSpan = columnSpan - 1)); true })
             }
-            if (rowSpan < WIDGET_PANEL_MAX_ROW_SPAN) {
+            if (rowSpan < maxRowSpan) {
                 add(CustomAccessibilityAction(growHeight) { onResize(layout.copy(rowSpan = rowSpan + 1)); true })
             }
             if (rowSpan > minRowSpan) {

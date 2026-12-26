@@ -1397,6 +1397,7 @@
     <string name="widget_countdown_progress_hint">يعرض مقدار ما مضى من الوقت منذ تعيين التاريخ.</string>
     <string name="widget_world_clock_widget_title">أداة الساعة العالمية</string>
     <string name="widget_reminders_widget_title">أداة التذكيرات</string>
+    <string name="widget_screen_time_widget_title">أداة وقت استخدام الشاشة</string>
     <string name="widget_calendar_widget_title">أداة التقويم</string>
     <string name="widget_calendar_previous_month">الشهر السابق</string>
     <string name="widget_calendar_next_month">الشهر التالي</string>

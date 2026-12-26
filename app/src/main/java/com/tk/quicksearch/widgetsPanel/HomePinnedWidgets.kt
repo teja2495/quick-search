@@ -363,6 +363,8 @@ internal fun HomePinnedWidgetItem(
                         WidgetGridSpec(
                             minColumnSpan = maxOf(a.minColumnSpan, b.minColumnSpan),
                             minRowSpan = maxOf(a.minRowSpan, b.minRowSpan),
+                            // The tallest page decides, so none is held to another's limit.
+                            maxRowSpan = maxOf(a.maxRowSpan, b.maxRowSpan),
                         )
                     }
             }
@@ -445,6 +447,7 @@ internal fun HomePinnedWidgetItem(
                     gridUnitHeightPx = with(density) { (rowHeight + gap).toPx() },
                     minColumnSpan = minColumnSpan,
                     minRowSpan = minRowSpan,
+                    maxRowSpan = minSpec.maxRowSpan,
                     onMoveStart = onMoveStart,
                     onMove = onMove,
                     canMoveUp = canMoveUp,
@@ -472,6 +475,7 @@ private fun BoxScope.HomeWidgetEditOverlay(
     gridUnitHeightPx: Float,
     minColumnSpan: Int,
     minRowSpan: Int,
+    maxRowSpan: Int,
     onMoveStart: () -> Unit,
     onMove: (totalDx: Float, totalDy: Float) -> Unit,
     canMoveUp: Boolean,
@@ -497,6 +501,7 @@ private fun BoxScope.HomeWidgetEditOverlay(
                     layout = WidgetGridResize(column, 0, columnSpan, rowSpan),
                     minColumnSpan = minColumnSpan,
                     minRowSpan = minRowSpan,
+                    maxRowSpan = maxRowSpan,
                     canMoveUp = canMoveUp,
                     canMoveDown = canMoveDown,
                     onMove = onMoveBy,
@@ -549,6 +554,7 @@ private fun BoxScope.HomeWidgetEditOverlay(
                 gridUnitHeightPx = gridUnitHeightPx,
                 minColumnSpan = minColumnSpan,
                 minRowSpan = minRowSpan,
+                maxRowSpan = maxRowSpan,
                 onResizePreview = onResizePreview,
                 onInteractionEnd = onInteractionEnd,
                 modifier = Modifier.align(edge.alignment),

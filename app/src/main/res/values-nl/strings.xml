@@ -1343,6 +1343,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_countdown_progress_hint">Toont hoeveel van de tijd sinds je de datum hebt ingesteld is verstreken.</string>
     <string name="widget_world_clock_widget_title">Wereldklok-widget</string>
     <string name="widget_reminders_widget_title">Herinneringenwidget</string>
+    <string name="widget_screen_time_widget_title">Schermtijdwidget</string>
     <string name="widget_calendar_widget_title">Agendawidget</string>
     <string name="widget_calendar_previous_month">Vorige maand</string>
     <string name="widget_calendar_next_month">Volgende maand</string>

@@ -17,6 +17,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
+import com.tk.quicksearch.search.core.StartupPhase
+import com.tk.quicksearch.search.core.isOtherItemPinnedInStorage
+import com.tk.quicksearch.search.core.unpinOtherItem
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.CalendarEventInfo
@@ -34,6 +37,8 @@ import com.tk.quicksearch.shared.ui.components.UndoSnackbarAnchor
 import com.tk.quicksearch.shared.ui.components.UndoSnackbarVisuals
 import com.tk.quicksearch.shared.ui.components.rememberUndoSnackbarController
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.widgetsPanel.ReplaceLegacyScreenTimePinEffect
+import com.tk.quicksearch.widgetsPanel.rememberScreenTimePinToggle
 import kotlinx.coroutines.launch
 
 internal data class RouteUndoActions(
@@ -61,6 +66,7 @@ internal fun rememberRouteUndoActions(
     viewModel: SearchViewModel,
     uiState: SearchUiState,
     overlaySnackbarHostState: SnackbarHostState?,
+    isOverlayPresentation: Boolean,
 ): RouteUndoActions {
     val context = LocalContext.current
     // Read at click time so the action lambdas stay stable across search state updates.
@@ -229,9 +235,29 @@ internal fun rememberRouteUndoActions(
         }
     }
 
+    val toggleScreenTimePin =
+        rememberScreenTimePinToggle(
+            hasLegacyPin = {
+                OtherSearchItemRegistry.isPinned(OtherSearchItemId.SCREEN_TIME, latestUiState.pinnedNonAppItemOrder)
+            },
+            removeLegacyPin = { viewModel.unpinOtherItem(OtherSearchItemId.SCREEN_TIME) },
+        )
+    // TODO: Remove this migration in a later release. Added in v5.7.
+    // Home widgets don't show in the overlay, so the replacement waits for Home itself.
+    ReplaceLegacyScreenTimePinEffect(
+        enabled =
+            !isOverlayPresentation &&
+                uiState.startupPhase == StartupPhase.COMPLETE &&
+                OtherSearchItemRegistry.isPinned(OtherSearchItemId.SCREEN_TIME, uiState.pinnedNonAppItemOrder),
+        isStillPinned = { viewModel.isOtherItemPinnedInStorage(OtherSearchItemId.SCREEN_TIME) },
+        removeLegacyPin = { viewModel.unpinOtherItem(OtherSearchItemId.SCREEN_TIME) },
+    )
     val onOtherSearchItemAction: (OtherSearchItemId, OtherSearchItemAction) -> Unit = @Suppress("LocalContextGetResourceValueCall") { itemId, action ->
         when (action) {
-            OtherSearchItemAction.TOGGLE_PIN -> viewModel.toggleOtherSearchItemPin(itemId)
+            OtherSearchItemAction.TOGGLE_PIN ->
+                when (itemId) {
+                    OtherSearchItemId.SCREEN_TIME -> toggleScreenTimePin()
+                }
             OtherSearchItemAction.HIDE -> {
                 val wasPinned = OtherSearchItemRegistry.isPinned(itemId, latestUiState.pinnedNonAppItemOrder)
                 viewModel.excludeOtherSearchItem(itemId)

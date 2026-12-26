@@ -1337,6 +1337,7 @@
     <string name="widget_countdown_progress_hint">دکھاتا ہے کہ تاریخ مقرر کرنے کے بعد سے کتنا وقت گزر چکا ہے۔</string>
     <string name="widget_world_clock_widget_title">ورلڈ کلاک ویجیٹ</string>
     <string name="widget_reminders_widget_title">یاد دہانی ویجیٹ</string>
+    <string name="widget_screen_time_widget_title">اسکرین ٹائم ویجیٹ</string>
     <string name="widget_calendar_widget_title">کیلنڈر ویجیٹ</string>
     <string name="widget_calendar_previous_month">پچھلا مہینہ</string>
     <string name="widget_calendar_next_month">اگلا مہینہ</string>

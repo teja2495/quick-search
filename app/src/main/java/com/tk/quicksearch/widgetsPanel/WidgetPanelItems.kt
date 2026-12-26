@@ -229,6 +229,7 @@ internal fun BoxScope.WidgetEditOverlay(
     gridUnitHeightPx: Float,
     minColumnSpan: Int,
     minRowSpan: Int,
+    maxRowSpan: Int = WIDGET_PANEL_MAX_ROW_SPAN,
     hasConfigure: Boolean,
     canPinToHome: Boolean,
     onMoveBy: (columnDelta: Int, rowDelta: Int) -> Boolean,
@@ -255,6 +256,7 @@ internal fun BoxScope.WidgetEditOverlay(
                     layout = WidgetGridResize(column, row, columnSpan, rowSpan),
                     minColumnSpan = minColumnSpan,
                     minRowSpan = minRowSpan,
+                    maxRowSpan = maxRowSpan,
                     canMoveUp = row > 0,
                     canMoveDown = true,
                     onMove = onMoveBy,
@@ -317,6 +319,7 @@ internal fun BoxScope.WidgetEditOverlay(
                 gridUnitHeightPx = gridUnitHeightPx,
                 minColumnSpan = minColumnSpan,
                 minRowSpan = minRowSpan,
+                maxRowSpan = maxRowSpan,
                 onResizePreview = onResizePreview,
                 onInteractionEnd = onInteractionEnd,
                 modifier = Modifier.align(edge.alignment),
@@ -469,6 +472,7 @@ internal fun EdgeResizeHandle(
     gridUnitHeightPx: Float,
     minColumnSpan: Int,
     minRowSpan: Int,
+    maxRowSpan: Int = WIDGET_PANEL_MAX_ROW_SPAN,
     onResizePreview: (WidgetGridResize) -> Unit,
     onInteractionEnd: () -> Unit,
     modifier: Modifier = Modifier,
@@ -482,6 +486,7 @@ internal fun EdgeResizeHandle(
     val capturedGridUnitHeightPx by rememberUpdatedState(gridUnitHeightPx)
     val capturedMinColumnSpan by rememberUpdatedState(minColumnSpan)
     val capturedMinRowSpan by rememberUpdatedState(minRowSpan)
+    val capturedMaxRowSpan by rememberUpdatedState(maxRowSpan)
 
     val (hitWidth, hitHeight) =
         if (edge.isHorizontalAxis) {
@@ -539,6 +544,7 @@ internal fun EdgeResizeHandle(
                                     gridUnitHeightPx = capturedGridUnitHeightPx,
                                     minColumnSpan = capturedMinColumnSpan,
                                     minRowSpan = capturedMinRowSpan,
+                                    maxRowSpan = capturedMaxRowSpan,
                                 ),
                             )
                         },

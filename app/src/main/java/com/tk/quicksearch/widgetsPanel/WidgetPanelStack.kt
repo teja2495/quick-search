@@ -2,6 +2,7 @@ package com.tk.quicksearch.widgetsPanel
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.os.Build
 import android.os.Process
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
 import com.tk.quicksearch.search.searchScreen.frostedCardBackground
@@ -67,6 +69,8 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
+import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetDimens
+import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetReceiver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -100,7 +104,10 @@ internal val WidgetStackTargetSaver: Saver<Pair<Int, WidgetStackFit>?, List<Any>
         },
     )
 
-/** Smallest grid size [info] can be shown at, from its minimum (resize) size. */
+/**
+ * Smallest grid size [info] can be shown at, from its minimum (resize) size, and the tallest one of
+ * our own widgets can be, from its maximum resize height. Other apps' widgets can use every row.
+ */
 internal fun widgetMinGridSpec(
     info: AppWidgetProviderInfo?,
     density: Density,
@@ -112,6 +119,20 @@ internal fun widgetMinGridSpec(
     val minHeightDp =
         (info?.minResizeHeight?.takeIf { it > 0 } ?: info?.minHeight ?: 0)
             .let { with(density) { it.toDp().value } }
+    val minRowSpan =
+        calculateGridRowSpan(
+            minHeightDp = minHeightDp,
+            rowHeightDp = WidgetPanelGridRowHeight.value,
+            gapDp = WidgetPanelGridGap.value,
+        )
+    val maxHeightDp =
+        when {
+            info?.provider?.packageName != BuildConfig.APPLICATION_ID -> 0f
+            info.provider.className == ScreenTimeWidgetReceiver::class.java.name ->
+                ScreenTimeWidgetDimens.HOME_MAX_HEIGHT.value
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> with(density) { info.maxResizeHeight.toDp().value }
+            else -> 0f
+        }
     return WidgetGridSpec(
         minColumnSpan =
             calculateGridColumnSpan(
@@ -119,12 +140,17 @@ internal fun widgetMinGridSpec(
                 cellWidthDp = cellWidthDp,
                 gapDp = WidgetPanelGridGap.value,
             ),
-        minRowSpan =
-            calculateGridRowSpan(
-                minHeightDp = minHeightDp,
-                rowHeightDp = WidgetPanelGridRowHeight.value,
-                gapDp = WidgetPanelGridGap.value,
-            ),
+        minRowSpan = minRowSpan,
+        maxRowSpan =
+            if (maxHeightDp > 0f) {
+                calculateGridRowSpan(
+                    minHeightDp = maxHeightDp,
+                    rowHeightDp = WidgetPanelGridRowHeight.value,
+                    gapDp = WidgetPanelGridGap.value,
+                ).coerceAtLeast(minRowSpan)
+            } else {
+                WIDGET_PANEL_MAX_ROW_SPAN
+            },
     )
 }
 

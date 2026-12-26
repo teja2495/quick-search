@@ -1337,6 +1337,7 @@
     <string name="widget_countdown_progress_hint">நீங்கள் தேதியை அமைத்ததில் இருந்து எவ்வளவு நேரம் கடந்துவிட்டது என்பதைக் காட்டுகிறது.</string>
     <string name="widget_world_clock_widget_title">உலக கடிகார விட்ஜெட்</string>
     <string name="widget_reminders_widget_title">நினைவூட்டல்கள் விட்ஜெட்</string>
+    <string name="widget_screen_time_widget_title">திரை நேர விட்ஜெட்</string>
     <string name="widget_calendar_widget_title">நாள்காட்டி விட்ஜெட்</string>
     <string name="widget_calendar_previous_month">முந்தைய மாதம்</string>
     <string name="widget_calendar_next_month">அடுத்த மாதம்</string>

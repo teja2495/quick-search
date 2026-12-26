@@ -1337,6 +1337,7 @@
     <string name="widget_countdown_progress_hint">আপনি যখন তারিখ সেট করেছেন তখন থেকে কত সময় কেটে গেছে তা দেখায়।</string>
     <string name="widget_world_clock_widget_title">বিশ্ব ঘড়ি উইজেট</string>
     <string name="widget_reminders_widget_title">রিমাইন্ডার উইজেট</string>
+    <string name="widget_screen_time_widget_title">স্ক্রিন টাইম উইজেট</string>
     <string name="widget_calendar_widget_title">ক্যালেন্ডার উইজেট</string>
     <string name="widget_calendar_previous_month">আগের মাস</string>
     <string name="widget_calendar_next_month">পরের মাস</string>

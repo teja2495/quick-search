@@ -124,6 +124,11 @@ suspend fun refreshRemindersWidgets(context: Context) = refreshBuiltInWidget(con
 /** Fire-and-forget [refreshRemindersWidgets], e.g. after a reminder is added, edited or marked done. */
 fun requestRemindersWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.REMINDERS)
 
+suspend fun refreshScreenTimeWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.SCREEN_TIME)
+
+/** Fire-and-forget [refreshScreenTimeWidgets], e.g. on returning to Quick Search. */
+fun requestScreenTimeWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.SCREEN_TIME)
+
 suspend fun refreshCalendarWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.CALENDAR)
 
 private var calendarRefreshJob: Job? = null

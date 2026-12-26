@@ -135,6 +135,9 @@ internal enum class AtAGlanceWidgetTapType {
     /** Opens the New Reminder dialog, from the Reminders widget's add button. */
     NEW_REMINDER,
 
+    /** Opens Quick Search from the Screen Time widget, or the Usage Access settings while access is missing. */
+    SCREEN_TIME,
+
     /** Opens Noted task [AtAGlanceWidgetTap.key] in Noted. */
     NOTED_TASK,
 

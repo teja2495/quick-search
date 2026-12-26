@@ -1338,6 +1338,7 @@
     <string name="widget_countdown_progress_hint">Indique la part du temps écoulée depuis que vous avez choisi la date.</string>
     <string name="widget_world_clock_widget_title">Widget d\'horloge mondiale</string>
     <string name="widget_reminders_widget_title">Widget de rappels</string>
+    <string name="widget_screen_time_widget_title">Widget de temps d’écran</string>
     <string name="widget_calendar_widget_title">Widget d\'agenda</string>
     <string name="widget_calendar_previous_month">Mois précédent</string>
     <string name="widget_calendar_next_month">Mois suivant</string>

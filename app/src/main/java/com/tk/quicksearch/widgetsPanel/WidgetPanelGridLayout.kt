@@ -12,6 +12,8 @@ internal const val WIDGET_PANEL_MAX_ROW_SPAN = 6
 internal data class WidgetGridSpec(
     val minColumnSpan: Int,
     val minRowSpan: Int,
+    /** Never below [minRowSpan]. */
+    val maxRowSpan: Int = WIDGET_PANEL_MAX_ROW_SPAN,
 )
 
 internal data class WidgetGridResize(
@@ -80,12 +82,13 @@ internal fun resolveWidgetGridLayout(
             val spec = specs[widget.appWidgetId]
             val minColumnSpan = spec?.minColumnSpan ?: 1
             val minRowSpan = spec?.minRowSpan ?: 1
+            val maxRowSpan = spec?.maxRowSpan ?: WIDGET_PANEL_MAX_ROW_SPAN
             val columnSpan =
                 (widget.columnSpan ?: WIDGET_PANEL_DEFAULT_COLUMN_SPAN)
                     .coerceIn(minColumnSpan, WIDGET_PANEL_GRID_COLUMNS)
             val rowSpan =
                 (widget.rowSpan ?: WIDGET_PANEL_DEFAULT_ROW_SPAN)
-                    .coerceIn(minRowSpan, WIDGET_PANEL_MAX_ROW_SPAN)
+                    .coerceIn(minRowSpan, maxRowSpan)
                     .coerceAtMost(maxOf(pageRows, minRowSpan))
             val maxRow = pageRows - rowSpan
             val requestedColumn = widget.column?.coerceIn(0, WIDGET_PANEL_GRID_COLUMNS - columnSpan)
@@ -333,7 +336,7 @@ internal fun resizeWidgetInGrid(
     val minColumnSpan = spec?.minColumnSpan ?: 1
     val minRowSpan = spec?.minRowSpan ?: 1
     val columnSpan = resize.columnSpan.coerceIn(minColumnSpan, WIDGET_PANEL_GRID_COLUMNS)
-    val rowSpan = resize.rowSpan.coerceIn(minRowSpan, WIDGET_PANEL_MAX_ROW_SPAN)
+    val rowSpan = resize.rowSpan.coerceIn(minRowSpan, spec?.maxRowSpan ?: WIDGET_PANEL_MAX_ROW_SPAN)
     val column = resize.column.coerceIn(0, WIDGET_PANEL_GRID_COLUMNS - columnSpan)
     val row = resize.row.coerceAtLeast(0)
 
@@ -453,6 +456,7 @@ internal fun calculateGridResize(
     gridUnitHeightPx: Float,
     minColumnSpan: Int,
     minRowSpan: Int,
+    maxRowSpan: Int = WIDGET_PANEL_MAX_ROW_SPAN,
 ): WidgetGridResize {
     val columnDelta =
         if (horizontalDirection == 0 || gridUnitWidthPx <= 0f) {
@@ -493,7 +497,9 @@ internal fun calculateGridResize(
     when (verticalDirection) {
         -1 -> {
             val maxUpDelta = (startRowSpan - minRowSpan).coerceAtLeast(0)
-            val appliedDelta = rowDelta.coerceIn(-startRow.coerceAtLeast(0), maxUpDelta)
+            // Stops at the top of the grid or the tallest span, whichever comes first.
+            val minUpDelta = maxOf(-startRow.coerceAtLeast(0), startRowSpan - maxRowSpan).coerceAtMost(maxUpDelta)
+            val appliedDelta = rowDelta.coerceIn(minUpDelta, maxUpDelta)
             nextRow = startRow + appliedDelta
             nextRowSpan = startRowSpan - appliedDelta
         }
@@ -501,7 +507,7 @@ internal fun calculateGridResize(
         1 -> {
             nextRowSpan =
                 (startRowSpan + rowDelta)
-                    .coerceIn(minRowSpan.coerceAtMost(WIDGET_PANEL_MAX_ROW_SPAN), WIDGET_PANEL_MAX_ROW_SPAN)
+                    .coerceIn(minRowSpan.coerceAtMost(maxRowSpan), maxRowSpan)
         }
     }
 

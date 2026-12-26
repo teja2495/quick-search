@@ -346,4 +346,34 @@ class WidgetPanelGridLayoutTest {
         assertEquals(false, occupancy.canPlace(column = 3, row = 41, columnSpan = 1, rowSpan = 1))
         assertTrue(occupancy.canPlace(column = 0, row = 40, columnSpan = 1, rowSpan = 2))
     }
+
+    @Test
+    fun `resizing stops at the widget's tallest span from either edge`() {
+        fun resize(
+            startRowSpan: Int,
+            verticalDirection: Int,
+            verticalDeltaPx: Float,
+        ) = calculateGridResize(
+            startColumn = 0,
+            startRow = 6,
+            startColumnSpan = 4,
+            startRowSpan = startRowSpan,
+            horizontalDirection = 0,
+            verticalDirection = verticalDirection,
+            horizontalDeltaPx = 0f,
+            verticalDeltaPx = verticalDeltaPx,
+            gridUnitWidthPx = 100f,
+            gridUnitHeightPx = 100f,
+            minColumnSpan = 1,
+            minRowSpan = 1,
+            maxRowSpan = 3,
+        )
+
+        assertEquals(3, resize(startRowSpan = 2, verticalDirection = 1, verticalDeltaPx = 400f).rowSpan)
+        val up = resize(startRowSpan = 2, verticalDirection = -1, verticalDeltaPx = -400f)
+        assertEquals(3, up.rowSpan)
+        assertEquals(5, up.row)
+        // One saved taller than that before the limit existed.
+        assertEquals(3, resize(startRowSpan = 5, verticalDirection = -1, verticalDeltaPx = 0f).rowSpan)
+    }
 }
