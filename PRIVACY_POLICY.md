@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 Quick Search is an Android app and optional home screen launcher that lets you search apps, contacts, calendar events, device files, notes, bookmarks, settings, notifications, and the web from a single screen, and to see an optional At a Glance summary, reminders, and widgets on your Home screen. This policy explains what data the app accesses, how it is used, and your choices.
 
-**In short: Quick Search does not collect your data.** The app has no analytics, no tracking, no ads, no accounts, and no backend server. Every feature and permission exists solely to serve you on your device; nothing is automatically sent to or stored by the developer. Data leaves your device only when you use a feature that talks to a third-party service you choose, such as web suggestions, a search engine, a website you open in the in-app browser, weather lookups, or an AI provider or web search provider (Tavily or Keenable) using your own API key. Those requests go directly from your device to that service and are governed by its privacy policy.
+**In short: Quick Search does not collect your data.** The app has no analytics, no tracking, no ads, no accounts, and no backend server. Every feature and permission exists solely to serve you on your device; nothing is automatically sent to or stored by the developer. Data leaves your device only when you use a feature that talks to a third-party service you choose, such as web suggestions, a search engine, a website you open in the in-app browser, Wikipedia answers, weather lookups, an internet speed test, or an AI provider or web search provider (Tavily or Keenable) using your own API key. Those requests go directly from your device to that service and are governed by its privacy policy.
 
 ## Data the app accesses
 This section applies to every version. The GitHub and F-Droid versions have a few extra features, listed under “GitHub and F-Droid versions only” below.
@@ -38,7 +38,9 @@ This section applies to every version. The GitHub and F-Droid versions have a fe
 - AI features (optional): If you add an API key for an AI provider (Google Gemini, Perplexity, OpenAI, Anthropic, Groq, Meta, OpenCode, OpenRouter, or a custom OpenAI-compatible endpoint you configure) and use AI answers, `@help` questions, Place Finder, or custom AI tools, your query and any personal context you provide are sent to that provider to generate a response. When you search with multiple models at once, the query is sent to each provider whose model you picked. OpenRouter (openrouter.ai) forwards requests to the underlying model provider according to your OpenRouter account settings; Quick Search identifies itself to OpenRouter only by app name and project URL. Scheduled Custom Info items in At a Glance send their saved prompt to the provider you chose at the times you schedule, in the background. Custom endpoints, such as a server on your local network, use unencrypted HTTP if you enter an http:// address. Request details may be logged to your device's logcat for troubleshooting, with API keys redacted, and are not sent to the developer.
 - Dictionary (optional): When the dictionary tool is enabled and you search for a definition (for example "define serendipity"), the word you look up is sent to the Free Dictionary API (api.dictionaryapi.dev) to fetch its definition. No API key or other personal data is included.
 - Weather (optional): When you look up the weather, the location name you type or save is sent to Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com) to find the place and fetch its forecast. The Google Play version never uses your device's location for this. No API key or other personal data is included.
+- Internet speed test (optional): When you run a speed test, Quick Search connects to Measurement Lab (M-Lab, measurementlab.net) to find a nearby test server, then exchanges random test data with that server to measure your download speed, upload speed, and latency. M-Lab collects your IP address and test results and publishes them as open data, under its [privacy policy](https://www.measurementlab.net/privacy/). Quick Search asks you to agree before the first test, and tests run only when you start them. Your searches and other personal data are not included.
 - World clock: City times are calculated on your device; no network request is made.
+- Quick Answer with Wikipedia: Wikipedia is the Quick Answer source unless you set up an AI provider, and you can choose between them in settings. When you ask for a Quick Answer from Wikipedia, your query is sent to Wikipedia (wikipedia.org), in your device's language and then in English if nothing is found, to fetch an article summary. No API key is needed. The request identifies Quick Search only by app name, version, and project URL, and like any web request, Wikipedia receives your IP address.
 - Quick Answer web search (optional): If you add a Tavily or Keenable API key, your Quick Answer or Place Finder query may be sent to the provider you use, Tavily (api.tavily.com) or Keenable (api.keenable.ai), to fetch web results for the answer. Only one provider is used per search. Keenable logs search requests (query, results, IP address, user agent) under its default policy.
 - Device status (At a Glance): Battery charging state, free storage, Do Not Disturb, airplane mode, hotspot, flashlight, and whether your Wi-Fi network needs a sign-in page. This is read on-device only to show At a Glance items and is not stored or shared.
 - Home widgets: If you add other apps' widgets to the Home widget panel, those widgets are provided and run by their own apps under their policies.
@@ -68,7 +70,8 @@ The features and permissions in this section are not in the Google Play version,
 - Show notification dots, notification history, At a Glance items, media controls, and reminders; lock apps; and run the gestures, floating button, and SpeedBump when you enable those features.
 - Maintain your preferences (pinned/hidden items, nicknames, filters, widget look, shortcuts).
 - Show websites you open in the in-app browser and block ads on them, unless you allow ads for a site.
-- Generate AI answers through the provider you choose, and fetch weather, dictionary definitions, and currency rates, when you request them.
+- Generate AI answers through the provider you choose, and fetch Wikipedia summaries, weather, dictionary definitions, and currency rates, when you request them.
+- Measure your internet speed when you run a speed test.
 - Launch external search providers you pick; those providers receive the query you submit.
 
 ## Data sharing and transfers
@@ -76,6 +79,8 @@ The features and permissions in this section are not in the Google Play version,
 - AI requests are sent directly from your device to the AI provider whose API key you added (over HTTPS for all built-in providers), and to Tavily or Keenable if you added one of their keys. These requests never pass through a developer server. How the provider, Tavily, or Keenable handles that data is governed by their own privacy policies and terms, which you should review before adding a key.
 - Web suggestions, when enabled, send your typed text to Google.
 - Weather lookups send the location name you enter to Open-Meteo, and dictionary lookups send the word to the Free Dictionary API.
+- Quick Answers from Wikipedia send your query to Wikipedia.
+- Speed tests share your IP address and test results with M-Lab, which publishes them as open data.
 - Queries you open with other search engines, and pages you open in the in-app browser, are sent to those websites at your direction.
 - Notification actions and replies you send from At a Glance go to the app that posted the notification.
 - Diagnostic logs (optional): Quick Search never sends logs automatically. If you choose to share a log from the app, for example to report a bug, it is shared through the app you pick, such as your email app. The log includes your device model, Android version, app version, memory details, the time, and Quick Search's own recent log output, which can include details of recent AI requests (with API keys redacted). Review the log before sending if you're concerned about its contents.
@@ -108,7 +113,7 @@ The features and permissions in this section are not in the Google Play version,
 - Request app uninstall: Used to open Android's uninstall dialog when you choose to uninstall an app. Android always asks you to confirm.
 - Biometric: Used through Android's system prompt for app lock, as described above.
 - Vibration: Used for haptic feedback.
-- Network: Used for web suggestions, AI features, the in-app browser, weather and dictionary lookups, currency rates, website icons, and external searches, as described above.
+- Network: Used for web suggestions, AI features, Wikipedia answers, the in-app browser, weather and dictionary lookups, internet speed tests, currency rates, website icons, and external searches, as described above.
 - Local network / Nearby devices (optional, Android 17 and later): Used only to open pages on your local network in the in-app browser and to reach an AI provider you run on a local server. Quick Search asks for it only when you use one of these.
 - Network and Wi-Fi state: Used only for At a Glance items that show Wi-Fi sign-in and hotspot status.
 
@@ -119,6 +124,7 @@ The features and permissions in this section are not in the Google Play version,
 ## Your choices
 - Turn off web suggestions in settings to stop sending typed text to Google.
 - Do not add an AI provider API key if you do not want queries sent to AI providers; remove keys and personal context in settings to stop further use.
+- Don't run the internet speed test, or turn it off in Tools settings, if you do not want your IP address and results published by M-Lab.
 - Set “Open results in” to your default browser in Search Engine settings to open web results there instead of the in-app browser.
 - Clear or turn off search history in settings.
 - Don't grant, or revoke, Usage Access to keep app usage data inaccessible.
