@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -62,6 +61,7 @@ import com.tk.quicksearch.search.apps.TopResultIndicatorTopPadding
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.apps.rememberPinnedGridDragModifier
 import com.tk.quicksearch.search.apps.AppIconShape
+import com.tk.quicksearch.search.apps.rememberAppIconContainerShape
 import com.tk.quicksearch.search.data.appShortcutRepository.rememberShortcutIcon
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.apps.swipeGestures.AppSwipeDirection
@@ -84,15 +84,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 internal const val FolderPreviewSlotCount = 4
-// Four icons in a 2×2 grid whose corners just fit inside the round backdrop.
+// Four icons in a 2×2 grid whose corners just fit inside a round backdrop, the tightest shape.
 private const val FolderPreviewIconScale = 0.34f
 private const val FolderPreviewGapScale = 0.03f
 private const val FolderMergeTargetScale = 1.12f
 private val FolderBorderWidth = 1.dp
-// Matches the app icon in an app's long-press menu header.
-
-/** Folders are always round, whatever the app icon shape. */
-internal val FolderBackdropShape: Shape = AppShapes.full
 
 @Composable
 internal fun folderBackdropColor(showWallpaperBackground: Boolean, color: Int? = null): Color =
@@ -133,6 +129,7 @@ internal fun FolderGridItem(
         isPredicted: Boolean = false,
         isFlatResult: Boolean = false,
         showFullName: Boolean = false,
+        themedIconsEnabled: Boolean = false,
 ) {
     val view = LocalView.current
     val indicatorAlpha by rememberPredictedSubmitIndicatorAlpha(isPredicted)
@@ -277,6 +274,7 @@ internal fun FolderGridItem(
                             appIconShape = appIconShape,
                             showWallpaperBackground = showWallpaperBackground,
                             color = folder.color,
+                            themedIconsEnabled = themedIconsEnabled,
                     )
                 }
             }
@@ -408,7 +406,10 @@ internal fun moveFolderToWidgetsPanelRow(onDismiss: () -> Unit, onMove: () -> Un
                 },
         )
 
-/** Round folder backdrop with a 2×2 preview of the first four member icons. */
+/**
+ * Folder backdrop in the shape of the app icons around it, with a 2×2 preview of the first four
+ * member icons. [themedIconsEnabled] is whether those app icons can show as themed icons.
+ */
 @Composable
 internal fun FolderPreviewIcon(
         members: List<AppFolderMember>,
@@ -417,19 +418,24 @@ internal fun FolderPreviewIcon(
         appIconShape: AppIconShape,
         showWallpaperBackground: Boolean,
         color: Int? = null,
+        themedIconsEnabled: Boolean = false,
 ) {
+    val shape =
+            rememberAppIconContainerShape(
+                    appIconShape = appIconShape,
+                    showsThemedIcons = themedIconsEnabled && iconPackPackage == null,
+            )
     val previewIconSize = iconSize * FolderPreviewIconScale
     val gap = iconSize * FolderPreviewGapScale
     val previewMembers = members.take(FolderPreviewSlotCount)
     Box(
             modifier =
                     Modifier.size(iconSize)
-                            .clip(FolderBackdropShape)
-                            .background(folderBackdropColor(showWallpaperBackground, color))
+                            .background(folderBackdropColor(showWallpaperBackground, color), shape)
                             .border(
                                     width = FolderBorderWidth,
                                     color = AppColors.FolderTileBorder,
-                                    shape = FolderBackdropShape,
+                                    shape = shape,
                             ),
             contentAlignment = Alignment.Center,
     ) {

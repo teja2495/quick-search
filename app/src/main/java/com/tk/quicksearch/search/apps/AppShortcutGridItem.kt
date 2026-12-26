@@ -95,6 +95,7 @@ internal fun AppShortcutGridItem(
         isMergeTarget: Boolean = false,
         showWallpaperBackground: Boolean = false,
         onHoldChange: ((Boolean) -> Unit)? = null,
+        themedIconsEnabled: Boolean = false,
 ) {
     val view = LocalView.current
     val displayName = shortcutDisplayName(shortcut)
@@ -225,6 +226,7 @@ internal fun AppShortcutGridItem(
                             iconPackPackage = iconPackPackage,
                             appIconShape = appIconShape,
                             showWallpaperBackground = showWallpaperBackground,
+                            themedIconsEnabled = themedIconsEnabled,
                     )
                 } else Box(modifier = Modifier.size(iconSize), contentAlignment = Alignment.Center) {
                     val mainIcon = shortcutIcon ?: appIcon

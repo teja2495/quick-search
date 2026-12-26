@@ -525,6 +525,7 @@ internal fun AppGrid(
                         Spacer(modifier = Modifier.fillMaxWidth())
                     } else if (entry is AppGridEntry.Folder) {
                         FolderGridItem(
+                                themedIconsEnabled = themedIconsEnabled,
                                 modifier = Modifier.fillMaxWidth(),
                                 folder = entry.folder,
                                 onClick = { onFolderClick(entry.folder) },
@@ -548,6 +549,7 @@ internal fun AppGrid(
                         )
                     } else if (entry is AppGridEntry.Shortcut) {
                         AppShortcutGridItem(
+                                themedIconsEnabled = themedIconsEnabled,
                                 modifier = Modifier.fillMaxWidth(),
                                 shortcut = entry.shortcut,
                                 onClick = onAppShortcutClick,
@@ -642,6 +644,7 @@ internal fun AppGrid(
                             )
                         } else if (entry is AppGridEntry.Folder) {
                             FolderGridItem(
+                                    themedIconsEnabled = themedIconsEnabled,
                                     modifier = tileModifier,
                                     folder = entry.folder,
                                     onClick = { onFolderClick(entry.folder) },
@@ -677,6 +680,7 @@ internal fun AppGrid(
                             )
                         } else if (entry is AppGridEntry.Shortcut) {
                             AppShortcutGridItem(
+                                    themedIconsEnabled = themedIconsEnabled,
                                     modifier = tileModifier,
                                     shortcut = entry.shortcut,
                                     onClick = onAppShortcutClick,

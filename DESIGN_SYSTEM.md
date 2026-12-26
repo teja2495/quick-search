@@ -255,6 +255,9 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
   `displaySmall`, pointing at it, with a level-3 shadow. Letter rows are shorter than 48dp, which a
   dense index needs; dragging along the column covers the gap. Other sorts and search results keep
   `LazyGridVerticalScrollbar`.
+- **Folder shape.** Folder tiles take the shape of the app icons beside them
+  (`rememberAppIconContainerShape`): the user's corner radius when Circular App Icons is on, a circle
+  for themed icons, otherwise the device's icon shape.
 - **All Apps folders.** Material 3 has no launcher folder pattern. The All Apps drawer groups apps the
   way the Pinned tab does, with the same shared pieces (`FolderMergeState`, `FolderGridItem`,
   `AppFolderPopup`): hold an app and rest it on another to make a folder. The drawer's folders are its own

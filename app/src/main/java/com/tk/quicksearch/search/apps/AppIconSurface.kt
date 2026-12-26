@@ -199,6 +199,7 @@ internal fun AppIconSurface(
                         iconPackPackage = iconPackPackage,
                         appIconShape = appIconShape,
                         showWallpaperBackground = showWallpaperBackground,
+                        themedIconsEnabled = themedIconsEnabled && !hasCustomIconPack,
                 )
             } else if (showThemedIcon && monochromeData != null) {
                 Box(
