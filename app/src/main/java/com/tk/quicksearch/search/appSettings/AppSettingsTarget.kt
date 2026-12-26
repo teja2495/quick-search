@@ -21,6 +21,7 @@ enum class AppSettingsAction(internal val perform: (AppSettingsDestinationHandle
     REFRESH_DATA({ it.onRefreshData() }),
     SEND_FEEDBACK({ it.onSendFeedback() }),
     RATE_QUICK_SEARCH({ it.onRateQuickSearch() }),
+    FOLLOW_ON_REDDIT({ it.onOpenSubreddit() }),
     DEVELOPMENT({ it.onOpenDevelopmentPage() }),
     SET_DEFAULT_ASSISTANT({ it.onSetDefaultAssistant() }),
     SET_DEFAULT_LAUNCHER({ it.onSetDefaultLauncher() }),

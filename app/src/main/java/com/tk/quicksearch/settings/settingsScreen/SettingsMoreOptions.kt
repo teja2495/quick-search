@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.style.TextAlign
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
+import com.tk.quicksearch.app.navigation.launchSubreddit
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
@@ -170,6 +171,12 @@ fun SettingsMoreOptions(
                 description = stringResource(R.string.settings_feedback_rate_desc),
                 iconResId = R.drawable.google_play,
                 actionOnPress = onRateApp,
+            ),
+            SettingsCardItem(
+                title = stringResource(R.string.nudge_reddit_title),
+                description = stringResource(R.string.nudge_reddit_desc),
+                iconResId = R.drawable.reddit,
+                actionOnPress = { launchSubreddit(context) },
             ),
             SettingsCardItem(
                 title = stringResource(R.string.settings_feedback_github_title),

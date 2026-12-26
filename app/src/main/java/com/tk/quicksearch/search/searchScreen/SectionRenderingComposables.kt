@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.tk.quicksearch.search.nudge.NudgeCard
 import com.tk.quicksearch.search.appSettings.AppSettingsResultsSection
 import com.tk.quicksearch.search.appShortcuts.AppShortcutResultsSection
 import com.tk.quicksearch.search.apps.AppGridView
@@ -184,17 +185,7 @@ private fun renderAppsSection(
         if (!appsParams.isSearching) {
             LaunchedEffect(Unit) { StartupTrace.mark("QS.Home.AppSectionRendered") }
         }
-        val shouldShowUpdateCard = appsParams.showUpdateCard
-        val renderPromptCardsFirst = shouldShowUpdateCard && appsParams.oneHandedMode
-
-        if (renderPromptCardsFirst) {
-            UpdateQuickSearchCard(
-                showWallpaperBackground = appsParams.showWallpaperBackground,
-                isReadyToInstall = appsParams.isUpdateReadyToInstall,
-                onClick = appsParams.onUpdateClick,
-                onNotNowClick = appsParams.onUpdateNotNowClick,
-            )
-        }
+        if (appsParams.oneHandedMode) renderNudge(appsParams)
         // Flat layout: the grid gets the same edge-to-edge divider below it as every other home item.
         // Card layout: search results get a little extra room above and below so the icons don't
         // crowd the result cards; the Home suggestions keep their spacing.
@@ -259,15 +250,20 @@ private fun renderAppsSection(
                 folderActions = appsParams.appFolderActions,
             )
         }
-        if (!renderPromptCardsFirst && shouldShowUpdateCard) {
-            UpdateQuickSearchCard(
-                showWallpaperBackground = appsParams.showWallpaperBackground,
-                isReadyToInstall = appsParams.isUpdateReadyToInstall,
-                onClick = appsParams.onUpdateClick,
-                onNotNowClick = appsParams.onUpdateNotNowClick,
-            )
-        }
+        if (!appsParams.oneHandedMode) renderNudge(appsParams)
     }
+}
+
+/** Renders the current nudge next to the app grid, if there is one. */
+@Composable
+private fun renderNudge(appsParams: AppsSectionParams) {
+    val nudge = appsParams.nudge ?: return
+    NudgeCard(
+        nudge = nudge,
+        showWallpaperBackground = appsParams.showWallpaperBackground,
+        onClick = { appsParams.onNudgeClick(nudge) },
+        onDismiss = { appsParams.onNudgeDismiss(nudge) },
+    )
 }
 
 /** Renders the app shortcuts section if it should be displayed. */

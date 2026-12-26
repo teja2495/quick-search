@@ -5,6 +5,7 @@ import com.tk.quicksearch.app.navigation.AppSettingsDestinationHandlers
 import com.tk.quicksearch.app.navigation.handleAppSettingsDestination
 import com.tk.quicksearch.app.navigation.launchDevelopmentPage
 import com.tk.quicksearch.app.navigation.launchRateQuickSearch
+import com.tk.quicksearch.app.navigation.launchSubreddit
 import com.tk.quicksearch.app.navigation.openDefaultAssistantSettings
 import com.tk.quicksearch.app.navigation.openDefaultLauncherSettings
 import com.tk.quicksearch.search.appSettings.AppSettingsTarget
@@ -37,6 +38,10 @@ internal fun handleOverlayAppSettingDestination(
                 },
                 onRateQuickSearch = {
                     launchRateQuickSearch(context)
+                    closeIfNeeded()
+                },
+                onOpenSubreddit = {
+                    launchSubreddit(context)
                     closeIfNeeded()
                 },
                 onOpenDevelopmentPage = {

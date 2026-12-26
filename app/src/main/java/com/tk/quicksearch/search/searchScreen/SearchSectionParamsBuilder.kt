@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.appSettings.AppSettingResult
 import com.tk.quicksearch.search.appSettings.BooleanSettings
@@ -105,8 +106,8 @@ internal fun buildSectionParams(
     onReorderPinnedAppGrid: (List<String>, List<AppInfo>, List<StaticShortcut>) -> Unit,
     appFolderActions: com.tk.quicksearch.search.folders.AppGridFolderActions?,
     onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
-    onUpdateClick: () -> Unit,
-    onUpdateNotNowClick: () -> Unit,
+    onNudgeClick: (Nudge) -> Unit,
+    onNudgeDismiss: (Nudge) -> Unit,
     getFileNickname: (String) -> String?,
     getContactNickname: (Long) -> String?,
     getSettingNickname: (String) -> String?,
@@ -529,12 +530,12 @@ internal fun buildSectionParams(
             derivedState.visibleRowCount, state.appGridColumns, state.appIconSizeStep,
             state.selectedIconPackPackage, state.appIconShape, state.themedIconsEnabled, state.showAppLabels,
             state.oneHandedMode, state.isInitializing, state.startupPhase, state.showWallpaperBackground,
-            state.notificationDotsEnabled, state.notificationCountsEnabled, state.showUpdateCard, state.isUpdateReadyToInstall,
+            state.notificationDotsEnabled, state.notificationCountsEnabled, state.nudge,
             state.pinnedAppShortcutsInAppGrid, state.pinnedAppShortcuts, state.pinnedAppGridOrder,
             state.appFolders, isOverlayPresentation, onAppShortcutClick, onDisableAppShortcut, onAppClick,
             onOpenInSplitScreen, onAppInfoClick, onUninstallClick, onHideApp, onPinApp, onUnpinApp,
             onReorderPinnedApps, onReorderPinnedAppGrid, appFolderActions, onSuggestionTabSelected,
-            onUpdateClick, onUpdateNotNowClick, getAppNickname, onUpdateNicknameDialogState,
+            onNudgeClick, onNudgeDismiss, getAppNickname, onUpdateNicknameDialogState,
             onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, allAppsDrawerApps, pinnedGridShortcutActions,
         ) {
             AppsSectionParams(
@@ -589,10 +590,9 @@ internal fun buildSectionParams(
                 showWallpaperBackground = state.showWallpaperBackground,
                 notificationDotsEnabled = state.notificationDotsEnabled,
                 notificationCountsEnabled = state.notificationCountsEnabled,
-                showUpdateCard = state.showUpdateCard && !derivedState.isSearching && !isOverlayPresentation,
-                isUpdateReadyToInstall = state.isUpdateReadyToInstall,
-                onUpdateClick = onUpdateClick,
-                onUpdateNotNowClick = onUpdateNotNowClick,
+                nudge = state.nudge.takeUnless { derivedState.isSearching || isOverlayPresentation },
+                onNudgeClick = onNudgeClick,
+                onNudgeDismiss = onNudgeDismiss,
                 pinnedGridAppShortcuts =
                     if (state.pinnedAppShortcutsInAppGrid && !derivedState.isSearching) {
                         state.pinnedAppShortcuts

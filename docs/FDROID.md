@@ -8,7 +8,7 @@ This project ships three published **distribution flavors** from one codebase:
 | `github` | `assembleGithubRelease` | GitHub releases |
 | `fdroid` | `assembleFdroidRelease` | [F-Droid](https://f-droid.org/) |
 
-The `googlePlay` and `github` flavors keep Google Play in-app review and in-app updates. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, uses the system font, and defaults web suggestions to off.
+Only the `googlePlay` flavor has Google Play in-app review and in-app updates; `github` updates through GitHub releases. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, uses the system font, and defaults web suggestions to off.
 
 ## Build locally
 

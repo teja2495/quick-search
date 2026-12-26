@@ -1125,6 +1125,10 @@
     <string name="update_card_title">క్విక్ సెర్చ్ కోసం కొత్త అప్‌డేట్ అందుబాటులో ఉంది!</string>
     <string name="action_update">అప్‌డేట్ చేయండి</string>
     <string name="update_card_ready_title">అప్‌డేట్ డౌన్‌లోడ్ అయింది. ఇన్‌స్టాలేషన్ పూర్తి చేయడానికి Quick Search‌ను రీస్టార్ట్ చేయండి.</string>
+    <string name="action_rate">రేటింగ్ ఇవ్వండి</string>
+    <string name="nudge_reddit_title">Reddit‌లో మమ్మల్ని అనుసరించండి</string>
+    <string name="nudge_reddit_desc">చర్చల్లో పాల్గొనండి, అభిప్రాయాలను పంచుకోండి, అప్‌డేట్‌లు పొందండి</string>
+    <string name="nudge_reddit_action">Reddit తెరవండి</string>
     <string name="action_restart">రీస్టార్ట్ చేయండి</string>
     <string name="settings_github_updates_title">అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
     <string name="settings_github_updates_desc">GitHubలో కొత్త వెర్షన్ ఉన్నప్పుడు హోమ్‌లో కార్డ్ చూపండి</string>

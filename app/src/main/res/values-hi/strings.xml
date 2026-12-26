@@ -1125,6 +1125,10 @@
     <string name="update_card_title">क्विक सर्च के लिए नया अपडेट उपलब्ध है!</string>
     <string name="action_update">अपडेट करें</string>
     <string name="update_card_ready_title">अपडेट डाउनलोड हो गया। इंस्टॉल पूरा करने के लिए Quick Search को रीस्टार्ट करें।</string>
+    <string name="action_rate">रेट करें</string>
+    <string name="nudge_reddit_title">Reddit पर हमें फ़ॉलो करें</string>
+    <string name="nudge_reddit_desc">चर्चाओं में शामिल हों, फ़ीडबैक दें और अपडेट पाएं</string>
+    <string name="nudge_reddit_action">Reddit खोलें</string>
     <string name="action_restart">रीस्टार्ट करें</string>
     <string name="settings_github_updates_title">अपडेट देखें</string>
     <string name="settings_github_updates_desc">GitHub पर नया वर्शन आने पर होम पर कार्ड दिखाएं</string>

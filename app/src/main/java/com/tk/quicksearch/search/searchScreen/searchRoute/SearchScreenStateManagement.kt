@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
@@ -79,8 +80,8 @@ internal fun SearchScreenStateManagement(
     onReorderPinnedAppGrid: (List<String>, List<AppInfo>, List<StaticShortcut>) -> Unit = { _, _, _ -> },
     appFolderActions: com.tk.quicksearch.search.folders.AppGridFolderActions? = null,
     onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
-    onUpdateClick: () -> Unit,
-    onUpdateNotNowClick: () -> Unit,
+    onNudgeClick: (Nudge) -> Unit,
+    onNudgeDismiss: (Nudge) -> Unit,
     onContactClick: (ContactInfo) -> Unit,
     onShowContactMethods: (ContactInfo) -> Unit,
     onCallContact: (ContactInfo) -> Unit,
@@ -483,8 +484,8 @@ internal fun SearchScreenStateManagement(
             onReorderPinnedAppGrid = onReorderPinnedAppGrid,
             appFolderActions = appFolderActions,
             onSuggestionTabSelected = onSuggestionTabSelected,
-            onUpdateClick = onUpdateClick,
-            onUpdateNotNowClick = onUpdateNotNowClick,
+            onNudgeClick = onNudgeClick,
+            onNudgeDismiss = onNudgeDismiss,
             getFileNickname = getFileNickname,
             getContactNickname = getContactNickname,
             getSettingNickname = getSettingNickname,

@@ -1051,6 +1051,10 @@
     <string name="update_card_title">มีอัปเดตใหม่สำหรับ Quick Search!</string>
     <string name="action_update">อัปเดต</string>
     <string name="update_card_ready_title">ดาวน์โหลดอัปเดตแล้ว รีสตาร์ท Quick Search เพื่อติดตั้งให้เสร็จสิ้น</string>
+    <string name="action_rate">ให้คะแนน</string>
+    <string name="nudge_reddit_title">ติดตามเราบน Reddit</string>
+    <string name="nudge_reddit_desc">ร่วมพูดคุย แสดงความคิดเห็น และรับข่าวสารล่าสุด</string>
+    <string name="nudge_reddit_action">เปิด Reddit</string>
     <string name="action_restart">รีสตาร์ท</string>
     <string name="settings_github_updates_title">ตรวจหาอัปเดต</string>
     <string name="settings_github_updates_desc">แสดงการ์ดบนหน้าแรกเมื่อมีเวอร์ชันใหม่ใน GitHub</string>

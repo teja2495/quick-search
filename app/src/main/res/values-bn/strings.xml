@@ -1125,6 +1125,10 @@
     <string name="update_card_title">Quick Search এর জন্য নতুন আপডেট উপলব্ধ!</string>
     <string name="action_update">আপডেট</string>
     <string name="update_card_ready_title">আপডেট ডাউনলোড হয়েছে। ইনস্টল করা শেষ করতে Quick Search পুনরায় চালু করুন।</string>
+    <string name="action_rate">রেট দিন</string>
+    <string name="nudge_reddit_title">Reddit-এ আমাদের অনুসরণ করুন</string>
+    <string name="nudge_reddit_desc">আলোচনায় যোগ দিন, মতামত জানান এবং আপডেট পান</string>
+    <string name="nudge_reddit_action">Reddit খুলুন</string>
     <string name="action_restart">রিস্টার্ট করুন</string>
     <string name="settings_github_updates_title">আপডেট চেক করুন</string>
     <string name="settings_github_updates_desc">GitHub-এ নতুন ভার্সন এলে হোমে একটি কার্ড দেখান</string>

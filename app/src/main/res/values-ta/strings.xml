@@ -1125,6 +1125,10 @@
     <string name="update_card_title">Quick Search க்கு புதிய புதுப்பிப்பு கிடைக்கிறது!</string>
     <string name="action_update">புதுப்பிக்கவும்</string>
     <string name="update_card_ready_title">புதுப்பிப்பு பதிவிறக்கப்பட்டது. நிறுவுவதை முடிக்க Quick Search ஐ மறுதொடக்கம் செய்யவும்.</string>
+    <string name="action_rate">மதிப்பிடு</string>
+    <string name="nudge_reddit_title">Reddit-இல் எங்களைப் பின்தொடருங்கள்</string>
+    <string name="nudge_reddit_desc">விவாதங்களில் சேருங்கள், கருத்துகளைப் பகிருங்கள், புதிய தகவல்களைப் பெறுங்கள்</string>
+    <string name="nudge_reddit_action">Reddit-ஐத் திற</string>
     <string name="action_restart">மறுதொடக்கம்</string>
     <string name="settings_github_updates_title">புதுப்பிப்புகளைச் சரிபார்</string>
     <string name="settings_github_updates_desc">GitHub இல் புதிய பதிப்பு வரும்போது முகப்பில் கார்டைக் காட்டு</string>

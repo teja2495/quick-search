@@ -1,6 +1,8 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import com.tk.quicksearch.search.nudge.Nudge
+import com.tk.quicksearch.search.nudge.NudgePolicy
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
@@ -241,7 +243,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
     }
 
     // ============================================================================
-    // In-App Review Preferences
+    // App Usage Preferences
     // ============================================================================
 
     fun getFirstAppOpenTime(): Long = timingPrefs.getLong(UiPreferences.KEY_FIRST_APP_OPEN_TIME, 0L)
@@ -264,50 +266,101 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             .apply()
     }
 
-    fun getInAppReviewLastRequestedAt(): Long =
-        timingPrefs.getLong(UiPreferences.KEY_IN_APP_REVIEW_LAST_REQUESTED_AT, 0L)
+    /** Whether they have used the app enough to be asked for something. The defaults are for rating it. */
+    fun isEstablishedUser(
+        totalAppLaunchCount: Int,
+        minDaysUsed: Long = ESTABLISHED_USER_MIN_DAYS_USED,
+        minAppLaunches: Int = ESTABLISHED_USER_MIN_APP_LAUNCHES,
+    ): Boolean {
+        val firstOpenTime = getFirstAppOpenTime()
+        return firstOpenTime != 0L &&
+            totalAppLaunchCount >= minAppLaunches &&
+            System.currentTimeMillis() - firstOpenTime >= minDaysUsed * DAY_IN_MILLIS
+    }
+
+    /**
+     * Whether Google's in-app review sheet may be asked for. It handles the first
+     * [MAX_IN_APP_REVIEWS] asks. Google never reports whether the sheet appeared or the user rated,
+     * so each request counts, and the Rate nudge takes over afterwards.
+     */
+    fun shouldRequestInAppReview(totalAppLaunchCount: Int): Boolean =
+        !hasUsedAllInAppReviews() &&
+            isEstablishedUser(totalAppLaunchCount) &&
+            hasInAppReviewGapPassed() &&
+            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.FOLLOW_ON_REDDIT))
 
     fun recordInAppReviewRequested() {
         timingPrefs
             .edit()
+            .putInt(UiPreferences.KEY_IN_APP_REVIEW_REQUEST_COUNT, getInAppReviewRequestCount() + 1)
             .putLong(UiPreferences.KEY_IN_APP_REVIEW_LAST_REQUESTED_AT, System.currentTimeMillis())
             .apply()
     }
 
-    /**
-     * Whether an established user may be asked for an in-app review. Google decides whether the
-     * review sheet actually appears, so a request is recorded whether or not it was shown.
-     */
-    fun shouldRequestInAppReview(totalAppLaunchCount: Int): Boolean {
-        if (!RATE_QUICK_SEARCH_ENABLED) return false
+    /** Whether the review sheet has had its asks, and long enough ago for the Rate nudge to follow. */
+    fun isRateNudgeDue(): Boolean =
+        hasUsedAllInAppReviews() &&
+            hasInAppReviewGapPassed() &&
+            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.FOLLOW_ON_REDDIT))
 
-        val firstOpenTime = getFirstAppOpenTime()
-        if (firstOpenTime == 0L) return false
-        if (totalAppLaunchCount < IN_APP_REVIEW_MIN_APP_LAUNCHES) return false
+    /** Comes later than the first rating ask, and never close to one. */
+    fun isRedditNudgeDue(totalAppLaunchCount: Int): Boolean =
+        isEstablishedUser(
+            totalAppLaunchCount = totalAppLaunchCount,
+            minDaysUsed = REDDIT_NUDGE_MIN_DAYS_USED,
+            minAppLaunches = REDDIT_NUDGE_MIN_APP_LAUNCHES,
+        ) &&
+            hasRatingAndRedditGapPassed(getInAppReviewLastRequestedAt()) &&
+            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.RATE_APP))
 
-        val now = System.currentTimeMillis()
-        if (now - firstOpenTime < IN_APP_REVIEW_MIN_DAYS_USED * DAY_IN_MILLIS) return false
+    private fun hasRatingAndRedditGapPassed(since: Long): Boolean =
+        NudgePolicy.hasPassed(since, RATING_AND_REDDIT_GAP_DAYS, now = System.currentTimeMillis())
 
-        val lastRequestedAt = getInAppReviewLastRequestedAt()
-        return lastRequestedAt == 0L || now - lastRequestedAt >= IN_APP_REVIEW_COOLDOWN_MS
-    }
+    private fun hasUsedAllInAppReviews(): Boolean = getInAppReviewRequestCount() >= MAX_IN_APP_REVIEWS
+
+    private fun hasInAppReviewGapPassed(): Boolean =
+        NudgePolicy.hasPassed(
+            since = getInAppReviewLastRequestedAt(),
+            days = IN_APP_REVIEW_GAP_DAYS,
+            now = System.currentTimeMillis(),
+        )
+
+    private fun getInAppReviewLastRequestedAt(): Long =
+        timingPrefs.getLong(UiPreferences.KEY_IN_APP_REVIEW_LAST_REQUESTED_AT, 0L)
+
+    /** Users asked before requests were counted have a request time but no count: that is one ask. */
+    private fun getInAppReviewRequestCount(): Int =
+        timingPrefs.getInt(
+            UiPreferences.KEY_IN_APP_REVIEW_REQUEST_COUNT,
+            if (getInAppReviewLastRequestedAt() == 0L) 0 else 1,
+        )
 
     // ============================================================================
-    // App Update Prompt Preferences
+    // Nudge Preferences
     // ============================================================================
 
-    fun shouldShowUpdateCard(): Boolean {
-        val lastDismissedAt = timingPrefs.getLong(UiPreferences.KEY_UPDATE_CARD_LAST_DISMISSED_AT, 0L)
-        return lastDismissedAt == 0L ||
-            System.currentTimeMillis() - lastDismissedAt >= UPDATE_CARD_DISMISS_COOLDOWN_MS
+    fun getNudgeLastAnsweredAt(nudge: Nudge): Long = timingPrefs.getLong(nudge.lastAnsweredKey, 0L)
+
+    fun recordNudgeAnswered(nudge: Nudge) {
+        timingPrefs.edit().putLong(nudge.lastAnsweredKey, System.currentTimeMillis()).apply()
     }
 
-    fun recordUpdateCardDismissed() {
-        timingPrefs
-            .edit()
-            .putLong(UiPreferences.KEY_UPDATE_CARD_LAST_DISMISSED_AT, System.currentTimeMillis())
-            .apply()
+    fun isNudgeCompleted(nudge: Nudge): Boolean = timingPrefs.getBoolean(completedKey(nudge), false)
+
+    fun recordNudgeCompleted(nudge: Nudge) {
+        timingPrefs.edit().putBoolean(completedKey(nudge), true).apply()
     }
+
+    /** Counts the dismissal, and completes the nudge once it reaches [Nudge.maxDismissals]. */
+    fun recordNudgeDismissed(nudge: Nudge) {
+        val maxDismissals = nudge.maxDismissals ?: return
+        val key = "${nudge.lastAnsweredKey}_dismissals"
+        val dismissals = timingPrefs.getInt(key, 0) + 1
+        timingPrefs.edit().putInt(key, dismissals).apply()
+        if (dismissals >= maxDismissals) recordNudgeCompleted(nudge)
+    }
+
+    private fun completedKey(nudge: Nudge): String = "${nudge.lastAnsweredKey}_completed"
 
     // ============================================================================
     // Quick Answer Web Search Fallback Tip Preferences
@@ -564,20 +617,22 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         const val KEY_WORD_CLOCK_THINKING_ENABLED = "word_clock_thinking_enabled"
         const val KEY_DICTIONARY_GROUNDING_ENABLED = "dictionary_grounding_enabled"
         const val KEY_DICTIONARY_THINKING_ENABLED = "dictionary_thinking_enabled"
-        // In-app review keys
+        // App usage keys
         const val KEY_FIRST_APP_OPEN_TIME = "first_app_open_time"
         const val KEY_APP_OPEN_COUNT = "app_open_count"
         const val KEY_IN_APP_REVIEW_LAST_REQUESTED_AT = "in_app_review_last_requested_at"
-
-        const val KEY_UPDATE_CARD_LAST_DISMISSED_AT = "update_card_last_dismissed_at"
+        const val KEY_IN_APP_REVIEW_REQUEST_COUNT = "in_app_review_request_count"
         const val KEY_WEB_SEARCH_FALLBACK_TIP_LAST_SHOWN_AT =
             "web_search_fallback_tip_last_shown_at"
 
         private const val DAY_IN_MILLIS = 24 * 60 * 60 * 1000L
-        private const val IN_APP_REVIEW_MIN_DAYS_USED = 7L
-        private const val IN_APP_REVIEW_MIN_APP_LAUNCHES = 10
-        private const val IN_APP_REVIEW_COOLDOWN_MS = 90 * DAY_IN_MILLIS
-        private const val UPDATE_CARD_DISMISS_COOLDOWN_MS = 4 * DAY_IN_MILLIS
+        private const val MAX_IN_APP_REVIEWS = 2
+        private const val IN_APP_REVIEW_GAP_DAYS = 30
+        private const val REDDIT_NUDGE_MIN_DAYS_USED = 21L
+        private const val REDDIT_NUDGE_MIN_APP_LAUNCHES = 20
+        private const val RATING_AND_REDDIT_GAP_DAYS = 7
+        private const val ESTABLISHED_USER_MIN_DAYS_USED = 7L
+        private const val ESTABLISHED_USER_MIN_APP_LAUNCHES = 10
 
         fun appIconSizeScale(step: Int): Float {
             val normalized = step.coerceIn(MIN_APP_ICON_SIZE_STEP, MAX_APP_ICON_SIZE_STEP)

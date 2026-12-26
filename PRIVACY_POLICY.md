@@ -83,7 +83,7 @@ The features and permissions in this section are not in the Google Play version,
   - Daily currency exchange rates for the currency converter, from the open currency-api dataset (served from cdn.jsdelivr.net, with latest.currency-api.pages.dev as a mirror) and, as a last fallback, the European Central Bank (ecb.europa.eu).
   - Website icons from Google (google.com/s2/favicons) when you add a custom search engine, which sends that site's domain.
   - Website icons for bookmarks, fetched directly from the bookmarked site, which receives the request like any other visit.
-  - Google Play's in-app review service in the Google Play and GitHub versions, and its in-app update service in the Google Play version.
+  - Google Play's in-app review and in-app update services in the Google Play version.
 
 ## Storage and retention
 - Preferences, notes, reminders, notification history, in-app browser cookies and site data, and caches are stored locally on your device. API keys and AI personal context are stored encrypted when the device supports it.

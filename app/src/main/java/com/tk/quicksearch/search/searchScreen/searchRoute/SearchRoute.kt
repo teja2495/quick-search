@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.search.nudge.performNudgeAction
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
@@ -50,7 +51,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.BooleanSettings
-import com.tk.quicksearch.app.UpdateHelper
 import com.tk.quicksearch.search.core.ItemCustomizationRemover
 import com.tk.quicksearch.search.core.LocalItemCustomizationRemover
 import com.tk.quicksearch.search.core.SearchUiState
@@ -468,16 +468,13 @@ fun SearchRoute(
                     )
                 },
             onSuggestionTabSelected = viewModel::setSelectedAppSuggestionTab,
-            onUpdateClick = {
+            onNudgeClick = { nudge ->
                 (context as? Activity)?.let { activity ->
-                    if (uiState.isUpdateReadyToInstall) {
-                        UpdateHelper.completeUpdate(activity)
-                    } else {
-                        UpdateHelper.startUpdate(activity, viewModel::onUpdateStateChanged)
-                    }
+                    viewModel.nudgeCoordinator.onActed(nudge)
+                    performNudgeAction(nudge, activity, viewModel::onUpdateStateChanged)
                 }
             },
-            onUpdateNotNowClick = viewModel::dismissUpdateForNow,
+            onNudgeDismiss = { nudge -> viewModel.nudgeCoordinator.onDismissed(nudge) },
             onContactClick = { contact: com.tk.quicksearch.search.models.ContactInfo ->
                 viewModel.openContact(contact)
             },

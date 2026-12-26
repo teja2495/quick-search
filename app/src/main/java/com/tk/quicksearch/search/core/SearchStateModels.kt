@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -241,10 +242,8 @@ data class SearchFeatureState(
         val numberSearchEnabled: Boolean = false,
         // Assistant launch voice mode
         val assistantLaunchVoiceModeEnabled: Boolean = false,
-        // Usage permission banner
-        // Home screen prompt card
-        val showUpdateCard: Boolean = false,
-        val isUpdateReadyToInstall: Boolean = false,
+        // Home nudge card
+        val nudge: Nudge? = null,
 )
 
 // ---------------------------------------------------------------------------

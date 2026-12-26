@@ -258,6 +258,13 @@ class AppSettingsRepository(
                 )
             }
             addNavigation(
+                id = "app_settings_follow_on_reddit",
+                titleRes = R.string.nudge_reddit_title,
+                descriptionRes = R.string.nudge_reddit_desc,
+                destination = AppSettingsAction.FOLLOW_ON_REDDIT,
+                keywords = listOf("subreddit", "community", "join"),
+            )
+            addNavigation(
                 id = "app_settings_development",
                 titleRes = R.string.settings_feedback_github_title,
                 descriptionRes = R.string.settings_feedback_github_desc,

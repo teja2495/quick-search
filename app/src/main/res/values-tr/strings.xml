@@ -1125,6 +1125,10 @@
     <string name="update_card_title">Quick Search için yeni bir güncelleme mevcut!</string>
     <string name="action_update">Güncelle</string>
     <string name="update_card_ready_title">Güncelleme indirildi. Kurulumu tamamlamak için Quick Search’ü yeniden başlatın.</string>
+    <string name="action_rate">Değerlendir</string>
+    <string name="nudge_reddit_title">Bizi Reddit\'te takip et</string>
+    <string name="nudge_reddit_desc">Tartışmalara katıl, geri bildirim paylaş ve yeniliklerden haberdar ol</string>
+    <string name="nudge_reddit_action">Reddit\'i aç</string>
     <string name="action_restart">Yeniden başlat</string>
     <string name="settings_github_updates_title">Güncellemeleri denetle</string>
     <string name="settings_github_updates_desc">GitHub’da yeni sürüm olduğunda ana ekranda kart göster</string>

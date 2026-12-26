@@ -163,8 +163,7 @@ internal object SearchStateExtractor {
             directDialEnabled = s.directDialEnabled,
             numberSearchEnabled = s.numberSearchEnabled,
             assistantLaunchVoiceModeEnabled = s.assistantLaunchVoiceModeEnabled,
-            showUpdateCard = s.showUpdateCard,
-            isUpdateReadyToInstall = s.isUpdateReadyToInstall,
+            nudge = s.nudge,
         )
 
     fun extractConfigState(s: SearchUiState) =

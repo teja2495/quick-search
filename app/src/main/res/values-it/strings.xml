@@ -1126,6 +1126,10 @@
     <string name="update_card_title">È disponibile un nuovo aggiornamento per Quick Search!</string>
     <string name="action_update">Aggiorna</string>
     <string name="update_card_ready_title">Aggiornamento scaricato. Riavvia Quick Search per completare l’installazione.</string>
+    <string name="action_rate">Valuta</string>
+    <string name="nudge_reddit_title">Seguici su Reddit</string>
+    <string name="nudge_reddit_desc">Partecipa alle discussioni, invia feedback e ricevi novità</string>
+    <string name="nudge_reddit_action">Apri Reddit</string>
     <string name="action_restart">Riavvia</string>
     <string name="settings_github_updates_title">Verifica aggiornamenti</string>
     <string name="settings_github_updates_desc">Mostra una scheda nella Home quando su GitHub c’è una nuova versione</string>

@@ -1110,6 +1110,10 @@
     <string name="update_card_title">Đã có bản cập nhật mới cho Quick Search!</string>
     <string name="action_update">Cập nhật</string>
     <string name="update_card_ready_title">Đã tải xuống bản cập nhật. Khởi động lại Quick Search để hoàn tất cài đặt.</string>
+    <string name="action_rate">Đánh giá</string>
+    <string name="nudge_reddit_title">Theo dõi chúng tôi trên Reddit</string>
+    <string name="nudge_reddit_desc">Tham gia thảo luận, chia sẻ góp ý và nhận thông tin mới</string>
+    <string name="nudge_reddit_action">Mở Reddit</string>
     <string name="action_restart">Khởi động lại</string>
     <string name="settings_github_updates_title">Kiểm tra bản cập nhật</string>
     <string name="settings_github_updates_desc">Hiện thẻ trên Màn hình chính khi GitHub có phiên bản mới</string>

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.searchEngines.AliasValidator.splitAliasCodes
 import androidx.compose.runtime.Composable
@@ -409,10 +410,9 @@ data class AppsSectionParams(
     val showWallpaperBackground: Boolean = false,
     val notificationDotsEnabled: Boolean = false,
     val notificationCountsEnabled: Boolean = false,
-    val showUpdateCard: Boolean = false,
-    val isUpdateReadyToInstall: Boolean = false,
-    val onUpdateClick: () -> Unit = {},
-    val onUpdateNotNowClick: () -> Unit = {},
+    val nudge: Nudge? = null,
+    val onNudgeClick: (Nudge) -> Unit = {},
+    val onNudgeDismiss: (Nudge) -> Unit = {},
     val onGridAppeared: (() -> Unit)? = null,
     val suppressSuggestionsEnterAnimation: Boolean = false,
     val pinnedGridAppShortcuts: List<StaticShortcut> = emptyList(),

@@ -438,7 +438,8 @@ private fun NavigationContent(
         canRequestNow = {
             activity?.isFinishing == false &&
                 uiState.query.isBlank() &&
-                !uiState.showUpdateCard
+                // An invitation can sit on Home for weeks, so only an update holds this back.
+                uiState.nudge?.isInvitation != false
         },
     )
 
@@ -588,6 +589,7 @@ private fun NavigationContent(
                                                     )
                                                 },
                                                 onRateQuickSearch = { launchRateQuickSearch(context) },
+                                                onOpenSubreddit = { launchSubreddit(context) },
                                                 onOpenDevelopmentPage = { launchDevelopmentPage(context) },
                                                 onSetDefaultAssistant = {
                                                     openDefaultAssistantSettings(context)

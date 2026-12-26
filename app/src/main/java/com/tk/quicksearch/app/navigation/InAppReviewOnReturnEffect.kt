@@ -19,7 +19,8 @@ private const val IN_APP_REVIEW_SETTLE_DELAY_MS = 600L
 /**
  * Requests Google's in-app review when an established user comes back to Search from Settings or
  * the Widgets panel: a calm moment where they aren't about to type or launch something.
- * Eligibility (usage and a long cooldown) lives in [UserAppPreferences.shouldRequestInAppReview].
+ * Eligibility lives in [UserAppPreferences.shouldRequestInAppReview]: only the first asks use this
+ * sheet, then the Rate nudge on Home takes over.
  */
 @Composable
 internal fun InAppReviewOnReturnEffect(
@@ -35,6 +36,7 @@ internal fun InAppReviewOnReturnEffect(
     val currentCanRequestNow by rememberUpdatedState(canRequestNow)
 
     LaunchedEffect(destination) {
+        if (!ReviewHelper.OFFERS_REVIEW) return@LaunchedEffect
         when (destination) {
             RootDestination.Search -> {
                 hasVisitedSearchInThisSession = true

@@ -1110,6 +1110,10 @@
     <string name="update_card_title">Quick Search 有新更新可用！</string>
     <string name="action_update">更新</string>
     <string name="update_card_ready_title">更新已下载。重启 Quick Search 以完成安装。</string>
+    <string name="action_rate">评分</string>
+    <string name="nudge_reddit_title">在 Reddit 上关注我们</string>
+    <string name="nudge_reddit_desc">参与讨论、分享反馈并获取最新动态</string>
+    <string name="nudge_reddit_action">打开 Reddit</string>
     <string name="action_restart">重启</string>
     <string name="settings_github_updates_title">检查更新</string>
     <string name="settings_github_updates_desc">GitHub 有新版本时在主屏幕显示卡片</string>

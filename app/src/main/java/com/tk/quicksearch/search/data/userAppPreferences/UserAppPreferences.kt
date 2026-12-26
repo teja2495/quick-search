@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.data.preferences.*
@@ -289,7 +290,7 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
     fun setDisabledSections(disabled: Set<String>) = uiPreferences.setDisabledSections(disabled)
 
     // ============================================================================
-    // In-App Review Preferences
+    // App Usage and Nudge Preferences
     // ============================================================================
 
     fun getFirstAppOpenTime(): Long = uiPreferences.getFirstAppOpenTime()
@@ -300,16 +301,34 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
 
     fun incrementAppOpenCount() = uiPreferences.incrementAppOpenCount()
 
-    fun recordInAppReviewRequested() = uiPreferences.recordInAppReviewRequested()
+    fun isEstablishedUser(): Boolean =
+        uiPreferences.isEstablishedUser(
+            totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
+        )
 
     fun shouldRequestInAppReview(): Boolean =
         uiPreferences.shouldRequestInAppReview(
             totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
         )
 
-    fun shouldShowUpdateCard(): Boolean = uiPreferences.shouldShowUpdateCard()
+    fun recordInAppReviewRequested() = uiPreferences.recordInAppReviewRequested()
 
-    fun recordUpdateCardDismissed() = uiPreferences.recordUpdateCardDismissed()
+    fun isRateNudgeDue(): Boolean = uiPreferences.isRateNudgeDue()
+
+    fun isRedditNudgeDue(): Boolean =
+        uiPreferences.isRedditNudgeDue(
+            totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
+        )
+
+    fun isNudgeCompleted(nudge: Nudge): Boolean = uiPreferences.isNudgeCompleted(nudge)
+
+    fun recordNudgeDismissed(nudge: Nudge) = uiPreferences.recordNudgeDismissed(nudge)
+
+    fun recordNudgeCompleted(nudge: Nudge) = uiPreferences.recordNudgeCompleted(nudge)
+
+    fun getNudgeLastAnsweredAt(nudge: Nudge): Long = uiPreferences.getNudgeLastAnsweredAt(nudge)
+
+    fun recordNudgeAnswered(nudge: Nudge) = uiPreferences.recordNudgeAnswered(nudge)
 
     // Notch gestures (run system-wide by the accessibility service)
     // ============================================================================

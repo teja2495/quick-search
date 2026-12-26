@@ -47,7 +47,7 @@ android {
         // Google Play and GitHub releases are nearly the same app. Code they share with personal, such as
         // Google Sans, lives in src/standard; put code for one of them only in src/googlePlay or src/github.
         // Play in-app updates are in src/googlePlay and GitHub release updates in src/github; the Play
-        // review prompt is Google Play and GitHub only (src/playReview).
+        // review prompt is Google Play only (src/playReview).
         create("googlePlay") {
             dimension = "distribution"
             isDefault = true
@@ -113,9 +113,9 @@ android {
     }
     // Google Play updates through Play and GitHub through its releases; F-Droid and personal share a no-op.
     listOf("fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noInAppUpdates/java") }
-    // Google Play and GitHub ask for a Play review; F-Droid and personal share a no-op.
-    listOf("googlePlay", "github").forEach { sourceSets.getByName(it).kotlin.directories.add("src/playReview/java") }
-    listOf("fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noReview/java") }
+    // Only Google Play asks for a Play review; the others share a no-op.
+    sourceSets.getByName("googlePlay").kotlin.directories.add("src/playReview/java")
+    listOf("github", "fdroid", "personal").forEach { sourceSets.getByName(it).kotlin.directories.add("src/noReview/java") }
     listOf("githubRelease", "personalRelease").forEach {
         sourceSets.maybeCreate(it).baselineProfiles.srcDir("src/googlePlayRelease/generated/baselineProfiles")
     }
@@ -190,9 +190,7 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
     implementation(libs.material.color.utilities)
     implementation(libs.okhttp)
-    listOf("googlePlay", "github").forEach { flavor ->
-        "${flavor}Implementation"(libs.play.review.ktx)
-    }
+    "googlePlayImplementation"(libs.play.review.ktx)
     "googlePlayImplementation"(libs.play.app.update)
     implementation(libs.libphonenumber)
     implementation(libs.reorderable)

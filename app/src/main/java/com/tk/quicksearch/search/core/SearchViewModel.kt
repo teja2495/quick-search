@@ -1,4 +1,5 @@
 package com.tk.quicksearch.search.core
+import com.tk.quicksearch.search.nudge.NudgeCoordinator
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.startup.StartupTrace
 import com.tk.quicksearch.app.LauncherIconManager
@@ -313,6 +314,7 @@ class SearchViewModel(
         )
     private val startupLifecycleDelegate by lazy { SearchStartupLifecycleDelegate(scope = viewModelScope, applicationProvider = { getApplication() }, repository = repository, userPreferences = userPreferences, handlersProvider = { handlers }, resultsStateProvider = { _resultsState.value }, permissionStateProvider = { _permissionState.value }, configStateProvider = { _configState.value }, stateAccess = startupLifecycleStateAccess, getStartupConfig = { startupConfig }, setStartupConfig = { startupConfig = it }, setPrefCache = { prefCache = it }, readStartupPreferencesSnapshot = this::startupPreferencesSnapshot, readLoadedPreferencesSnapshot = this::loadedPreferencesSnapshot, updatePermissionState = this::updatePermissionState, updateFeatureState = this::updateFeatureState, updateResultsState = this::updateResultsState, updateUiState = this::updateUiState, updateConfigState = this::updateConfigState, applyVisibilityStates = this::applyVisibilityStates, hasContactPermission = this::hasContactPermission, hasFilePermission = this::hasFilePermission, hasCalendarPermission = this::hasCalendarPermission, clearQuery = this::clearQuery, refreshApps = { refreshApps() }, refreshAppSuggestions = { refreshAppSuggestions() }, warmSearchableAppsSnapshot = this::warmSearchableAppsSnapshot, refreshSettingsState = { refreshSettingsState() }, refreshAppShortcutsState = { refreshAppShortcutsState() }, refreshAppShortcutsStateFromBackground = { staticDataDelegate.refreshAppShortcutsStateFromBackground() }, refreshDerivedState = this::refreshDerivedState, refreshPostStartupState = this::refreshPostStartupState, saveStartupSurfaceSnapshotAsync = this::saveStartupSurfaceSnapshotAsync, applyPreferenceCacheToLegacyVars = this::applyPreferenceCacheToLegacyVars, applyLauncherIconSelection = this::applyLauncherIconSelection, refreshRecentItems = this::refreshRecentItems, computeRecentItems = historyDelegate::computeRecentItems, publishPrefetchedRecentItems = historyDelegate::publishPrefetchedRecentItems, awaitRecentItemsReady = historyDelegate::awaitRecentItemsReady, getGridItemCount = this::getGridItemCount, selectSuggestedApps = this::extractSuggestedApps, shouldShowSearchBarWelcome = this::shouldShowSearchBarWelcome, loadApps = { staticDataDelegate.loadAppsForStartup() }, loadSettingsShortcuts = this::loadSettingsShortcuts, loadAppSettings = { handlers.appSettingsSearchHandler.loadSettings() }, loadAppShortcuts = { staticDataDelegate.loadAppShortcutsForStartup() }, startupDispatcher = startupDispatcher, loadPinnedAndExcludedCalendarEvents = this::loadPinnedAndExcludedCalendarEvents, fetchCalendarHomeData = staticDataDelegate::fetchCalendarHomeData, publishCalendarHomeData = staticDataDelegate::publishCalendarHomeData, setDirectDialEnabled = this::setDirectDialEnabled, isQueryActive = { _resultsState.value.query.isNotBlank() }, rerunCurrentQuery = { queryCoordinator.rerunCurrentQuery() }, rerunCurrentQueryResolvingAliases = { queryCoordinator.rerunCurrentQueryResolvingAliases() }, startupSnapshotProvider = { initialState.startupSnapshot }, startFolderAvailabilityObserver = this::startFolderAvailabilityObserver) }
     internal val derivedStateDelegate: SearchDerivedStateDelegate by lazy { SearchDerivedStateDelegate(scope = viewModelScope, appContext = appContext, applicationProvider = { getApplication() }, startupSurfaceStore = startupSurfaceStore, userPreferences = userPreferences, handlersProvider = { handlers }, appSuggestionSelector = appSuggestionSelector, instantStartupSurfaceEnabled = instantStartupSurfaceEnabled, cachedAllSearchableAppsProvider = { cachedAllSearchableApps }, setCachedAllSearchableApps = { cachedAllSearchableApps = it }, resultsStateProvider = { _resultsState.value }, permissionStateProvider = { _permissionState.value }, featureStateProvider = { _featureState.value }, configStateProvider = { _configState.value }, updateResultsState = this::updateResultsState, updatePermissionState = this::updatePermissionState, updateConfigState = this::updateConfigState) }
+    internal val nudgeCoordinator by lazy { NudgeCoordinator(scope = viewModelScope, userPreferences = userPreferences, onNudgeChanged = { nudge -> updateFeatureState { it.copy(nudge = nudge) } }) }
     private val specialFlowsDelegate by lazy { SearchViewModelSpecialFlowsDelegate(scope = viewModelScope, userPreferences = userPreferences, clearQuickAnswerState = { handlers.quickAnswerHandler.clearQuickAnswerState() }, cancelInactiveTools = toolCoordinator::cancelInactive, shouldRecordPendingQuickAnswerQueryInHistory = { shouldRecordPendingQuickAnswerQueryInHistory }, setShouldRecordPendingQuickAnswerQueryInHistory = { shouldRecordPendingQuickAnswerQueryInHistory = it }, updateResultsState = this::updateResultsState, updateConfigState = this::updateConfigState, updateFeatureState = this::updateFeatureState, resultsStateProvider = { _resultsState.value }) }
     private val taskerIntentDelegate by lazy { SearchTaskerIntentDelegate(scope = viewModelScope, appContext = appContext, userPreferences = userPreferences, aliasHandler = { handlers.aliasHandler }, quickAnswerHandler = { handlers.quickAnswerHandler }, featureStateProvider = { _featureState.value }, currentQueryProvider = { _resultsState.value.query }, lockedTaskerIntentIdProvider = { lockedTaskerIntentId }, updateFeatureState = this::updateFeatureState, clearQuery = this::clearQuery, showToast = this::showToast) }
     override val preferencesApiDelegate by lazy { SearchViewModelPreferencesApiDelegate(preferencesDelegate = preferencesDelegate, webSuggestionHandler = handlers.webSuggestionHandler, iconPackHandler = handlers.iconPackHandler, configStateProvider = { _configState.value }) }
@@ -735,30 +737,9 @@ class SearchViewModel(
     }
     fun handleOnResume() {
         startupLifecycleDelegate.handleOnResume()
+        nudgeCoordinator.onResume()
     }
-    fun onUpdateStateChanged(state: AppUpdateState) {
-        updateFeatureState {
-            when (state) {
-                AppUpdateState.AVAILABLE ->
-                    it.copy(
-                        showUpdateCard = userPreferences.shouldShowUpdateCard(),
-                        isUpdateReadyToInstall = false,
-                    )
-                AppUpdateState.READY_TO_INSTALL ->
-                    it.copy(showUpdateCard = true, isUpdateReadyToInstall = true)
-                AppUpdateState.DOWNLOADING,
-                AppUpdateState.NONE,
-                -> it.copy(showUpdateCard = false, isUpdateReadyToInstall = false)
-            }
-        }
-    }
-    fun dismissUpdateForNow() {
-        // A downloaded update comes back on the next check; an available one waits out the cooldown.
-        if (!_featureState.value.isUpdateReadyToInstall) {
-            userPreferences.recordUpdateCardDismissed()
-        }
-        updateFeatureState { it.copy(showUpdateCard = false) }
-    }
+    fun onUpdateStateChanged(state: AppUpdateState) = nudgeCoordinator.onUpdateStateChanged(state)
     companion object {
         @Volatile private var inMemoryRetainedQuery: String = ""
         // App search runs completely in-memory on Dispatchers.Default with cancellation + version

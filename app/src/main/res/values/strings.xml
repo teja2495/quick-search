@@ -1152,6 +1152,10 @@
     <string name="update_card_title">New update is available for Quick Search!</string>
     <string name="action_update">Update</string>
     <string name="update_card_ready_title">Update downloaded. Restart Quick Search to finish installing.</string>
+    <string name="action_rate">Rate</string>
+    <string name="nudge_reddit_title">Follow us on Reddit</string>
+    <string name="nudge_reddit_desc">Join discussions, share feedback, and get updates</string>
+    <string name="nudge_reddit_action">Open Reddit</string>
     <string name="action_restart">Restart</string>
     <string name="settings_github_updates_title">Check for updates</string>
     <string name="settings_github_updates_desc">Show a card on Home when GitHub has a new version</string>

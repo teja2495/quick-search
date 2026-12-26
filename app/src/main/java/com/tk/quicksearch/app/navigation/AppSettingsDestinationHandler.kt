@@ -12,12 +12,14 @@ import com.tk.quicksearch.search.appSettings.AppSettingsTarget
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 
 private const val QUICK_SEARCH_DEVELOPMENT_URL = "https://github.com/teja2495/quick-search"
+private const val SUBREDDIT_URL = "https://www.reddit.com/r/QuickSearchApp/"
 
 internal data class AppSettingsDestinationHandlers(
     val onOpenSettingsDetail: (SettingsDetailType) -> Unit,
     val onRefreshData: () -> Unit,
     val onSendFeedback: () -> Unit,
     val onRateQuickSearch: () -> Unit,
+    val onOpenSubreddit: () -> Unit,
     val onOpenDevelopmentPage: () -> Unit,
     val onSetDefaultAssistant: () -> Unit,
     val onSetDefaultLauncher: () -> Unit,
@@ -53,6 +55,13 @@ internal fun launchRateQuickSearch(context: Context) {
                 ),
             )
         }
+    }
+}
+
+internal fun launchSubreddit(context: Context) {
+    // Fails only when nothing on the device can open a web link.
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUBREDDIT_URL)))
     }
 }
 

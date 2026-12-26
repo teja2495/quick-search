@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
@@ -429,10 +430,8 @@ data class SearchUiState(
         val appFolders: List<com.tk.quicksearch.search.folders.AppFolder> = emptyList(),
         // Calendar
         val showTodayEvents: Boolean = true,
-        // Usage permission banner
-        // Home screen prompt card
-        val showUpdateCard: Boolean = false,
-        val isUpdateReadyToInstall: Boolean = false,
+        // Home nudge card
+        val nudge: Nudge? = null,
         // Versioning for cache invalidation
         val contactActionsVersion: Int = 0,
         val nicknameUpdateVersion: Int = 0,
@@ -620,8 +619,7 @@ fun SearchUiState(
                 directDialEnabled = features.directDialEnabled,
                 numberSearchEnabled = features.numberSearchEnabled,
                 assistantLaunchVoiceModeEnabled = features.assistantLaunchVoiceModeEnabled,
-                showUpdateCard = features.showUpdateCard,
-                isUpdateReadyToInstall = features.isUpdateReadyToInstall,
+                nudge = features.nudge,
                 // ── SearchUiConfigState ───────────────────────────────────────────
                 startupPhase = config.startupPhase,
                 isInitializing = config.isInitializing,

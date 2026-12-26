@@ -1141,6 +1141,10 @@
     <string name="update_card_title">Нове оновлення доступне для Quick Search!</string>
     <string name="action_update">Оновити</string>
     <string name="update_card_ready_title">Оновлення завантажено. Перезапустіть Quick Search, щоб завершити встановлення.</string>
+    <string name="action_rate">Оцінити</string>
+    <string name="nudge_reddit_title">Стежте за нами в Reddit</string>
+    <string name="nudge_reddit_desc">Долучайтеся до обговорень, діліться відгуками та дізнавайтеся новини</string>
+    <string name="nudge_reddit_action">Відкрити Reddit</string>
     <string name="action_restart">Перезапустити</string>
     <string name="settings_github_updates_title">Перевіряти оновлення</string>
     <string name="settings_github_updates_desc">Показувати картку на головному екрані, коли на GitHub є нова версія</string>

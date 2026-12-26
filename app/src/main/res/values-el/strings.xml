@@ -1125,6 +1125,10 @@
     <string name="update_card_title">Μια νέα ενημέρωση είναι διαθέσιμη για το Quick Search!</string>
     <string name="action_update">Ενημέρωση</string>
     <string name="update_card_ready_title">Η ενημέρωση λήφθηκε. Επανεκκινήστε το Quick Search για να ολοκληρωθεί η εγκατάσταση.</string>
+    <string name="action_rate">Αξιολόγηση</string>
+    <string name="nudge_reddit_title">Ακολουθήστε μας στο Reddit</string>
+    <string name="nudge_reddit_desc">Συμμετέχετε σε συζητήσεις, στείλτε σχόλια και μάθετε τα νέα</string>
+    <string name="nudge_reddit_action">Άνοιγμα Reddit</string>
     <string name="action_restart">Επανεκκίνηση</string>
     <string name="settings_github_updates_title">Έλεγχος για ενημερώσεις</string>
     <string name="settings_github_updates_desc">Εμφάνιση κάρτας στην αρχική όταν υπάρχει νέα έκδοση στο GitHub</string>

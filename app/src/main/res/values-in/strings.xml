@@ -1121,6 +1121,10 @@
     <string name="update_card_title">Pembaruan baru tersedia untuk Quick Search!</string>
     <string name="action_update">Perbarui</string>
     <string name="update_card_ready_title">Pembaruan telah diunduh. Mulai ulang Quick Search untuk menyelesaikan pemasangan.</string>
+    <string name="action_rate">Beri Nilai</string>
+    <string name="nudge_reddit_title">Ikuti kami di Reddit</string>
+    <string name="nudge_reddit_desc">Ikut berdiskusi, beri masukan, dan dapatkan kabar terbaru</string>
+    <string name="nudge_reddit_action">Buka Reddit</string>
     <string name="action_restart">Mulai ulang</string>
     <string name="settings_github_updates_title">Periksa pembaruan</string>
     <string name="settings_github_updates_desc">Tampilkan kartu di Beranda saat ada versi baru di GitHub</string>

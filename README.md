@@ -92,7 +92,7 @@ Check a downloaded APK with `apksigner verify --print-certs quick-search-v<versi
 git clone https://github.com/teja2495/quick-search.git
 cd quick-search
 
-# GitHub release APK (includes Play in-app review & updates)
+# GitHub release APK (updates through GitHub releases)
 ./gradlew assembleGithubRelease
 
 # Google Play app bundle

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.search.searchScreen.numberPad.ProvideSearchNumberPad
@@ -74,8 +75,8 @@ fun SearchScreen(
     onReorderPinnedAppGrid: (List<String>, List<AppInfo>, List<StaticShortcut>) -> Unit = { _, _, _ -> },
     appFolderActions: com.tk.quicksearch.search.folders.AppGridFolderActions? = null,
     onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
-    onUpdateClick: () -> Unit,
-    onUpdateNotNowClick: () -> Unit,
+    onNudgeClick: (Nudge) -> Unit,
+    onNudgeDismiss: (Nudge) -> Unit,
     onContactClick: (ContactInfo) -> Unit,
     onShowContactMethods: (ContactInfo) -> Unit,
     onDismissContactMethods: () -> Unit,
@@ -257,8 +258,8 @@ fun SearchScreen(
         onReorderPinnedAppGrid = onReorderPinnedAppGrid,
         appFolderActions = appFolderActions,
         onSuggestionTabSelected = onSuggestionTabSelected,
-        onUpdateClick = onUpdateClick,
-        onUpdateNotNowClick = onUpdateNotNowClick,
+        onNudgeClick = onNudgeClick,
+        onNudgeDismiss = onNudgeDismiss,
         onContactClick = onContactClick,
         onShowContactMethods = onShowContactMethods,
         onCallContact = onCallContact,

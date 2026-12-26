@@ -1126,6 +1126,10 @@
     <string name="update_card_title">Une nouvelle mise à jour est disponible pour Quick Search !</string>
     <string name="action_update">Mettre à jour</string>
     <string name="update_card_ready_title">Mise à jour téléchargée. Redémarrez Quick Search pour terminer l’installation.</string>
+    <string name="action_rate">Noter</string>
+    <string name="nudge_reddit_title">Suivez-nous sur Reddit</string>
+    <string name="nudge_reddit_desc">Participez aux discussions, donnez votre avis et suivez les nouveautés</string>
+    <string name="nudge_reddit_action">Ouvrir Reddit</string>
     <string name="action_restart">Redémarrer</string>
     <string name="settings_github_updates_title">Rechercher les mises à jour</string>
     <string name="settings_github_updates_desc">Afficher une carte sur l’accueil quand une nouvelle version est disponible sur GitHub</string>
