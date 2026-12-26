@@ -42,6 +42,7 @@ Quick Search is open source. If something isn't covered here, the source code is
 - **Amazon Region** - Choose your Amazon domain. Once set, Amazon searches open in the Amazon app.
 - **Open in App or Browser** - Results open in the search engine's app when you have it, otherwise in the **In-App Browser** or your **Default Browser**. Change both in Search Engine settings. **Tip:** Long-press a search engine to open a search the other way just once.
 - **In-App Browser** - Open links inside Quick Search. From its menu, open the page in another browser, copy or share the link, turn on **Block Ads**, or switch to **Desktop Mode**. When a website asks for your location, you can choose to allow it (not available in the Google Play build).
+- **In-App Browser Style** - Open web pages in a **Drawer** or in **Full Screen**. Change it in More Options. **Block Ads** and **Desktop Mode** from the menu above are for the drawer.
 - **YouTube Alternatives** - YouTube searches open YouTube links, so they open in LibreTube, NewPipe, or another client set to open YouTube links in Android's App Info.
 - **Web Search Suggestions** - Suggestions appear as you type. Turn them off or choose how many (1–5) appear.
 - **Quick Answer** (previously AI Search) - Get answers directly in Quick Search. Choose the **Source** under Quick Answer in Search Engine settings:
@@ -172,6 +173,7 @@ Long-press most results for quick actions.
 - **Countdown Widget** - Count down to, or up from, any date in days, weeks, months, years, a detailed format, or a progress bar.
 - **World Clock Widget** - The current time in multiple cities, with custom names and a tap action.
 - **Media Controls Widget** - The current track and album art, with playback controls. Requires notification access.
+- **Screen Time Widget** - Today's total screen time and your most used apps. Requires usage access.
 - **At a Glance Widget** - At a Glance on any launcher.
 - **Widget Styling** - Customize layouts, theme, background, text, icon, and border colors, corner radius, padding, icon size, folder icon color, and custom button icons.
 
