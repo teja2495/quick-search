@@ -1114,6 +1114,9 @@
     <string name="nudge_reddit_title">Theo dõi chúng tôi trên Reddit</string>
     <string name="nudge_reddit_desc">Tham gia thảo luận, chia sẻ góp ý và nhận thông tin mới</string>
     <string name="nudge_reddit_action">Mở Reddit</string>
+    <string name="nudge_features_title">Khám phá tất cả tính năng</string>
+    <string name="nudge_features_desc">Xem mọi điều Quick Search có thể làm</string>
+    <string name="nudge_features_action">Khám phá</string>
     <string name="action_restart">Khởi động lại</string>
     <string name="settings_github_updates_title">Kiểm tra bản cập nhật</string>
     <string name="settings_github_updates_desc">Hiện thẻ trên Màn hình chính khi GitHub có phiên bản mới</string>

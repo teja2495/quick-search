@@ -1156,6 +1156,9 @@
     <string name="nudge_reddit_title">Follow us on Reddit</string>
     <string name="nudge_reddit_desc">Join discussions, share feedback, and get updates</string>
     <string name="nudge_reddit_action">Open Reddit</string>
+    <string name="nudge_features_title">Discover all features</string>
+    <string name="nudge_features_desc">See everything Quick Search can do</string>
+    <string name="nudge_features_action">Explore</string>
     <string name="action_restart">Restart</string>
     <string name="settings_github_updates_title">Check for updates</string>
     <string name="settings_github_updates_desc">Show a card on Home when GitHub has a new version</string>

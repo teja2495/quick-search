@@ -1129,6 +1129,9 @@
     <string name="nudge_reddit_title">Ακολουθήστε μας στο Reddit</string>
     <string name="nudge_reddit_desc">Συμμετέχετε σε συζητήσεις, στείλτε σχόλια και μάθετε τα νέα</string>
     <string name="nudge_reddit_action">Άνοιγμα Reddit</string>
+    <string name="nudge_features_title">Ανακαλύψτε όλες τις δυνατότητες</string>
+    <string name="nudge_features_desc">Δείτε όλα όσα μπορεί να κάνει το Quick Search</string>
+    <string name="nudge_features_action">Εξερεύνηση</string>
     <string name="action_restart">Επανεκκίνηση</string>
     <string name="settings_github_updates_title">Έλεγχος για ενημερώσεις</string>
     <string name="settings_github_updates_desc">Εμφάνιση κάρτας στην αρχική όταν υπάρχει νέα έκδοση στο GitHub</string>

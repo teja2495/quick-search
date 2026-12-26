@@ -1129,6 +1129,9 @@
     <string name="nudge_reddit_title">Bizi Reddit\'te takip et</string>
     <string name="nudge_reddit_desc">Tartışmalara katıl, geri bildirim paylaş ve yeniliklerden haberdar ol</string>
     <string name="nudge_reddit_action">Reddit\'i aç</string>
+    <string name="nudge_features_title">Tüm özellikleri keşfet</string>
+    <string name="nudge_features_desc">Quick Search\'ün yapabildiği her şeyi gör</string>
+    <string name="nudge_features_action">Keşfet</string>
     <string name="action_restart">Yeniden başlat</string>
     <string name="settings_github_updates_title">Güncellemeleri denetle</string>
     <string name="settings_github_updates_desc">GitHub’da yeni sürüm olduğunda ana ekranda kart göster</string>

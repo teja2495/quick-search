@@ -41,6 +41,15 @@ internal class NudgeCoordinator(
         onAnswered(nudge)
     }
 
+    /** The user did what [nudge] asks without using its card, so it has nothing left to ask. */
+    fun onDoneElsewhere(nudge: Nudge) {
+        if (userPreferences.isNudgeCompleted(nudge)) return
+        userPreferences.recordNudgeCompleted(nudge)
+        refresh()
+    }
+
+    fun onShown(nudge: Nudge) = userPreferences.recordNudgeShown(nudge)
+
     private fun onAnswered(nudge: Nudge) {
         userPreferences.recordNudgeAnswered(nudge)
         onNudgeChanged(null)
@@ -55,8 +64,11 @@ internal class NudgeCoordinator(
                 val currentUpdateState = updateState
                 val nudge =
                     withContext(Dispatchers.IO) {
+                        userPreferences.dismissIgnoredNudges()
                         NudgePolicy.resolve(
                             now = System.currentTimeMillis(),
+                            usage = userPreferences.getAppUsage(),
+                            lastInAppReviewRequestedAt = userPreferences.getInAppReviewLastRequestedAt(),
                             lastAnsweredAt = userPreferences::getNudgeLastAnsweredAt,
                             isCompleted = userPreferences::isNudgeCompleted,
                             isEligible = { isEligible(it, currentUpdateState) },
@@ -66,6 +78,7 @@ internal class NudgeCoordinator(
             }
     }
 
+    /** What [nudge] depends on besides its timing, which [NudgePolicy] checks. */
     private fun isEligible(
         nudge: Nudge,
         updateState: AppUpdateState,
@@ -73,11 +86,8 @@ internal class NudgeCoordinator(
         when (nudge) {
             Nudge.UPDATE_READY -> updateState == AppUpdateState.READY_TO_INSTALL
             Nudge.UPDATE_AVAILABLE -> updateState == AppUpdateState.AVAILABLE
-            Nudge.RATE_APP ->
-                ReviewHelper.OFFERS_REVIEW &&
-                    userPreferences.isRateNudgeDue() &&
-                    userPreferences.isEstablishedUser()
-            Nudge.FOLLOW_ON_REDDIT -> userPreferences.isRedditNudgeDue()
+            Nudge.RATE_APP -> ReviewHelper.OFFERS_REVIEW && userPreferences.isRateNudgeDue()
+            Nudge.DISCOVER_FEATURES, Nudge.FOLLOW_ON_REDDIT -> true
         }
 
     private companion object {

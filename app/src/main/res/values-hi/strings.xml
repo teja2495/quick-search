@@ -1129,6 +1129,9 @@
     <string name="nudge_reddit_title">Reddit पर हमें फ़ॉलो करें</string>
     <string name="nudge_reddit_desc">चर्चाओं में शामिल हों, फ़ीडबैक दें और अपडेट पाएं</string>
     <string name="nudge_reddit_action">Reddit खोलें</string>
+    <string name="nudge_features_title">सभी फ़ीचर्स जानें</string>
+    <string name="nudge_features_desc">देखें कि Quick Search क्या-क्या कर सकता है</string>
+    <string name="nudge_features_action">एक्सप्लोर करें</string>
     <string name="action_restart">रीस्टार्ट करें</string>
     <string name="settings_github_updates_title">अपडेट देखें</string>
     <string name="settings_github_updates_desc">GitHub पर नया वर्शन आने पर होम पर कार्ड दिखाएं</string>

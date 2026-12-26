@@ -263,6 +263,7 @@ private fun renderNudge(appsParams: AppsSectionParams) {
         showWallpaperBackground = appsParams.showWallpaperBackground,
         onClick = { appsParams.onNudgeClick(nudge) },
         onDismiss = { appsParams.onNudgeDismiss(nudge) },
+        onShown = { appsParams.onNudgeShown(nudge) },
     )
 }
 

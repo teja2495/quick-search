@@ -1,12 +1,14 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import com.tk.quicksearch.search.nudge.AppUsage
 import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.nudge.NudgePolicy
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import java.time.LocalDate
 
 /** Apps per row, icon size, font size and light-mode wallpaper transparency in use before compact layout was turned on. */
 data class CompactLayoutPriorUi(
@@ -266,28 +268,23 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             .apply()
     }
 
-    /** Whether they have used the app enough to be asked for something. The defaults are for rating it. */
-    fun isEstablishedUser(
-        totalAppLaunchCount: Int,
-        minDaysUsed: Long = ESTABLISHED_USER_MIN_DAYS_USED,
-        minAppLaunches: Int = ESTABLISHED_USER_MIN_APP_LAUNCHES,
-    ): Boolean {
-        val firstOpenTime = getFirstAppOpenTime()
-        return firstOpenTime != 0L &&
-            totalAppLaunchCount >= minAppLaunches &&
-            System.currentTimeMillis() - firstOpenTime >= minDaysUsed * DAY_IN_MILLIS
-    }
-
     /**
      * Whether Google's in-app review sheet may be asked for. It handles the first
      * [MAX_IN_APP_REVIEWS] asks. Google never reports whether the sheet appeared or the user rated,
-     * so each request counts, and the Rate nudge takes over afterwards.
+     * so each request counts, and the Rate nudge takes over afterwards. Both need the same amount of
+     * use, and both keep their distance from other invitations.
      */
-    fun shouldRequestInAppReview(totalAppLaunchCount: Int): Boolean =
-        !hasUsedAllInAppReviews() &&
-            isEstablishedUser(totalAppLaunchCount) &&
+    internal fun shouldRequestInAppReview(usage: AppUsage): Boolean {
+        val now = System.currentTimeMillis()
+        return !hasUsedAllInAppReviews() &&
+            NudgePolicy.hasUsedAppEnough(Nudge.RATE_APP, usage, now) &&
             hasInAppReviewGapPassed() &&
-            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.FOLLOW_ON_REDDIT))
+            NudgePolicy.hasPassed(
+                since = NudgePolicy.lastInvitationAnsweredAt(::getNudgeLastAnsweredAt),
+                days = NudgePolicy.INVITATION_GAP_DAYS,
+                now = now,
+            )
+    }
 
     fun recordInAppReviewRequested() {
         timingPrefs
@@ -299,22 +296,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
 
     /** Whether the review sheet has had its asks, and long enough ago for the Rate nudge to follow. */
     fun isRateNudgeDue(): Boolean =
-        hasUsedAllInAppReviews() &&
-            hasInAppReviewGapPassed() &&
-            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.FOLLOW_ON_REDDIT))
-
-    /** Comes later than the first rating ask, and never close to one. */
-    fun isRedditNudgeDue(totalAppLaunchCount: Int): Boolean =
-        isEstablishedUser(
-            totalAppLaunchCount = totalAppLaunchCount,
-            minDaysUsed = REDDIT_NUDGE_MIN_DAYS_USED,
-            minAppLaunches = REDDIT_NUDGE_MIN_APP_LAUNCHES,
-        ) &&
-            hasRatingAndRedditGapPassed(getInAppReviewLastRequestedAt()) &&
-            hasRatingAndRedditGapPassed(getNudgeLastAnsweredAt(Nudge.RATE_APP))
-
-    private fun hasRatingAndRedditGapPassed(since: Long): Boolean =
-        NudgePolicy.hasPassed(since, RATING_AND_REDDIT_GAP_DAYS, now = System.currentTimeMillis())
+        hasUsedAllInAppReviews() && hasInAppReviewGapPassed()
 
     private fun hasUsedAllInAppReviews(): Boolean = getInAppReviewRequestCount() >= MAX_IN_APP_REVIEWS
 
@@ -325,7 +307,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             now = System.currentTimeMillis(),
         )
 
-    private fun getInAppReviewLastRequestedAt(): Long =
+    fun getInAppReviewLastRequestedAt(): Long =
         timingPrefs.getLong(UiPreferences.KEY_IN_APP_REVIEW_LAST_REQUESTED_AT, 0L)
 
     /** Users asked before requests were counted have a request time but no count: that is one ask. */
@@ -353,12 +335,46 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
 
     /** Counts the dismissal, and completes the nudge once it reaches [Nudge.maxDismissals]. */
     fun recordNudgeDismissed(nudge: Nudge) {
+        timingPrefs.edit().remove(daysShownKey(nudge)).remove(lastShownDayKey(nudge)).apply()
         val maxDismissals = nudge.maxDismissals ?: return
         val key = "${nudge.lastAnsweredKey}_dismissals"
         val dismissals = timingPrefs.getInt(key, 0) + 1
         timingPrefs.edit().putInt(key, dismissals).apply()
         if (dismissals >= maxDismissals) recordNudgeCompleted(nudge)
     }
+
+    /** Counts the days a nudge with [Nudge.maxDaysShown] has been on Home. */
+    fun recordNudgeShown(nudge: Nudge) {
+        if (nudge.maxDaysShown == null) return
+        val today = LocalDate.now().toEpochDay()
+        if (timingPrefs.getLong(lastShownDayKey(nudge), 0L) == today) return
+        timingPrefs
+            .edit()
+            .putInt(daysShownKey(nudge), timingPrefs.getInt(daysShownKey(nudge), 0) + 1)
+            .putLong(lastShownDayKey(nudge), today)
+            .apply()
+    }
+
+    /** Records a dismissal for each nudge the user has left unanswered for all its days. */
+    fun dismissIgnoredNudges() {
+        val today = LocalDate.now().toEpochDay()
+        Nudge.entries
+            .filter { nudge ->
+                NudgePolicy.isIgnored(
+                    nudge = nudge,
+                    daysShown = timingPrefs.getInt(daysShownKey(nudge), 0),
+                    lastShownDay = timingPrefs.getLong(lastShownDayKey(nudge), 0L),
+                    today = today,
+                )
+            }.forEach { nudge ->
+                recordNudgeDismissed(nudge)
+                recordNudgeAnswered(nudge)
+            }
+    }
+
+    private fun daysShownKey(nudge: Nudge): String = "${nudge.lastAnsweredKey}_days_shown"
+
+    private fun lastShownDayKey(nudge: Nudge): String = "${nudge.lastAnsweredKey}_last_shown_day"
 
     private fun completedKey(nudge: Nudge): String = "${nudge.lastAnsweredKey}_completed"
 
@@ -628,11 +644,6 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         private const val DAY_IN_MILLIS = 24 * 60 * 60 * 1000L
         private const val MAX_IN_APP_REVIEWS = 2
         private const val IN_APP_REVIEW_GAP_DAYS = 30
-        private const val REDDIT_NUDGE_MIN_DAYS_USED = 21L
-        private const val REDDIT_NUDGE_MIN_APP_LAUNCHES = 20
-        private const val RATING_AND_REDDIT_GAP_DAYS = 7
-        private const val ESTABLISHED_USER_MIN_DAYS_USED = 7L
-        private const val ESTABLISHED_USER_MIN_APP_LAUNCHES = 10
 
         fun appIconSizeScale(step: Int): Float {
             val normalized = step.coerceIn(MIN_APP_ICON_SIZE_STEP, MAX_APP_ICON_SIZE_STEP)

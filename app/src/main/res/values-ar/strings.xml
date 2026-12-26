@@ -1189,6 +1189,9 @@
     <string name="nudge_reddit_title">تابعنا على Reddit</string>
     <string name="nudge_reddit_desc">انضم إلى النقاشات وشارك ملاحظاتك واطّلع على المستجدات</string>
     <string name="nudge_reddit_action">فتح Reddit</string>
+    <string name="nudge_features_title">اكتشف جميع الميزات</string>
+    <string name="nudge_features_desc">اطّلع على كل ما يمكن لتطبيق Quick Search فعله</string>
+    <string name="nudge_features_action">استكشاف</string>
     <string name="action_restart">إعادة التشغيل</string>
     <string name="settings_github_updates_title">التحقق من التحديثات</string>
     <string name="settings_github_updates_desc">عرض بطاقة على الشاشة الرئيسية عند توفر إصدار جديد على GitHub</string>

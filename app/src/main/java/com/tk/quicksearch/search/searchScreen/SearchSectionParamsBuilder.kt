@@ -108,6 +108,7 @@ internal fun buildSectionParams(
     onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
     onNudgeClick: (Nudge) -> Unit,
     onNudgeDismiss: (Nudge) -> Unit,
+    onNudgeShown: (Nudge) -> Unit,
     getFileNickname: (String) -> String?,
     getContactNickname: (Long) -> String?,
     getSettingNickname: (String) -> String?,
@@ -535,7 +536,7 @@ internal fun buildSectionParams(
             state.appFolders, isOverlayPresentation, onAppShortcutClick, onDisableAppShortcut, onAppClick,
             onOpenInSplitScreen, onAppInfoClick, onUninstallClick, onHideApp, onPinApp, onUnpinApp,
             onReorderPinnedApps, onReorderPinnedAppGrid, appFolderActions, onSuggestionTabSelected,
-            onNudgeClick, onNudgeDismiss, getAppNickname, onUpdateNicknameDialogState,
+            onNudgeClick, onNudgeDismiss, onNudgeShown, getAppNickname, onUpdateNicknameDialogState,
             onUpdateTriggerDialogState, getAppTrigger, allSuggestionApps, allAppsDrawerApps, pinnedGridShortcutActions,
         ) {
             AppsSectionParams(
@@ -593,6 +594,7 @@ internal fun buildSectionParams(
                 nudge = state.nudge.takeUnless { derivedState.isSearching || isOverlayPresentation },
                 onNudgeClick = onNudgeClick,
                 onNudgeDismiss = onNudgeDismiss,
+                onNudgeShown = onNudgeShown,
                 pinnedGridAppShortcuts =
                     if (state.pinnedAppShortcutsInAppGrid && !derivedState.isSearching) {
                         state.pinnedAppShortcuts

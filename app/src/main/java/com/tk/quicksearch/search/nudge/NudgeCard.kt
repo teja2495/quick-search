@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -16,6 +17,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.AtAGlanc
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.GlanceActionChip
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.GlanceStatusRow
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.glanceNeutralPillColors
+import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
@@ -28,7 +30,11 @@ internal fun NudgeCard(
     showWallpaperBackground: Boolean,
     onClick: () -> Unit,
     onDismiss: () -> Unit,
+    onShown: () -> Unit,
 ) {
+    // Home can stay open for days, so each return to it counts as showing the card again.
+    val resumeKey = rememberResumeRefreshKey()
+    LaunchedEffect(nudge, resumeKey) { onShown() }
     // A nudge isn't an At a Glance item, so its long press doesn't offer those settings.
     CompositionLocalProvider(LocalOpenAppSettingDestination provides null) {
         AtAGlanceCardShell(showWallpaperBackground = showWallpaperBackground, segmented = true) {

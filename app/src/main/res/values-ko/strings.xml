@@ -1113,6 +1113,9 @@
     <string name="nudge_reddit_title">Reddit에서 팔로우하기</string>
     <string name="nudge_reddit_desc">토론에 참여하고 의견을 나누고 최신 소식을 받아 보세요</string>
     <string name="nudge_reddit_action">Reddit 열기</string>
+    <string name="nudge_features_title">모든 기능 알아보기</string>
+    <string name="nudge_features_desc">Quick Search로 할 수 있는 모든 것을 확인해 보세요</string>
+    <string name="nudge_features_action">둘러보기</string>
     <string name="action_restart">다시 시작</string>
     <string name="settings_github_updates_title">업데이트 확인</string>
     <string name="settings_github_updates_desc">GitHub에 새 버전이 있으면 홈에 카드 표시</string>

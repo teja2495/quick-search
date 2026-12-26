@@ -471,10 +471,11 @@ fun SearchRoute(
             onNudgeClick = { nudge ->
                 (context as? Activity)?.let { activity ->
                     viewModel.nudgeCoordinator.onActed(nudge)
-                    performNudgeAction(nudge, activity, viewModel::onUpdateStateChanged)
+                    performNudgeAction(nudge, activity, viewModel::onUpdateStateChanged, onOpenAppSettingDestination)
                 }
             },
             onNudgeDismiss = { nudge -> viewModel.nudgeCoordinator.onDismissed(nudge) },
+            onNudgeShown = { nudge -> viewModel.nudgeCoordinator.onShown(nudge) },
             onContactClick = { contact: com.tk.quicksearch.search.models.ContactInfo ->
                 viewModel.openContact(contact)
             },

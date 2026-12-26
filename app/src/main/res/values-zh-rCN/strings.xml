@@ -1114,6 +1114,9 @@
     <string name="nudge_reddit_title">在 Reddit 上关注我们</string>
     <string name="nudge_reddit_desc">参与讨论、分享反馈并获取最新动态</string>
     <string name="nudge_reddit_action">打开 Reddit</string>
+    <string name="nudge_features_title">探索全部功能</string>
+    <string name="nudge_features_desc">了解 Quick Search 的所有功能</string>
+    <string name="nudge_features_action">探索</string>
     <string name="action_restart">重启</string>
     <string name="settings_github_updates_title">检查更新</string>
     <string name="settings_github_updates_desc">GitHub 有新版本时在主屏幕显示卡片</string>

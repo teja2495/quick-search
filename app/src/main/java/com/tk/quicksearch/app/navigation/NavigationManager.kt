@@ -52,6 +52,7 @@ import com.tk.quicksearch.onboarding.permissionScreen.PermissionsScreen
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchViewModel
+import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.searchScreen.components.LocalOpenKeyboardPillMemory
 import com.tk.quicksearch.search.searchScreen.components.LocalSearchReturningFromInAppPage
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardPillMemory
@@ -445,6 +446,9 @@ private fun NavigationContent(
 
     LaunchedEffect(settingsDetailType) {
         settingsDetailAnimationDirectionOverride = null
+        if (settingsDetailType == SettingsDetailType.FEATURES_LIST) {
+            viewModel.nudgeCoordinator.onDoneElsewhere(Nudge.DISCOVER_FEATURES)
+        }
     }
 
     // Home and the widgets panel share one wallpaper drawn behind the page switch, so only their

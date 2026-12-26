@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.userAppPreferences
 
 import android.content.Context
+import com.tk.quicksearch.search.nudge.AppUsage
 import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
@@ -301,24 +302,23 @@ class UserAppPreferences(context: Context) : UserAppPreferencesFeatures(context)
 
     fun incrementAppOpenCount() = uiPreferences.incrementAppOpenCount()
 
-    fun isEstablishedUser(): Boolean =
-        uiPreferences.isEstablishedUser(
-            totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
+    internal fun getAppUsage(): AppUsage =
+        AppUsage(
+            firstOpenedAt = getFirstAppOpenTime(),
+            appLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
         )
 
-    fun shouldRequestInAppReview(): Boolean =
-        uiPreferences.shouldRequestInAppReview(
-            totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
-        )
+    fun shouldRequestInAppReview(): Boolean = uiPreferences.shouldRequestInAppReview(getAppUsage())
+
+    fun getInAppReviewLastRequestedAt(): Long = uiPreferences.getInAppReviewLastRequestedAt()
 
     fun recordInAppReviewRequested() = uiPreferences.recordInAppReviewRequested()
 
     fun isRateNudgeDue(): Boolean = uiPreferences.isRateNudgeDue()
 
-    fun isRedditNudgeDue(): Boolean =
-        uiPreferences.isRedditNudgeDue(
-            totalAppLaunchCount = appPreferences.getAllAppLaunchCounts().values.sum(),
-        )
+    fun recordNudgeShown(nudge: Nudge) = uiPreferences.recordNudgeShown(nudge)
+
+    fun dismissIgnoredNudges() = uiPreferences.dismissIgnoredNudges()
 
     fun isNudgeCompleted(nudge: Nudge): Boolean = uiPreferences.isNudgeCompleted(nudge)
 

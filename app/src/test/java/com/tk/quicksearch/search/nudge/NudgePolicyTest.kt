@@ -1,7 +1,9 @@
 package com.tk.quicksearch.search.nudge
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NudgePolicyTest {
@@ -12,9 +14,14 @@ class NudgePolicyTest {
         eligible: Set<Nudge>,
         answeredDaysAgo: Map<Nudge, Int> = emptyMap(),
         completed: Set<Nudge> = emptySet(),
+        daysUsed: Int = 900,
+        appLaunches: Int = 900,
+        reviewedDaysAgo: Int? = null,
     ): Nudge? =
         NudgePolicy.resolve(
             now = now,
+            usage = AppUsage(firstOpenedAt = now - daysUsed * day, appLaunchCount = appLaunches),
+            lastInAppReviewRequestedAt = reviewedDaysAgo?.let { now - it * day } ?: 0L,
             lastAnsweredAt = { nudge -> answeredDaysAgo[nudge]?.let { now - it * day } ?: 0L },
             isCompleted = { it in completed },
             isEligible = { it in eligible },
@@ -68,6 +75,50 @@ class NudgePolicyTest {
             Nudge.UPDATE_AVAILABLE,
             resolve(setOf(Nudge.UPDATE_AVAILABLE), mapOf(Nudge.RATE_APP to 0)),
         )
+    }
+
+    @Test
+    fun invitationsKeepAWeekApart() {
+        val reddit = setOf(Nudge.FOLLOW_ON_REDDIT)
+        assertNull(resolve(reddit, mapOf(Nudge.DISCOVER_FEATURES to 6)))
+        assertEquals(Nudge.FOLLOW_ON_REDDIT, resolve(reddit, mapOf(Nudge.DISCOVER_FEATURES to 7)))
+        assertNull(resolve(reddit, reviewedDaysAgo = 6))
+        assertEquals(Nudge.FOLLOW_ON_REDDIT, resolve(reddit, reviewedDaysAgo = 7))
+    }
+
+    @Test
+    fun invitationWaitsForEnoughUse() {
+        val features = setOf(Nudge.DISCOVER_FEATURES)
+        assertNull(resolve(features, daysUsed = 2))
+        assertNull(resolve(features, appLaunches = 4))
+        assertEquals(Nudge.DISCOVER_FEATURES, resolve(features, daysUsed = 3, appLaunches = 5))
+        assertEquals(
+            Nudge.UPDATE_AVAILABLE,
+            resolve(setOf(Nudge.UPDATE_AVAILABLE), daysUsed = 0, appLaunches = 0),
+        )
+    }
+
+    @Test
+    fun unknownFirstOpenIsNotEnoughUse() {
+        val usage = AppUsage(firstOpenedAt = 0L, appLaunchCount = 900)
+        assertFalse(NudgePolicy.hasUsedAppEnough(Nudge.DISCOVER_FEATURES, usage, now))
+    }
+
+    @Test
+    fun featuresComeBeforeRatingAndReddit() {
+        assertEquals(Nudge.DISCOVER_FEATURES, resolve(Nudge.entries.filter { it.isInvitation }.toSet()))
+    }
+
+    @Test
+    fun nudgeIsIgnoredOnceItsLastDayEnds() {
+        fun isIgnored(daysShown: Int, lastShownDay: Long, nudge: Nudge = Nudge.DISCOVER_FEATURES) =
+            NudgePolicy.isIgnored(nudge, daysShown, lastShownDay, today = 100L)
+        assertFalse(isIgnored(daysShown = 4, lastShownDay = 99L))
+        assertFalse(isIgnored(daysShown = 5, lastShownDay = 100L))
+        assertTrue(isIgnored(daysShown = 5, lastShownDay = 99L))
+        // Home was still open from the day before, so the card showed again before the check ran.
+        assertTrue(isIgnored(daysShown = 6, lastShownDay = 100L))
+        assertFalse(isIgnored(daysShown = 50, lastShownDay = 99L, nudge = Nudge.RATE_APP))
     }
 
     @Test

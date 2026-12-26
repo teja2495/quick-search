@@ -413,6 +413,7 @@ data class AppsSectionParams(
     val nudge: Nudge? = null,
     val onNudgeClick: (Nudge) -> Unit = {},
     val onNudgeDismiss: (Nudge) -> Unit = {},
+    val onNudgeShown: (Nudge) -> Unit = {},
     val onGridAppeared: (() -> Unit)? = null,
     val suppressSuggestionsEnterAnimation: Boolean = false,
     val pinnedGridAppShortcuts: List<StaticShortcut> = emptyList(),

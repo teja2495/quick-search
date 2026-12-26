@@ -1130,6 +1130,9 @@
     <string name="nudge_reddit_title">Seguici su Reddit</string>
     <string name="nudge_reddit_desc">Partecipa alle discussioni, invia feedback e ricevi novità</string>
     <string name="nudge_reddit_action">Apri Reddit</string>
+    <string name="nudge_features_title">Scopri tutte le funzionalità</string>
+    <string name="nudge_features_desc">Guarda tutto ciò che Quick Search può fare</string>
+    <string name="nudge_features_action">Esplora</string>
     <string name="action_restart">Riavvia</string>
     <string name="settings_github_updates_title">Verifica aggiornamenti</string>
     <string name="settings_github_updates_desc">Mostra una scheda nella Home quando su GitHub c’è una nuova versione</string>

@@ -1125,6 +1125,9 @@
     <string name="nudge_reddit_title">Ikuti kami di Reddit</string>
     <string name="nudge_reddit_desc">Ikut berdiskusi, beri masukan, dan dapatkan kabar terbaru</string>
     <string name="nudge_reddit_action">Buka Reddit</string>
+    <string name="nudge_features_title">Temukan semua fitur</string>
+    <string name="nudge_features_desc">Lihat semua yang bisa dilakukan Quick Search</string>
+    <string name="nudge_features_action">Jelajahi</string>
     <string name="action_restart">Mulai ulang</string>
     <string name="settings_github_updates_title">Periksa pembaruan</string>
     <string name="settings_github_updates_desc">Tampilkan kartu di Beranda saat ada versi baru di GitHub</string>

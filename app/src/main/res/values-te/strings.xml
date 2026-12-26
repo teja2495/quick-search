@@ -1129,6 +1129,9 @@
     <string name="nudge_reddit_title">Reddit‌లో మమ్మల్ని అనుసరించండి</string>
     <string name="nudge_reddit_desc">చర్చల్లో పాల్గొనండి, అభిప్రాయాలను పంచుకోండి, అప్‌డేట్‌లు పొందండి</string>
     <string name="nudge_reddit_action">Reddit తెరవండి</string>
+    <string name="nudge_features_title">అన్ని ఫీచర్లను కనుగొనండి</string>
+    <string name="nudge_features_desc">Quick Search చేయగలిగే ప్రతిదాన్నీ చూడండి</string>
+    <string name="nudge_features_action">అన్వేషించండి</string>
     <string name="action_restart">రీస్టార్ట్ చేయండి</string>
     <string name="settings_github_updates_title">అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
     <string name="settings_github_updates_desc">GitHubలో కొత్త వెర్షన్ ఉన్నప్పుడు హోమ్‌లో కార్డ్ చూపండి</string>

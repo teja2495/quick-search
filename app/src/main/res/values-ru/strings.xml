@@ -1159,6 +1159,9 @@
     <string name="nudge_reddit_title">Подписывайтесь на нас в Reddit</string>
     <string name="nudge_reddit_desc">Участвуйте в обсуждениях, делитесь отзывами и узнавайте новости</string>
     <string name="nudge_reddit_action">Открыть Reddit</string>
+    <string name="nudge_features_title">Откройте для себя все функции</string>
+    <string name="nudge_features_desc">Узнайте обо всём, что умеет Quick Search</string>
+    <string name="nudge_features_action">Посмотреть</string>
     <string name="action_restart">Перезапустить</string>
     <string name="settings_github_updates_title">Проверять обновления</string>
     <string name="settings_github_updates_desc">Показывать карточку на главном экране, когда на GitHub есть новая версия</string>

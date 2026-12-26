@@ -1129,6 +1129,9 @@
     <string name="nudge_reddit_title">Reddit-এ আমাদের অনুসরণ করুন</string>
     <string name="nudge_reddit_desc">আলোচনায় যোগ দিন, মতামত জানান এবং আপডেট পান</string>
     <string name="nudge_reddit_action">Reddit খুলুন</string>
+    <string name="nudge_features_title">সব বৈশিষ্ট্য আবিষ্কার করুন</string>
+    <string name="nudge_features_desc">Quick Search কী কী করতে পারে তা দেখুন</string>
+    <string name="nudge_features_action">ঘুরে দেখুন</string>
     <string name="action_restart">রিস্টার্ট করুন</string>
     <string name="settings_github_updates_title">আপডেট চেক করুন</string>
     <string name="settings_github_updates_desc">GitHub-এ নতুন ভার্সন এলে হোমে একটি কার্ড দেখান</string>
