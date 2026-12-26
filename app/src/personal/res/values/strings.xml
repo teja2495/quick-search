@@ -4,6 +4,7 @@
     <string name="search_hint_noted" translatable="false">Search Noted…</string>
     <string name="noted_item_list" translatable="false">List</string>
     <string name="noted_integration_title" translatable="false">Noted Integration</string>
+    <string name="noted_integration_desc" translatable="false">Use Noted from search</string>
     <string name="pm_title" translatable="false">PM</string>
     <string name="pm_integration_title" translatable="false">%1$s Integration</string>
     <string name="pm_rename" translatable="false">Rename</string>
@@ -50,6 +51,11 @@
     <string name="noted_task_alias_info" translatable="false">Type this alias at the end of your query to add the query as a task to Noted\'s To Do list.</string>
     <string name="noted_task_added" translatable="false">Added to To Do</string>
     <string name="noted_task_failed" translatable="false">Couldn\'t add to To Do</string>
+    <string name="noted_to_do_list_alias_target" translatable="false">To Do list</string>
+    <string name="noted_to_do_list_alias_info" translatable="false">Type this alias on its own to see the open tasks in Noted\'s To Do list.</string>
+    <string name="noted_to_do_empty" translatable="false">Nothing left to do</string>
+    <string name="noted_to_do_unavailable" translatable="false">Couldn\'t load To Do. Update Noted and try again.</string>
+    <string name="noted_to_do_update_failed" translatable="false">Couldn\'t update the task in Noted</string>
     <string name="shopping_list_alias_target" translatable="false">Shopping List</string>
     <string name="shopping_list_alias_info" translatable="false">Type this alias on its own to open your Shopping List in TickTick.</string>
     <string name="shopping_list_open_failed" translatable="false">TickTick isn\'t installed</string>

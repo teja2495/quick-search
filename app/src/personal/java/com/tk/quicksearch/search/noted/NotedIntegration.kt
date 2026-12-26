@@ -24,6 +24,9 @@ object NotedIntegration {
     const val SEARCH_PATH = "search"
     const val TASKS_PATH = "tasks"
 
+    /** The open tasks of the To Do list, dated or not, in the order Noted shows them. */
+    const val TO_DO_PATH = "to_do"
+
     /** `items?keys=<kind>:<id>,...` returns those items in order, leaving out gone or completed ones. */
     const val ITEMS_PATH = "items"
     const val KEYS_PARAM = "keys"
@@ -77,8 +80,14 @@ object NotedIntegration {
     @Volatile
     private var checked = false
 
+    /** The application context of the last check, for callers without one; null before the first. */
+    @Volatile
+    internal var checkedContext: Context? = null
+        private set
+
     /** Re-checks for a same-key Noted. Returns true when availability changed. */
     fun refresh(context: Context): Boolean {
+        checkedContext = context.applicationContext
         val notedPackage =
             sameKeyProviderPackage(context)?.takeIf { hasReadPermission(context) }
         val available = notedPackage != null

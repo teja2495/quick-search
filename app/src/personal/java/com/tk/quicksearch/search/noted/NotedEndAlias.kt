@@ -101,7 +101,7 @@ internal abstract class NotedEndAlias(
         private val endAliases: List<NotedEndAlias> = listOf(NotedQuickNoteAlias, NotedTaskAlias)
 
         /** Every Noted alias, in the order their pills show. */
-        val all: List<NotedAlias> = endAliases + ShoppingListTrigger
+        val all: List<NotedAlias> = endAliases + NotedToDoListAlias + ShoppingListTrigger
 
         /** [activeAliasById] of every Noted alias. */
         fun activeAliasesById(context: Context): Map<String, String> =
@@ -147,6 +147,20 @@ internal object NotedTaskAlias : NotedEndAlias(aliasTargetId = "noted_task", def
 
     override suspend fun send(repository: NotedRepository, text: String) =
         repository.createTask(text, dueAtMillis = null, isDueTimeSet = false)
+}
+
+/** "td": typed on its own, shows the open tasks of Noted's To Do list in place of the results. */
+internal object NotedToDoListAlias : NotedAlias(aliasTargetId = "noted_to_do_list", defaultAlias = "td") {
+    /**
+     * Whether [query] shows [NotedToDoCard]. Reads only memory, so UI code can ask while composing;
+     * the context comes from the availability check that every query runs first.
+     */
+    fun isShowing(query: String): Boolean {
+        val word = query.trim()
+        if (word.isEmpty()) return false
+        val context = NotedIntegration.checkedContext ?: return false
+        return matches(context, word.lowercase()) && NotedIntegration.isEnabled(context)
+    }
 }
 
 /** "ng": typed on its own, opens the shopping list in TickTick. */

@@ -6,6 +6,7 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,6 +32,9 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 /**
  * A tonal input chip for an alias. The label opens the editor, and the trailing close action
  * clears the alias from the same container. An unset alias uses the label action by itself.
+ *
+ * @param fillWidth Fills the width [modifier] gives it, with the close action at the end, so pills in
+ *   a grid line up. Otherwise the pill is as wide as its label.
  */
 @Composable
 fun AliasPill(
@@ -39,6 +43,7 @@ fun AliasPill(
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
     onClearClick: (() -> Unit)? = null,
+    fillWidth: Boolean = false,
 ) {
     val labelColor = MaterialTheme.colorScheme.onSurface
     val content: @Composable () -> Unit = {
@@ -79,19 +84,22 @@ fun AliasPill(
                 .background(AppColors.AccentTintLight, AppShapes.small),
         )
         Row(
-            modifier = Modifier.heightIn(min = DesignTokens.MinTouchTarget),
+            modifier =
+                Modifier
+                    .heightIn(min = DesignTokens.MinTouchTarget)
+                    .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onClick != null) {
                 Surface(
                     onClick = onClick,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = fillWidth),
                     shape = AppShapes.small,
                     color = Color.Transparent,
                     content = content,
                 )
             } else {
-                Box(modifier = Modifier.weight(1f, fill = false)) { content() }
+                Box(modifier = Modifier.weight(1f, fill = fillWidth)) { content() }
             }
             if (onClearClick != null) {
                 val removeLabel = stringResource(R.string.action_remove)

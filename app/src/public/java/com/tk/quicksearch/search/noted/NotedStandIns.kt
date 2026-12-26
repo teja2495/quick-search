@@ -70,6 +70,13 @@ internal abstract class NotedEndAlias {
     }
 }
 
+internal object NotedToDoListAlias {
+    fun isShowing(query: String): Boolean = false
+}
+
+@Composable
+internal fun NotedToDoCard(showWallpaperBackground: Boolean) = Unit
+
 internal object NotedQuickNoteMirror {
     fun withNotedText(context: Context, note: NoteInfo): NoteInfo = note
 

@@ -58,6 +58,18 @@ class NotedRepository(
         }
     }
 
+    /** The open tasks of Noted's To Do list in its order, or null when Noted can't share them. */
+    suspend fun toDoItems(): List<NotedItem>? {
+        if (!NotedIntegration.ensureChecked(appContext)) return null
+        return withContext(Dispatchers.IO) {
+            guarded("to do", null) {
+                appContext.contentResolver
+                    .query(providerUri(NotedIntegration.TO_DO_PATH).build(), null, null, null, null)
+                    ?.use(::readItems)
+            }
+        }
+    }
+
     /** The open items with [NotedItem.key]s [keys], in that order, e.g. those pinned on Home. Blocking. */
     fun itemsBlocking(keys: List<String>): List<NotedItem> {
         if (keys.isEmpty() || !NotedIntegration.ensureChecked(appContext)) return emptyList()

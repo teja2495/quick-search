@@ -1,5 +1,7 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.search.noted.NotedToDoCard
+import com.tk.quicksearch.search.noted.NotedToDoListAlias
 import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import androidx.compose.runtime.CompositionLocalProvider
@@ -784,6 +786,7 @@ internal fun ContentLayout(
                 // Right after the best results: Top Matches, or the apps when those are off.
                 val showPMHere = itemType == ItemPriorityConfig.ItemType.APPS_SECTION && !showTopMatches
                 if (showPMHere && isReversed) renderPMResults()
+                if (showPMHere && NotedToDoListAlias.isShowing(state.query)) NotedToDoCard(effectiveShowWallpaperBackground)
                 renderLayoutItem(itemType)
                 if (showPMHere && !isReversed) renderPMResults()
             },

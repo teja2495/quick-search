@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.search.core.*
+import com.tk.quicksearch.search.noted.NotedToDoListAlias
 import com.tk.quicksearch.search.pm.PMService
 
 /**
@@ -46,6 +47,8 @@ fun SearchEnginesVisibility(
  * not including pinned/static content.
  */
 fun hasAnySearchResults(state: SearchUiState): Boolean {
+    // The to-do list takes the results' place, also while it is empty.
+    if (NotedToDoListAlias.isShowing(state.query)) return true
     val hasAppResults =
         hasVisibleResultsForSection(
             state = state,

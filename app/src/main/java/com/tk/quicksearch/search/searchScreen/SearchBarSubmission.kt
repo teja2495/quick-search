@@ -6,6 +6,7 @@ import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SectionRenderParams
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.noted.NotedToDoListAlias
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.searchEngines.defaultBrowserTarget
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
@@ -60,6 +61,10 @@ internal fun submitSearchBarAction(
                     }
                     if (isOtherSearchResultVisible && !state.topMatchesEnabled) {
                         return true
+                    }
+                    // The to-do list is on screen; what the query matched is hidden behind it.
+                    if (NotedToDoListAlias.isShowing(state.query)) {
+                        return true // keep keyboard open
                     }
                     // An explicit @help question is never meant for a web search engine.
                     if (isQuickSearchHelpQuery) {

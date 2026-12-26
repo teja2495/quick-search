@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.noted.NotedToDoListAlias
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
@@ -122,7 +123,8 @@ internal fun rememberPredictedSearchTargetState(
                     !cardVisibility.showSpeedTestCard &&
                     !cardVisibility.showPlaceFinderSearchCard &&
                     !cardVisibility.showWorldClockSearchCard &&
-                    !hasSuffixAliasKeywordAtQueryEnd) {
+                    !hasSuffixAliasKeywordAtQueryEnd &&
+                    !NotedToDoListAlias.isShowing(state.query)) {
                 predictedTarget
             } else null
     val hideResultsForTopMatchSubmit = hidesRegularResults(state, cardVisibility.toolResults)

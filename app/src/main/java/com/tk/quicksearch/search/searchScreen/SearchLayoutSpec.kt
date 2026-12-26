@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchEnginesVisibility
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.noted.NotedToDoListAlias
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 
 /** Which built-in tool results are on screen. Pass this instead of one flag per tool. */
@@ -223,4 +224,5 @@ internal fun hidesRegularResults(state: SearchUiState, toolResults: ToolResultVi
         state.isPlaceFinderAliasMode ||
         state.detectedCustomToolId != null ||
         state.detectedTaskerIntentId != null ||
-        QuickSearchHelp.questionOrNull(state.query) != null
+        QuickSearchHelp.questionOrNull(state.query) != null ||
+        NotedToDoListAlias.isShowing(state.query)
