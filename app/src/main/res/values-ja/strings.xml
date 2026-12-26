@@ -1241,6 +1241,7 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_unavailable">現在利用できる速度テストサーバーがありません。しばらくしてからもう一度お試しください。</string>
     <string name="place_finder_toggle_title">場所検索</string>
     <string name="place_finder_toggle_desc">AI で場所の住所、評価、電話番号を検索します</string>
+    <string name="place_finder_current_location">結果に現在地を使用</string>
     <string name="search_hint_place_finder">場所を検索</string>
     <string name="place_finder_find">場所を探す</string>
     <string name="place_finder_directions">ルート</string>

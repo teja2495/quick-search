@@ -1224,6 +1224,7 @@
     <string name="speed_test_error_unavailable">현재 사용할 수 있는 속도 테스트 서버가 없습니다. 나중에 다시 시도하세요.</string>
     <string name="place_finder_toggle_title">장소 찾기</string>
     <string name="place_finder_toggle_desc">AI로 장소의 주소, 평점, 전화번호를 찾습니다</string>
+    <string name="place_finder_current_location">결과에 현재 위치 사용</string>
     <string name="search_hint_place_finder">장소 검색</string>
     <string name="place_finder_find">장소 찾기</string>
     <string name="place_finder_directions">길찾기</string>

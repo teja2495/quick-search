@@ -1162,6 +1162,7 @@
     <string name="speed_test_error_unavailable">ขณะนี้ไม่มีเซิร์ฟเวอร์ทดสอบความเร็วที่ใช้ได้ โปรดลองอีกครั้งในภายหลัง</string>
     <string name="place_finder_toggle_title">ค้นหาสถานที่</string>
     <string name="place_finder_toggle_desc">ค้นหาที่อยู่ คะแนน และหมายเลขโทรศัพท์ของสถานที่ด้วย AI</string>
+    <string name="place_finder_current_location">ใช้ตำแหน่งปัจจุบันสำหรับผลลัพธ์</string>
     <string name="search_hint_place_finder">ค้นหาสถานที่</string>
     <string name="place_finder_find">ค้นหาสถานที่</string>
     <string name="place_finder_directions">เส้นทาง</string>

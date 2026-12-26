@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">இப்போது வேகச் சோதனை சேவையகம் எதுவும் கிடைக்கவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="place_finder_toggle_title">இடம் கண்டறிதல்</string>
     <string name="place_finder_toggle_desc">AI மூலம் ஒரு இடத்தின் முகவரி, மதிப்பீடு, தொலைபேசி எண்ணைக் கண்டறியவும்</string>
+    <string name="place_finder_current_location">முடிவுகளுக்கு தற்போதைய இருப்பிடத்தைப் பயன்படுத்து</string>
     <string name="search_hint_place_finder">ஒரு இடத்தைத் தேடுங்கள்</string>
     <string name="place_finder_find">இடத்தைக் கண்டறி</string>
     <string name="place_finder_directions">வழிகள்</string>

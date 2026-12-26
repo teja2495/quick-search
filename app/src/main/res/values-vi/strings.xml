@@ -1225,6 +1225,7 @@
     <string name="speed_test_error_unavailable">Hiện không có máy chủ kiểm tra tốc độ nào. Hãy thử lại sau.</string>
     <string name="place_finder_toggle_title">Tìm địa điểm</string>
     <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
+    <string name="place_finder_current_location">Dùng vị trí hiện tại cho kết quả</string>
     <string name="search_hint_place_finder">Tìm một địa điểm</string>
     <string name="place_finder_find">Tìm địa điểm</string>
     <string name="place_finder_directions">Chỉ đường</string>

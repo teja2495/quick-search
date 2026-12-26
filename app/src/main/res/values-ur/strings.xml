@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">اس وقت کوئی اسپیڈ ٹیسٹ سرور دستیاب نہیں ہے۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="place_finder_toggle_title">مقام تلاش کنندہ</string>
     <string name="place_finder_toggle_desc">AI کے ذریعے کسی مقام کا پتہ، ریٹنگ اور فون نمبر تلاش کریں</string>
+    <string name="place_finder_current_location">نتائج کے لیے موجودہ مقام استعمال کریں</string>
     <string name="search_hint_place_finder">کوئی جگہ تلاش کریں</string>
     <string name="place_finder_find">مقام تلاش کریں</string>
     <string name="place_finder_directions">ڈائریکشنز</string>

@@ -48,6 +48,7 @@ import com.tk.quicksearch.settings.appearanceSettings.FONT_SIZE_STEPS
 import com.tk.quicksearch.settings.appearanceSettings.SteppedTransparency
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineCompactRowChoices
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngineStyleChoices
+import com.tk.quicksearch.settings.toolsSettings.PlaceFinderLocationCheckbox
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -119,6 +120,8 @@ data class AppSettingInlineControls(
     val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
     val inAppBrowserFullScreen: Boolean = false,
     val onInAppBrowserFullScreenChange: (Boolean) -> Unit = {},
+    val placeFinderCurrentLocation: Boolean = false,
+    val onPlaceFinderCurrentLocationChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -419,6 +422,17 @@ internal fun AutoOpenTopResultInlineCheckboxes() {
         onAppsOnlyChange = controls.onAutoOpenAppsOnlyChange,
         searchEngine = controls.autoOpenSearchEngine,
         onSearchEngineChange = controls.onAutoOpenSearchEngineChange,
+        modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Use current location for results, nested under the Place Finder row while it's on. */
+@Composable
+internal fun PlaceFinderLocationInlineCheckbox() {
+    val controls = LocalAppSettingInlineControls.current
+    PlaceFinderLocationCheckbox(
+        checked = controls.placeFinderCurrentLocation,
+        onCheckedChange = controls.onPlaceFinderCurrentLocationChange,
         modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
     )
 }

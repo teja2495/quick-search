@@ -1300,6 +1300,7 @@
     <string name="speed_test_error_unavailable">لا يتوفر خادم لاختبار السرعة الآن. حاول مرة أخرى لاحقًا.</string>
     <string name="place_finder_toggle_title">البحث عن الأماكن</string>
     <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
+    <string name="place_finder_current_location">استخدام الموقع الحالي للنتائج</string>
     <string name="search_hint_place_finder">ابحث عن مكان</string>
     <string name="place_finder_find">البحث عن المكان</string>
     <string name="place_finder_directions">الاتجاهات</string>

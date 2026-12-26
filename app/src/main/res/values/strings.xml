@@ -1267,6 +1267,7 @@
     <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
     <string name="place_finder_toggle_title">Place Finder</string>
     <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
+    <string name="place_finder_current_location">Use current location for results</string>
     <string name="search_hint_place_finder">Search for a place</string>
     <string name="place_finder_find">Find place</string>
     <string name="place_finder_directions">Directions</string>

@@ -1225,6 +1225,7 @@
     <string name="speed_test_error_unavailable">目前没有可用的测速服务器。请稍后重试。</string>
     <string name="place_finder_toggle_title">地点查找</string>
     <string name="place_finder_toggle_desc">用 AI 查找地点的地址、评分和电话号码</string>
+    <string name="place_finder_current_location">使用当前位置查找结果</string>
     <string name="search_hint_place_finder">搜索地点</string>
     <string name="place_finder_find">查找地点</string>
     <string name="place_finder_directions">路线</string>

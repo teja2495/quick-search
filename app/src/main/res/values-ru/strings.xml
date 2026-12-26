@@ -1270,6 +1270,7 @@
     <string name="speed_test_error_unavailable">Сейчас нет доступных серверов для теста скорости. Попробуйте позже.</string>
     <string name="place_finder_toggle_title">Поиск мест</string>
     <string name="place_finder_toggle_desc">Найдите адрес, рейтинг и телефон места с помощью ИИ</string>
+    <string name="place_finder_current_location">Использовать текущее местоположение для результатов</string>
     <string name="search_hint_place_finder">Найдите место</string>
     <string name="place_finder_find">Найти место</string>
     <string name="place_finder_directions">Маршрут</string>

@@ -2,7 +2,10 @@ package com.tk.quicksearch.settings.shared
 
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,6 +19,9 @@ import com.tk.quicksearch.settings.searchEngineSettings.AliasDisplayType
 import com.tk.quicksearch.settings.searchEngineSettings.AliasCodeDisplay
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
+import com.tk.quicksearch.shared.ui.components.SegmentedTileToggleHorizontalPadding
+import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 
 data class ToolToggleCardModel(
     val title: String,
@@ -32,6 +38,8 @@ data class ToolToggleCardModel(
     val aliasFeatureId: String? = null,
     val onRowClick: (() -> Unit)? = null,
     val allowAliasClear: Boolean = true,
+    /** Sub-options shown below the row only while it is on. */
+    val nestedContent: (@Composable () -> Unit)? = null,
 )
 
 @Composable
@@ -56,7 +64,21 @@ fun ToolToggleRows(
     ) {
         tools.forEachIndexed { index, tool ->
             SegmentedTile(index = index, count = tools.size) {
-                ToolToggleRow(tool = tool)
+                Column {
+                    ToolToggleRow(tool = tool)
+                    tool.nestedContent?.let { nestedContent ->
+                        SettingsRevealVisibility(visible = tool.checked) {
+                            Box(
+                                modifier =
+                                    Modifier.padding(
+                                        start = SegmentedTileToggleHorizontalPadding,
+                                        end = SegmentedTileToggleHorizontalPadding,
+                                        bottom = SegmentedTileContentPadding,
+                                    ),
+                            ) { nestedContent() }
+                        }
+                    }
+                }
             }
         }
     }

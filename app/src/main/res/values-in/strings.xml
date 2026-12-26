@@ -1236,6 +1236,7 @@
     <string name="speed_test_error_unavailable">Tidak ada server tes kecepatan yang tersedia saat ini. Coba lagi nanti.</string>
     <string name="place_finder_toggle_title">Pencari Tempat</string>
     <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
+    <string name="place_finder_current_location">Gunakan lokasi saat ini untuk hasil</string>
     <string name="search_hint_place_finder">Cari tempat</string>
     <string name="place_finder_find">Cari tempat</string>
     <string name="place_finder_directions">Rute</string>

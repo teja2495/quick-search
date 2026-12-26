@@ -1246,6 +1246,7 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_unavailable">Er is nu geen server voor de snelheidstest beschikbaar. Probeer het later opnieuw.</string>
     <string name="place_finder_toggle_title">Plaatszoeker</string>
     <string name="place_finder_toggle_desc">Vind het adres, de beoordeling en het telefoonnummer van een plaats met AI</string>
+    <string name="place_finder_current_location">Huidige locatie gebruiken voor resultaten</string>
     <string name="search_hint_place_finder">Zoek een plaats</string>
     <string name="place_finder_find">Plaats zoeken</string>
     <string name="place_finder_directions">Routebeschrijving</string>

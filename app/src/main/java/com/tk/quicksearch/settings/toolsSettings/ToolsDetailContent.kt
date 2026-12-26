@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.core.CustomTool
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.searchEngines.AliasHandler
@@ -125,6 +126,16 @@ internal fun ColumnScope.ToolsDetailContent(
                                     }
                                     else -> Unit
                                 }
+                            },
+                            placeFinderCurrentLocation =
+                                    BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting.valueIn(state.booleanSettings),
+                            onPlaceFinderCurrentLocationChange = { enabled ->
+                                callbacks.onApplySettingsCommand(
+                                        SettingsCommand.SetBoolean(
+                                                BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting,
+                                                enabled,
+                                        ),
+                                )
                             },
                             onNavigateToLlmApiSetup = {
                                 onNavigateToDetail(

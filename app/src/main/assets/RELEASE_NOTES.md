@@ -5,4 +5,3 @@
 - Option to use your current location for weather, AI questions, and websites in the In-App Browser (not available in the Google Play version)
 - App folders now show up in search results
 - Support for MacroDroid
-- Reminders widget refinements

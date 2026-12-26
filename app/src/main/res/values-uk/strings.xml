@@ -1255,6 +1255,7 @@
     <string name="speed_test_error_unavailable">Зараз немає доступних серверів для тесту швидкості. Спробуйте пізніше.</string>
     <string name="place_finder_toggle_title">Пошук місць</string>
     <string name="place_finder_toggle_desc">Знайдіть адресу, рейтинг і телефон місця за допомогою ШІ</string>
+    <string name="place_finder_current_location">Використовувати поточне розташування для результатів</string>
     <string name="search_hint_place_finder">Знайдіть місце</string>
     <string name="place_finder_find">Знайти місце</string>
     <string name="place_finder_directions">Маршрут</string>

@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">এই মুহূর্তে কোনো গতি পরীক্ষার সার্ভার উপলব্ধ নেই। পরে আবার চেষ্টা করুন।</string>
     <string name="place_finder_toggle_title">স্থান অনুসন্ধান</string>
     <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
+    <string name="place_finder_current_location">ফলাফলের জন্য বর্তমান অবস্থান ব্যবহার করুন</string>
     <string name="search_hint_place_finder">একটি জায়গা খুঁজুন</string>
     <string name="place_finder_find">স্থান খুঁজুন</string>
     <string name="place_finder_directions">দিকনির্দেশ</string>

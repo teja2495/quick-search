@@ -1,7 +1,9 @@
 package com.tk.quicksearch.tools.placeFinder
 
 import android.content.Context
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.location.UserLocation
 import com.tk.quicksearch.tools.quickAnswer.LlmModelCatalogCache
@@ -40,7 +42,7 @@ class PlaceFinderHandler(
                 return@withContext failure(R.string.place_finder_error_no_web_search)
             }
 
-            val userLocation = UserLocation.current(context)
+            val userLocation = currentLocation()
             val prompt = buildPlacePrompt(query, userLocation)
             val webSearch =
                 prepareWebSearch(
@@ -92,6 +94,16 @@ class PlaceFinderHandler(
                     },
                     onFailure = { Result.failure(it) },
                 )
+        }
+
+    /** Null while the setting is off or no location is available. */
+    private suspend fun currentLocation(): UserLocation? =
+        if (BuildConfig.DEVICE_LOCATION &&
+            userPreferences.isBooleanSettingEnabled(BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting)
+        ) {
+            UserLocation.current(context)
+        } else {
+            null
         }
 
     /** The provider picked for Quick Answers, or another one with a key when that one has none. */

@@ -1276,6 +1276,7 @@ www.google.com/search?q={{query}}</string>
     <string name="speed_test_error_unavailable">Żaden serwer testu prędkości nie jest teraz dostępny. Spróbuj ponownie później.</string>
     <string name="place_finder_toggle_title">Wyszukiwarka miejsc</string>
     <string name="place_finder_toggle_desc">Znajdź adres, ocenę i numer telefonu miejsca dzięki AI</string>
+    <string name="place_finder_current_location">Używaj bieżącej lokalizacji do wyników</string>
     <string name="search_hint_place_finder">Wyszukaj miejsce</string>
     <string name="place_finder_find">Znajdź miejsce</string>
     <string name="place_finder_directions">Trasa</string>

@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">Δεν υπάρχει διαθέσιμος διακομιστής δοκιμής ταχύτητας αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="place_finder_toggle_title">Εύρεση τοποθεσιών</string>
     <string name="place_finder_toggle_desc">Βρείτε τη διεύθυνση, τη βαθμολογία και το τηλέφωνο ενός μέρους με AI</string>
+    <string name="place_finder_current_location">Χρήση τρέχουσας τοποθεσίας για αποτελέσματα</string>
     <string name="search_hint_place_finder">Αναζήτηση τοποθεσίας</string>
     <string name="place_finder_find">Εύρεση μέρους</string>
     <string name="place_finder_directions">Οδηγίες</string>

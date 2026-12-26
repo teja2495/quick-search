@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">Şu anda kullanılabilir hız testi sunucusu yok. Daha sonra tekrar deneyin.</string>
     <string name="place_finder_toggle_title">Yer Bulucu</string>
     <string name="place_finder_toggle_desc">Yapay zekâ ile bir yerin adresini, puanını ve telefon numarasını bulun</string>
+    <string name="place_finder_current_location">Sonuçlar için mevcut konumu kullan</string>
     <string name="search_hint_place_finder">Bir yer arayın</string>
     <string name="place_finder_find">Yeri bul</string>
     <string name="place_finder_directions">Yol tarifi</string>

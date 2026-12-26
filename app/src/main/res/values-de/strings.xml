@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">Derzeit ist kein Server für den Geschwindigkeitstest verfügbar. Versuche es später erneut.</string>
     <string name="place_finder_toggle_title">Ortssuche</string>
     <string name="place_finder_toggle_desc">Adresse, Bewertung und Telefonnummer eines Ortes mit KI finden</string>
+    <string name="place_finder_current_location">Aktuellen Standort für Ergebnisse verwenden</string>
     <string name="search_hint_place_finder">Nach einem Ort suchen</string>
     <string name="place_finder_find">Ort finden</string>
     <string name="place_finder_directions">Route</string>

@@ -8,6 +8,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 
 internal const val APP_SETTINGS_RESULT_LIMIT = 25
 
@@ -162,6 +163,9 @@ class AppSettingsSearchHandler(
                     userPreferences.areAppSuggestionsEnabled()
                 AppSettingVisibilityRule.AI_PROVIDER ->
                     userPreferences.hasConfiguredAiProviderHint()
+                AppSettingVisibilityRule.PLACE_FINDER_LOCATION ->
+                    userPreferences.hasConfiguredAiProviderHint() &&
+                        userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
                 AppSettingVisibilityRule.FUZZY_SEARCH -> !isLowRamDevice
                 AppSettingVisibilityRule.APP_RESULT_ROWS ->
                     SearchSection.APPS.name !in userPreferences.getDisabledSections()
@@ -225,6 +229,7 @@ class AppSettingsSearchHandler(
         val AUTO_OPEN_SEARCH_ENGINE_ID = BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting.searchId
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
         val AI_CURRENT_LOCATION_ID = BooleanSettings.AI_CURRENT_LOCATION.setting.searchId
+        val PLACE_FINDER_LOCATION_ID = BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
             when {
@@ -249,6 +254,8 @@ class AppSettingsSearchHandler(
                     setting.id == AI_CURRENT_LOCATION_ID ||
                     setting.destination == AppSettingsRouteAction.AI_MODEL ->
                     AppSettingVisibilityRule.AI_PROVIDER
+                setting.id == PLACE_FINDER_LOCATION_ID ->
+                    AppSettingVisibilityRule.PLACE_FINDER_LOCATION
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->
                     AppSettingVisibilityRule.FUZZY_SEARCH
                 setting.toggleKey == AppSettingsToggleKey.APP_RESULT_ROWS ->

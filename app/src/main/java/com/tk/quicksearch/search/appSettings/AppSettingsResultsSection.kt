@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
@@ -65,6 +66,7 @@ import com.tk.quicksearch.shared.util.AppLanguageManager
 import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.hapticToggle
+import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import kotlin.math.roundToInt
 
 private const val QUICK_SEARCH_PACKAGE_NAME = "com.tk.quicksearch"
@@ -376,6 +378,8 @@ internal fun AppSettingResultRow(
                 HomeSectionTitlesInlineCheckbox()
             } else if (checked && setting.toggleKey == AppSettingsToggleKey.SEARCH_ENGINE_ALIAS_SUFFIX) {
                 AliasSuffixSpaceInlineCheckbox()
+            } else if (checked && BuildConfig.DEVICE_LOCATION && setting.id == PlaceFinderSetting.searchId) {
+                PlaceFinderLocationInlineCheckbox()
             }
         }
 

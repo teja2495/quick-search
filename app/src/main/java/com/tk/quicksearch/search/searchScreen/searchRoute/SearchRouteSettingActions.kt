@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tk.quicksearch.R
@@ -32,6 +33,7 @@ import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.remember
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingTarget
+import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.applySettingsCommand
@@ -82,7 +84,7 @@ internal fun rememberAppSettingToggleChecked(
                 null ->
                     setting.booleanSetting?.valueIn(booleanSettings) == true &&
                         (hasApiKey || !setting.requiresLlmApiKey()) &&
-                        (setting.booleanSetting != aiCurrentLocation || hasLocationAccess)
+                        (setting.booleanSetting !in locationSettings || hasLocationAccess)
                 AppSettingsToggleKey.APP_NOTIFICATIONS -> appNotificationsChecked
                 AppSettingsToggleKey.SPEED_BUMP_OUTSIDE_QUICK_SEARCH -> speedBumpOn
                 AppSettingsToggleKey.APP_LOCK_OUTSIDE_QUICK_SEARCH -> appLockOn
@@ -141,9 +143,13 @@ internal fun rememberRouteSettingActions(
             viewModel.applySettingsCommand(SettingsCommand.Toggle(AppSettingsToggleKey.MIC_ICON, enabled))
         }
 
+    var pendingLocationSetting by remember { mutableStateOf<BooleanSetting?>(null) }
     val locationPermissionRequest =
         rememberLocationPermissionRequest { granted, _ ->
-            if (granted) viewModel.applySettingsCommand(SettingsCommand.SetBoolean(aiCurrentLocation, true))
+            pendingLocationSetting?.takeIf { granted }?.let {
+                viewModel.applySettingsCommand(SettingsCommand.SetBoolean(it, true))
+            }
+            pendingLocationSetting = null
         }
 
     val latestLocationPermissionRequest by rememberUpdatedState(locationPermissionRequest)
@@ -184,7 +190,8 @@ internal fun rememberRouteSettingActions(
                     activeDialog.value = AppSettingRouteDialog.API_KEY_REQUIRED
                     return@onAppSettingToggle
                 }
-                if (setting.booleanSetting == aiCurrentLocation && enabled && !hasLocationPermission(context)) {
+                if (setting.booleanSetting in locationSettings && enabled && !hasLocationPermission(context)) {
+                    pendingLocationSetting = setting.booleanSetting
                     latestLocationPermissionRequest.launch()
                     return@onAppSettingToggle
                 }
@@ -302,8 +309,12 @@ internal fun rememberRouteSettingActions(
     }
 }
 
-/** Turns on only with the location permission, and shows as off without it. */
-private val aiCurrentLocation = BooleanSettings.AI_CURRENT_LOCATION.setting
+/** These turn on only with the location permission, and show as off without it. */
+private val locationSettings =
+    setOf(
+        BooleanSettings.AI_CURRENT_LOCATION.setting,
+        BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting,
+    )
 
 /** True for the switch of a tool that only works with an AI provider key. */
 private fun AppSettingResult.requiresLlmApiKey(): Boolean =

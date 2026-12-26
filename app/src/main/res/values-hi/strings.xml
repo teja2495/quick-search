@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">अभी कोई स्पीड टेस्ट सर्वर उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="place_finder_toggle_title">स्थान खोजक</string>
     <string name="place_finder_toggle_desc">AI से किसी जगह का पता, रेटिंग और फ़ोन नंबर खोजें</string>
+    <string name="place_finder_current_location">नतीजों के लिए मौजूदा लोकेशन का इस्तेमाल करें</string>
     <string name="search_hint_place_finder">कोई जगह खोजें</string>
     <string name="place_finder_find">जगह खोजें</string>
     <string name="place_finder_directions">दिशा-निर्देश</string>

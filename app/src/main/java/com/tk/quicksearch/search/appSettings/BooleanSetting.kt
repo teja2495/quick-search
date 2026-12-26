@@ -179,6 +179,20 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("ai", "gps", "nearby", "context", "personal context"),
         ),
     ),
+    /**
+     * Only applies, and only shows, while Place Finder is on in builds with
+     * BuildConfig.DEVICE_LOCATION. On by default, but counts as off without the location permission.
+     */
+    PLACE_FINDER_CURRENT_LOCATION(
+        BooleanSetting(
+            preferenceKey = "place_finder_current_location_enabled",
+            defaultValue = true,
+            searchId = "app_toggle_place_finder_current_location",
+            titleRes = R.string.place_finder_current_location,
+            descriptionRes = R.string.place_finder_toggle_title,
+            keywords = listOf("gps", "nearby", "maps", "places"),
+        ),
+    ),
     /** Only applies, and only shows, in the GitHub build; see [offersGitHubUpdates]. */
     GITHUB_UPDATES(
         BooleanSetting(

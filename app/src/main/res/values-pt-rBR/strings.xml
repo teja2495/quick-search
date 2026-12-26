@@ -1241,6 +1241,7 @@
     <string name="speed_test_error_unavailable">Nenhum servidor de teste está disponível no momento. Tente novamente mais tarde.</string>
     <string name="place_finder_toggle_title">Localizador de lugares</string>
     <string name="place_finder_toggle_desc">Encontre o endereço, a avaliação e o telefone de um lugar com IA</string>
+    <string name="place_finder_current_location">Usar a localização atual nos resultados</string>
     <string name="search_hint_place_finder">Pesquise um lugar</string>
     <string name="place_finder_find">Encontrar lugar</string>
     <string name="place_finder_directions">Rotas</string>

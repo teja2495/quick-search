@@ -156,6 +156,13 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting, fullScreen),
             )
         },
+        placeFinderCurrentLocation =
+            uiState.isBooleanSettingEnabled(BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting),
+        onPlaceFinderCurrentLocationChange = { enabled ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting, enabled),
+            )
+        },
         aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
         onAliasTriggerAfterSpaceChange = { enabled ->
             viewModel.applySettingsCommand(

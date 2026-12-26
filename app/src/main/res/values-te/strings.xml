@@ -1240,6 +1240,7 @@
     <string name="speed_test_error_unavailable">ప్రస్తుతం వేగ పరీక్ష సర్వర్ ఏదీ అందుబాటులో లేదు. తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
     <string name="place_finder_toggle_title">స్థలాల శోధన</string>
     <string name="place_finder_toggle_desc">AIతో ఒక స్థలం చిరునామా, రేటింగ్, ఫోన్ నంబర్‌ను కనుగొనండి</string>
+    <string name="place_finder_current_location">ఫలితాల కోసం ప్రస్తుత లొకేషన్‌ను ఉపయోగించండి</string>
     <string name="search_hint_place_finder">ఒక ప్రదేశం కోసం వెతకండి</string>
     <string name="place_finder_find">స్థలాన్ని కనుగొనండి</string>
     <string name="place_finder_directions">దిశలు</string>
