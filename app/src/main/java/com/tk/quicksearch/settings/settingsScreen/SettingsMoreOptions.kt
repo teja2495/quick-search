@@ -3,7 +3,6 @@ package com.tk.quicksearch.settings.settingsScreen
 import com.tk.quicksearch.settings.autoBackup.AutoBackupState
 import com.tk.quicksearch.settings.autoBackup.AutoBackupStatusLine
 import androidx.compose.ui.semantics.Role
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.SystemClock
@@ -57,6 +56,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.style.TextAlign
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
+import com.tk.quicksearch.app.navigation.launchRateQuickSearch
 import com.tk.quicksearch.app.navigation.launchSubreddit
 import com.tk.quicksearch.settings.shared.*
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -89,30 +89,6 @@ fun SettingsMoreOptions(
 
     val onSendFeedback = {
         FeedbackUtils.launchFeedbackEmail(context, null)
-    }
-
-    val onRateApp = {
-        val packageName = context.packageName
-        try {
-            // Try to open Google Play Store app
-            val intent =
-                Intent(Intent.ACTION_VIEW).apply {
-                    data = Uri.parse("market://details?id=$packageName")
-                    setPackage("com.android.vending")
-                }
-            context.startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            // Fallback to web browser if Play Store app is not available
-            try {
-                val intent =
-                    Intent(Intent.ACTION_VIEW).apply {
-                        data = Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
-                    }
-                context.startActivity(intent)
-            } catch (e: Exception) {
-                // Handle case where browser is not available
-            }
-        }
     }
 
     val onOpenGitHub = {
@@ -170,7 +146,7 @@ fun SettingsMoreOptions(
                 title = stringResource(R.string.settings_feedback_rate_title),
                 description = stringResource(R.string.settings_feedback_rate_desc),
                 iconResId = R.drawable.google_play,
-                actionOnPress = onRateApp,
+                actionOnPress = { launchRateQuickSearch(context) },
             ),
             SettingsCardItem(
                 title = stringResource(R.string.nudge_reddit_title),

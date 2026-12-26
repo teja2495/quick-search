@@ -277,6 +277,8 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
     internal fun shouldRequestInAppReview(usage: AppUsage): Boolean {
         val now = System.currentTimeMillis()
         return !hasUsedAllInAppReviews() &&
+            // They already went to rate the app themselves.
+            !isNudgeCompleted(Nudge.RATE_APP) &&
             NudgePolicy.hasUsedAppEnough(Nudge.RATE_APP, usage, now) &&
             hasInAppReviewGapPassed() &&
             NudgePolicy.hasPassed(

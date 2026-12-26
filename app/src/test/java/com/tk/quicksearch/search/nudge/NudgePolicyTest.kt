@@ -118,7 +118,21 @@ class NudgePolicyTest {
         assertTrue(isIgnored(daysShown = 5, lastShownDay = 99L))
         // Home was still open from the day before, so the card showed again before the check ran.
         assertTrue(isIgnored(daysShown = 6, lastShownDay = 100L))
-        assertFalse(isIgnored(daysShown = 50, lastShownDay = 99L, nudge = Nudge.RATE_APP))
+        assertFalse(isIgnored(daysShown = 50, lastShownDay = 99L, nudge = Nudge.UPDATE_AVAILABLE))
+    }
+
+    @Test
+    fun everyInvitationLeavesWhenIgnored() {
+        Nudge.entries.filter { it.isInvitation }.forEach { nudge ->
+            assertTrue(nudge.name, NudgePolicy.isIgnored(nudge, daysShown = 5, lastShownDay = 99L, today = 100L))
+        }
+    }
+
+    @Test
+    fun dismissedRestartWaitsADay() {
+        val ready = setOf(Nudge.UPDATE_READY)
+        assertNull(resolve(ready, mapOf(Nudge.UPDATE_READY to 0)))
+        assertEquals(Nudge.UPDATE_READY, resolve(ready, mapOf(Nudge.UPDATE_READY to 1)))
     }
 
     @Test

@@ -35,8 +35,6 @@ internal class NudgeCoordinator(
     }
 
     fun onDismissed(nudge: Nudge) {
-        // A downloaded update comes back on the next update check.
-        if (nudge == Nudge.UPDATE_READY) updateState = AppUpdateState.NONE
         userPreferences.recordNudgeDismissed(nudge)
         onAnswered(nudge)
     }

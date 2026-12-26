@@ -439,8 +439,8 @@ private fun NavigationContent(
         canRequestNow = {
             activity?.isFinishing == false &&
                 uiState.query.isBlank() &&
-                // An invitation can sit on Home for weeks, so only an update holds this back.
-                uiState.nudge?.isInvitation != false
+                // One ask at a time: any card on Home holds this back.
+                uiState.nudge == null
         },
     )
 

@@ -38,7 +38,7 @@ enum class Nudge(
     val maxDismissals: Int? = null,
     /**
      * After showing on this many different days without an answer, it counts as dismissed, so it
-     * doesn't hold back the nudges below it. Null means it waits for an answer.
+     * doesn't fade into the background or hold back the nudges below it. Null means it waits for an answer.
      */
     val maxDaysShown: Int? = null,
 ) {
@@ -46,8 +46,7 @@ enum class Nudge(
         titleRes = R.string.update_card_ready_title,
         actionRes = R.string.action_restart,
         lastAnsweredKey = "nudge_update_ready_last_answered_at",
-        // Comes back on the next update check.
-        cooldownDays = 0,
+        cooldownDays = 1,
         isInvitation = false,
     ),
     UPDATE_AVAILABLE(
@@ -79,6 +78,7 @@ enum class Nudge(
         minDaysUsed = 7,
         minAppLaunches = 10,
         maxDismissals = 2,
+        maxDaysShown = 5,
     ),
     FOLLOW_ON_REDDIT(
         titleRes = R.string.nudge_reddit_title,
@@ -90,5 +90,6 @@ enum class Nudge(
         minDaysUsed = 21,
         minAppLaunches = 20,
         maxDismissals = 2,
+        maxDaysShown = 5,
     ),
 }
