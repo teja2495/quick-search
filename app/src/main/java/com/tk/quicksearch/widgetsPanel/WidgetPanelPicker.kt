@@ -2,6 +2,7 @@ package com.tk.quicksearch.widgetsPanel
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Build
@@ -38,7 +39,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
@@ -55,6 +56,10 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.apps.AppIconShape
+import com.tk.quicksearch.search.apps.AppIconSurface
+import com.tk.quicksearch.search.apps.iconPreferences
+import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.utils.UserHandleUtils
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
@@ -67,7 +72,6 @@ import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -89,7 +93,6 @@ private const val WIDGET_PREVIEW_FALLBACK_SIZE_PX = 96
 private const val MAX_WIDGET_PREVIEW_DIMENSION_PX = 1024
 private const val MAX_WIDGET_PREVIEW_PIXELS = 1_048_576
 private const val MAX_CACHED_PREVIEW_BYTES = 24 * 1024 * 1024
-private const val MAX_CACHED_APP_ICON_BYTES = 4 * 1024 * 1024
 private const val CATALOG_TTL_MS = 120_000L
 private val WidgetPickerIconSize = 56.dp
 private const val WIDGET_PICKER_CELL_WIDTH_DP = 80f
@@ -118,7 +121,7 @@ internal data class WidgetPickerProvider(
 )
 
 /**
- * Short-lived in-memory cache for the widget picker's provider catalog and app icons.
+ * Short-lived in-memory cache for the widget picker's provider catalog.
  *
  * Invalidated whenever installed widget providers change ([WidgetPanelHost.onProvidersChanged])
  * and evicted on idle/memory pressure ([com.tk.quicksearch.app.UiSurfaceMemoryManager]).
@@ -129,12 +132,6 @@ internal object WidgetPickerCatalogCache {
 
     @Volatile
     private var cachedAtMs: Long = 0L
-
-    private val appIcons =
-        object : LruCache<String, ImageBitmap>(MAX_CACHED_APP_ICON_BYTES) {
-            override fun sizeOf(key: String, value: ImageBitmap): Int =
-                (value.width * value.height * 4).coerceAtLeast(1)
-        }
 
     fun getCatalog(): List<WidgetPickerApp>? {
         val apps = cachedApps ?: return null
@@ -150,12 +147,6 @@ internal object WidgetPickerCatalogCache {
         cachedAtMs = SystemClock.elapsedRealtime()
     }
 
-    fun getAppIcon(key: String): ImageBitmap? = appIcons.get(key)
-
-    fun putAppIcon(key: String, icon: ImageBitmap) {
-        appIcons.put(key, icon)
-    }
-
     fun invalidate() {
         cachedApps = null
         cachedAtMs = 0L
@@ -163,7 +154,6 @@ internal object WidgetPickerCatalogCache {
 
     fun clearMemoryCaches() {
         invalidate()
-        appIcons.evictAll()
     }
 }
 
@@ -291,7 +281,7 @@ internal fun WidgetPickerSheet(
     val context = LocalContext.current
     val packageManager = context.packageManager
     val density = LocalDensity.current
-    val appIconSizePx = with(density) { DesignTokens.Spacing40.roundToPx() }
+    val iconAppearance = remember(context) { widgetPickerIconAppearance(context) }
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     val initialCatalog = remember { WidgetPickerCatalogCache.getCatalog() }
     val initialApps =
@@ -351,7 +341,7 @@ internal fun WidgetPickerSheet(
                     item(key = "app:${app.key}", contentType = "app") {
                         WidgetPickerAppHeader(
                             app = app,
-                            appIconSizePx = appIconSizePx,
+                            iconAppearance = iconAppearance,
                             isExpanded = isExpanded,
                             onToggleExpanded = {
                                 expandedApps = if (app.key in expandedApps) expandedApps - app.key else expandedApps + app.key
@@ -460,39 +450,67 @@ private fun QuickNotePickerRow(
     }
 }
 
+/** The app icon settings Home uses, read once when the picker opens. */
+private data class WidgetPickerIconAppearance(
+    val iconPackPackage: String?,
+    val shape: AppIconShape,
+    val themedIconsEnabled: Boolean,
+)
+
+private fun widgetPickerIconAppearance(context: Context): WidgetPickerIconAppearance {
+    val preferences = iconPreferences(context)
+    return WidgetPickerIconAppearance(
+        iconPackPackage = preferences.getSelectedIconPackPackage(),
+        shape = preferences.getAppIconShape(),
+        themedIconsEnabled = preferences.isThemedIconsEnabled(),
+    )
+}
+
+/** Drawn like the app's Home icon: same shape, icon pack, themed colors, and work profile badge. */
+@Composable
+private fun WidgetPickerAppIcon(
+    app: WidgetPickerApp,
+    appearance: WidgetPickerIconAppearance,
+) {
+    val icon =
+        rememberAppIcon(
+            packageName = app.packageName,
+            iconPackPackage = appearance.iconPackPackage,
+            userHandleId = app.profileId.takeIf { app.profile != Process.myUserHandle() },
+            forceCircularMask = appearance.shape == AppIconShape.CIRCLE,
+        )
+    // The surface keeps its Home size and overflows this box, so its rounded corners don't cut the
+    // icon. The row's title already names the app.
+    Box(
+        modifier = Modifier.size(DesignTokens.Spacing40).clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        AppIconSurface(
+            iconBitmap = icon.bitmap,
+            iconIsLegacy = icon.isLegacy,
+            iconHasProfileBadge = icon.hasProfileBadge,
+            monochromeData = icon.monochromeData,
+            appName = app.appLabel,
+            onClick = {},
+            onLongClick = null,
+            clickGesturesEnabled = false,
+            appIconSize = DesignTokens.Spacing40,
+            appIconShape = appearance.shape,
+            hasCustomIconPack = appearance.iconPackPackage != null,
+            iconPackPackage = appearance.iconPackPackage,
+            themedIconsEnabled = appearance.themedIconsEnabled,
+        )
+    }
+}
+
 @Composable
 private fun WidgetPickerAppHeader(
     app: WidgetPickerApp,
-    appIconSizePx: Int,
+    iconAppearance: WidgetPickerIconAppearance,
     isExpanded: Boolean,
     onToggleExpanded: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    val iconKey = remember(app.key, appIconSizePx) { "${app.key}:$appIconSizePx" }
-    val appIcon by produceState(WidgetPickerCatalogCache.getAppIcon(iconKey), iconKey) {
-        if (value != null) return@produceState
-        val loaded =
-            withContext(Dispatchers.IO) {
-                val pm = context.packageManager
-                val rawIcon =
-                    runCatching { pm.getApplicationIcon(app.packageName) }.getOrNull()
-                        ?: return@withContext null
-                // Badging makes a cloned/profile-specific app visibly distinct even when Android
-                // gives both copies the same app label and package name.
-                val badged =
-                    if (app.profile != Process.myUserHandle()) {
-                        runCatching { pm.getUserBadgedIcon(rawIcon, app.profile) }.getOrDefault(rawIcon)
-                    } else {
-                        rawIcon
-                    }
-                rasterize(badged, appIconSizePx, appIconSizePx)
-            }
-        if (loaded != null) {
-            WidgetPickerCatalogCache.putAppIcon(iconKey, loaded)
-            value = loaded
-        }
-    }
     val chevronRotationState =
         animateFloatAsState(
             targetValue = if (isExpanded) 180f else 0f,
@@ -510,11 +528,7 @@ private fun WidgetPickerAppHeader(
             title = app.appLabel,
             description = stringResource(R.string.widgets_picker_widget_count, app.widgets.size),
             leading = {
-                BitmapImage(
-                    bitmap = appIcon,
-                    contentDescription = null,
-                    modifier = Modifier.size(DesignTokens.Spacing40).clip(AppShapes.full),
-                )
+                WidgetPickerAppIcon(app = app, appearance = iconAppearance)
             },
             trailing = {
                 Icon(

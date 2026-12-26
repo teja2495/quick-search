@@ -562,6 +562,8 @@ private fun loadWorkProfileActivityIcon(
             ?: return null
     return runCatching {
         launcherApps.getActivityList(packageName, userHandle).firstOrNull()?.getIcon(densityDpi)
+            // Apps without a launcher activity can still offer widgets.
+            ?: context.packageManager.getApplicationIcon(packageName)
     }.getOrNull()
 }
 
