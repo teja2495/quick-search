@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">விளம்பரங்களை தடைநீக்கு</string>
     <string name="in_app_browser_block_ads">விளம்பரங்களைத் தடு</string>
     <string name="in_app_browser_desktop_mode">டெஸ்க்டாப் பயன்முறை</string>
+    <string name="in_app_browser_style_desc">பயன்பாட்டில் இணையப் பக்கங்கள் எவ்வாறு திறக்க வேண்டும் என்பதைத் தேர்வுசெய்யவும்</string>
+    <string name="in_app_browser_style_drawer">டிராயர்</string>
+    <string name="in_app_browser_style_full_screen">முழுத் திரை</string>
     <string name="in_app_browser_location_title">இருப்பிட அணுகலை அனுமதிக்கவா?</string>
     <string name="in_app_browser_location_message">%1$s உங்கள் இருப்பிடத்தைப் பயன்படுத்த விரும்புகிறது.</string>
     <string name="in_app_browser_location_allow">அனுமதி</string>

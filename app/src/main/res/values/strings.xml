@@ -1496,6 +1496,9 @@
     <string name="in_app_browser_unblock_ads">Unblock Ads</string>
     <string name="in_app_browser_block_ads">Block Ads</string>
     <string name="in_app_browser_desktop_mode">Desktop Mode</string>
+    <string name="in_app_browser_style_desc">Choose how web pages open in the app</string>
+    <string name="in_app_browser_style_drawer">Drawer</string>
+    <string name="in_app_browser_style_full_screen">Full Screen</string>
     <string name="in_app_browser_location_title">Allow Location Access?</string>
     <string name="in_app_browser_location_message">%1$s wants to use your location.</string>
     <string name="in_app_browser_location_allow">Allow</string>

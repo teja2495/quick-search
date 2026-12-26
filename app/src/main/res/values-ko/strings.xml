@@ -1449,6 +1449,9 @@
     <string name="in_app_browser_unblock_ads">광고 차단 해제</string>
     <string name="in_app_browser_block_ads">광고 차단</string>
     <string name="in_app_browser_desktop_mode">데스크톱 모드</string>
+    <string name="in_app_browser_style_desc">앱에서 웹페이지를 여는 방식을 선택하세요</string>
+    <string name="in_app_browser_style_drawer">서랍</string>
+    <string name="in_app_browser_style_full_screen">전체 화면</string>
     <string name="in_app_browser_location_title">위치 접근을 허용할까요?</string>
     <string name="in_app_browser_location_message">%1$s에서 내 위치를 사용하려고 합니다.</string>
     <string name="in_app_browser_location_allow">허용</string>

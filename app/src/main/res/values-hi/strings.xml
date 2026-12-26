@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">विज्ञापन अनब्लॉक करें</string>
     <string name="in_app_browser_block_ads">विज्ञापन ब्लॉक करें</string>
     <string name="in_app_browser_desktop_mode">डेस्कटॉप मोड</string>
+    <string name="in_app_browser_style_desc">चुनें कि ऐप में वेब पेज कैसे खुलें</string>
+    <string name="in_app_browser_style_drawer">ड्रॉअर</string>
+    <string name="in_app_browser_style_full_screen">पूरी स्क्रीन</string>
     <string name="in_app_browser_location_title">लोकेशन की पहुंच की अनुमति दें?</string>
     <string name="in_app_browser_location_message">%1$s आपकी लोकेशन का इस्तेमाल करना चाहता है।</string>
     <string name="in_app_browser_location_allow">अनुमति दें</string>

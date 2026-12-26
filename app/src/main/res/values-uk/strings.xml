@@ -1480,6 +1480,9 @@
     <string name="in_app_browser_unblock_ads">Розблокувати рекламу</string>
     <string name="in_app_browser_block_ads">Блокувати рекламу</string>
     <string name="in_app_browser_desktop_mode">Версія для ПК</string>
+    <string name="in_app_browser_style_desc">Виберіть, як відкривати вебсторінки в застосунку</string>
+    <string name="in_app_browser_style_drawer">Панель</string>
+    <string name="in_app_browser_style_full_screen">Повний екран</string>
     <string name="in_app_browser_location_title">Дозволити доступ до розташування?</string>
     <string name="in_app_browser_location_message">Сайт %1$s хоче використовувати ваше розташування.</string>
     <string name="in_app_browser_location_allow">Дозволити</string>

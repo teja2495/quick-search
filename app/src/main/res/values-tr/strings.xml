@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">Reklam engelini kaldır</string>
     <string name="in_app_browser_block_ads">Reklamları engelle</string>
     <string name="in_app_browser_desktop_mode">Masaüstü Modu</string>
+    <string name="in_app_browser_style_desc">Web sayfalarının uygulamada nasıl açılacağını seçin</string>
+    <string name="in_app_browser_style_drawer">Çekmece</string>
+    <string name="in_app_browser_style_full_screen">Tam ekran</string>
     <string name="in_app_browser_location_title">Konum erişimine izin verilsin mi?</string>
     <string name="in_app_browser_location_message">%1$s konumunuzu kullanmak istiyor.</string>
     <string name="in_app_browser_location_allow">İzin ver</string>

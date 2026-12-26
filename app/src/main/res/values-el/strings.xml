@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">Άρση αποκλεισμού διαφημίσεων</string>
     <string name="in_app_browser_block_ads">Αποκλεισμός διαφημίσεων</string>
     <string name="in_app_browser_desktop_mode">Λειτουργία υπολογιστή</string>
+    <string name="in_app_browser_style_desc">Επιλέξτε πώς ανοίγουν οι ιστοσελίδες στην εφαρμογή</string>
+    <string name="in_app_browser_style_drawer">Συρτάρι</string>
+    <string name="in_app_browser_style_full_screen">Πλήρης οθόνη</string>
     <string name="in_app_browser_location_title">Να επιτρέπεται η πρόσβαση στην τοποθεσία;</string>
     <string name="in_app_browser_location_message">Το %1$s θέλει να χρησιμοποιήσει την τοποθεσία σας.</string>
     <string name="in_app_browser_location_allow">Να επιτρέπεται</string>

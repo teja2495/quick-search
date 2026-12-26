@@ -416,8 +416,12 @@ internal object SearchIntents {
         skipBrowserDrawer: Boolean = false,
     ) {
         // Open in the browser drawer on the visible screen; Custom Tabs only when none is on screen or
-        // the page is on the local network and the user denied access to it; the browser has its own.
-        val skipDrawer = skipBrowserDrawer || LocalNetworkAccess.isDeniedFor(context, url)
+        // the page is on the local network and the user denied access to it (the browser has its own), or
+        // In-App Browser is set to Full Screen.
+        val skipDrawer =
+            skipBrowserDrawer ||
+                readBooleanSetting(context, BooleanSettings.IN_APP_BROWSER_FULL_SCREEN) ||
+                LocalNetworkAccess.isDeniedFor(context, url)
         if (!skipDrawer && InAppBrowserRequests.open(url)) return
 
         // Skipping the drawer, pin the tab to a Custom Tabs browser so an app that verified the link

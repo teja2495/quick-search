@@ -34,6 +34,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
+import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
@@ -116,6 +117,8 @@ data class AppSettingInlineControls(
     val onAutoOpenAppsOnlyChange: (Boolean) -> Unit = {},
     val autoOpenSearchEngine: Boolean = false,
     val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
+    val inAppBrowserFullScreen: Boolean = false,
+    val onInAppBrowserFullScreenChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
     val onAliasTriggerAfterSpaceChange: (Boolean) -> Unit = {},
 )
@@ -135,6 +138,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == SEARCH_RESULT_RANKING_SETTING_ID ||
             id == APP_SUGGESTION_TABS_SETTING_ID ||
             id == ALL_APPS_SETTING_ID ||
+            id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ||
             destination == AppSettingsRouteAction.AI_MODEL
 
 @Composable
@@ -223,6 +227,12 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
                 checked = controls.showAllAppsButton,
                 onCheckedChange = controls.onShowAllAppsButtonChange,
                 modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+            )
+        setting.id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ->
+            InAppBrowserStyleChoice(
+                fullScreen = controls.inAppBrowserFullScreen,
+                onSelect = controls.onInAppBrowserFullScreenChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
             )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
     }

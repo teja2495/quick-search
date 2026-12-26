@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">ప్రకటనలను అన్‌బ్లాక్ చేయి</string>
     <string name="in_app_browser_block_ads">ప్రకటనలను బ్లాక్ చేయి</string>
     <string name="in_app_browser_desktop_mode">డెస్క్‌టాప్ మోడ్</string>
+    <string name="in_app_browser_style_desc">యాప్‌లో వెబ్ పేజీలు ఎలా తెరవాలో ఎంచుకోండి</string>
+    <string name="in_app_browser_style_drawer">డ్రాయర్</string>
+    <string name="in_app_browser_style_full_screen">పూర్తి స్క్రీన్</string>
     <string name="in_app_browser_location_title">లొకేషన్ యాక్సెస్‌ను అనుమతించాలా?</string>
     <string name="in_app_browser_location_message">%1$s మీ లొకేషన్‌ను ఉపయోగించాలనుకుంటోంది.</string>
     <string name="in_app_browser_location_allow">అనుమతించండి</string>

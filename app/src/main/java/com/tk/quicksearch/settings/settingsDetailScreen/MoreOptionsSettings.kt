@@ -39,7 +39,10 @@ import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.BooleanSettingTile
 import com.tk.quicksearch.settings.shared.SettingsCommand
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
+import com.tk.quicksearch.shared.ui.components.SegmentedTile
+import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
+import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -188,6 +191,7 @@ fun MoreOptionsSettings(
             notificationCountsEnabled = notificationCountsEnabled,
             speedBumpToggle = speedBumpToggle,
             appLockToggle = appLockToggle,
+            showInAppBrowserStyle = true,
             // The bottom search bar never shows the open keyboard button.
             trailingBooleanSettings =
                 listOfNotNull(
@@ -322,6 +326,8 @@ private fun MoreOptionsToggleGroup(
     appLockToggle: AppLockOutsideQuickSearchToggleState,
     trailingBooleanSettings: List<Pair<BooleanSetting, ImageVector>> = emptyList(),
     booleanSettings: Map<String, Boolean> = emptyMap(),
+    /** Adds the In-App Browser choice right after [items]. */
+    showInAppBrowserStyle: Boolean = false,
     /** Where among [items] the Automatically Open Top Result tile goes; null leaves it out. */
     autoOpenTopResultIndex: Int? = null,
     title: String? = null,
@@ -330,7 +336,9 @@ private fun MoreOptionsToggleGroup(
     expanded: Boolean = true,
     onExpandedChange: (Boolean) -> Unit = {},
 ) {
-    val extraTileCount = trailingBooleanSettings.size + if (autoOpenTopResultIndex != null) 1 else 0
+    val inAppBrowserTileCount = if (showInAppBrowserStyle) 1 else 0
+    val extraTileCount =
+        trailingBooleanSettings.size + inAppBrowserTileCount + if (autoOpenTopResultIndex != null) 1 else 0
     val tiles: @Composable () -> Unit = {
         val firstIndex = if (title != null) 1 else 0
         val count = items.size + extraTileCount + firstIndex
@@ -409,13 +417,35 @@ private fun MoreOptionsToggleGroup(
                     },
             )
         }
+        if (showInAppBrowserStyle) {
+            val setting = BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting
+            SegmentedTile(index = firstIndex + items.size, count = count) {
+                Column {
+                    SegmentedTileRow(
+                        title = stringResource(setting.titleRes),
+                        description = setting.descriptionRes?.let { stringResource(it) },
+                        leading = { TonalIconBadge(MaterialSymbols.Public) },
+                    )
+                    InAppBrowserStyleChoice(
+                        fullScreen = setting.valueIn(booleanSettings),
+                        onSelect = { onApplySettingsCommand(SettingsCommand.SetBoolean(setting, it)) },
+                        modifier =
+                            Modifier.padding(
+                                start = DesignTokens.SpacingLarge,
+                                end = DesignTokens.SpacingLarge,
+                                bottom = DesignTokens.SpacingLarge,
+                            ),
+                    )
+                }
+            }
+        }
         trailingBooleanSettings.forEachIndexed { settingIndex, (setting, settingIcon) ->
             BooleanSettingTile(
                 setting = setting,
                 values = booleanSettings,
                 onCommand = onApplySettingsCommand,
                 icon = settingIcon,
-                index = firstIndex + items.size + settingIndex,
+                index = firstIndex + items.size + inAppBrowserTileCount + settingIndex,
                 count = count,
             )
         }
@@ -455,6 +485,25 @@ private fun NotificationBadgeStyleChoice(
             ChoiceOption(true, stringResource(R.string.notification_dots_style_count)),
         )
     ConnectedChoiceGroup(options = options, selected = showCount, onSelect = onSelect)
+}
+
+/** Drawer or Full Screen for the In-App Browser, in Settings and in its app-setting search result. */
+@Composable
+internal fun InAppBrowserStyleChoice(
+    fullScreen: Boolean,
+    onSelect: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ConnectedChoiceGroup(
+        options =
+            listOf(
+                ChoiceOption(false, stringResource(R.string.in_app_browser_style_drawer)),
+                ChoiceOption(true, stringResource(R.string.in_app_browser_style_full_screen)),
+            ),
+        selected = fullScreen,
+        onSelect = { if (it != fullScreen) onSelect(it) },
+        modifier = modifier,
+    )
 }
 
 private data class ToggleItem(

@@ -1467,6 +1467,9 @@
     <string name="in_app_browser_unblock_ads">Desbloquear anuncios</string>
     <string name="in_app_browser_block_ads">Bloquear anuncios</string>
     <string name="in_app_browser_desktop_mode">Modo escritorio</string>
+    <string name="in_app_browser_style_desc">Elige cómo se abren las páginas web en la app</string>
+    <string name="in_app_browser_style_drawer">Panel deslizante</string>
+    <string name="in_app_browser_style_full_screen">Pantalla completa</string>
     <string name="in_app_browser_location_title">¿Permitir acceso a la ubicación?</string>
     <string name="in_app_browser_location_message">%1$s quiere usar tu ubicación.</string>
     <string name="in_app_browser_location_allow">Permitir</string>

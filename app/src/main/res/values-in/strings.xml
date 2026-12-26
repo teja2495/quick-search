@@ -1461,6 +1461,9 @@
     <string name="in_app_browser_unblock_ads">Buka blokir iklan</string>
     <string name="in_app_browser_block_ads">Blokir iklan</string>
     <string name="in_app_browser_desktop_mode">Mode Desktop</string>
+    <string name="in_app_browser_style_desc">Pilih cara halaman web dibuka di aplikasi</string>
+    <string name="in_app_browser_style_drawer">Laci</string>
+    <string name="in_app_browser_style_full_screen">Layar Penuh</string>
     <string name="in_app_browser_location_title">Izinkan Akses Lokasi?</string>
     <string name="in_app_browser_location_message">%1$s ingin menggunakan lokasi Anda.</string>
     <string name="in_app_browser_location_allow">Izinkan</string>

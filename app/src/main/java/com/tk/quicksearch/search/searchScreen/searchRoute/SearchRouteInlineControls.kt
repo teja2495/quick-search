@@ -150,6 +150,12 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting, enabled),
             )
         },
+        inAppBrowserFullScreen = uiState.isBooleanSettingEnabled(BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting),
+        onInAppBrowserFullScreenChange = { fullScreen ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting, fullScreen),
+            )
+        },
         aliasTriggerAfterSpace = uiState.isAliasTriggerAfterSpaceEnabled,
         onAliasTriggerAfterSpaceChange = { enabled ->
             viewModel.applySettingsCommand(

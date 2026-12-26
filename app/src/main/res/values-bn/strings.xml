@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">বিজ্ঞাপনগুলি আনব্লক করুন</string>
     <string name="in_app_browser_block_ads">বিজ্ঞাপন ব্লক করুন</string>
     <string name="in_app_browser_desktop_mode">ডেস্কটপ মোড</string>
+    <string name="in_app_browser_style_desc">অ্যাপে ওয়েব পেজ কীভাবে খুলবে তা বেছে নিন</string>
+    <string name="in_app_browser_style_drawer">ড্রয়ার</string>
+    <string name="in_app_browser_style_full_screen">পূর্ণ স্ক্রিন</string>
     <string name="in_app_browser_location_title">অবস্থান অ্যাক্সেসের অনুমতি দেবেন?</string>
     <string name="in_app_browser_location_message">%1$s আপনার অবস্থান ব্যবহার করতে চায়।</string>
     <string name="in_app_browser_location_allow">অনুমতি দিন</string>

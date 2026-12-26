@@ -1450,6 +1450,9 @@
     <string name="in_app_browser_unblock_ads">取消拦截广告</string>
     <string name="in_app_browser_block_ads">拦截广告</string>
     <string name="in_app_browser_desktop_mode">桌面模式</string>
+    <string name="in_app_browser_style_desc">选择在应用内打开网页的方式</string>
+    <string name="in_app_browser_style_drawer">抽屉</string>
+    <string name="in_app_browser_style_full_screen">全屏</string>
     <string name="in_app_browser_location_title">允许访问位置信息？</string>
     <string name="in_app_browser_location_message">%1$s 想要使用您的位置信息。</string>
     <string name="in_app_browser_location_allow">允许</string>

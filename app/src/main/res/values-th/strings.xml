@@ -1375,6 +1375,9 @@
     <string name="in_app_browser_unblock_ads">เลิกบล็อกโฆษณา</string>
     <string name="in_app_browser_block_ads">บล็อกโฆษณา</string>
     <string name="in_app_browser_desktop_mode">โหมดเดสก์ท็อป</string>
+    <string name="in_app_browser_style_desc">เลือกวิธีเปิดหน้าเว็บในแอป</string>
+    <string name="in_app_browser_style_drawer">ลิ้นชัก</string>
+    <string name="in_app_browser_style_full_screen">เต็มหน้าจอ</string>
     <string name="in_app_browser_location_title">อนุญาตให้เข้าถึงตำแหน่งไหม</string>
     <string name="in_app_browser_location_message">%1$s ต้องการใช้ตำแหน่งของคุณ</string>
     <string name="in_app_browser_location_allow">อนุญาต</string>

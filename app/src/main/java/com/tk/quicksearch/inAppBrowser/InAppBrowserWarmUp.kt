@@ -14,6 +14,8 @@ import androidx.webkit.WebViewOutcomeReceiver
 import androidx.webkit.WebViewStartUpConfig
 import androidx.webkit.WebViewStartUpResult
 import androidx.webkit.WebViewStartupException
+import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.localNetwork.LocalNetworkAccess
 import java.io.File
 import java.util.concurrent.Executor
@@ -46,14 +48,16 @@ internal object InAppBrowserWarmUp {
     private var startedUp = false
     private var pendingPrefetch: CancellationSignal? = null
 
-    /** Starts WebView in the background if this install has used the In-App Browser before. */
+    /** Starts WebView in the background if this install has used the drawer before and still opens pages in it. */
     fun warmUpIfUsed(context: Context) {
         if (startUpRequested) return
         val appContext = context.applicationContext
         backgroundExecutor.execute {
             // WebView keeps its data here once it has been used; the In-App Browser is its only user.
             val used = File(appContext.dataDir, "app_webview").exists()
-            if (used) mainExecutor.execute { startUp(appContext) }
+            val fullScreen =
+                UserAppPreferences(appContext).isBooleanSettingEnabled(BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting)
+            if (used && !fullScreen) mainExecutor.execute { startUp(appContext) }
         }
     }
 

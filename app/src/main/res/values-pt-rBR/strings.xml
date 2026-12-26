@@ -1467,6 +1467,9 @@
     <string name="in_app_browser_unblock_ads">Desbloquear anúncios</string>
     <string name="in_app_browser_block_ads">Bloquear anúncios</string>
     <string name="in_app_browser_desktop_mode">Modo desktop</string>
+    <string name="in_app_browser_style_desc">Escolha como as páginas da web abrem no app</string>
+    <string name="in_app_browser_style_drawer">Gaveta</string>
+    <string name="in_app_browser_style_full_screen">Tela cheia</string>
     <string name="in_app_browser_location_title">Permitir acesso à localização?</string>
     <string name="in_app_browser_location_message">%1$s quer usar sua localização.</string>
     <string name="in_app_browser_location_allow">Permitir</string>

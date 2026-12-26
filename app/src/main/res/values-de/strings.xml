@@ -1466,6 +1466,9 @@
     <string name="in_app_browser_unblock_ads">Werbung zulassen</string>
     <string name="in_app_browser_block_ads">Werbung blockieren</string>
     <string name="in_app_browser_desktop_mode">Desktopmodus</string>
+    <string name="in_app_browser_style_desc">Festlegen, wie Webseiten in der App geöffnet werden</string>
+    <string name="in_app_browser_style_drawer">Drawer</string>
+    <string name="in_app_browser_style_full_screen">Vollbild</string>
     <string name="in_app_browser_location_title">Standortzugriff erlauben?</string>
     <string name="in_app_browser_location_message">%1$s möchte deinen Standort verwenden.</string>
     <string name="in_app_browser_location_allow">Erlauben</string>

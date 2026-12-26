@@ -1450,6 +1450,9 @@
     <string name="in_app_browser_unblock_ads">Bỏ chặn quảng cáo</string>
     <string name="in_app_browser_block_ads">Chặn quảng cáo</string>
     <string name="in_app_browser_desktop_mode">Giao diện máy tính</string>
+    <string name="in_app_browser_style_desc">Chọn cách mở trang web trong ứng dụng</string>
+    <string name="in_app_browser_style_drawer">Ngăn</string>
+    <string name="in_app_browser_style_full_screen">Toàn màn hình</string>
     <string name="in_app_browser_location_title">Cho phép truy cập vị trí?</string>
     <string name="in_app_browser_location_message">%1$s muốn sử dụng vị trí của bạn.</string>
     <string name="in_app_browser_location_allow">Cho phép</string>
