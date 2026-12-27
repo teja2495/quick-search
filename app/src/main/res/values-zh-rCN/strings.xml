@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">分屏</string>
     <string name="action_open_folder">打开文件夹</string>
     <string name="action_convert">转换</string>
+    <string name="action_convert_to_format">转换为 %1$s</string>
     <string name="file_conversion_title">转换为</string>
     <string name="file_conversion_converting">正在转换为 %1$s…</string>
     <string name="file_conversion_waiting">等待开始</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">请保持 Quick Search 打开，直到处理完成。</string>
     <string name="file_conversion_stop">停止</string>
     <string name="file_conversion_failed">无法转换此文件</string>
+    <string name="file_conversion_interrupted">文件转换已中断</string>
+    <string name="file_conversion_restart">重新开始转换</string>
+    <string name="file_size_reduction_interrupted">文件大小缩减已中断</string>
     <string name="file_conversion_saved">转换后的文件已保存到“下载”</string>
-    <string name="file_conversion_unsupported">此手机无法转换该文件。</string>
     <string name="file_conversion_image_per_page">每页一张图片</string>
     <string name="file_conversion_channel">文件转换</string>
     <string name="action_reduce_size">减小文件大小</string>

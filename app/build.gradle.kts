@@ -75,7 +75,7 @@ android {
         // Play build leaves out the location permission, so it turns this off.
         buildConfigField("boolean", "DEVICE_LOCATION", "true")
         buildConfigField("boolean", "INTERNET_SPEED_TEST", "true")
-        buildConfigField("boolean", "VIDEO_CONVERSION", "true")
+        buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "true")
         buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
@@ -99,7 +99,7 @@ android {
             // No current location for weather, AI questions, or sites; src/googlePlay drops the location permissions.
             buildConfigField("boolean", "DEVICE_LOCATION", "false")
             buildConfigField("boolean", "INTERNET_SPEED_TEST", "false")
-            buildConfigField("boolean", "VIDEO_CONVERSION", "false")
+            buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "false")
             buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "false")
         }
         create("github") {
@@ -241,6 +241,7 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.media3.transformer)
+    implementation(libs.androidx.heifwriter)
     implementation(libs.androidx.room.runtime)
     implementation(libs.kotlin.parcelize.runtime)
     ksp(libs.androidx.room.compiler)

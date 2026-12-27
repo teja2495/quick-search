@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Chia màn hình</string>
     <string name="action_open_folder">Mở thư mục</string>
     <string name="action_convert">Chuyển đổi</string>
+    <string name="action_convert_to_format">Chuyển đổi sang %1$s</string>
     <string name="file_conversion_title">Chuyển đổi sang</string>
     <string name="file_conversion_converting">Đang chuyển đổi sang %1$s…</string>
     <string name="file_conversion_waiting">Đang chờ bắt đầu</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">Hãy giữ Quick Search mở cho đến khi hoàn tất.</string>
     <string name="file_conversion_stop">Dừng</string>
     <string name="file_conversion_failed">Không thể chuyển đổi tệp này</string>
+    <string name="file_conversion_interrupted">Quá trình chuyển đổi tệp bị gián đoạn</string>
+    <string name="file_conversion_restart">Chuyển đổi lại từ đầu</string>
+    <string name="file_size_reduction_interrupted">Quá trình giảm kích thước bị gián đoạn</string>
     <string name="file_conversion_saved">Đã lưu tệp đã chuyển đổi vào mục tải xuống</string>
-    <string name="file_conversion_unsupported">Điện thoại này không thể chuyển đổi tệp này.</string>
     <string name="file_conversion_image_per_page">Một hình ảnh mỗi trang</string>
     <string name="file_conversion_channel">Chuyển đổi tệp</string>
     <string name="action_reduce_size">Giảm kích thước</string>

@@ -120,6 +120,7 @@
     <string name="action_open_in_split_screen">Split Screen</string>
     <string name="action_open_folder">Open Folder</string>
     <string name="action_convert">Convert</string>
+    <string name="action_convert_to_format">Convert to %1$s</string>
     <string name="file_conversion_title">Convert to</string>
     <string name="file_conversion_converting">Converting to %1$s…</string>
     <string name="file_conversion_waiting">Waiting to start</string>
@@ -127,8 +128,10 @@
     <string name="file_conversion_keep_open">Keep Quick Search open until this finishes.</string>
     <string name="file_conversion_stop">Stop</string>
     <string name="file_conversion_failed">Couldn’t convert this file</string>
+    <string name="file_conversion_interrupted">File conversion was interrupted</string>
+    <string name="file_conversion_restart">Restart conversion</string>
+    <string name="file_size_reduction_interrupted">Size reduction was interrupted</string>
     <string name="file_conversion_saved">Saved converted file to downloads</string>
-    <string name="file_conversion_unsupported">This phone can’t convert this file.</string>
     <string name="file_conversion_image_per_page">One image per page</string>
     <string name="file_conversion_channel">File conversions</string>
     <string name="action_reduce_size">Reduce Size</string>

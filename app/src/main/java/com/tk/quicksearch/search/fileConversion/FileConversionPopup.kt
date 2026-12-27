@@ -69,13 +69,15 @@ private data class ConversionRequest(
 
 /**
  * Lists the formats [file] can be converted to, or with [reduceSize] the sizes it can be reduced to, then the progress of the one picked. Closing the
- * popup leaves a conversion running; opening it again for the same file returns to it.
+ * popup leaves a conversion running; opening it again for the same file returns to it. With [startFormat] there is nothing to pick,
+ * so it starts converting to that right away.
  */
 @Composable
 internal fun FileConversionPopup(
     file: DeviceFile,
     onDismiss: () -> Unit,
     reduceSize: Boolean = false,
+    startFormat: ConversionFormat? = null,
 ) {
     val context = LocalContext.current
     val jobs by FileConversionManager.jobs.collectAsState()
@@ -104,6 +106,8 @@ internal fun FileConversionPopup(
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             pendingRequest?.takeIf { granted }?.let(::convert)
             pendingRequest = null
+            // Without permission there is nothing to go back to.
+            if (!granted && startFormat != null) onDismiss()
         }
 
     fun request(request: ConversionRequest) {
@@ -118,6 +122,10 @@ internal fun FileConversionPopup(
         } else if (jobId == null) {
             convert(request)
         }
+    }
+
+    LaunchedEffect(Unit) {
+        if (startFormat != null) request(ConversionRequest(startFormat))
     }
 
     // Not while the app is in the background, where the result needs its notification.
@@ -169,6 +177,7 @@ internal fun FileConversionPopup(
         ) {
             when {
                 job != null -> ConversionStatus(job = job, onClose = close)
+                startFormat != null -> PopupLoading()
                 reduceSize -> SizePicker(file = file, onPick = { request(ConversionRequest(it.format, it)) })
                 else -> FormatPicker(file = file, onPick = { request(ConversionRequest(it)) })
             }
@@ -242,18 +251,16 @@ private fun FormatPicker(
     file: DeviceFile,
     onPick: (ConversionFormat) -> Unit,
 ) {
-    val context = LocalContext.current
     val targets = remember(file) { FileConversionPolicy.targets(file) }
-    // Null while checking which audio and video formats this phone can read.
+    // Null while checking which image formats this phone can write.
     val supported by
-        produceState(targets.takeIf { formats -> formats.none { it.isMedia } }, file) {
-            if (value == null) value = MediaConverter.supportedTargets(context, file.uri, targets)
+        produceState(targets.takeUnless(HeifEncoding::needsCheck), file) {
+            if (value == null) value = HeifEncoding.supportedTargets(targets)
         }
     val isPdf = remember(file) { FileConversionPolicy.sourceKind(file) == ConversionSourceKind.PDF }
     val formats = supported
     when {
         formats == null -> PopupLoading()
-        formats.isEmpty() -> PopupMessage(stringResource(R.string.file_conversion_unsupported))
         else ->
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -361,9 +368,9 @@ private val ConversionFormat.icon: ImageVector
     get() =
         when (this) {
             ConversionFormat.PDF, ConversionFormat.DOCX, ConversionFormat.PPTX, ConversionFormat.XLSX -> MaterialSymbols.Description
-            ConversionFormat.JPG, ConversionFormat.PNG, ConversionFormat.WEBP -> MaterialSymbols.Image
+            ConversionFormat.JPG, ConversionFormat.PNG, ConversionFormat.WEBP, ConversionFormat.HEIC, ConversionFormat.AVIF -> MaterialSymbols.Image
             ConversionFormat.MP4 -> MaterialSymbols.VideoLibrary
-            ConversionFormat.M4A, ConversionFormat.WAV -> MaterialSymbols.AudioFile
+            ConversionFormat.M4A -> MaterialSymbols.AudioFile
         }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

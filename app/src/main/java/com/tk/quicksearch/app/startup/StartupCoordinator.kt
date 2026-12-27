@@ -14,6 +14,7 @@ import com.tk.quicksearch.search.core.BackgroundSource
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
+import com.tk.quicksearch.search.fileConversion.FileConversionManager
 import com.tk.quicksearch.searchEngines.AmazonRegionDetector
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.shared.util.MemoryDiagnostics
@@ -45,6 +46,7 @@ class StartupCoordinator(
         private const val TRACE_BACKGROUND_PRELOAD = "QS.Startup.BackgroundPreload"
         private const val TRACE_NON_CRITICAL = "QS.Startup.NonCritical"
         private const val POST_FIRST_FRAME_PERMISSION_SYNC_DELAY_MS = 250L
+        private const val INTERRUPTED_CONVERSIONS_DELAY_MS = 1_000L
         private const val UPDATE_CHECK_DELAY_MS = 3_000L
         private const val NON_CRITICAL_STARTUP_DELAY_MS = 15_000L
     }
@@ -123,6 +125,7 @@ class StartupCoordinator(
             WidgetsPanelStore.warmInBackground(context)
         }
         scheduleUpdateCheck()
+        scheduleInterruptedConversionLoad()
 
         lifecycleScope.launch {
             delay(NON_CRITICAL_STARTUP_DELAY_MS)
@@ -177,6 +180,15 @@ class StartupCoordinator(
 
     private fun scheduleOverlayPostFrameWork() {
         scheduleBackgroundPreload()
+        scheduleInterruptedConversionLoad()
+    }
+
+    /** Shows file conversions that were cut off when Android closed the app in At a Glance, to restart. */
+    private fun scheduleInterruptedConversionLoad() {
+        lifecycleScope.launch {
+            delay(INTERRUPTED_CONVERSIONS_DELAY_MS)
+            FileConversionManager.loadInterrupted(context)
+        }
     }
 
     /**

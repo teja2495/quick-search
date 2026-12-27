@@ -35,6 +35,9 @@ sealed interface FileConversionState {
     data class Done(val output: ConversionOutput) : FileConversionState
 
     data object Failed : FileConversionState
+
+    /** Cut off when the app was closed. It can only be started over. */
+    data object Interrupted : FileConversionState
 }
 
 data class FileConversionJob(
@@ -55,6 +58,14 @@ data class FileConversionJob(
     @get:StringRes
     val failedTextRes: Int
         get() = if (reduction == null) R.string.file_conversion_failed else R.string.file_size_reduction_failed
+
+    @get:StringRes
+    val interruptedTextRes: Int
+        get() = if (reduction == null) R.string.file_conversion_interrupted else R.string.file_size_reduction_interrupted
+
+    @get:StringRes
+    val restartTextRes: Int
+        get() = if (reduction == null) R.string.file_conversion_restart else R.string.action_restart
 }
 
 /**
@@ -72,6 +83,16 @@ internal object FileConversionManager {
     private val jobsState = MutableStateFlow<List<FileConversionJob>>(emptyList())
     val jobs: StateFlow<List<FileConversionJob>> = jobsState.asStateFlow()
 
+    /** One thread at a time, in order, so a job's removal can't overtake its saving. */
+    private val storeDispatcher = Dispatchers.IO.limitedParallelism(1)
+
+    @Volatile
+    private var store: UnfinishedConversionStore? = null
+    private val startedIds: MutableSet<Long> = ConcurrentHashMap.newKeySet()
+
+    /** Only touched on [storeDispatcher]. */
+    private var interruptedLoaded = false
+
     /** The job whose popup is open, which needs no message or sound when it finishes. */
     @Volatile
     var watchedJobId: Long? = null
@@ -84,6 +105,9 @@ internal object FileConversionManager {
     ): Long {
         val appContext = context.applicationContext
         val id = nextId.getAndIncrement()
+        startedIds += id
+        val store = store(appContext)
+        scope.launch(storeDispatcher) { store.add(UnfinishedConversion(id, source, format, reduction)) }
         jobsState.update { it + FileConversionJob(id, source, format, FileConversionState.Queued, reduction) }
         val coroutine =
             scope.launch(start = CoroutineStart.LAZY) {
@@ -101,11 +125,46 @@ internal object FileConversionManager {
         // A finished job has a file to keep, so only an active one goes.
         jobsState.update { jobs -> jobs.filterNot { it.id == id && it.isActive } }
         coroutines[id]?.cancel()
+        forget(id)
     }
 
     fun stopAll() = jobs.value.filter { it.isActive }.forEach { stop(it.id) }
 
-    fun dismiss(id: Long) = jobsState.update { jobs -> jobs.filterNot { it.id == id && !it.isActive } }
+    fun dismiss(id: Long) {
+        jobsState.update { jobs -> jobs.filterNot { it.id == id && !it.isActive } }
+        if (jobs.value.none { it.id == id }) forget(id)
+    }
+
+    /** Runs an interrupted conversion again from the beginning. */
+    @Synchronized
+    fun restart(
+        context: Context,
+        id: Long,
+    ) {
+        val job = jobs.value.firstOrNull { it.id == id && it.state is FileConversionState.Interrupted } ?: return
+        dismiss(id)
+        start(context, job.source, job.format, job.reduction)
+    }
+
+    /** Adds conversions cut off when the app was last closed to [jobs], until they are restarted or dismissed. */
+    suspend fun loadInterrupted(context: Context) =
+        withContext(storeDispatcher) {
+            if (interruptedLoaded) return@withContext
+            interruptedLoaded = true
+            val interrupted =
+                store(context.applicationContext).read().filterNot { it.id in startedIds }.map {
+                    FileConversionJob(it.id, it.source, it.format, FileConversionState.Interrupted, it.reduction)
+                }
+            if (interrupted.isNotEmpty()) jobsState.update { interrupted + it }
+        }
+
+    @Synchronized
+    private fun store(appContext: Context) = store ?: UnfinishedConversionStore(appContext).also { store = it }
+
+    private fun forget(id: Long) {
+        val store = store ?: return
+        scope.launch(storeDispatcher) { store.remove(id) }
+    }
 
     private suspend fun run(
         context: Context,
@@ -164,6 +223,7 @@ internal object FileConversionManager {
         state: FileConversionState,
     ): Boolean {
         setState(id, state)
+        forget(id)
         val job = jobs.value.firstOrNull { it.id == id } ?: return false
         val watched = watchedJobId == id
         FileConversionNotifications.showResult(context, job, silent = watched)
@@ -206,21 +266,10 @@ internal object FileConversionManager {
             ConversionSourceKind.IMAGE -> ImageConverter.convert(context, source.uri, format, output, onProgress)
             ConversionSourceKind.PDF ->
                 return PdfToImagesConverter.convert(context, source.uri, format, directory, onProgress)
-            ConversionSourceKind.PLAIN_TEXT,
-            ConversionSourceKind.MARKDOWN,
-            ConversionSourceKind.HTML,
-            -> {
-                val monospace = FileUtils.getFileExtension(source.displayName) in setOf("csv", "log")
-                TextToPdfConverter.convert(context, source.uri, kind, monospace, output, onProgress)
-            }
+            ConversionSourceKind.CSV, ConversionSourceKind.MARKDOWN ->
+                TextToPdfConverter.convert(context, source.uri, kind, output, onProgress)
             ConversionSourceKind.DOCX -> DocxToPdfConverter.convert(context, source.uri, output, onProgress)
-            ConversionSourceKind.VIDEO, ConversionSourceKind.AUDIO ->
-                if (format == ConversionFormat.WAV) {
-                    MediaConverter.decodeToWav(context, source.uri, output, onProgress)
-                } else {
-                    MediaConverter.export(context, source.uri, format, output, onProgress)
-                }
-            null -> error("Can't convert this file")
+            ConversionSourceKind.VIDEO, ConversionSourceKind.AUDIO, null -> error("Can't convert this file")
         }
         return listOf(output)
     }

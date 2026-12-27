@@ -116,6 +116,7 @@
     <string name="action_open_in_split_screen">Gesplitst scherm</string>
     <string name="action_open_folder">Map openen</string>
     <string name="action_convert">Converteren</string>
+    <string name="action_convert_to_format">Converteren naar %1$s</string>
     <string name="file_conversion_title">Converteren naar</string>
     <string name="file_conversion_converting">Converteren naar %1$s…</string>
     <string name="file_conversion_waiting">Wacht om te starten</string>
@@ -123,8 +124,10 @@
     <string name="file_conversion_keep_open">Houd Quick Search open tot de bewerking is voltooid.</string>
     <string name="file_conversion_stop">Stoppen</string>
     <string name="file_conversion_failed">Kan dit bestand niet converteren</string>
+    <string name="file_conversion_interrupted">Bestandsconversie is onderbroken</string>
+    <string name="file_conversion_restart">Conversie opnieuw starten</string>
+    <string name="file_size_reduction_interrupted">Verkleinen is onderbroken</string>
     <string name="file_conversion_saved">Geconverteerd bestand opgeslagen in Downloads</string>
-    <string name="file_conversion_unsupported">Deze telefoon kan dit bestand niet converteren.</string>
     <string name="file_conversion_image_per_page">Eén afbeelding per pagina</string>
     <string name="file_conversion_channel">Bestandsconversies</string>
     <string name="action_reduce_size">Verkleinen</string>

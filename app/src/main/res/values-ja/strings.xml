@@ -116,6 +116,7 @@
     <string name="action_open_in_split_screen">分割画面</string>
     <string name="action_open_folder">フォルダを開く</string>
     <string name="action_convert">変換</string>
+    <string name="action_convert_to_format">%1$s に変換</string>
     <string name="file_conversion_title">変換後の形式</string>
     <string name="file_conversion_converting">%1$s に変換中…</string>
     <string name="file_conversion_waiting">開始待ち</string>
@@ -123,8 +124,10 @@
     <string name="file_conversion_keep_open">処理が完了するまで Quick Search を開いたままにしてください。</string>
     <string name="file_conversion_stop">停止</string>
     <string name="file_conversion_failed">このファイルを変換できませんでした</string>
+    <string name="file_conversion_interrupted">ファイルの変換が中断されました</string>
+    <string name="file_conversion_restart">変換をやり直す</string>
+    <string name="file_size_reduction_interrupted">サイズの縮小が中断されました</string>
     <string name="file_conversion_saved">変換したファイルをダウンロードに保存しました</string>
-    <string name="file_conversion_unsupported">このスマートフォンではこのファイルを変換できません。</string>
     <string name="file_conversion_image_per_page">1 ページにつき 1 枚の画像</string>
     <string name="file_conversion_channel">ファイル変換</string>
     <string name="action_reduce_size">サイズを縮小</string>

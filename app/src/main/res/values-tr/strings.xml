@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Bölünmüş ekran</string>
     <string name="action_open_folder">Klasörü aç</string>
     <string name="action_convert">Dönüştür</string>
+    <string name="action_convert_to_format">%1$s biçimine dönüştür</string>
     <string name="file_conversion_title">Şuna dönüştür</string>
     <string name="file_conversion_converting">%1$s biçimine dönüştürülüyor…</string>
     <string name="file_conversion_waiting">Başlamayı bekliyor</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">İşlem bitene kadar Quick Search uygulamasını açık tutun.</string>
     <string name="file_conversion_stop">Durdur</string>
     <string name="file_conversion_failed">Bu dosya dönüştürülemedi</string>
+    <string name="file_conversion_interrupted">Dosya dönüştürme yarıda kesildi</string>
+    <string name="file_conversion_restart">Dönüştürmeyi yeniden başlat</string>
+    <string name="file_size_reduction_interrupted">Boyut küçültme yarıda kesildi</string>
     <string name="file_conversion_saved">Dönüştürülen dosya İndirilenler\'e kaydedildi</string>
-    <string name="file_conversion_unsupported">Bu telefon bu dosyayı dönüştüremiyor.</string>
     <string name="file_conversion_image_per_page">Sayfa başına bir görsel</string>
     <string name="file_conversion_channel">Dosya dönüştürmeleri</string>
     <string name="action_reduce_size">Boyutu küçült</string>

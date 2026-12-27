@@ -636,6 +636,7 @@ internal fun FileResultRow(
     var showReduceSizePopup by remember { mutableStateOf(false) }
     val canReduceSize = remember(deviceFile) { FileSizeReducer.canReduce(deviceFile) }
     val canConvert = remember(deviceFile) { FileConversionPolicy.canConvert(deviceFile) }
+    val onlyConvertFormat = remember(deviceFile) { FileConversionPolicy.targets(deviceFile).singleOrNull() }
     val view = LocalView.current
     val sdCardLabel = stringResource(R.string.file_path_sd_card)
     val displayTitle =
@@ -752,6 +753,7 @@ internal fun FileResultRow(
                     onRemoveTrigger = customizationRemover?.let { remover -> { remover.removeFileTrigger(deviceFile) } },
                     onOpenFolderClick = { onOpenFolder(deviceFile) },
                     onConvertClick = if (canConvert) ({ showConversionPopup = true }) else null,
+                    onlyConvertFormat = onlyConvertFormat?.label,
                     onReduceSizeClick = if (canReduceSize) ({ showReduceSizePopup = true }) else null,
                     onFileInfoClick = { showFileInfoDialog = true },
                     onShareClick = { FileIntents.shareFile(context, deviceFile) },
@@ -759,7 +761,7 @@ internal fun FileResultRow(
                     showPinnedItemMenu = showPinnedItemMenu,
             )
         }
-        if (showConversionPopup) FileConversionPopup(deviceFile, onDismiss = { showConversionPopup = false })
+        if (showConversionPopup) FileConversionPopup(deviceFile, onDismiss = { showConversionPopup = false }, startFormat = onlyConvertFormat)
         if (showReduceSizePopup) {
             FileConversionPopup(deviceFile, onDismiss = { showReduceSizePopup = false }, reduceSize = true)
         }

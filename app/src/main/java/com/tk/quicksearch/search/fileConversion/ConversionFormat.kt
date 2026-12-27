@@ -13,60 +13,61 @@ enum class ConversionFormat(
     PDF("pdf", "application/pdf"),
     JPG("jpg", "image/jpeg"),
     PNG("png", "image/png"),
+    HEIC("heic", "image/heic"),
+    AVIF("avif", "image/avif"),
+
+    // Only reduced in size, never converted to.
     WEBP("webp", "image/webp"),
     MP4("mp4", "video/mp4"),
     M4A("m4a", "audio/mp4"),
-    WAV("wav", "audio/x-wav"),
-
-    // Only reduced in size, never converted to.
     DOCX("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
     PPTX("pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"),
     XLSX("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
     ;
 
     val label: String get() = extension.uppercase(java.util.Locale.ROOT)
-    val isMedia: Boolean get() = this == MP4 || this == M4A || this == WAV
 }
 
-/** What kind of converter a source file needs. */
-enum class ConversionSourceKind { IMAGE, PDF, PLAIN_TEXT, MARKDOWN, HTML, DOCX, VIDEO, AUDIO }
+/** What kind of file a source is. Video and audio are only reduced in size. */
+enum class ConversionSourceKind { IMAGE, PDF, CSV, MARKDOWN, DOCX, VIDEO, AUDIO }
 
-/** Which files can be converted, and to what. Everything runs on the device with Android's own codecs. */
+/** Which files can be converted, and to what, and which others [FileSizeReducer] can read. Everything runs on the device with Android's own codecs. */
 object FileConversionPolicy {
     private data class Source(
         val kind: ConversionSourceKind,
-        /** The format the file is already in, which isn't offered. */
-        val current: ConversionFormat? = null,
+        /** Empty when the file can only be reduced in size. */
+        val targets: List<ConversionFormat> = emptyList(),
         val minSdk: Int = 0,
     )
 
+    private val commonFormats = listOf(ConversionFormat.PDF, ConversionFormat.JPG, ConversionFormat.PNG)
+
+    /** HEIC and AVIF also need an encoder that not every phone has; see [HeifEncoding]. */
+    private val allFormats = commonFormats + ConversionFormat.HEIC + ConversionFormat.AVIF
+    private val pdfOnly = listOf(ConversionFormat.PDF)
+
     private val sourcesByExtension =
         mapOf(
-            "jpg" to Source(ConversionSourceKind.IMAGE, ConversionFormat.JPG),
-            "jpeg" to Source(ConversionSourceKind.IMAGE, ConversionFormat.JPG),
-            "png" to Source(ConversionSourceKind.IMAGE, ConversionFormat.PNG),
-            "webp" to Source(ConversionSourceKind.IMAGE, ConversionFormat.WEBP),
-            "gif" to Source(ConversionSourceKind.IMAGE),
+            "jpg" to Source(ConversionSourceKind.IMAGE, allFormats - ConversionFormat.JPG),
+            "jpeg" to Source(ConversionSourceKind.IMAGE, allFormats - ConversionFormat.JPG),
+            "png" to Source(ConversionSourceKind.IMAGE, allFormats - ConversionFormat.PNG),
+            "heic" to Source(ConversionSourceKind.IMAGE, commonFormats, minSdk = Build.VERSION_CODES.P),
+            "heif" to Source(ConversionSourceKind.IMAGE, commonFormats, minSdk = Build.VERSION_CODES.P),
+            "avif" to Source(ConversionSourceKind.IMAGE, commonFormats, minSdk = Build.VERSION_CODES.S),
+            "pdf" to Source(ConversionSourceKind.PDF, allFormats - ConversionFormat.PDF),
+            "csv" to Source(ConversionSourceKind.CSV, pdfOnly),
+            "md" to Source(ConversionSourceKind.MARKDOWN, pdfOnly),
+            "docx" to Source(ConversionSourceKind.DOCX, pdfOnly),
+            "webp" to Source(ConversionSourceKind.IMAGE),
             "bmp" to Source(ConversionSourceKind.IMAGE),
-            "heic" to Source(ConversionSourceKind.IMAGE, minSdk = Build.VERSION_CODES.P),
-            "heif" to Source(ConversionSourceKind.IMAGE, minSdk = Build.VERSION_CODES.P),
-            "avif" to Source(ConversionSourceKind.IMAGE, minSdk = Build.VERSION_CODES.S),
-            "pdf" to Source(ConversionSourceKind.PDF, ConversionFormat.PDF),
-            "txt" to Source(ConversionSourceKind.PLAIN_TEXT),
-            "log" to Source(ConversionSourceKind.PLAIN_TEXT),
-            "csv" to Source(ConversionSourceKind.PLAIN_TEXT),
-            "md" to Source(ConversionSourceKind.MARKDOWN),
-            "html" to Source(ConversionSourceKind.HTML),
-            "htm" to Source(ConversionSourceKind.HTML),
-            "docx" to Source(ConversionSourceKind.DOCX),
-            "mp4" to Source(ConversionSourceKind.VIDEO, ConversionFormat.MP4),
-            "m4v" to Source(ConversionSourceKind.VIDEO, ConversionFormat.MP4),
+            "mp4" to Source(ConversionSourceKind.VIDEO),
+            "m4v" to Source(ConversionSourceKind.VIDEO),
             "mov" to Source(ConversionSourceKind.VIDEO),
             "mkv" to Source(ConversionSourceKind.VIDEO),
             "webm" to Source(ConversionSourceKind.VIDEO),
             "3gp" to Source(ConversionSourceKind.VIDEO),
-            "m4a" to Source(ConversionSourceKind.AUDIO, ConversionFormat.M4A),
-            "wav" to Source(ConversionSourceKind.AUDIO, ConversionFormat.WAV),
+            "m4a" to Source(ConversionSourceKind.AUDIO),
+            "wav" to Source(ConversionSourceKind.AUDIO),
             "mp3" to Source(ConversionSourceKind.AUDIO),
             "aac" to Source(ConversionSourceKind.AUDIO),
             "flac" to Source(ConversionSourceKind.AUDIO),
@@ -82,16 +83,13 @@ object FileConversionPolicy {
             "image/jpeg" to "jpg",
             "image/png" to "png",
             "image/webp" to "webp",
-            "image/gif" to "gif",
             "image/bmp" to "bmp",
             "image/heic" to "heic",
             "image/heif" to "heif",
             "image/avif" to "avif",
             "application/pdf" to "pdf",
-            "text/plain" to "txt",
             "text/csv" to "csv",
             "text/markdown" to "md",
-            "text/html" to "html",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document" to "docx",
             "video/mp4" to "mp4",
             "video/quicktime" to "mov",
@@ -108,9 +106,6 @@ object FileConversionPolicy {
 
     fun sourceKind(file: DeviceFile): ConversionSourceKind? =
         if (file.isDirectory) null else source(file.displayName, file.mimeType)?.kind
-
-    /** The format [file] is already in, if it is one that files can be converted to. */
-    fun currentFormat(file: DeviceFile): ConversionFormat? = source(file.displayName, file.mimeType)?.current
 
     /** Null when this version of Android can't read the file. */
     internal fun readableKind(
@@ -133,23 +128,7 @@ object FileConversionPolicy {
         displayName: String,
         mimeType: String?,
         sdkInt: Int,
-    ): List<ConversionFormat> {
-        val source = source(displayName, mimeType)?.takeIf { sdkInt >= it.minSdk } ?: return emptyList()
-        val formats =
-            when (source.kind) {
-                ConversionSourceKind.IMAGE ->
-                    listOf(ConversionFormat.PDF, ConversionFormat.JPG, ConversionFormat.PNG, ConversionFormat.WEBP)
-                ConversionSourceKind.PDF -> listOf(ConversionFormat.JPG, ConversionFormat.PNG)
-                ConversionSourceKind.PLAIN_TEXT,
-                ConversionSourceKind.MARKDOWN,
-                ConversionSourceKind.HTML,
-                ConversionSourceKind.DOCX,
-                -> listOf(ConversionFormat.PDF)
-                ConversionSourceKind.VIDEO -> listOf(ConversionFormat.MP4, ConversionFormat.M4A)
-                ConversionSourceKind.AUDIO -> listOf(ConversionFormat.M4A, ConversionFormat.WAV)
-            }
-        return formats - listOfNotNull(source.current).toSet()
-    }
+    ): List<ConversionFormat> = source(displayName, mimeType)?.takeIf { sdkInt >= it.minSdk }?.targets.orEmpty()
 
     private fun source(
         displayName: String,
@@ -159,7 +138,7 @@ object FileConversionPolicy {
             FileUtils.getFileExtension(displayName)
                 ?: extensionByMimeType[mimeType?.lowercase(java.util.Locale.ROOT)]
         val source = sourcesByExtension[extension] ?: return null
-        if (!BuildConfig.VIDEO_CONVERSION && source.kind == ConversionSourceKind.VIDEO) return null
+        if (!BuildConfig.VIDEO_SIZE_REDUCTION && source.kind == ConversionSourceKind.VIDEO) return null
         return source
     }
 }

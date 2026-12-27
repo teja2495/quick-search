@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Geteilter Bildschirm</string>
     <string name="action_open_folder">Ordner öffnen</string>
     <string name="action_convert">Konvertieren</string>
+    <string name="action_convert_to_format">In %1$s konvertieren</string>
     <string name="file_conversion_title">Konvertieren in</string>
     <string name="file_conversion_converting">Wird in %1$s konvertiert…</string>
     <string name="file_conversion_waiting">Wartet auf Start</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">Lass Quick Search geöffnet, bis der Vorgang abgeschlossen ist.</string>
     <string name="file_conversion_stop">Stoppen</string>
     <string name="file_conversion_failed">Diese Datei konnte nicht konvertiert werden</string>
+    <string name="file_conversion_interrupted">Dateikonvertierung wurde unterbrochen</string>
+    <string name="file_conversion_restart">Konvertierung neu starten</string>
+    <string name="file_size_reduction_interrupted">Verkleinern wurde unterbrochen</string>
     <string name="file_conversion_saved">Konvertierte Datei in Downloads gespeichert</string>
-    <string name="file_conversion_unsupported">Dieses Smartphone kann diese Datei nicht konvertieren.</string>
     <string name="file_conversion_image_per_page">Ein Bild pro Seite</string>
     <string name="file_conversion_channel">Dateikonvertierungen</string>
     <string name="action_reduce_size">Verkleinern</string>

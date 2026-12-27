@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">স্প্লিট স্ক্রিন</string>
     <string name="action_open_folder">ফোল্ডার খুলুন</string>
     <string name="action_convert">রূপান্তর করুন</string>
+    <string name="action_convert_to_format">%1$s-এ রূপান্তর করুন</string>
     <string name="file_conversion_title">যে ফরম্যাটে রূপান্তর করবেন</string>
     <string name="file_conversion_converting">%1$s-এ রূপান্তর হচ্ছে…</string>
     <string name="file_conversion_waiting">শুরু হওয়ার অপেক্ষায়</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">কাজটি শেষ না হওয়া পর্যন্ত Quick Search খোলা রাখুন।</string>
     <string name="file_conversion_stop">থামান</string>
     <string name="file_conversion_failed">এই ফাইলটি রূপান্তর করা যায়নি</string>
+    <string name="file_conversion_interrupted">ফাইল রূপান্তর মাঝপথে থেমে গেছে</string>
+    <string name="file_conversion_restart">আবার রূপান্তর শুরু করুন</string>
+    <string name="file_size_reduction_interrupted">সাইজ কমানো মাঝপথে থেমে গেছে</string>
     <string name="file_conversion_saved">রূপান্তরিত ফাইল ডাউনলোডে সংরক্ষিত</string>
-    <string name="file_conversion_unsupported">এই ফোনে এই ফাইলটি রূপান্তর করা যাবে না।</string>
     <string name="file_conversion_image_per_page">প্রতি পৃষ্ঠায় একটি ছবি</string>
     <string name="file_conversion_channel">ফাইল রূপান্তর</string>
     <string name="action_reduce_size">সাইজ কমান</string>

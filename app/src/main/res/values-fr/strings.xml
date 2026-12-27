@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Écran partagé</string>
     <string name="action_open_folder">Ouvrir le dossier</string>
     <string name="action_convert">Convertir</string>
+    <string name="action_convert_to_format">Convertir en %1$s</string>
     <string name="file_conversion_title">Convertir en</string>
     <string name="file_conversion_converting">Conversion en %1$s…</string>
     <string name="file_conversion_waiting">En attente de démarrage</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">Gardez Quick Search ouvert jusqu’à la fin de l’opération.</string>
     <string name="file_conversion_stop">Arrêter</string>
     <string name="file_conversion_failed">Impossible de convertir ce fichier</string>
+    <string name="file_conversion_interrupted">La conversion du fichier a été interrompue</string>
+    <string name="file_conversion_restart">Relancer la conversion</string>
+    <string name="file_size_reduction_interrupted">La réduction de la taille a été interrompue</string>
     <string name="file_conversion_saved">Fichier converti enregistré dans Téléchargements</string>
-    <string name="file_conversion_unsupported">Ce téléphone ne peut pas convertir ce fichier.</string>
     <string name="file_conversion_image_per_page">Une image par page</string>
     <string name="file_conversion_channel">Conversions de fichiers</string>
     <string name="action_reduce_size">Réduire la taille</string>

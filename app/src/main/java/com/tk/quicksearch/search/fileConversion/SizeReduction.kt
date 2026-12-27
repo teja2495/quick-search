@@ -172,7 +172,7 @@ internal object FileSizeReducer {
             is SizeReduction.Document -> DocumentReducer.reduce(context, file.uri, reduction, output, onProgress)
             is SizeReduction.Pdf -> PdfReducer.reduce(context, file.uri, reduction, output, onProgress)
             is SizeReduction.Video, is SizeReduction.Audio ->
-                MediaConverter.export(context, file.uri, reduction.format, output, onProgress, reduction)
+                MediaConverter.export(context, file.uri, output, onProgress, reduction)
         }
         // Encoders can miss the bitrate they are asked for.
         val originalBytes = sizeOf(context, file)

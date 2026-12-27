@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">స్ప్లిట్ స్క్రీన్</string>
     <string name="action_open_folder">ఫోల్డర్ తెరువు</string>
     <string name="action_convert">మార్చు</string>
+    <string name="action_convert_to_format">%1$s కి మార్చు</string>
     <string name="file_conversion_title">దీనికి మార్చు</string>
     <string name="file_conversion_converting">%1$s కి మారుస్తోంది…</string>
     <string name="file_conversion_waiting">ప్రారంభం కోసం వేచి ఉంది</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">ప్రక్రియ పూర్తయ్యే వరకు Quick Search తెరిచి ఉంచండి.</string>
     <string name="file_conversion_stop">ఆపు</string>
     <string name="file_conversion_failed">ఈ ఫైల్‌ను మార్చడం సాధ్యం కాలేదు</string>
+    <string name="file_conversion_interrupted">ఫైల్ మార్పిడి మధ్యలో ఆగిపోయింది</string>
+    <string name="file_conversion_restart">మార్పిడిని మళ్లీ ప్రారంభించు</string>
+    <string name="file_size_reduction_interrupted">సైజ్ తగ్గింపు మధ్యలో ఆగిపోయింది</string>
     <string name="file_conversion_saved">మార్చిన ఫైల్ డౌన్‌లోడ్‌లలో సేవ్ చేయబడింది</string>
-    <string name="file_conversion_unsupported">ఈ ఫోన్ ఈ ఫైల్‌ను మార్చలేదు.</string>
     <string name="file_conversion_image_per_page">ఒక్కో పేజీకి ఒక చిత్రం</string>
     <string name="file_conversion_channel">ఫైల్ మార్పిడులు</string>
     <string name="action_reduce_size">సైజ్ తగ్గించు</string>

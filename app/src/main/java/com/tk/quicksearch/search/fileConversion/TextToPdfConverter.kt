@@ -34,20 +34,19 @@ internal object TextToPdfConverter {
         context: Context,
         source: Uri,
         kind: ConversionSourceKind,
-        monospace: Boolean,
         output: File,
         onProgress: (Float) -> Unit,
     ) {
         val bytes = context.contentResolver.openInputStream(source)?.use(::readLimited) ?: throw IOException("Can't read the file")
         val text = decodeText(bytes)
         val styled: CharSequence =
-            when (kind) {
-                ConversionSourceKind.MARKDOWN -> parseHtml(MarkdownHtml.convert(text))
-                ConversionSourceKind.HTML -> parseHtml(stripUnrenderedHtml(text))
-                else -> text
+            if (kind == ConversionSourceKind.MARKDOWN) {
+                Html.fromHtml(MarkdownHtml.convert(text), Html.FROM_HTML_MODE_COMPACT)
+            } else {
+                text
             }
         currentCoroutineContext().ensureActive()
-        writePdf(styled.trimEnd(), monospace, output, onProgress)
+        writePdf(styled.trimEnd(), monospace = kind == ConversionSourceKind.CSV, output, onProgress)
     }
 
     private fun readLimited(input: java.io.InputStream): ByteArray {
@@ -60,22 +59,6 @@ internal object TextToPdfConverter {
             if (result.size() > MAX_BYTES) throw IOException("The file is too large")
         }
     }
-
-    private fun parseHtml(html: String): CharSequence = Html.fromHtml(html, Html.FROM_HTML_MODE_COMPACT)
-
-    /** Html.fromHtml shows the contents of tags it doesn't know, including styles and scripts. */
-    internal fun stripUnrenderedHtml(html: String): String =
-        html
-            .replace(Regex("<!--.*?-->", RegexOption.DOT_MATCHES_ALL), "")
-            .replace(
-                Regex(
-                    "<(head|style|script|noscript|template)\\b[^>]*>.*?</\\1\\s*>",
-                    setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE),
-                ),
-                "",
-            ).replace(Regex("<img\\b[^>]*>", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("</t[dh]\\s*>", RegexOption.IGNORE_CASE), "&nbsp;&nbsp; ")
-            .replace(Regex("</tr\\s*>", RegexOption.IGNORE_CASE), "<br>")
 
     internal fun decodeText(bytes: ByteArray): String {
         fun startsWith(vararg prefix: Int) =

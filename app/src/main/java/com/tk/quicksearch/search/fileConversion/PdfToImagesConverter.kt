@@ -48,7 +48,7 @@ internal object PdfToImagesConverter {
                 val file = File(outputDirectory, "$index.${format.extension}")
                 val bitmap = renderer.openPage(index).use { render(it, DPI) }
                 try {
-                    file.outputStream().buffered().use { ImageConverter.write(bitmap, format, it) }
+                    ImageConverter.write(bitmap, format, file)
                 } finally {
                     bitmap.recycle()
                 }

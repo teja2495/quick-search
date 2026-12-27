@@ -274,6 +274,8 @@ fun FileDropdownMenu(
         onOpenFolderClick: () -> Unit = {},
         /** Null hides Convert, for files that have no format to convert to. */
         onConvertClick: (() -> Unit)? = null,
+        /** The only format the file can be converted to, which Convert then names. */
+        onlyConvertFormat: String? = null,
         /** Null hides Reduce Size, for files that can't be made smaller. */
         onReduceSizeClick: (() -> Unit)? = null,
         onFileInfoClick: () -> Unit = {},
@@ -322,7 +324,8 @@ fun FileDropdownMenu(
                 ))
                 onConvertClick?.let { onConvert ->
                     add(FileMenuItem(
-                            textResId = R.string.action_convert,
+                            textResId = if (onlyConvertFormat == null) R.string.action_convert else R.string.action_convert_to_format,
+                            textArg = onlyConvertFormat,
                             icon = { Icon(imageVector = MaterialSymbols.SwapHoriz, contentDescription = null) },
                             onClick = { onDismissRequest(); onConvert() },
                     ))
@@ -399,7 +402,8 @@ fun FileDropdownMenu(
                 if (onConvertClick != null && onReduceSizeClick != null) FileMenuGroup.FILE_SIZE_AND_FORMAT_BUTTONS else FileMenuGroup.ROWS
         onConvertClick?.let { onConvert ->
             add(FileMenuItem(
-                    textResId = R.string.action_convert,
+                    textResId = if (onlyConvertFormat == null) R.string.action_convert else R.string.action_convert_to_format,
+                    textArg = onlyConvertFormat,
                     icon = { Icon(imageVector = MaterialSymbols.SwapHoriz, contentDescription = null) },
                     onClick = { onDismissRequest(); onConvert() },
                     group = convertAndReduceGroup,

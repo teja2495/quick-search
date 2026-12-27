@@ -1,6 +1,5 @@
 package com.tk.quicksearch.search.fileConversion
 
-import com.tk.quicksearch.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -13,21 +12,20 @@ class FileConversionPolicyTest {
 
     @Test
     fun `offers every format but the current one`() {
-        assertEquals(listOf("PDF", "PNG", "WEBP"), targets("photo.JPEG"))
-        assertEquals(listOf("PDF", "JPG", "PNG", "WEBP"), targets("photo.heic"))
-        assertEquals(listOf("JPG", "PNG"), targets("report.pdf"))
-        assertEquals(listOf("PDF"), targets("notes.md"))
-        assertEquals(listOf("PDF"), targets("letter.docx"))
-        assertEquals(listOf("M4A", "WAV"), targets("song.mp3"))
+        assertEquals(listOf("PDF", "PNG", "HEIC", "AVIF"), targets("photo.JPEG"))
+        assertEquals(listOf("PDF", "JPG", "HEIC", "AVIF"), targets("photo.png"))
+        assertEquals(listOf("JPG", "PNG", "HEIC", "AVIF"), targets("report.pdf"))
+        listOf("photo.heic", "photo.heif", "photo.avif").forEach {
+            assertEquals(it, listOf("PDF", "JPG", "PNG"), targets(it))
+        }
+        listOf("letter.docx", "table.csv", "notes.md").forEach { assertEquals(it, listOf("PDF"), targets(it)) }
     }
 
     @Test
-    fun `video conversion and audio extraction are excluded on Google Play`() {
-        val play = BuildConfig.FLAVOR == "googlePlay"
-        val mp4Targets = if (play) emptyList() else listOf("M4A")
-        assertEquals(mp4Targets, targets("clip.mp4"))
-        assertEquals(mp4Targets, targets("clip", "video/mp4"))
-        assertEquals(if (play) emptyList() else listOf("MP4", "M4A"), targets("clip.mov"))
+    fun `leaves out files that can only be reduced in size`() {
+        listOf("a.webp", "a.bmp", "a.mp4", "a.mov", "a.mp3", "a.wav").forEach {
+            assertEquals(it, emptyList<String>(), targets(it))
+        }
     }
 
     @Test
@@ -35,12 +33,15 @@ class FileConversionPolicyTest {
         assertEquals(emptyList<String>(), targets("app.apk", "application/vnd.android.package-archive"))
         assertEquals(emptyList<String>(), targets("letter.doc", "application/msword"))
         assertEquals(emptyList<String>(), targets("unknown"))
+        assertEquals(emptyList<String>(), targets("notes.txt", "text/plain"))
+        assertEquals(emptyList<String>(), targets("page.html", "text/html"))
+        assertEquals(emptyList<String>(), targets("a.gif", "image/gif"))
         assertEquals(emptyList<String>(), targets("photo.heic", sdk = 27))
         assertEquals(emptyList<String>(), targets("photo.avif", sdk = 30))
     }
 
     @Test
     fun `falls back to the type when the name has no extension`() {
-        assertEquals(listOf("PDF", "JPG", "WEBP"), targets("screenshot", "image/png"))
+        assertEquals(listOf("PDF", "JPG", "HEIC", "AVIF"), targets("screenshot", "image/png"))
     }
 }

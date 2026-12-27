@@ -40,10 +40,28 @@ internal object ImageConverter {
                 val jpeg = ByteArrayOutputStream().also { write(bitmap, ConversionFormat.JPG, it) }.toByteArray()
                 output.outputStream().buffered().use { JpegPdfWriter.write(jpeg, bitmap.width, bitmap.height, it) }
             } else {
-                output.outputStream().buffered().use { write(bitmap, format, it) }
+                write(bitmap, format, output)
             }
         } finally {
             bitmap.recycle()
+        }
+    }
+
+    fun write(
+        bitmap: Bitmap,
+        format: ConversionFormat,
+        output: File,
+    ) {
+        if (format == ConversionFormat.HEIC || format == ConversionFormat.AVIF) {
+            // The encoders ignore transparency, which would show whatever color is behind it.
+            val opaque = if (bitmap.hasAlpha()) bitmap.onWhite() else bitmap
+            try {
+                HeifEncoding.write(opaque, format, output, LOSSY_QUALITY)
+            } finally {
+                if (opaque !== bitmap) opaque.recycle()
+            }
+        } else {
+            output.outputStream().buffered().use { write(bitmap, format, it) }
         }
     }
 

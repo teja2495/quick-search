@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Διαιρεμένη οθόνη</string>
     <string name="action_open_folder">Άνοιγμα φακέλου</string>
     <string name="action_convert">Μετατροπή</string>
+    <string name="action_convert_to_format">Μετατροπή σε %1$s</string>
     <string name="file_conversion_title">Μετατροπή σε</string>
     <string name="file_conversion_converting">Μετατροπή σε %1$s…</string>
     <string name="file_conversion_waiting">Αναμονή για έναρξη</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">Κράτησε το Quick Search ανοιχτό μέχρι να ολοκληρωθεί η διαδικασία.</string>
     <string name="file_conversion_stop">Διακοπή</string>
     <string name="file_conversion_failed">Δεν ήταν δυνατή η μετατροπή του αρχείου</string>
+    <string name="file_conversion_interrupted">Η μετατροπή του αρχείου διακόπηκε</string>
+    <string name="file_conversion_restart">Επανεκκίνηση μετατροπής</string>
+    <string name="file_size_reduction_interrupted">Η μείωση μεγέθους διακόπηκε</string>
     <string name="file_conversion_saved">Το αρχείο που μετατράπηκε αποθηκεύτηκε στις Λήψεις</string>
-    <string name="file_conversion_unsupported">Αυτό το τηλέφωνο δεν μπορεί να μετατρέψει το αρχείο.</string>
     <string name="file_conversion_image_per_page">Μία εικόνα ανά σελίδα</string>
     <string name="file_conversion_channel">Μετατροπές αρχείων</string>
     <string name="action_reduce_size">Μείωση μεγέθους</string>

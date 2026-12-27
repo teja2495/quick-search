@@ -117,6 +117,7 @@
     <string name="action_open_in_split_screen">Layar Terpisah</string>
     <string name="action_open_folder">Buka Folder</string>
     <string name="action_convert">Konversi</string>
+    <string name="action_convert_to_format">Konversi ke %1$s</string>
     <string name="file_conversion_title">Konversi ke</string>
     <string name="file_conversion_converting">Mengonversi ke %1$s…</string>
     <string name="file_conversion_waiting">Menunggu dimulai</string>
@@ -124,8 +125,10 @@
     <string name="file_conversion_keep_open">Biarkan Quick Search tetap terbuka hingga proses selesai.</string>
     <string name="file_conversion_stop">Hentikan</string>
     <string name="file_conversion_failed">Tidak dapat mengonversi file ini</string>
+    <string name="file_conversion_interrupted">Konversi file terhenti</string>
+    <string name="file_conversion_restart">Mulai ulang konversi</string>
+    <string name="file_size_reduction_interrupted">Proses memperkecil ukuran terhenti</string>
     <string name="file_conversion_saved">File hasil konversi disimpan ke Unduhan</string>
-    <string name="file_conversion_unsupported">Ponsel ini tidak dapat mengonversi file ini.</string>
     <string name="file_conversion_image_per_page">Satu gambar per halaman</string>
     <string name="file_conversion_channel">Konversi file</string>
     <string name="action_reduce_size">Perkecil ukuran</string>

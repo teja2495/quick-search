@@ -1,9 +1,6 @@
 package com.tk.quicksearch.search.fileConversion
 
 import java.io.ByteArrayOutputStream
-import java.io.File
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -39,33 +36,6 @@ class ConversionWritersTest {
         val pages = Regex("/Kids \\[(.*)] /Count 3 ").find(pdf)!!.groupValues[1].removeSuffix(" 0 R").split(" 0 R ")
         val heights = pages.map { pdf.substring(offsets[it.toInt() - 1]).substringAfter("/MediaBox [0 0 300.00 ").substringBefore("]") }
         assertEquals(listOf("600.00", "601.00", "602.00"), heights)
-    }
-
-    @Test
-    fun `wav header describes the samples`() {
-        val file = File.createTempFile("conversion", ".wav")
-        try {
-            WavWriter(file).use { writer ->
-                writer.setFormat(sampleRate = 44_100, channels = 2)
-                writer.write(ByteBuffer.wrap(byteArrayOf(1, 2, 3, 4)), isFloat = false)
-                val floats = ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putFloat(1f).putFloat(-2f)
-                floats.flip()
-                writer.write(floats, isFloat = true)
-            }
-            val wav = ByteBuffer.wrap(file.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
-            assertEquals(52, wav.capacity())
-            assertEquals("RIFF", String(wav.array(), 0, 4))
-            assertEquals(44, wav.getInt(4))
-            assertEquals(2, wav.getShort(22).toInt())
-            assertEquals(44_100, wav.getInt(24))
-            assertEquals(176_400, wav.getInt(28))
-            assertEquals(8, wav.getInt(40))
-            assertEquals(1, wav.get(44).toInt())
-            assertEquals(Short.MAX_VALUE, wav.getShort(48))
-            assertEquals(-Short.MAX_VALUE, wav.getShort(50).toInt())
-        } finally {
-            file.delete()
-        }
     }
 
     @Test

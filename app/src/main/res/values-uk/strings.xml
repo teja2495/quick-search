@@ -116,6 +116,7 @@
     <string name="action_open_in_split_screen">Відкрити в режимі розділеного екрана</string>
     <string name="action_open_folder">Відкрити папку</string>
     <string name="action_convert">Конвертувати</string>
+    <string name="action_convert_to_format">Конвертувати в %1$s</string>
     <string name="file_conversion_title">Конвертувати в</string>
     <string name="file_conversion_converting">Конвертація в %1$s…</string>
     <string name="file_conversion_waiting">Очікує початку</string>
@@ -123,8 +124,10 @@
     <string name="file_conversion_keep_open">Не закривайте Quick Search до завершення операції.</string>
     <string name="file_conversion_stop">Зупинити</string>
     <string name="file_conversion_failed">Не вдалося конвертувати цей файл</string>
+    <string name="file_conversion_interrupted">Конвертацію файлу перервано</string>
+    <string name="file_conversion_restart">Почати конвертацію знову</string>
+    <string name="file_size_reduction_interrupted">Зменшення розміру перервано</string>
     <string name="file_conversion_saved">Конвертований файл збережено в Завантаження</string>
-    <string name="file_conversion_unsupported">Цей телефон не може конвертувати цей файл.</string>
     <string name="file_conversion_image_per_page">Одне зображення на сторінку</string>
     <string name="file_conversion_channel">Конвертація файлів</string>
     <string name="action_reduce_size">Зменшити розмір</string>

@@ -64,6 +64,7 @@ internal fun FileConversionRow(job: FileConversionJob) {
                 FileConversionState.Queued -> stringResource(R.string.file_conversion_waiting)
                 is FileConversionState.Done -> stringResource(R.string.settings_features_saved_to_downloads)
                 FileConversionState.Failed -> stringResource(job.failedTextRes)
+                FileConversionState.Interrupted -> stringResource(job.interruptedTextRes)
             },
         pillText =
             if (state is FileConversionState.Done) {
@@ -80,7 +81,7 @@ internal fun FileConversionRow(job: FileConversionJob) {
                         dismiss()
                     }
                 }
-                FileConversionState.Failed -> null
+                FileConversionState.Failed, FileConversionState.Interrupted -> null
                 else -> {
                     { showPopup = true }
                 }
@@ -93,6 +94,17 @@ internal fun FileConversionRow(job: FileConversionJob) {
                 modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingXSmall, end = DesignTokens.SpacingXSmall),
             )
         },
+        footer =
+            if (state is FileConversionState.Interrupted) {
+                {
+                    GlanceActionChip(
+                        label = stringResource(job.restartTextRes),
+                        onClick = { FileConversionManager.restart(context, job.id) },
+                    )
+                }
+            } else {
+                null
+            },
     )
     if (showPopup) FileConversionPopup(file = job.source, onDismiss = { showPopup = false })
 }

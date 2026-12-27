@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import com.tk.quicksearch.search.models.DeviceFile
+import com.tk.quicksearch.search.utils.FileUtils
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.roundToInt
@@ -19,7 +20,7 @@ internal object ImageReducer {
     ): List<SizeReduction> {
         val bitmap = decode(context, file.uri)
         try {
-            val isWebp = FileConversionPolicy.currentFormat(file) == ConversionFormat.WEBP
+            val isWebp = FileUtils.getFileExtension(file.displayName) == "webp" || file.mimeType == "image/webp"
             val format = if (isWebp || bitmap.hasTransparentPixels()) ConversionFormat.WEBP else ConversionFormat.JPG
             return PictureSize.entries.map { size ->
                 currentCoroutineContext().ensureActive()

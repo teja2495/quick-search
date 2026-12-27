@@ -24,16 +24,6 @@ class ConversionTextTest {
     }
 
     @Test
-    fun `strips html that isn't shown on the page`() {
-        assertEquals(
-            "<p>Hi</p>",
-            TextToPdfConverter.stripUnrenderedHtml(
-                "<HEAD><title>T</title></HEAD><!-- no --><script src=\"a\">x()</script><p>Hi</p><img src=\"a\">",
-            ),
-        )
-    }
-
-    @Test
     fun `detects the text encoding`() {
         assertEquals("héllo", TextToPdfConverter.decodeText("héllo".toByteArray()))
         assertEquals("héllo", TextToPdfConverter.decodeText(byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + "héllo".toByteArray(Charsets.UTF_16LE)))
