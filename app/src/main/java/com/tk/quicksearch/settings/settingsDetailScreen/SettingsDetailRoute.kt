@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.app.navigation.SettingsNavigationMemory
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -251,21 +252,17 @@ fun SettingsDetailRoute(
 
 
     val onBackAction: () -> Unit =
-            if (detailType.isNestedDetail()) {
-                {
-                    if (detailType == SettingsDetailType.NOTE_EDITOR && sourceDetailType == null) {
-                        onNavigateToSearch()
+            {
+                if (SettingsNavigationMemory.returnsToSearch(detailType, sourceDetailType)) {
+                    onNavigateToSearch()
+                } else {
+                    val destination = detailType.resolveBackDestination(sourceDetailType)
+                    if (destination == null) {
+                        onBack()
                     } else {
-                        val destination = detailType.resolveBackDestination(sourceDetailType)
-                        if (destination == null) {
-                            onBack()
-                        } else {
-                            onNavigateToDetail(destination)
-                        }
+                        onNavigateToDetail(destination)
                     }
                 }
-            } else {
-                onBack
             }
 
     val callbacks =

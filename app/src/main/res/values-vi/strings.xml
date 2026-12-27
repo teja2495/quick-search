@@ -398,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Hiển thị trong Ứng dụng gần đây</string>
     <string name="show_in_recents_toggle_desc">Hiển thị Quick Search trong các ứng dụng gần đây trên thiết bị của bạn</string>
     <string name="web_search_suggestions_title">Đề xuất trên web</string>
-    <string name="web_search_suggestions_desc">Gửi nội dung bạn nhập đến Google để nhận gợi ý, kể cả khi tìm kiếm cục bộ.</string>
+    <string name="web_search_suggestions_desc">Các truy vấn của bạn được gửi đến Google để lấy gợi ý tự động hoàn thành</string>
 
     <!-- ============================================================================
          Apps
@@ -1158,7 +1158,7 @@
     <string name="settings_feedback_developer_made_by">Phát triển bởi</string>
     <string name="settings_feedback_github_desc">Xem mã nguồn của dự án này trên GitHub</string>
     <string name="settings_feedback_github_title">Phát triển</string>
-    <string name="settings_feedback_rate_desc">Chia sẻ trải nghiệm của bạn với Quick Search</string>
+    <string name="settings_feedback_rate_desc">Bạn thích Quick Search? Một lượt đánh giá trên Google Play thực sự rất hữu ích 🙏</string>
     <string name="settings_feedback_rate_title">Đánh giá Quick Search</string>
     <string name="settings_feedback_send_desc">Báo cáo lỗi hoặc yêu cầu tính năng</string>
     <string name="settings_feedback_send_title">Gửi phản hồi</string>

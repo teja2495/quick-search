@@ -403,7 +403,7 @@
     <string name="show_in_recents_toggle_title">Show in Recent Apps</string>
     <string name="show_in_recents_toggle_desc">Show Quick Search in your device’s recent apps</string>
     <string name="web_search_suggestions_title">Web Suggestions</string>
-    <string name="web_search_suggestions_desc">Send what you type to Google for suggestions, even during local searches.</string>
+    <string name="web_search_suggestions_desc">Your queries are sent to Google to fetch auto-complete suggestions</string>
 
     <!-- ============================================================================
          Apps
@@ -1200,7 +1200,7 @@
     <string name="settings_feedback_developer_made_by">Made by</string>
     <string name="settings_feedback_github_desc">View this project\'s source code on GitHub</string>
     <string name="settings_feedback_github_title">Development</string>
-    <string name="settings_feedback_rate_desc">Share your experience with Quick Search</string>
+    <string name="settings_feedback_rate_desc">Enjoying Quick Search? A rating on Google Play really helps 🙏</string>
     <string name="settings_feedback_rate_title">Rate Quick Search</string>
     <string name="settings_feedback_send_desc">Report bugs or request features</string>
     <string name="settings_feedback_send_title">Send Feedback</string>
@@ -1268,7 +1268,7 @@
     <string name="speed_test_toggle_title">Internet Speed Test</string>
     <string name="speed_test_toggle_desc">Measure download and upload speed</string>
     <string name="speed_test_consent">Measurement Lab (M-Lab) publishes your IP address, the approximate location inferred from it, and your results as open data. The test can use several hundred MB.</string>
-    <string name="common_privacy_policy">Privacy policy</string>
+    <string name="common_privacy_policy">Privacy Policy</string>
     <string name="speed_test_start">Agree and start</string>
     <string name="speed_test_again">Test again</string>
     <string name="speed_test_download">Download</string>

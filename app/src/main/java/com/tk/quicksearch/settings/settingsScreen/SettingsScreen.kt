@@ -358,13 +358,18 @@ fun SettingsScreen(
             SettingsMoreOptions(
                 onOpenReleaseNotes = { onNavigateToDetail(SettingsDetailType.RELEASE_NOTES) },
                 onOpenFeaturesList = { onNavigateToDetail(SettingsDetailType.FEATURES_LIST) },
-                onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
             )
 
             SettingsVersionDisplay(
                 // Reloads everything from preferences, so hidden features appear without a restart.
                 onHiddenFeaturesToggled = onSettingsImported,
-                modifier = Modifier.padding(top = DesignTokens.SectionTopPadding, bottom = DesignTokens.Spacing48 + DesignTokens.SpacingLarge),
+                modifier = Modifier.padding(top = DesignTokens.SectionTopPadding),
+            )
+
+            SettingsLegalLinks(
+                onOpenPrivacyPolicy = { onNavigateToDetail(SettingsDetailType.PRIVACY_POLICY) },
+                onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
+                modifier = Modifier.padding(top = DesignTokens.SpacingMedium, bottom = DesignTokens.Spacing48),
             )
         }
     }

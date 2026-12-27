@@ -398,7 +398,7 @@
     <string name="show_in_recents_toggle_title">In Recente apps tonen</string>
     <string name="show_in_recents_toggle_desc">Quick Search tonen in recente apps van je apparaat</string>
     <string name="web_search_suggestions_title">Websuggesties</string>
-    <string name="web_search_suggestions_desc">Stuur wat je typt naar Google voor suggesties, ook bij lokaal zoeken.</string>
+    <string name="web_search_suggestions_desc">Je zoekopdrachten worden naar Google gestuurd om suggesties voor automatisch aanvullen op te halen</string>
 
     <!-- ============================================================================
          Apps
@@ -1179,7 +1179,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">Gemaakt door</string>
     <string name="settings_feedback_github_desc">Bekijk de broncode van dit project op GitHub</string>
     <string name="settings_feedback_github_title">Ontwikkeling</string>
-    <string name="settings_feedback_rate_desc">Deel je ervaring met Quick Search</string>
+    <string name="settings_feedback_rate_desc">Bevalt Quick Search? Een beoordeling op Google Play helpt echt 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search beoordelen</string>
     <string name="settings_feedback_send_desc">Meld bugs of vraag nieuwe functies aan</string>
     <string name="settings_feedback_send_title">Feedback verzenden</string>

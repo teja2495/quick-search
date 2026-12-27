@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -12,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
+import com.tk.quicksearch.settings.aboutSettings.preloadPrivacyPolicy
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
@@ -19,17 +21,20 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 @Composable
 internal fun PermissionsPageContent(
     isOnboarding: Boolean,
+    onOpenPrivacyPolicy: () -> Unit,
     modifier: Modifier = Modifier,
     onRequestUsagePermission: () -> Unit = {},
     onRequestFilePermission: () -> Unit = {},
     onStatesChanged: (PermissionCardStates) -> Unit = {},
 ) {
     val context = LocalContext.current
+    LaunchedEffect(Unit) { preloadPrivacyPolicy(context) }
     Column(modifier = modifier.fillMaxWidth()) {
         PermissionsTrustPoints(
+            onOpenPrivacyPolicy = onOpenPrivacyPolicy,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = DesignTokens.SpacingSmall, bottom = DesignTokens.SpacingXSmall),
+                .padding(top = DesignTokens.SpacingSmall, bottom = DesignTokens.SpacingLarge),
         )
 
         val listModifier = Modifier.fillMaxWidth()

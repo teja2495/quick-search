@@ -430,8 +430,8 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
     // Web Search Suggestions Preferences
     // ============================================================================
 
-    // On Google Play, consent belongs to this install: ignore the old, default-on setting and restored backups.
-    // Other builds are on by default and keep the regular, backed-up setting.
+    // On Google Play, suggestions stay off until the user turns them on, so the old default-on setting is ignored.
+    // Other builds are on by default and keep the regular setting. Backups carry the choice between both.
     fun areWebSuggestionsEnabled(): Boolean =
         if (BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT) {
             getBooleanPref(UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED, true)
@@ -445,6 +445,17 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
         } else {
             firstLaunchPrefs.edit().putBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, enabled).apply()
         }
+    }
+
+    /** The choice a backup should carry, or null when the user never made one and the build's default applies. */
+    fun getWebSuggestionsChoice(): Boolean? {
+        val (store, key) =
+            if (BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT) {
+                prefs to UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED
+            } else {
+                firstLaunchPrefs to UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN
+            }
+        return if (store.contains(key)) store.getBoolean(key, false) else null
     }
 
     /** Get the maximum number of web suggestions to show. Default is 3. */

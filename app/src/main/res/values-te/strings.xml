@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">ఇటీవలి యాప్‌లలో చూపించు</string>
     <string name="show_in_recents_toggle_desc">మీ పరికరంలోని ఇటీవలి యాప్‌లలో Quick Searchను చూపించు</string>
     <string name="web_search_suggestions_title">వెబ్ సూచనలు</string>
-    <string name="web_search_suggestions_desc">స్థానికంగా వెతికేటప్పుడు కూడా సూచనల కోసం మీరు టైప్ చేసే వచనాన్ని Googleకి పంపండి.</string>
+    <string name="web_search_suggestions_desc">ఆటో-కంప్లీట్ సూచనలను పొందడానికి మీ శోధనలు Googleకు పంపబడతాయి</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">రూపొందించినవారు</string>
     <string name="settings_feedback_github_desc">GitHub లో ఈ ప్రాజెక్ట్ యొక్క సోర్స్ కోడ్‌ను వీక్షించండి</string>
     <string name="settings_feedback_github_title">డెవలప్‌మెంట్</string>
-    <string name="settings_feedback_rate_desc">Quick Search వాడిన మీ అనుభవాన్ని పంచుకోండి</string>
+    <string name="settings_feedback_rate_desc">Quick Search నచ్చిందా? Google Playలో మీ రేటింగ్ నిజంగా సహాయపడుతుంది 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search కి రేటింగ్ ఇవ్వండి</string>
     <string name="settings_feedback_send_desc">లోపాలను నివేదించండి లేదా ఫీచర్లను అభ్యర్థించండి</string>
     <string name="settings_feedback_send_title">ఫీడ్‌బ్యాక్ పంపండి</string>

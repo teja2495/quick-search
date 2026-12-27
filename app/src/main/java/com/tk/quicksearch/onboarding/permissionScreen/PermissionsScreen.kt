@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +51,7 @@ fun PermissionsScreen(
     var permissionStates by remember { mutableStateOf(PermissionCardStates()) }
 
     var showPermissionReminderDialog by remember { mutableStateOf(false) }
+    var showPrivacyPolicy by rememberSaveable { mutableStateOf(false) }
 
     val hasAnyGrantedPermission =
         with(permissionStates) {
@@ -79,6 +81,7 @@ fun PermissionsScreen(
 
         PermissionsPageContent(
             isOnboarding = true,
+            onOpenPrivacyPolicy = { showPrivacyPolicy = true },
             modifier = Modifier.weight(1f),
             onStatesChanged = { permissionStates = it },
         )
@@ -108,6 +111,8 @@ fun PermissionsScreen(
         Spacer(modifier = Modifier.height(DesignTokens.SpacingXLarge))
     }
     } // end SettingsScreenBackground
+
+    OnboardingPrivacyPolicy(visible = showPrivacyPolicy, onBack = { showPrivacyPolicy = false })
 
     // Permission reminder dialog
     if (showPermissionReminderDialog) {

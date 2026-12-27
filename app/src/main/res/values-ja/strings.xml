@@ -397,7 +397,7 @@
     <string name="show_in_recents_toggle_title">最近使用したアプリに表示</string>
     <string name="show_in_recents_toggle_desc">端末の最近使用したアプリ画面にQuick Searchを表示</string>
     <string name="web_search_suggestions_title">ウェブ検索候補</string>
-    <string name="web_search_suggestions_desc">端末内の検索時も入力内容を Google に送信して候補を表示します。</string>
+    <string name="web_search_suggestions_desc">オートコンプリートの候補を取得するため、検索語句が Google に送信されます</string>
 
     <!-- ============================================================================
          Apps
@@ -1174,7 +1174,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">制作者</string>
     <string name="settings_feedback_github_desc">GitHubでこのプロジェクトのソースコードを表示</string>
     <string name="settings_feedback_github_title">開発</string>
-    <string name="settings_feedback_rate_desc">Quick Search の使用感をお聞かせください</string>
+    <string name="settings_feedback_rate_desc">Quick Search を気に入っていただけましたか？Google Play での評価がとても励みになります 🙏</string>
     <string name="settings_feedback_rate_title">Quick Searchを評価</string>
     <string name="settings_feedback_send_desc">バグの報告や機能のリクエスト</string>
     <string name="settings_feedback_send_title">フィードバックを送信</string>

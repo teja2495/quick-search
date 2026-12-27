@@ -232,6 +232,15 @@ enum class SettingsDetailType(
             keywords = listOf("what's new", "changelog", "update", "version"),
         ),
     ),
+    PRIVACY_POLICY(
+        titleResId = R.string.common_privacy_policy,
+        level = 1,
+        preferSourceBackDestination = true,
+        searchShortcut = SettingsPageSearchShortcut(
+            id = "app_settings_privacy_policy",
+            keywords = listOf("privacy", "data policy"),
+        ),
+    ),
     OPEN_SOURCE_LICENSES(
         titleResId = R.string.settings_open_source_licenses_title,
         level = 1,
@@ -319,7 +328,7 @@ enum class SettingsDetailType(
     internal fun level(): Int = level
 
     internal fun resolveBackDestination(sourceDetailType: SettingsDetailType?): SettingsDetailType? {
-        if (!isNestedDetail()) return null
+        if (!isNestedDetail() && !preferSourceBackDestination) return null
         if (
             preferSourceBackDestination &&
                 sourceDetailType != null &&

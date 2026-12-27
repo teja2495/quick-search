@@ -132,7 +132,10 @@ fun MainContent(
             // Only update settingsDetailType when the request explicitly specifies one.
             // When null (e.g. returning to home on app reopen), preserve the last visited
             // settings screen so tapping the settings icon resumes where the user left off.
-            request.settingsDetailType?.let { settingsDetailType = it }
+            request.settingsDetailType?.let {
+                SettingsNavigationMemory.markOpenedFromSearch(it)
+                settingsDetailType = it
+            }
             request.settingsImportUri?.let { pendingSettingsImportUri = it }
             onNavigationRequestHandled()
         }
@@ -521,7 +524,10 @@ private fun NavigationContent(
                             settingsDetailType = settingsDetailType,
                             previousSettingsDetailType = previousSettingsDetailType,
                             settingsDetailAnimationDirectionOverride = settingsDetailAnimationDirectionOverride,
-                            onSettingsDetailTypeChange = onSettingsDetailTypeChange,
+                            onSettingsDetailTypeChange = {
+                                SettingsNavigationMemory.markOpenedFromSearch(null)
+                                onSettingsDetailTypeChange(it)
+                            },
                             onSettingsDetailAnimationDirectionConsumed = { settingsDetailAnimationDirectionOverride = null },
                             onRootAnimationDirectionChange = { rootAnimationDirectionOverride = it },
                             onDestinationChange = onDestinationChange,
@@ -553,6 +559,7 @@ private fun NavigationContent(
                         }
                         val navigateToSettings: (SettingsDetailType?) -> Unit = { detailType ->
                             onDestinationChange(RootDestination.Settings)
+                            SettingsNavigationMemory.markOpenedFromSearch(detailType)
                             onSettingsDetailTypeChange(detailType)
                             leaveSearchSurface()
                         }

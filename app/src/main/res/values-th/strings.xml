@@ -383,7 +383,7 @@
     <string name="show_in_recents_toggle_title">แสดงในแอปล่าสุด</string>
     <string name="show_in_recents_toggle_desc">แสดง Quick Search ในรายการแอปล่าสุดของอุปกรณ์</string>
     <string name="web_search_suggestions_title">คำแนะนำจากเว็บ</string>
-    <string name="web_search_suggestions_desc">ส่งสิ่งที่คุณพิมพ์ไปยัง Google เพื่อรับคำแนะนำ แม้ในขณะค้นหาในเครื่อง</string>
+    <string name="web_search_suggestions_desc">ระบบจะส่งคำค้นหาของคุณไปยัง Google เพื่อดึงคำแนะนำการเติมข้อความอัตโนมัติ</string>
     <string name="app_menu_section_actions">การกระทำ</string>
     <string name="app_menu_section_shortcuts">ทางลัด</string>
     <string name="app_menu_value_on">เปิด</string>
@@ -1099,7 +1099,7 @@
     <string name="settings_feedback_developer_made_by">สร้างโดย</string>
     <string name="settings_feedback_github_desc">ดูซอร์สโค้ดของโปรเจกต์นี้บน GitHub</string>
     <string name="settings_feedback_github_title">การพัฒนา</string>
-    <string name="settings_feedback_rate_desc">แชร์ประสบการณ์การใช้ Quick Search ของคุณ</string>
+    <string name="settings_feedback_rate_desc">ชอบ Quick Search ไหม การให้คะแนนบน Google Play ช่วยเราได้มากจริงๆ 🙏</string>
     <string name="settings_feedback_rate_title">ให้คะแนน Quick Search</string>
     <string name="settings_feedback_send_desc">รายงานข้อบกพร่องหรือขอฟีเจอร์</string>
     <string name="settings_feedback_send_title">ส่งความคิดเห็น</string>

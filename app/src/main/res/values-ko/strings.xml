@@ -397,7 +397,7 @@
     <string name="show_in_recents_toggle_title">최근 앱에 표시</string>
     <string name="show_in_recents_toggle_desc">기기의 최근 앱 목록에 Quick Search 표시</string>
     <string name="web_search_suggestions_title">웹 검색어 추천</string>
-    <string name="web_search_suggestions_desc">기기에서 검색할 때도 입력한 내용을 Google에 보내 추천을 받습니다.</string>
+    <string name="web_search_suggestions_desc">자동 완성 추천을 가져오기 위해 검색어가 Google로 전송됩니다</string>
 
     <!-- ============================================================================
          Apps
@@ -1157,7 +1157,7 @@
     <string name="settings_feedback_developer_made_by">개발자</string>
     <string name="settings_feedback_github_desc">GitHub에서 이 프로젝트의 소스 코드 보기</string>
     <string name="settings_feedback_github_title">개발</string>
-    <string name="settings_feedback_rate_desc">Quick Search 사용 경험을 공유해 주세요</string>
+    <string name="settings_feedback_rate_desc">Quick Search가 마음에 드시나요? Google Play 평점이 큰 도움이 됩니다 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search 평가하기</string>
     <string name="settings_feedback_send_desc">버그 신고 또는 기능 요청</string>
     <string name="settings_feedback_send_title">의견 보내기</string>

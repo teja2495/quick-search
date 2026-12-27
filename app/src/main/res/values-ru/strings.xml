@@ -401,7 +401,7 @@
     <string name="show_in_recents_toggle_title">Показывать в недавних приложениях</string>
     <string name="show_in_recents_toggle_desc">Показывать Quick Search в списке недавних приложений устройства</string>
     <string name="web_search_suggestions_title">Поисковые подсказки</string>
-    <string name="web_search_suggestions_desc">Отправлять вводимый текст в Google для подсказок даже при локальном поиске.</string>
+    <string name="web_search_suggestions_desc">Ваши запросы отправляются в Google для получения подсказок автозаполнения</string>
 
     <!-- ============================================================================
          Apps
@@ -1203,7 +1203,7 @@
     <string name="settings_feedback_developer_made_by">Создатель</string>
     <string name="settings_feedback_github_desc">Посмотреть исходный код проекта на GitHub</string>
     <string name="settings_feedback_github_title">Разработка</string>
-    <string name="settings_feedback_rate_desc">Поделитесь впечатлениями о Quick Search</string>
+    <string name="settings_feedback_rate_desc">Нравится Quick Search? Оценка в Google Play очень помогает 🙏</string>
     <string name="settings_feedback_rate_title">Оценить Quick Search</string>
     <string name="settings_feedback_send_desc">Сообщить об ошибке или предложить функцию</string>
     <string name="settings_feedback_send_title">Отправить отзыв</string>

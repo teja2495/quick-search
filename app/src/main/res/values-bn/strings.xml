@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">সাম্প্রতিক অ্যাপে দেখান</string>
     <string name="show_in_recents_toggle_desc">আপনার ডিভাইসের সাম্প্রতিক অ্যাপে Quick Search দেখান</string>
     <string name="web_search_suggestions_title">ওয়েব পরামর্শ</string>
-    <string name="web_search_suggestions_desc">স্থানীয় অনুসন্ধানের সময়ও সাজেশনের জন্য আপনার লেখা Google-এ পাঠান।</string>
+    <string name="web_search_suggestions_desc">স্বয়ংসম্পূর্ণ করার সাজেশন আনতে আপনার অনুসন্ধানগুলি Google-এ পাঠানো হয়</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">দ্বারা তৈরি</string>
     <string name="settings_feedback_github_desc">GitHub-এ এই প্রকল্পের সোর্স কোড দেখুন</string>
     <string name="settings_feedback_github_title">উন্নয়ন</string>
-    <string name="settings_feedback_rate_desc">Quick Search ব্যবহারের অভিজ্ঞতা শেয়ার করুন</string>
+    <string name="settings_feedback_rate_desc">Quick Search ভালো লাগছে? Google Play-তে একটি রেটিং সত্যিই সাহায্য করে 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search রেট দিন</string>
     <string name="settings_feedback_send_desc">বাগ রিপোর্ট করুন বা বৈশিষ্ট্য অনুরোধ করুন</string>
     <string name="settings_feedback_send_title">প্রতিক্রিয়া পাঠান</string>

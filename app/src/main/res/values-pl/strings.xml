@@ -400,7 +400,7 @@
     <string name="show_in_recents_toggle_title">Pokaż w ostatnich aplikacjach</string>
     <string name="show_in_recents_toggle_desc">Pokaż Quick Search na ekranie ostatnich aplikacji urządzenia</string>
     <string name="web_search_suggestions_title">Sugestie sieciowe</string>
-    <string name="web_search_suggestions_desc">Wysyłaj wpisywany tekst do Google, aby uzyskać podpowiedzi, także podczas wyszukiwania lokalnego.</string>
+    <string name="web_search_suggestions_desc">Twoje zapytania są wysyłane do Google, aby pobrać podpowiedzi autouzupełniania</string>
 
     <!-- ============================================================================
          Apps
@@ -1209,7 +1209,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">Stworzone przez</string>
     <string name="settings_feedback_github_desc">Zobacz kod źródłowy projektu na GitHubie</string>
     <string name="settings_feedback_github_title">Rozwój projektu</string>
-    <string name="settings_feedback_rate_desc">Podziel się wrażeniami z korzystania z Quick Search</string>
+    <string name="settings_feedback_rate_desc">Podoba Ci się Quick Search? Ocena w Google Play naprawdę pomaga 🙏</string>
     <string name="settings_feedback_rate_title">Oceń Quick Search</string>
     <string name="settings_feedback_send_desc">Zgłaszaj błędy lub proponuj nowe funkcje</string>
     <string name="settings_feedback_send_title">Prześlij opinię</string>

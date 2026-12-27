@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">Εμφάνιση στις πρόσφατες εφαρμογές</string>
     <string name="show_in_recents_toggle_desc">Εμφάνιση του Quick Search στις πρόσφατες εφαρμογές της συσκευής σας</string>
     <string name="web_search_suggestions_title">Προτάσεις ιστού</string>
-    <string name="web_search_suggestions_desc">Στείλτε όσα πληκτρολογείτε στην Google για προτάσεις, ακόμη και σε τοπικές αναζητήσεις.</string>
+    <string name="web_search_suggestions_desc">Τα ερωτήματά σας αποστέλλονται στην Google για τη λήψη προτάσεων αυτόματης συμπλήρωσης</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">Δημιουργήθηκε από</string>
     <string name="settings_feedback_github_desc">Δείτε τον πηγαίο κώδικα αυτού του έργου στο GitHub</string>
     <string name="settings_feedback_github_title">Ανάπτυξη</string>
-    <string name="settings_feedback_rate_desc">Μοιραστείτε την εμπειρία σας με το Quick Search</string>
+    <string name="settings_feedback_rate_desc">Σας αρέσει το Quick Search; Μια αξιολόγηση στο Google Play βοηθάει πραγματικά 🙏</string>
     <string name="settings_feedback_rate_title">Αξιολογήστε το Quick Search</string>
     <string name="settings_feedback_send_desc">Αναφέρετε σφάλματα ή ζητήστε νέες δυνατότητες</string>
     <string name="settings_feedback_send_title">Αποστολή σχολίων</string>

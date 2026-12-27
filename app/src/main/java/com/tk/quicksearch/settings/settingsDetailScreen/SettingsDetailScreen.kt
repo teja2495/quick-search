@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.settings.aboutSettings.PrivacyPolicyDocument
 import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppIconButton
@@ -138,7 +139,9 @@ internal fun SettingsDetailLevel1Screen(
             state.excludedAppShortcuts.isNotEmpty() ||
             state.excludedOtherItems.isNotEmpty()
     val isDocumentPage =
-        detailType == SettingsDetailType.FEATURES_LIST || detailType == SettingsDetailType.RELEASE_NOTES
+        detailType == SettingsDetailType.FEATURES_LIST ||
+            detailType == SettingsDetailType.RELEASE_NOTES ||
+            detailType == SettingsDetailType.PRIVACY_POLICY
     val shouldForceMonochromeTheme = isDocumentPage
     val effectiveAppTheme = if (shouldForceMonochromeTheme) AppTheme.MONOCHROME else state.appTheme
     val effectiveDeviceThemeEnabled = if (shouldForceMonochromeTheme) false else state.deviceThemeEnabled
@@ -650,6 +653,7 @@ internal fun SettingsDetailLevel1Screen(
                             onRequestFilePermission = callbacks.onRequestFilePermission,
                             onRequestCalendarPermission = callbacks.onRequestCalendarPermission,
                             onRequestCallPermission = callbacks.onRequestCallPermission,
+                            onOpenPrivacyPolicy = { onNavigateToDetail(SettingsDetailType.PRIVACY_POLICY) },
                             modifier = Modifier,
                         )
                     }
@@ -670,6 +674,13 @@ internal fun SettingsDetailLevel1Screen(
                                 Modifier.padding(
                                     bottom = DesignTokens.SectionTopPadding,
                                 ),
+                        )
+                    }
+
+                    SettingsDetailType.PRIVACY_POLICY -> {
+                        PrivacyPolicyDocument(
+                            scrollState = scrollState,
+                            modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
                         )
                     }
 

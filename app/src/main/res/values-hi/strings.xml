@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">हाल की ऐप्स में दिखाएँ</string>
     <string name="show_in_recents_toggle_desc">Quick Search को अपने डिवाइस की हाल की ऐप्स में दिखाएँ</string>
     <string name="web_search_suggestions_title">वेब सुझाव</string>
-    <string name="web_search_suggestions_desc">सुझाव पाने के लिए टाइप किया गया टेक्स्ट Google को भेजें, स्थानीय खोज के दौरान भी।</string>
+    <string name="web_search_suggestions_desc">ऑटो-कंप्लीट सुझाव पाने के लिए आपकी खोजें Google को भेजी जाती हैं</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">निर्माता</string>
     <string name="settings_feedback_github_desc">इस प्रोजेक्ट का स्रोत कोड GitHub पर देखें</string>
     <string name="settings_feedback_github_title">डेवलपमेंट</string>
-    <string name="settings_feedback_rate_desc">Quick Search के साथ अपना अनुभव साझा करें</string>
+    <string name="settings_feedback_rate_desc">Quick Search पसंद आ रहा है? Google Play पर आपकी रेटिंग से बहुत मदद मिलती है 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search को रेट करें</string>
     <string name="settings_feedback_send_desc">बग रिपोर्ट करें या फ़ीचर्स का अनुरोध करें</string>
     <string name="settings_feedback_send_title">प्रतिक्रिया भेजें</string>

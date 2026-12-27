@@ -53,7 +53,29 @@ abstract class PlayToolDocs : DefaultTask() {
     }
 }
 
+// PRIVACY_POLICY.md stays at the repo root, where its public link points; the app shows a copy of the same file.
+abstract class BundledPrivacyPolicy : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val document: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val source = document.get().asFile
+        source.copyTo(outputDirectory.get().asFile.resolve(source.name), overwrite = true)
+    }
+}
+
 androidComponents {
+    onVariants { variant ->
+        val policy = tasks.register<BundledPrivacyPolicy>("bundle${variant.name.replaceFirstChar { it.uppercase() }}PrivacyPolicy") {
+            document.set(rootProject.layout.projectDirectory.file("PRIVACY_POLICY.md"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(policy, BundledPrivacyPolicy::outputDirectory)
+    }
     onVariants(selector().withFlavor("distribution" to "googlePlay")) { variant ->
         val docs = tasks.register<PlayToolDocs>("generate${variant.name.replaceFirstChar { it.uppercase() }}ToolDocs") {
             documents.from(fileTree("src/main/assets") { include("FEATURES.md", "RELEASE_NOTES.md") })

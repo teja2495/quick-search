@@ -12,6 +12,7 @@ import com.tk.quicksearch.search.data.preferences.AppPreferences
 import com.tk.quicksearch.search.data.preferences.BasePreferences
 import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
 import com.tk.quicksearch.search.data.preferences.CustomLlmProviderPreferences
+import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.data.ReminderRepository
 import com.tk.quicksearch.search.data.notes.NotesRoomStore
@@ -311,6 +312,7 @@ object SettingsBackupManager {
         }
 
         var importedCustomEngines = false
+        var importedWebSuggestions: Boolean? = null
         preferenceNames.forEach { prefName ->
             val sharedPreferences = context.getSharedPreferences(prefName, Context.MODE_PRIVATE)
             val prefEntries = preferencesJson.optJSONObject(prefName)
@@ -332,6 +334,9 @@ object SettingsBackupManager {
                     val valueObject = prefEntries.optJSONObject(key) ?: return@forEach
                     if (prefName == BasePreferences.PREFS_NAME && key == BasePreferences.KEY_CUSTOM_SEARCH_ENGINES) {
                         importedCustomEngines = true
+                    }
+                    if (prefName == BasePreferences.PREFS_NAME && key == UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED) {
+                        importedWebSuggestions = valueObject.optBoolean(FIELD_VALUE)
                     }
                     when (valueObject.optString(FIELD_TYPE)) {
                         TYPE_STRING -> editor.putString(key, valueObject.optString(FIELD_VALUE))
@@ -365,6 +370,7 @@ object SettingsBackupManager {
             context = context,
             fullRestore = selectedExportItems == null,
             importedCustomEngines = importedCustomEngines,
+            importedWebSuggestions = importedWebSuggestions,
         )
 
         if (selectedExportItems == null || ExportItem.SETTINGS in selectedExportItems) {

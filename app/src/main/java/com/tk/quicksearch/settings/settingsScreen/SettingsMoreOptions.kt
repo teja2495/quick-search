@@ -1,6 +1,5 @@
 package com.tk.quicksearch.settings.settingsScreen
 
-import com.tk.quicksearch.app.navigation.openPrivacyPolicy
 import com.tk.quicksearch.settings.autoBackup.AutoBackupState
 import com.tk.quicksearch.settings.autoBackup.AutoBackupStatusLine
 import androidx.compose.ui.semantics.Role
@@ -17,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -27,8 +27,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ButtonDefaults
+import com.tk.quicksearch.shared.ui.components.AppButtonTone
+import com.tk.quicksearch.shared.ui.components.AppTextButton
 import com.tk.quicksearch.shared.ui.components.AppTopAppBar
 import com.tk.quicksearch.settings.aboutSettings.preloadFeaturesMarkdown
+import com.tk.quicksearch.settings.aboutSettings.preloadPrivacyPolicy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,6 +46,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -82,11 +86,13 @@ fun SettingsMoreOptions(
     modifier: Modifier = Modifier,
     onOpenReleaseNotes: () -> Unit = {},
     onOpenFeaturesList: () -> Unit = {},
-    onOpenOssLicenses: () -> Unit = {},
 ) {
     val context = LocalContext.current
 
-    LaunchedEffect(Unit) { preloadFeaturesMarkdown(context) }
+    LaunchedEffect(Unit) {
+        preloadFeaturesMarkdown(context)
+        preloadPrivacyPolicy(context)
+    }
 
     val onSendFeedback = {
         FeedbackUtils.launchFeedbackEmail(context, null)
@@ -164,14 +170,14 @@ fun SettingsMoreOptions(
             ),
         )
 
-    // Feedback rows, then More apps, then the privacy and licenses links close the group.
-    val count = feedbackItems.size + 3
+    // Feedback rows, then More apps closes the group.
+    val count = feedbackItems.size + 1
     SegmentedGroup(modifier = modifier) {
         feedbackItems.forEachIndexed { index, item ->
             SettingsSegmentNavigationRow(item = item, index = index, count = count)
         }
 
-        SegmentedTile(index = count - 3, count = count) {
+        SegmentedTile(index = count - 1, count = count) {
             // Title row, then a connected Google Play / GitHub pair in the Backup button style.
             Column(
                 modifier =
@@ -222,32 +228,75 @@ fun SettingsMoreOptions(
                 }
             }
         }
+    }
+}
 
-        SegmentedTile(index = count - 2, count = count, onClick = { openPrivacyPolicy(context) }) {
-            SettingsLinkLabel(R.string.common_privacy_policy)
-        }
-        SegmentedTile(index = count - 1, count = count, onClick = onOpenOssLicenses) {
-            SettingsLinkLabel(R.string.settings_open_source_licenses_title)
+/**
+ * Quiet Privacy Policy and Open Source Licenses links that end the settings screen. They share one
+ * line with a dot between them; when a translation or large font doesn't fit, they stack without it.
+ */
+@Composable
+fun SettingsLegalLinks(
+    onOpenPrivacyPolicy: () -> Unit,
+    onOpenOssLicenses: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Layout(
+        modifier = modifier.fillMaxWidth(),
+        content = {
+            SettingsLegalLink(R.string.common_privacy_policy, onOpenPrivacyPolicy)
+            SettingsLegalLink(R.string.settings_open_source_licenses_title, onOpenOssLicenses)
+            Box(
+                modifier =
+                    Modifier
+                        .size(LegalLinkSeparatorSize)
+                        .background(legalLinkColor(), AppShapes.full),
+            )
+        },
+    ) { measurables, constraints ->
+        val (privacy, licenses, dot) = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val width = constraints.maxWidth
+        val rowWidth = privacy.width + dot.width + licenses.width
+        if (rowWidth <= width) {
+            val height = maxOf(privacy.height, licenses.height)
+            layout(width, height) {
+                val start = (width - rowWidth) / 2
+                privacy.placeRelative(start, (height - privacy.height) / 2)
+                dot.placeRelative(start + privacy.width, (height - dot.height) / 2)
+                licenses.placeRelative(start + privacy.width + dot.width, (height - licenses.height) / 2)
+            }
+        } else {
+            layout(width, privacy.height + licenses.height) {
+                privacy.placeRelative((width - privacy.width) / 2, 0)
+                licenses.placeRelative((width - licenses.width) / 2, privacy.height)
+            }
         }
     }
 }
 
 @Composable
-private fun SettingsLinkLabel(@androidx.annotation.StringRes label: Int) {
-    Text(
-        text = stringResource(label),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-        textAlign = TextAlign.Center,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(
-                    horizontal = DesignTokens.SpacingLarge,
-                    vertical = DesignTokens.SpacingLarge,
-                ),
-    )
+private fun SettingsLegalLink(
+    @androidx.annotation.StringRes label: Int,
+    onClick: () -> Unit,
+) {
+    AppTextButton(
+        onClick = onClick,
+        tone = AppButtonTone.Custom(legalLinkColor()),
+        contentPadding = PaddingValues(horizontal = DesignTokens.SpacingSmall),
+    ) {
+        Text(
+            text = stringResource(label),
+            style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+        )
+    }
 }
+
+@Composable
+private fun legalLinkColor() =
+    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = AppColors.ContentStrongAlpha)
+
+private val LegalLinkSeparatorSize = 3.dp
 
 /**
  * Backup tile: title and description over a connected Import / Export button pair. With an

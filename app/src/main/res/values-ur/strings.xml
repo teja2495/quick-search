@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">حالیہ ایپس میں دکھائیں</string>
     <string name="show_in_recents_toggle_desc">اپنے آلے کی حالیہ ایپس میں Quick Search دکھائیں</string>
     <string name="web_search_suggestions_title">ویب تجاویز</string>
-    <string name="web_search_suggestions_desc">تجاویز حاصل کرنے کے لیے جو کچھ آپ ٹائپ کریں وہ Google کو بھیجیں، مقامی تلاش کے دوران بھی۔</string>
+    <string name="web_search_suggestions_desc">خودکار تکمیل کی تجاویز حاصل کرنے کے لیے آپ کی تلاشیں Google کو بھیجی جاتی ہیں</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">تیار کردہ از</string>
     <string name="settings_feedback_github_desc">اس پروجیکٹ کا سورس کوڈ GitHub پر دیکھیں</string>
     <string name="settings_feedback_github_title">ڈویلپمنٹ</string>
-    <string name="settings_feedback_rate_desc">Quick Search استعمال کرنے کا اپنا تجربہ شیئر کریں</string>
+    <string name="settings_feedback_rate_desc">Quick Search پسند آ رہا ہے؟ Google Play پر آپ کی ریٹنگ واقعی مدد کرتی ہے 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search کو درجہ دیں</string>
     <string name="settings_feedback_send_desc">بگز کی اطلاع دیں یا نئی خصوصیات کی درخواست کریں</string>
     <string name="settings_feedback_send_title">تاثرات بھیجیں</string>

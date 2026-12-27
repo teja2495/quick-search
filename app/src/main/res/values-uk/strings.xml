@@ -398,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Показати в останніх застосунках</string>
     <string name="show_in_recents_toggle_desc">Показати Quick Search в останніх застосунках вашого пристрою</string>
     <string name="web_search_suggestions_title">Веб-пропозиції</string>
-    <string name="web_search_suggestions_desc">Надсилати введений текст у Google для підказок навіть під час локального пошуку.</string>
+    <string name="web_search_suggestions_desc">Ваші запити надсилаються в Google для отримання підказок автозаповнення</string>
     <!-- ============================================================================
          Apps
          ============================================================================ -->
@@ -1189,7 +1189,7 @@
     <string name="settings_feedback_developer_made_by">Зроблено</string>
     <string name="settings_feedback_github_desc">Перегляньте вихідний код цього проєкту на GitHub</string>
     <string name="settings_feedback_github_title">Розробка</string>
-    <string name="settings_feedback_rate_desc">Поділіться враженнями від Quick Search</string>
+    <string name="settings_feedback_rate_desc">Подобається Quick Search? Оцінка в Google Play справді допомагає 🙏</string>
     <string name="settings_feedback_rate_title">Оцінити Quick Search</string>
     <string name="settings_feedback_send_desc">Повідомляйте про помилки або запитуйте функції</string>
     <string name="settings_feedback_send_title">Надіслати відгук</string>

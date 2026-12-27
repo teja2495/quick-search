@@ -99,9 +99,9 @@ internal fun rememberSettingsBackSeek(
     seek.directionOverride = remember(settingsDetailType) { directionOverride }
     val current = settingsDetailType
     seek.canSeek =
-        current != null && !(current == SettingsDetailType.NOTE_EDITOR && previousSettingsDetailType == null)
+        current != null && !SettingsNavigationMemory.returnsToSearch(current, previousSettingsDetailType)
     seek.backTarget =
-        if (current != null && current.isNestedDetail()) current.resolveBackDestination(previousSettingsDetailType) else null
+        current?.resolveBackDestination(previousSettingsDetailType)
     LaunchedEffect(settingsDetailType) {
         val state = seek.transitionState
         if (state.targetState != settingsDetailType) {

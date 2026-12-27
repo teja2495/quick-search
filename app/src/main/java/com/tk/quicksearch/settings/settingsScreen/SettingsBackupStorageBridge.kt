@@ -5,6 +5,7 @@ import com.tk.quicksearch.search.data.assets.ManagedAssetStore
 import com.tk.quicksearch.search.data.preferences.AppShortcutPreferences
 import com.tk.quicksearch.search.data.preferences.BasePreferences
 import com.tk.quicksearch.search.data.preferences.SearchCustomizationStore
+import com.tk.quicksearch.search.data.preferences.UiPreferences
 import java.io.Writer
 import org.json.JSONArray
 import org.json.JSONObject
@@ -37,8 +38,22 @@ internal object SettingsBackupStorageBridge {
                     assetStore.getBase64("${ManagedAssetStore.SEARCH_ENGINE_ICON_PREFIX}$engineId")
                 }
         }
-        return entries
+        return withWebSuggestionsChoice(entries, UiPreferences(context).getWebSuggestionsChoice())
     }
+
+    /**
+     * Google Play keeps the Web Suggestions choice outside the central preferences, where an old value
+     * may remain. Backups always carry the current choice under the regular key, or no key without one.
+     */
+    fun withWebSuggestionsChoice(
+        entries: Map<String, Any?>,
+        choice: Boolean?,
+    ): Map<String, Any?> =
+        if (choice == null) {
+            entries - UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED
+        } else {
+            entries + (UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED to choice)
+        }
 
     /**
      * Moves restored values to where the app reads them. The restored copies in preferences win
@@ -48,7 +63,10 @@ internal object SettingsBackupStorageBridge {
         context: Context,
         fullRestore: Boolean,
         importedCustomEngines: Boolean,
+        importedWebSuggestions: Boolean?,
     ) {
+        // A backup without the choice leaves this build's current one alone.
+        importedWebSuggestions?.let { UiPreferences(context).setWebSuggestionsEnabled(it) }
         SearchCustomizationStore.syncAfterImport(context, fullRestore)
         val assetStore = ManagedAssetStore(context)
         // Backups always carry every icon and favicon inline, so drop the ones they replace;

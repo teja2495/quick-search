@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">Son kullanılan uygulamalarda göster</string>
     <string name="show_in_recents_toggle_desc">Quick Search\'ü cihazınızın son kullanılan uygulamalarında göster</string>
     <string name="web_search_suggestions_title">Web önerileri</string>
-    <string name="web_search_suggestions_desc">Yerel aramalarda bile öneri almak için yazdıklarınızı Google\'a gönderin.</string>
+    <string name="web_search_suggestions_desc">Otomatik tamamlama önerilerini almak için sorgularınız Google\'a gönderilir</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">Geliştiren</string>
     <string name="settings_feedback_github_desc">Bu projenin kaynak kodunu GitHub\'da görüntüle</string>
     <string name="settings_feedback_github_title">Geliştirme</string>
-    <string name="settings_feedback_rate_desc">Quick Search deneyiminizi paylaşın</string>
+    <string name="settings_feedback_rate_desc">Quick Search\'ü beğendin mi? Google Play\'de vereceğin puan gerçekten yardımcı olur 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search\'ü değerlendir</string>
     <string name="settings_feedback_send_desc">Hataları bildir veya özellik iste</string>
     <string name="settings_feedback_send_title">Geri bildirim gönder</string>

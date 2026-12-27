@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsScreen
 
+import com.tk.quicksearch.search.data.preferences.UiPreferences
 import java.io.StringWriter
 import org.json.JSONArray
 import org.json.JSONObject
@@ -38,6 +39,16 @@ class SettingsBackupStorageBridgeTest {
 
         val invalid = "not json"
         assertSame(invalid, SettingsBackupStorageBridge.inlineFavicons(invalid) { "icon" })
+    }
+
+    @Test
+    fun withWebSuggestionsChoice_replacesOldValueWithCurrentChoice() {
+        val key = UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED
+        val stored = mapOf<String, Any?>(key to true, "other" to 1)
+
+        assertEquals(mapOf(key to false, "other" to 1), SettingsBackupStorageBridge.withWebSuggestionsChoice(stored, false))
+        assertEquals(mapOf("other" to 1), SettingsBackupStorageBridge.withWebSuggestionsChoice(stored, null))
+        assertEquals(mapOf(key to true), SettingsBackupStorageBridge.withWebSuggestionsChoice(emptyMap(), true))
     }
 
     @Test

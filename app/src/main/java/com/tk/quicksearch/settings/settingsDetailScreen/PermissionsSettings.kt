@@ -14,10 +14,12 @@ fun PermissionsSettings(
     onRequestFilePermission: () -> Unit,
     onRequestCalendarPermission: () -> Unit,
     onRequestCallPermission: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     PermissionsPageContent(
         isOnboarding = false,
+        onOpenPrivacyPolicy = onOpenPrivacyPolicy,
         modifier = modifier,
         onRequestUsagePermission = onRequestUsagePermission,
         onRequestFilePermission = onRequestFilePermission,

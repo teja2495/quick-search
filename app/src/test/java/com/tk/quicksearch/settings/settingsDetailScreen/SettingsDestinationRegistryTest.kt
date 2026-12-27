@@ -1,7 +1,10 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
+import com.tk.quicksearch.app.navigation.SettingsNavigationMemory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsDestinationRegistryTest {
@@ -25,6 +28,18 @@ class SettingsDestinationRegistryTest {
             SettingsDetailType.UNIT_CONVERTER_INFO.resolveBackDestination(sourceDetailType = null),
         )
         assertNull(SettingsDetailType.TOOLS.resolveBackDestination(sourceDetailType = null))
+    }
+
+    @Test
+    fun privacyPolicyReturnsToThePageThatOpenedIt() {
+        val policy = SettingsDetailType.PRIVACY_POLICY
+        assertEquals(SettingsDetailType.PERMISSIONS, policy.resolveBackDestination(SettingsDetailType.PERMISSIONS))
+        assertNull(policy.resolveBackDestination(sourceDetailType = null))
+
+        SettingsNavigationMemory.markOpenedFromSearch(policy)
+        assertTrue(SettingsNavigationMemory.returnsToSearch(policy, sourceDetailType = null))
+        SettingsNavigationMemory.markOpenedFromSearch(null)
+        assertFalse(SettingsNavigationMemory.returnsToSearch(policy, sourceDetailType = null))
     }
 
     @Test

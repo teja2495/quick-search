@@ -403,7 +403,7 @@
     <string name="show_in_recents_toggle_title">إظهار في التطبيقات الحديثة</string>
     <string name="show_in_recents_toggle_desc">إظهار Quick Search في التطبيقات الحديثة على جهازك</string>
     <string name="web_search_suggestions_title">اقتراحات الويب</string>
-    <string name="web_search_suggestions_desc">أرسل ما تكتبه إلى Google للحصول على اقتراحات حتى عند البحث محليًا.</string>
+    <string name="web_search_suggestions_desc">تُرسَل عمليات بحثك إلى Google لجلب اقتراحات الإكمال التلقائي</string>
 
     <!-- ============================================================================
          Apps
@@ -1233,7 +1233,7 @@
     <string name="settings_feedback_developer_made_by">تطوير</string>
     <string name="settings_feedback_github_desc">عرض الكود المصدري للمشروع على GitHub</string>
     <string name="settings_feedback_github_title">المساهمة والتطوير</string>
-    <string name="settings_feedback_rate_desc">شارك تجربتك مع Quick Search</string>
+    <string name="settings_feedback_rate_desc">هل يعجبك Quick Search؟ تقييمك على Google Play يساعدنا كثيرًا 🙏</string>
     <string name="settings_feedback_rate_title">تقييم تطبيق Quick Search</string>
     <string name="settings_feedback_send_desc">الإبلاغ عن الأخطاء أو طلب ميزات جديدة</string>
     <string name="settings_feedback_send_title">إرسال الملاحظات</string>

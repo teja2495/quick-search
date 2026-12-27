@@ -398,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Tampilkan di Aplikasi Terbaru</string>
     <string name="show_in_recents_toggle_desc">Tampilkan Quick Search di aplikasi terbaru perangkat Anda</string>
     <string name="web_search_suggestions_title">Saran Web</string>
-    <string name="web_search_suggestions_desc">Kirim ketikan Anda ke Google untuk mendapatkan saran, termasuk saat mencari secara lokal.</string>
+    <string name="web_search_suggestions_desc">Kueri Anda dikirim ke Google untuk mengambil saran pelengkapan otomatis</string>
 
     <!-- ============================================================================
          Apps
@@ -1169,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">Dibuat oleh</string>
     <string name="settings_feedback_github_desc">Lihat kode sumber proyek ini di GitHub</string>
     <string name="settings_feedback_github_title">Pengembangan</string>
-    <string name="settings_feedback_rate_desc">Bagikan pengalaman Anda menggunakan Quick Search</string>
+    <string name="settings_feedback_rate_desc">Suka Quick Search? Rating di Google Play sangat membantu 🙏</string>
     <string name="settings_feedback_rate_title">Beri Nilai Quick Search</string>
     <string name="settings_feedback_send_desc">Laporkan bug atau minta fitur baru</string>
     <string name="settings_feedback_send_title">Kirim Masukan</string>

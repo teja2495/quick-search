@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">சமீபத்திய பயன்பாடுகளில் காட்டு</string>
     <string name="show_in_recents_toggle_desc">உங்கள் சாதனத்தின் சமீபத்திய பயன்பாடுகளில் Quick Search-ஐக் காட்டு</string>
     <string name="web_search_suggestions_title">இணைய பரிந்துரைகள்</string>
-    <string name="web_search_suggestions_desc">உள்ளூரில் தேடும்போதும் பரிந்துரைகளைப் பெற நீங்கள் தட்டச்சு செய்வதை Google க்கு அனுப்பவும்.</string>
+    <string name="web_search_suggestions_desc">தானாக நிறைவு செய்யும் பரிந்துரைகளைப் பெற உங்கள் தேடல்கள் Google க்கு அனுப்பப்படுகின்றன</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">உருவாக்கியது</string>
     <string name="settings_feedback_github_desc">GitHub இல் இந்தத் திட்டத்தின் மூலக் குறியீட்டைப் பார்க்கவும்</string>
     <string name="settings_feedback_github_title">மேம்பாடு</string>
-    <string name="settings_feedback_rate_desc">Quick Search பயன்படுத்திய அனுபவத்தைப் பகிரவும்</string>
+    <string name="settings_feedback_rate_desc">Quick Search பிடித்திருக்கிறதா? Google Play இல் நீங்கள் தரும் மதிப்பீடு மிகவும் உதவும் 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search-ஐ மதிப்பிடுங்கள்</string>
     <string name="settings_feedback_send_desc">பிழைகளைப் புகாரளிக்கவும் அல்லது புதிய அம்சங்களைக் கோரவும்</string>
     <string name="settings_feedback_send_title">கருத்தை அனுப்பவும்</string>

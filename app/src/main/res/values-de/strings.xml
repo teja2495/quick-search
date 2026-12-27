@@ -399,7 +399,7 @@
     <string name="show_in_recents_toggle_title">In \"Zuletzt verwendete Apps\" anzeigen</string>
     <string name="show_in_recents_toggle_desc">Quick Search in den zuletzt verwendeten Apps auf deinem Gerät anzeigen</string>
     <string name="web_search_suggestions_title">Web-Vorschläge</string>
-    <string name="web_search_suggestions_desc">Eingaben für Vorschläge an Google senden, auch bei lokaler Suche.</string>
+    <string name="web_search_suggestions_desc">Deine Suchanfragen werden an Google gesendet, um Vorschläge zur automatischen Vervollständigung abzurufen</string>
 
     <!-- ============================================================================
          Apps
@@ -1173,7 +1173,7 @@
     <string name="settings_feedback_developer_made_by">Entwickelt von</string>
     <string name="settings_feedback_github_desc">Quellcode dieses Projekts auf GitHub anzeigen</string>
     <string name="settings_feedback_github_title">Entwicklung</string>
-    <string name="settings_feedback_rate_desc">Teile deine Erfahrungen mit Quick Search</string>
+    <string name="settings_feedback_rate_desc">Gefällt dir Quick Search? Eine Bewertung bei Google Play hilft wirklich sehr 🙏</string>
     <string name="settings_feedback_rate_title">Quick Search bewerten</string>
     <string name="settings_feedback_send_desc">Fehler melden oder neue Funktionen vorschlagen</string>
     <string name="settings_feedback_send_title">Feedback senden</string>

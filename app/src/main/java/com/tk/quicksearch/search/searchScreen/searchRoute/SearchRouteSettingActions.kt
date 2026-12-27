@@ -1,6 +1,5 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
-import com.tk.quicksearch.app.navigation.openPrivacyPolicy
 import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -268,7 +267,6 @@ internal fun rememberRouteSettingActions(
                             activeDialog.value = AppSettingRouteDialog.PINNED_NOTIFICATION_ITEMS
                         AppSettingsRouteAction.AI_MODEL ->
                             activeDialog.value = AppSettingRouteDialog.AI_MODEL
-                        AppSettingsRouteAction.PRIVACY_POLICY -> openPrivacyPolicy(context)
                         AppSettingsRouteAction.EXPORT_SETTINGS ->
                             activeDialog.value = AppSettingRouteDialog.EXPORT_SETTINGS
                         AppSettingsRouteAction.IMPORT_SETTINGS ->
