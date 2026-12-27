@@ -37,7 +37,7 @@ private const val SOURCE_CODE_URL = "https://github.com/teja2495/quick-search"
 
 /**
  * Compact checklist of the three promises shown at the top of both permissions pages:
- * every permission is optional, local matching runs on the device, and the code is public. The last
+ * every permission is optional, your data stays on your device, and the code is public. The last
  * row carries a View code pill and opens the project's source code.
  */
 @Composable

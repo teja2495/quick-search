@@ -1476,7 +1476,7 @@
     <string name="permissions_reminder_dialog_message">If you later change your mind about %1$s permission, you can grant the permission from app settings.</string>
     <string name="permissions_reminder_dialog_title">Permissions Not Granted</string>
     <string name="permissions_trust_optional">Every permission is optional</string>
-    <string name="permissions_trust_on_device">Local results are matched on your device</string>
+    <string name="permissions_trust_on_device">Your data stays on your device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
     <string name="permissions_trust_view_code">View Code</string>
     <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today.</string>

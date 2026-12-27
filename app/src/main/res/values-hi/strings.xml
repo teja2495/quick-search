@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">यदि बाद में आप %1$s अनुमति के बारे में अपना निर्णय बदलते हैं, तो आप ऐप सेटिंग्स से अनुमति दे सकते हैं।</string>
     <string name="permissions_reminder_dialog_title">अनुमतियां प्रदान नहीं की गईं</string>
     <string name="permissions_trust_optional">हर अनुमति वैकल्पिक है</string>
-    <string name="permissions_trust_on_device">स्थानीय नतीजे आपके डिवाइस पर ही खोजे जाते हैं</string>
+    <string name="permissions_trust_on_device">आपका डेटा डिवाइस पर ही रहता है</string>
     <string name="permissions_trust_open_source">पूरी तरह ओपन सोर्स</string>
     <string name="permissions_trust_view_code">कोड देखें</string>
     <string name="permissions_usage_desc">आज आपने अपने ऐप्स कितनी देर इस्तेमाल किए, यह दिखाने के लिए आवश्यक।</string>

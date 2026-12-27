@@ -1430,7 +1430,7 @@
     <string name="permissions_reminder_dialog_message">若您后续改变了关于 %1$s 权限的想法，可以随时前往应用系统设置页面内重新授予该项权限。</string>
     <string name="permissions_reminder_dialog_title">权限未授予</string>
     <string name="permissions_trust_optional">所有权限均为可选</string>
-    <string name="permissions_trust_on_device">本地结果在设备上匹配</string>
+    <string name="permissions_trust_on_device">您的数据只保留在设备上</string>
     <string name="permissions_trust_open_source">完全开源</string>
     <string name="permissions_trust_view_code">查看代码</string>
     <string name="permissions_usage_desc">用于显示您今天使用各个应用的时长。</string>

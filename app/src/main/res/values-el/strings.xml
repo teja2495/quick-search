@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">Εάν αλλάξετε γνώμη αργότερα σχετικά με την άδεια %1$s, μπορείτε να τη χορηγήσετε μέσα από τις ρυθμίσεις της εφαρμογής.</string>
     <string name="permissions_reminder_dialog_title">Οι άδειες δεν χορηγήθηκαν</string>
     <string name="permissions_trust_optional">Κάθε άδεια είναι προαιρετική</string>
-    <string name="permissions_trust_on_device">Η αντιστοίχιση τοπικών αποτελεσμάτων γίνεται στη συσκευή σας</string>
+    <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
     <string name="permissions_trust_view_code">Προβολή κώδικα</string>
     <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα.</string>

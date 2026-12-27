@@ -42,7 +42,7 @@ internal fun handleAppSettingsDestination(
 /** Opens the Play listing. The user has now been to rate the app, so it stops asking them to. */
 internal fun launchRateQuickSearch(context: Context) {
     UiPreferences(context).recordNudgeCompleted(Nudge.RATE_APP)
-    val packageName = context.packageName
+    val packageName = context.packageName.removeSuffix(".debug")
     try {
         context.startActivity(
             Intent(Intent.ACTION_VIEW).apply {

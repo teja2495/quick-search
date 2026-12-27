@@ -4,7 +4,7 @@ import android.app.Activity
 import com.google.android.play.core.review.ReviewManagerFactory
 
 object ReviewHelper {
-    /** Whether this build asks users to rate it on Google Play. */
+    /** Whether this build supports the native Play review sheet. */
     const val OFFERS_REVIEW = true
 
     fun launchInAppReview(activity: Activity) {

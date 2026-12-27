@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">আপনি যদি পরে %1$s অনুমতির বিষয়ে আপনার মন পরিবর্তন করেন, আপনি অ্যাপ সেটিংস থেকে অনুমতি দিতে পারেন।</string>
     <string name="permissions_reminder_dialog_title">অনুমতি দেওয়া হয়নি</string>
     <string name="permissions_trust_optional">প্রতিটি অনুমতি ঐচ্ছিক</string>
-    <string name="permissions_trust_on_device">স্থানীয় ফলাফল আপনার ডিভাইসেই খোঁজা হয়</string>
+    <string name="permissions_trust_on_device">আপনার ডেটা ডিভাইসে থাকে</string>
     <string name="permissions_trust_open_source">সম্পূর্ণ ওপেন সোর্স</string>
     <string name="permissions_trust_view_code">কোড দেখুন</string>
     <string name="permissions_usage_desc">আজ আপনি অ্যাপগুলো কতক্ষণ ব্যবহার করেছেন তা দেখাতে এই অনুমতি দরকার।</string>

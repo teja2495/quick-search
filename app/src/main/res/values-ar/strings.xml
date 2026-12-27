@@ -1510,7 +1510,7 @@
     <string name="permissions_reminder_dialog_message">إذا غيرت رأيك لاحقاً بشأن إذن %1$s، يمكنك منحه في أي وقت من إعدادات التطبيق.</string>
     <string name="permissions_reminder_dialog_title">الأذونات غير ممنوحة</string>
     <string name="permissions_trust_optional">كل الأذونات اختيارية</string>
-    <string name="permissions_trust_on_device">تُطابق النتائج المحلية على جهازك</string>
+    <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
     <string name="permissions_trust_view_code">عرض الكود</string>
     <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم.</string>

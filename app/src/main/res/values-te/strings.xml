@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">ఒకవేళ మీరు తర్వాత %1$s అనుమతి గురించి మీ నిర్ణయాన్ని మార్చుకుంటే, మీరు యాప్ సెట్టింగ్‌ల నుండి అనుమతిని మంజూరు చేయవచ్చు.</string>
     <string name="permissions_reminder_dialog_title">అనుమతులు మంజూరు చేయబడలేదు</string>
     <string name="permissions_trust_optional">ప్రతి అనుమతి ఐచ్ఛికం</string>
-    <string name="permissions_trust_on_device">స్థానిక ఫలితాలను మీ పరికరంలోనే వెతుకుతాం</string>
+    <string name="permissions_trust_on_device">మీ డేటా పరికరంలోనే ఉంటుంది</string>
     <string name="permissions_trust_open_source">పూర్తిగా ఓపెన్ సోర్స్</string>
     <string name="permissions_trust_view_code">కోడ్ చూడండి</string>
     <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి అవసరం.</string>

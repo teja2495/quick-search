@@ -1429,7 +1429,7 @@
     <string name="permissions_reminder_dialog_message">나중에 %1$s 권한이 필요해지면 앱 설정에서 허용할 수 있습니다.</string>
     <string name="permissions_reminder_dialog_title">권한이 허용되지 않음</string>
     <string name="permissions_trust_optional">모든 권한은 선택 사항</string>
-    <string name="permissions_trust_on_device">로컬 검색 결과는 기기에서 찾습니다</string>
+    <string name="permissions_trust_on_device">데이터는 기기에 보관</string>
     <string name="permissions_trust_open_source">전체 소스 코드 공개</string>
     <string name="permissions_trust_view_code">코드 보기</string>
     <string name="permissions_usage_desc">오늘 앱을 사용한 시간을 표시하는 데 필요합니다.</string>

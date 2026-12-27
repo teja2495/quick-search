@@ -1461,7 +1461,7 @@
     <string name="permissions_reminder_dialog_message">Дозвіл «%1$s» можна надати пізніше в налаштуваннях застосунку.</string>
     <string name="permissions_reminder_dialog_title">Дозволи не надано</string>
     <string name="permissions_trust_optional">Кожен дозвіл необовʼязковий</string>
-    <string name="permissions_trust_on_device">Локальні результати підбираються на пристрої</string>
+    <string name="permissions_trust_on_device">Ваші дані залишаються на пристрої</string>
     <string name="permissions_trust_open_source">Повністю відкритий код</string>
     <string name="permissions_trust_view_code">Переглянути код</string>
     <string name="permissions_usage_desc">Потрібен, щоб показувати, скільки часу ви сьогодні користувалися застосунками.</string>

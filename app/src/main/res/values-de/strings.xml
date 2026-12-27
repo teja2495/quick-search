@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">Wenn du es dir bezüglich der Berechtigung für %1$s später anders überlegst, kannst du sie in den App-Einstellungen erteilen.</string>
     <string name="permissions_reminder_dialog_title">Berechtigungen nicht erteilt</string>
     <string name="permissions_trust_optional">Jede Berechtigung ist optional</string>
-    <string name="permissions_trust_on_device">Lokale Treffer werden auf dem Gerät ermittelt</string>
+    <string name="permissions_trust_on_device">Deine Daten bleiben auf dem Gerät</string>
     <string name="permissions_trust_open_source">Vollständig Open Source</string>
     <string name="permissions_trust_view_code">Code ansehen</string>
     <string name="permissions_usage_desc">Erforderlich, um anzuzeigen, wie lange du deine Apps heute genutzt hast.</string>

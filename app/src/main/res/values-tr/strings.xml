@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">Daha sonra %1$s izni hakkında fikrini değiştirirsen, uygulama ayarlarından bu izni verebilirsin.</string>
     <string name="permissions_reminder_dialog_title">İzinler verilmedi</string>
     <string name="permissions_trust_optional">Her izin isteğe bağlıdır</string>
-    <string name="permissions_trust_on_device">Yerel sonuçlar cihazınızda eşleştirilir</string>
+    <string name="permissions_trust_on_device">Verilerin cihazda kalır</string>
     <string name="permissions_trust_open_source">Tamamen açık kaynak</string>
     <string name="permissions_trust_view_code">Kodu Gör</string>
     <string name="permissions_usage_desc">Bugün uygulamalarını ne kadar süre kullandığını göstermek için gereklidir.</string>

@@ -1430,7 +1430,7 @@
     <string name="permissions_reminder_dialog_message">Nếu sau này bạn thay đổi ý định về quyền %1$s, bạn có thể cấp quyền từ cài đặt ứng dụng.</string>
     <string name="permissions_reminder_dialog_title">Quyền không được cấp</string>
     <string name="permissions_trust_optional">Mọi quyền đều là tùy chọn</string>
-    <string name="permissions_trust_on_device">Kết quả cục bộ được tìm trên thiết bị của bạn</string>
+    <string name="permissions_trust_on_device">Dữ liệu của bạn được lưu trên thiết bị</string>
     <string name="permissions_trust_open_source">Nguồn mở hoàn toàn</string>
     <string name="permissions_trust_view_code">Xem mã nguồn</string>
     <string name="permissions_usage_desc">Cần thiết để hiển thị thời gian bạn đã dùng ứng dụng hôm nay.</string>

@@ -1478,7 +1478,7 @@
     <string name="permissions_reminder_dialog_message">Если вы позже передумаете насчет разрешения «%1$s», вы сможете предоставить его в настройках приложения.</string>
     <string name="permissions_reminder_dialog_title">Разрешения не предоставлены</string>
     <string name="permissions_trust_optional">Все разрешения необязательны</string>
-    <string name="permissions_trust_on_device">Локальные результаты подбираются на устройстве</string>
+    <string name="permissions_trust_on_device">Ваши данные остаются на устройстве</string>
     <string name="permissions_trust_open_source">Полностью открытый исходный код</string>
     <string name="permissions_trust_view_code">Смотреть код</string>
     <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями.</string>

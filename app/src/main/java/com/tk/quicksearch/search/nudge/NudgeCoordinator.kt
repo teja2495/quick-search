@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.nudge
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.app.AppUpdateState
 import com.tk.quicksearch.app.ReviewHelper
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -84,7 +85,9 @@ internal class NudgeCoordinator(
         when (nudge) {
             Nudge.UPDATE_READY -> updateState == AppUpdateState.READY_TO_INSTALL
             Nudge.UPDATE_AVAILABLE -> updateState == AppUpdateState.AVAILABLE
-            Nudge.RATE_APP -> ReviewHelper.OFFERS_REVIEW && userPreferences.isRateNudgeDue()
+            // GitHub skips the native Play review requests and uses the card directly.
+            Nudge.RATE_APP ->
+                BuildConfig.FLAVOR == "github" || (ReviewHelper.OFFERS_REVIEW && userPreferences.isRateNudgeDue())
             Nudge.DISCOVER_FEATURES, Nudge.FOLLOW_ON_REDDIT -> true
         }
 

@@ -1447,7 +1447,7 @@
     <string name="permissions_reminder_dialog_message">Se in seguito dovessi cambiare idea sull\u2019autorizzazione %1$s, potrai concederla dalle impostazioni dell\u2019app.</string>
     <string name="permissions_reminder_dialog_title">Autorizzazioni non concesse</string>
     <string name="permissions_trust_optional">Ogni autorizzazione è facoltativa</string>
-    <string name="permissions_trust_on_device">I risultati locali vengono cercati sul dispositivo</string>
+    <string name="permissions_trust_on_device">I tuoi dati restano sul dispositivo</string>
     <string name="permissions_trust_open_source">Completamente open source</string>
     <string name="permissions_trust_view_code">Vedi codice</string>
     <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi.</string>

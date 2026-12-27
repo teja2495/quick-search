@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">%1$s அனுமதியைப் பற்றி நீங்கள் பின்னர் உங்கள் எண்ணத்தை மாற்றினால், பயன்பாட்டு அமைப்புகளிலிருந்து அனுமதியை வழங்கலாம்.</string>
     <string name="permissions_reminder_dialog_title">அனுமதிகள் வழங்கப்படவில்லை</string>
     <string name="permissions_trust_optional">ஒவ்வொரு அனுமதியும் விருப்பமானது</string>
-    <string name="permissions_trust_on_device">உள்ளூர் முடிவுகள் உங்கள் சாதனத்திலேயே தேடப்படும்</string>
+    <string name="permissions_trust_on_device">உங்கள் தரவு சாதனத்தில் இருக்கும்</string>
     <string name="permissions_trust_open_source">முழுமையாக திறந்த மூலமாகும்</string>
     <string name="permissions_trust_view_code">குறியீட்டைப் பார்க்கவும்</string>
     <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்ட இது தேவை.</string>

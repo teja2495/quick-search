@@ -1359,7 +1359,7 @@
     <string name="permissions_reminder_dialog_message">หากภายหลังคุณเปลี่ยนใจเกี่ยวกับสิทธิ์%1$s คุณสามารถให้สิทธิ์ได้จากการตั้งค่าแอป</string>
     <string name="permissions_reminder_dialog_title">ไม่ได้ให้สิทธิ์</string>
     <string name="permissions_trust_optional">สิทธิ์ทุกรายการเป็นตัวเลือก</string>
-    <string name="permissions_trust_on_device">ค้นหาผลลัพธ์ในเครื่องบนอุปกรณ์ของคุณ</string>
+    <string name="permissions_trust_on_device">ข้อมูลของคุณอยู่บนอุปกรณ์เท่านั้น</string>
     <string name="permissions_trust_open_source">โอเพนซอร์สทั้งหมด</string>
     <string name="permissions_trust_view_code">ดูโค้ด</string>
     <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้</string>

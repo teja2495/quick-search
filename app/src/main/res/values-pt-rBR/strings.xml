@@ -1447,7 +1447,7 @@
     <string name="permissions_reminder_dialog_message">Se você mudar de ideia mais tarde sobre a permissão de %1$s, poderá concedê-la nas configurações do app.</string>
     <string name="permissions_reminder_dialog_title">Permissões não concedidas</string>
     <string name="permissions_trust_optional">Todas as permissões são opcionais</string>
-    <string name="permissions_trust_on_device">Os resultados locais são encontrados no seu dispositivo</string>
+    <string name="permissions_trust_on_device">Seus dados ficam no dispositivo</string>
     <string name="permissions_trust_open_source">Totalmente de código aberto</string>
     <string name="permissions_trust_view_code">Ver código</string>
     <string name="permissions_usage_desc">Necessário para mostrar por quanto tempo você usou seus aplicativos hoje.</string>

@@ -1446,7 +1446,7 @@
     <string name="permissions_reminder_dialog_message">اگر آپ بعد میں %1$s کی اجازت دینا چاہیں تو ایپ کی ترتیبات سے دے سکتے ہیں۔</string>
     <string name="permissions_reminder_dialog_title">اجازتیں نہیں دی گئیں</string>
     <string name="permissions_trust_optional">ہر اجازت اختیاری ہے</string>
-    <string name="permissions_trust_on_device">مقامی نتائج آپ کے آلے پر ہی تلاش کیے جاتے ہیں</string>
+    <string name="permissions_trust_on_device">آپ کا ڈیٹا ڈیوائس پر رہتا ہے</string>
     <string name="permissions_trust_open_source">مکمل طور پر اوپن سورس</string>
     <string name="permissions_trust_view_code">کوڈ دیکھیں</string>
     <string name="permissions_usage_desc">یہ دکھانے کے لیے درکار ہے کہ آج آپ نے اپنی ایپس کتنی دیر استعمال کیں۔</string>

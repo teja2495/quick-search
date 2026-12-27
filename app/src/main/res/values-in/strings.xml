@@ -1441,7 +1441,7 @@
     <string name="permissions_reminder_dialog_message">Jika nanti Anda berubah pikiran mengenai izin %1$s, Anda dapat memberikannya di pengaturan aplikasi.</string>
     <string name="permissions_reminder_dialog_title">Izin Tidak Diberikan</string>
     <string name="permissions_trust_optional">Setiap izin bersifat opsional</string>
-    <string name="permissions_trust_on_device">Hasil lokal dicocokkan di perangkat Anda</string>
+    <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
     <string name="permissions_trust_view_code">Lihat Kode</string>
     <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini.</string>
