@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">فراہم کنندگان کی API کلیدیں شامل کریں یا ہٹائیں</string>
     <string name="settings_configure_api_key_title">API کلید کو ترتیب دیں</string>
     <string name="settings_custom_provider_base_url_hint">HTTPS پتہ درج کریں (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">بنیادی URL</string>
     <string name="custom_provider_models_load_failed">اس فراہم کنندہ سے ماڈلز لوڈ نہیں کیے جا سکے: %1$s</string>
     <string name="error_local_network_permission">اس مقامی سرور تک پہنچنے کے لیے Android کی ترتیبات میں Quick Search کو قریبی آلات کی اجازت دیں۔</string>

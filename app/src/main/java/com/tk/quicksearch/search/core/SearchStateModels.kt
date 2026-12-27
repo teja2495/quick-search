@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
@@ -205,7 +206,7 @@ data class SearchFeatureState(
         val activeLlmAvailableModels: List<LlmTextModel> = emptyList(),
         val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
         // Web suggestions
-        val webSuggestionsEnabled: Boolean = false,
+        val webSuggestionsEnabled: Boolean = BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT,
         val webSuggestionsCount: Int = 3,
         // Calculator
         val currencyConverterEnabled: Boolean = true,

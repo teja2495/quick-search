@@ -568,6 +568,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
         // Usage permission banner preferences keys
 
         // Web search suggestions preferences keys
+        const val KEY_WEB_SUGGESTIONS_ENABLED = "web_suggestions_enabled"
         const val KEY_WEB_SUGGESTIONS_OPT_IN = "web_suggestions_google_opt_in"
         const val KEY_WEB_SUGGESTIONS_COUNT = "web_suggestions_count"
         const val KEY_RECENT_QUERIES_DISPLAY_COUNT = "recent_queries_display_count"

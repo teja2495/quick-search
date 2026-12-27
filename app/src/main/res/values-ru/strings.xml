@@ -1073,6 +1073,7 @@
     <string name="settings_api_key_setup_nav_desc">Добавление или удаление API-ключей провайдеров</string>
     <string name="settings_configure_api_key_title">Настроить API-ключ</string>
     <string name="settings_custom_provider_base_url_hint">Введите HTTPS-адрес (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Пример: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовый URL</string>
     <string name="custom_provider_models_load_failed">Не удалось загрузить модели этого провайдера: %1$s</string>
     <string name="error_local_network_permission">Чтобы подключиться к этому локальному серверу, разрешите Quick Search доступ «Устройства поблизости» в настройках Android.</string>

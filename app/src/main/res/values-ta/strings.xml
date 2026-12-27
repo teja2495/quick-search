@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">வழங்குநர் API விசைகளைச் சேர்க்கவும் அல்லது அகற்றவும்</string>
     <string name="settings_configure_api_key_title">API விசையை உள்ளமைக்கவும்</string>
     <string name="settings_custom_provider_base_url_hint">HTTPS முகவரியை உள்ளிடவும் (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">எடுத்துக்காட்டு: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">அடிப்படை URL</string>
     <string name="custom_provider_models_load_failed">இந்த வழங்குநரிடமிருந்து மாதிரிகளை ஏற்ற முடியவில்லை: %1$s</string>
     <string name="error_local_network_permission">இந்த உள்ளூர் சேவையகத்தை அணுக, Android அமைப்புகளில் Quick Search-க்கு அருகிலுள்ள சாதனங்களை அனுமதிக்கவும்.</string>

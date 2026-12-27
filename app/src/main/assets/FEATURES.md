@@ -257,6 +257,9 @@ Long-press most results for quick actions.
 - **APK files** - Tapping an APK in file results opens the install prompt in non-Google Play builds. In the Google Play build, it opens the folder the APK is in.
 - **Ringing reminders** - In non-Google Play builds, a reminder with **Play Ringtone** on can show a full-screen alert. In the Google Play build, it rings with a notification only.
 - **Location** - In non-Google Play builds, weather can follow your **Current Location**, AI questions can include your location, and websites in the In-App Browser can ask for it. The Google Play build doesn't use your location, so you set a place for weather yourself.
+- **Internet Speed Test** - Only available in non-Google Play builds.
+- **Reducing video size** - Non-Google Play builds can reduce the size of videos. The Google Play build can reduce images, PDFs, audio files, and Office documents, but not videos.
+- **Background file processing** - In non-Google Play builds, converting a file or reducing its size can continue in the background. In the Google Play build, keep Quick Search open until it finishes.
 - **Accessibility permission** - The Google Play build shows an extra explanation before you turn on the accessibility service.
 
 **Tip:** Each build is signed differently, so you can't update from one to another. To switch, export your settings, uninstall Quick Search, install the other build, and import your settings.

@@ -1051,6 +1051,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_nav_desc">Provider-API-sleutels toevoegen of verwijderen</string>
     <string name="settings_configure_api_key_title">API-sleutel configureren</string>
     <string name="settings_custom_provider_base_url_hint">Voer een HTTPS-adres in (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Voorbeeld: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Basis-URL</string>
     <string name="custom_provider_models_load_failed">Kan geen modellen laden van deze provider: %1$s</string>
     <string name="error_local_network_permission">Sta Apparaten in de buurt toe voor Quick Search in de Android-instellingen om deze lokale server te bereiken.</string>

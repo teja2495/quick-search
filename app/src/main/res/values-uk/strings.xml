@@ -1060,6 +1060,7 @@
     <string name="settings_api_key_setup_nav_desc">Додайте або видаліть ключі API постачальника</string>
     <string name="settings_configure_api_key_title">Налаштувати ключ API</string>
     <string name="settings_custom_provider_base_url_hint">Введіть HTTPS-адресу (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Приклад: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Базовий URL</string>
     <string name="custom_provider_models_load_failed">Не вдалося завантажити моделі від цього постачальника: %1$s</string>
     <string name="error_local_network_permission">Щоб підключитися до цього локального сервера, дозвольте Quick Search доступ «Пристрої поблизу» в налаштуваннях Android.</string>

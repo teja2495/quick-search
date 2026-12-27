@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">provider API keys जोड़ें या हटाएं</string>
     <string name="settings_configure_api_key_title">API key कॉन्फ़िगर करें</string>
     <string name="settings_custom_provider_base_url_hint">HTTPS पता डालें (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">उदाहरण: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">बेस URL</string>
     <string name="custom_provider_models_load_failed">इस प्रदाता से मॉडल लोड नहीं हो सके: %1$s</string>
     <string name="error_local_network_permission">इस लोकल सर्वर तक पहुंचने के लिए Android सेटिंग में Quick Search को आस-पास मौजूद डिवाइस की अनुमति दें।</string>

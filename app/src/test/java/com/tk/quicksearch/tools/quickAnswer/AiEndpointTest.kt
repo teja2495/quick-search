@@ -18,10 +18,21 @@ class AiEndpointTest {
             "https://example.org/#fragment",
             "file:///v1",
         ).forEach { base ->
-            assertFalse(base, isSecureAiEndpoint(base))
+            assertFalse(base, isAllowedAiEndpoint(base, allowHttp = false))
             for (path in listOf("models", "chat/completions")) {
-                assertTrue(base, runCatching { aiRequestUrl(base, path) }.exceptionOrNull() is IllegalArgumentException)
+                assertTrue(base, runCatching { aiRequestUrl(base, path, allowHttp = false) }.exceptionOrNull() is IllegalArgumentException)
             }
+        }
+    }
+
+    @Test
+    fun allowsHttpOnlyWhereTheBuildDoes() {
+        val base = "http://192.168.1.100:11434/v1"
+        assertFalse(isAllowedAiEndpoint(base, allowHttp = false))
+        assertTrue(isAllowedAiEndpoint(base, allowHttp = true))
+        assertEquals("$base/models", aiRequestUrl(base, "models", allowHttp = true).toString())
+        listOf("http:///v1", "http://user@example.org", "ftp://example.org", "example.org/v1").forEach {
+            assertFalse(it, isAllowedAiEndpoint(it, allowHttp = true))
         }
     }
 

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.app.LauncherAppIcon
@@ -429,12 +430,21 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
     // Web Search Suggestions Preferences
     // ============================================================================
 
-    // Consent belongs to this install. Ignore the old, default-on setting and restored backups.
+    // On Google Play, consent belongs to this install: ignore the old, default-on setting and restored backups.
+    // Other builds are on by default and keep the regular, backed-up setting.
     fun areWebSuggestionsEnabled(): Boolean =
-        firstLaunchPrefs.getBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, false)
+        if (BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT) {
+            getBooleanPref(UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED, true)
+        } else {
+            firstLaunchPrefs.getBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, false)
+        }
 
     fun setWebSuggestionsEnabled(enabled: Boolean) {
-        firstLaunchPrefs.edit().putBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, enabled).apply()
+        if (BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT) {
+            setBooleanPref(UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED, enabled)
+        } else {
+            firstLaunchPrefs.edit().putBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, enabled).apply()
+        }
     }
 
     /** Get the maximum number of web suggestions to show. Default is 3. */

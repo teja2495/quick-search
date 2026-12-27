@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.nudge.Nudge
 import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.app.LauncherAppIcon
@@ -344,7 +345,7 @@ data class SearchUiState(
         // Section visibility preferences
         val disabledSections: Set<SearchSection> = emptySet(),
         // Web suggestions
-        val webSuggestionsEnabled: Boolean = false,
+        val webSuggestionsEnabled: Boolean = BuildConfig.WEB_SUGGESTIONS_ON_BY_DEFAULT,
         val webSuggestionsCount: Int = 3,
         // Calculator / Quick Answer
         val currencyConverterEnabled: Boolean = true,

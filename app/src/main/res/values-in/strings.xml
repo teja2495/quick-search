@@ -1042,6 +1042,7 @@
     <string name="settings_api_key_setup_nav_desc">Tambah atau hapus kunci API penyedia</string>
     <string name="settings_configure_api_key_title">Konfigurasi Kunci API</string>
     <string name="settings_custom_provider_base_url_hint">Masukkan alamat HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Contoh: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL Dasar</string>
     <string name="custom_provider_models_load_failed">Tidak dapat memuat model dari penyedia ini: %1$s</string>
     <string name="error_local_network_permission">Izinkan Perangkat di sekitar untuk Quick Search di setelan Android untuk mengakses server lokal ini.</string>

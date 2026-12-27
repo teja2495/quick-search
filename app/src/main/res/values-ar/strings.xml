@@ -1101,6 +1101,7 @@
     <string name="settings_api_key_setup_nav_desc">إضافة أو إزالة مفاتيح API للمزودين</string>
     <string name="settings_configure_api_key_title">إعداد مفتاح API</string>
     <string name="settings_custom_provider_base_url_hint">أدخل عنوان HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">مثال: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">الرابط الأساسي (Base URL)</string>
     <string name="custom_provider_models_load_failed">تعذّر تحميل النماذج من هذا المزوّد: %1$s</string>
     <string name="error_local_network_permission">اسمح بإذن الأجهزة المجاورة لتطبيق Quick Search من إعدادات Android للوصول إلى هذا الخادم المحلي.</string>

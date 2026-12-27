@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">Aggiungi o rimuovi le chiavi API dei fornitori</string>
     <string name="settings_configure_api_key_title">Configura chiave API</string>
     <string name="settings_custom_provider_base_url_hint">Inserisci un indirizzo HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Esempio: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">URL di base</string>
     <string name="custom_provider_models_load_failed">Impossibile caricare i modelli da questo provider: %1$s</string>
     <string name="error_local_network_permission">Consenti Dispositivi nelle vicinanze per Quick Search nelle impostazioni Android per raggiungere questo server locale.</string>

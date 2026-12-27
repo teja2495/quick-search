@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">Sağlayıcı API anahtarlarını ekle veya kaldır</string>
     <string name="settings_configure_api_key_title">API anahtarını yapılandır</string>
     <string name="settings_custom_provider_base_url_hint">Bir HTTPS adresi girin (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Örnek: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Temel URL</string>
     <string name="custom_provider_models_load_failed">Bu sağlayıcıdan modeller yüklenemedi: %1$s</string>
     <string name="error_local_network_permission">Bu yerel sunucuya erişmek için Android ayarlarında Quick Search\'e Yakındaki cihazlar iznini verin.</string>

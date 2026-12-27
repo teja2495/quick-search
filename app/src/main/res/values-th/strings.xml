@@ -976,6 +976,7 @@
     <string name="settings_api_key_setup_nav_desc">เพิ่มหรือนำคีย์ API ของผู้ให้บริการออก</string>
     <string name="settings_configure_api_key_title">กำหนดค่าคีย์ API</string>
     <string name="settings_custom_provider_base_url_hint">ป้อนที่อยู่ HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">ตัวอย่าง: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">ไม่สามารถโหลดโมเดลจากผู้ให้บริการนี้ได้: %1$s</string>
     <string name="error_local_network_permission">อนุญาตอุปกรณ์ที่อยู่ใกล้เคียงให้ Quick Search ในการตั้งค่า Android เพื่อเข้าถึงเซิร์ฟเวอร์ภายในนี้</string>

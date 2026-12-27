@@ -1079,6 +1079,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_nav_desc">Dodaj lub usuń klucze API dostawców</string>
     <string name="settings_configure_api_key_title">Skonfiguruj klucz API</string>
     <string name="settings_custom_provider_base_url_hint">Wpisz adres HTTPS (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">Przykład: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">Podstawowy adres URL</string>
     <string name="custom_provider_models_load_failed">Nie udało się wczytać modeli od tego dostawcy: %1$s</string>
     <string name="error_local_network_permission">Zezwól aplikacji Quick Search na Urządzenia w pobliżu w ustawieniach Androida, aby połączyć się z tym serwerem lokalnym.</string>

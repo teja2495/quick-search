@@ -15,11 +15,17 @@ val pmProduct =
 require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
 val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
-// Keep Play's feature list, @help context and release notes in sync with the tools it ships.
+// Keep Play's feature list, @help context and release notes in sync with the tools it ships. Release-note points
+// ending in this label are left out of Play's current notes. PREVIOUS_RELEASE_NOTES.md ships unchanged, label included.
+val nonPlayReleaseNoteLabel = "(GitHub & F-Droid only)"
+
 abstract class PlayToolDocs : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val documents: ConfigurableFileCollection
+
+    @get:Input
+    abstract val nonPlayLabel: Property<String>
 
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
@@ -27,12 +33,15 @@ abstract class PlayToolDocs : DefaultTask() {
     @TaskAction
     fun generate() {
         val output = outputDirectory.get().asFile
+        output.deleteRecursively()
         output.mkdirs()
         for (document in documents) {
             val lines = document.readText().lineSequence()
             output.resolve(document.name).writeText(
-                lines.filterNot { it.contains("speed test", ignoreCase = true) }
-                    .joinToString("\n") { line ->
+                lines.filterNot {
+                    it.trimEnd().endsWith(nonPlayLabel.get()) ||
+                        (document.name == "FEATURES.md" && it.contains("speed test", ignoreCase = true))
+                }.joinToString("\n") { line ->
                         line.replace("; videos to MP4 or M4A", "")
                             .replace("PDF, video, audio file", "PDF, audio file")
                             .replace("document, video, or audio file", "document, or audio file")
@@ -47,7 +56,8 @@ abstract class PlayToolDocs : DefaultTask() {
 androidComponents {
     onVariants(selector().withFlavor("distribution" to "googlePlay")) { variant ->
         val docs = tasks.register<PlayToolDocs>("generate${variant.name.replaceFirstChar { it.uppercase() }}ToolDocs") {
-            documents.from(fileTree("src/main/assets") { include("FEATURES.md", "RELEASE_NOTES.md", "PREVIOUS_RELEASE_NOTES.md") })
+            documents.from(fileTree("src/main/assets") { include("FEATURES.md", "RELEASE_NOTES.md") })
+            nonPlayLabel.set(nonPlayReleaseNoteLabel)
         }
         variant.sources.assets?.addGeneratedSourceDirectory(docs, PlayToolDocs::outputDirectory)
     }
@@ -77,6 +87,10 @@ android {
         buildConfigField("boolean", "INTERNET_SPEED_TEST", "true")
         buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "true")
         buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "true")
+        // Sends typed text to Google, so the Play build waits for the user to turn it on.
+        buildConfigField("boolean", "WEB_SUGGESTIONS_ON_BY_DEFAULT", "true")
+        // Lets custom AI providers use http://, such as a server on the local network. Play requires encryption.
+        buildConfigField("boolean", "HTTP_AI_PROVIDERS", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -101,6 +115,8 @@ android {
             buildConfigField("boolean", "INTERNET_SPEED_TEST", "false")
             buildConfigField("boolean", "VIDEO_SIZE_REDUCTION", "false")
             buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "false")
+            buildConfigField("boolean", "WEB_SUGGESTIONS_ON_BY_DEFAULT", "false")
+            buildConfigField("boolean", "HTTP_AI_PROVIDERS", "false")
         }
         create("github") {
             dimension = "distribution"

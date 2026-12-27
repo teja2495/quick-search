@@ -1047,6 +1047,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_nav_desc">プロバイダーのAPIキーの追加または削除</string>
     <string name="settings_configure_api_key_title">APIキーを設定</string>
     <string name="settings_custom_provider_base_url_hint">HTTPS アドレスを入力してください (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">例: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">ベースURL</string>
     <string name="custom_provider_models_load_failed">このプロバイダーからモデルを読み込めませんでした: %1$s</string>
     <string name="error_local_network_permission">このローカルサーバーに接続するには、Androidの設定でQuick Searchに「付近のデバイス」を許可してください。</string>

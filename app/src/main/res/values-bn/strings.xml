@@ -1045,6 +1045,7 @@
     <string name="settings_api_key_setup_nav_desc">প্রদানকারী API কী যোগ করুন বা সরান</string>
     <string name="settings_configure_api_key_title">API কী কনফিগার করুন</string>
     <string name="settings_custom_provider_base_url_hint">একটি HTTPS ঠিকানা লিখুন (https://openrouter.ai/api/v1)</string>
+    <string name="settings_custom_provider_base_url_example">উদাহরণ: https://openrouter.ai/api/v1</string>
     <string name="settings_custom_provider_base_url_input_label">বেস URL</string>
     <string name="custom_provider_models_load_failed">এই প্রদানকারী থেকে মডেলগুলি লোড করা যায়নি: %1$s।</string>
     <string name="error_local_network_permission">এই স্থানীয় সার্ভারে পৌঁছাতে Android সেটিংসে Quick Search-কে কাছাকাছি ডিভাইসের অনুমতি দিন।</string>

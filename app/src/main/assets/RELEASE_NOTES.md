@@ -1,9 +1,9 @@
 - New AI provider: Perplexity
 - Options to Convert files or reduce their size when you long press on any image, PDF, document, video, or audio file in the results
-- You can now test your internet speed directly in Quick Search, just search for "Speed test".
+- You can now test your internet speed directly in Quick Search, just search for "Speed test" (GitHub & F-Droid only)
 - New tool: Place Finder. Get a place's address, rating, hours, and phone number with AI (needs an API key)
 - New Widget: Screen time widget
 - Option change in-app browser style - Drawer vs full screen (in more options)
-- Option to use your current location for weather, AI questions, and websites in the In-App Browser
+- Option to use your current location for weather, AI questions, and websites in the In-App Browser (GitHub & F-Droid only)
 - App folders now show up in search results
 - Support for MacroDroid
