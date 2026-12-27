@@ -35,6 +35,11 @@ enum class SettingsDetailType(
             descriptionRes = R.string.settings_excluded_items_desc,
         ),
     ),
+    ALL_APPS(
+        titleResId = R.string.settings_app_shortcuts_filter_all_apps,
+        level = 2,
+        fallbackBackDestination = { SettingsDetailType.SEARCH_RESULTS },
+    ),
     SEARCH_RESULTS(
         titleResId = R.string.settings_search_results_title,
         level = 1,

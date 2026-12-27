@@ -65,7 +65,6 @@ fun SettingsDetailRoute(
     LaunchedEffect(Unit) { viewModel.loadExcludedItemsForSettings(onlyIfNotLoaded = true) }
 
     val state = remember(uiState) { uiState.toSettingsScreenState() }
-    var showAllAppsDrawer by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -350,7 +349,14 @@ fun SettingsDetailRoute(
                 state
             }
 
-    if (detailType.isNestedDetail()) {
+    if (detailType == SettingsDetailType.ALL_APPS) {
+        SettingsAllAppsPage(
+                viewModel = viewModel,
+                uiState = uiState,
+                onBack = onBackAction,
+                modifier = modifier,
+        )
+    } else if (detailType.isNestedDetail()) {
         val shouldShowAppShortcutsContent =
                 detailType != SettingsDetailType.APP_SHORTCUTS ||
                         hasLoadedAppShortcutSources
@@ -397,16 +403,7 @@ fun SettingsDetailRoute(
                 disabledSearchEnginesExpanded = disabledSearchEnginesExpanded,
                 onToggleDisabledSearchEnginesExpanded = onToggleDisabledSearchEnginesExpanded,
                 onNavigateToDetail = onNavigateToDetail,
-                onOpenAllAppsDrawer = { showAllAppsDrawer = true },
                 scrollState = scrollState,
-        )
-    }
-
-    if (showAllAppsDrawer) {
-        SettingsAllAppsDrawer(
-                viewModel = viewModel,
-                uiState = uiState,
-                onDismiss = { showAllAppsDrawer = false },
         )
     }
 

@@ -193,7 +193,7 @@ fun SearchResultsSettingsSection(
     onNavigateToExcludedItems: () -> Unit,
     onNavigateToNicknames: () -> Unit,
     onNavigateToTriggers: () -> Unit,
-    onOpenAllAppsDrawer: () -> Unit,
+    onAppsClick: () -> Unit,
     onNavigateToAppShortcuts: () -> Unit,
     onNavigateToCallsTexts: () -> Unit,
     onNavigateToFiles: () -> Unit,
@@ -251,7 +251,7 @@ fun SearchResultsSettingsSection(
             sectionAliasCodes = state.shortcutCodes,
             onSetSectionAlias = callbacks.onSetSearchSectionAlias,
             appsSubtitle = stringResource(R.string.settings_manage_apps_desc),
-            onAppsClick = onOpenAllAppsDrawer,
+            onAppsClick = onAppsClick,
             appShortcutsSubtitle = stringResource(R.string.settings_manage_shortcuts_desc),
             onAppShortcutsClick = onNavigateToAppShortcuts,
             contactsSubtitle =

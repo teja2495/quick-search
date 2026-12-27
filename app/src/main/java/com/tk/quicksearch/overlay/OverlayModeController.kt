@@ -3,6 +3,7 @@ package com.tk.quicksearch.overlay
 import android.content.Context
 import android.content.Intent
 import com.tk.quicksearch.app.MainActivity
+import com.tk.quicksearch.app.navigation.RootDestination
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.widgets.searchWidget.MicAction
 import java.lang.ref.WeakReference
@@ -12,7 +13,7 @@ object OverlayModeController {
     const val EXTRA_OPEN_SETTINGS = "overlay_open_settings"
     const val EXTRA_OPEN_SETTINGS_DETAIL = "overlay_open_settings_detail"
     const val EXTRA_OPEN_NOTE_ID = "overlay_open_note_id"
-    const val EXTRA_OPEN_WIDGETS_PANEL = "overlay_open_widgets_panel"
+    const val EXTRA_OPEN_PAGE = "overlay_open_page"
     const val EXTRA_START_VOICE_SEARCH = "overlay_start_voice_search"
     const val EXTRA_MIC_ACTION = "overlay_mic_action"
     const val EXTRA_ANIMATION_TOKEN = "overlay_animation_token"
@@ -67,8 +68,8 @@ object OverlayModeController {
         settingsDetailType: SettingsDetailType? = null,
         noteId: Long? = null,
         initialQuery: String? = null,
-        openWidgetsPanel: Boolean = false,
-        // Leaving Settings or the Widgets panel goes back to the overlay the user came from.
+        openPage: RootDestination? = null,
+        // Leaving Settings, All Apps or the Widgets panel goes back to the overlay the user came from.
         returnToOverlay: Boolean = true,
         // Query the overlay had when it was left, typed back in when the user returns to it.
         overlayReturnQuery: String? = null,
@@ -80,7 +81,7 @@ object OverlayModeController {
                 settingsDetailType = settingsDetailType,
                 noteId = noteId,
                 initialQuery = initialQuery,
-                openWidgetsPanel = openWidgetsPanel,
+                openPage = openPage,
                 returnToOverlay = returnToOverlay,
                 overlayReturnQuery = overlayReturnQuery,
             ),
@@ -94,20 +95,20 @@ object OverlayModeController {
         settingsDetailType: SettingsDetailType? = null,
         noteId: Long? = null,
         initialQuery: String? = null,
-        openWidgetsPanel: Boolean = false,
+        openPage: RootDestination? = null,
         returnToOverlay: Boolean = true,
         overlayReturnQuery: String? = null,
     ): Intent =
         Intent(context, MainActivity::class.java).apply {
             action =
-                if (openSettings || openWidgetsPanel) {
+                if (openSettings || openPage != null) {
                     Intent.ACTION_MAIN
                 } else {
                     MainActivity.ACTION_OPEN_FULL_SCREEN
                 }
             putExtra(EXTRA_FORCE_NORMAL_LAUNCH, true)
             putExtra(EXTRA_OPEN_SETTINGS, openSettings)
-            putExtra(EXTRA_OPEN_WIDGETS_PANEL, openWidgetsPanel)
+            openPage?.let { putExtra(EXTRA_OPEN_PAGE, it.name) }
             putExtra(EXTRA_RETURN_TO_OVERLAY, returnToOverlay)
             overlayReturnQuery?.takeIf { it.isNotBlank() }?.let { putExtra(EXTRA_OVERLAY_RETURN_QUERY, it) }
             settingsDetailType?.let { putExtra(EXTRA_OPEN_SETTINGS_DETAIL, it.name) }

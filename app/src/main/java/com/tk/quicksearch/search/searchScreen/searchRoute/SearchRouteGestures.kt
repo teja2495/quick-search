@@ -85,7 +85,7 @@ internal fun rememberRouteGestures(
     uiState: SearchUiState,
     isOverlayPresentation: Boolean,
     onSettingsClick: () -> Unit,
-    onOpenWidgetsPanelFromSwipe: (() -> Unit)?,
+    onOpenPageFromSwipe: ((RootDestination) -> Unit)?,
     onOverlayDismissRequest: (() -> Unit)?,
     onCloseAppRequest: (() -> Unit)?,
     allAppsDrawer: AllAppsDrawerController,
@@ -279,14 +279,14 @@ internal fun rememberRouteGestures(
         when (swipe) {
             HomeHorizontalSwipe.RIGHT -> {
                 val action = rightSwipeAction()
-                // Widgets panel and Settings slide in under the finger and already tick at the threshold.
+                // Widgets panel, All Apps and Settings slide in under the finger and already tick at the threshold.
                 if (action.triggersHapticOnHorizontalSwipe(swipeAliasTargets[0], customSwipeActions[0])) {
                     hapticGestureTriggered(view)
                 }
                 when (action) {
                     SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
-                    SwipeGestureAction.WIDGETS_PANEL -> onOpenWidgetsPanelFromSwipe?.invoke()
-                    SwipeGestureAction.ALL_APPS -> allAppsDrawer.open()
+                    SwipeGestureAction.WIDGETS_PANEL -> onOpenPageFromSwipe?.invoke(RootDestination.WidgetsPanel)
+                    SwipeGestureAction.ALL_APPS -> onOpenPageFromSwipe?.invoke(RootDestination.AllAppsLeft)
                     SwipeGestureAction.CUSTOM -> {
                         com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
                             .fromJson(customSwipeActions[0])
@@ -298,14 +298,14 @@ internal fun rememberRouteGestures(
                 }
             }
             HomeHorizontalSwipe.LEFT -> {
-                // Widgets panel and Settings slide in under the finger and already tick at the threshold.
+                // Widgets panel, All Apps and Settings slide in under the finger and already tick at the threshold.
                 if (swipeActions[1].triggersHapticOnHorizontalSwipe(swipeAliasTargets[1], customSwipeActions[1])) {
                     hapticGestureTriggered(view)
                 }
                 when (swipeActions[1]) {
                     SwipeGestureAction.CLOSE_QUICK_SEARCH -> closeQuickSearch()
                     SwipeGestureAction.SETTINGS -> onSettingsClick()
-                    SwipeGestureAction.ALL_APPS -> allAppsDrawer.open()
+                    SwipeGestureAction.ALL_APPS -> onOpenPageFromSwipe?.invoke(RootDestination.AllAppsRight)
                     SwipeGestureAction.CUSTOM -> {
                         com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
                             .fromJson(customSwipeActions[1])
@@ -359,8 +359,17 @@ internal fun rememberRouteGestures(
                     when {
                         homeWidgetEditGuard.blocksHomeGestures -> null
                         direction > 0 ->
-                            RootDestination.WidgetsPanel.takeIf { rightSwipeAction() == SwipeGestureAction.WIDGETS_PANEL }
-                        else -> RootDestination.Settings.takeIf { swipeActions[1] == SwipeGestureAction.SETTINGS }
+                            when (rightSwipeAction()) {
+                                SwipeGestureAction.WIDGETS_PANEL -> RootDestination.WidgetsPanel
+                                SwipeGestureAction.ALL_APPS -> RootDestination.AllAppsLeft
+                                else -> null
+                            }
+                        else ->
+                            when (swipeActions[1]) {
+                                SwipeGestureAction.SETTINGS -> RootDestination.Settings
+                                SwipeGestureAction.ALL_APPS -> RootDestination.AllAppsRight
+                                else -> null
+                            }
                     }
                 },
                 onSwipe = { direction ->
@@ -460,9 +469,7 @@ private fun SwipeGestureAction.triggersHapticOnHorizontalSwipe(
     customActionJson: String?,
 ): Boolean =
     when (this) {
-        SwipeGestureAction.CLOSE_QUICK_SEARCH,
-        SwipeGestureAction.ALL_APPS,
-        -> true
+        SwipeGestureAction.CLOSE_QUICK_SEARCH -> true
         SwipeGestureAction.CUSTOM -> customActionJson != null
         SwipeGestureAction.SEARCH_ENGINE,
         SwipeGestureAction.TOOL,

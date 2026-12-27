@@ -471,7 +471,7 @@ private fun NavigationContent(
         )
         rootAnimationDirectionOverride = null
     }
-    // Outlives the Search page, which is disposed while Widgets or Settings is shown.
+    // Outlives the Search page, which is disposed while Widgets, All Apps or Settings is shown.
     val homeAppearedContentKeys = remember { mutableSetOf<String>() }
     val openKeyboardPillMemory = remember { OpenKeyboardPillMemory() }
     val settingsPageData = remember { SettingsPageData() }
@@ -479,7 +479,7 @@ private fun NavigationContent(
     val homeWidgetHost = com.tk.quicksearch.widgetsPanel.rememberHomeWidgetHost()
     Box(modifier = Modifier.fillMaxSize()) {
         val coveredBySettings =
-            pageSwipeController.settled == RootDestination.Settings && pageSwipeController.target == null
+            pageSwipeController.settled.coversWallpaper && pageSwipeController.target == null
         SideEffect { onSettingsCoversWallpaperChange(coveredBySettings) }
         // Keep the backdrop warm across Settings unless the system requests memory.
         val wallpaper = rememberSharedPageWallpaper(
@@ -493,7 +493,7 @@ private fun NavigationContent(
             modifier =
                 Modifier
                     .graphicsLayer {
-                        alpha = if (pageSwipeController.visibilityOf(RootDestination.Settings) >= 1f) 0f else 1f
+                        alpha = if (pageSwipeController.isWallpaperHidden()) 0f else 1f
                     }.welcomeBackdropZoom(),
         )
         CompositionLocalProvider(
@@ -504,12 +504,14 @@ private fun NavigationContent(
             LocalPageSwipeController provides if (returnToOverlay) null else pageSwipeController,
         ) {
             PageSwipeHost(controller = pageSwipeController, destination = destination) { targetDestination ->
+                val navigateToSearch: () -> Unit = {
+                    if (returnToOverlay) onFinishActivity() else onDestinationChange(RootDestination.Search)
+                }
                 when (targetDestination) {
+                    RootDestination.AllAppsLeft, RootDestination.AllAppsRight ->
+                        AllAppsRootPage(targetDestination, viewModel, uiState, returnToOverlay, navigateToSearch)
+
                     RootDestination.WidgetsPanel -> {
-                        val navigateToSearch: () -> Unit = {
-                            rootAnimationDirectionOverride = SwipeAnimationDirection.LEFT
-                            if (returnToOverlay) onFinishActivity() else onDestinationChange(RootDestination.Search)
-                        }
                         WidgetsPanelScreen(
                             onNavigateToSearch = navigateToSearch,
                             uiState = rememberLatestWhileActive(uiState),
@@ -563,9 +565,8 @@ private fun NavigationContent(
                             onSettingsDetailTypeChange(detailType)
                             leaveSearchSurface()
                         }
-                        val navigateToWidgetsPanelFromSwipeRight: () -> Unit = {
-                            rootAnimationDirectionOverride = SwipeAnimationDirection.RIGHT
-                            onDestinationChange(RootDestination.WidgetsPanel)
+                        val navigateToPageFromSwipe: (RootDestination) -> Unit = { page ->
+                            onDestinationChange(page)
                             leaveSearchSurface()
                         }
                         // Read once on entry: returning from Settings/Widgets skips launch auto-focus, so
@@ -635,7 +636,7 @@ private fun NavigationContent(
                                 onOpenNotificationHistory = {
                                     navigateToSettings(SettingsDetailType.NOTIFICATION_HISTORY)
                                 },
-                                onOpenWidgetsPanelFromSwipe = navigateToWidgetsPanelFromSwipeRight,
+                                onOpenPageFromSwipe = navigateToPageFromSwipe,
                                 onSearchEngineLongPress = {
                                     navigateToSettings(SettingsDetailType.SEARCH_ENGINES)
                                 },

@@ -222,8 +222,8 @@ private fun rememberHostKeyboardClosed(onKeyboardWasOpen: () -> Unit): Boolean {
 private const val HostKeyboardCloseTimeoutMillis = 600L
 
 /**
- * The All Apps drawer with app folders accounted for: apps inside a folder count as pinned, and
- * hiding or unpinning one takes it out of its folder. Shared by the search screen and Settings.
+ * The All Apps list, in a drawer or [asPage], with app folders accounted for: apps inside a folder count as pinned, and
+ * hiding or unpinning one takes it out of its folder. Shared by the search screen and [AllAppsPage].
  */
 @Composable
 internal fun AppFolderAwareAllAppsDrawer(
@@ -256,6 +256,7 @@ internal fun AppFolderAwareAllAppsDrawer(
     notificationDotsEnabled: Boolean,
     notificationCountsEnabled: Boolean,
     hasUsagePermission: Boolean,
+    asPage: Boolean = false,
 ) {
     if (apps.isEmpty()) return
     val notificationBadges = rememberNotificationBadges(notificationDotsEnabled, notificationCountsEnabled)
@@ -316,5 +317,6 @@ internal fun AppFolderAwareAllAppsDrawer(
         appIconShape = appIconShape,
         notificationBadges = notificationBadges,
         hasUsagePermission = hasUsagePermission,
+        asPage = asPage,
     )
 }

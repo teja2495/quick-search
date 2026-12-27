@@ -24,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -111,7 +113,7 @@ internal const val SelectedAppIconScale = 0.82f
 
 /**
  * The selection mark at an app icon's top-end corner. A ring of the tile's color ([tileColor] over
- * the sheet) cuts it out of the icon so it stays readable over any icon: an empty `onSurface` ring
+ * the sheet, or over the page's own gradient) cuts it out of the icon so it stays readable over any icon: an empty `onSurface` ring
  * until picked, then a filled primary circle with a check that springs in.
  */
 @Composable
@@ -137,7 +139,17 @@ internal fun BoxScope.UninstallSelectionBadge(selected: Boolean, tileColor: Colo
             Modifier
                 .align(Alignment.TopEnd)
                 .size(SelectionBadgeSize)
-                .background(tileColor.compositeOver(AppColors.DialogBackground), AppShapes.full)
+                .then(
+                    if (LocalAllAppsAsPage.current) {
+                        // The page's grid draws to its own layer while selecting ([fadeOutBottom]),
+                        // so clearing here shows the page's gradient rather than a hole.
+                        Modifier
+                            .drawBehind { drawCircle(Color.Black, blendMode = BlendMode.Clear) }
+                            .background(tileColor, AppShapes.full)
+                    } else {
+                        Modifier.background(tileColor.compositeOver(AppColors.DialogBackground), AppShapes.full)
+                    },
+                )
                 .padding(SelectionBadgeCutoutWidth)
                 .clip(AppShapes.full)
                 .background(fill)

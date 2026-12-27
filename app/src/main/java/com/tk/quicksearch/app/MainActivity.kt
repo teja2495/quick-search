@@ -657,10 +657,11 @@ open class MainActivity : FragmentActivity() {
             intent.removeExtra(OverlayModeController.EXTRA_OPEN_SETTINGS_DETAIL)
             intent.removeExtra(OverlayModeController.EXTRA_OPEN_NOTE_ID)
         }
-        if (intent?.getBooleanExtra(OverlayModeController.EXTRA_OPEN_WIDGETS_PANEL, false) == true) {
-            navigationRequest.value =
-                NavigationRequest(destination = RootDestination.WidgetsPanel)
-            intent.removeExtra(OverlayModeController.EXTRA_OPEN_WIDGETS_PANEL)
+        intent?.getStringExtra(OverlayModeController.EXTRA_OPEN_PAGE)?.let { name ->
+            RootDestination.entries.firstOrNull { it.name == name }?.let { page ->
+                navigationRequest.value = NavigationRequest(destination = page)
+            }
+            intent.removeExtra(OverlayModeController.EXTRA_OPEN_PAGE)
         }
         val contactActionIntent = intent
         if (contactActionIntent?.getBooleanExtra(

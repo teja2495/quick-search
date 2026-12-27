@@ -258,6 +258,12 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
 - **Folder shape.** Folder tiles take the shape of the app icons beside them
   (`rememberAppIconContainerShape`): the user's corner radius when Circular App Icons is on, a circle
   for themed icons, otherwise the device's icon shape.
+- **All Apps page.** A left or right swipe set to All Apps opens it as a full screen (`AllAppsPage`)
+  that follows the finger beside Home, like the Widgets panel and Settings; the opposite swipe or back
+  returns. The Apps row in Search Results settings opens the same page with a back arrow. Every other
+  trigger opens the drawer. The page uses the settings background and `AppTopAppBar`. Because that
+  background is a gradient, the list fades out behind the uninstall toolbar with a mask
+  (`fadeOutBottom`) instead of a fade to the sheet color.
 - **All Apps folders.** Material 3 has no launcher folder pattern. The All Apps drawer groups apps the
   way the Pinned tab does, with the same shared pieces (`FolderMergeState`, `FolderGridItem`,
   `AppFolderPopup`): hold an app and rest it on another to make a folder. The drawer's folders are its own

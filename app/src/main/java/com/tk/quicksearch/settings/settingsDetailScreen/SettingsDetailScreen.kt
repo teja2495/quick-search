@@ -77,7 +77,6 @@ internal fun SettingsDetailLevel1Screen(
     disabledSearchEnginesExpanded: Boolean = true,
     onToggleDisabledSearchEnginesExpanded: (() -> Unit)? = null,
     onNavigateToDetail: (SettingsDetailType) -> Unit = {},
-    onOpenAllAppsDrawer: () -> Unit = {},
     scrollState: androidx.compose.foundation.ScrollState =
         androidx.compose.foundation.rememberScrollState(),
 ) {
@@ -257,7 +256,7 @@ internal fun SettingsDetailLevel1Screen(
                             onNavigateToTriggers = {
                                 onNavigateToDetail(SettingsDetailType.TRIGGERS)
                             },
-                            onOpenAllAppsDrawer = onOpenAllAppsDrawer,
+                            onAppsClick = { onNavigateToDetail(SettingsDetailType.ALL_APPS) },
                             onNavigateToAppShortcuts = {
                                 onNavigateToDetail(SettingsDetailType.APP_SHORTCUTS)
                             },
@@ -695,6 +694,7 @@ internal fun SettingsDetailLevel1Screen(
                         )
                     }
 
+                    SettingsDetailType.ALL_APPS,
                     SettingsDetailType.EXCLUDED_ITEMS,
                     SettingsDetailType.APP_SHORTCUTS,
                     SettingsDetailType.DEVICE_SETTINGS,

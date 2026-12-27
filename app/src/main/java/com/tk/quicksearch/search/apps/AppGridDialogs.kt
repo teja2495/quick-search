@@ -48,6 +48,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -88,7 +89,6 @@ import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
-import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
@@ -136,6 +136,7 @@ internal fun AllAppsDrawer(
         appIconShape: AppIconShape,
         notificationBadges: NotificationBadges = NotificationBadges.None,
         hasUsagePermission: Boolean = false,
+        asPage: Boolean = false,
 ) {
     val context = LocalContext.current
     val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
@@ -327,12 +328,10 @@ internal fun AllAppsDrawer(
     var gridHeightPx by remember { mutableStateOf(0) }
     val density = LocalDensity.current
     if (sortedDisplayedApps.isEmpty() && apps.isNotEmpty()) return
-    AppPickerDrawer(
+    AllAppsContainer(
+            asPage = asPage,
             title = title,
             onDismiss = onDismiss,
-            // Opening the drawer closes the Home keyboard; following its inset would grow the
-            // sheet and relayout the grid on every frame of that animation.
-            avoidKeyboard = false,
             header = {
                 // Material fade through between the sort row and the search row. Both are the same
                 // height, so the sheet doesn't resize while they swap.
@@ -433,7 +432,7 @@ internal fun AllAppsDrawer(
         Box(
             modifier =
                 Modifier
-                    .fillMaxWidth()
+                    .then(if (asPage) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
                     .then(
                         if (isSearching) {
                             Modifier
@@ -458,7 +457,9 @@ internal fun AllAppsDrawer(
             LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Fixed(getAppGridColumns(appColumns = drawerColumns)),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier =
+                        (if (asPage) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
+                            .fadeOutBottom(asPage && isSelecting, SelectionToolbarAreaHeight + DesignTokens.Spacing40),
                     contentPadding = PaddingValues(
                         bottom = if (!isSelecting) 0.dp else SelectionToolbarAreaHeight,
                     ),
@@ -616,7 +617,7 @@ internal fun AllAppsDrawer(
             }
             // Fade the grid into the sheet behind the toolbar so its labels stay readable.
             AnimatedVisibility(
-                visible = isSelecting,
+                visible = isSelecting && !asPage,
                 modifier = Modifier.align(Alignment.BottomCenter),
                 enter = fadeIn(tween(AppMotion.DurationShort, easing = AppMotion.EmphasizedDecelerateEasing)),
                 exit = fadeOut(tween(AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)),

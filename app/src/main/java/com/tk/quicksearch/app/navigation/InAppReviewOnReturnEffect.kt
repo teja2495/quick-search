@@ -55,6 +55,8 @@ internal fun InAppReviewOnReturnEffect(
                 ReviewHelper.launchInAppReview(targetActivity)
             }
             RootDestination.Settings,
+            RootDestination.AllAppsLeft,
+            RootDestination.AllAppsRight,
             RootDestination.WidgetsPanel -> {
                 if (hasVisitedSearchInThisSession) {
                     isReturningToSearch = true

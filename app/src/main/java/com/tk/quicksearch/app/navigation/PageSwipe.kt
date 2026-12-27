@@ -103,7 +103,10 @@ class PageSwipeController internal constructor(
             when (settled) {
                 RootDestination.Settings -> emptySet()
                 RootDestination.WidgetsPanel -> retained + RootDestination.WidgetsPanel
-                RootDestination.Search -> retained
+                RootDestination.Search,
+                RootDestination.AllAppsLeft,
+                RootDestination.AllAppsRight,
+                -> retained
             }
     }
 
@@ -117,6 +120,10 @@ class PageSwipeController internal constructor(
             else -> 0f
         }
     }
+
+    /** Whether an opaque page fully hides the shared wallpaper. Read only in draw/layout lambdas. */
+    internal fun isWallpaperHidden(): Boolean =
+        RootDestination.entries.any { it.coversWallpaper && visibilityOf(it) >= 1f }
 
     /** Animates to [destination] unless a gesture already brought or is bringing it there. */
     internal fun navigateTo(
@@ -272,10 +279,10 @@ internal fun PageSwipeHost(
     Box(modifier = modifier.fillMaxSize()) {
         for (page in controller.composedPages) {
             key(page) {
-                // Settings has a translucent theme gradient. Its opaque base must travel with it
+                // Settings and All Apps have a translucent theme gradient. Its opaque base must travel with it
                 // above the shared wallpaper so the gradient looks the same throughout the slide.
                 val background =
-                    if (page == RootDestination.Settings) {
+                    if (page.coversWallpaper) {
                         Modifier.background(MaterialTheme.colorScheme.background)
                     } else {
                         Modifier
