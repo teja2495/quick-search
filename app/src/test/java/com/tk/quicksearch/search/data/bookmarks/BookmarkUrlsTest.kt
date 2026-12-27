@@ -41,6 +41,18 @@ class BookmarkUrlsTest {
     }
 
     @Test
+    fun faviconRequestsStayAtTheHttpsOrigin() {
+        val origin = "https://example.com:8443"
+        assertEquals(origin, BookmarkUrls.faviconOrigin("https://user@example.com:8443/private?q=sample#part"))
+        assertNull(BookmarkUrls.faviconOrigin("http://example.com/bookmark"))
+        assertEquals("$origin/favicon.png", BookmarkUrls.resolveIcon(origin, "favicon.png"))
+        assertNull(BookmarkUrls.resolveIcon(origin, "http://example.com:8443/favicon.png"))
+        assertNull(BookmarkUrls.resolveIcon(origin, "//other.example/favicon.png"))
+        assertNull(BookmarkUrls.resolveIcon(origin, "https://user@example.com:8443/icon.png"))
+        assertNull(BookmarkUrls.resolveIcon(origin, "https://example.com/icon.png"))
+    }
+
+    @Test
     fun originOf_returnsSchemeHostAndPort() {
         assertEquals("https://example.com:8443", BookmarkUrls.originOf("https://example.com:8443/a/b"))
         assertNull(BookmarkUrls.originOf("example"))

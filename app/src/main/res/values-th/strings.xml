@@ -114,6 +114,7 @@
     <string name="file_conversion_converting">กำลังแปลงเป็น %1$s…</string>
     <string name="file_conversion_waiting">กำลังรอเริ่ม</string>
     <string name="file_conversion_background">แปลงในเบื้องหลัง</string>
+    <string name="file_conversion_keep_open">เปิด Quick Search ไว้จนกว่าจะดำเนินการเสร็จ</string>
     <string name="file_conversion_stop">หยุด</string>
     <string name="file_conversion_failed">แปลงไฟล์นี้ไม่ได้</string>
     <string name="file_conversion_saved">บันทึกไฟล์ที่แปลงแล้วไปยังดาวน์โหลดแล้ว</string>
@@ -379,7 +380,7 @@
     <string name="show_in_recents_toggle_title">แสดงในแอปล่าสุด</string>
     <string name="show_in_recents_toggle_desc">แสดง Quick Search ในรายการแอปล่าสุดของอุปกรณ์</string>
     <string name="web_search_suggestions_title">คำแนะนำจากเว็บ</string>
-    <string name="web_search_suggestions_desc">แนะนำคำค้นหาขณะพิมพ์</string>
+    <string name="web_search_suggestions_desc">ส่งสิ่งที่คุณพิมพ์ไปยัง Google เพื่อรับคำแนะนำ แม้ในขณะค้นหาในเครื่อง</string>
     <string name="app_menu_section_actions">การกระทำ</string>
     <string name="app_menu_section_shortcuts">ทางลัด</string>
     <string name="app_menu_value_on">เปิด</string>
@@ -971,7 +972,7 @@
     <string name="settings_api_key_setup_desc">กำหนดค่าคีย์ API เพื่อเข้าถึงโมเดลจากผู้ให้บริการ AI แต่ละราย</string>
     <string name="settings_api_key_setup_nav_desc">เพิ่มหรือนำคีย์ API ของผู้ให้บริการออก</string>
     <string name="settings_configure_api_key_title">กำหนดค่าคีย์ API</string>
-    <string name="settings_custom_provider_base_url_hint">ตัวอย่าง: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">ป้อนที่อยู่ HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">ไม่สามารถโหลดโมเดลจากผู้ให้บริการนี้ได้: %1$s</string>
     <string name="error_local_network_permission">อนุญาตอุปกรณ์ที่อยู่ใกล้เคียงให้ Quick Search ในการตั้งค่า Android เพื่อเข้าถึงเซิร์ฟเวอร์ภายในนี้</string>
@@ -1094,7 +1095,7 @@
     <string name="settings_feedback_developer_made_by">สร้างโดย</string>
     <string name="settings_feedback_github_desc">ดูซอร์สโค้ดของโปรเจกต์นี้บน GitHub</string>
     <string name="settings_feedback_github_title">การพัฒนา</string>
-    <string name="settings_feedback_rate_desc">ให้คะแนน 5 ดาวหากคุณพบว่าแอปนี้มีประโยชน์ 🙏</string>
+    <string name="settings_feedback_rate_desc">แชร์ประสบการณ์การใช้ Quick Search ของคุณ</string>
     <string name="settings_feedback_rate_title">ให้คะแนน Quick Search</string>
     <string name="settings_feedback_send_desc">รายงานข้อบกพร่องหรือขอฟีเจอร์</string>
     <string name="settings_feedback_send_title">ส่งความคิดเห็น</string>
@@ -1157,8 +1158,8 @@
     <string name="check_internet_speed">ตรวจสอบความเร็วอินเทอร์เน็ต</string>
     <string name="speed_test_toggle_title">ทดสอบความเร็วอินเทอร์เน็ต</string>
     <string name="speed_test_toggle_desc">วัดความเร็วในการดาวน์โหลดและอัปโหลด</string>
-    <string name="speed_test_consent">การทดสอบนี้ดำเนินการโดย Measurement Lab (M-Lab) ซึ่งจะเผยแพร่ที่อยู่ IP และผลลัพธ์ของคุณเป็นข้อมูลเปิด และอาจใช้ข้อมูลหลายร้อย MB</string>
-    <string name="speed_test_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) เผยแพร่ที่อยู่ IP ตำแหน่งโดยประมาณที่คาดจาก IP และผลทดสอบของคุณเป็นข้อมูลเปิด การทดสอบอาจใช้ข้อมูลหลายร้อย MB</string>
+    <string name="common_privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="speed_test_start">ยอมรับและเริ่ม</string>
     <string name="speed_test_again">ทดสอบอีกครั้ง</string>
     <string name="speed_test_download">ดาวน์โหลด</string>
@@ -1355,7 +1356,7 @@
     <string name="permissions_reminder_dialog_message">หากภายหลังคุณเปลี่ยนใจเกี่ยวกับสิทธิ์%1$s คุณสามารถให้สิทธิ์ได้จากการตั้งค่าแอป</string>
     <string name="permissions_reminder_dialog_title">ไม่ได้ให้สิทธิ์</string>
     <string name="permissions_trust_optional">สิทธิ์ทุกรายการเป็นตัวเลือก</string>
-    <string name="permissions_trust_on_device">ข้อมูลของคุณอยู่บนอุปกรณ์เท่านั้น</string>
+    <string name="permissions_trust_on_device">ค้นหาผลลัพธ์ในเครื่องบนอุปกรณ์ของคุณ</string>
     <string name="permissions_trust_open_source">โอเพนซอร์สทั้งหมด</string>
     <string name="permissions_trust_view_code">ดูโค้ด</string>
     <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้</string>

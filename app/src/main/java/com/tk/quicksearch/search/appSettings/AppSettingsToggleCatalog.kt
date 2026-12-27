@@ -196,6 +196,7 @@ internal fun AppSettingsCatalogBuilder.addToggleAndInlineSettings(context: Conte
     addToggle(
         id = "app_toggle_web_suggestions",
         titleRes = R.string.web_search_suggestions_title,
+        descriptionRes = R.string.web_search_suggestions_desc,
         toggleKey = AppSettingsToggleKey.WEB_SUGGESTIONS,
         keywords = listOf("autocomplete"),
     )

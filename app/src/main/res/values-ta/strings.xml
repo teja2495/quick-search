@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">%1$s ஆக மாற்றப்படுகிறது…</string>
     <string name="file_conversion_waiting">தொடங்கக் காத்திருக்கிறது</string>
     <string name="file_conversion_background">பின்னணியில் மாற்று</string>
+    <string name="file_conversion_keep_open">செயல்முறை முடியும் வரை Quick Search திறந்திருக்கட்டும்.</string>
     <string name="file_conversion_stop">நிறுத்து</string>
     <string name="file_conversion_failed">இந்தக் கோப்பை மாற்ற முடியவில்லை</string>
     <string name="file_conversion_saved">மாற்றப்பட்ட கோப்பு பதிவிறக்கங்களில் சேமிக்கப்பட்டது</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">சமீபத்திய பயன்பாடுகளில் காட்டு</string>
     <string name="show_in_recents_toggle_desc">உங்கள் சாதனத்தின் சமீபத்திய பயன்பாடுகளில் Quick Search-ஐக் காட்டு</string>
     <string name="web_search_suggestions_title">இணைய பரிந்துரைகள்</string>
-    <string name="web_search_suggestions_desc">நீங்கள் தட்டச்சு செய்யும்போதே தேடல்களைப் பரிந்துரைக்கவும்</string>
+    <string name="web_search_suggestions_desc">உள்ளூரில் தேடும்போதும் பரிந்துரைகளைப் பெற நீங்கள் தட்டச்சு செய்வதை Google க்கு அனுப்பவும்.</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">தொடர்புடைய AI வழங்குநரிடமிருந்து மாதிரிகளை அணுக API விசைகளை உள்ளமைக்கவும்.</string>
     <string name="settings_api_key_setup_nav_desc">வழங்குநர் API விசைகளைச் சேர்க்கவும் அல்லது அகற்றவும்</string>
     <string name="settings_configure_api_key_title">API விசையை உள்ளமைக்கவும்</string>
-    <string name="settings_custom_provider_base_url_hint">எடுத்துக்காட்டு: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">HTTPS முகவரியை உள்ளிடவும் (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">அடிப்படை URL</string>
     <string name="custom_provider_models_load_failed">இந்த வழங்குநரிடமிருந்து மாதிரிகளை ஏற்ற முடியவில்லை: %1$s</string>
     <string name="error_local_network_permission">இந்த உள்ளூர் சேவையகத்தை அணுக, Android அமைப்புகளில் Quick Search-க்கு அருகிலுள்ள சாதனங்களை அனுமதிக்கவும்.</string>
@@ -1168,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">உருவாக்கியது</string>
     <string name="settings_feedback_github_desc">GitHub இல் இந்தத் திட்டத்தின் மூலக் குறியீட்டைப் பார்க்கவும்</string>
     <string name="settings_feedback_github_title">மேம்பாடு</string>
-    <string name="settings_feedback_rate_desc">இந்த ஆப்ஸ் உங்களுக்கு பயனுள்ளதாக இருந்தால் 5 நட்சத்திர மதிப்பீட்டை வழங்கவும்</string>
+    <string name="settings_feedback_rate_desc">Quick Search பயன்படுத்திய அனுபவத்தைப் பகிரவும்</string>
     <string name="settings_feedback_rate_title">Quick Search-ஐ மதிப்பிடுங்கள்</string>
     <string name="settings_feedback_send_desc">பிழைகளைப் புகாரளிக்கவும் அல்லது புதிய அம்சங்களைக் கோரவும்</string>
     <string name="settings_feedback_send_title">கருத்தை அனுப்பவும்</string>
@@ -1235,8 +1236,8 @@
     <string name="check_internet_speed">இணைய வேகத்தைச் சரிபார்க்கவும்</string>
     <string name="speed_test_toggle_title">இணைய வேகச் சோதனை</string>
     <string name="speed_test_toggle_desc">பதிவிறக்க மற்றும் பதிவேற்ற வேகத்தை அளவிடவும்</string>
-    <string name="speed_test_consent">இந்தச் சோதனையை Measurement Lab (M-Lab) நடத்துகிறது; இது உங்கள் IP முகவரியையும் முடிவுகளையும் திறந்த தரவாக வெளியிடும். இது பல நூறு MB தரவைப் பயன்படுத்தக்கூடும்.</string>
-    <string name="speed_test_privacy_policy">தனியுரிமைக் கொள்கை</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) உங்கள் IP முகவரி, அதன் அடிப்படையில் கணித்த தோராயமான இருப்பிடம் மற்றும் முடிவுகளைத் திறந்த தரவாக வெளியிடுகிறது. சோதனைக்கு பல நூறு MB தேவைப்படலாம்.</string>
+    <string name="common_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="speed_test_start">ஏற்றுத் தொடங்கவும்</string>
     <string name="speed_test_again">மீண்டும் சோதிக்கவும்</string>
     <string name="speed_test_download">பதிவிறக்கம்</string>
@@ -1442,7 +1443,7 @@
     <string name="permissions_reminder_dialog_message">%1$s அனுமதியைப் பற்றி நீங்கள் பின்னர் உங்கள் எண்ணத்தை மாற்றினால், பயன்பாட்டு அமைப்புகளிலிருந்து அனுமதியை வழங்கலாம்.</string>
     <string name="permissions_reminder_dialog_title">அனுமதிகள் வழங்கப்படவில்லை</string>
     <string name="permissions_trust_optional">ஒவ்வொரு அனுமதியும் விருப்பமானது</string>
-    <string name="permissions_trust_on_device">உங்கள் தரவு சாதனத்தில் இருக்கும்</string>
+    <string name="permissions_trust_on_device">உள்ளூர் முடிவுகள் உங்கள் சாதனத்திலேயே தேடப்படும்</string>
     <string name="permissions_trust_open_source">முழுமையாக திறந்த மூலமாகும்</string>
     <string name="permissions_trust_view_code">குறியீட்டைப் பார்க்கவும்</string>
     <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்ட இது தேவை.</string>

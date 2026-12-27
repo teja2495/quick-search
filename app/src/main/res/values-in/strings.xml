@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">Mengonversi ke %1$s…</string>
     <string name="file_conversion_waiting">Menunggu dimulai</string>
     <string name="file_conversion_background">Konversi di latar belakang</string>
+    <string name="file_conversion_keep_open">Biarkan Quick Search tetap terbuka hingga proses selesai.</string>
     <string name="file_conversion_stop">Hentikan</string>
     <string name="file_conversion_failed">Tidak dapat mengonversi file ini</string>
     <string name="file_conversion_saved">File hasil konversi disimpan ke Unduhan</string>
@@ -394,7 +395,7 @@
     <string name="show_in_recents_toggle_title">Tampilkan di Aplikasi Terbaru</string>
     <string name="show_in_recents_toggle_desc">Tampilkan Quick Search di aplikasi terbaru perangkat Anda</string>
     <string name="web_search_suggestions_title">Saran Web</string>
-    <string name="web_search_suggestions_desc">Sarankan pencarian saat mengetik</string>
+    <string name="web_search_suggestions_desc">Kirim ketikan Anda ke Google untuk mendapatkan saran, termasuk saat mencari secara lokal.</string>
 
     <!-- ============================================================================
          Apps
@@ -1037,7 +1038,7 @@
     <string name="settings_api_key_setup_desc">Konfigurasikan kunci API untuk mengakses model dari penyedia AI masing-masing.</string>
     <string name="settings_api_key_setup_nav_desc">Tambah atau hapus kunci API penyedia</string>
     <string name="settings_configure_api_key_title">Konfigurasi Kunci API</string>
-    <string name="settings_custom_provider_base_url_hint">Contoh: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Masukkan alamat HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">URL Dasar</string>
     <string name="custom_provider_models_load_failed">Tidak dapat memuat model dari penyedia ini: %1$s</string>
     <string name="error_local_network_permission">Izinkan Perangkat di sekitar untuk Quick Search di setelan Android untuk mengakses server lokal ini.</string>
@@ -1164,7 +1165,7 @@
     <string name="settings_feedback_developer_made_by">Dibuat oleh</string>
     <string name="settings_feedback_github_desc">Lihat kode sumber proyek ini di GitHub</string>
     <string name="settings_feedback_github_title">Pengembangan</string>
-    <string name="settings_feedback_rate_desc">Beri rating bintang 5 jika Anda merasa aplikasi ini bermanfaat 🙏</string>
+    <string name="settings_feedback_rate_desc">Bagikan pengalaman Anda menggunakan Quick Search</string>
     <string name="settings_feedback_rate_title">Beri Nilai Quick Search</string>
     <string name="settings_feedback_send_desc">Laporkan bug atau minta fitur baru</string>
     <string name="settings_feedback_send_title">Kirim Masukan</string>
@@ -1231,8 +1232,8 @@
     <string name="check_internet_speed">Periksa kecepatan internet</string>
     <string name="speed_test_toggle_title">Tes Kecepatan Internet</string>
     <string name="speed_test_toggle_desc">Ukur kecepatan unduh dan unggah</string>
-    <string name="speed_test_consent">Tes ini dijalankan oleh Measurement Lab (M-Lab), yang memublikasikan alamat IP dan hasil Anda sebagai data terbuka. Tes dapat memakai beberapa ratus MB data.</string>
-    <string name="speed_test_privacy_policy">Kebijakan privasi</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) memublikasikan alamat IP Anda, perkiraan lokasi berdasarkan IP tersebut, dan hasil tes sebagai data terbuka. Tes ini bisa menggunakan beberapa ratus MB.</string>
+    <string name="common_privacy_policy">Kebijakan privasi</string>
     <string name="speed_test_start">Setuju dan mulai</string>
     <string name="speed_test_again">Tes lagi</string>
     <string name="speed_test_download">Unduh</string>
@@ -1437,7 +1438,7 @@
     <string name="permissions_reminder_dialog_message">Jika nanti Anda berubah pikiran mengenai izin %1$s, Anda dapat memberikannya di pengaturan aplikasi.</string>
     <string name="permissions_reminder_dialog_title">Izin Tidak Diberikan</string>
     <string name="permissions_trust_optional">Setiap izin bersifat opsional</string>
-    <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
+    <string name="permissions_trust_on_device">Hasil lokal dicocokkan di perangkat Anda</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
     <string name="permissions_trust_view_code">Lihat Kode</string>
     <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini.</string>

@@ -39,8 +39,8 @@ internal object Ndt7Protocol {
             val urls = result.optJSONObject("urls") ?: return@mapNotNull null
             val location = result.optJSONObject("location")
             Ndt7Server(
-                downloadUrl = urls.optString(DOWNLOAD_KEY).ifBlank { return@mapNotNull null },
-                uploadUrl = urls.optString(UPLOAD_KEY).ifBlank { return@mapNotNull null },
+                downloadUrl = urls.optString(DOWNLOAD_KEY).takeIf { it.startsWith("wss://") } ?: return@mapNotNull null,
+                uploadUrl = urls.optString(UPLOAD_KEY).takeIf { it.startsWith("wss://") } ?: return@mapNotNull null,
                 location =
                     listOf(location?.optString("city"), location?.optString("country"))
                         .filterNot { it.isNullOrBlank() }

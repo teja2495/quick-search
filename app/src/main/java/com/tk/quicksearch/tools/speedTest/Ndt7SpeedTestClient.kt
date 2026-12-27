@@ -26,6 +26,7 @@ class Ndt7SpeedTestClient {
     private val client by lazy {
         OkHttpClient
             .Builder()
+            .followSslRedirects(false)
             .connectTimeout(HANDSHAKE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             .readTimeout(HANDSHAKE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             .build()

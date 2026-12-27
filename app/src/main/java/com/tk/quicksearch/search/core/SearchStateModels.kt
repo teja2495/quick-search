@@ -205,7 +205,7 @@ data class SearchFeatureState(
         val activeLlmAvailableModels: List<LlmTextModel> = emptyList(),
         val availableLlmModelsByProvider: Map<QuickAnswerLlmProviderId, List<LlmTextModel>> = emptyMap(),
         // Web suggestions
-        val webSuggestionsEnabled: Boolean = true,
+        val webSuggestionsEnabled: Boolean = false,
         val webSuggestionsCount: Int = 3,
         // Calculator
         val currencyConverterEnabled: Boolean = true,

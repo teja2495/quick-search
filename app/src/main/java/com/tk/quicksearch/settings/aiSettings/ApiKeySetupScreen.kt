@@ -39,6 +39,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import com.tk.quicksearch.R
+import com.tk.quicksearch.tools.quickAnswer.isSecureAiEndpoint
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
@@ -157,7 +158,8 @@ private fun AddCustomProviderTile(
         targetValue = if (isExpanded) 180f else 0f,
         label = "customProviderChevronRotation",
     )
-    val canSave = baseUrlInput.trim().isNotBlank() && apiKeyInput.trim().isNotBlank()
+    val validUrl = remember(baseUrlInput) { isSecureAiEndpoint(baseUrlInput) }
+    val canSave = validUrl && apiKeyInput.isNotBlank()
 
     fun pasteKeyFromClipboard() {
         clipboardScope.launch {
@@ -222,6 +224,7 @@ private fun AddCustomProviderTile(
                         onValueChange = { baseUrlInput = it },
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.settings_custom_provider_base_url_input_label),
+                        isError = baseUrlInput.isNotBlank() && !validUrl,
                         singleLine = true,
                         shape = AppShapes.large,
                     )

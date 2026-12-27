@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.fileConversion
 
 import android.content.Context
 import androidx.annotation.StringRes
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.utils.FileUtils
@@ -58,7 +59,7 @@ data class FileConversionJob(
 
 /**
  * Runs conversions one at a time, outliving the screen that started them. [FileConversionService]
- * keeps the process alive meanwhile. A finished job stays in [jobs], and so in At a Glance, until it is
+ * keeps the process alive in builds that support background conversion. A finished job stays in [jobs], and so in At a Glance, until it is
  * opened or [dismiss]ed there, in its popup or in its notification.
  */
 internal object FileConversionManager {
@@ -90,7 +91,7 @@ internal object FileConversionManager {
             }
         coroutines[id] = coroutine
         coroutine.invokeOnCompletion { coroutines.remove(id) }
-        FileConversionService.start(appContext)
+        if (BuildConfig.BACKGROUND_FILE_CONVERSION) FileConversionService.start(appContext)
         coroutine.start()
         return id
     }

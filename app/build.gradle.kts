@@ -15,6 +15,44 @@ val pmProduct =
 require(pmProduct.matches(Regex("[A-Za-z]*"))) { "Invalid PM product name" }
 val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
+// Keep Play's feature list, @help context and release notes in sync with the tools it ships.
+abstract class PlayToolDocs : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val documents: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val output = outputDirectory.get().asFile
+        output.mkdirs()
+        for (document in documents) {
+            val lines = document.readText().lineSequence()
+            output.resolve(document.name).writeText(
+                lines.filterNot { it.contains("speed test", ignoreCase = true) }
+                    .joinToString("\n") { line ->
+                        line.replace("; videos to MP4 or M4A", "")
+                            .replace("PDF, video, audio file", "PDF, audio file")
+                            .replace("document, video, or audio file", "document, or audio file")
+                            .replace("Everything happens on your device, and it can continue in the background.",
+                                "Keep Quick Search open while it processes the file on your device.")
+                    },
+            )
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("distribution" to "googlePlay")) { variant ->
+        val docs = tasks.register<PlayToolDocs>("generate${variant.name.replaceFirstChar { it.uppercase() }}ToolDocs") {
+            documents.from(fileTree("src/main/assets") { include("FEATURES.md", "RELEASE_NOTES.md", "PREVIOUS_RELEASE_NOTES.md") })
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(docs, PlayToolDocs::outputDirectory)
+    }
+}
+
 android {
     namespace = "com.tk.quicksearch"
     compileSdk {
@@ -36,6 +74,9 @@ android {
         // Weather and AI questions can use the current location, and sites in the In-App Browser can ask for it. The Google
         // Play build leaves out the location permission, so it turns this off.
         buildConfigField("boolean", "DEVICE_LOCATION", "true")
+        buildConfigField("boolean", "INTERNET_SPEED_TEST", "true")
+        buildConfigField("boolean", "VIDEO_CONVERSION", "true")
+        buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -57,6 +98,9 @@ android {
             buildConfigField("boolean", "APK_INSTALL", "false")
             // No current location for weather, AI questions, or sites; src/googlePlay drops the location permissions.
             buildConfigField("boolean", "DEVICE_LOCATION", "false")
+            buildConfigField("boolean", "INTERNET_SPEED_TEST", "false")
+            buildConfigField("boolean", "VIDEO_CONVERSION", "false")
+            buildConfigField("boolean", "BACKGROUND_FILE_CONVERSION", "false")
         }
         create("github") {
             dimension = "distribution"

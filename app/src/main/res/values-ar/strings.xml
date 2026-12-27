@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">جارٍ التحويل إلى %1$s…</string>
     <string name="file_conversion_waiting">في انتظار البدء</string>
     <string name="file_conversion_background">التحويل في الخلفية</string>
+    <string name="file_conversion_keep_open">أبقِ Quick Search مفتوحًا حتى تكتمل العملية.</string>
     <string name="file_conversion_stop">إيقاف</string>
     <string name="file_conversion_failed">تعذّر تحويل هذا الملف</string>
     <string name="file_conversion_saved">تم حفظ الملف المحوَّل في التنزيلات</string>
@@ -399,7 +400,7 @@
     <string name="show_in_recents_toggle_title">إظهار في التطبيقات الحديثة</string>
     <string name="show_in_recents_toggle_desc">إظهار Quick Search في التطبيقات الحديثة على جهازك</string>
     <string name="web_search_suggestions_title">اقتراحات الويب</string>
-    <string name="web_search_suggestions_desc">اقتراح عمليات بحث أثناء الكتابة</string>
+    <string name="web_search_suggestions_desc">أرسل ما تكتبه إلى Google للحصول على اقتراحات حتى عند البحث محليًا.</string>
 
     <!-- ============================================================================
          Apps
@@ -1096,7 +1097,7 @@
     <string name="settings_api_key_setup_desc">إعداد مفاتيح API للوصول إلى النماذج من مزود AI المعني.</string>
     <string name="settings_api_key_setup_nav_desc">إضافة أو إزالة مفاتيح API للمزودين</string>
     <string name="settings_configure_api_key_title">إعداد مفتاح API</string>
-    <string name="settings_custom_provider_base_url_hint">مثال: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">أدخل عنوان HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">الرابط الأساسي (Base URL)</string>
     <string name="custom_provider_models_load_failed">تعذّر تحميل النماذج من هذا المزوّد: %1$s</string>
     <string name="error_local_network_permission">اسمح بإذن الأجهزة المجاورة لتطبيق Quick Search من إعدادات Android للوصول إلى هذا الخادم المحلي.</string>
@@ -1228,7 +1229,7 @@
     <string name="settings_feedback_developer_made_by">تطوير</string>
     <string name="settings_feedback_github_desc">عرض الكود المصدري للمشروع على GitHub</string>
     <string name="settings_feedback_github_title">المساهمة والتطوير</string>
-    <string name="settings_feedback_rate_desc">اترك تقييم 5 نجوم إذا وجدت هذا التطبيق مفيداً 🙏</string>
+    <string name="settings_feedback_rate_desc">شارك تجربتك مع Quick Search</string>
     <string name="settings_feedback_rate_title">تقييم تطبيق Quick Search</string>
     <string name="settings_feedback_send_desc">الإبلاغ عن الأخطاء أو طلب ميزات جديدة</string>
     <string name="settings_feedback_send_title">إرسال الملاحظات</string>
@@ -1295,8 +1296,8 @@
     <string name="check_internet_speed">فحص سرعة الإنترنت</string>
     <string name="speed_test_toggle_title">اختبار سرعة الإنترنت</string>
     <string name="speed_test_toggle_desc">قياس سرعة التنزيل والرفع</string>
-    <string name="speed_test_consent">يُجري الاختبار Measurement Lab (M-Lab)، الذي ينشر عنوان IP الخاص بك والنتائج كبيانات مفتوحة. وقد يستهلك عدة مئات من الميغابايت.</string>
-    <string name="speed_test_privacy_policy">سياسة الخصوصية</string>
+    <string name="speed_test_consent">ينشر Measurement Lab (M-Lab) عنوان IP وموقعك التقريبي المستنتج منه ونتائجك كبيانات مفتوحة. قد يستهلك الاختبار عدة مئات من الميغابايت.</string>
+    <string name="common_privacy_policy">سياسة الخصوصية</string>
     <string name="speed_test_start">موافقة وبدء</string>
     <string name="speed_test_again">إعادة الاختبار</string>
     <string name="speed_test_download">التنزيل</string>
@@ -1506,7 +1507,7 @@
     <string name="permissions_reminder_dialog_message">إذا غيرت رأيك لاحقاً بشأن إذن %1$s، يمكنك منحه في أي وقت من إعدادات التطبيق.</string>
     <string name="permissions_reminder_dialog_title">الأذونات غير ممنوحة</string>
     <string name="permissions_trust_optional">كل الأذونات اختيارية</string>
-    <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
+    <string name="permissions_trust_on_device">تُطابق النتائج المحلية على جهازك</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
     <string name="permissions_trust_view_code">عرض الكود</string>
     <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم.</string>

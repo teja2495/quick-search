@@ -567,7 +567,6 @@ abstract class BasePreferences(
         // Usage permission banner preferences keys
 
         // Web search suggestions preferences keys
-        const val KEY_WEB_SUGGESTIONS_ENABLED = "web_suggestions_enabled"
         const val KEY_WEB_SUGGESTIONS_COUNT = "web_suggestions_count"
 
         // App suggestions preferences keys

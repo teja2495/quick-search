@@ -58,7 +58,20 @@ object BookmarkUrls {
         return "$host$port$path$query"
     }
 
-    /** "https://host" for [url], or null when it has no host. */
+    /** Background icon requests never include a saved path, query, fragment or user credentials. */
+    fun faviconOrigin(url: String): String? =
+        originOf(url)?.takeIf { it.startsWith("https://") }
+
+    /** Only follow icon references on the same secure origin as the bookmark. */
+    fun resolveIcon(origin: String, href: String): String? {
+        val resolved = runCatching { URI("$origin/").resolve(href) }.getOrNull() ?: return null
+        if (resolved.rawUserInfo != null || !origin.equals(faviconOrigin(resolved.toString()), ignoreCase = true)) {
+            return null
+        }
+        return resolved.toString()
+    }
+
+    /** Scheme, host and explicit port, or null when the URL has no host. */
     fun originOf(url: String): String? {
         val uri = runCatching { URI(url.trim()) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase(Locale.ROOT) ?: return null

@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">Конвертация в %1$s…</string>
     <string name="file_conversion_waiting">Ожидает начала</string>
     <string name="file_conversion_background">Конвертировать в фоне</string>
+    <string name="file_conversion_keep_open">Не закрывайте Quick Search до завершения операции.</string>
     <string name="file_conversion_stop">Остановить</string>
     <string name="file_conversion_failed">Не удалось конвертировать этот файл</string>
     <string name="file_conversion_saved">Преобразованный файл сохранён в папку «Загрузки»</string>
@@ -397,7 +398,7 @@
     <string name="show_in_recents_toggle_title">Показывать в недавних приложениях</string>
     <string name="show_in_recents_toggle_desc">Показывать Quick Search в списке недавних приложений устройства</string>
     <string name="web_search_suggestions_title">Поисковые подсказки</string>
-    <string name="web_search_suggestions_desc">Подсказывать запросы при вводе</string>
+    <string name="web_search_suggestions_desc">Отправлять вводимый текст в Google для подсказок даже при локальном поиске.</string>
 
     <!-- ============================================================================
          Apps
@@ -1068,7 +1069,7 @@
     <string name="settings_api_key_setup_desc">Настройте API-ключи для доступа к моделям соответствующего AI-провайдера.</string>
     <string name="settings_api_key_setup_nav_desc">Добавление или удаление API-ключей провайдеров</string>
     <string name="settings_configure_api_key_title">Настроить API-ключ</string>
-    <string name="settings_custom_provider_base_url_hint">Пример: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Введите HTTPS-адрес (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Базовый URL</string>
     <string name="custom_provider_models_load_failed">Не удалось загрузить модели этого провайдера: %1$s</string>
     <string name="error_local_network_permission">Чтобы подключиться к этому локальному серверу, разрешите Quick Search доступ «Устройства поблизости» в настройках Android.</string>
@@ -1198,7 +1199,7 @@
     <string name="settings_feedback_developer_made_by">Создатель</string>
     <string name="settings_feedback_github_desc">Посмотреть исходный код проекта на GitHub</string>
     <string name="settings_feedback_github_title">Разработка</string>
-    <string name="settings_feedback_rate_desc">Поставьте нам 5 звезд, если приложение вам нравится 🙏</string>
+    <string name="settings_feedback_rate_desc">Поделитесь впечатлениями о Quick Search</string>
     <string name="settings_feedback_rate_title">Оценить Quick Search</string>
     <string name="settings_feedback_send_desc">Сообщить об ошибке или предложить функцию</string>
     <string name="settings_feedback_send_title">Отправить отзыв</string>
@@ -1265,8 +1266,8 @@
     <string name="check_internet_speed">Проверить скорость интернета</string>
     <string name="speed_test_toggle_title">Тест скорости интернета</string>
     <string name="speed_test_toggle_desc">Измерение скорости загрузки и отдачи</string>
-    <string name="speed_test_consent">Тест проводит Measurement Lab (M-Lab), который публикует ваш IP-адрес и результаты как открытые данные. Он может израсходовать несколько сотен МБ трафика.</string>
-    <string name="speed_test_privacy_policy">Политика конфиденциальности</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) публикует ваш IP-адрес, определённое по нему примерное местоположение и результаты в виде открытых данных. Тест может израсходовать несколько сотен МБ.</string>
+    <string name="common_privacy_policy">Политика конфиденциальности</string>
     <string name="speed_test_start">Принять и начать</string>
     <string name="speed_test_again">Проверить снова</string>
     <string name="speed_test_download">Загрузка</string>
@@ -1474,7 +1475,7 @@
     <string name="permissions_reminder_dialog_message">Если вы позже передумаете насчет разрешения «%1$s», вы сможете предоставить его в настройках приложения.</string>
     <string name="permissions_reminder_dialog_title">Разрешения не предоставлены</string>
     <string name="permissions_trust_optional">Все разрешения необязательны</string>
-    <string name="permissions_trust_on_device">Ваши данные остаются на устройстве</string>
+    <string name="permissions_trust_on_device">Локальные результаты подбираются на устройстве</string>
     <string name="permissions_trust_open_source">Полностью открытый исходный код</string>
     <string name="permissions_trust_view_code">Смотреть код</string>
     <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями.</string>

@@ -429,11 +429,12 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
     // Web Search Suggestions Preferences
     // ============================================================================
 
+    // Consent belongs to this install. Ignore the old, default-on setting and restored backups.
     fun areWebSuggestionsEnabled(): Boolean =
-            getBooleanPref(UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED, DEFAULT_WEB_SUGGESTIONS_ENABLED)
+        firstLaunchPrefs.getBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, false)
 
     fun setWebSuggestionsEnabled(enabled: Boolean) {
-        setBooleanPref(UiPreferences.KEY_WEB_SUGGESTIONS_ENABLED, enabled)
+        firstLaunchPrefs.edit().putBoolean(UiPreferences.KEY_WEB_SUGGESTIONS_OPT_IN, enabled).apply()
     }
 
     /** Get the maximum number of web suggestions to show. Default is 3. */

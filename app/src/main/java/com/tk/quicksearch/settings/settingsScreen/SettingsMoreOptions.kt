@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.settingsScreen
 
+import com.tk.quicksearch.app.navigation.openPrivacyPolicy
 import com.tk.quicksearch.settings.autoBackup.AutoBackupState
 import com.tk.quicksearch.settings.autoBackup.AutoBackupStatusLine
 import androidx.compose.ui.semantics.Role
@@ -163,14 +164,14 @@ fun SettingsMoreOptions(
             ),
         )
 
-    // Feedback rows, then More apps, then the licenses link close the group.
-    val count = feedbackItems.size + 2
+    // Feedback rows, then More apps, then the privacy and licenses links close the group.
+    val count = feedbackItems.size + 3
     SegmentedGroup(modifier = modifier) {
         feedbackItems.forEachIndexed { index, item ->
             SettingsSegmentNavigationRow(item = item, index = index, count = count)
         }
 
-        SegmentedTile(index = count - 2, count = count) {
+        SegmentedTile(index = count - 3, count = count) {
             // Title row, then a connected Google Play / GitHub pair in the Backup button style.
             Column(
                 modifier =
@@ -222,22 +223,30 @@ fun SettingsMoreOptions(
             }
         }
 
+        SegmentedTile(index = count - 2, count = count, onClick = { openPrivacyPolicy(context) }) {
+            SettingsLinkLabel(R.string.common_privacy_policy)
+        }
         SegmentedTile(index = count - 1, count = count, onClick = onOpenOssLicenses) {
-            Text(
-                text = stringResource(R.string.settings_open_source_licenses_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = DesignTokens.SpacingLarge,
-                            vertical = DesignTokens.SpacingLarge,
-                        ),
-            )
+            SettingsLinkLabel(R.string.settings_open_source_licenses_title)
         }
     }
+}
+
+@Composable
+private fun SettingsLinkLabel(@androidx.annotation.StringRes label: Int) {
+    Text(
+        text = stringResource(label),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+        textAlign = TextAlign.Center,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = DesignTokens.SpacingLarge,
+                    vertical = DesignTokens.SpacingLarge,
+                ),
+    )
 }
 
 /**

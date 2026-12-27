@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.fileConversion
 
+import com.tk.quicksearch.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,12 +21,20 @@ class FileSizeReducerTest {
 
     @Test
     fun `offers only files that can be made smaller`() {
-        listOf("a.JPG", "a.png", "a.heic", "a.mp4", "a.mkv", "a.mp3", "a.wav", "a.docx", "a.pptx", "a.xlsx", "a.pdf")
+        listOf("a.JPG", "a.png", "a.heic", "a.mp3", "a.wav", "a.docx", "a.pptx", "a.xlsx", "a.pdf")
             .forEach { assertTrue(it, canReduce(it)) }
         listOf("a.gif", "a.txt", "a.zip", "a.apk", "a").forEach { assertFalse(it, canReduce(it)) }
         assertFalse(canReduce("a", "image/gif"))
         assertTrue(canReduce("a", "image/png"))
         assertFalse(canReduce("a.heic", sdk = 27))
+    }
+
+    @Test
+    fun `video reduction is excluded on Google Play`() {
+        val enabled = BuildConfig.FLAVOR != "googlePlay"
+        assertEquals(enabled, canReduce("a.mp4"))
+        assertEquals(enabled, canReduce("a.mkv"))
+        assertEquals(enabled, canReduce("clip", "video/webm"))
     }
 
     @Test

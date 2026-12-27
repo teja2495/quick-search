@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen
 
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.core.CurrencyConverterStatus
 import com.tk.quicksearch.search.core.DictionaryStatus
 import com.tk.quicksearch.search.core.WeatherStatus
@@ -33,6 +34,12 @@ internal data class SearchCardVisibility(
     val showQuickSearchHelpCard: Boolean,
 )
 
+private val SearchUiState.speedTestEnabled: Boolean
+    get() = BuildConfig.INTERNET_SPEED_TEST && isBooleanSettingEnabled(SpeedTestSetting)
+
+internal fun SearchUiState.matchesSpeedTestQuery(query: String): Boolean =
+    speedTestEnabled && SpeedTestIntentParser.matches(query)
+
 internal fun searchCardVisibility(
     state: SearchUiState,
     activeCustomToolPresent: Boolean,
@@ -41,7 +48,6 @@ internal fun searchCardVisibility(
     val isWorldClockAliasMode = state.isWorldClockAliasMode
     val isDictionaryAliasMode = state.isDictionaryAliasMode
     val isWeatherAliasMode = state.isWeatherAliasMode
-    val speedTestEnabled = state.isBooleanSettingEnabled(SpeedTestSetting)
     val toolResults =
             ToolResultVisibility(
                 calculator = state.calculatorState.isVisible,
@@ -57,7 +63,7 @@ internal fun searchCardVisibility(
                 weather =
                     (state.weatherEnabled || isWeatherAliasMode) &&
                         state.weatherState.status != WeatherStatus.Idle,
-                speedTest = speedTestEnabled && state.speedTestState.status != SpeedTestStatus.Idle,
+                speedTest = state.speedTestEnabled && state.speedTestState.status != SpeedTestStatus.Idle,
                 placeFinder =
                     state.isPlaceFinderAliasMode && state.placeFinderState.status != PlaceFinderStatus.Idle,
             )
@@ -140,10 +146,9 @@ internal fun searchCardVisibility(
                     state.detectedCustomToolId == null &&
                     state.detectedTaskerIntentId == null
     val showSpeedTestCard =
-            speedTestEnabled &&
-                    hasNoActiveAlias &&
+            hasNoActiveAlias &&
                     !toolResults.any &&
-                    SpeedTestIntentParser.matches(trimmedQuery)
+                    state.matchesSpeedTestQuery(trimmedQuery)
     val showPlaceFinderSearchCard =
             state.isPlaceFinderAliasMode && !toolResults.any && trimmedQuery.isNotBlank()
     // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.

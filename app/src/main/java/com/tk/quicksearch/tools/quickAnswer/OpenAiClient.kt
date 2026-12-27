@@ -10,7 +10,7 @@ import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
-import java.net.URL
+import javax.net.ssl.HttpsURLConnection
 
 /**
  * Lightweight client for fetching direct answers from the OpenAI Chat Completions API.
@@ -42,9 +42,10 @@ class OpenAiClient(
         ): Result<List<LlmTextModel>> =
             withCancellableHttp {
                 runCatching {
-                    val url = URL("${baseUrl.trim().trimEnd('/')}/models")
+                    val url = aiRequestUrl(baseUrl, "models")
                     val connection =
-                        (url.openConnection() as HttpURLConnection).trackCancellation().apply {
+                        (url.openConnection() as HttpsURLConnection).trackCancellation().apply {
+                            instanceFollowRedirects = false
                             requestMethod = "GET"
                             setRequestProperty("Authorization", "Bearer $apiKey")
                             connectTimeout = 15000
@@ -156,9 +157,10 @@ class OpenAiClient(
     ): Result<String> {
         var connection: HttpURLConnection? = null
         return try {
-            val url = URL("${baseUrl.trim().trimEnd('/')}/chat/completions")
+            val url = aiRequestUrl(baseUrl, "chat/completions")
             connection =
-                (url.openConnection() as HttpURLConnection).trackCancellation().apply {
+                (url.openConnection() as HttpsURLConnection).trackCancellation().apply {
+                    instanceFollowRedirects = false
                     requestMethod = "POST"
                     setRequestProperty("Authorization", "Bearer $apiKey")
                     setRequestProperty("Content-Type", "application/json")

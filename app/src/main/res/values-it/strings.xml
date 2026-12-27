@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">Conversione in %1$s…</string>
     <string name="file_conversion_waiting">In attesa di iniziare</string>
     <string name="file_conversion_background">Converti in background</string>
+    <string name="file_conversion_keep_open">Tieni aperto Quick Search fino al termine dell’operazione.</string>
     <string name="file_conversion_stop">Interrompi</string>
     <string name="file_conversion_failed">Impossibile convertire questo file</string>
     <string name="file_conversion_saved">File convertito salvato in Download</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">Mostra nelle app recenti</string>
     <string name="show_in_recents_toggle_desc">Mostra Quick Search nelle app recenti del tuo dispositivo</string>
     <string name="web_search_suggestions_title">Suggerimenti web</string>
-    <string name="web_search_suggestions_desc">Suggerisce ricerche mentre digiti</string>
+    <string name="web_search_suggestions_desc">Invia ciò che digiti a Google per ricevere suggerimenti, anche nelle ricerche locali.</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">Configura le chiavi API per accedere ai modelli dei rispettivi fornitori AI.</string>
     <string name="settings_api_key_setup_nav_desc">Aggiungi o rimuovi le chiavi API dei fornitori</string>
     <string name="settings_configure_api_key_title">Configura chiave API</string>
-    <string name="settings_custom_provider_base_url_hint">Esempio: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Inserisci un indirizzo HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">URL di base</string>
     <string name="custom_provider_models_load_failed">Impossibile caricare i modelli da questo provider: %1$s</string>
     <string name="error_local_network_permission">Consenti Dispositivi nelle vicinanze per Quick Search nelle impostazioni Android per raggiungere questo server locale.</string>
@@ -1169,7 +1170,7 @@
     <string name="settings_feedback_developer_made_by">Sviluppata da</string>
     <string name="settings_feedback_github_desc">Visualizza il codice sorgente di questo progetto su GitHub</string>
     <string name="settings_feedback_github_title">Sviluppo</string>
-    <string name="settings_feedback_rate_desc">Lascia una valutazione a 5 stelle se trovi utile questa app 🙏</string>
+    <string name="settings_feedback_rate_desc">Condividi la tua esperienza con Quick Search</string>
     <string name="settings_feedback_rate_title">Valuta Quick Search</string>
     <string name="settings_feedback_send_desc">Segnala bug o richiedi funzionalità</string>
     <string name="settings_feedback_send_title">Invia feedback</string>
@@ -1236,8 +1237,8 @@
     <string name="check_internet_speed">Verifica velocità internet</string>
     <string name="speed_test_toggle_title">Test di velocità internet</string>
     <string name="speed_test_toggle_desc">Misura la velocità di download e upload</string>
-    <string name="speed_test_consent">Il test è eseguito da Measurement Lab (M-Lab), che pubblica il tuo indirizzo IP e i risultati come dati aperti. Può consumare diverse centinaia di MB di dati.</string>
-    <string name="speed_test_privacy_policy">Informativa sulla privacy</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) pubblica il tuo indirizzo IP, la posizione approssimativa che ne ricava e i risultati come dati aperti. Il test può consumare diverse centinaia di MB.</string>
+    <string name="common_privacy_policy">Informativa sulla privacy</string>
     <string name="speed_test_start">Accetta e avvia</string>
     <string name="speed_test_again">Ripeti test</string>
     <string name="speed_test_download">Download</string>
@@ -1443,7 +1444,7 @@
     <string name="permissions_reminder_dialog_message">Se in seguito dovessi cambiare idea sull\u2019autorizzazione %1$s, potrai concederla dalle impostazioni dell\u2019app.</string>
     <string name="permissions_reminder_dialog_title">Autorizzazioni non concesse</string>
     <string name="permissions_trust_optional">Ogni autorizzazione è facoltativa</string>
-    <string name="permissions_trust_on_device">I tuoi dati restano sul dispositivo</string>
+    <string name="permissions_trust_on_device">I risultati locali vengono cercati sul dispositivo</string>
     <string name="permissions_trust_open_source">Completamente open source</string>
     <string name="permissions_trust_view_code">Vedi codice</string>
     <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi.</string>

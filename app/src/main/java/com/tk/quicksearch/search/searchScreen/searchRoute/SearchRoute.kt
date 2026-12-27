@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchRoute
 
+import com.tk.quicksearch.search.searchScreen.matchesSpeedTestQuery
 import com.tk.quicksearch.search.nudge.performNudgeAction
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
@@ -586,7 +587,7 @@ fun SearchRoute(
                                     uiState.weatherLocationConfigured || weatherQuery.requestedLocation?.isNotBlank() == true
                                 } == true ->
                             viewModel.executeWeatherLookup()
-                        uiState.isBooleanSettingEnabled(com.tk.quicksearch.tools.speedTest.SpeedTestSetting) && com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser.matches(trimmedQuery) -> viewModel.executeSpeedTest()
+                        uiState.matchesSpeedTestQuery(trimmedQuery) -> viewModel.executeSpeedTest()
                         else -> viewModel.openSearchTarget(query, target)
                     }
                 } else {

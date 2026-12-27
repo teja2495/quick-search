@@ -120,6 +120,7 @@
     <string name="file_conversion_converting">%1$s に変換中…</string>
     <string name="file_conversion_waiting">開始待ち</string>
     <string name="file_conversion_background">バックグラウンドで変換</string>
+    <string name="file_conversion_keep_open">処理が完了するまで Quick Search を開いたままにしてください。</string>
     <string name="file_conversion_stop">停止</string>
     <string name="file_conversion_failed">このファイルを変換できませんでした</string>
     <string name="file_conversion_saved">変換したファイルをダウンロードに保存しました</string>
@@ -393,7 +394,7 @@
     <string name="show_in_recents_toggle_title">最近使用したアプリに表示</string>
     <string name="show_in_recents_toggle_desc">端末の最近使用したアプリ画面にQuick Searchを表示</string>
     <string name="web_search_suggestions_title">ウェブ検索候補</string>
-    <string name="web_search_suggestions_desc">入力中に検索候補を表示</string>
+    <string name="web_search_suggestions_desc">端末内の検索時も入力内容を Google に送信して候補を表示します。</string>
 
     <!-- ============================================================================
          Apps
@@ -1042,7 +1043,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_desc">各AIプロバイダーのモデルにアクセスするためのAPIキーを設定します。</string>
     <string name="settings_api_key_setup_nav_desc">プロバイダーのAPIキーの追加または削除</string>
     <string name="settings_configure_api_key_title">APIキーを設定</string>
-    <string name="settings_custom_provider_base_url_hint">例: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">HTTPS アドレスを入力してください (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">ベースURL</string>
     <string name="custom_provider_models_load_failed">このプロバイダーからモデルを読み込めませんでした: %1$s</string>
     <string name="error_local_network_permission">このローカルサーバーに接続するには、Androidの設定でQuick Searchに「付近のデバイス」を許可してください。</string>
@@ -1169,7 +1170,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">制作者</string>
     <string name="settings_feedback_github_desc">GitHubでこのプロジェクトのソースコードを表示</string>
     <string name="settings_feedback_github_title">開発</string>
-    <string name="settings_feedback_rate_desc">このアプリが役に立った場合は、ぜひ星5つの評価をお願いします 🙏</string>
+    <string name="settings_feedback_rate_desc">Quick Search の使用感をお聞かせください</string>
     <string name="settings_feedback_rate_title">Quick Searchを評価</string>
     <string name="settings_feedback_send_desc">バグの報告や機能のリクエスト</string>
     <string name="settings_feedback_send_title">フィードバックを送信</string>
@@ -1236,8 +1237,8 @@ www.google.com/search?q={{query}}</string>
     <string name="check_internet_speed">インターネット速度を測定</string>
     <string name="speed_test_toggle_title">インターネット速度テスト</string>
     <string name="speed_test_toggle_desc">ダウンロードとアップロードの速度を測定</string>
-    <string name="speed_test_consent">このテストはMeasurement Lab（M-Lab）が実施し、IPアドレスと結果をオープンデータとして公開します。数百MBのデータを使用する場合があります。</string>
-    <string name="speed_test_privacy_policy">プライバシーポリシー</string>
+    <string name="speed_test_consent">Measurement Lab（M-Lab）は、IP アドレス、そこから推定したおおよその位置、テスト結果をオープンデータとして公開します。テストには数百 MB のデータを使用する場合があります。</string>
+    <string name="common_privacy_policy">プライバシーポリシー</string>
     <string name="speed_test_start">同意して開始</string>
     <string name="speed_test_again">もう一度測定</string>
     <string name="speed_test_download">ダウンロード</string>
@@ -1442,7 +1443,7 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_reminder_dialog_message">後から %1$s の権限が必要になった場合は、アプリの設定からいつでも許可できます。</string>
     <string name="permissions_reminder_dialog_title">権限が許可されていません</string>
     <string name="permissions_trust_optional">すべての権限は任意です</string>
-    <string name="permissions_trust_on_device">データは端末から出ません</string>
+    <string name="permissions_trust_on_device">端末内の検索結果は端末上で照合されます</string>
     <string name="permissions_trust_open_source">完全オープンソース</string>
     <string name="permissions_trust_view_code">コードを見る</string>
     <string name="permissions_usage_desc">今日アプリを使用した時間を表示するために必要です。</string>

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.appSettings
 
 import androidx.annotation.StringRes
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
@@ -207,7 +208,12 @@ enum class BooleanSettings(val setting: BooleanSetting) {
 }
 
 internal val registeredBooleanSettings: List<BooleanSetting>
-    get() = BooleanSettings.entries.map { it.setting } + SearchToolType.entries.map { it.setting } + SpeedTestSetting + PlaceFinderSetting
+    get() = buildList {
+        BooleanSettings.entries.mapTo(this) { it.setting }
+        SearchToolType.entries.mapTo(this) { it.setting }
+        if (BuildConfig.INTERNET_SPEED_TEST) add(SpeedTestSetting)
+        add(PlaceFinderSetting)
+    }
 
 /** Reuses the startup preference batch. Unset keys are resolved by the definition's default. */
 internal fun readBooleanSettings(preferences: Map<String, *>): Map<String, Boolean> =

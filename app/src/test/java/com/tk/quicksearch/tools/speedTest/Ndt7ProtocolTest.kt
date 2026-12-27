@@ -17,6 +17,8 @@ class Ndt7ProtocolTest {
                   {"location":{"city":"Paris","country":"FR"},"urls":{
                     "wss:///ndt/v7/download":"wss://a/download?token=1","wss:///ndt/v7/upload":"wss://a/upload?token=2"}},
                   {"urls":{"wss:///ndt/v7/download":"wss://b/download"}},
+                  {"urls":{"wss:///ndt/v7/download":"ws://a/down","wss:///ndt/v7/upload":"wss://a/up"}},
+                  {"urls":{"wss:///ndt/v7/download":"wss://b/down","wss:///ndt/v7/upload":"ws://b/up"}},
                   {"urls":{"wss:///ndt/v7/download":"wss://c/download","wss:///ndt/v7/upload":"wss://c/upload"}}
                 ]}
                 """,

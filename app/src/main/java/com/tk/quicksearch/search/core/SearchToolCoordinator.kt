@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.core
 
 import android.content.Context
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.tools.aiTools.ConfirmedDictionaryQuery
@@ -581,6 +582,7 @@ internal class SearchToolCoordinator(
 
     /** Starts a speed test, or first asks to agree to what M-Lab publishes about it. */
     fun executeSpeedTest() {
+        if (!BuildConfig.INTERNET_SPEED_TEST) return
         val trimmedQuery = currentQueryProvider().trim()
         if (!userPreferences.isBooleanSettingEnabled(SpeedTestSetting)) return
         if (!SpeedTestIntentParser.matches(trimmedQuery)) return
@@ -613,6 +615,7 @@ internal class SearchToolCoordinator(
     }
 
     fun acceptSpeedTestConsent() {
+        if (!BuildConfig.INTERNET_SPEED_TEST) return
         userPreferences.setSpeedTestConsent()
         executeSpeedTest()
     }

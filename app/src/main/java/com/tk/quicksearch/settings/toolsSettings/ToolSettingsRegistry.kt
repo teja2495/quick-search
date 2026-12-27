@@ -1,6 +1,7 @@
 package com.tk.quicksearch.settings.toolsSettings
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.appSettings.AppSettingsTarget
 import com.tk.quicksearch.search.appSettings.AppSettingsToggleKey
@@ -131,7 +132,9 @@ internal object ToolSettingsRegistry {
                 booleanSetting = PlaceFinderSetting,
             ),
         )
-        (inlineTools + standaloneTools).sortedBy { it.settingsOrder }
+        (inlineTools + standaloneTools)
+            .filter { BuildConfig.INTERNET_SPEED_TEST || it.booleanSetting != SpeedTestSetting }
+            .sortedBy { it.settingsOrder }
     }
 
     fun definitionFor(id: String): ToolSettingDefinition? =

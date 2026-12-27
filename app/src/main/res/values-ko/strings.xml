@@ -120,6 +120,7 @@
     <string name="file_conversion_converting">%1$s(으)로 변환 중…</string>
     <string name="file_conversion_waiting">시작 대기 중</string>
     <string name="file_conversion_background">백그라운드에서 변환</string>
+    <string name="file_conversion_keep_open">작업이 끝날 때까지 Quick Search를 열어 두세요.</string>
     <string name="file_conversion_stop">중지</string>
     <string name="file_conversion_failed">이 파일을 변환할 수 없습니다</string>
     <string name="file_conversion_saved">변환한 파일을 다운로드 폴더에 저장했습니다.</string>
@@ -393,7 +394,7 @@
     <string name="show_in_recents_toggle_title">최근 앱에 표시</string>
     <string name="show_in_recents_toggle_desc">기기의 최근 앱 목록에 Quick Search 표시</string>
     <string name="web_search_suggestions_title">웹 검색어 추천</string>
-    <string name="web_search_suggestions_desc">입력하는 동안 검색어 추천</string>
+    <string name="web_search_suggestions_desc">기기에서 검색할 때도 입력한 내용을 Google에 보내 추천을 받습니다.</string>
 
     <!-- ============================================================================
          Apps
@@ -1025,7 +1026,7 @@
     <string name="settings_api_key_setup_desc">각 AI 제공업체의 모델을 사용하려면 API 키를 설정하세요.</string>
     <string name="settings_api_key_setup_nav_desc">제공업체 API 키 추가 또는 삭제</string>
     <string name="settings_configure_api_key_title">API 키 설정</string>
-    <string name="settings_custom_provider_base_url_hint">예: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">HTTPS 주소를 입력하세요 (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">기본 URL</string>
     <string name="custom_provider_models_load_failed">이 제공업체의 모델을 불러오지 못했습니다. %1$s</string>
     <string name="error_local_network_permission">이 로컬 서버에 연결하려면 Android 설정에서 Quick Search에 근처 기기를 허용하세요.</string>
@@ -1152,7 +1153,7 @@
     <string name="settings_feedback_developer_made_by">개발자</string>
     <string name="settings_feedback_github_desc">GitHub에서 이 프로젝트의 소스 코드 보기</string>
     <string name="settings_feedback_github_title">개발</string>
-    <string name="settings_feedback_rate_desc">앱이 유용하다면 별 5개를 남겨 주세요 🙏</string>
+    <string name="settings_feedback_rate_desc">Quick Search 사용 경험을 공유해 주세요</string>
     <string name="settings_feedback_rate_title">Quick Search 평가하기</string>
     <string name="settings_feedback_send_desc">버그 신고 또는 기능 요청</string>
     <string name="settings_feedback_send_title">의견 보내기</string>
@@ -1219,8 +1220,8 @@
     <string name="check_internet_speed">인터넷 속도 확인</string>
     <string name="speed_test_toggle_title">인터넷 속도 테스트</string>
     <string name="speed_test_toggle_desc">다운로드 및 업로드 속도 측정</string>
-    <string name="speed_test_consent">이 테스트는 Measurement Lab(M-Lab)에서 실행하며, IP 주소와 결과를 공개 데이터로 게시합니다. 수백 MB의 데이터를 사용할 수 있습니다.</string>
-    <string name="speed_test_privacy_policy">개인정보처리방침</string>
+    <string name="speed_test_consent">Measurement Lab(M-Lab)은 IP 주소, 이를 통해 추정한 대략적인 위치와 테스트 결과를 공개 데이터로 게시합니다. 테스트에 수백 MB의 데이터가 사용될 수 있습니다.</string>
+    <string name="common_privacy_policy">개인정보처리방침</string>
     <string name="speed_test_start">동의하고 시작</string>
     <string name="speed_test_again">다시 테스트</string>
     <string name="speed_test_download">다운로드</string>
@@ -1425,7 +1426,7 @@
     <string name="permissions_reminder_dialog_message">나중에 %1$s 권한이 필요해지면 앱 설정에서 허용할 수 있습니다.</string>
     <string name="permissions_reminder_dialog_title">권한이 허용되지 않음</string>
     <string name="permissions_trust_optional">모든 권한은 선택 사항</string>
-    <string name="permissions_trust_on_device">데이터는 기기에 보관</string>
+    <string name="permissions_trust_on_device">로컬 검색 결과는 기기에서 찾습니다</string>
     <string name="permissions_trust_open_source">전체 소스 코드 공개</string>
     <string name="permissions_trust_view_code">코드 보기</string>
     <string name="permissions_usage_desc">오늘 앱을 사용한 시간을 표시하는 데 필요합니다.</string>

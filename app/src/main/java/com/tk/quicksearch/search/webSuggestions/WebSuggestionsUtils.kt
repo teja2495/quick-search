@@ -18,6 +18,7 @@ object WebSuggestionsUtils {
     private val client =
         OkHttpClient
             .Builder()
+            .followSslRedirects(false)
             .connectTimeout(3, TimeUnit.SECONDS)
             .readTimeout(3, TimeUnit.SECONDS)
             .build()

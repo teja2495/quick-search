@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">%1$s కి మారుస్తోంది…</string>
     <string name="file_conversion_waiting">ప్రారంభం కోసం వేచి ఉంది</string>
     <string name="file_conversion_background">నేపథ్యంలో మార్చు</string>
+    <string name="file_conversion_keep_open">ప్రక్రియ పూర్తయ్యే వరకు Quick Search తెరిచి ఉంచండి.</string>
     <string name="file_conversion_stop">ఆపు</string>
     <string name="file_conversion_failed">ఈ ఫైల్‌ను మార్చడం సాధ్యం కాలేదు</string>
     <string name="file_conversion_saved">మార్చిన ఫైల్ డౌన్‌లోడ్‌లలో సేవ్ చేయబడింది</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">ఇటీవలి యాప్‌లలో చూపించు</string>
     <string name="show_in_recents_toggle_desc">మీ పరికరంలోని ఇటీవలి యాప్‌లలో Quick Searchను చూపించు</string>
     <string name="web_search_suggestions_title">వెబ్ సూచనలు</string>
-    <string name="web_search_suggestions_desc">టైప్ చేస్తున్నప్పుడు శోధనలను సూచించు</string>
+    <string name="web_search_suggestions_desc">స్థానికంగా వెతికేటప్పుడు కూడా సూచనల కోసం మీరు టైప్ చేసే వచనాన్ని Googleకి పంపండి.</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">సంబంధిత AI ప్రొవైడర్ నుండి మోడల్‌లను యాక్సెస్ చేయడానికి API కీలను కాన్ఫిగర్ చేయండి.</string>
     <string name="settings_api_key_setup_nav_desc">ప్రొవైడర్ API కీలను జోడించండి లేదా తీసివేయండి</string>
     <string name="settings_configure_api_key_title">API కీని కాన్ఫిగర్ చేయండి</string>
-    <string name="settings_custom_provider_base_url_hint">ఉదాహరణ: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">HTTPS చిరునామాను నమోదు చేయండి (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">బేస్ URL (Base URL)</string>
     <string name="custom_provider_models_load_failed">ఈ ప్రొవైడర్ నుండి మోడల్‌లను లోడ్ చేయడం సాధ్యం కాలేదు: %1$s</string>
     <string name="error_local_network_permission">ఈ లోకల్ సర్వర్‌ను చేరుకోవడానికి Android సెట్టింగ్‌లలో Quick Search కోసం సమీపంలోని పరికరాలను అనుమతించండి.</string>
@@ -1168,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">రూపొందించినవారు</string>
     <string name="settings_feedback_github_desc">GitHub లో ఈ ప్రాజెక్ట్ యొక్క సోర్స్ కోడ్‌ను వీక్షించండి</string>
     <string name="settings_feedback_github_title">డెవలప్‌మెంట్</string>
-    <string name="settings_feedback_rate_desc">ఈ యాప్ మీకు ఉపయోగకరంగా అనిపిస్తే 5 స్టార్ రేటింగ్ ఇవ్వండి 🙏</string>
+    <string name="settings_feedback_rate_desc">Quick Search వాడిన మీ అనుభవాన్ని పంచుకోండి</string>
     <string name="settings_feedback_rate_title">Quick Search కి రేటింగ్ ఇవ్వండి</string>
     <string name="settings_feedback_send_desc">లోపాలను నివేదించండి లేదా ఫీచర్లను అభ్యర్థించండి</string>
     <string name="settings_feedback_send_title">ఫీడ్‌బ్యాక్ పంపండి</string>
@@ -1235,8 +1236,8 @@
     <string name="check_internet_speed">ఇంటర్నెట్ వేగం చూడండి</string>
     <string name="speed_test_toggle_title">ఇంటర్నెట్ వేగ పరీక్ష</string>
     <string name="speed_test_toggle_desc">డౌన్‌లోడ్, అప్‌లోడ్ వేగాన్ని కొలవండి</string>
-    <string name="speed_test_consent">ఈ పరీక్షను Measurement Lab (M-Lab) నిర్వహిస్తుంది, ఇది మీ IP చిరునామాను, ఫలితాలను ఓపెన్ డేటాగా ప్రచురిస్తుంది. దీనికి కొన్ని వందల MB డేటా ఖర్చు కావచ్చు.</string>
-    <string name="speed_test_privacy_policy">గోప్యతా విధానం</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) మీ IP చిరునామా, దాని ఆధారంగా అంచనా వేసిన స్థానం, ఫలితాలను బహిరంగ డేటాగా ప్రచురిస్తుంది. పరీక్షకు కొన్ని వందల MB ఖర్చు కావచ్చు.</string>
+    <string name="common_privacy_policy">గోప్యతా విధానం</string>
     <string name="speed_test_start">అంగీకరించి ప్రారంభించు</string>
     <string name="speed_test_again">మళ్ళీ పరీక్షించు</string>
     <string name="speed_test_download">డౌన్‌లోడ్</string>
@@ -1442,7 +1443,7 @@
     <string name="permissions_reminder_dialog_message">ఒకవేళ మీరు తర్వాత %1$s అనుమతి గురించి మీ నిర్ణయాన్ని మార్చుకుంటే, మీరు యాప్ సెట్టింగ్‌ల నుండి అనుమతిని మంజూరు చేయవచ్చు.</string>
     <string name="permissions_reminder_dialog_title">అనుమతులు మంజూరు చేయబడలేదు</string>
     <string name="permissions_trust_optional">ప్రతి అనుమతి ఐచ్ఛికం</string>
-    <string name="permissions_trust_on_device">మీ డేటా పరికరంలోనే ఉంటుంది</string>
+    <string name="permissions_trust_on_device">స్థానిక ఫలితాలను మీ పరికరంలోనే వెతుకుతాం</string>
     <string name="permissions_trust_open_source">పూర్తిగా ఓపెన్ సోర్స్</string>
     <string name="permissions_trust_view_code">కోడ్ చూడండి</string>
     <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి అవసరం.</string>

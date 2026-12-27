@@ -18,26 +18,18 @@ class WebSuggestionHandler(
     private val webSuggestionsCount: Int
         get() = userPreferences.getWebSuggestionsCount()
     private var webSuggestionsJob: Job? = null
-    override var isEnabled: Boolean = userPreferences.areWebSuggestionsEnabled()
-        private set
+    override val isEnabled: Boolean
+        get() = userPreferences.areWebSuggestionsEnabled()
 
-    fun reloadFromPreferences(): Boolean {
-        isEnabled = userPreferences.areWebSuggestionsEnabled()
-        return isEnabled
-    }
+    fun reloadFromPreferences(): Boolean = isEnabled.also { if (!it) cancelSuggestions() }
 
     fun setEnabled(enabled: Boolean) {
-        scope.launch(Dispatchers.IO) {
-            userPreferences.setWebSuggestionsEnabled(enabled)
-            isEnabled = enabled
-
-            // Update UI state
-            uiStateUpdater { it.copy(webSuggestionsEnabled = enabled) }
-
-            // If disabling web suggestions, clear any existing suggestions
-            if (!enabled) {
-                uiStateUpdater { it.copy(webSuggestions = emptyList(), webSuggestionsLoading = false) }
-            }
+        // SharedPreferences.apply publishes the choice immediately and writes to disk asynchronously.
+        userPreferences.setWebSuggestionsEnabled(enabled)
+        if (!enabled) webSuggestionsJob?.cancel()
+        uiStateUpdater { state ->
+            if (enabled) state.copy(webSuggestionsEnabled = true)
+            else state.copy(webSuggestionsEnabled = false, webSuggestions = emptyList(), webSuggestionsLoading = false)
         }
     }
 
@@ -67,7 +59,7 @@ class WebSuggestionHandler(
                     val versionMatches = activeVersion == currentQueryVersion
                     val queryMatches = activeQuery == trimmedQuery
 
-                    if (!versionMatches || !queryMatches) {
+                    if (!isEnabled || !versionMatches || !queryMatches) {
                         return@launch
                     }
 
@@ -81,7 +73,7 @@ class WebSuggestionHandler(
                         val finalVersionMatches = finalActiveVersion == currentQueryVersion
                         val finalQueryMatches = finalActiveQuery == trimmedQuery
 
-                        if (finalVersionMatches && finalQueryMatches) {
+                        if (isEnabled && finalVersionMatches && finalQueryMatches) {
                             val suggestionsToShow = suggestions.take(webSuggestionsCount)
 
                             uiStateUpdater { state ->

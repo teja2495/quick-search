@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.reminders.ReminderPermissions
 import com.tk.quicksearch.search.models.DeviceFile
@@ -91,7 +92,10 @@ internal fun FileConversionPopup(
         lastJob = FileConversionManager.jobs.value.firstOrNull { it.id == id }
         jobId = id
         // Asked for after starting, so the conversion doesn't wait on the answer.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !ReminderPermissions.hasPostNotifications(context)) {
+        if (BuildConfig.BACKGROUND_FILE_CONVERSION &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !ReminderPermissions.hasPostNotifications(context)
+        ) {
             notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
@@ -423,22 +427,32 @@ private fun ConversionStatus(
         else ->
             // Stacked, as "Convert in background" is too long to share a row in many languages.
             Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
-                ItemMenuButtonRow(
-                    listOf(
-                        ItemMenuRow(
-                            label =
-                                stringResource(
-                                    if (job.reduction == null) {
-                                        R.string.file_conversion_background
-                                    } else {
-                                        R.string.file_size_reduction_background
-                                    },
-                                ),
-                            icon = { Icon(imageVector = MaterialSymbols.ExpandMore, contentDescription = null) },
-                            onClick = onClose,
+                if (BuildConfig.BACKGROUND_FILE_CONVERSION) {
+                    ItemMenuButtonRow(
+                        listOf(
+                            ItemMenuRow(
+                                label =
+                                    stringResource(
+                                        if (job.reduction == null) {
+                                            R.string.file_conversion_background
+                                        } else {
+                                            R.string.file_size_reduction_background
+                                        },
+                                    ),
+                                icon = { Icon(imageVector = MaterialSymbols.ExpandMore, contentDescription = null) },
+                                onClick = onClose,
+                            ),
                         ),
-                    ),
-                )
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.file_conversion_keep_open),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge),
+                    )
+                }
                 ItemMenuButtonRow(
                     listOf(
                         ItemMenuRow(

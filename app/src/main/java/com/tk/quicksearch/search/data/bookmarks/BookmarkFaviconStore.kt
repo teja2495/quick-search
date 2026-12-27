@@ -9,7 +9,7 @@ import com.tk.quicksearch.searchEngines.downloadImageBytes
 import com.tk.quicksearch.searchEngines.normalizeImage
 import com.tk.quicksearch.searchEngines.readBytesUpTo
 import java.io.File
-import java.net.HttpURLConnection
+import javax.net.ssl.HttpsURLConnection
 import java.net.URL
 
 /**
@@ -79,10 +79,10 @@ class BookmarkFaviconStore(context: Context) {
 
     /** Downloads the site's favicon and saves it. Blocking network work; call off the main thread. */
     fun fetchAndSave(bookmarkId: Long, url: String): Boolean {
-        val origin = BookmarkUrls.originOf(url) ?: return false
+        val origin = BookmarkUrls.faviconOrigin(url) ?: return false
         val candidates =
             buildList {
-                addAll(declaredIconUrls(url))
+                addAll(declaredIconUrls(origin))
                 add("$origin/favicon.ico")
                 add("$origin/apple-touch-icon.png")
             }.distinct()
@@ -103,7 +103,7 @@ class BookmarkFaviconStore(context: Context) {
                 if (!rel.split(' ').any { it == "icon" || it == "apple-touch-icon" }) return@mapNotNull null
                 val href = attribute(tag, "href")?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                 if (href.endsWith(".svg", ignoreCase = true) || href.startsWith("data:")) return@mapNotNull null
-                val resolved = runCatching { URL(URL(pageUrl), href).toString() }.getOrNull()
+                val resolved = BookmarkUrls.resolveIcon(pageUrl, href)
                     ?: return@mapNotNull null
                 val size =
                     attribute(tag, "sizes")
@@ -118,11 +118,11 @@ class BookmarkFaviconStore(context: Context) {
     }
 
     private fun downloadPageHead(pageUrl: String): String? {
-        val connection = runCatching { URL(pageUrl).openConnection() as? HttpURLConnection }.getOrNull()
+        val connection = runCatching { URL(pageUrl).openConnection() as? HttpsURLConnection }.getOrNull()
             ?: return null
         connection.connectTimeout = TIMEOUT_MILLIS
         connection.readTimeout = TIMEOUT_MILLIS
-        connection.instanceFollowRedirects = true
+        connection.instanceFollowRedirects = false
         connection.setRequestProperty("User-Agent", "QuickSearch/1.0")
         return try {
             if (connection.responseCode !in 200..299) return null

@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">%1$s-এ রূপান্তর হচ্ছে…</string>
     <string name="file_conversion_waiting">শুরু হওয়ার অপেক্ষায়</string>
     <string name="file_conversion_background">ব্যাকগ্রাউন্ডে রূপান্তর করুন</string>
+    <string name="file_conversion_keep_open">কাজটি শেষ না হওয়া পর্যন্ত Quick Search খোলা রাখুন।</string>
     <string name="file_conversion_stop">থামান</string>
     <string name="file_conversion_failed">এই ফাইলটি রূপান্তর করা যায়নি</string>
     <string name="file_conversion_saved">রূপান্তরিত ফাইল ডাউনলোডে সংরক্ষিত</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">সাম্প্রতিক অ্যাপে দেখান</string>
     <string name="show_in_recents_toggle_desc">আপনার ডিভাইসের সাম্প্রতিক অ্যাপে Quick Search দেখান</string>
     <string name="web_search_suggestions_title">ওয়েব পরামর্শ</string>
-    <string name="web_search_suggestions_desc">টাইপ করার সাথে সাথে অনুসন্ধানের সাজেশন দেখান</string>
+    <string name="web_search_suggestions_desc">স্থানীয় অনুসন্ধানের সময়ও সাজেশনের জন্য আপনার লেখা Google-এ পাঠান।</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">সংশ্লিষ্ট AI প্রদানকারী থেকে মডেল অ্যাক্সেস করতে API কী কনফিগার করুন।</string>
     <string name="settings_api_key_setup_nav_desc">প্রদানকারী API কী যোগ করুন বা সরান</string>
     <string name="settings_configure_api_key_title">API কী কনফিগার করুন</string>
-    <string name="settings_custom_provider_base_url_hint">উদাহরণ: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">একটি HTTPS ঠিকানা লিখুন (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">বেস URL</string>
     <string name="custom_provider_models_load_failed">এই প্রদানকারী থেকে মডেলগুলি লোড করা যায়নি: %1$s।</string>
     <string name="error_local_network_permission">এই স্থানীয় সার্ভারে পৌঁছাতে Android সেটিংসে Quick Search-কে কাছাকাছি ডিভাইসের অনুমতি দিন।</string>
@@ -1168,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">দ্বারা তৈরি</string>
     <string name="settings_feedback_github_desc">GitHub-এ এই প্রকল্পের সোর্স কোড দেখুন</string>
     <string name="settings_feedback_github_title">উন্নয়ন</string>
-    <string name="settings_feedback_rate_desc">আপনি যদি এই অ্যাপটিকে দরকারী মনে করেন তাহলে একটি 5 তারা রেটিং দিন</string>
+    <string name="settings_feedback_rate_desc">Quick Search ব্যবহারের অভিজ্ঞতা শেয়ার করুন</string>
     <string name="settings_feedback_rate_title">Quick Search রেট দিন</string>
     <string name="settings_feedback_send_desc">বাগ রিপোর্ট করুন বা বৈশিষ্ট্য অনুরোধ করুন</string>
     <string name="settings_feedback_send_title">প্রতিক্রিয়া পাঠান</string>
@@ -1235,8 +1236,8 @@
     <string name="check_internet_speed">ইন্টারনেটের গতি দেখুন</string>
     <string name="speed_test_toggle_title">ইন্টারনেট গতি পরীক্ষা</string>
     <string name="speed_test_toggle_desc">ডাউনলোড ও আপলোডের গতি মাপুন</string>
-    <string name="speed_test_consent">পরীক্ষাটি Measurement Lab (M-Lab) চালায়, যা আপনার IP ঠিকানা ও ফলাফল উন্মুক্ত ডেটা হিসেবে প্রকাশ করে। এতে কয়েকশো MB ডেটা খরচ হতে পারে।</string>
-    <string name="speed_test_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) আপনার IP ঠিকানা, তা থেকে অনুমান করা আনুমানিক অবস্থান এবং ফলাফল উন্মুক্ত ডেটা হিসেবে প্রকাশ করে। পরীক্ষায় কয়েকশো MB খরচ হতে পারে।</string>
+    <string name="common_privacy_policy">গোপনীয়তা নীতি</string>
     <string name="speed_test_start">সম্মত হয়ে শুরু করুন</string>
     <string name="speed_test_again">আবার পরীক্ষা করুন</string>
     <string name="speed_test_download">ডাউনলোড</string>
@@ -1442,7 +1443,7 @@
     <string name="permissions_reminder_dialog_message">আপনি যদি পরে %1$s অনুমতির বিষয়ে আপনার মন পরিবর্তন করেন, আপনি অ্যাপ সেটিংস থেকে অনুমতি দিতে পারেন।</string>
     <string name="permissions_reminder_dialog_title">অনুমতি দেওয়া হয়নি</string>
     <string name="permissions_trust_optional">প্রতিটি অনুমতি ঐচ্ছিক</string>
-    <string name="permissions_trust_on_device">আপনার ডেটা ডিভাইসে থাকে</string>
+    <string name="permissions_trust_on_device">স্থানীয় ফলাফল আপনার ডিভাইসেই খোঁজা হয়</string>
     <string name="permissions_trust_open_source">সম্পূর্ণ ওপেন সোর্স</string>
     <string name="permissions_trust_view_code">কোড দেখুন</string>
     <string name="permissions_usage_desc">আজ আপনি অ্যাপগুলো কতক্ষণ ব্যবহার করেছেন তা দেখাতে এই অনুমতি দরকার।</string>

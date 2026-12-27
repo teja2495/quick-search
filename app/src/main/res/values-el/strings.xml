@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">Μετατροπή σε %1$s…</string>
     <string name="file_conversion_waiting">Αναμονή για έναρξη</string>
     <string name="file_conversion_background">Μετατροπή στο παρασκήνιο</string>
+    <string name="file_conversion_keep_open">Κράτησε το Quick Search ανοιχτό μέχρι να ολοκληρωθεί η διαδικασία.</string>
     <string name="file_conversion_stop">Διακοπή</string>
     <string name="file_conversion_failed">Δεν ήταν δυνατή η μετατροπή του αρχείου</string>
     <string name="file_conversion_saved">Το αρχείο που μετατράπηκε αποθηκεύτηκε στις Λήψεις</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">Εμφάνιση στις πρόσφατες εφαρμογές</string>
     <string name="show_in_recents_toggle_desc">Εμφάνιση του Quick Search στις πρόσφατες εφαρμογές της συσκευής σας</string>
     <string name="web_search_suggestions_title">Προτάσεις ιστού</string>
-    <string name="web_search_suggestions_desc">Προτάσεις αναζήτησης καθώς πληκτρολογείτε</string>
+    <string name="web_search_suggestions_desc">Στείλτε όσα πληκτρολογείτε στην Google για προτάσεις, ακόμη και σε τοπικές αναζητήσεις.</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">Διαμορφώστε τα κλειδιά API για πρόσβαση στα μοντέλα από τον αντίστοιχο πάροχο AI.</string>
     <string name="settings_api_key_setup_nav_desc">Προσθήκη ή κατάργηση κλειδιών API παρόχου</string>
     <string name="settings_configure_api_key_title">Διαμόρφωση κλειδιού API</string>
-    <string name="settings_custom_provider_base_url_hint">Παράδειγμα: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Εισαγάγετε μια διεύθυνση HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Βασικό URL</string>
     <string name="custom_provider_models_load_failed">Δεν ήταν δυνατή η φόρτωση μοντέλων από αυτόν τον πάροχο: %1$s</string>
     <string name="error_local_network_permission">Επιτρέψτε τις Συσκευές σε κοντινή απόσταση για το Quick Search στις ρυθμίσεις Android για πρόσβαση σε αυτόν τον τοπικό διακομιστή.</string>
@@ -1168,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">Δημιουργήθηκε από</string>
     <string name="settings_feedback_github_desc">Δείτε τον πηγαίο κώδικα αυτού του έργου στο GitHub</string>
     <string name="settings_feedback_github_title">Ανάπτυξη</string>
-    <string name="settings_feedback_rate_desc">Αφήστε μια αξιολόγηση 5 αστέρων εάν βρίσκετε αυτή την εφαρμογή χρήσιμη 🙏</string>
+    <string name="settings_feedback_rate_desc">Μοιραστείτε την εμπειρία σας με το Quick Search</string>
     <string name="settings_feedback_rate_title">Αξιολογήστε το Quick Search</string>
     <string name="settings_feedback_send_desc">Αναφέρετε σφάλματα ή ζητήστε νέες δυνατότητες</string>
     <string name="settings_feedback_send_title">Αποστολή σχολίων</string>
@@ -1235,8 +1236,8 @@
     <string name="check_internet_speed">Έλεγχος ταχύτητας internet</string>
     <string name="speed_test_toggle_title">Δοκιμή ταχύτητας internet</string>
     <string name="speed_test_toggle_desc">Μέτρηση ταχύτητας λήψης και μεταφόρτωσης</string>
-    <string name="speed_test_consent">Η δοκιμή εκτελείται από το Measurement Lab (M-Lab), το οποίο δημοσιεύει τη διεύθυνση IP σας και τα αποτελέσματα ως ανοιχτά δεδομένα. Μπορεί να καταναλώσει αρκετές εκατοντάδες MB δεδομένων.</string>
-    <string name="speed_test_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="speed_test_consent">Το Measurement Lab (M-Lab) δημοσιεύει τη διεύθυνση IP σας, την κατά προσέγγιση τοποθεσία που προκύπτει από αυτήν και τα αποτελέσματα ως ανοιχτά δεδομένα. Η δοκιμή μπορεί να καταναλώσει αρκετές εκατοντάδες MB.</string>
+    <string name="common_privacy_policy">Πολιτική απορρήτου</string>
     <string name="speed_test_start">Αποδοχή και έναρξη</string>
     <string name="speed_test_again">Νέα δοκιμή</string>
     <string name="speed_test_download">Λήψη</string>
@@ -1442,7 +1443,7 @@
     <string name="permissions_reminder_dialog_message">Εάν αλλάξετε γνώμη αργότερα σχετικά με την άδεια %1$s, μπορείτε να τη χορηγήσετε μέσα από τις ρυθμίσεις της εφαρμογής.</string>
     <string name="permissions_reminder_dialog_title">Οι άδειες δεν χορηγήθηκαν</string>
     <string name="permissions_trust_optional">Κάθε άδεια είναι προαιρετική</string>
-    <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
+    <string name="permissions_trust_on_device">Η αντιστοίχιση τοπικών αποτελεσμάτων γίνεται στη συσκευή σας</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
     <string name="permissions_trust_view_code">Προβολή κώδικα</string>
     <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα.</string>

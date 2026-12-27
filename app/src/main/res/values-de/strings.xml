@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">Wird in %1$s konvertiert…</string>
     <string name="file_conversion_waiting">Wartet auf Start</string>
     <string name="file_conversion_background">Im Hintergrund konvertieren</string>
+    <string name="file_conversion_keep_open">Lass Quick Search geöffnet, bis der Vorgang abgeschlossen ist.</string>
     <string name="file_conversion_stop">Stoppen</string>
     <string name="file_conversion_failed">Diese Datei konnte nicht konvertiert werden</string>
     <string name="file_conversion_saved">Konvertierte Datei in Downloads gespeichert</string>
@@ -395,7 +396,7 @@
     <string name="show_in_recents_toggle_title">In \"Zuletzt verwendete Apps\" anzeigen</string>
     <string name="show_in_recents_toggle_desc">Quick Search in den zuletzt verwendeten Apps auf deinem Gerät anzeigen</string>
     <string name="web_search_suggestions_title">Web-Vorschläge</string>
-    <string name="web_search_suggestions_desc">Suchvorschläge beim Tippen</string>
+    <string name="web_search_suggestions_desc">Eingaben für Vorschläge an Google senden, auch bei lokaler Suche.</string>
 
     <!-- ============================================================================
          Apps
@@ -1040,7 +1041,7 @@
     <string name="settings_api_key_setup_desc">API-Schlüssel konfigurieren, um auf Modelle des jeweiligen AI-Anbieters zuzugreifen.</string>
     <string name="settings_api_key_setup_nav_desc">Anbieter-API-Schlüssel hinzufügen oder entfernen</string>
     <string name="settings_configure_api_key_title">API-Schlüssel konfigurieren</string>
-    <string name="settings_custom_provider_base_url_hint">Beispiel: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Gib eine HTTPS-Adresse ein (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Basis-URL</string>
     <string name="custom_provider_models_load_failed">Modelle konnten von diesem Anbieter nicht geladen werden: %1$s</string>
     <string name="error_local_network_permission">Erlaube „Geräte in der Nähe“ für Quick Search in den Android-Einstellungen, um diesen lokalen Server zu erreichen.</string>
@@ -1168,7 +1169,7 @@
     <string name="settings_feedback_developer_made_by">Entwickelt von</string>
     <string name="settings_feedback_github_desc">Quellcode dieses Projekts auf GitHub anzeigen</string>
     <string name="settings_feedback_github_title">Entwicklung</string>
-    <string name="settings_feedback_rate_desc">Hinterlasse eine 5-Sterne-Bewertung, wenn du die App nützlich findest 🙏</string>
+    <string name="settings_feedback_rate_desc">Teile deine Erfahrungen mit Quick Search</string>
     <string name="settings_feedback_rate_title">Quick Search bewerten</string>
     <string name="settings_feedback_send_desc">Fehler melden oder neue Funktionen vorschlagen</string>
     <string name="settings_feedback_send_title">Feedback senden</string>
@@ -1235,8 +1236,8 @@
     <string name="check_internet_speed">Internetgeschwindigkeit testen</string>
     <string name="speed_test_toggle_title">Internet-Geschwindigkeitstest</string>
     <string name="speed_test_toggle_desc">Download- und Upload-Geschwindigkeit messen</string>
-    <string name="speed_test_consent">Der Test wird von Measurement Lab (M-Lab) durchgeführt, das deine IP-Adresse und die Ergebnisse als offene Daten veröffentlicht. Er kann mehrere hundert MB Daten verbrauchen.</string>
-    <string name="speed_test_privacy_policy">Datenschutzerklärung</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) veröffentlicht deine IP-Adresse, den daraus abgeleiteten ungefähren Standort und die Ergebnisse als offene Daten. Der Test kann mehrere hundert MB verbrauchen.</string>
+    <string name="common_privacy_policy">Datenschutzerklärung</string>
     <string name="speed_test_start">Zustimmen und starten</string>
     <string name="speed_test_again">Erneut testen</string>
     <string name="speed_test_download">Download</string>
@@ -1442,7 +1443,7 @@
     <string name="permissions_reminder_dialog_message">Wenn du es dir bezüglich der Berechtigung für %1$s später anders überlegst, kannst du sie in den App-Einstellungen erteilen.</string>
     <string name="permissions_reminder_dialog_title">Berechtigungen nicht erteilt</string>
     <string name="permissions_trust_optional">Jede Berechtigung ist optional</string>
-    <string name="permissions_trust_on_device">Deine Daten bleiben auf dem Gerät</string>
+    <string name="permissions_trust_on_device">Lokale Treffer werden auf dem Gerät ermittelt</string>
     <string name="permissions_trust_open_source">Vollständig Open Source</string>
     <string name="permissions_trust_view_code">Code ansehen</string>
     <string name="permissions_usage_desc">Erforderlich, um anzuzeigen, wie lange du deine Apps heute genutzt hast.</string>

@@ -124,6 +124,7 @@
     <string name="file_conversion_converting">Converting to %1$s…</string>
     <string name="file_conversion_waiting">Waiting to start</string>
     <string name="file_conversion_background">Convert in background</string>
+    <string name="file_conversion_keep_open">Keep Quick Search open until this finishes.</string>
     <string name="file_conversion_stop">Stop</string>
     <string name="file_conversion_failed">Couldn’t convert this file</string>
     <string name="file_conversion_saved">Saved converted file to downloads</string>
@@ -399,7 +400,7 @@
     <string name="show_in_recents_toggle_title">Show in Recent Apps</string>
     <string name="show_in_recents_toggle_desc">Show Quick Search in your device’s recent apps</string>
     <string name="web_search_suggestions_title">Web Suggestions</string>
-    <string name="web_search_suggestions_desc">Suggest searches as you type</string>
+    <string name="web_search_suggestions_desc">Send what you type to Google for suggestions, even during local searches.</string>
 
     <!-- ============================================================================
          Apps
@@ -1063,7 +1064,7 @@
     <string name="settings_api_key_setup_desc">Configure API keys to access models from the respective AI provider.</string>
     <string name="settings_api_key_setup_nav_desc">Add or remove provider API keys</string>
     <string name="settings_configure_api_key_title">Configure API key</string>
-    <string name="settings_custom_provider_base_url_hint">Example: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Enter an HTTPS address (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Base URL</string>
     <string name="custom_provider_models_load_failed">Couldn\'t load models from this provider: %1$s</string>
     <string name="error_local_network_permission">Allow Nearby devices for Quick Search in Android settings to reach this local server.</string>
@@ -1195,7 +1196,7 @@
     <string name="settings_feedback_developer_made_by">Made by</string>
     <string name="settings_feedback_github_desc">View this project\'s source code on GitHub</string>
     <string name="settings_feedback_github_title">Development</string>
-    <string name="settings_feedback_rate_desc">Leave a 5 star rating if you find this app useful 🙏</string>
+    <string name="settings_feedback_rate_desc">Share your experience with Quick Search</string>
     <string name="settings_feedback_rate_title">Rate Quick Search</string>
     <string name="settings_feedback_send_desc">Report bugs or request features</string>
     <string name="settings_feedback_send_title">Send Feedback</string>
@@ -1262,8 +1263,8 @@
     <string name="check_internet_speed">Check Internet Speed</string>
     <string name="speed_test_toggle_title">Internet Speed Test</string>
     <string name="speed_test_toggle_desc">Measure download and upload speed</string>
-    <string name="speed_test_consent">The test is run by Measurement Lab (M-Lab), which publishes your IP address and results as open data. It can use several hundred MB of data.</string>
-    <string name="speed_test_privacy_policy">Privacy policy</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) publishes your IP address, the approximate location inferred from it, and your results as open data. The test can use several hundred MB.</string>
+    <string name="common_privacy_policy">Privacy policy</string>
     <string name="speed_test_start">Agree and start</string>
     <string name="speed_test_again">Test again</string>
     <string name="speed_test_download">Download</string>
@@ -1472,7 +1473,7 @@
     <string name="permissions_reminder_dialog_message">If you later change your mind about %1$s permission, you can grant the permission from app settings.</string>
     <string name="permissions_reminder_dialog_title">Permissions Not Granted</string>
     <string name="permissions_trust_optional">Every permission is optional</string>
-    <string name="permissions_trust_on_device">Your data stays on the device</string>
+    <string name="permissions_trust_on_device">Local results are matched on your device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
     <string name="permissions_trust_view_code">View Code</string>
     <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today.</string>

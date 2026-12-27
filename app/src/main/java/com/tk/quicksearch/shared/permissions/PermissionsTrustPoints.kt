@@ -1,5 +1,6 @@
 package com.tk.quicksearch.shared.permissions
 
+import com.tk.quicksearch.app.navigation.openPrivacyPolicy
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import android.content.Intent
@@ -36,7 +37,7 @@ private const val SOURCE_CODE_URL = "https://github.com/teja2495/quick-search"
 
 /**
  * Compact checklist of the three promises shown at the top of both permissions pages:
- * every permission is optional, data stays on the device, and the code is public. The last
+ * every permission is optional, local matching runs on the device, and the code is public. The last
  * row carries a View code pill and opens the project's source code.
  */
 @Composable
@@ -56,13 +57,18 @@ fun PermissionsTrustPoints(modifier: Modifier = Modifier) {
         modifier = modifier,
     ) {
         TrustPointLine(text = AnnotatedString(stringResource(R.string.permissions_trust_optional)), accent = accent)
-        TrustPointLine(text = AnnotatedString(stringResource(R.string.permissions_trust_on_device)), accent = accent)
+        TrustPointLine(
+            text = AnnotatedString(stringResource(R.string.permissions_trust_on_device)),
+            accent = accent,
+            onClick = { openPrivacyPolicy(context) },
+            trailing = { LinkPill(stringResource(R.string.common_privacy_policy)) },
+        )
         TrustPointLine(
             text = AnnotatedString(stringResource(R.string.permissions_trust_open_source)),
             accent = accent,
             onClick = openSource,
             modifier = Modifier.semantics { contentDescription = sourceDescription },
-            trailing = { ViewCodePill() },
+            trailing = { LinkPill(stringResource(R.string.permissions_trust_view_code)) },
         )
     }
 }
@@ -114,7 +120,7 @@ private fun TrustPointLine(
 }
 
 @Composable
-private fun ViewCodePill() {
+private fun LinkPill(label: String) {
     Row(
         modifier =
             Modifier
@@ -127,7 +133,7 @@ private fun ViewCodePill() {
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
     ) {
         Text(
-            text = stringResource(R.string.permissions_trust_view_code),
+            text = label,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

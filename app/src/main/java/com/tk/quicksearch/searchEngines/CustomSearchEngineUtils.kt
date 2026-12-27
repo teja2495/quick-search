@@ -13,7 +13,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.CustomSearchEngine
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
-import java.net.HttpURLConnection
+import javax.net.ssl.HttpsURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.Locale
@@ -148,10 +148,10 @@ fun fetchFaviconAsBase64(normalizedTemplate: String): String? {
 }
 
 internal fun downloadImageBytes(url: String): ByteArray? {
-    val connection = (URL(url).openConnection() as? HttpURLConnection) ?: return null
+    val connection = (URL(url).openConnection() as? HttpsURLConnection) ?: return null
     connection.connectTimeout = 5000
     connection.readTimeout = 5000
-    connection.instanceFollowRedirects = true
+    connection.instanceFollowRedirects = false
     connection.requestMethod = "GET"
     connection.setRequestProperty("User-Agent", "QuickSearch/1.0")
 

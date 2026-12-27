@@ -121,6 +121,7 @@
     <string name="file_conversion_converting">正在转换为 %1$s…</string>
     <string name="file_conversion_waiting">等待开始</string>
     <string name="file_conversion_background">在后台转换</string>
+    <string name="file_conversion_keep_open">请保持 Quick Search 打开，直到处理完成。</string>
     <string name="file_conversion_stop">停止</string>
     <string name="file_conversion_failed">无法转换此文件</string>
     <string name="file_conversion_saved">转换后的文件已保存到“下载”</string>
@@ -394,7 +395,7 @@
     <string name="show_in_recents_toggle_title">在最近使用的应用中显示</string>
     <string name="show_in_recents_toggle_desc">在设备的最近使用应用中显示 Quick Search</string>
     <string name="web_search_suggestions_title">网络联想建议</string>
-    <string name="web_search_suggestions_desc">输入时提供搜索建议</string>
+    <string name="web_search_suggestions_desc">将输入的内容发送给 Google 以获取建议，包括在本地搜索时。</string>
 
     <!-- ============================================================================
          Apps
@@ -1026,7 +1027,7 @@
     <string name="settings_api_key_setup_desc">配置 API 密钥以访问对应 AI 提供商的模型。</string>
     <string name="settings_api_key_setup_nav_desc">添加或移除提供商的 API 密钥</string>
     <string name="settings_configure_api_key_title">配置 API 密钥</string>
-    <string name="settings_custom_provider_base_url_hint">例如：https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">请输入 HTTPS 地址 (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">接口根地址 (Base URL)</string>
     <string name="custom_provider_models_load_failed">无法从此提供商加载模型：%1$s</string>
     <string name="error_local_network_permission">请在 Android 设置中为 Quick Search 允许“附近的设备”，以访问此本地服务器。</string>
@@ -1153,7 +1154,7 @@
     <string name="settings_feedback_developer_made_by">创作者</string>
     <string name="settings_feedback_github_desc">在 GitHub 上查看此开源项目的源码</string>
     <string name="settings_feedback_github_title">开发进度</string>
-    <string name="settings_feedback_rate_desc">如果您觉得本应用对您有所帮助，请留下 5 星好评 🙏</string>
+    <string name="settings_feedback_rate_desc">分享你使用 Quick Search 的体验</string>
     <string name="settings_feedback_rate_title">为 Quick Search 评分</string>
     <string name="settings_feedback_send_desc">反馈故障 Bug 或提交新功能需求</string>
     <string name="settings_feedback_send_title">发送反馈</string>
@@ -1220,8 +1221,8 @@
     <string name="check_internet_speed">检测网速</string>
     <string name="speed_test_toggle_title">网速测试</string>
     <string name="speed_test_toggle_desc">测量下载和上传速度</string>
-    <string name="speed_test_consent">测试由 Measurement Lab (M-Lab) 提供，它会将您的 IP 地址和测试结果作为开放数据公布。测试可能消耗数百 MB 流量。</string>
-    <string name="speed_test_privacy_policy">隐私政策</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) 会将你的 IP 地址、据此推断的大致位置和测试结果作为开放数据发布。测试可能消耗数百 MB 流量。</string>
+    <string name="common_privacy_policy">隐私政策</string>
     <string name="speed_test_start">同意并开始</string>
     <string name="speed_test_again">重新测试</string>
     <string name="speed_test_download">下载</string>
@@ -1426,7 +1427,7 @@
     <string name="permissions_reminder_dialog_message">若您后续改变了关于 %1$s 权限的想法，可以随时前往应用系统设置页面内重新授予该项权限。</string>
     <string name="permissions_reminder_dialog_title">权限未授予</string>
     <string name="permissions_trust_optional">所有权限均为可选</string>
-    <string name="permissions_trust_on_device">您的数据只保留在设备上</string>
+    <string name="permissions_trust_on_device">本地结果在设备上匹配</string>
     <string name="permissions_trust_open_source">完全开源</string>
     <string name="permissions_trust_view_code">查看代码</string>
     <string name="permissions_usage_desc">用于显示您今天使用各个应用的时长。</string>

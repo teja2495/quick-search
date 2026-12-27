@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.fileConversion
 
+import com.tk.quicksearch.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -17,9 +18,16 @@ class FileConversionPolicyTest {
         assertEquals(listOf("JPG", "PNG"), targets("report.pdf"))
         assertEquals(listOf("PDF"), targets("notes.md"))
         assertEquals(listOf("PDF"), targets("letter.docx"))
-        assertEquals(listOf("M4A"), targets("clip.mp4"))
-        assertEquals(listOf("MP4", "M4A"), targets("clip.mov"))
         assertEquals(listOf("M4A", "WAV"), targets("song.mp3"))
+    }
+
+    @Test
+    fun `video conversion and audio extraction are excluded on Google Play`() {
+        val play = BuildConfig.FLAVOR == "googlePlay"
+        val mp4Targets = if (play) emptyList() else listOf("M4A")
+        assertEquals(mp4Targets, targets("clip.mp4"))
+        assertEquals(mp4Targets, targets("clip", "video/mp4"))
+        assertEquals(if (play) emptyList() else listOf("MP4", "M4A"), targets("clip.mov"))
     }
 
     @Test

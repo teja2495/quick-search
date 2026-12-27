@@ -1,6 +1,7 @@
 package com.tk.quicksearch.search.fileConversion
 
 import android.os.Build
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.search.models.DeviceFile
 import com.tk.quicksearch.search.utils.FileUtils
 
@@ -157,6 +158,8 @@ object FileConversionPolicy {
         val extension =
             FileUtils.getFileExtension(displayName)
                 ?: extensionByMimeType[mimeType?.lowercase(java.util.Locale.ROOT)]
-        return sourcesByExtension[extension]
+        val source = sourcesByExtension[extension] ?: return null
+        if (!BuildConfig.VIDEO_CONVERSION && source.kind == ConversionSourceKind.VIDEO) return null
+        return source
     }
 }

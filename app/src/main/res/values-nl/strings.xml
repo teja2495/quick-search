@@ -120,6 +120,7 @@
     <string name="file_conversion_converting">Converteren naar %1$s…</string>
     <string name="file_conversion_waiting">Wacht om te starten</string>
     <string name="file_conversion_background">Op achtergrond converteren</string>
+    <string name="file_conversion_keep_open">Houd Quick Search open tot de bewerking is voltooid.</string>
     <string name="file_conversion_stop">Stoppen</string>
     <string name="file_conversion_failed">Kan dit bestand niet converteren</string>
     <string name="file_conversion_saved">Geconverteerd bestand opgeslagen in Downloads</string>
@@ -394,7 +395,7 @@
     <string name="show_in_recents_toggle_title">In Recente apps tonen</string>
     <string name="show_in_recents_toggle_desc">Quick Search tonen in recente apps van je apparaat</string>
     <string name="web_search_suggestions_title">Websuggesties</string>
-    <string name="web_search_suggestions_desc">Zoekopdrachten voorstellen tijdens het typen</string>
+    <string name="web_search_suggestions_desc">Stuur wat je typt naar Google voor suggesties, ook bij lokaal zoeken.</string>
 
     <!-- ============================================================================
          Apps
@@ -1046,7 +1047,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_desc">Configureer API-sleutels om toegang te krijgen tot modellen van de respectieve AI-provider.</string>
     <string name="settings_api_key_setup_nav_desc">Provider-API-sleutels toevoegen of verwijderen</string>
     <string name="settings_configure_api_key_title">API-sleutel configureren</string>
-    <string name="settings_custom_provider_base_url_hint">Voorbeeld: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Voer een HTTPS-adres in (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Basis-URL</string>
     <string name="custom_provider_models_load_failed">Kan geen modellen laden van deze provider: %1$s</string>
     <string name="error_local_network_permission">Sta Apparaten in de buurt toe voor Quick Search in de Android-instellingen om deze lokale server te bereiken.</string>
@@ -1174,7 +1175,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">Gemaakt door</string>
     <string name="settings_feedback_github_desc">Bekijk de broncode van dit project op GitHub</string>
     <string name="settings_feedback_github_title">Ontwikkeling</string>
-    <string name="settings_feedback_rate_desc">Laat een 5-sterrenbeoordeling achter als je deze app nuttig vindt 🙏</string>
+    <string name="settings_feedback_rate_desc">Deel je ervaring met Quick Search</string>
     <string name="settings_feedback_rate_title">Quick Search beoordelen</string>
     <string name="settings_feedback_send_desc">Meld bugs of vraag nieuwe functies aan</string>
     <string name="settings_feedback_send_title">Feedback verzenden</string>
@@ -1241,8 +1242,8 @@ www.google.com/search?q={{query}}</string>
     <string name="check_internet_speed">Internetsnelheid testen</string>
     <string name="speed_test_toggle_title">Internetsnelheidstest</string>
     <string name="speed_test_toggle_desc">Meet de download- en uploadsnelheid</string>
-    <string name="speed_test_consent">De test wordt uitgevoerd door Measurement Lab (M-Lab), dat je IP-adres en resultaten als open data publiceert. De test kan enkele honderden MB aan data verbruiken.</string>
-    <string name="speed_test_privacy_policy">Privacybeleid</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) publiceert je IP-adres, de daaruit afgeleide geschatte locatie en je resultaten als open data. De test kan enkele honderden MB verbruiken.</string>
+    <string name="common_privacy_policy">Privacybeleid</string>
     <string name="speed_test_start">Akkoord en starten</string>
     <string name="speed_test_again">Opnieuw testen</string>
     <string name="speed_test_download">Download</string>
@@ -1448,7 +1449,7 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_reminder_dialog_message">Als je later van gedachten verandert over de machtiging %1$s, kun je deze verlenen via de app-instellingen.</string>
     <string name="permissions_reminder_dialog_title">Machtigingen niet verleend</string>
     <string name="permissions_trust_optional">Elke machtiging is optioneel</string>
-    <string name="permissions_trust_on_device">Je gegevens blijven op het apparaat</string>
+    <string name="permissions_trust_on_device">Lokale resultaten worden op je apparaat gezocht</string>
     <string name="permissions_trust_open_source">Volledig open source</string>
     <string name="permissions_trust_view_code">Code bekijken</string>
     <string name="permissions_usage_desc">Vereist om te tonen hoe lang je je apps vandaag hebt gebruikt.</string>

@@ -101,7 +101,7 @@ private fun ConsentNotice(onAccept: () -> Unit, onOpenPrivacyPolicy: () -> Unit)
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         AppTextButton(onClick = onOpenPrivacyPolicy) {
-            Text(stringResource(R.string.speed_test_privacy_policy))
+            Text(stringResource(R.string.common_privacy_policy))
         }
         TonalButton(text = stringResource(R.string.speed_test_start), onClick = onAccept)
     }

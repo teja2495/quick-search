@@ -120,6 +120,7 @@
     <string name="file_conversion_converting">Konwertowanie na %1$s…</string>
     <string name="file_conversion_waiting">Oczekuje na rozpoczęcie</string>
     <string name="file_conversion_background">Konwertuj w tle</string>
+    <string name="file_conversion_keep_open">Pozostaw aplikację Quick Search otwartą do zakończenia operacji.</string>
     <string name="file_conversion_stop">Zatrzymaj</string>
     <string name="file_conversion_failed">Nie udało się przekonwertować tego pliku</string>
     <string name="file_conversion_saved">Przekonwertowany plik zapisano w Pobranych</string>
@@ -396,7 +397,7 @@
     <string name="show_in_recents_toggle_title">Pokaż w ostatnich aplikacjach</string>
     <string name="show_in_recents_toggle_desc">Pokaż Quick Search na ekranie ostatnich aplikacji urządzenia</string>
     <string name="web_search_suggestions_title">Sugestie sieciowe</string>
-    <string name="web_search_suggestions_desc">Podpowiadaj wyszukiwania podczas pisania</string>
+    <string name="web_search_suggestions_desc">Wysyłaj wpisywany tekst do Google, aby uzyskać podpowiedzi, także podczas wyszukiwania lokalnego.</string>
 
     <!-- ============================================================================
          Apps
@@ -1074,7 +1075,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_api_key_setup_desc">Skonfiguruj klucze API, aby uzyskać dostęp do modeli odpowiedniego dostawcy AI.</string>
     <string name="settings_api_key_setup_nav_desc">Dodaj lub usuń klucze API dostawców</string>
     <string name="settings_configure_api_key_title">Skonfiguruj klucz API</string>
-    <string name="settings_custom_provider_base_url_hint">Przykład: https://openrouter.ai/api/v1</string>
+    <string name="settings_custom_provider_base_url_hint">Wpisz adres HTTPS (https://openrouter.ai/api/v1)</string>
     <string name="settings_custom_provider_base_url_input_label">Podstawowy adres URL</string>
     <string name="custom_provider_models_load_failed">Nie udało się wczytać modeli od tego dostawcy: %1$s</string>
     <string name="error_local_network_permission">Zezwól aplikacji Quick Search na Urządzenia w pobliżu w ustawieniach Androida, aby połączyć się z tym serwerem lokalnym.</string>
@@ -1204,7 +1205,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_developer_made_by">Stworzone przez</string>
     <string name="settings_feedback_github_desc">Zobacz kod źródłowy projektu na GitHubie</string>
     <string name="settings_feedback_github_title">Rozwój projektu</string>
-    <string name="settings_feedback_rate_desc">Wystaw ocenę 5 gwiazdek, jeśli ta aplikacja jest dla Ciebie przydatna 🙏</string>
+    <string name="settings_feedback_rate_desc">Podziel się wrażeniami z korzystania z Quick Search</string>
     <string name="settings_feedback_rate_title">Oceń Quick Search</string>
     <string name="settings_feedback_send_desc">Zgłaszaj błędy lub proponuj nowe funkcje</string>
     <string name="settings_feedback_send_title">Prześlij opinię</string>
@@ -1271,8 +1272,8 @@ www.google.com/search?q={{query}}</string>
     <string name="check_internet_speed">Sprawdź prędkość internetu</string>
     <string name="speed_test_toggle_title">Test prędkości internetu</string>
     <string name="speed_test_toggle_desc">Mierz prędkość pobierania i wysyłania</string>
-    <string name="speed_test_consent">Test przeprowadza Measurement Lab (M-Lab), które publikuje Twój adres IP i wyniki jako otwarte dane. Może zużyć kilkaset MB danych.</string>
-    <string name="speed_test_privacy_policy">Polityka prywatności</string>
+    <string name="speed_test_consent">Measurement Lab (M-Lab) publikuje Twój adres IP, przybliżoną lokalizację ustaloną na jego podstawie i wyniki jako otwarte dane. Test może zużyć kilkaset MB.</string>
+    <string name="common_privacy_policy">Polityka prywatności</string>
     <string name="speed_test_start">Zaakceptuj i rozpocznij</string>
     <string name="speed_test_again">Testuj ponownie</string>
     <string name="speed_test_download">Pobieranie</string>
@@ -1480,7 +1481,7 @@ www.google.com/search?q={{query}}</string>
     <string name="permissions_reminder_dialog_message">Jeśli później zmienisz zdanie w sprawie uprawnienia %1$s, możesz je przyznać w ustawieniach aplikacji.</string>
     <string name="permissions_reminder_dialog_title">Uprawnienia nieprzyznane</string>
     <string name="permissions_trust_optional">Każde uprawnienie jest opcjonalne</string>
-    <string name="permissions_trust_on_device">Twoje dane zostają na urządzeniu</string>
+    <string name="permissions_trust_on_device">Wyniki lokalne są dopasowywane na urządzeniu</string>
     <string name="permissions_trust_open_source">W pełni otwarte źródło</string>
     <string name="permissions_trust_view_code">Zobacz kod</string>
     <string name="permissions_usage_desc">Wymagane do pokazywania, jak długo dzisiaj używasz aplikacji.</string>
