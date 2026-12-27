@@ -17,7 +17,7 @@ val pmNamespace = pmProduct.lowercase().ifEmpty { "pm" }
 
 // Keep Play's feature list, @help context and release notes in sync with the tools it ships. Release-note points
 // ending in this label are left out of Play's current notes. PREVIOUS_RELEASE_NOTES.md ships unchanged, label included.
-val nonPlayReleaseNoteLabel = "(GitHub & F-Droid only)"
+val nonPlayReleaseNoteLabel = "(Not available in Google Play version)"
 
 abstract class PlayToolDocs : DefaultTask() {
     @get:InputFiles
