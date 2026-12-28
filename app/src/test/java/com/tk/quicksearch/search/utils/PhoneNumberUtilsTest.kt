@@ -44,6 +44,33 @@ class PhoneNumberUtilsTest {
     }
 
     @Test
+    fun whatsAppDigitsAddCountryCodeToLocalNumbers() {
+        assertEquals("919876543210", PhoneNumberUtils.toWhatsAppDigits("98765 43210", "IN"))
+        assertEquals("447911123456", PhoneNumberUtils.toWhatsAppDigits("07911 123456", "GB"))
+        assertEquals("14155552671", PhoneNumberUtils.toWhatsAppDigits("(415) 555-2671", "US"))
+    }
+
+    @Test
+    fun whatsAppDigitsKeepAnExistingCountryCode() {
+        assertEquals("919876543210", PhoneNumberUtils.toWhatsAppDigits("+91 98765 43210", "US"))
+        assertEquals("919876543210", PhoneNumberUtils.toWhatsAppDigits("919876543210", "IN"))
+        assertEquals("919876543210", PhoneNumberUtils.toWhatsAppDigits("919876543210", "US"))
+        assertEquals("447911123456", PhoneNumberUtils.toWhatsAppDigits("+44 (0)7911 123456", "US"))
+    }
+
+    @Test
+    fun whatsAppDigitsNeverReinterpretAJid() {
+        // Ten digits that would also be a valid US number.
+        assertEquals("4155552671", PhoneNumberUtils.toWhatsAppDigits("4155552671@s.whatsapp.net", "US"))
+    }
+
+    @Test
+    fun whatsAppDigitsFallBackToTheNumberAsSaved() {
+        assertEquals("5552671", PhoneNumberUtils.toWhatsAppDigits("555-2671", "US"))
+        assertNull(PhoneNumberUtils.toWhatsAppDigits("12-34", "US"))
+    }
+
+    @Test
     fun cleanKeepsLeadingPlusAndDropsFormatting() {
         assertEquals("+11234567890", PhoneNumberUtils.cleanPhoneNumber(" +1 (123) 456-7890 "))
         assertEquals("1234567890", PhoneNumberUtils.cleanPhoneNumber("123-456-7890"))

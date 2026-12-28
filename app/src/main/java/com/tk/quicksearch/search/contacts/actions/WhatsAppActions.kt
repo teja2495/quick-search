@@ -7,6 +7,7 @@ import android.util.Log
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.ContactMethodMimeTypes
 import com.tk.quicksearch.search.utils.PhoneNumberUtils
+import com.tk.quicksearch.searchEngines.AmazonRegionDetector
 
 /**
  * WhatsApp-specific contact actions.
@@ -54,22 +55,25 @@ object WhatsAppActions {
         }
     }
 
-    /** Opens the chat directly, avoiding WhatsApp's contact-profile trampoline. */
+    /**
+     * Opens the chat directly, avoiding WhatsApp's contact-profile trampoline. [phoneNumber] is a phone
+     * number or a WhatsApp JID; a number saved without its country code gets the device's.
+     */
     fun openWhatsAppChat(
         context: Application,
         phoneNumber: String,
         onShowToast: ((Int) -> Unit)? = null,
         packageName: String = WHATSAPP_PACKAGE,
     ): Boolean {
-        val cleanNumber = PhoneNumberUtils.cleanPhoneNumber(phoneNumber)
-        if (cleanNumber == null) {
+        val digits = PhoneNumberUtils.toWhatsAppDigits(phoneNumber, AmazonRegionDetector.detectCountryIso(context))
+        if (digits == null) {
             onShowToast?.invoke(R.string.error_missing_phone_number)
             return false
         }
 
         return try {
             val intent =
-                Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/${cleanNumber.removePrefix("+")}")).apply {
+                Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$digits")).apply {
                     setPackage(packageName)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
@@ -169,9 +173,8 @@ object WhatsAppActions {
         failedErrorRes: Int,
         onShowToast: ((Int) -> Unit)?,
     ): Boolean {
-        val number = whatsAppId?.substringBefore('@')?.takeIf { it.isNotBlank() }
         // If the chat can't open either, report the call failure the user asked about.
-        if (number == null || !openWhatsAppChat(context, number)) {
+        if (whatsAppId.isNullOrBlank() || !openWhatsAppChat(context, whatsAppId)) {
             onShowToast?.invoke(failedErrorRes)
             return false
         }

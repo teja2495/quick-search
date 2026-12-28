@@ -47,7 +47,7 @@ internal object SearchIntents {
         val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
 
         if (isWebUrl(searchUrl)) {
-            if (allowApp && tryOpenInNativeApp(context, searchUrl)) return
+            if (allowApp && tryOpenInEngineApp(context, query, searchEngine, searchUrl)) return
             openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
             return
         }
@@ -75,7 +75,7 @@ internal object SearchIntents {
         val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
         if (!isWebUrl(searchUrl)) return false
         return (searchEngine.nativeLaunch != null && isEngineAppInstalled(context, searchEngine)) ||
-            hasNativeAppForUrl(context, searchUrl)
+            hasEngineAppForUrl(context, query, searchEngine, searchUrl)
     }
 
     /**
@@ -94,7 +94,8 @@ internal object SearchIntents {
         if (!isWebUrl(searchUrl)) return
         val nativeLaunch = searchEngine.nativeLaunch?.takeIf { isEngineAppInstalled(context, searchEngine) }
         val tapOpensApp =
-            allowsApp(context, searchEngine) && (nativeLaunch != null || hasNativeAppForUrl(context, searchUrl))
+            allowsApp(context, searchEngine) &&
+                (nativeLaunch != null || hasEngineAppForUrl(context, query, searchEngine, searchUrl))
         if (tapOpensApp) {
             openInSelectedBrowser(context, searchUrl, onShowToast, searchEngine.usesCustomTabs)
             return
@@ -103,7 +104,7 @@ internal object SearchIntents {
             nativeLaunch(context, query)
             return
         }
-        tryOpenInNativeApp(context, searchUrl)
+        tryOpenInEngineApp(context, query, searchEngine, searchUrl)
     }
 
     fun openBrowserSearch(
@@ -335,6 +336,40 @@ internal object SearchIntents {
         context: Application,
         packageName: String,
     ): Boolean = context.packageManager.getLaunchIntentForPackage(packageName) != null
+
+    /** Whether [tryOpenInEngineApp] has an app to open, without opening it. */
+    private fun hasEngineAppForUrl(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        url: String,
+    ): Boolean = hasNativeAppForUrl(context, url) || engineAppIntent(context, query, searchEngine, url) != null
+
+    /** Opens [url] in the app Android picks for the link, otherwise in the engine's own app. */
+    private fun tryOpenInEngineApp(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        url: String,
+    ): Boolean =
+        tryOpenInNativeApp(context, url) ||
+            engineAppIntent(context, query, searchEngine, url)?.let { tryStartIntent(context, it) } == true
+
+    /**
+     * Targets the engine's installed app directly, for when Android hasn't approved it for its links.
+     * With no query, an app that doesn't handle the engine's home page is simply launched.
+     */
+    private fun engineAppIntent(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        url: String,
+    ): Intent? =
+        searchEngine.appPackages.firstNotNullOfOrNull { IntentUtils.createAppLinkIntent(context, url, it) }
+            ?: searchEngine.appPackages
+                .takeIf { query.isBlank() }
+                ?.firstNotNullOfOrNull { context.packageManager.getLaunchIntentForPackage(it) }
+                ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /** Whether a non-browser app (an app deep link) handles [url], without opening it. */
     private fun hasNativeAppForUrl(

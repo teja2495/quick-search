@@ -119,6 +119,24 @@ object PhoneNumberUtils {
         }
 
     /**
+     * Returns the digits of [phoneNumber] with its country code, as wa.me links need, or null when it
+     * is too short to be a phone number. Accepts a WhatsApp JID ("15551234567@s.whatsapp.net"), which
+     * already has the country code. Other numbers without a leading + are read as local to [region],
+     * then as international; a number that is valid as neither keeps its own digits.
+     */
+    fun toWhatsAppDigits(
+        phoneNumber: String,
+        region: String?,
+    ): String? {
+        val cleanNumber = cleanPhoneNumber(phoneNumber.substringBefore('@')) ?: return null
+        val digits = cleanNumber.removePrefix("+")
+        if ('@' in phoneNumber) return digits
+        val international =
+            toInternationalNumber(phoneNumber, region) ?: toInternationalNumber("+$digits", region)
+        return international?.removePrefix("+") ?: digits
+    }
+
+    /**
      * Formats a phone number for display in a user-friendly format.
      * Examples:
      * - "+1234567890" -> "+1 234 567 8900"

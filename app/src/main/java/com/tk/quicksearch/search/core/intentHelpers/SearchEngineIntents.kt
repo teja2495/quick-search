@@ -704,7 +704,20 @@ internal object SearchEngineIntents {
             }
         }
 
-        openWebUrl(context, buildSearchUrl(query, searchEngine))
+        val searchUrl = buildSearchUrl(query, searchEngine)
+        val appIntent = IntentUtils.createAppLinkIntent(context, searchUrl, packageName)
+        if (appIntent != null) {
+            try {
+                context.startActivity(appIntent)
+                return
+            } catch (e: ActivityNotFoundException) {
+                Log.w(logTag, "Failed to open link in $packageName: ${e.message}")
+            } catch (e: SecurityException) {
+                Log.w(logTag, "Security exception opening link in $packageName: ${e.message}")
+            }
+        }
+
+        openWebUrl(context, searchUrl)
     }
 
     private const val KAGI_HOME_ACTIVITY = "com.kagi.search.HomeActivity"
