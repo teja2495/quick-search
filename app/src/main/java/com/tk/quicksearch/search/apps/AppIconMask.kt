@@ -75,6 +75,10 @@ private fun Canvas.drawMaskShape(
  * covers the whole mask outline it is scaled to fill the mask; otherwise it is shrunk to fit inside
  * the mask, on a white mask-shaped plate when [fillBackground] is set (like the launcher's legacy
  * icon treatment), so no part of it is cut off.
+ *
+ * Without [fillBackground] (icon packs), an icon on its own plate always fills the mask, even when
+ * the plate is translucent or rounder than the mask. Shrinking those made them smaller than the
+ * other icons beside them.
  */
 internal fun Bitmap.maskCropped(
     cornerPercent: Int,
@@ -86,7 +90,9 @@ internal fun Bitmap.maskCropped(
     val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     val content = opaqueContentBounds() ?: return output
     val size = outputSize.toFloat()
-    val fillsMask = coversMaskOutline(content, cornerPercent)
+    val fillsMask =
+        coversMaskOutline(content, cornerPercent) ||
+            (!fillBackground && coversMaskOutline(content, CircleCornerPercent, ContentAlphaThreshold + 1))
     if (fillsMask || fillBackground) {
         paint.color = AndroidColor.WHITE
         canvas.drawMaskShape(size, cornerPercent, paint)
@@ -120,12 +126,14 @@ private fun Bitmap.opaqueContentBounds(): Rect? {
 }
 
 /**
- * True when the icon is opaque all along the mask outline (inset slightly) once [content] is
- * stretched to the mask, i.e. its own shape fully contains the mask and filling it cuts no detail.
+ * True when the icon's alpha is at least [minAlpha] all along the mask outline (inset slightly) once
+ * [content] is stretched to the mask, i.e. its own shape fully contains the mask and filling it cuts
+ * no detail.
  */
 private fun Bitmap.coversMaskOutline(
     content: Rect,
     cornerPercent: Int,
+    minAlpha: Int = OpaqueAlphaThreshold,
 ): Boolean {
     val size = minOf(content.width(), content.height()).toFloat()
     if (size < 8f || content.width() * 10 < content.height() * 9 || content.height() * 10 < content.width() * 9) {
@@ -142,7 +150,7 @@ private fun Bitmap.coversMaskOutline(
         measure.getPosTan(measure.length * i / OutlineSamples, point, null)
         val x = (content.left + point[0] * content.width() / size).toInt().coerceIn(0, width - 1)
         val y = (content.top + point[1] * content.height() / size).toInt().coerceIn(0, height - 1)
-        if (AndroidColor.alpha(getPixel(x, y)) >= OpaqueAlphaThreshold) opaque++
+        if (AndroidColor.alpha(getPixel(x, y)) >= minAlpha) opaque++
     }
     return opaque >= OutlineSamples * OutlineOpaqueFraction
 }
@@ -162,6 +170,8 @@ private fun fittedInsideMask(
     return RectF((size - w) / 2f, (size - h) / 2f, (size + w) / 2f, (size + h) / 2f)
 }
 
+// Any plate, from square to circle, covers the outline of the circle inscribed in its bounds.
+private const val CircleCornerPercent = 50
 private const val ContentAlphaThreshold = 24
 private const val OpaqueAlphaThreshold = 200
 private const val OutlineSamples = 48
