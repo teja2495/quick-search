@@ -2,10 +2,14 @@ package com.tk.quicksearch.search.deviceSettings
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
 import com.tk.quicksearch.R
 import com.tk.quicksearch.app.MainActivity
+
+internal const val SAMSUNG_STORAGE_ACTION = "com.sec.android.app.myfiles.RUN_STORAGE_ANALYSIS"
+internal const val SAMSUNG_MY_FILES_PACKAGE = "com.sec.android.app.myfiles"
 
 /**
  * Provides a curated list of Settings shortcuts that can be surfaced in search.
@@ -28,7 +32,8 @@ class DeviceSettingsRepository(
             val resolved =
                 allShortcuts()
                     .filter { it.isSupported() }
-                    .filter { canResolve(it) }
+                    .filter { isAvailable(it) && canOpen(it) }
+                    .distinctBy { it.id }
             cachedShortcuts = CachedShortcuts(localeKey = localeKey, shortcuts = resolved)
             resolved
         }
@@ -36,11 +41,35 @@ class DeviceSettingsRepository(
 
     fun buildIntent(shortcut: DeviceSetting): Intent = shortcut.toIntent(context)
 
-    private fun canResolve(shortcut: DeviceSetting): Boolean {
-        val intent = shortcut.toIntent(context)
-        return intent.resolveActivity(packageManager) != null
+    /** Hides pages that open but do nothing on this device. */
+    private fun isAvailable(shortcut: DeviceSetting): Boolean {
+        val feature = shortcut.requiredFeature
+        if (feature != null && !packageManager.hasSystemFeature(feature)) return false
+        // Settings closes this page right away while developer options are off.
+        return shortcut.id != DEVELOPER_OPTIONS_ID || isDeveloperOptionsEnabled()
     }
 
+    private fun isDeveloperOptionsEnabled(): Boolean =
+        Settings.Global.getInt(
+            context.contentResolver,
+            Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+            0,
+        ) != 0
+
+    /** Some devices declare a settings page but keep it private or behind a permission we can't hold. */
+    private fun canOpen(shortcut: DeviceSetting): Boolean {
+        val activity =
+            packageManager
+                .resolveActivity(shortcut.toIntent(context), PackageManager.MATCH_DEFAULT_ONLY)
+                ?.activityInfo
+                ?: return false
+        if (activity.packageName == context.packageName) return true
+        val permission = activity.permission
+        return activity.exported &&
+            (permission == null || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED)
+    }
+
+    /** Several entries may share an id: the first one that opens on this device is used. */
     private fun allShortcuts(): List<DeviceSetting> {
         val packageUri = "package:{packageName}"
 
@@ -68,6 +97,20 @@ class DeviceSettingsRepository(
 
             // Developer & Advanced shortcuts
             addDeveloperShortcuts()
+
+            // Individual pages inside the sections above
+            settingsPages.forEach { page ->
+                add(
+                    createShortcut(
+                        id = page.id,
+                        titleRes = page.titleRes,
+                        descriptionRes = page.descriptionRes,
+                        keywords = page.keywords,
+                        action = page.action,
+                        requiredFeature = page.requiredFeature,
+                    ),
+                )
+            }
         }
     }
 
@@ -99,6 +142,18 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_system_device,
                 keywords = listOf("volume", "ringer", "vibration", "audio"),
                 action = Settings.ACTION_SOUND_SETTINGS,
+            ),
+        )
+
+        // Samsung's storage page forwards to this action without choosing an app, which shows an app chooser.
+        add(
+            createShortcut(
+                id = "storage",
+                titleRes = R.string.settings_shortcut_storage,
+                descriptionRes = R.string.device_settings_category_system_device,
+                keywords = listOf("space", "files", "cleanup"),
+                action = SAMSUNG_STORAGE_ACTION,
+                targetPackage = SAMSUNG_MY_FILES_PACKAGE,
             ),
         )
 
@@ -151,6 +206,7 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_network_connectivity,
                 keywords = listOf("wifi", "wi-fi", "internet", "network"),
                 action = Settings.ACTION_WIFI_SETTINGS,
+                requiredFeature = PackageManager.FEATURE_WIFI,
             ),
         )
 
@@ -161,6 +217,7 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_network_connectivity,
                 keywords = listOf("bt", "pair", "device"),
                 action = Settings.ACTION_BLUETOOTH_SETTINGS,
+                requiredFeature = PackageManager.FEATURE_BLUETOOTH,
             ),
         )
 
@@ -181,6 +238,7 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_network_connectivity,
                 keywords = listOf("data", "roaming", "cellular"),
                 action = Settings.ACTION_DATA_ROAMING_SETTINGS,
+                requiredFeature = PackageManager.FEATURE_TELEPHONY,
             ),
         )
 
@@ -191,6 +249,7 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_network_connectivity,
                 keywords = listOf("data usage", "mobile data", "network usage"),
                 action = Settings.ACTION_DATA_USAGE_SETTINGS,
+                requiredFeature = PackageManager.FEATURE_TELEPHONY,
             ),
         )
 
@@ -221,6 +280,7 @@ class DeviceSettingsRepository(
                 descriptionRes = R.string.device_settings_category_network_connectivity,
                 keywords = listOf("tap", "pay", "contactless"),
                 action = Settings.ACTION_NFC_SETTINGS,
+                requiredFeature = PackageManager.FEATURE_NFC,
             ),
         )
 
@@ -353,8 +413,7 @@ class DeviceSettingsRepository(
                 titleRes = R.string.settings_shortcut_battery_usage,
                 descriptionRes = R.string.device_settings_category_battery_performance,
                 keywords = listOf("battery usage", "power usage", "consumption"),
-                action = "android.settings.BATTERY_USAGE_SETTINGS",
-                minSdk = Build.VERSION_CODES.P,
+                action = Intent.ACTION_POWER_USAGE_SUMMARY,
             ),
         )
     }
@@ -385,7 +444,7 @@ class DeviceSettingsRepository(
                 id = "voice_input",
                 titleRes = R.string.settings_shortcut_voice_input,
                 descriptionRes = R.string.device_settings_category_language_input,
-                keywords = listOf("assistant", "speech", "voice"),
+                keywords = listOf("assistant", "voice"),
                 action = Settings.ACTION_VOICE_INPUT_SETTINGS,
             ),
         )
@@ -398,8 +457,7 @@ class DeviceSettingsRepository(
                 titleRes = R.string.settings_shortcut_notifications,
                 descriptionRes = R.string.device_settings_category_notifications_accessibility,
                 keywords = listOf("alerts", "sounds", "banner"),
-                action = Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS,
-                minSdk = Build.VERSION_CODES.M,
+                action = "android.settings.NOTIFICATION_SETTINGS",
             ),
         )
 
@@ -449,7 +507,7 @@ class DeviceSettingsRepository(
     private fun MutableList<DeviceSetting>.addDeveloperShortcuts() {
         add(
             createShortcut(
-                id = "developer_options",
+                id = DEVELOPER_OPTIONS_ID,
                 titleRes = R.string.settings_shortcut_developer_options,
                 descriptionRes = R.string.device_settings_category_developer_advanced,
                 keywords = listOf("debug", "adb", "dev"),
@@ -468,6 +526,8 @@ class DeviceSettingsRepository(
         extras: Map<String, Any>? = null,
         minSdk: Int = Build.VERSION_CODES.BASE,
         showsNavigationChevron: Boolean = false,
+        targetPackage: String? = null,
+        requiredFeature: String? = null,
     ): DeviceSetting =
         DeviceSetting(
             id = id,
@@ -479,9 +539,13 @@ class DeviceSettingsRepository(
             extras = extras.orEmpty(),
             minSdk = minSdk,
             showsNavigationChevron = showsNavigationChevron,
+            targetPackage = targetPackage,
+            requiredFeature = requiredFeature,
         )
 
     companion object {
+        private const val DEVELOPER_OPTIONS_ID = "developer_options"
+
         private class CachedShortcuts(
             val localeKey: String,
             val shortcuts: List<DeviceSetting>,

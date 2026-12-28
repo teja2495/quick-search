@@ -8,6 +8,8 @@ import android.provider.Settings
 import android.text.format.Formatter
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.GlancePreferences
+import com.tk.quicksearch.search.deviceSettings.SAMSUNG_MY_FILES_PACKAGE
+import com.tk.quicksearch.search.deviceSettings.SAMSUNG_STORAGE_ACTION
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.openFirstAvailable
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 
@@ -73,6 +75,8 @@ private fun readInternalStorage(): InternalStorage? =
 private fun openStorageSettings(context: Context) {
     openFirstAvailable(
         context,
+        // Samsung's own storage settings page shows an app chooser, so open its target directly.
+        Intent(SAMSUNG_STORAGE_ACTION).setPackage(SAMSUNG_MY_FILES_PACKAGE),
         Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS),
         Intent(Settings.ACTION_SETTINGS),
     )

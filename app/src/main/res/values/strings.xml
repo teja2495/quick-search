@@ -753,6 +753,54 @@
     <string name="settings_shortcut_voice_input">Digital Assistant</string>
     <string name="settings_shortcut_vpn" translatable="false">VPN</string>
     <string name="settings_shortcut_wifi">Wi\u2011Fi</string>
+    <string name="settings_shortcut_accounts">Accounts</string>
+    <string name="settings_shortcut_adaptive_brightness">Adaptive Brightness</string>
+    <string name="settings_shortcut_advanced_features">Advanced Features</string>
+    <string name="settings_shortcut_alarms_reminders">Alarms &amp; Reminders</string>
+    <string name="settings_shortcut_app_notifications">App Notifications</string>
+    <string name="settings_shortcut_auto_rotate">Auto-Rotate Screen</string>
+    <string name="settings_shortcut_backup">Backup</string>
+    <string name="settings_shortcut_battery_information">Battery Information</string>
+    <string name="settings_shortcut_biometrics">Biometrics</string>
+    <string name="settings_shortcut_captions">Caption Preferences</string>
+    <string name="settings_shortcut_color_contrast">Color Contrast</string>
+    <string name="settings_shortcut_color_correction">Color Correction</string>
+    <string name="settings_shortcut_color_inversion">Color Inversion</string>
+    <string name="settings_shortcut_conversations">Conversations</string>
+    <string name="settings_shortcut_dark_theme">Dark Theme</string>
+    <string name="settings_shortcut_data_saver">Data Saver</string>
+    <string name="settings_shortcut_extra_dim">Extra Dim</string>
+    <string name="settings_shortcut_font_style">Font Style</string>
+    <string name="settings_shortcut_galaxy_ai" translatable="false">Galaxy AI</string>
+    <string name="settings_shortcut_health_connect" translatable="false">Health Connect</string>
+    <string name="settings_shortcut_hearing_devices">Hearing Devices</string>
+    <string name="settings_shortcut_labs">Labs</string>
+    <string name="settings_shortcut_lock_screen">Lock Screen</string>
+    <string name="settings_shortcut_modify_system_settings">Modify System Settings</string>
+    <string name="settings_shortcut_motions_gestures">Motions &amp; Gestures</string>
+    <string name="settings_shortcut_multi_window">Multi Window</string>
+    <string name="settings_shortcut_navigation_mode">Navigation Mode</string>
+    <string name="settings_shortcut_one_handed_mode">One-Handed Mode</string>
+    <string name="settings_shortcut_opening_links">Opening Links</string>
+    <string name="settings_shortcut_personal_dictionary">Personal Dictionary</string>
+    <string name="settings_shortcut_phone_settings">Phone Settings</string>
+    <string name="settings_shortcut_physical_keyboard">Physical Keyboard</string>
+    <string name="settings_shortcut_picture_in_picture">Picture-in-Picture</string>
+    <string name="settings_shortcut_power_button">Power Button</string>
+    <string name="settings_shortcut_printing">Printing</string>
+    <string name="settings_shortcut_privacy_controls">Privacy Controls</string>
+    <string name="settings_shortcut_saved_networks">Saved Networks</string>
+    <string name="settings_shortcut_screen_saver">Screen Saver</string>
+    <string name="settings_shortcut_screen_timeout">Screen Timeout</string>
+    <string name="settings_shortcut_screen_zoom">Screen Zoom</string>
+    <string name="settings_shortcut_side_button">Side Button</string>
+    <string name="settings_shortcut_sims">SIMs</string>
+    <string name="settings_shortcut_system_update">System Update</string>
+    <string name="settings_shortcut_text_display_size">Display Size &amp; Text</string>
+    <string name="settings_shortcut_text_to_speech">Text-to-Speech</string>
+    <string name="settings_shortcut_unknown_apps">Install Unknown Apps</string>
+    <string name="settings_shortcut_wallpaper">Wallpaper</string>
+    <string name="settings_shortcut_wifi_calling">Wi‑Fi Calling</string>
     <string name="settings_unable_to_open_settings">Unable to open settings</string>
 
     <!-- ============================================================================

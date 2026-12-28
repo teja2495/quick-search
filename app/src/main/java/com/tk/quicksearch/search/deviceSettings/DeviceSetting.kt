@@ -24,6 +24,10 @@ data class DeviceSetting(
     val maxSdk: Int = Int.MAX_VALUE,
     /** Shows a trailing chevron in results for destinations that open a Quick Search screen. */
     val showsNavigationChevron: Boolean = false,
+    /** Limits the launch to one app when several apps handle [action]. */
+    val targetPackage: String? = null,
+    /** PackageManager feature the page needs. Settings often keeps the page even without the hardware. */
+    val requiredFeature: String? = null,
 ) {
     /**
      * Checks whether this shortcut is supported on the current device SDK.
@@ -35,6 +39,7 @@ data class DeviceSetting(
      */
     fun toIntent(context: Context): Intent {
         val intent = Intent(action)
+        targetPackage?.let(intent::setPackage)
 
         data?.let { dataString ->
             val resolvedData = dataString.replace(PACKAGE_PLACEHOLDER, context.packageName)
