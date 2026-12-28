@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ButtonDefaults
@@ -38,14 +39,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.graphics.ImageBitmap
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.runtime.getValue
@@ -57,7 +55,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.style.TextAlign
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
@@ -413,17 +410,6 @@ fun SettingsVersionDisplay(
     val versionLabel = stringResource(R.string.app_menu_version, versionName)
     val developerName = stringResource(R.string.settings_feedback_developer_name)
     val madeByLabel = stringResource(R.string.settings_feedback_developer_made_by)
-    val appIcon by
-        produceState<ImageBitmap?>(initialValue = null, context) {
-            value =
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        circularAppIconBitmap(
-                            context.packageManager.getApplicationIcon(context.packageName),
-                        ).asImageBitmap()
-                    }.getOrNull()
-                }
-        }
 
     val versionTapCounter = remember { HiddenFeaturesTapCounter() }
     val versionTapInteractionSource = remember { MutableInteractionSource() }
@@ -479,13 +465,7 @@ fun SettingsVersionDisplay(
                     .then(identityModifier),
         ) {
             VersionFooterCookie()
-            appIcon?.let { iconBitmap ->
-                Image(
-                    bitmap = iconBitmap,
-                    contentDescription = null,
-                    modifier = Modifier.size(VersionFooterIconSize).clip(AppShapes.full),
-                )
-            }
+            VersionFooterLogo()
         }
         // Icon tile takes a third of the width so all three tiles have about the same area.
         Column(
@@ -595,7 +575,30 @@ private fun VersionFooterCookie() {
     )
 }
 
-private val VersionFooterIconSize = 44.dp
+/** The logo without its icon background, in the colors made for how light the cookie is. */
+@Composable
+private fun VersionFooterLogo() {
+    val isDarkCookie =
+        MaterialTheme.colorScheme.secondaryContainer.luminance() < DesignTokens.DarkModeLuminanceThreshold
+    Image(
+        painter =
+            painterResource(
+                if (isDarkCookie) R.drawable.ic_launcher_logo_fg_dark else R.drawable.ic_launcher_logo_fg_light,
+            ),
+        contentDescription = null,
+        // The drawable has the adaptive icon's empty margin, which may overflow the logo's bounds.
+        modifier =
+            Modifier
+                .size(VersionFooterLogoSize)
+                .wrapContentSize(unbounded = true)
+                .size(VersionFooterLogoSize * LauncherCanvasToLogoRatio),
+    )
+}
+
+private val VersionFooterLogoSize = 44.dp
+
+// The logo is about 47dp wide on the 108dp adaptive icon canvas.
+private const val LauncherCanvasToLogoRatio = 108f / 47f
 private val VersionFooterCookieSize = 88.dp
 
 // Looping period, not a transition duration, so it stays local (see DESIGN_SYSTEM.md motion).

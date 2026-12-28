@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gradient spans the visible 72dp; its end colors continue into the bleed. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1881"
+    android:viewportHeight="1881">
+    <path
+        android:pathData="M0 0H1881V1881H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="1567.5"
+                android:endY="1567.5"
+                android:startX="313.5"
+                android:startY="313.5"
+                android:type="linear">
+                <item android:color="#282030" android:offset="0" />
+                <item android:color="#4C3852" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

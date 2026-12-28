@@ -49,7 +49,6 @@ import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
 import com.tk.quicksearch.shared.ui.components.AppDrawerHeader
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
-import com.tk.quicksearch.shared.ui.components.TonalButton
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -115,9 +114,9 @@ fun AppLauncherIconTile(
 }
 
 /**
- * Bottom drawer of the light and dark launcher icon for each theme color, in an evenly spaced
- * grid; the original icon is restored with the reset button. Closes after a pick, since each
- * change re-registers the launcher entry.
+ * Bottom drawer of launcher icons: the app's own logos (default first) in a row of their own, then
+ * the light and dark icon for each theme color in an evenly spaced grid. Closes after a pick, since
+ * each change re-registers the launcher entry.
  */
 @Composable
 internal fun LauncherIconDrawer(
@@ -140,7 +139,7 @@ internal fun LauncherIconDrawer(
             AppDrawerHeader(onClose = dismiss) {
                 Text(text = stringResource(R.string.settings_launcher_icon_title))
             }
-            // Fits its content; scrolls only when the screen is too short, keeping the reset visible.
+            // Fits its content; scrolls only when the screen is too short.
             Column(
                 modifier =
                     Modifier
@@ -150,7 +149,7 @@ internal fun LauncherIconDrawer(
                         .selectableGroup(),
                 verticalArrangement = Arrangement.spacedBy(LauncherIconGridSpacing),
             ) {
-                themedLauncherIcons().chunked(ICONS_PER_ROW).forEach { rowIcons ->
+                launcherIconRows().forEach { rowIcons ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(LauncherIconGridSpacing),
@@ -166,20 +165,13 @@ internal fun LauncherIconDrawer(
                                 modifier = Modifier.weight(1f),
                             )
                         }
-                        repeat(ICONS_PER_ROW - rowIcons.size) { Spacer(Modifier.weight(1f)) }
+                        // The logo row fills the width; a short color row keeps its tile size.
+                        if (rowIcons != logoLauncherIcons) {
+                            repeat(ICONS_PER_ROW - rowIcons.size) { Spacer(Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
-            TonalButton(
-                text = stringResource(R.string.settings_launcher_icon_reset_default),
-                icon = MaterialSymbols.RestartAlt,
-                onClick = {
-                    onIconSelected(LauncherAppIcon.DEFAULT)
-                    dismiss()
-                },
-                enabled = selectedIcon != LauncherAppIcon.DEFAULT,
-                modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingXSmall),
-            )
         }
     }
 }
@@ -266,9 +258,15 @@ private fun LauncherIconOptionTile(
     }
 }
 
-/** Light then dark icon for each theme color, in the color drawer's order. */
-private fun themedLauncherIcons(): List<LauncherAppIcon> =
-    (listOf(AppTheme.MONOCHROME) + CUSTOM_APP_THEME_PALETTES).flatMap { themeLauncherIcons(it).toList() }
+private val logoLauncherIcons =
+    listOf(LauncherAppIcon.DEFAULT, LauncherAppIcon.LIGHT, LauncherAppIcon.ORIGINAL)
+
+/** The logo row, then light and dark icons for each theme color in the color drawer's order. */
+private fun launcherIconRows(): List<List<LauncherAppIcon>> =
+    listOf(logoLauncherIcons) +
+        (listOf(AppTheme.MONOCHROME) + CUSTOM_APP_THEME_PALETTES)
+            .flatMap { themeLauncherIcons(it).toList() }
+            .chunked(ICONS_PER_ROW)
 
 private fun themeLauncherIcons(theme: AppTheme): Pair<LauncherAppIcon, LauncherAppIcon> =
     when (theme) {
@@ -288,6 +286,8 @@ private fun themeLauncherIcons(theme: AppTheme): Pair<LauncherAppIcon, LauncherA
 private fun launcherAppIconToPreviewMipmap(icon: LauncherAppIcon): Int =
     when (icon) {
         LauncherAppIcon.DEFAULT -> R.mipmap.ic_launcher
+        LauncherAppIcon.LIGHT -> R.mipmap.ic_launcher_light
+        LauncherAppIcon.ORIGINAL -> R.mipmap.ic_launcher_original
         LauncherAppIcon.MONOCHROME_LIGHT -> R.mipmap.ic_launcher_monochrome_light
         LauncherAppIcon.MONOCHROME_DARK -> R.mipmap.ic_launcher_monochrome_dark
         LauncherAppIcon.FOREST_LIGHT -> R.mipmap.ic_launcher_forest_light

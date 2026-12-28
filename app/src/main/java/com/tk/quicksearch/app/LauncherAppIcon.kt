@@ -2,7 +2,14 @@ package com.tk.quicksearch.app
 
 /** Launcher icon selection used by Appearance settings. */
 enum class LauncherAppIcon {
+    /** The current logo on its dark background. */
     DEFAULT,
+
+    /** The current logo on a light background. */
+    LIGHT,
+
+    /** The app's logo before the current one. */
+    ORIGINAL,
     MONOCHROME_LIGHT,
     MONOCHROME_DARK,
     FOREST_LIGHT,
