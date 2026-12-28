@@ -3,6 +3,8 @@ package com.tk.quicksearch.search.webSuggestions
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
+import com.tk.quicksearch.search.searchScreen.shared.resultCardInnerCorner
+import com.tk.quicksearch.search.searchScreen.shared.resultCardOuterCorner
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -91,7 +93,7 @@ private fun WebSuggestionsCard(
         // large outer and small inner corners, instead of rows on one card split by dividers.
         Column(modifier = Modifier.fillMaxWidth()) {
             suggestions.forEachIndexed { index, suggestion ->
-                val shape = AppShapes.segment(index, suggestions.size)
+                val shape = AppShapes.segment(index, suggestions.size, resultCardInnerCorner(), resultCardOuterCorner())
                 SearchResultCard(
                     modifier =
                         Modifier

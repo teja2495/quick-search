@@ -12,6 +12,8 @@ import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverri
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.compactBottomDivider
 import com.tk.quicksearch.search.searchScreen.shared.compactEdgeToEdge
+import com.tk.quicksearch.search.searchScreen.shared.resultCardInnerCorner
+import com.tk.quicksearch.search.searchScreen.shared.resultCardOuterCorner
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -267,7 +269,10 @@ private val NoSegmentBorder = BorderStroke(0.dp, Color.Transparent)
 @Composable
 private fun segmentStyle(segment: Pair<Int, Int>?): SearchResultCardStyleOverrides =
     SearchResultCardStyleOverrides(
-        shape = segment?.let { AppShapes.segment(it.first, it.second) } ?: SearchResultCardDefaults.shape,
+        shape =
+            segment?.let { (index, count) ->
+                AppShapes.segment(index, count, resultCardInnerCorner(), resultCardOuterCorner())
+            } ?: SearchResultCardDefaults.shape,
         border = NoSegmentBorder,
     )
 

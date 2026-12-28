@@ -38,7 +38,8 @@ import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
 import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.tk.quicksearch.search.searchScreen.shared.resultCardOuterCorner
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalOnOverlayCard
 import kotlinx.coroutines.delay
@@ -98,6 +99,8 @@ internal fun OverlaySplitLayout(
             // Above the results card so the bar keeps its taps where the two meet.
             if (searchBar != null) Box(cardWidthModifier.zIndex(1f)) { searchBar() }
 
+            val resultsCardCorner = resultCardOuterCorner()
+            val resultsCardShape = remember(resultsCardCorner) { RoundedCornerShape(resultsCardCorner) }
             var contentHeightPx by remember { mutableIntStateOf(-1) }
             val emptyMaxPx = with(LocalDensity.current) { EMPTY_CONTENT_MAX_HEIGHT.roundToPx() }
             val noContentMaxPx = with(LocalDensity.current) { NO_CONTENT_MAX_HEIGHT.roundToPx() }
@@ -130,7 +133,7 @@ internal fun OverlaySplitLayout(
                         .graphicsLayer { alpha = cardAlpha }
                         // Before the size animation, so the card's fill follows it frame by frame.
                         .overlayCard(
-                            AppShapes.extraLarge,
+                            resultsCardShape,
                             enabled = showContentCard || cardAlpha > 0f,
                             border = LocalOverlayCardBorders.current.results,
                         )
@@ -145,7 +148,7 @@ internal fun OverlaySplitLayout(
                         )
                         // Clipped to the card, so scrolled rows never show in the gap above it.
                         .graphicsLayer {
-                            shape = AppShapes.extraLarge
+                            shape = resultsCardShape
                             clip = true
                         }
                         // Equal inset on every side (content brings 12dp of its own at the bottom),
