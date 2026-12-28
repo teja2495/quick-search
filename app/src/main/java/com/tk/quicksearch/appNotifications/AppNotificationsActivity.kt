@@ -1,5 +1,6 @@
 package com.tk.quicksearch.appNotifications
 
+import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import com.tk.quicksearch.shared.ui.components.AppExtendedFloatingActionButton
 import android.app.Activity
 import android.content.Context
@@ -117,6 +118,7 @@ class AppNotificationsActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppLockGate.trackActivities(application)
         AppLanguageManager.applySavedAppLanguage(this)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),

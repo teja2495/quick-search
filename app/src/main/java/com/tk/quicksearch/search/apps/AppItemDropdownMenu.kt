@@ -307,7 +307,8 @@ private fun AppItemDropdownMenuExpanded(
         appInfo.appName,
     )
     val appLockAction =
-        if (isOtherLaunchableApp) {
+        // Quick Search can't be locked while it is the launcher; see OwnAppLock.
+        if (isLaunchableApp && (!isCurrentApp || !isDefaultLauncher)) {
             ItemMenuRow(
                 label = stringResource(
                     if (appLockEnabled) R.string.action_unlock_app else R.string.action_lock_app,

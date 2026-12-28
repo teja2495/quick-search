@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.apps.appLock
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.tk.quicksearch.search.data.preferences.BootstrapPreferences
 
 /** Persistent per-package biometric lock state. */
 object AppLock {
@@ -10,15 +11,25 @@ object AppLock {
     private const val OutsideQuickSearchKey = "outside_quick_search_enabled"
 
     fun isLocked(context: Context, packageName: String): Boolean =
-        packageName in lockedPackages(context)
+        if (packageName == context.packageName) {
+            BootstrapPreferences.isOwnAppLocked(context)
+        } else {
+            packageName in lockedPackages(context)
+        }
 
     fun setLocked(context: Context, packageName: String, locked: Boolean) {
+        // Quick Search checks its own lock as it opens, so that one is kept with the startup values.
+        if (packageName == context.packageName) {
+            BootstrapPreferences.setOwnAppLocked(context, locked)
+            return
+        }
         val updatedPackages = lockedPackages(context).toMutableSet().apply {
             if (locked) add(packageName) else remove(packageName)
         }
         preferences(context).edit().putStringSet(LockedPackagesKey, updatedPackages).apply()
     }
 
+    /** Locked apps other than Quick Search itself, which [OwnAppLock] handles. */
     fun lockedPackages(context: Context): Set<String> =
         preferences(context).getStringSet(LockedPackagesKey, emptySet()).orEmpty()
 

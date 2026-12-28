@@ -1,5 +1,6 @@
 package com.tk.quicksearch.customInfo
 
+import com.tk.quicksearch.search.apps.appLock.AppLockGate
 import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import android.Manifest
 import android.content.Context
@@ -84,6 +85,7 @@ class CustomInfoActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppLockGate.trackActivities(application)
         AppLanguageManager.applySavedAppLanguage(this)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),

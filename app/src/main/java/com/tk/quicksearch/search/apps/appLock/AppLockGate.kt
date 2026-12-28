@@ -27,7 +27,7 @@ object AppLockGate {
 
     /**
      * Remembers the resumed activity so code holding only the application context (the ViewModel's
-     * navigation) can still show a prompt. Safe to call from every activity's onCreate.
+     * navigation) can still show a prompt, and drives [OwnAppLock]. Safe to call from every activity's onCreate.
      */
     fun trackActivities(application: Application) {
         if (trackingActivities) return
@@ -36,6 +36,7 @@ object AppLockGate {
             object : Application.ActivityLifecycleCallbacks {
                 override fun onActivityResumed(activity: Activity) {
                     if (activity is FragmentActivity) resumedActivity = WeakReference(activity)
+                    OwnAppLock.onActivityResumed(activity)
                 }
 
                 override fun onActivityPaused(activity: Activity) {
@@ -43,8 +44,8 @@ object AppLockGate {
                 }
 
                 override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-                override fun onActivityStarted(activity: Activity) = Unit
-                override fun onActivityStopped(activity: Activity) = Unit
+                override fun onActivityStarted(activity: Activity) = OwnAppLock.onActivityStarted(activity)
+                override fun onActivityStopped(activity: Activity) = OwnAppLock.onActivityStopped(activity)
                 override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
                 override fun onActivityDestroyed(activity: Activity) = Unit
             },
@@ -52,7 +53,11 @@ object AppLockGate {
     }
 
     fun isProtected(context: Context, packageName: String): Boolean =
-        AppLock.isLocked(context, packageName)
+        if (packageName == context.packageName) {
+            OwnAppLock.needsUnlock(context)
+        } else {
+            AppLock.isLocked(context, packageName)
+        }
 
     /** Runs [action] right away for unlocked apps, otherwise only after biometric authentication. */
     fun runAfterUnlock(
@@ -72,6 +77,7 @@ object AppLockGate {
             BiometricManager.Authenticators.BIOMETRIC_WEAK,
             onCancelled,
         ) {
+            if (packageName == context.packageName) OwnAppLock.onUnlocked()
             // Already unlocked here, so Extend App Lock shouldn't ask again as the app opens.
             AppLockLaunchWatcher.allowLaunchFromQuickSearch(packageName)
             action()

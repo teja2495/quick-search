@@ -13,6 +13,7 @@ object BootstrapPreferences {
     private const val KEY_APP_LANGUAGE_TAG = "app_language_tag"
     private const val KEY_FIRST_LAUNCH = "first_launch"
     private const val KEY_DEFAULT_HOME_HINT = "default_home_hint"
+    private const val KEY_OWN_APP_LOCKED = "own_app_locked"
     private const val KEY_APPEARANCE_SOURCE = "background_appearance_source"
     private const val KEY_APPEARANCE_IMAGE_URI = "background_appearance_image_uri"
     private const val KEY_APPEARANCE_IS_DARK = "background_appearance_is_dark"
@@ -69,6 +70,19 @@ object BootstrapPreferences {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
             .putBoolean(KEY_DEFAULT_HOME_HINT, isDefaultHome)
+            .putInt(KEY_SCHEMA_VERSION, SCHEMA_VERSION)
+            .apply()
+    }
+
+    /** Whether the user locked Quick Search itself with App Lock. */
+    fun isOwnAppLocked(context: Context): Boolean =
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean(KEY_OWN_APP_LOCKED, false)
+
+    fun setOwnAppLocked(context: Context, locked: Boolean) {
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_OWN_APP_LOCKED, locked)
             .putInt(KEY_SCHEMA_VERSION, SCHEMA_VERSION)
             .apply()
     }

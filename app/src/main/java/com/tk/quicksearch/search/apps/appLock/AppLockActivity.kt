@@ -49,7 +49,8 @@ import com.tk.quicksearch.shared.util.lockPortraitOrientationOnPhones
 import com.tk.quicksearch.shared.util.setSystemBarsDark
 
 /**
- * Covers a locked app that was opened outside Quick Search until the user unlocks it.
+ * Covers a locked app that was opened outside Quick Search, or a locked Quick Search itself, until
+ * the user unlocks it.
  *
  * Runs in its own task above the app, so finishing it reveals the app again; backing out or
  * leaving without unlocking sends the user home instead.
