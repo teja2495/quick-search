@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -61,6 +62,7 @@ import com.tk.quicksearch.shared.ui.components.SegmentedTileContent
 import com.tk.quicksearch.shared.ui.components.AppFilterChip
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.vectorResource
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -484,7 +486,7 @@ private fun SearchBarStylePreview(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingXSmall),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PreviewIconSlot(icon = MaterialSymbols.Search, tint = iconTint)
+            PreviewIconSlot(icon = ImageVector.vectorResource(R.drawable.ic_quick_search_logo), tint = iconTint)
             Text(
                 text = stringResource(R.string.common_search),
                 style = MaterialTheme.typography.titleMedium,
@@ -507,7 +509,7 @@ private fun SearchBarStylePreview(
 
 @Composable
 private fun PreviewIconSlot(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     tint: Color,
 ) {
     Box(modifier = Modifier.size(DesignTokens.Spacing48), contentAlignment = Alignment.Center) {

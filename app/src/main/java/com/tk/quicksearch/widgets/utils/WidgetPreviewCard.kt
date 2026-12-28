@@ -477,7 +477,7 @@ private fun PreviewSearchIcon(
     tint: Color,
 ) {
     Icon(
-        painter = painterResource(id = R.drawable.ic_widget_search),
+        painter = painterResource(id = R.drawable.ic_quick_search_logo),
         contentDescription = stringResource(R.string.common_search),
         tint = tint,
         modifier = Modifier.size(iconSize),

@@ -41,9 +41,11 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.core.SearchSection
@@ -173,7 +175,7 @@ internal fun SearchBarLeadingIcon(
 
         LeadingIconState.Search -> {
             Icon(
-                imageVector = MaterialSymbols.Search,
+                imageVector = ImageVector.vectorResource(R.drawable.ic_quick_search_logo),
                 contentDescription = stringResource(R.string.common_search),
                 tint = iconTint,
                 modifier = Modifier.padding(start = DesignTokens.SpacingXSmall),

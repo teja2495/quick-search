@@ -458,6 +458,11 @@ back. Directional icons (arrows, send, label, missed call) set `autoMirror`. To 
 its path data from [fonts.google.com/icons](https://fonts.google.com/icons) with the same style
 settings and add a property in sorted order.
 
+Exception: the search bar's idle leading icon is the app logo (`R.drawable.ic_quick_search_logo`), not
+the search symbol, tinted with `getSearchBarSecondaryIconTint(...)` like the bar's other icons. The
+Appearance preview, the onboarding bar, and the search widget (in its own text and icon color) use it
+too. Other search fields keep `MaterialSymbols.Search`.
+
 ## Shared components
 
 | Component | Material 3 pattern | Use for |

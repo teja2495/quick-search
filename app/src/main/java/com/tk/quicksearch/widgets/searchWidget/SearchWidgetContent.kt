@@ -558,7 +558,7 @@ private fun SearchBarIcon(
 ) {
     val context = LocalContext.current
     Image(
-        provider = ImageProvider(R.drawable.ic_widget_search),
+        provider = ImageProvider(R.drawable.ic_quick_search_logo),
         contentDescription = context.getString(R.string.common_search),
         modifier = GlanceModifier.size(iconSize),
         colorFilter = ColorFilter.tint(tint),
