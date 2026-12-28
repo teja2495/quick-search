@@ -74,6 +74,20 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("drawer", "full screen", "fullscreen", "custom tab", "open links", "web page"),
         ),
     ),
+    /**
+     * Shown as a System / Quick Search choice, not a switch. On ranks Recents and Most Used by the
+     * system's app usage, which needs Usage Access; off ranks them by launches from Quick Search.
+     */
+    APP_USAGE_FROM_SYSTEM(
+        BooleanSetting(
+            preferenceKey = "app_usage_from_system",
+            defaultValue = false,
+            searchId = "app_setting_app_usage_source",
+            titleRes = R.string.app_usage_source_title,
+            descriptionRes = R.string.app_usage_source_desc,
+            keywords = listOf("recents", "recent apps", "most used", "usage access", "app usage", "system", "launch history"),
+        ),
+    ),
     OPEN_KEYBOARD_BUTTON(
         BooleanSetting(
             preferenceKey = "open_keyboard_button_enabled",

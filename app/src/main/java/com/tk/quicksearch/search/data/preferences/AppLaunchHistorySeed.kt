@@ -7,7 +7,7 @@ internal data class PriorAppUsage(
 )
 
 // TODO: Temporary migration. Remove once most users have updated past 5.5: delete this file, its test,
-//  PriorAppUsageReader, seedLaunchHistoryIfNeeded (AppPreferences, UserAppPreferencesCore) and its
+//  seedLaunchHistoryIfNeeded (AppPreferences, UserAppPreferencesCore) and its
 //  call in AppSearchManager.loadLaunchStats. Keep skipping the "__migrated_*" flags in
 //  AppPreferences.readLaunchHistory, since they stay in users' saved history.
 /**

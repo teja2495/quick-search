@@ -785,6 +785,9 @@
     <string name="settings_apps_card_desc">아이콘 크기, 열 수, 아이콘 팩 등</string>
     <string name="settings_search_options_card_desc">앱 추천, 검색 기록 등</string>
     <string name="settings_more_options_apps_card_desc">알림 점, 앱 잠금 등</string>
+    <string name="app_usage_source_title">앱 추천 기준</string>
+    <string name="app_usage_source_desc">최근 및 자주 사용한 항목을 시스템이 제공하는 정보 또는 Quick Search에서 연 앱만을 기준으로 정렬합니다.</string>
+    <string name="app_usage_source_system">시스템</string>
     <string name="settings_more_options_search_card_desc">검색 힌트, 키보드 열기 등</string>
     <string name="settings_calendar_options_card_desc">일정을 열 앱, 지난 일정 등</string>
     <string name="settings_compact_layout_desc">홈과 검색에서 카드 배경을 없애 화면에 더 많은 콘텐츠를 표시합니다.</string>
@@ -1433,7 +1436,7 @@
     <string name="permissions_trust_on_device">데이터는 기기에 보관</string>
     <string name="permissions_trust_open_source">전체 소스 코드 공개</string>
     <string name="permissions_trust_view_code">코드 보기</string>
-    <string name="permissions_usage_desc">오늘 앱을 사용한 시간을 표시하는 데 필요합니다.</string>
+    <string name="permissions_usage_desc">오늘 앱을 사용한 시간을 표시하고, 휴대전화의 앱 사용 기록을 기준으로 최근 및 자주 사용한 항목을 정렬하는 데 필요합니다.</string>
     <string name="setup_action_next">다음</string>
     <string name="setup_action_skip_permissions">권한 없이 계속</string>
     <string name="setup_action_start">검색 시작!</string>

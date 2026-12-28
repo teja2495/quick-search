@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Tamaño de iconos, columnas, paquete de iconos, etc.</string>
     <string name="settings_search_options_card_desc">Sugerencias de apps, historial de búsqueda, etc.</string>
     <string name="settings_more_options_apps_card_desc">Puntos de notificación, bloqueo de apps, etc.</string>
+    <string name="app_usage_source_title">Origen de las sugerencias de apps</string>
+    <string name="app_usage_source_desc">Ordena Recientes y Más usados según los datos del sistema, o solo según las apps abiertas desde Quick Search.</string>
+    <string name="app_usage_source_system">Sistema</string>
     <string name="settings_more_options_search_card_desc">Sugerencias de búsqueda, abrir teclado, etc.</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos con, eventos pasados, etc.</string>
     <string name="settings_compact_layout_desc">Diseño sin tarjetas en Inicio y Búsqueda para que quepa más contenido en la pantalla</string>
@@ -1451,7 +1454,7 @@
     <string name="permissions_trust_on_device">Tus datos se quedan en el dispositivo</string>
     <string name="permissions_trust_open_source">Totalmente de código abierto</string>
     <string name="permissions_trust_view_code">Ver código</string>
-    <string name="permissions_usage_desc">Necesario para mostrar cuánto tiempo has usado tus apps hoy.</string>
+    <string name="permissions_usage_desc">Necesario para mostrar cuánto tiempo has usado tus apps hoy y para ordenar Recientes y Más usados según el uso de apps en tu teléfono.</string>
     <string name="setup_action_next">Siguiente</string>
     <string name="setup_action_skip_permissions">Continuar sin permisos</string>
     <string name="setup_action_start">¡Empezar a buscar!</string>

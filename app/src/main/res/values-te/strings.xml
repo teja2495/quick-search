@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">ఐకాన్ పరిమాణం, నిలువు వరుసలు, ఐకాన్ ప్యాక్ మొదలైనవి</string>
     <string name="settings_search_options_card_desc">యాప్ సూచనలు, సెర్చ్ చరిత్ర మొదలైనవి</string>
     <string name="settings_more_options_apps_card_desc">నోటిఫికేషన్ చుక్కలు, యాప్ లాక్ మొదలైనవి</string>
+    <string name="app_usage_source_title">యాప్ సూచనల మూలం</string>
+    <string name="app_usage_source_desc">ఇటీవలివి మరియు ఎక్కువగా ఉపయోగించినవి జాబితాలను సిస్టమ్ అందించే సమాచారం ఆధారంగా లేదా Quick Search నుండి తెరిచిన యాప్‌ల ఆధారంగా మాత్రమే క్రమబద్ధీకరించండి.</string>
+    <string name="app_usage_source_system">సిస్టమ్</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">మీ డేటా పరికరంలోనే ఉంటుంది</string>
     <string name="permissions_trust_open_source">పూర్తిగా ఓపెన్ సోర్స్</string>
     <string name="permissions_trust_view_code">కోడ్ చూడండి</string>
-    <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి అవసరం.</string>
+    <string name="permissions_usage_desc">ఈరోజు మీరు మీ యాప్‌లను ఎంతసేపు ఉపయోగించారో చూపించడానికి, అలాగే ఇటీవలివి మరియు ఎక్కువగా ఉపయోగించినవి జాబితాలను మీ ఫోన్‌లోని యాప్ వినియోగం ఆధారంగా క్రమబద్ధీకరించడానికి అవసరం.</string>
     <string name="setup_action_next">తదుపరి</string>
     <string name="setup_action_skip_permissions">అనుమతులు లేకుండా కొనసాగించు</string>
     <string name="setup_action_start">శోధించడం ప్రారంభించండి!</string>

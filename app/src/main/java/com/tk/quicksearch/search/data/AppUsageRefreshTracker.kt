@@ -27,7 +27,7 @@ internal class AppUsageRefreshTracker {
 }
 
 /**
- * Sets each app's last-used time and launch count from its launches in Quick Search, keyed by
+ * Sets each app's last-used time and launch count from [launchStats], keyed by
  * [AppInfo.launchCountKey]. Usage Access only reports Quick Search's own profile, keyed by package
  * name, so apps in other profiles also drop the foreground time they'd otherwise inherit from a
  * personal copy of the same package.

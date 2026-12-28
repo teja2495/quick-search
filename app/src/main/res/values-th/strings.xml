@@ -735,6 +735,9 @@
     <string name="settings_apps_card_desc">ขนาดไอคอน จำนวนคอลัมน์ แพ็กไอคอน ฯลฯ</string>
     <string name="settings_search_options_card_desc">แอปที่แนะนำ ประวัติการค้นหา ฯลฯ</string>
     <string name="settings_more_options_apps_card_desc">จุดแจ้งเตือน การล็อกแอป ฯลฯ</string>
+    <string name="app_usage_source_title">แหล่งข้อมูลแอปที่แนะนำ</string>
+    <string name="app_usage_source_desc">จัดอันดับล่าสุดและใช้บ่อยที่สุดตามข้อมูลจากระบบ หรือตามแอปที่เปิดจาก Quick Search เท่านั้น</string>
+    <string name="app_usage_source_system">ระบบ</string>
     <string name="settings_more_options_search_card_desc">คำแนะนำการค้นหา เปิดแป้นพิมพ์ ฯลฯ</string>
     <string name="settings_calendar_options_card_desc">เปิดกิจกรรมด้วย กิจกรรมที่ผ่านมา ฯลฯ</string>
     <string name="settings_compact_layout_desc">เลย์เอาต์แบบไม่มีการ์ดในหน้าหลักและหน้าค้นหา เพื่อให้แสดงเนื้อหาบนหน้าจอได้มากขึ้น</string>
@@ -1363,7 +1366,7 @@
     <string name="permissions_trust_on_device">ข้อมูลของคุณอยู่บนอุปกรณ์เท่านั้น</string>
     <string name="permissions_trust_open_source">โอเพนซอร์สทั้งหมด</string>
     <string name="permissions_trust_view_code">ดูโค้ด</string>
-    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้</string>
+    <string name="permissions_usage_desc">จำเป็นสำหรับการแสดงระยะเวลาที่คุณใช้แอปในวันนี้ และจัดอันดับล่าสุดและใช้บ่อยที่สุดตามการใช้งานแอปในโทรศัพท์ของคุณ</string>
     <string name="setup_action_next">ถัดไป</string>
     <string name="setup_action_skip_permissions">ดำเนินการต่อโดยไม่ให้สิทธิ์</string>
     <string name="setup_action_start">เริ่มค้นหาเลย!</string>

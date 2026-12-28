@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">আইকন আকার, কলাম, আইকন প্যাক, ইত্যাদি</string>
     <string name="settings_search_options_card_desc">অ্যাপ সাজেশন, সার্চ ইতিহাস ইত্যাদি</string>
     <string name="settings_more_options_apps_card_desc">বিজ্ঞপ্তি বিন্দু, অ্যাপ লক, ইত্যাদি</string>
+    <string name="app_usage_source_title">অ্যাপ সাজেশনের উৎস</string>
+    <string name="app_usage_source_desc">সাম্প্রতিক ও সর্বাধিক ব্যবহৃত তালিকা সিস্টেমের তথ্য অনুযায়ী, অথবা শুধু Quick Search থেকে খোলা অ্যাপ অনুযায়ী সাজান।</string>
+    <string name="app_usage_source_system">সিস্টেম</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">আপনার ডেটা ডিভাইসে থাকে</string>
     <string name="permissions_trust_open_source">সম্পূর্ণ ওপেন সোর্স</string>
     <string name="permissions_trust_view_code">কোড দেখুন</string>
-    <string name="permissions_usage_desc">আজ আপনি অ্যাপগুলো কতক্ষণ ব্যবহার করেছেন তা দেখাতে এই অনুমতি দরকার।</string>
+    <string name="permissions_usage_desc">আজ আপনি অ্যাপগুলো কতক্ষণ ব্যবহার করেছেন তা দেখাতে এবং ফোনের অ্যাপ ব্যবহার অনুযায়ী সাম্প্রতিক ও সর্বাধিক ব্যবহৃত তালিকা সাজাতে এই অনুমতি দরকার।</string>
     <string name="setup_action_next">পরবর্তী</string>
     <string name="setup_action_skip_permissions">অনুমতি ছাড়াই চালিয়ে যান</string>
     <string name="setup_action_start">অনুসন্ধান শুরু করুন!</string>

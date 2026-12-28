@@ -58,7 +58,7 @@ internal fun SearchStartupLifecycleDelegate.startPackageChangeMonitoring() {
     }
 
 internal fun SearchStartupLifecycleDelegate.refreshAppUsageMetadata() {
-        // Recents and Most Used come from Quick Search's own launches, so this runs without Usage Access.
+        // Runs without Usage Access too: Recents and Most Used then rank by Quick Search's own launches.
         appUsageRefreshJob?.cancel()
         appUsageRefreshJob =
             scope.launch(startupDispatcher) {

@@ -810,6 +810,9 @@
     <string name="settings_apps_card_desc">Розмір значка, стовпці, пакет значків тощо.</string>
     <string name="settings_search_options_card_desc">Пропозиції застосунків, історія пошуку тощо.</string>
     <string name="settings_more_options_apps_card_desc">Індикатори сповіщень, блокування застосунків тощо</string>
+    <string name="app_usage_source_title">Джерело пропозицій застосунків</string>
+    <string name="app_usage_source_desc">Упорядковувати «Останні» та «Найбільш використовувані» за даними системи або лише за застосунками, відкритими з Quick Search.</string>
+    <string name="app_usage_source_system">Система</string>
     <string name="settings_more_options_search_card_desc">Пошукові підказки, відкрита клавіатура тощо.</string>
     <string name="settings_calendar_options_card_desc">Відкрити події з, минулі події тощо.</string>
     <string name="settings_compact_layout_desc">Макет без карток на головній сторінці та в Пошуку, щоб розмістити більше вмісту на екрані</string>
@@ -1465,7 +1468,7 @@
     <string name="permissions_trust_on_device">Ваші дані залишаються на пристрої</string>
     <string name="permissions_trust_open_source">Повністю відкритий код</string>
     <string name="permissions_trust_view_code">Переглянути код</string>
-    <string name="permissions_usage_desc">Потрібен, щоб показувати, скільки часу ви сьогодні користувалися застосунками.</string>
+    <string name="permissions_usage_desc">Потрібен, щоб показувати, скільки часу ви сьогодні користувалися застосунками, і впорядковувати «Останні» та «Найбільш використовувані» за використанням застосунків на телефоні.</string>
     <string name="setup_action_next">Далі</string>
     <string name="setup_action_skip_permissions">Продовжити без дозволів</string>
     <string name="setup_action_start">Почніть пошук!</string>

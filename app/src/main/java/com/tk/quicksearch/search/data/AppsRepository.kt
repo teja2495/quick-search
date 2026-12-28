@@ -260,7 +260,7 @@ class AppsRepository(
      *
      * @param includeNonLaunchableApps Whether to include packages without a launch activity
      * @param includeArchivedApps Whether to include apps archived by the system (Android 15+)
-     * @param launchStats Launches from Quick Search per app key, the source of last-used times and counts
+     * @param launchStats Launches per app key, the source of last-used times and counts
      * @return Apps sorted by usage and name
      */
     suspend fun loadLaunchableApps(
@@ -366,7 +366,7 @@ class AppsRepository(
 
     /**
      * Re-applies [launchStats], which decide last-used times and launch counts, and every few hours
-     * refreshes foreground time, the only value still read from Usage Access.
+     * refreshes foreground time.
      */
     fun refreshUsageMetadata(
         apps: List<AppInfo>,
@@ -498,7 +498,7 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            // Last-used times and launch counts come from the launch stats (applyLaunchStats).
             lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
             firstInstallTime = firstInstallTime,
@@ -538,7 +538,7 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            // Last-used times and launch counts come from the launch stats (applyLaunchStats).
             lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
             firstInstallTime = firstInstallTime,
@@ -583,7 +583,7 @@ class AppsRepository(
         return AppInfo(
             appName = label,
             packageName = packageName,
-            // Last-used times and launch counts come from Quick Search's launches (applyLaunchStats).
+            // Last-used times and launch counts come from the launch stats (applyLaunchStats).
             lastUsedTime = 0L,
             totalTimeInForeground = totalTimeInForeground,
             firstInstallTime = firstInstallTime,

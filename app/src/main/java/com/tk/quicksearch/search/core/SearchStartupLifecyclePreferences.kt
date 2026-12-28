@@ -89,6 +89,16 @@ internal fun SearchStartupLifecycleDelegate.onSettingsImported(
         }
     }
 
+internal fun SearchStartupLifecycleDelegate.refreshAppsForUsageAccessChange(hasUsageAccess: Boolean) {
+        if (hasUsageAccess) {
+            refreshApps()
+        } else {
+            refreshAppSuggestions()
+            // Recents and Most Used fall back to Quick Search's own launches.
+            refreshAppUsageMetadata()
+        }
+    }
+
 internal fun SearchStartupLifecycleDelegate.handleOptionalPermissionChangeInternal(allowAppRefresh: Boolean) {
         val previousUsagePermission = permissionStateProvider().hasUsagePermission
         val latestUsagePermission = repository.hasUsageAccess()
@@ -96,11 +106,7 @@ internal fun SearchStartupLifecycleDelegate.handleOptionalPermissionChangeIntern
 
         if (usagePermissionChanged) {
             updatePermissionState { it.copy(hasUsagePermission = latestUsagePermission) }
-            if (allowAppRefresh && latestUsagePermission) {
-                refreshApps()
-            } else if (allowAppRefresh) {
-                refreshAppSuggestions()
-            }
+            if (allowAppRefresh) refreshAppsForUsageAccessChange(latestUsagePermission)
         }
 
         val optionalChanged = refreshOptionalPermissions()

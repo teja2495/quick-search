@@ -5,8 +5,11 @@ import android.os.SystemClock
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.AppCatalogChange
 import com.tk.quicksearch.search.data.AppsRepository
-import com.tk.quicksearch.search.data.PriorAppUsageReader
+import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.search.data.SystemAppUsage
+import com.tk.quicksearch.search.data.mergeSystemUsage
 import com.tk.quicksearch.search.data.preferences.AppLaunchStats
+import com.tk.quicksearch.search.data.preferences.PriorAppUsage
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.applyCatalogRemoval
 import com.tk.quicksearch.search.folders.FolderSearchResults
@@ -83,6 +86,7 @@ class AppSearchManager(
         )
     }
 
+    private val systemAppUsage = SystemAppUsage(context)
     private val currentPackageName = repository.getCurrentPackageName()
     private val defaultLauncherPackageName by lazy { repository.getDefaultLauncherPackageName() }
 
@@ -292,11 +296,26 @@ class AppSearchManager(
         }
     }
 
-    /** Seeds the launch history on the first load after an update, before anything ranks by it. */
+    /**
+     * What Recents and Most Used rank by: launches from Quick Search, or the system's app usage when
+     * the user picked System. Falls back to the former while Usage Access is missing. Seeds the
+     * launch history on the first load after an update, before anything ranks by it.
+     */
     private suspend fun loadLaunchStats(): Map<String, AppLaunchStats> =
         withContext(Dispatchers.IO) {
-            userPreferences.seedLaunchHistoryIfNeeded { PriorAppUsageReader.read(context) }
-            userPreferences.getAppLaunchStats()
+            userPreferences.seedLaunchHistoryIfNeeded {
+                SystemAppUsage.readAggregate(context).mapValues { (_, stats) ->
+                    PriorAppUsage(stats.lastLaunchedAt, stats.recentLaunchCount)
+                }
+            }
+            val inAppStats = userPreferences.getAppLaunchStats()
+            val systemStats =
+                if (userPreferences.isBooleanSettingEnabled(BooleanSettings.APP_USAGE_FROM_SYSTEM.setting)) {
+                    systemAppUsage.read()
+                } else {
+                    null
+                }
+            if (systemStats == null) inAppStats else mergeSystemUsage(systemStats, inAppStats)
         }
 
     suspend fun prefetchUsageMetadata(): List<AppInfo>? {

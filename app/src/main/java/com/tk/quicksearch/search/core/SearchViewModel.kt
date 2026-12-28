@@ -746,6 +746,7 @@ class SearchViewModel(
         // guards, so dispatch immediately on every keystroke instead of sleeping before searching.
         private const val APP_SEARCH_DEBOUNCE_MS = 0L
     }
+    internal fun refreshAppUsageMetadata() = startupLifecycleDelegate.refreshAppUsageMetadata()
     fun handleOptionalPermissionChange() = startupLifecycleDelegate.handleOptionalPermissionChange()
     internal fun refreshPermissionSnapshotForVisiblePage() = startupLifecycleDelegate.refreshPermissionSnapshotForVisiblePage()
     fun refreshPermissionSnapshotAtLaunch() = startupLifecycleDelegate.refreshPermissionSnapshotAtLaunch()

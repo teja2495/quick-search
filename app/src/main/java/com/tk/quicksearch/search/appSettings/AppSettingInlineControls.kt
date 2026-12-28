@@ -34,6 +34,7 @@ import com.tk.quicksearch.search.core.AccentColorMode
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.settings.settingsDetailScreen.AppSuggestionTabCheckboxes
 import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
+import com.tk.quicksearch.settings.settingsDetailScreen.AppUsageSourceChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultCheckboxes
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
@@ -120,6 +121,9 @@ data class AppSettingInlineControls(
     val onAutoOpenSearchEngineChange: (Boolean) -> Unit = {},
     val inAppBrowserFullScreen: Boolean = false,
     val onInAppBrowserFullScreenChange: (Boolean) -> Unit = {},
+    val appUsageFromSystem: Boolean = false,
+    val hasUsagePermission: Boolean = false,
+    val onAppUsageFromSystemChange: (Boolean) -> Unit = {},
     val placeFinderCurrentLocation: Boolean = false,
     val onPlaceFinderCurrentLocationChange: (Boolean) -> Unit = {},
     val aliasTriggerAfterSpace: Boolean = true,
@@ -142,6 +146,7 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == APP_SUGGESTION_TABS_SETTING_ID ||
             id == ALL_APPS_SETTING_ID ||
             id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ||
+            id == BooleanSettings.APP_USAGE_FROM_SYSTEM.setting.searchId ||
             destination == AppSettingsRouteAction.AI_MODEL
 
 @Composable
@@ -235,6 +240,13 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
             InAppBrowserStyleChoice(
                 fullScreen = controls.inAppBrowserFullScreen,
                 onSelect = controls.onInAppBrowserFullScreenChange,
+                modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+            )
+        setting.id == BooleanSettings.APP_USAGE_FROM_SYSTEM.setting.searchId ->
+            AppUsageSourceChoice(
+                fromSystem = controls.appUsageFromSystem,
+                hasUsagePermission = controls.hasUsagePermission,
+                onSelect = controls.onAppUsageFromSystemChange,
                 modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
             )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)

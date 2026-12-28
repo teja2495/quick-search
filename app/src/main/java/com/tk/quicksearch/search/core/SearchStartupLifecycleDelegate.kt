@@ -280,7 +280,7 @@ internal class SearchStartupLifecycleDelegate(
         if (previousUsage != latestUsage) {
             updatePermissionState { it.copy(hasUsagePermission = latestUsage) }
             if (startupComplete) {
-                if (latestUsage) refreshApps() else refreshAppSuggestions()
+                refreshAppsForUsageAccessChange(latestUsage)
             }
         }
         val before = permissionStateProvider()

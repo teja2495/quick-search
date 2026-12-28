@@ -156,6 +156,14 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting, fullScreen),
             )
         },
+        appUsageFromSystem = uiState.isBooleanSettingEnabled(BooleanSettings.APP_USAGE_FROM_SYSTEM.setting),
+        hasUsagePermission = uiState.hasUsagePermission,
+        onAppUsageFromSystemChange = { fromSystem ->
+            viewModel.applySettingsCommand(
+                SettingsCommand.SetBoolean(BooleanSettings.APP_USAGE_FROM_SYSTEM.setting, fromSystem),
+            )
+            if (fromSystem && !uiState.hasUsagePermission) viewModel.openUsageAccessSettings()
+        },
         placeFinderCurrentLocation =
             uiState.isBooleanSettingEnabled(BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting),
         onPlaceFinderCurrentLocationChange = { enabled ->

@@ -786,6 +786,9 @@
     <string name="settings_apps_card_desc">Kích thước biểu tượng, cột, gói biểu tượng, v.v.</string>
     <string name="settings_search_options_card_desc">Đề xuất ứng dụng, lịch sử tìm kiếm, v.v.</string>
     <string name="settings_more_options_apps_card_desc">Dấu chấm thông báo, khóa ứng dụng, v.v.</string>
+    <string name="app_usage_source_title">Nguồn đề xuất ứng dụng</string>
+    <string name="app_usage_source_desc">Xếp hạng Gần đây và Được sử dụng nhiều nhất theo dữ liệu của hệ thống, hoặc chỉ theo các ứng dụng mở từ Quick Search.</string>
+    <string name="app_usage_source_system">Hệ thống</string>
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
@@ -1434,7 +1437,7 @@
     <string name="permissions_trust_on_device">Dữ liệu của bạn được lưu trên thiết bị</string>
     <string name="permissions_trust_open_source">Nguồn mở hoàn toàn</string>
     <string name="permissions_trust_view_code">Xem mã nguồn</string>
-    <string name="permissions_usage_desc">Cần thiết để hiển thị thời gian bạn đã dùng ứng dụng hôm nay.</string>
+    <string name="permissions_usage_desc">Cần thiết để hiển thị thời gian bạn đã dùng ứng dụng hôm nay, và để xếp hạng Gần đây và Được sử dụng nhiều nhất theo mức sử dụng ứng dụng trên điện thoại.</string>
     <string name="setup_action_next">Tiếp theo</string>
     <string name="setup_action_skip_permissions">Tiếp tục mà không có quyền</string>
     <string name="setup_action_start">Bắt đầu tìm kiếm!</string>

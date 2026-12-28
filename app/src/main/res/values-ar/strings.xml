@@ -846,6 +846,9 @@
     <string name="settings_apps_card_desc">حجم الأيقونات، الأعمدة، حزمة الأيقونات، إلخ.</string>
     <string name="settings_search_options_card_desc">اقتراحات التطبيقات، سجل البحث، إلخ.</string>
     <string name="settings_more_options_apps_card_desc">نقاط الإشعارات، قفل التطبيقات، إلخ.</string>
+    <string name="app_usage_source_title">مصدر اقتراحات التطبيقات</string>
+    <string name="app_usage_source_desc">رتّب «الأخيرة» و«الأكثر استخداماً» حسب بيانات النظام، أو حسب التطبيقات المفتوحة من Quick Search فقط.</string>
+    <string name="app_usage_source_system">النظام</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
@@ -1514,7 +1517,7 @@
     <string name="permissions_trust_on_device">تبقى بياناتك على الجهاز</string>
     <string name="permissions_trust_open_source">مفتوح المصدر بالكامل</string>
     <string name="permissions_trust_view_code">عرض الكود</string>
-    <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم.</string>
+    <string name="permissions_usage_desc">مطلوب لعرض المدة التي استخدمت فيها تطبيقاتك اليوم، ولترتيب «الأخيرة» و«الأكثر استخداماً» حسب استخدام التطبيقات على هاتفك.</string>
     <string name="setup_action_next">التالي</string>
     <string name="setup_action_skip_permissions">المتابعة بدون أذونات</string>
     <string name="setup_action_start">ابدأ البحث الآن!</string>

@@ -55,6 +55,8 @@ fun MoreOptionsSettings(
     notificationCountsEnabled: Boolean,
     booleanSettings: Map<String, Boolean>,
     bottomSearchBarEnabled: Boolean,
+    hasUsagePermission: Boolean,
+    onRequestUsagePermission: () -> Unit,
     onApplySettingsCommand: (SettingsCommand) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -214,6 +216,20 @@ fun MoreOptionsSettings(
                         cardPreferences.setAppearanceCardExpanded(CARD_MORE_OPTIONS_APPS, expanded)
                     },
                     items = appToggleItems,
+                    appUsageSourceTile = { index, count ->
+                        AppUsageSourceTile(
+                            fromSystem = BooleanSettings.APP_USAGE_FROM_SYSTEM.setting.valueIn(booleanSettings),
+                            hasUsagePermission = hasUsagePermission,
+                            onSelect = { fromSystem ->
+                                onApplySettingsCommand(
+                                    SettingsCommand.SetBoolean(BooleanSettings.APP_USAGE_FROM_SYSTEM.setting, fromSystem),
+                                )
+                                if (fromSystem && !hasUsagePermission) onRequestUsagePermission()
+                            },
+                            index = index,
+                            count = count,
+                        )
+                    },
                     isDefaultLauncher = isDefaultLauncher,
                     isToggleEnabled = isMoreOptionEnabled,
                     onApplySettingsCommand = onApplySettingsCommand,
@@ -326,6 +342,8 @@ private fun MoreOptionsToggleGroup(
     appLockToggle: AppLockOutsideQuickSearchToggleState,
     trailingBooleanSettings: List<Pair<BooleanSetting, ImageVector>> = emptyList(),
     booleanSettings: Map<String, Boolean> = emptyMap(),
+    /** Goes above [items], given its index and the group's tile count. */
+    appUsageSourceTile: (@Composable (index: Int, count: Int) -> Unit)? = null,
     /** Adds the In-App Browser choice right after [items]. */
     showInAppBrowserStyle: Boolean = false,
     /** Where among [items] the Automatically Open Top Result tile goes; null leaves it out. */
@@ -337,11 +355,15 @@ private fun MoreOptionsToggleGroup(
     onExpandedChange: (Boolean) -> Unit = {},
 ) {
     val inAppBrowserTileCount = if (showInAppBrowserStyle) 1 else 0
+    val leadingTileCount = if (appUsageSourceTile != null) 1 else 0
     val extraTileCount =
-        trailingBooleanSettings.size + inAppBrowserTileCount + if (autoOpenTopResultIndex != null) 1 else 0
+        leadingTileCount + trailingBooleanSettings.size + inAppBrowserTileCount +
+            if (autoOpenTopResultIndex != null) 1 else 0
     val tiles: @Composable () -> Unit = {
-        val firstIndex = if (title != null) 1 else 0
-        val count = items.size + extraTileCount + firstIndex
+        val headerTileCount = if (title != null) 1 else 0
+        val firstIndex = headerTileCount + leadingTileCount
+        val count = items.size + extraTileCount + headerTileCount
+        appUsageSourceTile?.invoke(headerTileCount, count)
         items.forEachIndexed { itemIndex, item ->
             if (itemIndex == autoOpenTopResultIndex) {
                 BooleanSettingTile(
@@ -502,6 +524,63 @@ internal fun InAppBrowserStyleChoice(
             ),
         selected = fullScreen,
         onSelect = { if (it != fullScreen) onSelect(it) },
+        modifier = modifier,
+    )
+}
+
+/** Where Recents and Most Used come from, with the System / Quick Search choice below the title. */
+@Composable
+private fun AppUsageSourceTile(
+    fromSystem: Boolean,
+    hasUsagePermission: Boolean,
+    onSelect: (Boolean) -> Unit,
+    index: Int,
+    count: Int,
+) {
+    val setting = BooleanSettings.APP_USAGE_FROM_SYSTEM.setting
+    SegmentedTile(index = index, count = count) {
+        Column {
+            SegmentedTileRow(
+                title = stringResource(setting.titleRes),
+                description = setting.descriptionRes?.let { stringResource(it) },
+                leading = { TonalIconBadge(MaterialSymbols.History) },
+            )
+            AppUsageSourceChoice(
+                fromSystem = fromSystem,
+                hasUsagePermission = hasUsagePermission,
+                onSelect = onSelect,
+                modifier =
+                    Modifier.padding(
+                        start = DesignTokens.SpacingLarge,
+                        end = DesignTokens.SpacingLarge,
+                        bottom = DesignTokens.SpacingLarge,
+                    ),
+            )
+        }
+    }
+}
+
+/**
+ * System or Quick Search as the source of Recents and Most Used, in Settings and in its app-setting
+ * search result. Quick Search stays selected until Usage Access is granted, since it is what ranks them.
+ */
+@Composable
+internal fun AppUsageSourceChoice(
+    fromSystem: Boolean,
+    hasUsagePermission: Boolean,
+    onSelect: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val selected = fromSystem && hasUsagePermission
+    ConnectedChoiceGroup(
+        options =
+            listOf(
+                ChoiceOption(true, stringResource(R.string.app_usage_source_system)),
+                ChoiceOption(false, stringResource(R.string.app_name)),
+            ),
+        selected = selected,
+        // Tapping Quick Search while System is chosen but not granted withdraws that choice.
+        onSelect = { if (it != selected || it != fromSystem) onSelect(it) },
         modifier = modifier,
     )
 }

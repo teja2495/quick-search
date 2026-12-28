@@ -814,6 +814,9 @@
     <string name="settings_apps_card_desc">Icon size, columns, icon pack, etc.</string>
     <string name="settings_search_options_card_desc">App suggestions, search history, etc.</string>
     <string name="settings_more_options_apps_card_desc">Notification dots, app lock, etc.</string>
+    <string name="app_usage_source_title">App Suggestions Source</string>
+    <string name="app_usage_source_desc">Rank Recents and Most Used based on what the system reports, or only on apps opened from Quick Search.</string>
+    <string name="app_usage_source_system">System</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
@@ -1480,7 +1483,7 @@
     <string name="permissions_trust_on_device">Your data stays on your device</string>
     <string name="permissions_trust_open_source">Fully open source</string>
     <string name="permissions_trust_view_code">View Code</string>
-    <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today.</string>
+    <string name="permissions_usage_desc">Needed to show how long you\'ve used your apps today, and to rank Recents and Most Used by your phone\'s app usage.</string>
     <string name="setup_action_next">Next</string>
     <string name="setup_action_skip_permissions">Continue without permissions</string>
     <string name="setup_action_start">Start Searching!</string>

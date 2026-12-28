@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">آئیکن کا سائز، کالم، آئیکن پیک، وغیرہ۔</string>
     <string name="settings_search_options_card_desc">ایپ کی تجاویز، تلاش کی سرگزشت وغیرہ۔</string>
     <string name="settings_more_options_apps_card_desc">اطلاعاتی نقطے، ایپ لاک وغیرہ</string>
+    <string name="app_usage_source_title">تجویز کردہ ایپس کا ماخذ</string>
+    <string name="app_usage_source_desc">حالیہ اور سب سے زیادہ استعمال شدہ فہرستوں کو سسٹم کی معلومات کے مطابق، یا صرف Quick Search سے کھولی گئی ایپس کے مطابق ترتیب دیں۔</string>
+    <string name="app_usage_source_system">سسٹم</string>
     <string name="settings_more_options_search_card_desc">تلاش کی تجاویز، کی بورڈ کھولنا وغیرہ</string>
     <string name="settings_calendar_options_card_desc">ایونٹس کس میں کھولیں، پچھلے ایونٹس وغیرہ</string>
     <string name="settings_compact_layout_desc">اسکرین پر زیادہ مواد دکھانے کے لیے ہوم اور تلاش میں بغیر کارڈ والا لے آؤٹ</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">آپ کا ڈیٹا ڈیوائس پر رہتا ہے</string>
     <string name="permissions_trust_open_source">مکمل طور پر اوپن سورس</string>
     <string name="permissions_trust_view_code">کوڈ دیکھیں</string>
-    <string name="permissions_usage_desc">یہ دکھانے کے لیے درکار ہے کہ آج آپ نے اپنی ایپس کتنی دیر استعمال کیں۔</string>
+    <string name="permissions_usage_desc">یہ دکھانے کے لیے درکار ہے کہ آج آپ نے اپنی ایپس کتنی دیر استعمال کیں، اور حالیہ اور سب سے زیادہ استعمال شدہ فہرستوں کو فون پر ایپس کے استعمال کے مطابق ترتیب دینے کے لیے۔</string>
     <string name="setup_action_next">اگلا</string>
     <string name="setup_action_skip_permissions">اجازتیں دیے بغیر جاری رکھیں</string>
     <string name="setup_action_start">تلاش شروع کریں!</string>

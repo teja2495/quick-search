@@ -143,7 +143,7 @@ internal class SearchDerivedStateDelegate(
             launchablePinnedApps.filter(appSearchManager::isEligibleForPinnedSuggestions)
         val pinnedAppsForResults =
             launchablePinnedApps.filterNot { resultHiddenPackages.contains(it.launchCountKey()) }
-        // Recents and Most Used come from Quick Search's own launches, so they don't need Usage Access.
+        // Recents and Most Used work without Usage Access: the catalog then holds Quick Search's own launches.
         val suggestedRecents =
             if (suggestionsEnabled) {
                 appSuggestionSelector.selectRecentlyOpenedApps(

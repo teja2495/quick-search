@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">आइकन आकार, कॉलम, आइकन पैक आदि</string>
     <string name="settings_search_options_card_desc">ऐप सुझाव, सर्च इतिहास आदि</string>
     <string name="settings_more_options_apps_card_desc">नोटिफ़िकेशन डॉट, ऐप लॉक आदि</string>
+    <string name="app_usage_source_title">ऐप सुझावों का स्रोत</string>
+    <string name="app_usage_source_desc">हाल के और सबसे अधिक उपयोग वाली सूचियों को सिस्टम की जानकारी के अनुसार, या केवल Quick Search से खोले गए ऐप्स के अनुसार क्रमबद्ध करें।</string>
+    <string name="app_usage_source_system">सिस्टम</string>
     <string name="settings_more_options_search_card_desc">सर्च संकेत, कीबोर्ड खोलना आदि</string>
     <string name="settings_calendar_options_card_desc">इवेंट किससे खोलें, पिछले इवेंट आदि</string>
     <string name="settings_compact_layout_desc">होम और खोज में बिना कार्ड वाला लेआउट, ताकि स्क्रीन पर ज़्यादा सामग्री आ सके</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">आपका डेटा डिवाइस पर ही रहता है</string>
     <string name="permissions_trust_open_source">पूरी तरह ओपन सोर्स</string>
     <string name="permissions_trust_view_code">कोड देखें</string>
-    <string name="permissions_usage_desc">आज आपने अपने ऐप्स कितनी देर इस्तेमाल किए, यह दिखाने के लिए आवश्यक।</string>
+    <string name="permissions_usage_desc">आज आपने अपने ऐप्स कितनी देर इस्तेमाल किए, यह दिखाने और हाल के व सबसे अधिक उपयोग वाली सूचियों को फ़ोन के ऐप उपयोग के अनुसार क्रमबद्ध करने के लिए आवश्यक।</string>
     <string name="setup_action_next">आगे</string>
     <string name="setup_action_skip_permissions">अनुमतियों के बिना जारी रखें</string>
     <string name="setup_action_start">खोज शुरू करें!</string>

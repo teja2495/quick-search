@@ -797,6 +797,9 @@
     <string name="settings_apps_card_desc">Ukuran ikon, kolom, paket ikon, dll.</string>
     <string name="settings_search_options_card_desc">Saran aplikasi, riwayat pencarian, dll.</string>
     <string name="settings_more_options_apps_card_desc">Titik notifikasi, kunci aplikasi, dll.</string>
+    <string name="app_usage_source_title">Sumber Saran Aplikasi</string>
+    <string name="app_usage_source_desc">Urutkan Terbaru dan Paling Sering Digunakan berdasarkan data dari sistem, atau hanya berdasarkan aplikasi yang dibuka dari Quick Search.</string>
+    <string name="app_usage_source_system">Sistem</string>
     <string name="settings_more_options_search_card_desc">Petunjuk pencarian, buka keyboard, dll.</string>
     <string name="settings_calendar_options_card_desc">Buka acara dengan, acara lampau, dll.</string>
     <string name="settings_compact_layout_desc">Tata letak tanpa kartu di Beranda dan Pencarian agar lebih banyak konten muat di layar</string>
@@ -1445,7 +1448,7 @@
     <string name="permissions_trust_on_device">Data Anda tetap di perangkat</string>
     <string name="permissions_trust_open_source">Sepenuhnya sumber terbuka</string>
     <string name="permissions_trust_view_code">Lihat Kode</string>
-    <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini.</string>
+    <string name="permissions_usage_desc">Diperlukan untuk menampilkan berapa lama Anda menggunakan aplikasi hari ini, dan untuk mengurutkan Terbaru dan Paling Sering Digunakan menurut penggunaan aplikasi di ponsel Anda.</string>
     <string name="setup_action_next">Berikutnya</string>
     <string name="setup_action_skip_permissions">Lanjutkan tanpa izin</string>
     <string name="setup_action_start">Mulai Mencari!</string>

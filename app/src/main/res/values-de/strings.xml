@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Symbolgröße, Spalten, Symbolpaket usw.</string>
     <string name="settings_search_options_card_desc">App-Vorschläge, Suchverlauf usw.</string>
     <string name="settings_more_options_apps_card_desc">Benachrichtigungspunkte, App-Sperre usw.</string>
+    <string name="app_usage_source_title">Quelle für App-Vorschläge</string>
+    <string name="app_usage_source_desc">„Zuletzt verwendet“ und „Am häufigsten verwendet“ nach den Angaben des Systems sortieren oder nur nach Apps, die über Quick Search geöffnet wurden.</string>
+    <string name="app_usage_source_system">System</string>
     <string name="settings_more_options_search_card_desc">Suchhinweise, Tastatur öffnen usw.</string>
     <string name="settings_calendar_options_card_desc">Termine öffnen mit, vergangene Termine usw.</string>
     <string name="settings_compact_layout_desc">Kartenloses Layout auf Startseite und in der Suche, damit mehr Inhalt auf den Bildschirm passt</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">Deine Daten bleiben auf dem Gerät</string>
     <string name="permissions_trust_open_source">Vollständig Open Source</string>
     <string name="permissions_trust_view_code">Code ansehen</string>
-    <string name="permissions_usage_desc">Erforderlich, um anzuzeigen, wie lange du deine Apps heute genutzt hast.</string>
+    <string name="permissions_usage_desc">Erforderlich, um anzuzeigen, wie lange du deine Apps heute genutzt hast, und um „Zuletzt verwendet“ und „Am häufigsten verwendet“ nach der App-Nutzung auf deinem Smartphone zu sortieren.</string>
     <string name="setup_action_next">Weiter</string>
     <string name="setup_action_skip_permissions">Ohne Berechtigungen fortfahren</string>
     <string name="setup_action_start">Suche starten!</string>

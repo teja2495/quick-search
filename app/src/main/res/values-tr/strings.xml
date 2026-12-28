@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Simge boyutu, sütunlar, simge paketi vb.</string>
     <string name="settings_search_options_card_desc">Uygulama önerileri, arama geçmişi vb.</string>
     <string name="settings_more_options_apps_card_desc">Bildirim noktaları, uygulama kilidi vb.</string>
+    <string name="app_usage_source_title">Uygulama önerileri kaynağı</string>
+    <string name="app_usage_source_desc">Son kullanılanlar ve En çok kullanılanlar listelerini sistemin bildirdiği verilere veya yalnızca Quick Search üzerinden açılan uygulamalara göre sırala.</string>
+    <string name="app_usage_source_system">Sistem</string>
     <string name="settings_more_options_search_card_desc">Arama ipuçları, klavyeyi açma vb.</string>
     <string name="settings_calendar_options_card_desc">Etkinlikleri şununla aç, geçmiş etkinlikler vb.</string>
     <string name="settings_compact_layout_desc">Ekrana daha fazla içerik sığması için Ana ekran ve Aramada kartsız düzen</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">Verilerin cihazda kalır</string>
     <string name="permissions_trust_open_source">Tamamen açık kaynak</string>
     <string name="permissions_trust_view_code">Kodu Gör</string>
-    <string name="permissions_usage_desc">Bugün uygulamalarını ne kadar süre kullandığını göstermek için gereklidir.</string>
+    <string name="permissions_usage_desc">Bugün uygulamalarını ne kadar süre kullandığını göstermek ve Son kullanılanlar ile En çok kullanılanlar listelerini telefonundaki uygulama kullanımına göre sıralamak için gereklidir.</string>
     <string name="setup_action_next">Sonraki</string>
     <string name="setup_action_skip_permissions">İzin vermeden devam et</string>
     <string name="setup_action_start">Aramaya başla!</string>

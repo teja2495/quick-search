@@ -2,14 +2,17 @@ package com.tk.quicksearch.search.data.preferences
 
 import java.util.concurrent.TimeUnit
 
-/** An app's launches from Quick Search: the latest one, and how many fall in the counting window. */
+/**
+ * An app's latest launch, and how many fall in the counting window. Counted from launches in Quick
+ * Search, or from the system's app usage when the user picked System as the source.
+ */
 data class AppLaunchStats(
     val lastLaunchedAt: Long,
     val recentLaunchCount: Int,
 )
 
 /**
- * Launch times of apps opened from Quick Search, the only source for Recents and Most Used. Each
+ * Launch times of apps opened from Quick Search, the default source for Recents and Most Used. Each
  * app keeps its launches within [WINDOW_MS], newest first, plus always its latest launch so an app
  * not opened for a while still has a last-used time.
  */

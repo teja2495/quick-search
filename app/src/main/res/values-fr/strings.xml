@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Taille des icônes, colonnes, pack d’icônes, etc.</string>
     <string name="settings_search_options_card_desc">Suggestions d’applis, historique de recherche, etc.</string>
     <string name="settings_more_options_apps_card_desc">Pastilles de notification, verrouillage d’applis, etc.</string>
+    <string name="app_usage_source_title">Source des suggestions d’applications</string>
+    <string name="app_usage_source_desc">Classer Récents et Les plus utilisés selon les données du système, ou uniquement selon les applications ouvertes depuis Quick Search.</string>
+    <string name="app_usage_source_system">Système</string>
     <string name="settings_more_options_search_card_desc">Astuces de recherche, ouvrir le clavier, etc.</string>
     <string name="settings_calendar_options_card_desc">Ouvrir les événements avec, événements passés, etc.</string>
     <string name="settings_compact_layout_desc">Mise en page sans cartes dans l\'accueil et la recherche pour afficher plus de contenu à l\'écran</string>
@@ -1451,7 +1454,7 @@
     <string name="permissions_trust_on_device">Vos données restent sur l\'appareil</string>
     <string name="permissions_trust_open_source">Entièrement open source</string>
     <string name="permissions_trust_view_code">Voir le code</string>
-    <string name="permissions_usage_desc">Requis pour afficher combien de temps vous avez utilisé vos applications aujourd’hui.</string>
+    <string name="permissions_usage_desc">Requis pour afficher combien de temps vous avez utilisé vos applications aujourd’hui et pour classer Récents et Les plus utilisés selon l’utilisation des applications sur votre téléphone.</string>
     <string name="setup_action_next">Suivant</string>
     <string name="setup_action_skip_permissions">Continuer sans autorisations</string>
     <string name="setup_action_start">Lancer la recherche !</string>

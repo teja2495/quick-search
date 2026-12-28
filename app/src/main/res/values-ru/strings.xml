@@ -822,6 +822,9 @@
     <string name="settings_apps_card_desc">Размер значков, столбцы, набор значков и т. д.</string>
     <string name="settings_search_options_card_desc">Подсказки приложений, история поиска и т. д.</string>
     <string name="settings_more_options_apps_card_desc">Точки уведомлений, блокировка приложений и т. д.</string>
+    <string name="app_usage_source_title">Источник подсказок приложений</string>
+    <string name="app_usage_source_desc">Упорядочивать «Недавние» и «Часто используемые» по данным системы или только по приложениям, открытым из Quick Search.</string>
+    <string name="app_usage_source_system">Система</string>
     <string name="settings_more_options_search_card_desc">Подсказки поиска, открытие клавиатуры и т. д.</string>
     <string name="settings_calendar_options_card_desc">Чем открывать события, прошедшие события и т. д.</string>
     <string name="settings_compact_layout_desc">Макет без карточек на главном экране и в поиске, чтобы на экране помещалось больше контента</string>
@@ -1482,7 +1485,7 @@
     <string name="permissions_trust_on_device">Ваши данные остаются на устройстве</string>
     <string name="permissions_trust_open_source">Полностью открытый исходный код</string>
     <string name="permissions_trust_view_code">Смотреть код</string>
-    <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями.</string>
+    <string name="permissions_usage_desc">Требуется, чтобы показывать, сколько времени вы сегодня пользовались приложениями, и упорядочивать «Недавние» и «Часто используемые» по использованию приложений на телефоне.</string>
     <string name="setup_action_next">Далее</string>
     <string name="setup_action_skip_permissions">Продолжить без разрешений</string>
     <string name="setup_action_start">Начать поиск!</string>

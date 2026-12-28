@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Dimensione icone, colonne, pacchetto icone, ecc.</string>
     <string name="settings_search_options_card_desc">Suggerimenti app, cronologia ricerche, ecc.</string>
     <string name="settings_more_options_apps_card_desc">Indicatori di notifica, blocco app, ecc.</string>
+    <string name="app_usage_source_title">Origine dei suggerimenti app</string>
+    <string name="app_usage_source_desc">Ordina Recenti e Più usati in base ai dati del sistema o solo in base alle app aperte da Quick Search.</string>
+    <string name="app_usage_source_system">Sistema</string>
     <string name="settings_more_options_search_card_desc">Suggerimenti di ricerca, apri tastiera, ecc.</string>
     <string name="settings_calendar_options_card_desc">Apri eventi con, eventi passati, ecc.</string>
     <string name="settings_compact_layout_desc">Layout senza schede in Home e Ricerca per mostrare più contenuti sullo schermo</string>
@@ -1451,7 +1454,7 @@
     <string name="permissions_trust_on_device">I tuoi dati restano sul dispositivo</string>
     <string name="permissions_trust_open_source">Completamente open source</string>
     <string name="permissions_trust_view_code">Vedi codice</string>
-    <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi.</string>
+    <string name="permissions_usage_desc">Richiesta per mostrare per quanto tempo hai usato le tue app oggi e per ordinare Recenti e Più usati in base all’utilizzo delle app sul telefono.</string>
     <string name="setup_action_next">Avanti</string>
     <string name="setup_action_skip_permissions">Continua senza autorizzazioni</string>
     <string name="setup_action_start">Inizia a cercare!</string>

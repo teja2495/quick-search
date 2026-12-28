@@ -786,6 +786,9 @@
     <string name="settings_apps_card_desc">图标大小、列数、图标包等</string>
     <string name="settings_search_options_card_desc">应用建议、搜索历史等</string>
     <string name="settings_more_options_apps_card_desc">通知圆点、应用锁等</string>
+    <string name="app_usage_source_title">应用建议来源</string>
+    <string name="app_usage_source_desc">根据系统提供的数据，或仅根据从 Quick Search 打开的应用，对“最近使用”和“最常使用”进行排序。</string>
+    <string name="app_usage_source_system">系统</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>
@@ -1434,7 +1437,7 @@
     <string name="permissions_trust_on_device">您的数据只保留在设备上</string>
     <string name="permissions_trust_open_source">完全开源</string>
     <string name="permissions_trust_view_code">查看代码</string>
-    <string name="permissions_usage_desc">用于显示您今天使用各个应用的时长。</string>
+    <string name="permissions_usage_desc">用于显示您今天使用各个应用的时长，并根据手机上的应用使用情况对“最近使用”和“最常使用”进行排序。</string>
     <string name="setup_action_next">下一步</string>
     <string name="setup_action_skip_permissions">不授予权限，继续</string>
     <string name="setup_action_start">开始搜索！</string>

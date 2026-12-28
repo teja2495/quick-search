@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">ஐகான் அளவு, நெடுவரிசைகள், ஐகான் பேக் போன்றவை.</string>
     <string name="settings_search_options_card_desc">பயன்பாட்டு பரிந்துரைகள், தேடல் வரலாறு போன்றவை.</string>
     <string name="settings_more_options_apps_card_desc">அறிவிப்பு புள்ளிகள், பயன்பாட்டு பூட்டு போன்றவை.</string>
+    <string name="app_usage_source_title">பயன்பாட்டு பரிந்துரைகளின் மூலம்</string>
+    <string name="app_usage_source_desc">சமீபத்தியவை மற்றும் அதிகம் பயன்படுத்தப்பட்டது பட்டியல்களை சிஸ்டம் வழங்கும் தகவலின்படி அல்லது Quick Search இலிருந்து திறந்த பயன்பாடுகளின்படி மட்டும் வரிசைப்படுத்தும்.</string>
+    <string name="app_usage_source_system">சிஸ்டம்</string>
     <string name="settings_more_options_search_card_desc">தேடல் குறிப்புகள், விசைப்பலகையைத் திறத்தல் போன்றவை.</string>
     <string name="settings_calendar_options_card_desc">நிகழ்வுகளைத் திறக்கும் ஆப்ஸ், கடந்த கால நிகழ்வுகள் போன்றவை.</string>
     <string name="settings_compact_layout_desc">முகப்பிலும் தேடலிலும் அட்டைகளை மறைத்து, ஒரே திரையில் கூடுதல் உள்ளடக்கத்தைக் காட்டு</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">உங்கள் தரவு சாதனத்தில் இருக்கும்</string>
     <string name="permissions_trust_open_source">முழுமையாக திறந்த மூலமாகும்</string>
     <string name="permissions_trust_view_code">குறியீட்டைப் பார்க்கவும்</string>
-    <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்ட இது தேவை.</string>
+    <string name="permissions_usage_desc">இன்று உங்கள் பயன்பாடுகளை எவ்வளவு நேரம் பயன்படுத்தினீர்கள் என்பதைக் காட்டவும், சமீபத்தியவை மற்றும் அதிகம் பயன்படுத்தப்பட்டது பட்டியல்களை உங்கள் ஃபோனின் பயன்பாட்டுத் தரவின்படி வரிசைப்படுத்தவும் இது தேவை.</string>
     <string name="setup_action_next">அடுத்து</string>
     <string name="setup_action_skip_permissions">அனுமதி இல்லாமல் தொடரவும்</string>
     <string name="setup_action_start">தேடத் தொடங்கு!</string>

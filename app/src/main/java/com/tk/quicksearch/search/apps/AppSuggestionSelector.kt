@@ -5,8 +5,8 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Picks the app suggestion tabs. Recents and Most Used rank by launches from Quick Search
- * ([AppInfo.lastUsedTime] and [AppInfo.launchCount]), so they work without Usage Access.
+ * Picks the app suggestion tabs. Recents and Most Used rank by [AppInfo.lastUsedTime] and
+ * [AppInfo.launchCount], which come from launches in Quick Search or from Usage Access, as the user chose.
  */
 internal class AppSuggestionSelector {
     fun selectRecentlyOpenedApps(

@@ -798,6 +798,9 @@
     <string name="settings_apps_card_desc">Μέγεθος εικονιδίων, στήλες, πακέτο εικονιδίων κ.λπ.</string>
     <string name="settings_search_options_card_desc">Προτάσεις εφαρμογών, ιστορικό αναζήτησης κ.λπ.</string>
     <string name="settings_more_options_apps_card_desc">Κουκκίδες ειδοποιήσεων, κλείδωμα εφαρμογών κ.λπ.</string>
+    <string name="app_usage_source_title">Πηγή προτάσεων εφαρμογών</string>
+    <string name="app_usage_source_desc">Κατάταξη για «Πρόσφατες» και «Συχνότερα χρησιμοποιούμενα» με βάση όσα αναφέρει το σύστημα ή μόνο τις εφαρμογές που ανοίγεις από το Quick Search.</string>
+    <string name="app_usage_source_system">Σύστημα</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
@@ -1450,7 +1453,7 @@
     <string name="permissions_trust_on_device">Τα δεδομένα σας μένουν στη συσκευή</string>
     <string name="permissions_trust_open_source">Πλήρως ανοιχτού κώδικα</string>
     <string name="permissions_trust_view_code">Προβολή κώδικα</string>
-    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα.</string>
+    <string name="permissions_usage_desc">Απαραίτητο για την εμφάνιση του χρόνου που χρησιμοποίησες τις εφαρμογές σου σήμερα και για την κατάταξη στις «Πρόσφατες» και «Συχνότερα χρησιμοποιούμενα» με βάση τη χρήση εφαρμογών στο τηλέφωνό σου.</string>
     <string name="setup_action_next">Επόμενο</string>
     <string name="setup_action_skip_permissions">Συνέχεια χωρίς άδειες</string>
     <string name="setup_action_start">Έναρξη αναζήτησης!</string>
