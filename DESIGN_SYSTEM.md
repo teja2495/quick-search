@@ -160,6 +160,8 @@ Main `AppColors` groups:
 - **Celebration:** `CelebrationFlame` and `CelebrationFlameCore`, the candle flame on the
   anniversary popup's cake. Fixed amber in every theme, since a flame has one color; the cake itself
   uses `colorScheme` roles.
+- **AI aurora:** `AiAuroraOnDark` and `AiAuroraOnLight`, the blue, indigo, lavender, and cyan of the Quick
+  Answer loading animation. Fixed in every theme, so the effect reads the same everywhere.
 - **Blocking waits:** `BlockingScrim` (black at `ContentHighAlpha`, both themes) and
   `OnBlockingScrim` (white) for the full-screen Refresh Data overlay.
 
@@ -272,8 +274,13 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
   individually. The drawer always opens sorted by name.
 - **Loading.** Every indeterminate wait uses `AppLoadingIndicator`, Material 3 Expressive's
   `LoadingIndicator`, which is still experimental in material3 1.5 (the wrapper holds the opt-in).
-  Information cards (AI answers, weather, dictionary, currency, world clock) pair it with shimmering
-  placeholder lines in `InformationCardLoadingAnimation`. Determinate progress bars keep
+  Quick Answer is the exception: blurred words in soft color drift in and out of focus across the card
+  (`AnswerAurora.kt`, `AnswerSoftFocus.kt`), then fade as the real answer sharpens in their place. Ask
+  follow up enters when the text reveal begins. Material 3 has no pattern for this transition. The words
+  use an AGSL shader on Android 13+, are drawn sharp below that, and hold still when system animations
+  are off. The answer's blur needs Android 12; older versions only fade it in. The other information
+  cards (multi-model answers, weather, dictionary, currency, world clock) pair `AppLoadingIndicator`
+  with shimmering placeholder lines in `InformationCardLoadingAnimation`. Determinate progress bars keep
   `LinearProgressIndicator` / `LinearWavyProgressIndicator`.
 - **Segmented tiles.** `SegmentedTile` stays a custom container rather than Material's
   `SegmentedListItem`: tiles hold free-form content, frosted backdrops, and caller-animated shapes

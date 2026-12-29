@@ -34,7 +34,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -68,6 +67,8 @@ import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.app.startup.StartupTrace
+import com.tk.quicksearch.tools.quickAnswer.LocalAnswerAurora
+import com.tk.quicksearch.tools.quickAnswer.rememberAnswerAuroraState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,13 +76,6 @@ import kotlinx.coroutines.withContext
 
 private const val OPEN_KEYBOARD_ACTION_APPEAR_DELAY_MS = 200L
 private const val OPEN_KEYBOARD_COLD_START_SUPPRESS_MS = 1000L
-
-internal data class ToolCardConfig(
-        val label: String,
-        val icon: ImageVector? = null,
-        val appIconPackage: String? = null,
-        val onClick: () -> Unit,
-)
 
 @Composable
 internal fun SearchScreenContent(
@@ -275,7 +269,8 @@ internal fun SearchScreenContent(
     val trimmedQuery = state.query.trim()
     val cardVisibility = searchCardVisibility(state, activeCustomTool != null)
     val toolResults = cardVisibility.toolResults
-    val showAiFollowUpAction = cardVisibility.showAiFollowUpAction
+    val aurora = rememberAnswerAuroraState(state.QuickAnswerState)
+    val showAiFollowUpAction = cardVisibility.showAiFollowUpAction && aurora?.textStarted != false
     LaunchedEffect(showAiFollowUpAction) {
         if (!showAiFollowUpAction) {
             isAiFollowUpInputVisible = false
@@ -585,8 +580,6 @@ internal fun SearchScreenContent(
                         onDictionarySearchClick = onDictionarySearchClick,
                         showWeatherSearchCard = cardVisibility.showWeatherSearchCard,
                         onWeatherSearchClick = onWeatherSearchClick,
-                        showSpeedTestCard = cardVisibility.showSpeedTestCard,
-                        onSpeedTestClick = speedTestActions.start,
                         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
                         onPlaceFinderClick = placeFinderActions.find,
                         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
@@ -640,6 +633,7 @@ internal fun SearchScreenContent(
     )
 
     CompositionLocalProvider(
+        LocalAnswerAurora provides aurora,
         LocalSearchColorTheme provides searchColorTheme,
         LocalAmoledThemeActive provides surfaceColors.amoledSurfacesActive,
         com.tk.quicksearch.shared.ui.theme.LocalAmoledPopupsActive provides surfaceColors.amoledPopupsActive,

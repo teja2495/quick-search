@@ -1,10 +1,18 @@
 package com.tk.quicksearch.search.searchScreen
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.tools.tasker.TaskerIntentTool
+
+internal data class ToolCardConfig(
+        val label: String,
+        val icon: ImageVector? = null,
+        val appIconPackage: String? = null,
+        val onClick: () -> Unit,
+)
 
 @Composable
 internal fun toolCardConfig(

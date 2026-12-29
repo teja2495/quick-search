@@ -67,6 +67,9 @@ internal fun GeminiResultCard(
         @DrawableRes footerIconRes: Int? = null,
         /** Pinned to the bottom of the card, just above the footer, however short the content. */
         aboveFooter: (@Composable () -> Unit)? = null,
+        /** Draws the loading animation over the card while [isLoading], then brings the content into focus. */
+        aurora: AnswerAuroraState? = null,
+        isLoading: Boolean = false,
         content: @Composable () -> Unit,
 ) {
     ColumnWithContent(
@@ -85,6 +88,8 @@ internal fun GeminiResultCard(
             onFooterClick = onFooterClick,
             footerIconRes = footerIconRes,
             aboveFooter = aboveFooter,
+            aurora = aurora,
+            isLoading = isLoading,
     )
 }
 
@@ -111,6 +116,8 @@ private fun ColumnWithContent(
         onFooterClick: (() -> Unit)?,
         @DrawableRes footerIconRes: Int?,
         aboveFooter: (@Composable () -> Unit)?,
+        aurora: AnswerAuroraState?,
+        isLoading: Boolean,
 ) {
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current
@@ -118,6 +125,7 @@ private fun ColumnWithContent(
     val cardMinHeight = if (!LocalCompactLayoutEnabled.current) AiResultCardMinHeight else 0.dp
     val cardModifier =
             Modifier.fillMaxWidth()
+                    .then(if (aurora != null) Modifier.answerAurora(aurora, isLoading) else Modifier)
                     .heightIn(min = cardMinHeight)
                     .let { baseModifier ->
                         if (copyText.isNullOrBlank()) {
@@ -137,7 +145,11 @@ private fun ColumnWithContent(
             modifier = cardModifier,
             showWallpaperBackground = showWallpaperBackground,
     ) {
-        content()
+        if (aurora != null) {
+            Box(modifier = Modifier.answerReveal(aurora)) { content() }
+        } else {
+            content()
+        }
         val copyAnswer = copyText?.takeIf { it.isNotBlank() }
         val footerLabel = footerText?.takeIf { it.isNotBlank() }
         if (toolAttribution != null || showAttribution || footerLabel != null || copyAnswer != null) {
@@ -147,6 +159,7 @@ private fun ColumnWithContent(
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { pinned() }
             }
             InformationCardFooter(
+                    modifier = if (aurora != null) Modifier.auroraFooterReveal(aurora) else Modifier,
                     source = {
                         if (toolAttribution != null) {
                             ToolAttributionRow(icon = toolAttribution.icon, titleRes = toolAttribution.titleRes)

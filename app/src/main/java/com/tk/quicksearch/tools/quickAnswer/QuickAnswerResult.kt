@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -84,6 +86,8 @@ fun QuickAnswerResult(
                     quickAnswerState.isWikipediaNoMatch &&
                     quickAnswerState.status == QuickAnswerStatus.Error
             }
+    val isLoading = quickAnswerState.status == QuickAnswerStatus.Loading
+    val aurora = LocalAnswerAurora.current
     var fallbackTipDismissed by remember(quickAnswerState.activeQuery) {
         mutableStateOf(false)
     }
@@ -118,6 +122,8 @@ fun QuickAnswerResult(
             footerText = wikipediaFooter,
             onFooterClick = wikipediaArticleUrl?.let { url -> { uriHandler.openUri(url) } },
             footerIconRes = R.drawable.wikipedia.takeIf { wikipediaFooter != null },
+            aurora = aurora,
+            isLoading = isLoading,
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // Help and no-match cards fill the card's minimum height so their buttons sit at the bottom.
@@ -139,7 +145,13 @@ fun QuickAnswerResult(
                     ) {
                         when (quickAnswerState.status) {
                             QuickAnswerStatus.Loading -> {
-                                InformationCardLoadingAnimation()
+                                // The card draws the loading animation; this holds its height.
+                                Box(
+                                    modifier =
+                                        Modifier.fillMaxWidth()
+                                            .height(AiResultCardMinHeight - DesignTokens.SpacingLarge * 2)
+                                            .progressSemantics(),
+                                )
                             }
                             QuickAnswerStatus.Success -> {
                                 if (quickAnswerState.isQuickSearchHelp && quickAnswerState.answer == null) {

@@ -232,6 +232,14 @@ object AppColors {
     /** Bright core of [CelebrationFlame]. */
     val CelebrationFlameCore: Color = Color(0xFFFFF1B8)
 
+    /** Colors of the AI answer card's loading animation on dark surfaces: blue, indigo, lavender, cyan. */
+    val AiAuroraOnDark: List<Color> =
+        listOf(Color(0xFF4C8DFF), Color(0xFF6366E8), Color(0xFFA391FF), Color(0xFF60BFE5))
+
+    /** [AiAuroraOnDark] slightly deeper, for light surfaces. */
+    val AiAuroraOnLight: List<Color> =
+        listOf(Color(0xFF3F82FF), Color(0xFF494BC8), Color(0xFF8268E2), Color(0xFF269EC8))
+
     /** Solid charcoal for elevated cards on AMOLED true-black backgrounds. */
     val AmoledCardBackground: Color = Color(0xFF161616)
 

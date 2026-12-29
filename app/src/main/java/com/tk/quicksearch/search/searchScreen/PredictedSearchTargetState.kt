@@ -120,7 +120,6 @@ internal fun rememberPredictedSearchTargetState(
                     !cardVisibility.showCurrencyConverterSearchCard &&
                     !cardVisibility.showDictionarySearchCard &&
                     !cardVisibility.showWeatherSearchCard &&
-                    !cardVisibility.showSpeedTestCard &&
                     !cardVisibility.showPlaceFinderSearchCard &&
                     !cardVisibility.showWorldClockSearchCard &&
                     !hasSuffixAliasKeywordAtQueryEnd &&
