@@ -98,6 +98,7 @@ class AppSettingsRepository(
             addPageShortcut(SettingsDetailType.API_KEY_SETUP)
             addPageShortcut(SettingsDetailType.TOOLS)
             addPageShortcut(SettingsDetailType.AT_A_GLANCE)
+            if (BuildConfig.DEVICE_LOCATION) addPageShortcut(SettingsDetailType.LOCATION_ITEMS)
             addToggle(
                 id = "app_toggle_app_notifications",
                 titleRes = R.string.settings_at_a_glance_app_notifications_title,

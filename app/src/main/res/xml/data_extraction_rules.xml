@@ -19,6 +19,8 @@
         <exclude domain="sharedpref" path="app_launch_counts.xml"/>
         <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
         <exclude domain="sharedpref" path="app_launch_history.xml"/>
+        <!-- Exclude the coordinates of saved locations -->
+        <exclude domain="sharedpref" path="location_items.xml"/>
         <!-- Exclude captured notification contents -->
         <exclude domain="database" path="notification_history.db"/>
     </cloud-backup>
@@ -37,6 +39,8 @@
         <exclude domain="sharedpref" path="app_launch_counts.xml"/>
         <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
         <exclude domain="sharedpref" path="app_launch_history.xml"/>
+        <!-- Exclude the coordinates of saved locations -->
+        <exclude domain="sharedpref" path="location_items.xml"/>
         <!-- Exclude captured notification contents -->
         <exclude domain="database" path="notification_history.db"/>
     </device-transfer>

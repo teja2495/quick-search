@@ -24,6 +24,11 @@ internal fun hasLocationPermission(context: Context): Boolean =
     ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED
 
+/** Needed to tell which place the user is at; approximate location is off by a mile or more. */
+internal fun hasPreciseLocationPermission(context: Context): Boolean =
+    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
+        PackageManager.PERMISSION_GRANTED
+
 internal class LocationPermissionRequest(
     val isSettingsDialogShown: Boolean,
     val launch: () -> Unit,
@@ -31,22 +36,29 @@ internal class LocationPermissionRequest(
 
 /**
  * Asks for the location with Android's prompt. After a permanent denial Android shows nothing, so
- * this offers its settings instead and reports `needsSettings` to [onResult].
+ * this offers its settings instead and reports `needsSettings` to [onResult]. With [precise],
+ * approximate access counts as not granted.
  */
 @Composable
 internal fun rememberLocationPermissionRequest(
+    precise: Boolean = false,
     onResult: (granted: Boolean, needsSettings: Boolean) -> Unit,
 ): LocationPermissionRequest {
     val context = LocalContext.current
     var showSettingsDialog by remember { mutableStateOf(false) }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            val granted = hasLocationPermission(context)
+            val granted = if (precise) hasPreciseLocationPermission(context) else hasLocationPermission(context)
             val needsSettings =
                 !granted &&
                     PermissionHelper.handleDeniedRuntimePermission(
                         context = context,
-                        permission = Manifest.permission.ACCESS_COARSE_LOCATION,
+                        permission =
+                            if (precise) {
+                                Manifest.permission.ACCESS_FINE_LOCATION
+                            } else {
+                                Manifest.permission.ACCESS_COARSE_LOCATION
+                            },
                         wasPreviouslyDenied = true,
                         onOpenSettings = { showSettingsDialog = true },
                     )

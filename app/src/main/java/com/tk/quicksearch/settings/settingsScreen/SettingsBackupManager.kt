@@ -6,6 +6,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.customInfo.CustomInfoRepository
 import com.tk.quicksearch.customInfo.CustomInfoScheduler
 import com.tk.quicksearch.reminders.ReminderScheduler
+import com.tk.quicksearch.locationItems.LocationItemsRepository
 import com.tk.quicksearch.search.apps.IconPackManager
 import com.tk.quicksearch.settings.autoBackup.AutoBackupStore
 import com.tk.quicksearch.search.data.preferences.AppPreferences
@@ -182,6 +183,8 @@ object SettingsBackupManager {
             AppPreferences.LAUNCH_HISTORY_PREFS_NAME,
             // The folder grant belongs to this device, so the schedule never travels in a backup.
             AutoBackupStore.PREFS_NAME,
+            // Saved coordinates never leave the device.
+            LocationItemsRepository.PREFS_NAME,
         )
 
     private val excludedUserPreferenceKeys =

@@ -1,6 +1,7 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
 import androidx.annotation.StringRes
+import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 
 internal data class SettingsPageSearchShortcut(
@@ -184,6 +185,22 @@ enum class SettingsDetailType(
             descriptionRes = R.string.settings_at_a_glance_desc,
             keywords = listOf("today", "calendar", "events", "alarm", "reminders", "home", "media", "music", "playback", "birthday", "charging", "battery", "low battery", "timer", "stopwatch", "storage", "low storage", "disk space", "progress", "ongoing notifications", "live updates", "ride", "delivery", "download", "missed", "calls", "ongoing call", "otp", "one-time password", "verification code", "2fa", "sms code", "do not disturb", "dnd", "airplane", "flight", "hotspot", "tethering", "wifi", "wi-fi", "sign in", "captive portal", "hotel wifi", "flashlight", "torch", "weather", "temperature", "forecast", "weather alerts", "workout", "exercise", "fitness", "google health", "fitbit", "samsung health", "tomorrow", "custom info", "ai", "prompt", "scheduled", "daily", "briefing", "recurring"),
         ),
+    ),
+    /** Reachable only in builds with BuildConfig.DEVICE_LOCATION. */
+    LOCATION_ITEMS(
+        titleResId = R.string.location_items_title,
+        level = 3,
+        fallbackBackDestination = { SettingsDetailType.AT_A_GLANCE },
+        searchShortcut =
+            if (BuildConfig.DEVICE_LOCATION) {
+                SettingsPageSearchShortcut(
+                    id = "app_settings_location_items",
+                    descriptionRes = R.string.location_items_desc,
+                    keywords = listOf("at a glance", "place", "nearby", "gps", "gym", "office", "store", "geofence", "home"),
+                )
+            } else {
+                null
+            },
     ),
     // This persisted name also appears in intents.
     GEMINI_API_CONFIG(

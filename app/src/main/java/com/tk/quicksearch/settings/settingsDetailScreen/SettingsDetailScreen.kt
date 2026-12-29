@@ -709,6 +709,7 @@ internal fun SettingsDetailLevel1Screen(
                     SettingsDetailType.FILES,
                     SettingsDetailType.TOOLS,
                     SettingsDetailType.AT_A_GLANCE,
+                    SettingsDetailType.LOCATION_ITEMS,
                     SettingsDetailType.GEMINI_API_CONFIG,
                     SettingsDetailType.API_KEY_SETUP,
                     SettingsDetailType.UNIT_CONVERTER_INFO,

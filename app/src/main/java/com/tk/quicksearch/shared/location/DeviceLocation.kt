@@ -28,15 +28,18 @@ private val RecentFixNanos = TimeUnit.MINUTES.toNanos(10)
  * Play services. The caller holds the location permission.
  */
 internal object DeviceLocation {
-    /** A fix from the last few minutes if there is one, else a new one. Null when none can be found. */
-    suspend fun current(context: Context): Location? =
+    /** A fix no older than [maxAgeNanos] if there is one, else a new one. Null when none can be found. */
+    suspend fun current(
+        context: Context,
+        maxAgeNanos: Long = RecentFixNanos,
+    ): Location? =
         withContext(Dispatchers.IO) {
             val manager =
                 context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
                     ?: return@withContext null
             if (!LocationManagerCompat.isLocationEnabled(manager)) return@withContext null
             val providers = usableProviders(context, manager)
-            providers.firstNotNullOfOrNull { recentFix(manager, it) }
+            providers.firstNotNullOfOrNull { recentFix(manager, it, maxAgeNanos) }
                 ?: providers.firstNotNullOfOrNull { provider ->
                     withTimeoutOrNull(PROVIDER_TIMEOUT_MS) { newFix(context, manager, provider) }
                 }
@@ -86,10 +89,11 @@ internal object DeviceLocation {
     private fun recentFix(
         manager: LocationManager,
         provider: String,
+        maxAgeNanos: Long,
     ): Location? =
         runCatching { manager.getLastKnownLocation(provider) }
             .getOrNull()
-            ?.takeIf { SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos <= RecentFixNanos }
+            ?.takeIf { SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos <= maxAgeNanos }
 
     @SuppressLint("MissingPermission")
     private suspend fun newFix(
