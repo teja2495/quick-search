@@ -115,6 +115,13 @@ internal fun resolvePredictedSubmitTarget(
     return PredictedSubmitTarget.SearchTarget(firstEnabledTarget.getId())
 }
 
+/** Whether the app grid has anything to show: apps, pinned folders or shortcuts, or the All Apps button. */
+internal val AppsSectionParams.hasGridContent: Boolean
+    get() =
+        (hasAppResults && apps.isNotEmpty()) ||
+            hasPinnedGridItemsBesidesApps ||
+            (showAllAppsButton && allApps.isNotEmpty())
+
 /** The app that occupies the first visible grid position and can be opened with Done. */
 internal fun AppsSectionParams.firstSubmittableGridApp(): AppInfo? {
     if (isSearching) return apps.firstOrNull()
@@ -377,6 +384,7 @@ data class AppsSectionParams(
     val enabledSuggestionTabs: Set<AppSuggestionTabType>,
     val onSuggestionTabSelected: (AppSuggestionTabType) -> Unit,
     val hasAppResults: Boolean,
+    val hasPinnedGridItemsBesidesApps: Boolean = false,
     val showAllAppsButton: Boolean,
     val pinnedPackageNames: Set<String>,
     val disabledAppShortcutIds: Set<String>,

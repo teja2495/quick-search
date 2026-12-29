@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
 import com.tk.quicksearch.search.noted.NotedToDoCard
 import com.tk.quicksearch.search.noted.NotedToDoListAlias
+import com.tk.quicksearch.search.searchScreen.hasGridContent
 import com.tk.quicksearch.search.searchScreen.shared.LocalBottomAnchoredList
 import com.tk.quicksearch.search.searchScreen.shared.BottomAnchoredList
 import androidx.compose.runtime.CompositionLocalProvider
@@ -668,13 +669,7 @@ internal fun ContentLayout(
             }
             val homeSectionContentReady =
                 section != SearchSection.APPS ||
-                    (
-                        sectionContext.shouldRenderApps &&
-                            (
-                                effectiveAppsParams.hasAppResults && effectiveAppsParams.apps.isNotEmpty() ||
-                                    effectiveAppsParams.showAllAppsButton && effectiveAppsParams.allApps.isNotEmpty()
-                            )
-                    )
+                    (sectionContext.shouldRenderApps && effectiveAppsParams.hasGridContent)
             if (homeSectionContentReady) renderHomeSection(sectionContext)
             return
         }

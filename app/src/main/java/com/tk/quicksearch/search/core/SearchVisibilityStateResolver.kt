@@ -4,7 +4,7 @@ internal class SearchVisibilityStateResolver {
     fun apply(state: SearchUiState): SearchUiState =
         state.copy(
             screenState = computeScreenVisibilityState(state.query, state.recentApps, state.pinnedApps, state.hasUsagePermission, state.appFolders, state.isInitializing, state.isLoading, state.errorMessage),
-            appsSectionState = computeAppsSectionVisibility(state.query, state.detectedAliasSearchSection, state.disabledSections, state.isInitializing, state.isLoading, state.recentApps, state.pinnedApps, state.appFolders, state.showAllAppsButton, state.allApps, state.searchResults),
+            appsSectionState = computeAppsSectionVisibility(state.query, state.detectedAliasSearchSection, state.disabledSections, state.isInitializing, state.isLoading, state.recentApps, state.pinnedApps, state.appFolders, state.pinnedAppShortcutsInAppGrid && state.pinnedAppShortcuts.isNotEmpty(), state.showAllAppsButton, state.allApps, state.searchResults),
             appShortcutsSectionState = computeAppShortcutsSectionVisibility(state.query, state.detectedAliasSearchSection, state.disabledSections, state.appShortcutResults, state.pinnedAppShortcuts),
             contactsSectionState = computeContactsSectionVisibility(state.query, state.detectedAliasSearchSection, state.disabledSections, state.hasContactPermission, state.contactResults, state.pinnedContacts),
             filesSectionState = computeFilesSectionVisibility(state.query, state.detectedAliasSearchSection, state.disabledSections, state.hasFilePermission, state.fileResults, state.pinnedFiles),
@@ -51,6 +51,7 @@ internal class SearchVisibilityStateResolver {
                 recentApps = results.recentApps,
                 pinnedApps = results.pinnedApps,
                 appFolders = features.appFolders,
+                hasPinnedGridShortcuts = features.pinnedAppShortcutsInAppGrid && results.pinnedAppShortcuts.isNotEmpty(),
                 showAllAppsButton = config.showAllAppsButton,
                 allApps = results.allApps,
                 searchResults = results.searchResults,
@@ -141,6 +142,7 @@ internal class SearchVisibilityStateResolver {
         recentApps: List<com.tk.quicksearch.search.models.AppInfo>,
         pinnedApps: List<com.tk.quicksearch.search.models.AppInfo>,
         appFolders: List<com.tk.quicksearch.search.folders.AppFolder>,
+        hasPinnedGridShortcuts: Boolean,
         showAllAppsButton: Boolean,
         allApps: List<com.tk.quicksearch.search.models.AppInfo>,
         searchResults: List<com.tk.quicksearch.search.models.AppInfo>,
@@ -155,6 +157,7 @@ internal class SearchVisibilityStateResolver {
                     recentApps.isNotEmpty() ||
                         pinnedApps.isNotEmpty() ||
                         appFolders.any { !it.inWidgetsPanel } ||
+                        hasPinnedGridShortcuts ||
                         (showAllAppsButton && allApps.any { it.hasLaunchIntent })
                 if (hasContent) {
                     AppsSectionVisibility.ShowingResults(hasPinned = pinnedApps.isNotEmpty())

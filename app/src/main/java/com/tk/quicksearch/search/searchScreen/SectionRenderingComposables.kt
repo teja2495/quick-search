@@ -178,10 +178,7 @@ private fun renderAppsSection(
 ) {
     val appsParams = params.appsParams ?: return
 
-    if (
-        context.shouldRenderApps &&
-            ((appsParams.hasAppResults && appsParams.apps.isNotEmpty()) || appsParams.showAllAppsButton)
-    ) {
+    if (context.shouldRenderApps && appsParams.hasGridContent) {
         if (!appsParams.isSearching) {
             LaunchedEffect(Unit) { StartupTrace.mark("QS.Home.AppSectionRendered") }
         }

@@ -7,6 +7,8 @@ import com.tk.quicksearch.search.core.*
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
+import com.tk.quicksearch.search.folders.homeFolders
+import com.tk.quicksearch.search.folders.resolveAppFolders
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.shared.util.getAppGridColumns
 
@@ -52,6 +54,8 @@ internal data class DerivedState(
     val pinnedSettingIds: Set<String>,
     val pinnedAppShortcutIds: Set<String>,
     val hasAppResults: Boolean,
+    /** See [hasPinnedGridItemsBesidesApps]. */
+    val hasPinnedGridItemsBesidesApps: Boolean,
     val hasContactResults: Boolean,
     val hasFileResults: Boolean,
     val hasSettingResults: Boolean,
@@ -140,6 +144,19 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
     val pinnedPackageNames =
         remember(state.pinnedApps) { state.pinnedApps.map { it.launchCountKey() }.toSet() }
     val hasAppResults = displayApps.isNotEmpty()
+    // Only matters while no app would show the grid anyway, so the folders are resolved only then.
+    val hasPinnedGridItemsBesidesApps =
+        !isSearching &&
+            !hasAppResults &&
+            remember(
+                state.pinnedAppShortcutsInAppGrid,
+                state.pinnedAppShortcuts,
+                state.appFolders,
+                state.allApps,
+                state.suggestionExcludedApps,
+                state.allAppShortcuts,
+                state.disabledAppShortcutIds,
+            ) { hasPinnedGridItemsBesidesApps(state) }
     val hasContactResults = state.contactResults.isNotEmpty()
     val hasFileResults = state.fileResults.isNotEmpty()
     val hasSettingResults = state.settingResults.isNotEmpty()
@@ -197,7 +214,8 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
             state.detectedAliasSearchSection == SearchSection.APPS
     val shouldShowApps =
         isAppsSectionEnabledForCurrentQuery &&
-            (hasAppResults || (!isSearching && state.showAllAppsButton && state.allApps.any { it.hasLaunchIntent }))
+            (hasAppResults || hasPinnedGridItemsBesidesApps ||
+                (!isSearching && state.showAllAppsButton && state.allApps.any { it.hasLaunchIntent }))
     val shouldShowAppShortcuts =
         (
             !isSearching ||
@@ -276,6 +294,7 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
         pinnedSettingIds = pinnedSettingIds,
         pinnedAppShortcutIds = pinnedAppShortcutIds,
         hasAppResults = hasAppResults,
+        hasPinnedGridItemsBesidesApps = hasPinnedGridItemsBesidesApps,
         hasContactResults = hasContactResults,
         hasFileResults = hasFileResults,
         hasSettingResults = hasSettingResults,
@@ -300,4 +319,17 @@ internal fun rememberDerivedState(state: SearchUiState): DerivedState {
         shouldShowBookmarks = shouldShowBookmarks,
         shouldShowAppShortcuts = shouldShowAppShortcuts,
     )
+}
+
+/**
+ * Whether the Home app grid has pinned folders or shortcuts to show. Folder members are not in
+ * [SearchUiState.pinnedApps], so the grid can have content while there are no apps to list.
+ */
+internal fun hasPinnedGridItemsBesidesApps(state: SearchUiState): Boolean {
+    if (state.pinnedAppShortcutsInAppGrid && state.pinnedAppShortcuts.isNotEmpty()) return true
+    val folders = state.appFolders.homeFolders()
+    if (folders.isEmpty()) return false
+    val excludedKeys = state.suggestionExcludedApps.mapTo(HashSet()) { it.launchCountKey() }
+    val apps = state.allApps.filter { it.hasLaunchIntent && it.launchCountKey() !in excludedKeys }
+    return resolveAppFolders(folders, apps, state.allAppShortcuts, state.disabledAppShortcutIds).isNotEmpty()
 }
