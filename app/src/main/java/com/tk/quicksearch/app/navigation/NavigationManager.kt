@@ -475,8 +475,9 @@ private fun NavigationContent(
     val homeAppearedContentKeys = remember { mutableSetOf<String>() }
     val openKeyboardPillMemory = remember { OpenKeyboardPillMemory() }
     val settingsPageData = remember { SettingsPageData() }
-    val widgetsPanelHost = rememberWidgetsPanelHost()
+    // Home first: the hidden panel must not start listening before it and use up its missed updates.
     val homeWidgetHost = com.tk.quicksearch.widgetsPanel.rememberHomeWidgetHost()
+    val widgetsPanelHost = rememberWidgetsPanelHost()
     Box(modifier = Modifier.fillMaxSize()) {
         val coveredBySettings =
             pageSwipeController.settled.coversWallpaper && pageSwipeController.target == null

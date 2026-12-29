@@ -18,6 +18,8 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
+import android.widget.AdapterView
+import android.widget.BaseAdapter
 import android.widget.RemoteViews
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
@@ -101,6 +103,15 @@ internal class WidgetPanelHost(
 
     private var isLifecycleStarted = false
     private var isSuspended = false
+
+    /** [latestListenGeneration] when this host last became the listener. */
+    private var listenGeneration = latestListenGeneration
+
+    /** Whether kept views may lack updates that arrived while another host was the listener. */
+    private var hasMissedUpdates = false
+
+    /** Set while [refreshKeptViews] re-registers a view, so [onCreateView] returns it as is. */
+    private var viewBeingRefreshed: WidgetPanelHostView? = null
 
     /**
      * The provider of [appWidgetId], or null when the id is no longer bound. Answers repeat lookups
@@ -207,7 +218,7 @@ internal class WidgetPanelHost(
         appWidgetId: Int,
         appWidget: AppWidgetProviderInfo?,
     ): AppWidgetHostView =
-        WidgetPanelHostView(context, isPanelHost).also { view ->
+        viewBeingRefreshed ?: WidgetPanelHostView(context, isPanelHost).also { view ->
             appWidget?.provider?.packageName?.let(CrashLogManager::registerHostedWidgetPackage)
             view.onLongPress = { onWidgetLongPress?.invoke(appWidgetId) }
             view.isLongPressEnabled = { onWidgetLongPress != null }
@@ -269,7 +280,10 @@ internal class WidgetPanelHost(
      */
     fun startListeningShared() {
         // Listening again would make the system resend, and this host re-apply, every widget's views.
-        if (activeHosts.lastOrNull() === this) return
+        if (activeHosts.lastOrNull() === this) {
+            catchUpIfShown()
+            return
+        }
         activeHosts.remove(this)
         val current = activeHosts.lastOrNull()
         if (!isPanelHost && current != null && current.isPanelHost && !current.isSuspended) {
@@ -281,7 +295,43 @@ internal class WidgetPanelHost(
             return
         }
         activeHosts.add(this)
+        becomeListener()
+    }
+
+    /**
+     * Makes this host the system's listener. The system tracks which updates were delivered per
+     * host id, not per surface: whatever arrived while another host listened counts as delivered
+     * and is never resent, so this host has to fetch it itself.
+     */
+    private fun becomeListener() {
+        if (listenGeneration != latestListenGeneration && viewsById.isNotEmpty()) hasMissedUpdates = true
+        listenGeneration = ++latestListenGeneration
         startListening()
+        catchUpIfShown()
+    }
+
+    /** A hidden surface waits until it is shown, so it never re-applies views nobody sees. */
+    private fun catchUpIfShown() {
+        if (!hasMissedUpdates || isSuspended) return
+        hasMissedUpdates = false
+        refreshKeptViews()
+    }
+
+    /** Re-applies the system's current content onto the existing views, without rebuilding them. */
+    private fun refreshKeptViews() {
+        viewsById.toMap().forEach { (appWidgetId, view) ->
+            val info = providerInfo(appWidgetId) ?: return@forEach
+            if (view.appWidgetInfo?.provider != info.provider) return@forEach
+            viewBeingRefreshed = view
+            try {
+                // The only public way to fetch a widget's current RemoteViews.
+                createView(view.context, appWidgetId, info)
+            } finally {
+                viewBeingRefreshed = null
+            }
+            // List contents change separately from the RemoteViews that hold the list.
+            view.refreshCollections()
+        }
     }
 
     /**
@@ -341,11 +391,11 @@ internal class WidgetPanelHost(
             if (waiting.viewsById.isEmpty()) return
             activeHosts.remove(this)
             activeHosts.add(0, this)
-            waiting.startListening()
+            waiting.becomeListener()
             return
         }
         activeHosts.add(0, this)
-        if (activeHosts.size == 1) startListening()
+        if (activeHosts.size == 1) becomeListener()
     }
 
     /** Stops this host's updates, handing them back to the previous surface if it was the listener. */
@@ -353,12 +403,12 @@ internal class WidgetPanelHost(
         if (this !in activeHosts) return
         val wasActiveListener = activeHosts.lastOrNull() === this
         activeHosts.remove(this)
+        if (!wasActiveListener) return
+        // Hidden hosts don't take over: they would mark this host's updates as delivered, forcing
+        // a refresh every time it returns (Home pauses on each query). They catch up when shown.
+        activeHosts.removeAll { it.isSuspended }
         val nextListener = activeHosts.lastOrNull()
-        if (nextListener == null) {
-            stopListening()
-        } else if (wasActiveListener) {
-            nextListener.startListening()
-        }
+        if (nextListener == null) stopListening() else nextListener.becomeListener()
     }
 
     /**
@@ -409,6 +459,9 @@ internal class WidgetPanelHost(
 
         // Main-thread only: hosts are created and released from composition effects.
         private val activeHosts = mutableListOf<WidgetPanelHost>()
+
+        /** Main-thread only: counts every time any host became the listener. */
+        private var latestListenGeneration = 0
 
         internal fun lookupProviderInfo(
             manager: AppWidgetManager,
@@ -532,6 +585,18 @@ private class WidgetPanelHostView(
         if (hasContent != reportedContent) {
             removeCallbacks(reportDrawnContent)
             post(reportDrawnContent)
+        }
+    }
+
+    /** Makes the widget's lists ask their provider for current items. */
+    fun refreshCollections() = refreshCollections(this)
+
+    private fun refreshCollections(group: ViewGroup) {
+        for (index in 0 until group.childCount) {
+            when (val child = group.getChildAt(index)) {
+                is AdapterView<*> -> (child.adapter as? BaseAdapter)?.notifyDataSetChanged()
+                is ViewGroup -> refreshCollections(child)
+            }
         }
     }
 
