@@ -3,7 +3,6 @@ package com.tk.quicksearch.searchEngines.engineStrip
 import com.tk.quicksearch.search.searchScreen.BottomChromeBand
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
@@ -12,7 +11,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import com.tk.quicksearch.app.navigation.excludeFromPageSwipe
 import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateFloatAsState
@@ -412,58 +409,36 @@ private fun CompactToolActionContent(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Surface(
-            shape = AppShapes.inlineInput,
-            // Floating, its fill and outline come from overlayCard.
-            color = if (floats) Color.Transparent else AppColors.InlineEngineHighlightBackground,
-            border =
-                if (floats) null else BorderStroke(DesignTokens.BorderWidth, AppColors.InlineEngineHighlightBorder),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (floats) Modifier.overlayCard(AppShapes.inlineInput).clip(AppShapes.inlineInput) else Modifier,
-                    )
-                    .combinedClickable(
-                        role = Role.Button,
-                        onClick = {
-                            hapticConfirm(view)()
-                            onClick()
-                        },
-                    ),
+        ToolActionButton(
+            onClick = {
+                hapticConfirm(view)()
+                onClick()
+            },
+            floats = floats,
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Row(
-                modifier =
-                    Modifier.padding(
-                        horizontal = SearchEngineSectionConstants.TOOL_BUTTON_HORIZONTAL_PADDING,
-                        vertical = SearchEngineSectionConstants.TOOL_BUTTON_VERTICAL_PADDING,
-                    ),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (appIconResult?.bitmap != null) {
-                    Image(
-                        bitmap = appIconResult.bitmap,
-                        contentDescription = null,
-                        modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
-                    )
-                    Spacer(modifier = Modifier.width(SearchEngineSectionConstants.TOOL_ICON_TEXT_SPACING))
-                } else if (icon != null) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
-                    )
-                    Spacer(modifier = Modifier.width(SearchEngineSectionConstants.TOOL_ICON_TEXT_SPACING))
-                }
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium,
+            if (appIconResult?.bitmap != null) {
+                Image(
+                    bitmap = appIconResult.bitmap,
+                    contentDescription = null,
+                    modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
                 )
+                Spacer(modifier = Modifier.width(SearchEngineSectionConstants.TOOL_ICON_TEXT_SPACING))
+            } else if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
+                )
+                Spacer(modifier = Modifier.width(SearchEngineSectionConstants.TOOL_ICON_TEXT_SPACING))
             }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            )
         }
     }
 }

@@ -208,8 +208,9 @@ class SearchLayoutSpecTest {
             assertEquals("$it", expected, it.bottom(tool = true).actionsFloat)
             assertFalse("$it", it.bottom(tool = true, followUp = true).actionsFloat)
             assertEquals("$it", expected, it.bottom(pills = true).actionsFloat)
-            assertFalse("$it", it.bottom().actionsFloat)
-            assertEquals("$it", it.isOverlay && it.compactEngines, it.bottom().openKeyboardOnBackdrop)
+            // Open Keyboard on its own floats too.
+            assertEquals("$it", expected, it.bottom().actionsFloat)
+            assertEquals("$it", it.isOverlay && (it.compactEngines || expected), it.bottom().openKeyboardOnBackdrop)
             assertEquals(
                 "$it",
                 it.isOverlay && (it.compactEngines || expected),

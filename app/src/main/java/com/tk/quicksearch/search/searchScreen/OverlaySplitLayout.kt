@@ -81,7 +81,7 @@ internal fun OverlaySplitLayout(
     /** The compact engine strip leads the bottom chrome as a pill, so the chrome takes the cards' width. */
     compactEnginePill: Boolean,
     /**
-     * The tool action and quick-action pills are cards of their own, so the chrome takes the cards'
+     * The tool action, quick-action pills, and Open Keyboard are cards of their own, so the chrome takes the cards'
      * width with nothing behind it.
      */
     actionsFloat: Boolean,

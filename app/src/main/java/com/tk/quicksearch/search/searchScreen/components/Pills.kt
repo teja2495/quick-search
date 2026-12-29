@@ -17,8 +17,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -45,7 +47,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
@@ -56,6 +57,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -66,6 +68,8 @@ import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
 import com.tk.quicksearch.overlay.overlayCard
+import com.tk.quicksearch.searchEngines.engineStrip.SearchEngineSectionConstants
+import com.tk.quicksearch.searchEngines.engineStrip.ToolActionButton
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -431,8 +435,8 @@ private fun ClockActionPill(
  * foreground, so they stay neutral over every background (theme gradient, wallpaper, custom image,
  * AMOLED, Material You).
  *
- * In the overlay ([overlayButtonColor] set) there is no strip: the buttons themselves take the
- * overlay's surface tone and float like its cards, over the dimmed backdrop or inside the bottom card.
+ * In the overlay's bottom card ([overlayButtonColor] set) the buttons take its row tone instead. On the
+ * overlay's dimmed backdrop, [FloatingOpenKeyboardAction] replaces this.
  */
 @Composable
 internal fun OpenKeyboardAction(
@@ -445,7 +449,6 @@ internal fun OpenKeyboardAction(
     padTop: Boolean = false,
     contentAlpha: () -> Float = { 1f },
     overlayButtonColor: Color? = null,
-    horizontalPadding: Dp = DesignTokens.ContentHorizontalPadding,
 ) {
     val backgroundColor =
         if (overlayButtonColor != null) Color.Transparent else openKeyboardActionBackground(showWallpaperBackground)
@@ -469,9 +472,9 @@ internal fun OpenKeyboardAction(
                     // An engine strip above already ends with its own bottom padding; without one
                     // ([padTop]) the band needs the same space above the buttons as below them.
                     .padding(
-                        start = horizontalPadding,
+                        start = DesignTokens.ContentHorizontalPadding,
                         top = if (padTop) DesignTokens.SpacingXLarge else 0.dp,
-                        end = horizontalPadding,
+                        end = DesignTokens.ContentHorizontalPadding,
                         bottom = DesignTokens.SpacingXLarge,
                     ),
             tone = AppButtonTone.Custom(contentColor),
@@ -503,6 +506,60 @@ internal fun OpenKeyboardAction(
     }
 }
 
+
+/**
+ * Open Keyboard on the overlay's dimmed backdrop: the same floating cards as the tool actions (Get
+ * weather, Ask follow up, …), with nothing behind them.
+ */
+@Composable
+internal fun FloatingOpenKeyboardAction(
+    text: String,
+    onClick: () -> Unit,
+    onVoiceClick: () -> Unit,
+    showMic: Boolean,
+    contentAlpha: () -> Float,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .graphicsLayer { alpha = contentAlpha() }
+                .padding(bottom = DesignTokens.SpacingXLarge)
+                .height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+    ) {
+        if (showMic) {
+            ToolActionButton(
+                onClick = onVoiceClick,
+                floats = true,
+                modifier = Modifier.width(VoiceButtonWidth).fillMaxHeight(),
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.Mic,
+                    contentDescription = stringResource(R.string.desc_voice_search_icon),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
+                )
+            }
+        }
+        ToolActionButton(onClick = onClick, floats = true, modifier = Modifier.weight(1f)) {
+            Icon(
+                imageVector = MaterialSymbols.Keyboard,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(SearchEngineSectionConstants.ICON_SIZE),
+            )
+            Spacer(modifier = Modifier.width(SearchEngineSectionConstants.TOOL_ICON_TEXT_SPACING))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+    }
+}
 
 /** The Open Keyboard strip's surface colour, shared with the band behind the gesture bar below it. */
 @Composable

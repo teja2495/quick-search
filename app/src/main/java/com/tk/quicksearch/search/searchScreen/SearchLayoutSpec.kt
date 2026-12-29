@@ -153,7 +153,7 @@ internal data class SearchLayoutSpec(
                 (enginesState is SearchEnginesVisibility.Hidden && hasToolAction)
         val actionsFloat =
             isOverlay && !compactEngines && !barSharesCard && nothingExpanded &&
-                (hasToolAction || hasQuickActions) &&
+                (hasToolAction || hasQuickActions || !barAtBottom) &&
                 !isFollowUpInputVisible && enginesState is SearchEnginesVisibility.Hidden
         return BottomAreaSpec(
             barSharesCard = barSharesCard,
@@ -178,8 +178,8 @@ internal data class BottomAreaSpec(
     /** The quick-action pills sit inside the engine strip or card, rather than in a band of their own. */
     val engineAreaHostsPills: Boolean,
     /**
-     * With inline engines, the overlay's tool action (Get weather, Ask follow up, …) and
-     * quick-action pills (Number Keyboard, Call, …) are floating cards of their own on the dimmed
+     * With inline engines, the overlay's tool action (Get weather, Ask follow up, …), quick-action
+     * pills (Number Keyboard, Call, …), and Open Keyboard button are floating cards of their own on the dimmed
      * backdrop, with no strip behind them.
      */
     val actionsFloat: Boolean,

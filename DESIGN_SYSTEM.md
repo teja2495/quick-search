@@ -312,18 +312,18 @@ mode.
   Its corners ease to the bottom search bar card's fixed radius
   (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`) when quick-action pills or a tool action show below the
   engines, and a second engine row keeps the one-row pill's corners.
-- With inline engines and the bar at the top, the bottom chrome is one square-cornered, full-width
-  band on the keyboard. A tool action (Get weather, Ask follow up, …) and the quick-action pills
-  (Number Keyboard, Call, …) replace that band: each button is an overlay card of its own
-  (`Modifier.overlayCard`), straight on the dimmed backdrop, and Open Keyboard floats with them.
+- With inline engines and the bar at the top, a tool action (Get weather, Ask follow up, …), the
+  quick-action pills (Number Keyboard, Call, …), and Open Keyboard are each an overlay card of their
+  own (`Modifier.overlayCard`), straight on the dimmed backdrop. Only an engine alias card or the AI
+  follow-up input puts a square-cornered, full-width band behind the bottom chrome.
 - A bottom search bar floats as its own card. It shares that card (`InsetSearchCard`) with the compact
   engine row, a tool action (Ask follow up, …), or the quick-action pills (Number Keyboard, Call, …)
   when any of them show. The regular search screen shares the card for the engine row and tool
   action too.
 - While the number pad is up, a bottom search bar always takes that card, which goes full bleed,
   opaque, and without its outline to dock onto the pad.
-- With compact engines, the Open Keyboard buttons float over the dimmed backdrop at the cards' width in
-  the card tone; otherwise they sit in the bottom band in the row tone.
+- Open Keyboard looks like a tool action (`ToolActionButton`) at the cards' width, with either engine
+  style. Only when that full-width band shows does it sit inside it, in the row tone.
 
 **Color**
 
@@ -335,9 +335,9 @@ mode.
   uses `surfaceContainer` with `surfaceContainerHighest`/`surfaceContainerLowest`, and AMOLED uses black
   with the AMOLED card color.
 - Every surface is see-through by the same amount, Appearance > Theme > Overlay Transparency (5% by
-  default, shown only in overlay mode). AMOLED stays opaque and hides the slider. Where Android can't
-  blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped at 50%, in the overlay and
-  on the sliders, without changing the saved value.
+  default, shown only in overlay mode). AMOLED stays opaque and hides the slider. Where nothing
+  can blur behind the overlay (`rememberMaxOverlayTransparency()`), it is capped at 50%, in the overlay
+  and on the sliders, without changing the saved value.
 - Paint `cardFill` on cards, `rowFill` on surfaces on a card, and `fill(tone)` on anything else straight
   on the backdrop. `rowFill` is the lightest tint that turns the card tone into the row tone, because a
   see-through row tone would stack with the card into a nearly solid fill. `card` and `row` are opaque:
@@ -352,8 +352,9 @@ mode.
   bar's border (`chrome`: the search bar, engine pill, and shared bottom card) and the result cards'
   border (`results`: the results card and pinned glance bubble).
 - Light mode adds a soft, wide black shadow. The search bar drops its accent glow and tinted shadow.
-- The app behind is blurred (Android 12+) and dimmed, more heavily where blur is off. The pinned glance
-  bubble has neither.
+- The app behind is blurred (Android 12+) and dimmed, more heavily where blur is off. Android's window
+  blur is used first, then Samsung's own (`SamsungWindowBlur`), since One UI keeps Android's off. The
+  pinned glance bubble has neither blur nor dim.
 - Appearance hides the search bar's and result cards' transparency and blur options in overlay mode.
   The result cards' border options show only there.
 
@@ -546,7 +547,7 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `BottomChromeBand` | The full-bleed surface docked above the keyboard, with a hairline on top: the compact engine strip, the AI follow-up input, and the quick-action pills when they are on their own |
 | `InsetSearchCard` (`searchEngines/engineStrip/`) | The rounded card a bottom search bar shares with the compact engine row, tool action, AI follow-up input, or quick-action pills below it. Its border width and corner radius are fixed outside the overlay. While the keyboard or number pad is open (only the number pad in the overlay) it goes full bleed and squares its bottom corners |
 | `Modifier.overlayCard` (`overlay/OverlayCardSurfaces.kt`) | Any floating overlay card (see [Overlay surfaces](#overlay-surfaces)). Does nothing outside the overlay |
-| `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow` |
+| `OpenKeyboardAction` | Home's bottom keyboard strip, as a `ConnectedButtonRow`. On the overlay's backdrop, `FloatingOpenKeyboardAction` replaces it with floating `ToolActionButton` cards |
 | `SearchNumberPad` (`searchScreen/numberPad/`) | The in-app number pad that stands in for the system keyboard after the Number Keyboard pill or in calculator mode. Material 3 has no keypad component, so it is built from filled tonal `Surface` keys that are pills at rest and morph to rounded squares while pressed (`pressMorphShape`): digits on `surfaceContainerHighest`, symbols on `secondaryContainer`, ABC on `tertiaryContainer`, delete on `primaryContainer`. It sits on an opaque surface matching the compact engine card, which goes full bleed and fades to opaque above it as it does over the keyboard, and keeps left-to-right digit order in RTL, as dialers do |
 | `HomeSectionHeaderRow`, `GlanceStatusRow`, `GlanceActionChip` (`searchScreenLayout/`, `searchScreenLayout/glance/`) | Home section titles, At a Glance rows, and their pill actions. `HomeCollapsibleSection` is a home section that collapses to its `HomeSectionHeaderRow` (Pinned, and At a Glance with its item count in brackets while collapsed); collapsed in the card layout, the header sits in a card of its own, and expanding is one container transform (`HomeExpandingCardSection`): the card grows into the content while the title rises out of its top, on `AppMotion.containerTransform`. With Compact Layout's Show Section Titles in Home off (`LocalHomeSectionTitlesVisible` false), every Home section title is dropped and its content is always expanded. `GlanceStatusRow`'s `footer` sits below the row and outside its tap target, lined up with the text, for controls that need their own semantics (a text field). `titleTrailing` puts a small control right after the title text, centered on its first line, such as the app notification row's expand chevron, so the top corner keeps only the dismiss ✕. Its buttons use `glanceCompactSlot`, which lays them out at their visual size so their 48dp touch targets overflow instead of making the title line or row taller |
 | `InAppBrowserHost` (`inAppBrowser/`) | The In-App Browser, a Material 3 modal bottom sheet: search engines, bookmarks, and links set to open in the In-App Browser load in a WebView inside an `AppBottomSheet` that takes up 95% of the screen height. The drawer's content has 12dp horizontal padding, and the page is clipped to `AppShapes.large` corners. Until the first page draws, the page area shows a centered `AppLoadingIndicator` on `DialogBackground`, which fades out once the page commits; it covers both the wait for the sheet to settle and the blank WebView, whose own background is black in dark mode. The address bar is an `AppFloatingToolbar` pill with no shadow, docked below the page (outside the WebView) in thumb reach: a back button (shown only once there's a page to go back to), the site with a lock for HTTPS and the domain without `www.` in `onSurfaceVariant`, a ⋮ button anchoring an `AppDropdownMenu` (Open in browser, Copy link, Share), like the calendar event menu, and close as a tonal `AppIconButton` in an `AccentTintTonal` circle with an `Accent` icon. It stays on screen while the page scrolls, and collapses while the keyboard is open unless its menu is open. While the page loads, the pill itself fills with `AccentTintSubtle` from the start edge in step with the page's progress (like a browser's address bar), runs to the end and fades out when the page finishes, and starts over on each new page; it reports the progress to TalkBack. This stands in for a `LinearProgressIndicator`, which would add a second loading surface above the page. It closes from the drag handle, the close button, or a pull down that starts while the page is at its top, which moves the drawer through the sheet's nested scrolling so it follows the finger and closes past the sheet's threshold. Back steps through the page's history and a tap outside does nothing; the WebView otherwise keeps its own drags so the drawer doesn't take them. Hosted by the main and overlay activities; with neither on screen (shortcut trampolines), or with In-App Browser set to Full Screen in More Options, links open in a Custom Tab |
