@@ -1383,8 +1383,12 @@
     <string name="widget_countdown_format_progress">% tiến độ</string>
     <string name="widget_countdown_progress_hint">Hiển thị bao nhiêu thời gian kể từ khi bạn đặt ngày đã trôi qua.</string>
     <string name="widget_world_clock_widget_title">Tiện ích đồng hồ thế giới</string>
+    <string name="widget_world_clock_sample_new_york">New York</string>
+    <string name="widget_world_clock_sample_london">London</string>
+    <string name="widget_world_clock_sample_tokyo">Tokyo</string>
     <string name="widget_reminders_widget_title">Tiện ích nhắc nhở</string>
     <string name="widget_screen_time_widget_title">Tiện ích thời gian sử dụng màn hình</string>
+    <string name="widget_weather_widget_title">Tiện ích thời tiết</string>
     <string name="widget_calendar_widget_title">Tiện ích lịch</string>
     <string name="widget_calendar_previous_month">Tháng trước</string>
     <string name="widget_calendar_next_month">Tháng sau</string>

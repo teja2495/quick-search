@@ -102,6 +102,10 @@ data class WeatherReport(
     val days: List<WeatherDay>,
     val temperatureUnit: WeatherTemperatureUnit,
     val windSpeedUnit: WeatherWindSpeedUnit,
+    /** The location's offset from UTC, for telling which of [hours] is current later on. */
+    val utcOffsetSeconds: Int? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
 )
 
 internal data class GeocodedLocation(

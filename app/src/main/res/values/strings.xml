@@ -1429,8 +1429,26 @@
     <string name="widget_countdown_format_progress">Progress %</string>
     <string name="widget_countdown_progress_hint">Shows how much of the time from when you set the date has passed.</string>
     <string name="widget_world_clock_widget_title">World Clock Widget</string>
+    <string name="widget_world_clock_sample_new_york">New York</string>
+    <string name="widget_world_clock_sample_london">London</string>
+    <string name="widget_world_clock_sample_tokyo">Tokyo</string>
+    <!-- A TextClock pattern; the AM/PM marker is drawn at about half size, as on the widget. -->
+    <string name="widget_world_clock_sample_format_12_hour" translatable="false">h:mm<small><small><small> a</small></small></small></string>
     <string name="widget_reminders_widget_title">Reminders Widget</string>
     <string name="widget_screen_time_widget_title">Screen Time Widget</string>
+    <string name="widget_weather_widget_title">Weather Widget</string>
+    <string name="widget_weather_sample_temperature" translatable="false">21°</string>
+    <string name="widget_weather_sample_feels_like" translatable="false">Feels like 20°</string>
+    <string name="widget_weather_sample_hour_1" translatable="false">1 PM</string>
+    <string name="widget_weather_sample_hour_1_temperature" translatable="false">21°</string>
+    <string name="widget_weather_sample_hour_2" translatable="false">2 PM</string>
+    <string name="widget_weather_sample_hour_2_temperature" translatable="false">22°</string>
+    <string name="widget_weather_sample_hour_3" translatable="false">3 PM</string>
+    <string name="widget_weather_sample_hour_3_temperature" translatable="false">23°</string>
+    <string name="widget_weather_sample_hour_4" translatable="false">4 PM</string>
+    <string name="widget_weather_sample_hour_4_temperature" translatable="false">21°</string>
+    <string name="widget_weather_sample_hour_5" translatable="false">5 PM</string>
+    <string name="widget_weather_sample_hour_5_temperature" translatable="false">19°</string>
     <string name="widget_calendar_widget_title">Calendar Widget</string>
     <string name="widget_calendar_previous_month">Previous month</string>
     <string name="widget_calendar_next_month">Next month</string>

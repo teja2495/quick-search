@@ -19,12 +19,13 @@ internal fun WeatherLocationChoiceTile(
     onUseCurrentLocationChange: (Boolean) -> Unit,
     index: Int,
     count: Int,
+    title: String = stringResource(R.string.weather_location_label),
 ) {
     val context = LocalContext.current
     val permissionRequest =
         rememberLocationPermissionRequest { granted, _ -> if (granted) onUseCurrentLocationChange(true) }
     ChoiceTile(
-        title = stringResource(R.string.weather_location_label),
+        title = title,
         options =
             listOf(
                 ChoiceOption(value = true, label = stringResource(R.string.weather_current_location)),

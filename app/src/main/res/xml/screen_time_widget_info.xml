@@ -10,7 +10,7 @@
     android:maxResizeHeight="120dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_screen_time_placeholder"
-    android:previewLayout="@layout/widget_screen_time_placeholder"
+    android:previewLayout="@layout/widget_screen_time_preview"
     android:configure="com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity"
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"

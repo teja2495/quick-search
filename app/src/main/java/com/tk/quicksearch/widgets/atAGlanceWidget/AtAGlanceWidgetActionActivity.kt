@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.R
 import com.tk.quicksearch.appNotifications.AppNotificationReplyActivity
 import com.tk.quicksearch.appNotifications.press
@@ -133,6 +134,8 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
                 } else {
                     PermissionHelper.launchUsageAccessRequest(this)
                 }
+            AtAGlanceWidgetTapType.WEATHER ->
+                OverlayModeController.openMainActivity(this, initialQuery = extra, returnToOverlay = false)
             AtAGlanceWidgetTapType.NOTED_TASK -> key?.let { openNotedTask(this, it) }
             AtAGlanceWidgetTapType.NOTED_TASK_DONE -> key?.let { NotedGlanceTasks.completeInBackground(this, it) }
             AtAGlanceWidgetTapType.CUSTOM_INFO_RETRY -> CustomInfoScheduler.retry(applicationContext, id.toInt())

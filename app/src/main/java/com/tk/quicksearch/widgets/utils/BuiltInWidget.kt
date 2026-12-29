@@ -26,6 +26,9 @@ import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetConfigContent
 import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetReceiver
 import com.tk.quicksearch.widgets.searchWidget.SearchWidget
 import com.tk.quicksearch.widgets.searchWidget.SearchWidgetReceiver
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidget
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidgetConfigContent
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidgetReceiver
 import com.tk.quicksearch.widgets.worldClockWidget.WorldClockWidget
 import com.tk.quicksearch.widgets.worldClockWidget.WorldClockWidgetReceiver
 import com.tk.quicksearch.widgets.countdownWidget.CountdownWidgetConfigContent
@@ -97,6 +100,12 @@ internal enum class BuiltInWidget(
         ::ScreenTimeWidget,
         { ScreenTimeWidget.DEFAULT_SIZE },
         configure = { id, save, cancel -> ScreenTimeWidgetConfigContent(id, save, cancel) },
+    ),
+    WEATHER(
+        WeatherWidgetReceiver::class.java,
+        ::WeatherWidget,
+        { WeatherWidget.DEFAULT_SIZE },
+        configure = { id, save, cancel -> WeatherWidgetConfigContent(id, save, cancel) },
     ),
     AT_A_GLANCE(
         AtAGlanceWidgetReceiver::class.java,

@@ -20,6 +20,7 @@ import com.tk.quicksearch.shared.util.isDefaultHomeApp
 import com.tk.quicksearch.overlay.OverlayModeController
 import com.tk.quicksearch.widgets.calendarWidget.CalendarWidgetPickerPreview
 import kotlinx.coroutines.CoroutineDispatcher
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -250,6 +251,7 @@ internal class SearchStartupLifecycleDelegate(
                     loadPinnedAndExcludedCalendarEvents()
                 }
             refreshAppUsageMetadata()
+            WeatherWidgetUpdater.onAppVisible(applicationProvider())
             // Automation apps can be installed or uninstalled while the app is in the background.
             scope.launch(Dispatchers.IO) { aliasHandler.refreshInstalledAutomationApps() }
         }
@@ -432,6 +434,7 @@ internal class SearchStartupLifecycleDelegate(
             }
             // Keeps the widget picker's Calendar widget preview on today; a no-op once published today.
             CalendarWidgetPickerPreview.requestUpdate(applicationProvider())
+            WeatherWidgetUpdater.onAppVisible(applicationProvider())
 
             // Publish Home provider data and search history that were prefetched in parallel during
             // the keyboard window. Search-index prewarming runs separately after Home is published

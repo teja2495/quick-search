@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher picker preview; mirrors WorldClockWidget's default look with three example cities,
+     showing their real current times. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_note_placeholder_background"
+    android:baselineAligned="false"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/widget_world_clock_sample_new_york"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="12sp" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:format12Hour="@string/widget_world_clock_sample_format_12_hour"
+            android:format24Hour="HH:mm"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:timeZone="America/New_York" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:format12Hour="EEE"
+            android:format24Hour="EEE"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="11sp"
+            android:timeZone="America/New_York" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/widget_world_clock_sample_london"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="12sp" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:format12Hour="@string/widget_world_clock_sample_format_12_hour"
+            android:format24Hour="HH:mm"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:timeZone="Europe/London" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:format12Hour="EEE"
+            android:format24Hour="EEE"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="11sp"
+            android:timeZone="Europe/London" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/widget_world_clock_sample_tokyo"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="12sp" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:format12Hour="@string/widget_world_clock_sample_format_12_hour"
+            android:format24Hour="HH:mm"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:timeZone="Asia/Tokyo" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.7"
+            android:ellipsize="end"
+            android:format12Hour="EEE"
+            android:format24Hour="EEE"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/widget_note_placeholder_content"
+            android:textSize="11sp"
+            android:timeZone="Asia/Tokyo" />
+
+    </LinearLayout>
+
+</LinearLayout>

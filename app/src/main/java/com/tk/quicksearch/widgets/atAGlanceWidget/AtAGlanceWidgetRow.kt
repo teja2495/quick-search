@@ -138,6 +138,9 @@ internal enum class AtAGlanceWidgetTapType {
     /** Opens Quick Search from the Screen Time widget, or the Usage Access settings while access is missing. */
     SCREEN_TIME,
 
+    /** Opens Quick Search from the Weather widget, searching for [AtAGlanceWidgetTap.extra]. */
+    WEATHER,
+
     /** Opens Noted task [AtAGlanceWidgetTap.key] in Noted. */
     NOTED_TASK,
 

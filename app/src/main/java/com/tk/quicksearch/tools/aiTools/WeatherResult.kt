@@ -434,7 +434,7 @@ private fun WeatherAlert.chipColors(): Pair<Color, Color> {
     }
 }
 
-private fun WeatherAlert.icon(): ImageVector =
+internal fun WeatherAlert.icon(): ImageVector =
     when (this) {
         is WeatherAlert.Precipitation ->
             when (kind) {
@@ -448,7 +448,7 @@ private fun WeatherAlert.icon(): ImageVector =
         is WeatherAlert.Fog -> MaterialSymbols.Foggy
     }
 
-private fun WeatherCondition.icon(isDay: Boolean): ImageVector =
+internal fun WeatherCondition.icon(isDay: Boolean): ImageVector =
     when (this) {
         WeatherCondition.CLEAR -> if (isDay) MaterialSymbols.Sunny else MaterialSymbols.Bedtime
         WeatherCondition.MAINLY_CLEAR,

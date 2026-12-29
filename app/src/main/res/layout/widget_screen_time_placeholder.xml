@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher picker preview and initial layout; mirrors ScreenTimeWidget's default look (the Note
+<!-- Initial layout, and the card in widget_screen_time_preview; mirrors ScreenTimeWidget's default look (the Note
      widget's theme-aware card) with grey shapes standing in for the total and top apps. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

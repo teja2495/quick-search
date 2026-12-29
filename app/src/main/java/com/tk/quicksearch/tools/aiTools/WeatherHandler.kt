@@ -57,18 +57,41 @@ class WeatherHandler(
         val useCurrentLocation =
             BuildConfig.DEVICE_LOCATION &&
                 isCurrentWeatherLocation(location, context.getString(R.string.weather_current_location))
+        val language = Locale.getDefault().language.ifBlank { "en" }
+        return report {
+            if (useCurrentLocation) {
+                currentPlace()
+            } else {
+                geocode(location, language)
+                    ?: error(context.getString(R.string.weather_location_not_found, location))
+            }
+        }
+    }
+
+    /** Weather for coordinates from an earlier report, for when the device's position can't be read. */
+    suspend fun getWeatherAt(
+        locationName: String,
+        latitude: Double,
+        longitude: Double,
+    ): Result<WeatherReport> =
+        report {
+            GeocodedLocation(
+                name = locationName,
+                admin1 = "",
+                country = "",
+                countryCode = "",
+                latitude = latitude,
+                longitude = longitude,
+            )
+        }
+
+    /** The forecast for the place [findPlace] returns, or a failure with a message to show. */
+    private suspend fun report(findPlace: suspend () -> GeocodedLocation): Result<WeatherReport> {
         val temperatureUnit = userPreferences.getWeatherTemperatureUnit()
         val windSpeedUnit = windSpeedUnitFor(temperatureUnit)
-        val language = Locale.getDefault().language.ifBlank { "en" }
         return withCancellableHttp {
             try {
-                val place =
-                    if (useCurrentLocation) {
-                        currentPlace()
-                    } else {
-                        geocode(location, language)
-                            ?: error(context.getString(R.string.weather_location_not_found, location))
-                    }
+                val place = findPlace()
                 val forecast = forecast(place, temperatureUnit, windSpeedUnit)
                 Result.success(
                     WeatherReport(
@@ -83,6 +106,9 @@ class WeatherHandler(
                         days = forecast.days,
                         temperatureUnit = temperatureUnit,
                         windSpeedUnit = windSpeedUnit,
+                        utcOffsetSeconds = forecast.utcOffsetSeconds,
+                        latitude = place.latitude,
+                        longitude = place.longitude,
                     ),
                 )
             } catch (cancelled: CancellationException) {

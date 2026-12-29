@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launcher picker preview; mirrors AtAGlanceWidget's default look (the Note
-     widget's card) with the same sample rows as AtAGlanceWidgetPreview, separated by dividers. -->
+     widget's card) with the same sample rows as AtAGlanceWidgetPreview, separated by dividers.
+     Wraps its rows, so a taller picker slot leaves no empty space inside the card. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:background="@drawable/widget_note_placeholder_background"
     android:orientation="vertical"
     android:paddingHorizontal="16dp"

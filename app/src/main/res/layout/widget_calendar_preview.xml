@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher picker preview: the placeholder card at a fixed height, about as tall as it is wide. Launchers with
+     tall cells would otherwise stretch it to fill the whole slot. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <include
+        layout="@layout/widget_calendar_placeholder"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:layout_gravity="center" />
+
+</FrameLayout>

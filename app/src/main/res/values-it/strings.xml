@@ -1399,8 +1399,12 @@
     <string name="widget_countdown_format_progress">Avanzamento %</string>
     <string name="widget_countdown_progress_hint">Mostra quanto tempo è trascorso da quando hai impostato la data.</string>
     <string name="widget_world_clock_widget_title">Widget orologio mondiale</string>
+    <string name="widget_world_clock_sample_new_york">New York</string>
+    <string name="widget_world_clock_sample_london">Londra</string>
+    <string name="widget_world_clock_sample_tokyo">Tokyo</string>
     <string name="widget_reminders_widget_title">Widget promemoria</string>
     <string name="widget_screen_time_widget_title">Widget tempo di utilizzo</string>
+    <string name="widget_weather_widget_title">Widget meteo</string>
     <string name="widget_calendar_widget_title">Widget calendario</string>
     <string name="widget_calendar_previous_month">Mese precedente</string>
     <string name="widget_calendar_next_month">Mese successivo</string>

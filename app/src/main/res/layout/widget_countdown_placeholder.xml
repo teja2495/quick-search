@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher picker preview and initial layout; mirrors CountdownWidget's default look (a 60% opaque
+<!-- Initial layout, and the card in widget_countdown_preview; mirrors CountdownWidget's default look (a 60% opaque
      card that follows the system theme) with an hourglass standing in for the countdown. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

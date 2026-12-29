@@ -44,8 +44,10 @@ internal object AtAGlanceWidgetIcons {
     fun vector(
         context: Context,
         vector: ImageVector,
+        size: Dp = AtAGlanceWidgetDimens.ICON_SIZE,
+        maxPx: Int = MAX_ICON_PX,
     ): Bitmap {
-        val sizePx = iconSizePx(context)
+        val sizePx = iconSizePx(context, size, maxPx)
         return vectorBitmaps.getOrPut("${vector.name}@$sizePx") { renderVector(vector, sizePx) }
     }
 

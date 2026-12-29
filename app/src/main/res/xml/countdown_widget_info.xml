@@ -6,7 +6,7 @@
     android:minResizeHeight="40dp"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_countdown_placeholder"
-    android:previewLayout="@layout/widget_countdown_placeholder"
+    android:previewLayout="@layout/widget_countdown_preview"
     android:configure="com.tk.quicksearch.widgets.searchWidget.SearchWidgetConfigureActivity"
     android:widgetCategory="home_screen"
     android:resizeMode="horizontal|vertical"

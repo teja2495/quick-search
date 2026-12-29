@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher picker preview and initial layout; mirrors CalendarWidget's one-month look (the Note
+<!-- Initial layout, and the card in widget_calendar_preview; mirrors CalendarWidget's one-month look (the Note
      widget's theme-aware card) with the live month name and grey bars standing in for dates. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

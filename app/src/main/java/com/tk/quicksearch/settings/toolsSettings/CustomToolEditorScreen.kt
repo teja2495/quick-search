@@ -374,11 +374,13 @@ private fun CustomToolInputsCard(
 }
 
 @Composable
-private fun WeatherUnitSettingsSection(
+internal fun WeatherUnitSettingsSection(
     temperatureUnit: WeatherTemperatureUnit,
     onTemperatureUnitSelected: (WeatherTemperatureUnit) -> Unit,
+    index: Int = 0,
+    count: Int = 1,
 ) {
-    SegmentedTile(index = 0, count = 1) {
+    SegmentedTile(index = index, count = count) {
         SegmentedTileContent {
             Text(
                 text = stringResource(R.string.weather_temperature_unit_label),

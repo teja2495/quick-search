@@ -136,6 +136,7 @@
         <receiver android:name=".customInfo.CustomInfoAlarmReceiver" android:exported="false" />
         <service android:name=".customInfo.CustomInfoJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
         <service android:name=".settings.autoBackup.AutoBackupJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+        <service android:name=".widgets.weatherWidget.WeatherWidgetJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
 
         <receiver
             android:name=".search.data.AppCatalogChangeReceiver"
@@ -974,6 +975,23 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/screen_time_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.weatherWidget.WeatherWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_weather_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.CONFIGURATION_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_info" />
         </receiver>
 
         <receiver

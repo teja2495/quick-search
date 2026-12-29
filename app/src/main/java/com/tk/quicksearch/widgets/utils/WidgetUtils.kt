@@ -129,6 +129,8 @@ suspend fun refreshScreenTimeWidgets(context: Context) = refreshBuiltInWidget(co
 /** Fire-and-forget [refreshScreenTimeWidgets], e.g. on returning to Quick Search. */
 fun requestScreenTimeWidgetsRefresh(context: Context) = requestBuiltInWidgetRefresh(context, BuiltInWidget.SCREEN_TIME)
 
+suspend fun refreshWeatherWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.WEATHER)
+
 suspend fun refreshCalendarWidgets(context: Context) = refreshBuiltInWidget(context, BuiltInWidget.CALENDAR)
 
 private var calendarRefreshJob: Job? = null

@@ -1398,8 +1398,12 @@
     <string name="widget_countdown_format_progress">प्रगति %</string>
     <string name="widget_countdown_progress_hint">दिखाता है कि तारीख सेट करने के बाद से कितना समय बीत चुका है।</string>
     <string name="widget_world_clock_widget_title">विश्व घड़ी विजेट</string>
+    <string name="widget_world_clock_sample_new_york">न्यूयॉर्क</string>
+    <string name="widget_world_clock_sample_london">लंदन</string>
+    <string name="widget_world_clock_sample_tokyo">टोक्यो</string>
     <string name="widget_reminders_widget_title">रिमाइंडर विजेट</string>
     <string name="widget_screen_time_widget_title">स्क्रीन टाइम विजेट</string>
+    <string name="widget_weather_widget_title">मौसम विजेट</string>
     <string name="widget_calendar_widget_title">कैलेंडर विजेट</string>
     <string name="widget_calendar_previous_month">पिछला महीना</string>
     <string name="widget_calendar_next_month">अगला महीना</string>

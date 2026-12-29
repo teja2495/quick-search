@@ -71,6 +71,8 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetDimens
 import com.tk.quicksearch.widgets.screenTimeWidget.ScreenTimeWidgetReceiver
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidgetDimens
+import com.tk.quicksearch.widgets.weatherWidget.WeatherWidgetReceiver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -130,6 +132,8 @@ internal fun widgetMinGridSpec(
             info?.provider?.packageName != BuildConfig.APPLICATION_ID -> 0f
             info.provider.className == ScreenTimeWidgetReceiver::class.java.name ->
                 ScreenTimeWidgetDimens.HOME_MAX_HEIGHT.value
+            info.provider.className == WeatherWidgetReceiver::class.java.name ->
+                WeatherWidgetDimens.HOME_MAX_HEIGHT.value
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> with(density) { info.maxResizeHeight.toDp().value }
             else -> 0f
         }
