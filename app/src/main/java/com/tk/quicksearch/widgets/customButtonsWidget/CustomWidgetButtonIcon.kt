@@ -57,6 +57,7 @@ fun CustomWidgetButtonIcon(
                 rememberAppIcon(
                     packageName = action.packageName,
                     iconPackPackage = iconPackPackage,
+                    userHandleId = action.userHandleId,
                 ).bitmap
             if (iconBitmap != null) {
                 Image(
