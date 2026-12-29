@@ -438,6 +438,7 @@
     <string name="settings_app_sort_by_label">Сортировка</string>
     <string name="settings_app_sort_descending">По убыванию</string>
     <string name="settings_app_sort_name">Название</string>
+    <string name="settings_app_sort_category">Категория</string>
     <string name="settings_app_sort_usage">Использование</string>
     <string name="settings_app_uninstall_selected_format">Удалить (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Выберите приложения для удаления</string>
@@ -491,6 +492,16 @@
     <string name="all_apps_private_space">Частное пространство</string>
     <string name="all_apps_private_space_apps">Приложения частного пространства</string>
     <string name="all_apps_uninstall_apps">Удалить приложения</string>
+    <string name="app_category_games">Игры</string>
+    <string name="app_category_audio">Музыка и аудио</string>
+    <string name="app_category_video">Фильмы и видео</string>
+    <string name="app_category_image">Фото и изображения</string>
+    <string name="app_category_social">Общение и соцсети</string>
+    <string name="app_category_news">Новости и журналы</string>
+    <string name="app_category_maps">Карты и навигация</string>
+    <string name="app_category_productivity">Продуктивность</string>
+    <string name="app_category_accessibility">Специальные возможности</string>
+    <string name="app_category_other">Другое</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Приложения с ярлыками</string>
     <string name="settings_app_shortcuts_filter_search_engines">Поисковые системы</string>
     <string name="settings_app_shortcuts_query_label">Запрос</string>

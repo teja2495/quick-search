@@ -17,6 +17,7 @@ import com.tk.quicksearch.shared.ui.components.AppDropdownMenuItem
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.components.SortRowIconButtonSize
+import com.tk.quicksearch.shared.ui.components.sortRowIconButtonColors
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 
 /**
@@ -41,6 +42,7 @@ internal fun AllAppsHeaderMenu(
             },
             tooltip = label,
             style = AppIconButtonStyle.Tonal,
+            colors = sortRowIconButtonColors(),
             modifier = Modifier.size(SortRowIconButtonSize),
         ) {
             Icon(imageVector = MaterialSymbols.MoreVert, contentDescription = label)

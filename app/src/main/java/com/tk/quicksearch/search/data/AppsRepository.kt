@@ -26,6 +26,7 @@ import androidx.core.content.ContextCompat
 import com.tk.quicksearch.search.apps.privateSpace.PrivateSpaceProfile
 import com.tk.quicksearch.search.utils.UserHandleUtils
 import com.tk.quicksearch.search.data.preferences.AppLaunchStats
+import com.tk.quicksearch.search.apps.AppCategory
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.other.ScreenTimeRepository
 import com.tk.quicksearch.search.apps.AppSearchPerformanceLogger
@@ -517,6 +518,7 @@ class AppsRepository(
             lastUpdateTime = lastUpdateTime,
             isArchived = isArchived(appInfo),
             isSuspended = appInfo.flags and ApplicationInfo.FLAG_SUSPENDED != 0,
+            category = categoryOf(appInfo),
         )
     }
 
@@ -555,6 +557,7 @@ class AppsRepository(
             userHandleId = null,
             componentName = "${resolveInfo.activityInfo.packageName}/${resolveInfo.activityInfo.name}",
             lastUpdateTime = lastUpdateTime,
+            category = categoryOf(resolveInfo.activityInfo.applicationInfo),
         )
     }
 
@@ -600,7 +603,17 @@ class AppsRepository(
             userHandleId = null,
             componentName = null,
             lastUpdateTime = lastUpdateTime,
+            category = categoryOf(applicationInfo),
         )
+    }
+
+    /** The category the app or its installer declares. Older games only set the game flag. */
+    @Suppress("DEPRECATION")
+    private fun categoryOf(applicationInfo: ApplicationInfo): Int {
+        val category =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) applicationInfo.category else AppInfo.CATEGORY_UNDEFINED
+        val isGame = applicationInfo.flags and ApplicationInfo.FLAG_IS_GAME != 0
+        return if (category == AppInfo.CATEGORY_UNDEFINED && isGame) AppCategory.GAMES.systemValue else category
     }
 
     private fun extractAppLabel(

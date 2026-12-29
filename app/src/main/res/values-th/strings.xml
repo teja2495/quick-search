@@ -416,6 +416,7 @@
     <string name="settings_app_sort_by_label">เรียงตาม</string>
     <string name="settings_app_sort_descending">เรียงจากมากไปน้อย</string>
     <string name="settings_app_sort_name">ชื่อ</string>
+    <string name="settings_app_sort_category">หมวดหมู่</string>
     <string name="settings_app_sort_usage">การใช้งาน</string>
     <string name="settings_app_uninstall_selected_format">ถอนการติดตั้ง (%1$d)</string>
     <string name="all_apps_select_to_uninstall">เลือกแอปที่จะถอนการติดตั้ง</string>
@@ -462,6 +463,16 @@
     <string name="all_apps_private_space">พื้นที่ส่วนตัว</string>
     <string name="all_apps_private_space_apps">แอปในพื้นที่ส่วนตัว</string>
     <string name="all_apps_uninstall_apps">ถอนการติดตั้งแอป</string>
+    <string name="app_category_games">เกม</string>
+    <string name="app_category_audio">เพลงและเสียง</string>
+    <string name="app_category_video">ภาพยนตร์และวิดีโอ</string>
+    <string name="app_category_image">รูปภาพ</string>
+    <string name="app_category_social">โซเชียลและการสื่อสาร</string>
+    <string name="app_category_news">ข่าวสารและนิตยสาร</string>
+    <string name="app_category_maps">แผนที่และการนำทาง</string>
+    <string name="app_category_productivity">ประสิทธิภาพการทำงาน</string>
+    <string name="app_category_accessibility">การช่วยเหลือพิเศษ</string>
+    <string name="app_category_other">อื่นๆ</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">แอปที่มีทางลัด</string>
     <string name="settings_app_shortcuts_filter_search_engines">เครื่องมือค้นหา</string>
     <string name="settings_app_shortcuts_query_label">คำค้นหา</string>

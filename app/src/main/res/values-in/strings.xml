@@ -435,6 +435,7 @@
     <string name="settings_app_sort_by_label">Urutkan berdasarkan</string>
     <string name="settings_app_sort_descending">Urutkan turun</string>
     <string name="settings_app_sort_name">Nama</string>
+    <string name="settings_app_sort_category">Kategori</string>
     <string name="settings_app_sort_usage">Penggunaan</string>
     <string name="settings_app_uninstall_selected_format">Copot pemasangan (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Pilih aplikasi yang akan di-uninstal</string>
@@ -486,6 +487,16 @@
     <string name="all_apps_private_space">Ruang pribadi</string>
     <string name="all_apps_private_space_apps">Aplikasi ruang pribadi</string>
     <string name="all_apps_uninstall_apps">Copot pemasangan aplikasi</string>
+    <string name="app_category_games">Game</string>
+    <string name="app_category_audio">Musik &amp; Audio</string>
+    <string name="app_category_video">Film &amp; Video</string>
+    <string name="app_category_image">Foto &amp; Gambar</string>
+    <string name="app_category_social">Sosial &amp; Komunikasi</string>
+    <string name="app_category_news">Berita &amp; Majalah</string>
+    <string name="app_category_maps">Peta &amp; Navigasi</string>
+    <string name="app_category_productivity">Produktivitas</string>
+    <string name="app_category_accessibility">Aksesibilitas</string>
+    <string name="app_category_other">Lainnya</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Aplikasi dengan Pintasan</string>
     <string name="settings_app_shortcuts_filter_search_engines">Mesin Pencari</string>
     <string name="settings_app_shortcuts_query_label">Kueri</string>

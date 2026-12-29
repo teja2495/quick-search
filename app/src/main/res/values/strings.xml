@@ -441,6 +441,7 @@
     <string name="settings_app_sort_by_label">Sort by</string>
     <string name="settings_app_sort_descending">Sort descending</string>
     <string name="settings_app_sort_name">Name</string>
+    <string name="settings_app_sort_category">Category</string>
     <string name="settings_app_sort_usage">Usage</string>
     <string name="settings_app_uninstall_selected_format">Uninstall (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Select apps to uninstall</string>
@@ -492,6 +493,16 @@
     <string name="all_apps_private_space">Private space</string>
     <string name="all_apps_private_space_apps">Private Space Apps</string>
     <string name="all_apps_uninstall_apps">Uninstall apps</string>
+    <string name="app_category_games">Games</string>
+    <string name="app_category_audio">Music &amp; Audio</string>
+    <string name="app_category_video">Movies &amp; Video</string>
+    <string name="app_category_image">Photos &amp; Images</string>
+    <string name="app_category_social">Social &amp; Communication</string>
+    <string name="app_category_news">News &amp; Magazines</string>
+    <string name="app_category_maps">Maps &amp; Navigation</string>
+    <string name="app_category_productivity">Productivity</string>
+    <string name="app_category_accessibility">Accessibility</string>
+    <string name="app_category_other">Other</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Apps with Shortcuts</string>
     <string name="settings_app_shortcuts_filter_search_engines">Search Engines</string>
     <string name="settings_app_shortcuts_query_label">Query</string>

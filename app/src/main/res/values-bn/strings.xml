@@ -436,6 +436,7 @@
     <string name="settings_app_sort_by_label">সাজানোর ধরন</string>
     <string name="settings_app_sort_descending">বড় থেকে ছোট সাজান</string>
     <string name="settings_app_sort_name">নাম</string>
+    <string name="settings_app_sort_category">বিভাগ</string>
     <string name="settings_app_sort_usage">ব্যবহার</string>
     <string name="settings_app_uninstall_selected_format">আনইনস্টল করুন (%1$d)</string>
     <string name="all_apps_select_to_uninstall">আনইনস্টল করার জন্য অ্যাপ নির্বাচন করুন</string>
@@ -487,6 +488,16 @@
     <string name="all_apps_private_space">ব্যক্তিগত স্থান</string>
     <string name="all_apps_private_space_apps">ব্যক্তিগত স্থানের অ্যাপ</string>
     <string name="all_apps_uninstall_apps">অ্যাপ আনইনস্টল করুন</string>
+    <string name="app_category_games">গেম</string>
+    <string name="app_category_audio">মিউজিক ও অডিও</string>
+    <string name="app_category_video">মুভি ও ভিডিও</string>
+    <string name="app_category_image">ফটো ও ছবি</string>
+    <string name="app_category_social">সোশ্যাল ও যোগাযোগ</string>
+    <string name="app_category_news">খবর ও ম্যাগাজিন</string>
+    <string name="app_category_maps">ম্যাপ ও নেভিগেশন</string>
+    <string name="app_category_productivity">প্রোডাক্টিভিটি</string>
+    <string name="app_category_accessibility">অ্যাক্সেসিবিলিটি</string>
+    <string name="app_category_other">অন্যান্য</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">শর্টকাট সহ অ্যাপ</string>
     <string name="settings_app_shortcuts_filter_search_engines">সার্চ ইঞ্জিন</string>
     <string name="settings_app_shortcuts_query_label">কোয়েরি</string>

@@ -7,10 +7,11 @@ import androidx.annotation.StringRes
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.models.AppInfo
 import java.io.File
+import java.util.Locale
 
 /**
  * Sort orders for the All Apps drawer. Picking an order switches the
- * direction to its [defaultAscending]: A to Z by name, but largest, newest and most used first.
+ * direction to its [defaultAscending]: A to Z by name and category, but largest, newest and most used first.
  */
 internal enum class AppSortOption(
     @StringRes val labelResId: Int,
@@ -18,6 +19,7 @@ internal enum class AppSortOption(
     val requiresUsagePermission: Boolean = false,
 ) {
     NAME(R.string.settings_app_sort_name, defaultAscending = true),
+    CATEGORY(R.string.settings_app_sort_category, defaultAscending = true),
     APK_SIZE(R.string.settings_app_sort_apk_size, defaultAscending = false),
     USAGE(R.string.settings_app_sort_usage, defaultAscending = false, requiresUsagePermission = true),
     INSTALLATION_DATE(R.string.settings_app_info_install_date, defaultAscending = false),
@@ -29,15 +31,41 @@ internal val AppSortOption.needsMetadata: Boolean
     get() =
         when (this) {
             AppSortOption.APK_SIZE, AppSortOption.INSTALLATION_DATE, AppSortOption.LAST_UPDATE -> true
-            AppSortOption.NAME, AppSortOption.USAGE -> false
+            AppSortOption.NAME, AppSortOption.CATEGORY, AppSortOption.USAGE -> false
         }
 
-/** Orders offered to the user; usage needs usage access. */
+/** Whether the user's All Apps folders come first in this order. The rest list every app on its own. */
+internal val AppSortOption.showsFolders: Boolean
+    get() = this == AppSortOption.NAME || this == AppSortOption.CATEGORY
+
+/** Orders offered to the user; usage needs usage access, and apps declare a category from Android 8 on. */
 internal fun availableAppSortOptions(hasUsagePermission: Boolean): List<AppSortOption> =
-    AppSortOption.entries.filter { !it.requiresUsagePermission || hasUsagePermission }
+    AppSortOption.entries.filter {
+        (!it.requiresUsagePermission || hasUsagePermission) &&
+            (it != AppSortOption.CATEGORY || Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+    }
+
+/** [apps], which arrive in ascending name order, sorted by [option]. */
+internal fun sortApps(
+    apps: List<AppInfo>,
+    option: AppSortOption,
+    ascending: Boolean,
+    metadataByKey: Map<String, AppSortMetadata>,
+    categoryNames: Map<AppCategory, String>,
+): List<AppInfo> {
+    if (option == AppSortOption.CATEGORY) return sortedByCategory(apps, ascending, categoryNames)
+    val sorted =
+        if (option == AppSortOption.NAME) {
+            apps
+        } else {
+            val locale = Locale.getDefault()
+            apps.sortedWith(appSortComparator(option, metadataByKey) { it.appName.lowercase(locale) })
+        }
+    return if (ascending) sorted else sorted.asReversed()
+}
 
 /** Ascending comparator for [option]; ties fall back to [nameKey]. */
-internal fun appSortComparator(
+private fun appSortComparator(
     option: AppSortOption,
     metadataByKey: Map<String, AppSortMetadata>,
     nameKey: (AppInfo) -> String,
@@ -45,7 +73,7 @@ internal fun appSortComparator(
     fun meta(app: AppInfo) = metadataByKey[app.launchCountKey()]
     val primary =
         when (option) {
-            AppSortOption.NAME -> return compareBy(nameKey)
+            AppSortOption.NAME, AppSortOption.CATEGORY -> return compareBy(nameKey)
             AppSortOption.APK_SIZE -> compareBy<AppInfo> { meta(it)?.sizeBytes ?: 0L }
             AppSortOption.USAGE -> compareBy<AppInfo> { it.launchCount }.thenBy { it.totalTimeInForeground }
             AppSortOption.INSTALLATION_DATE -> compareBy<AppInfo> { meta(it)?.installTimeMillis ?: it.firstInstallTime }

@@ -436,6 +436,7 @@
     <string name="settings_app_sort_by_label">ترتیب دیں</string>
     <string name="settings_app_sort_descending">نزولی ترتیب دیں</string>
     <string name="settings_app_sort_name">نام</string>
+    <string name="settings_app_sort_category">زمرہ</string>
     <string name="settings_app_sort_usage">استعمال</string>
     <string name="settings_app_uninstall_selected_format">اَن انسٹال کریں (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اَن انسٹال کرنے کے لیے ایپس کو منتخب کریں</string>
@@ -487,6 +488,16 @@
     <string name="all_apps_private_space">نجی جگہ</string>
     <string name="all_apps_private_space_apps">نجی جگہ کی ایپس</string>
     <string name="all_apps_uninstall_apps">ایپس ان انسٹال کریں</string>
+    <string name="app_category_games">گیمز</string>
+    <string name="app_category_audio">موسیقی اور آڈیو</string>
+    <string name="app_category_video">موویز اور ویڈیو</string>
+    <string name="app_category_image">تصاویر</string>
+    <string name="app_category_social">سوشل اور مواصلات</string>
+    <string name="app_category_news">خبریں اور رسائل</string>
+    <string name="app_category_maps">نقشے اور نیویگیشن</string>
+    <string name="app_category_productivity">پروڈکٹیویٹی</string>
+    <string name="app_category_accessibility">ایکسیسبیلٹی</string>
+    <string name="app_category_other">دیگر</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">شارٹ کٹ کے ساتھ ایپس</string>
     <string name="settings_app_shortcuts_filter_search_engines">سرچ انجنز</string>
     <string name="settings_app_shortcuts_query_label">استفسار</string>

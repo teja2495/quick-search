@@ -195,7 +195,7 @@ class AppCache(
         private const val KEY_CATALOG_INVALIDATED = "catalog_invalidated"
         private const val KEY_REMOVED_APP_KEYS = "removed_app_keys"
         private const val CACHE_FILE_NAME = "app_cache_v1.bin"
-        private const val CACHE_FILE_VERSION = 7
+        private const val CACHE_FILE_VERSION = 8
 
         private fun DataInputStream.readAppInfo(version: Int): AppInfo {
             val appName = readUTF()
@@ -212,6 +212,7 @@ class AppCache(
             val searchAliases = if (version >= 4) readStringList() else emptyList()
             val isArchived = if (version >= 6) readBoolean() else false
             val isSuspended = if (version >= 7) readBoolean() else false
+            val category = if (version >= 8) readInt() else AppInfo.CATEGORY_UNDEFINED
             return AppInfo(
                 appName = appName,
                 searchAliases = searchAliases,
@@ -227,6 +228,7 @@ class AppCache(
                 lastUpdateTime = lastUpdateTime,
                 isArchived = isArchived,
                 isSuspended = isSuspended,
+                category = category,
             )
         }
 
@@ -245,6 +247,7 @@ class AppCache(
             writeStringList(app.searchAliases)
             writeBoolean(app.isArchived)
             writeBoolean(app.isSuspended)
+            writeInt(app.category)
         }
 
         private fun DataInputStream.readNullableInt(): Int? =

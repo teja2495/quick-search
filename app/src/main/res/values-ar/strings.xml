@@ -440,6 +440,7 @@
     <string name="settings_app_sort_by_label">فرز حسب</string>
     <string name="settings_app_sort_descending">فرز تنازلي</string>
     <string name="settings_app_sort_name">الاسم</string>
+    <string name="settings_app_sort_category">الفئة</string>
     <string name="settings_app_sort_usage">الاستخدام</string>
     <string name="settings_app_uninstall_selected_format">إلغاء التثبيت (%1$d)</string>
     <string name="all_apps_select_to_uninstall">اختر التطبيقات لإلغاء تثبيتها</string>
@@ -495,6 +496,16 @@
     <string name="all_apps_private_space">المساحة الخاصة</string>
     <string name="all_apps_private_space_apps">تطبيقات المساحة الخاصة</string>
     <string name="all_apps_uninstall_apps">إلغاء تثبيت التطبيقات</string>
+    <string name="app_category_games">الألعاب</string>
+    <string name="app_category_audio">الموسيقى والصوت</string>
+    <string name="app_category_video">الأفلام والفيديو</string>
+    <string name="app_category_image">الصور</string>
+    <string name="app_category_social">التواصل الاجتماعي والاتصالات</string>
+    <string name="app_category_news">الأخبار والمجلات</string>
+    <string name="app_category_maps">الخرائط والتنقل</string>
+    <string name="app_category_productivity">الإنتاجية</string>
+    <string name="app_category_accessibility">تسهيل الاستخدام</string>
+    <string name="app_category_other">أخرى</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">التطبيقات ذات الاختصارات</string>
     <string name="settings_app_shortcuts_filter_search_engines">محركات البحث</string>
     <string name="settings_app_shortcuts_query_label">عبارة البحث</string>

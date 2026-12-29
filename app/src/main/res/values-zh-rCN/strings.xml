@@ -435,6 +435,7 @@
     <string name="settings_app_sort_by_label">排序方式</string>
     <string name="settings_app_sort_descending">降序排列</string>
     <string name="settings_app_sort_name">名称</string>
+    <string name="settings_app_sort_category">类别</string>
     <string name="settings_app_sort_usage">使用情况</string>
     <string name="settings_app_uninstall_selected_format">卸载 (%1$d)</string>
     <string name="all_apps_select_to_uninstall">选择要卸载的应用</string>
@@ -485,6 +486,16 @@
     <string name="all_apps_private_space">私密空间</string>
     <string name="all_apps_private_space_apps">私密空间应用</string>
     <string name="all_apps_uninstall_apps">卸载应用</string>
+    <string name="app_category_games">游戏</string>
+    <string name="app_category_audio">音乐和音频</string>
+    <string name="app_category_video">影视和视频</string>
+    <string name="app_category_image">照片和图片</string>
+    <string name="app_category_social">社交和通讯</string>
+    <string name="app_category_news">新闻和杂志</string>
+    <string name="app_category_maps">地图和导航</string>
+    <string name="app_category_productivity">效率</string>
+    <string name="app_category_accessibility">无障碍</string>
+    <string name="app_category_other">其他</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">包含快捷方式的应用</string>
     <string name="settings_app_shortcuts_filter_search_engines">搜索引擎</string>
     <string name="settings_app_shortcuts_query_label">查询内容</string>

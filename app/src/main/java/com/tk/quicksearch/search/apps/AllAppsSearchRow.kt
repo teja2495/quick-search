@@ -37,6 +37,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppIconButtonStyle
 import com.tk.quicksearch.shared.ui.components.SortRowIconButtonSize
+import com.tk.quicksearch.shared.ui.components.sortRowIconButtonColors
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppShapes
@@ -119,6 +120,7 @@ internal fun AllAppsSearchRow(
             onClick = onClose,
             tooltip = closeLabel,
             style = AppIconButtonStyle.Tonal,
+            colors = sortRowIconButtonColors(),
             modifier = Modifier.size(SortRowIconButtonSize),
         ) {
             Icon(imageVector = MaterialSymbols.Close, contentDescription = closeLabel)

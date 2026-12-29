@@ -434,6 +434,7 @@
     <string name="settings_app_sort_by_label">정렬 기준</string>
     <string name="settings_app_sort_descending">내림차순</string>
     <string name="settings_app_sort_name">이름</string>
+    <string name="settings_app_sort_category">카테고리</string>
     <string name="settings_app_sort_usage">사용 빈도</string>
     <string name="settings_app_uninstall_selected_format">제거(%1$d개)</string>
     <string name="all_apps_select_to_uninstall">제거할 앱 선택</string>
@@ -484,6 +485,16 @@
     <string name="all_apps_private_space">비공개 공간</string>
     <string name="all_apps_private_space_apps">비공개 공간 앱</string>
     <string name="all_apps_uninstall_apps">앱 제거</string>
+    <string name="app_category_games">게임</string>
+    <string name="app_category_audio">음악 및 오디오</string>
+    <string name="app_category_video">영화 및 동영상</string>
+    <string name="app_category_image">사진 및 이미지</string>
+    <string name="app_category_social">소셜 및 커뮤니케이션</string>
+    <string name="app_category_news">뉴스 및 잡지</string>
+    <string name="app_category_maps">지도 및 내비게이션</string>
+    <string name="app_category_productivity">생산성</string>
+    <string name="app_category_accessibility">접근성</string>
+    <string name="app_category_other">기타</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">바로가기가 있는 앱</string>
     <string name="settings_app_shortcuts_filter_search_engines">검색 엔진</string>
     <string name="settings_app_shortcuts_query_label">검색어</string>

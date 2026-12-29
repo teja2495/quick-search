@@ -436,6 +436,7 @@
     <string name="settings_app_sort_by_label">దీని ప్రకారం అమర్చు</string>
     <string name="settings_app_sort_descending">అవరోహణ క్రమం</string>
     <string name="settings_app_sort_name">పేరు</string>
+    <string name="settings_app_sort_category">వర్గం</string>
     <string name="settings_app_sort_usage">వినియోగం</string>
     <string name="settings_app_uninstall_selected_format">అన్‌ఇన్‌స్టాల్ చేయి (%1$d)</string>
     <string name="all_apps_select_to_uninstall">అన్‌ఇన్‌స్టాల్ చేయడానికి యాప్‌లను ఎంచుకోండి</string>
@@ -487,6 +488,16 @@
     <string name="all_apps_private_space">ప్రైవేట్ స్పేస్</string>
     <string name="all_apps_private_space_apps">ప్రైవేట్ స్పేస్ యాప్‌లు</string>
     <string name="all_apps_uninstall_apps">యాప్‌లను అన్‌ఇన్‌స్టాల్ చేయండి</string>
+    <string name="app_category_games">గేమ్‌లు</string>
+    <string name="app_category_audio">సంగీతం &amp; ఆడియో</string>
+    <string name="app_category_video">సినిమాలు &amp; వీడియో</string>
+    <string name="app_category_image">ఫోటోలు &amp; చిత్రాలు</string>
+    <string name="app_category_social">సోషల్ &amp; కమ్యూనికేషన్</string>
+    <string name="app_category_news">వార్తలు &amp; మ్యాగజైన్‌లు</string>
+    <string name="app_category_maps">మ్యాప్‌లు &amp; నావిగేషన్</string>
+    <string name="app_category_productivity">ఉత్పాదకత</string>
+    <string name="app_category_accessibility">యాక్సెసిబిలిటీ</string>
+    <string name="app_category_other">ఇతరం</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">షార్ట్‌కట్‌లు ఉన్న యాప్‌లు</string>
     <string name="settings_app_shortcuts_filter_search_engines">శోధన ఇంజిన్‌లు</string>
     <string name="settings_app_shortcuts_query_label">ప్రశ్న</string>

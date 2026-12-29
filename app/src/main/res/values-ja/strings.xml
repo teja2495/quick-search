@@ -434,6 +434,7 @@
     <string name="settings_app_sort_by_label">並べ替え基準</string>
     <string name="settings_app_sort_descending">降順で並べ替え</string>
     <string name="settings_app_sort_name">名前</string>
+    <string name="settings_app_sort_category">カテゴリ</string>
     <string name="settings_app_sort_usage">使用状況</string>
     <string name="settings_app_uninstall_selected_format">アンインストール (%1$d)</string>
     <string name="all_apps_select_to_uninstall">アンインストールするアプリを選択</string>
@@ -489,6 +490,16 @@
     <string name="all_apps_private_space">プライベート スペース</string>
     <string name="all_apps_private_space_apps">プライベート スペースのアプリ</string>
     <string name="all_apps_uninstall_apps">アプリをアンインストール</string>
+    <string name="app_category_games">ゲーム</string>
+    <string name="app_category_audio">音楽とオーディオ</string>
+    <string name="app_category_video">映画と動画</string>
+    <string name="app_category_image">写真と画像</string>
+    <string name="app_category_social">ソーシャルと通信</string>
+    <string name="app_category_news">ニュースと雑誌</string>
+    <string name="app_category_maps">地図とナビ</string>
+    <string name="app_category_productivity">仕事効率化</string>
+    <string name="app_category_accessibility">ユーザー補助</string>
+    <string name="app_category_other">その他</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">ショートカット付きアプリ</string>
     <string name="settings_app_shortcuts_filter_search_engines">検索エンジン</string>
     <string name="settings_app_shortcuts_query_label">クエリ</string>

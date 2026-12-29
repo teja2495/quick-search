@@ -435,6 +435,7 @@
     <string name="settings_app_sort_by_label">Sorteren op</string>
     <string name="settings_app_sort_descending">Aflopend sorteren</string>
     <string name="settings_app_sort_name">Naam</string>
+    <string name="settings_app_sort_category">Categorie</string>
     <string name="settings_app_sort_usage">Gebruik</string>
     <string name="settings_app_uninstall_selected_format">Verwijderen (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Apps selecteren om te verwijderen</string>
@@ -490,6 +491,16 @@
     <string name="all_apps_private_space">Privéruimte</string>
     <string name="all_apps_private_space_apps">Apps in privéruimte</string>
     <string name="all_apps_uninstall_apps">Apps verwijderen</string>
+    <string name="app_category_games">Games</string>
+    <string name="app_category_audio">Muziek en audio</string>
+    <string name="app_category_video">Films en video</string>
+    <string name="app_category_image">Foto\'s en afbeeldingen</string>
+    <string name="app_category_social">Sociaal en communicatie</string>
+    <string name="app_category_news">Nieuws en tijdschriften</string>
+    <string name="app_category_maps">Kaarten en navigatie</string>
+    <string name="app_category_productivity">Productiviteit</string>
+    <string name="app_category_accessibility">Toegankelijkheid</string>
+    <string name="app_category_other">Overig</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Apps met snelkoppelingen</string>
     <string name="settings_app_shortcuts_filter_search_engines">Zoekmachines</string>
     <string name="settings_app_shortcuts_query_label">Zoekopdracht</string>

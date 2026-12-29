@@ -436,6 +436,7 @@
     <string name="settings_app_sort_by_label">Ταξινόμηση κατά</string>
     <string name="settings_app_sort_descending">Φθίνουσα ταξινόμηση</string>
     <string name="settings_app_sort_name">Όνομα</string>
+    <string name="settings_app_sort_category">Κατηγορία</string>
     <string name="settings_app_sort_usage">Χρήση</string>
     <string name="settings_app_uninstall_selected_format">Απεγκατάσταση (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Επιλέξτε εφαρμογές για απεγκατάσταση</string>
@@ -487,6 +488,16 @@
     <string name="all_apps_private_space">Ιδιωτικός χώρος</string>
     <string name="all_apps_private_space_apps">Εφαρμογές ιδιωτικού χώρου</string>
     <string name="all_apps_uninstall_apps">Απεγκατάσταση εφαρμογών</string>
+    <string name="app_category_games">Παιχνίδια</string>
+    <string name="app_category_audio">Μουσική και ήχος</string>
+    <string name="app_category_video">Ταινίες και βίντεο</string>
+    <string name="app_category_image">Φωτογραφίες και εικόνες</string>
+    <string name="app_category_social">Κοινωνικά δίκτυα και επικοινωνία</string>
+    <string name="app_category_news">Ειδήσεις και περιοδικά</string>
+    <string name="app_category_maps">Χάρτες και πλοήγηση</string>
+    <string name="app_category_productivity">Παραγωγικότητα</string>
+    <string name="app_category_accessibility">Προσβασιμότητα</string>
+    <string name="app_category_other">Άλλα</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Εφαρμογές με συντομεύσεις</string>
     <string name="settings_app_shortcuts_filter_search_engines">Μηχανές αναζήτησης</string>
     <string name="settings_app_shortcuts_query_label">Ερώτημα</string>

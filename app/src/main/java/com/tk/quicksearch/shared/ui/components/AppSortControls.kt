@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,10 +47,21 @@ import com.tk.quicksearch.shared.ui.theme.DesignTokens
 /** Square size for the icon buttons beside the sort button, so the row reads as one band. */
 val SortRowIconButtonSize = DesignTokens.TonalSettingsButtonHeight
 
+/** The sort button's own fill and content colors, for the icon buttons beside it. */
+@Composable
+internal fun sortRowIconButtonColors(): IconButtonColors {
+    val colors = AppButtonTone.Accent.tonalColors()
+    return IconButtonDefaults.filledTonalIconButtonColors(
+        containerColor = colors.containerColor,
+        contentColor = colors.contentColor,
+    )
+}
+
 /**
  * A full-width sort row: a Material 3 split button whose leading part ("Sort by" over the chosen
  * order) stretches across the free space and opens the criteria menu, and whose trailing part
- * flips the direction; then [trailingActions] (use [SortRowIconButtonSize] for their buttons).
+ * flips the direction; then [trailingActions] (use [SortRowIconButtonSize] and
+ * [sortRowIconButtonColors] for their buttons).
  */
 @Composable
 fun <T> AppSortControls(
@@ -88,7 +101,7 @@ fun <T> AppSortControls(
                     shapes = connectedButtonShapes(isStart = true, isEnd = false),
                     contentPadding =
                         PaddingValues(
-                            start = DesignTokens.SpacingLarge,
+                            start = DesignTokens.SpacingXXLarge,
                             end = DesignTokens.SpacingMedium,
                             top = DesignTokens.SpacingXSmall,
                             bottom = DesignTokens.SpacingXSmall,

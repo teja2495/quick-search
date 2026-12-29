@@ -73,6 +73,7 @@ class AppSearchManager(
                 break
             }
             if (previous.launchCount != app.launchCount) usageStatsChanged = true
+            if (previous.category != app.category) appSetChanged = true
             if (previous.appName != app.appName || previous.searchAliases != app.searchAliases) {
                 searchLabelsChanged = true
             }

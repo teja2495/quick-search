@@ -435,6 +435,7 @@
     <string name="settings_app_sort_by_label">Sắp xếp theo</string>
     <string name="settings_app_sort_descending">Sắp xếp giảm dần</string>
     <string name="settings_app_sort_name">Tên</string>
+    <string name="settings_app_sort_category">Danh mục</string>
     <string name="settings_app_sort_usage">Mức sử dụng</string>
     <string name="settings_app_uninstall_selected_format">Gỡ cài đặt (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Chọn ứng dụng để gỡ cài đặt</string>
@@ -485,6 +486,16 @@
     <string name="all_apps_private_space">Không gian riêng tư</string>
     <string name="all_apps_private_space_apps">Ứng dụng trong không gian riêng tư</string>
     <string name="all_apps_uninstall_apps">Gỡ cài đặt ứng dụng</string>
+    <string name="app_category_games">Trò chơi</string>
+    <string name="app_category_audio">Nhạc và âm thanh</string>
+    <string name="app_category_video">Phim và video</string>
+    <string name="app_category_image">Ảnh và hình ảnh</string>
+    <string name="app_category_social">Mạng xã hội và liên lạc</string>
+    <string name="app_category_news">Tin tức và tạp chí</string>
+    <string name="app_category_maps">Bản đồ và chỉ đường</string>
+    <string name="app_category_productivity">Năng suất</string>
+    <string name="app_category_accessibility">Hỗ trợ tiếp cận</string>
+    <string name="app_category_other">Khác</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Ứng dụng có lối tắt</string>
     <string name="settings_app_shortcuts_filter_search_engines">Công cụ tìm kiếm</string>
     <string name="settings_app_shortcuts_query_label">Truy vấn</string>

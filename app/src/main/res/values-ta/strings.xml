@@ -436,6 +436,7 @@
     <string name="settings_app_sort_by_label">வரிசைப்படுத்து</string>
     <string name="settings_app_sort_descending">இறங்கு வரிசை</string>
     <string name="settings_app_sort_name">பெயர்</string>
+    <string name="settings_app_sort_category">வகை</string>
     <string name="settings_app_sort_usage">பயன்பாடு</string>
     <string name="settings_app_uninstall_selected_format">நிறுவல் நீக்கு (%1$d)</string>
     <string name="all_apps_select_to_uninstall">நிறுவல் நீக்க பயன்பாடுகளைத் தேர்ந்தெடுக்கவும்</string>
@@ -487,6 +488,16 @@
     <string name="all_apps_private_space">தனிப்பட்ட இடம்</string>
     <string name="all_apps_private_space_apps">தனிப்பட்ட இட ஆப்ஸ்</string>
     <string name="all_apps_uninstall_apps">ஆப்ஸை நிறுவல் நீக்கு</string>
+    <string name="app_category_games">கேம்கள்</string>
+    <string name="app_category_audio">இசை &amp; ஆடியோ</string>
+    <string name="app_category_video">திரைப்படங்கள் &amp; வீடியோ</string>
+    <string name="app_category_image">படங்கள்</string>
+    <string name="app_category_social">சமூகம் &amp; தகவல்தொடர்பு</string>
+    <string name="app_category_news">செய்திகள் &amp; இதழ்கள்</string>
+    <string name="app_category_maps">வரைபடங்கள் &amp; வழிசெலுத்தல்</string>
+    <string name="app_category_productivity">உற்பத்தித்திறன்</string>
+    <string name="app_category_accessibility">அணுகல்தன்மை</string>
+    <string name="app_category_other">பிற</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">குறுக்குவழிகள் கொண்ட பயன்பாடுகள்</string>
     <string name="settings_app_shortcuts_filter_search_engines">தேடுபொறிகள்</string>
     <string name="settings_app_shortcuts_query_label">தேடல் உரை</string>

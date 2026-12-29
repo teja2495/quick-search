@@ -434,6 +434,7 @@
     <string name="settings_app_sort_by_label">Сортувати за</string>
     <string name="settings_app_sort_descending">Сортувати за спаданням</string>
     <string name="settings_app_sort_name">Назва</string>
+    <string name="settings_app_sort_category">Категорія</string>
     <string name="settings_app_sort_usage">Використання</string>
     <string name="settings_app_uninstall_selected_format">Видалити (%1$d)</string>
     <string name="all_apps_select_to_uninstall">Виберіть застосунки для видалення</string>
@@ -486,6 +487,16 @@
     <string name="all_apps_private_space">Приватний простір</string>
     <string name="all_apps_private_space_apps">Додатки приватного простору</string>
     <string name="all_apps_uninstall_apps">Видалити додатки</string>
+    <string name="app_category_games">Ігри</string>
+    <string name="app_category_audio">Музика й аудіо</string>
+    <string name="app_category_video">Фільми й відео</string>
+    <string name="app_category_image">Фото й зображення</string>
+    <string name="app_category_social">Спілкування й соцмережі</string>
+    <string name="app_category_news">Новини й журнали</string>
+    <string name="app_category_maps">Карти й навігація</string>
+    <string name="app_category_productivity">Продуктивність</string>
+    <string name="app_category_accessibility">Спеціальні можливості</string>
+    <string name="app_category_other">Інше</string>
     <string name="settings_app_shortcuts_filter_apps_with_shortcuts">Застосунки з ярликами</string>
     <string name="settings_app_shortcuts_filter_search_engines">Пошукові системи</string>
     <string name="settings_app_shortcuts_query_label">Запит</string>

@@ -7,6 +7,7 @@ package com.tk.quicksearch.search.models
  * [componentName] is used with LauncherApps to launch work profile apps.
  * [isArchived] marks apps archived by the system (Android 15+); launching one requests a restore.
  * [isSuspended] marks apps suspended by Digital Wellbeing or a device admin; shown in greyscale.
+ * [category] is the `ApplicationInfo.category` the app declares, or [CATEGORY_UNDEFINED].
  */
 data class AppInfo(
     val appName: String,
@@ -27,7 +28,13 @@ data class AppInfo(
     val searchAliases: List<String> = emptyList(),
     val isArchived: Boolean = false,
     val isSuspended: Boolean = false,
+    val category: Int = CATEGORY_UNDEFINED,
 ) {
     fun launchCountKey(): String =
         if (userHandleId == null) packageName else "$packageName:$userHandleId"
+
+    companion object {
+        /** Same value as `ApplicationInfo.CATEGORY_UNDEFINED`, which needs API 26. */
+        const val CATEGORY_UNDEFINED = -1
+    }
 }
