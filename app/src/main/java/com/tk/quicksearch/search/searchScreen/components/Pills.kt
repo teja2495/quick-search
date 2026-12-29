@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
@@ -517,15 +518,24 @@ internal fun FloatingOpenKeyboardAction(
     onClick: () -> Unit,
     onVoiceClick: () -> Unit,
     showMic: Boolean,
-    contentAlpha: () -> Float,
+    /** 0 hidden, 1 in place: the cards fade and grow in. */
+    reveal: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
-                .graphicsLayer { alpha = contentAlpha() }
                 .padding(bottom = DesignTokens.SpacingXLarge)
+                .graphicsLayer {
+                    val progress = reveal()
+                    alpha = progress
+                    // An offscreen layer would cut the cards' shadow off at its edges.
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                    val scale = FloatingRevealScale + (1f - FloatingRevealScale) * progress
+                    scaleX = scale
+                    scaleY = scale
+                }
                 .height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
@@ -586,3 +596,6 @@ internal fun Modifier.openKeyboardNavigationBarBand(visible: Boolean, showWallpa
 }
 
 private val VoiceButtonWidth = 72.dp
+
+/** Size the floating Open Keyboard cards grow in from. */
+private const val FloatingRevealScale = 0.92f

@@ -314,6 +314,8 @@ internal fun SearchScreenBottomChrome(
                     enter =
                                     expandVertically(
                                             expandFrom = Alignment.Bottom,
+                                            // A floating card is never cut off by the space opening for it.
+                                            clip = !openKeyboardOnBackdrop,
                                             animationSpec = tween(durationMillis = AppMotion.DurationLarge, easing = AppMotion.EmphasizedEasing),
                                     ),
                     exit =
@@ -322,6 +324,7 @@ internal fun SearchScreenBottomChrome(
                             } else {
                                 shrinkVertically(
                                         shrinkTowards = Alignment.Top,
+                                        clip = !openKeyboardOnBackdrop,
                                         animationSpec = tween(durationMillis = AppMotion.DurationShort, easing = AppMotion.EmphasizedAccelerateEasing),
                                 )
                             },
@@ -342,12 +345,28 @@ internal fun SearchScreenBottomChrome(
                 // The search bar's own mic already covers voice search.
                 val showMic = !state.searchBarStyle.showMicIcon
                 if (openKeyboardOnBackdrop) {
+                    // Waits for the results card to start making room, then fades and grows into place.
+                    val reveal =
+                            transition.animateFloat(
+                                    transitionSpec = {
+                                        if (targetState == EnterExitState.PostExit) {
+                                            tween(durationMillis = AppMotion.DurationExit, easing = AppMotion.EmphasizedAccelerateEasing)
+                                        } else {
+                                            tween(
+                                                    durationMillis = AppMotion.DurationMedium,
+                                                    delayMillis = AppMotion.DurationQuick,
+                                                    easing = AppMotion.EmphasizedDecelerateEasing,
+                                            )
+                                        }
+                                    },
+                                    label = "floatingOpenKeyboardReveal",
+                            ) { if (it == EnterExitState.Visible) 1f else 0f }
                     FloatingOpenKeyboardAction(
                             text = openKeyboardText,
                             onClick = onOpenKeyboardActionClicked,
                             onVoiceClick = onVoiceClick,
                             showMic = showMic,
-                            contentAlpha = { buttonsAlpha },
+                            reveal = { reveal.value },
                             modifier = actionModifier,
                     )
                 } else OpenKeyboardAction(
