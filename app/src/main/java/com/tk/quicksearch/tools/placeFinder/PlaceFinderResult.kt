@@ -44,7 +44,10 @@ import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
 import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /** Material 3 card: headline, supporting text, detail tiles, then the place's actions along the bottom. */
@@ -123,7 +126,7 @@ private fun PlaceTiles(place: PlaceDetails) {
                 val isAlone = hours == null && place.address == null
                 place.rating?.let { RatingTile(it, if (isAlone) Modifier.weight(1f) else Modifier) }
                 if (hours != null) {
-                    HoursTile(hours, Modifier.weight(1f).fillMaxHeight())
+                    HoursTile(hours, place.nextOpen, Modifier.weight(1f).fillMaxHeight())
                 } else if (place.address != null) {
                     AddressTile(place.address, Modifier.weight(1f).fillMaxHeight())
                 }
@@ -155,10 +158,11 @@ private fun RatingTile(
     }
 }
 
-/** Today's hours, one line for each stretch the place is open. */
+/** Today's hours, one line for each stretch the place is open, or when it next opens if closed today. */
 @Composable
 private fun HoursTile(
     hours: List<OpenHours>,
+    nextOpen: LocalDateTime?,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -166,7 +170,16 @@ private fun HoursTile(
     val is24Hour = DateFormat.is24HourFormat(context)
     val text =
         when {
-            hours.isEmpty() -> stringResource(R.string.place_finder_closed_today)
+            hours.isEmpty() -> {
+                val closed = stringResource(R.string.place_finder_closed_today)
+                if (nextOpen == null) {
+                    closed
+                } else {
+                    val (time, day) =
+                        remember(nextOpen, locale, is24Hour) { formatNextOpen(nextOpen, locale, is24Hour) }
+                    "$closed\n${stringResource(R.string.place_finder_opens_next, time, day)}"
+                }
+            }
             hours.any { it.isAllDay } -> stringResource(R.string.place_finder_open_24_hours)
             else -> remember(hours, locale, is24Hour) { formatHours(hours, locale, is24Hour) }
         }
@@ -307,4 +320,23 @@ private fun formatHours(
     val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hma")
     val formatter = DateTimeFormatter.ofPattern(pattern, locale)
     return hours.joinToString("\n") { "${it.open.format(formatter)} – ${it.close.format(formatter)}" }
+}
+
+/** The time, without minutes on the hour ("9 AM"), and the weekday, or the date when a week or more away. */
+private fun formatNextOpen(
+    nextOpen: LocalDateTime,
+    locale: Locale,
+    is24Hour: Boolean,
+): Pair<String, String> {
+    val timeSkeleton =
+        when {
+            is24Hour -> "Hm"
+            nextOpen.minute == 0 -> "ha"
+            else -> "hma"
+        }
+    val isWithinWeek = ChronoUnit.DAYS.between(LocalDate.now(), nextOpen.toLocalDate()) < 7
+    val dayPattern = if (isWithinWeek) "EEE" else DateFormat.getBestDateTimePattern(locale, "MMMd")
+    val timePattern = DateFormat.getBestDateTimePattern(locale, timeSkeleton)
+    return nextOpen.format(DateTimeFormatter.ofPattern(timePattern, locale)) to
+        nextOpen.format(DateTimeFormatter.ofPattern(dayPattern, locale))
 }

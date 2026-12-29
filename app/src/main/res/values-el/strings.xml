@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">Ιστότοπος</string>
     <string name="place_finder_hours_today">Σημερινό ωράριο</string>
     <string name="place_finder_closed_today">Κλειστά σήμερα</string>
+    <string name="place_finder_opens_next">Ανοίγει %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Ανοιχτά όλο το 24ωρο</string>
     <string name="place_finder_rating_description">Βαθμολογία %1$s στα 5</string>
     <string name="place_finder_without_web_search">Απαντήθηκε χωρίς αναζήτηση στον ιστό, οπότε τα στοιχεία μπορεί να μην είναι ενημερωμένα.</string>

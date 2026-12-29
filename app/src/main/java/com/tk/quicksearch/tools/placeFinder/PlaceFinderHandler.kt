@@ -135,13 +135,14 @@ private fun placeInstruction(language: String): String =
     """
     You look up one real place, such as a business, landmark, or address. Search the web for its current details.
     If several places match, pick the single best one. Reply with only one JSON object and nothing else, in this shape:
-    {"name": string, "address": string, "tagline": string, "rating": number, "phone": string, "hours_today": string[], "website": string}
+    {"name": string, "address": string, "tagline": string, "rating": number, "phone": string, "hours_today": string[], "next_open": string, "website": string}
     - name: the place's name.
     - address: the full street address, including city and region.
     - tagline: what kind of place it is, in $language, in two to four words, such as "Movie theater" or "Indian restaurant". Not a sentence, and without the place's name or city.
     - rating: the average visitor rating out of 5.
     - phone: the phone number in international format, starting with +.
     - hours_today: the opening hours for today's date, in the place's local time, as 24-hour "HH:mm-HH:mm" ranges, such as ["11:30-14:30", "17:00-22:00"]. Account for holidays. Use ["closed"] only if it is closed all day today, and ["00:00-24:00"] if it is open around the clock.
+    - next_open: only when hours_today is ["closed"], the date and time it next opens, in the place's local time, as "yyyy-MM-dd HH:mm". Account for holidays. Otherwise null.
     - website: the place's own official website, copied exactly from a search result that is clearly about this place. Never build a URL from the place's name, complete a partial one, or recall one from memory. Not a review, map, delivery, directory, or social media page. Many places have no website: if you didn't see one in the search results, or aren't sure it belongs to this place, use null.
     Use null for anything you can't find. Never guess an address, rating, phone number, opening hours, or URL.
     If no place matches, reply {"name": null}. Don't add citations, Markdown, or links other than website.

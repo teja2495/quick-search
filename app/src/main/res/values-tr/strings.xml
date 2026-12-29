@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">Web sitesi</string>
     <string name="place_finder_hours_today">Bugünkü çalışma saatleri</string>
     <string name="place_finder_closed_today">Bugün kapalı</string>
+    <string name="place_finder_opens_next">Açılış: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 saat açık</string>
     <string name="place_finder_rating_description">5 üzerinden %1$s puan</string>
     <string name="place_finder_without_web_search">Web araması olmadan yanıtlandı; bilgiler güncel olmayabilir.</string>

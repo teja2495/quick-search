@@ -1323,6 +1323,7 @@
     <string name="place_finder_website">Сайт</string>
     <string name="place_finder_hours_today">Години роботи сьогодні</string>
     <string name="place_finder_closed_today">Сьогодні зачинено</string>
+    <string name="place_finder_opens_next">Відчиниться %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Відчинено цілодобово</string>
     <string name="place_finder_rating_description">Рейтинг %1$s з 5</string>
     <string name="place_finder_without_web_search">Відповідь без пошуку в інтернеті, тож дані можуть бути застарілими.</string>

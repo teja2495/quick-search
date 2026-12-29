@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">वेबसाइट</string>
     <string name="place_finder_hours_today">आज का समय</string>
     <string name="place_finder_closed_today">आज बंद है</string>
+    <string name="place_finder_opens_next">%2$s %1$s खुलेगा</string>
     <string name="place_finder_open_24_hours">24 घंटे खुला</string>
     <string name="place_finder_rating_description">5 में से %1$s रेटिंग</string>
     <string name="place_finder_without_web_search">वेब खोज के बिना जवाब दिया गया, इसलिए जानकारी पुरानी हो सकती है।</string>

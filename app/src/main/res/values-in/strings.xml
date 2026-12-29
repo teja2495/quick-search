@@ -1304,6 +1304,7 @@
     <string name="place_finder_website">Situs web</string>
     <string name="place_finder_hours_today">Jam buka hari ini</string>
     <string name="place_finder_closed_today">Tutup hari ini</string>
+    <string name="place_finder_opens_next">Buka %2$s %1$s</string>
     <string name="place_finder_open_24_hours">Buka 24 jam</string>
     <string name="place_finder_rating_description">Rating %1$s dari 5</string>
     <string name="place_finder_without_web_search">Dijawab tanpa penelusuran web, jadi detailnya mungkin sudah usang.</string>

@@ -1338,6 +1338,7 @@
     <string name="place_finder_website">Сайт</string>
     <string name="place_finder_hours_today">Часы работы сегодня</string>
     <string name="place_finder_closed_today">Сегодня закрыто</string>
+    <string name="place_finder_opens_next">Откроется %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Открыто круглосуточно</string>
     <string name="place_finder_rating_description">Рейтинг %1$s из 5</string>
     <string name="place_finder_without_web_search">Ответ дан без поиска в интернете, данные могут быть устаревшими.</string>

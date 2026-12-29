@@ -1293,6 +1293,7 @@
     <string name="place_finder_website">网站</string>
     <string name="place_finder_hours_today">今日营业时间</string>
     <string name="place_finder_closed_today">今日休息</string>
+    <string name="place_finder_opens_next">%2$s %1$s 开始营业</string>
     <string name="place_finder_open_24_hours">24 小时营业</string>
     <string name="place_finder_rating_description">评分 %1$s（满分 5 分）</string>
     <string name="place_finder_without_web_search">未使用网页搜索作答，信息可能已过时。</string>

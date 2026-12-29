@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">இணையதளம்</string>
     <string name="place_finder_hours_today">இன்றைய நேரம்</string>
     <string name="place_finder_closed_today">இன்று மூடப்பட்டுள்ளது</string>
+    <string name="place_finder_opens_next">திறக்கும் நேரம்: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 மணிநேரமும் திறந்திருக்கும்</string>
     <string name="place_finder_rating_description">5-க்கு %1$s மதிப்பீடு</string>
     <string name="place_finder_without_web_search">இணையத் தேடல் இல்லாமல் பதிலளிக்கப்பட்டது, எனவே விவரங்கள் பழையதாக இருக்கலாம்.</string>

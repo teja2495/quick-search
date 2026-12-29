@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">వెబ్‌సైట్</string>
     <string name="place_finder_hours_today">ఈరోజు సమయాలు</string>
     <string name="place_finder_closed_today">ఈరోజు మూసి ఉంటుంది</string>
+    <string name="place_finder_opens_next">తెరిచే సమయం: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 గంటలూ తెరిచి ఉంటుంది</string>
     <string name="place_finder_rating_description">5కు %1$s రేటింగ్</string>
     <string name="place_finder_without_web_search">వెబ్ శోధన లేకుండా సమాధానం ఇవ్వబడింది, కాబట్టి వివరాలు పాతవి కావచ్చు.</string>

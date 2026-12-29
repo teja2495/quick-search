@@ -1344,6 +1344,7 @@ www.google.com/search?q={{query}}</string>
     <string name="place_finder_website">Strona</string>
     <string name="place_finder_hours_today">Dzisiejsze godziny otwarcia</string>
     <string name="place_finder_closed_today">Dziś zamknięte</string>
+    <string name="place_finder_opens_next">Otwarcie: %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Otwarte całą dobę</string>
     <string name="place_finder_rating_description">Ocena %1$s na 5</string>
     <string name="place_finder_without_web_search">Odpowiedź bez wyszukiwania w sieci, więc dane mogą być nieaktualne.</string>

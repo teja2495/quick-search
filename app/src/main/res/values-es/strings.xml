@@ -1309,6 +1309,7 @@
     <string name="place_finder_website">Sitio web</string>
     <string name="place_finder_hours_today">Horario de hoy</string>
     <string name="place_finder_closed_today">Cerrado hoy</string>
+    <string name="place_finder_opens_next">Abre %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Abierto 24 horas</string>
     <string name="place_finder_rating_description">Valoración de %1$s sobre 5</string>
     <string name="place_finder_without_web_search">Respondido sin búsqueda web, así que los datos pueden estar desactualizados.</string>

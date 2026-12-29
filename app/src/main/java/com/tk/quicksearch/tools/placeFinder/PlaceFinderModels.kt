@@ -1,6 +1,7 @@
 package com.tk.quicksearch.tools.placeFinder
 
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import java.time.LocalDateTime
 import java.time.LocalTime
 
 enum class PlaceFinderStatus { Idle, Loading, Success, Error }
@@ -25,6 +26,8 @@ data class PlaceDetails(
     val phone: String? = null,
     /** Today's hours: empty when closed today, null when unknown. */
     val hoursToday: List<OpenHours>? = null,
+    /** When it next opens, in the place's local time. Only set when closed today. */
+    val nextOpen: LocalDateTime? = null,
     /** The place's own website. */
     val websiteUrl: String? = null,
     /** False when the answer came from the model alone, so its details may be out of date. */

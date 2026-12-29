@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">ওয়েবসাইট</string>
     <string name="place_finder_hours_today">আজকের সময়সূচি</string>
     <string name="place_finder_closed_today">আজ বন্ধ</string>
+    <string name="place_finder_opens_next">খুলবে %2$s %1$s</string>
     <string name="place_finder_open_24_hours">২৪ ঘণ্টা খোলা</string>
     <string name="place_finder_rating_description">৫-এর মধ্যে %1$s রেটিং</string>
     <string name="place_finder_without_web_search">ওয়েব সার্চ ছাড়াই উত্তর দেওয়া হয়েছে, তাই তথ্য পুরোনো হতে পারে।</string>

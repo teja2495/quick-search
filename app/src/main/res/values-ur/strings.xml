@@ -1308,6 +1308,7 @@
     <string name="place_finder_website">ویب سائٹ</string>
     <string name="place_finder_hours_today">آج کے اوقات</string>
     <string name="place_finder_closed_today">آج بند ہے</string>
+    <string name="place_finder_opens_next">%2$s %1$s کھلے گا</string>
     <string name="place_finder_open_24_hours">24 گھنٹے کھلا</string>
     <string name="place_finder_rating_description">5 میں سے %1$s ریٹنگ</string>
     <string name="place_finder_without_web_search">ویب سرچ کے بغیر جواب دیا گیا، اس لیے تفصیلات پرانی ہو سکتی ہیں۔</string>

@@ -5,6 +5,8 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.net.URI
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 
 private const val MAX_RATING = 5.0
@@ -17,12 +19,16 @@ private val PhoneExtension = Regex("""(?:ext\.?|x|#|,|;|/).*$""", RegexOption.IG
 private val WebUrl = Regex("""https?://[^\s<>"')\]]+""", RegexOption.IGNORE_CASE)
 private val BareDomain = Regex("""(?:[a-z0-9-]+\.)+[a-z]{2,}(?:/\S*)?""", RegexOption.IGNORE_CASE)
 private val HoursRange = Regex("""(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})""")
+private val DateAndTime = Regex("""(\d{4}-\d{2}-\d{2})[T\s]+(\d{2}:\d{2})""")
 private const val CLOSED = "closed"
 private const val MINUTES_PER_DAY = 24 * 60
 private val MissingValues = setOf("null", "none", "n/a", "unknown", "not available")
 
 /** Reads the model's JSON answer. Null when it isn't JSON or no place was found. */
-internal fun parsePlaceDetails(raw: String): PlaceDetails? {
+internal fun parsePlaceDetails(
+    raw: String,
+    today: LocalDate = LocalDate.now(),
+): PlaceDetails? {
     val json =
         try {
             JSONObject(LlmResponseText.extractJsonObjectPayload(raw))
@@ -30,13 +36,15 @@ internal fun parsePlaceDetails(raw: String): PlaceDetails? {
             return null
         }
     val name = json.text("name") ?: return null
+    val hoursToday = parseHours(json.opt("hours_today"))
     return PlaceDetails(
         name = name,
         address = json.text("address"),
         tagline = json.text("tagline")?.trimEnd('.'),
         rating = json.text("rating")?.let(::parseRating),
         phone = json.text("phone")?.let(::parsePhone),
-        hoursToday = parseHours(json.opt("hours_today")),
+        hoursToday = hoursToday,
+        nextOpen = if (hoursToday?.isEmpty() == true) json.text("next_open")?.let { parseNextOpen(it, today) } else null,
         websiteUrl = json.optString("website").let(::parseWebUrl),
     )
 }
@@ -65,6 +73,17 @@ private fun parseRange(text: String): OpenHours? {
     if (open == 0 && close >= MINUTES_PER_DAY - 1) return OpenHours(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT)
     if (open == close) return null
     return OpenHours(minuteOfDay(open), minuteOfDay(close))
+}
+
+/** Null unless it is a full date and time after [today], since the place is closed all of today. */
+private fun parseNextOpen(
+    text: String,
+    today: LocalDate,
+): LocalDateTime? {
+    val (date, time) = DateAndTime.find(text)?.destructured ?: return null
+    return runCatching { LocalDateTime.parse("${date}T$time") }
+        .getOrNull()
+        ?.takeIf { it.toLocalDate() > today }
 }
 
 private fun minuteOfDay(minute: Int): LocalTime = LocalTime.of(minute / 60 % 24, minute % 60)

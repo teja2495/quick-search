@@ -1230,6 +1230,7 @@
     <string name="place_finder_website">เว็บไซต์</string>
     <string name="place_finder_hours_today">เวลาทำการวันนี้</string>
     <string name="place_finder_closed_today">ปิดวันนี้</string>
+    <string name="place_finder_opens_next">เปิด %2$s %1$s</string>
     <string name="place_finder_open_24_hours">เปิด 24 ชั่วโมง</string>
     <string name="place_finder_rating_description">ได้คะแนน %1$s จาก 5</string>
     <string name="place_finder_without_web_search">ตอบโดยไม่ได้ค้นหาเว็บ รายละเอียดจึงอาจไม่เป็นปัจจุบัน</string>

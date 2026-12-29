@@ -1309,6 +1309,7 @@ www.google.com/search?q={{query}}</string>
     <string name="place_finder_website">サイト</string>
     <string name="place_finder_hours_today">本日の営業時間</string>
     <string name="place_finder_closed_today">本日休業</string>
+    <string name="place_finder_opens_next">%2$s %1$s に営業開始</string>
     <string name="place_finder_open_24_hours">24時間営業</string>
     <string name="place_finder_rating_description">5 段階中 %1$s の評価</string>
     <string name="place_finder_without_web_search">ウェブ検索なしの回答のため、情報が古い可能性があります。</string>

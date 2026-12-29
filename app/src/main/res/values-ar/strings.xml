@@ -1368,6 +1368,7 @@
     <string name="place_finder_website">الموقع</string>
     <string name="place_finder_hours_today">ساعات العمل اليوم</string>
     <string name="place_finder_closed_today">مغلق اليوم</string>
+    <string name="place_finder_opens_next">يفتح %2$s %1$s</string>
     <string name="place_finder_open_24_hours">مفتوح 24 ساعة</string>
     <string name="place_finder_rating_description">التقييم %1$s من 5</string>
     <string name="place_finder_without_web_search">تمت الإجابة بدون بحث على الويب، لذا قد تكون التفاصيل قديمة.</string>

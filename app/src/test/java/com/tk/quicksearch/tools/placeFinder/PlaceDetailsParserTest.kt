@@ -7,6 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 
 class PlaceDetailsParserTest {
@@ -98,6 +99,24 @@ class PlaceDetailsParserTest {
     }
 
     @Test
+    fun readsNextOpeningOnlyWhenClosedToday() {
+        val sunday = LocalDateTime.of(2026, 12, 27, 9, 0)
+        assertEquals(sunday, nextOpen("2026-12-27 09:00"))
+        assertEquals(sunday, nextOpen("2026-12-27T09:00:00"))
+        assertNull(nextOpen("2026-12-27 09:00", hoursToday = "10:00-17:00"))
+        assertNull(nextOpen("2026-12-27 09:00", hoursToday = "unknown"))
+    }
+
+    @Test
+    fun ignoresUnreadableOrPastNextOpening() {
+        assertNull(nextOpen("2026-12-25 09:00"))
+        assertNull(nextOpen("2026-12-24 09:00"))
+        assertNull(nextOpen("2026-13-27 09:00"))
+        assertNull(nextOpen("Sunday 9 AM"))
+        assertNull(nextOpen("null"))
+    }
+
+    @Test
     fun keepsOnlyWebsiteLinks() {
         assertEquals("https://example.com/menu", website("[Site](https://example.com/menu)"))
         assertEquals("https://www.example.com", website("www.example.com"))
@@ -124,6 +143,14 @@ class PlaceDetailsParserTest {
     private fun rating(json: String) = parsePlaceDetails("""{"name": "A", "rating": $json}""")?.rating
 
     private fun hours(json: String) = parsePlaceDetails("""{"name": "A", "hours_today": $json}""")?.hoursToday
+
+    private fun nextOpen(
+        text: String,
+        hoursToday: String = "closed",
+    ) = parsePlaceDetails(
+        """{"name": "A", "hours_today": ["$hoursToday"], "next_open": "$text"}""",
+        today = LocalDate.of(2026, 12, 25),
+    )?.nextOpen
 
     private fun website(text: String) = parsePlaceDetails("""{"name": "A", "website": "$text"}""")?.websiteUrl
 

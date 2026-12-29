@@ -1292,6 +1292,7 @@
     <string name="place_finder_website">웹사이트</string>
     <string name="place_finder_hours_today">오늘 영업시간</string>
     <string name="place_finder_closed_today">오늘 휴무</string>
+    <string name="place_finder_opens_next">%2$s %1$s 영업 시작</string>
     <string name="place_finder_open_24_hours">24시간 영업</string>
     <string name="place_finder_rating_description">5점 만점에 %1$s점</string>
     <string name="place_finder_without_web_search">웹 검색 없이 답변했으므로 정보가 오래되었을 수 있습니다.</string>

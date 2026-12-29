@@ -1293,6 +1293,7 @@
     <string name="place_finder_website">Trang web</string>
     <string name="place_finder_hours_today">Giờ mở cửa hôm nay</string>
     <string name="place_finder_closed_today">Hôm nay đóng cửa</string>
+    <string name="place_finder_opens_next">Mở cửa %1$s %2$s</string>
     <string name="place_finder_open_24_hours">Mở cửa 24 giờ</string>
     <string name="place_finder_rating_description">Được đánh giá %1$s trên 5</string>
     <string name="place_finder_without_web_search">Trả lời mà không tìm kiếm trên web nên thông tin có thể đã cũ.</string>
