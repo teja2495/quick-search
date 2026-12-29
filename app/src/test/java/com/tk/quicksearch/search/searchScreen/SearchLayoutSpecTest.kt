@@ -51,6 +51,7 @@ class SearchLayoutSpecTest {
         hasBarAction = tool || followUp || (isOverlay && pills),
         hasToolAction = tool,
         isFollowUpInputVisible = followUp,
+        hasQuickActions = isOverlay && pills,
     )
 
     @Test
@@ -118,7 +119,7 @@ class SearchLayoutSpecTest {
     @Test
     fun overlayDecisionsNeverLeakIntoTheFullScreenApp() {
         (homeLayouts + searchLayouts).filterNot { it.isOverlay }.forEach {
-            assertFalse("$it", it.usesOverlaySplitLayout || it.overlayFloatsEnginePill || it.openKeyboardOnBackdrop)
+            assertFalse("$it", it.usesOverlaySplitLayout || it.overlayFloatsEnginePill || it.bottom(tool = true).openKeyboardOnBackdrop)
         }
         (homeLayouts + searchLayouts).filter { it.isOverlay }.forEach {
             assertTrue("$it", it.usesOverlaySplitLayout)
@@ -197,6 +198,23 @@ class SearchLayoutSpecTest {
             assertTrue("$it", it.bottom(tool = true).engineAreaHostsPills)
             assertTrue("$it", it.bottom(followUp = true).engineAreaHostsPills)
             assertFalse("$it", it.copy(isSearchHistoryExpanded = true).bottom().engineAreaHostsPills)
+        }
+    }
+
+    @Test
+    fun actionsFloatOnlyInTheOverlayWithInlineEnginesAndATopBar() {
+        searchLayouts.forEach {
+            val expected = it.isOverlay && !it.compactEngines && !it.barAtBottom
+            assertEquals("$it", expected, it.bottom(tool = true).actionsFloat)
+            assertFalse("$it", it.bottom(tool = true, followUp = true).actionsFloat)
+            assertEquals("$it", expected, it.bottom(pills = true).actionsFloat)
+            assertFalse("$it", it.bottom().actionsFloat)
+            assertEquals("$it", it.isOverlay && it.compactEngines, it.bottom().openKeyboardOnBackdrop)
+            assertEquals(
+                "$it",
+                it.isOverlay && (it.compactEngines || expected),
+                it.bottom(tool = true).openKeyboardOnBackdrop,
+            )
         }
     }
 }

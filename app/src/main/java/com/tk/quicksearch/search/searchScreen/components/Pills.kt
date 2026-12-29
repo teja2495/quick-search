@@ -7,11 +7,13 @@ import com.tk.quicksearch.search.searchScreen.insetCardBackground
 import android.content.Intent
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -54,6 +57,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import kotlin.math.floor
@@ -61,6 +65,7 @@ import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
 import androidx.core.graphics.drawable.toBitmap
 import com.tk.quicksearch.R
+import com.tk.quicksearch.overlay.overlayCard
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -117,6 +122,9 @@ internal class QuickActionLabelSizing {
     }
 }
 
+/** The pills sit straight on the overlay's dimmed backdrop, so each one is an overlay card itself. */
+internal val LocalQuickActionPillsFloat = staticCompositionLocalOf { false }
+
 internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionLabelSizing?> { null }
 
 /**
@@ -147,17 +155,28 @@ private fun QuickActionButton(
         remember(label, labelStyle, textMeasurer) {
             if (labelSizing == null || iconOnly) 0 else textMeasurer.measure(label, labelStyle, maxLines = 1, softWrap = false).size.width
         }
+    val floats = LocalQuickActionPillsFloat.current
+    val shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall)
     Surface(
         modifier =
             modifier
                 .minimumInteractiveComponentSize()
                 .heightIn(min = DesignTokens.ButtonHeightExtraSmall)
                 // An icon-only button still announces its label to screen readers.
-                .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier),
-        onClick = onClick,
-        interactionSource = interactionSource,
-        shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall),
-        color = quickActionPillContainer(translucent),
+                .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier)
+                // Clickable here, not through Surface(onClick), whose own 48dp touch padding would sit
+                // inside overlayCard and make the card taller than the button.
+                .then(if (floats) Modifier.overlayCard(shape) else Modifier)
+                .clip(shape)
+                .clickable(
+                    interactionSource = interactionSource,
+                    indication = ripple(),
+                    role = Role.Button,
+                    onClick = onClick,
+                ),
+        shape = shape,
+        // Floating, the fill and outline come from overlayCard.
+        color = if (floats) Color.Transparent else quickActionPillContainer(translucent),
         contentColor =
             if (LocalAppIsDarkTheme.current) {
                 MaterialTheme.colorScheme.onSecondaryContainer

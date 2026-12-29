@@ -304,7 +304,9 @@ mode.
   (`SearchBarStyle.DEFAULT_CORNER_RADIUS_DP`) when quick-action pills or a tool action show below the
   engines, and a second engine row keeps the one-row pill's corners.
 - With inline engines and the bar at the top, the bottom chrome is one square-cornered, full-width
-  band on the keyboard.
+  band on the keyboard. A tool action (Get weather, Ask follow up, …) and the quick-action pills
+  (Number Keyboard, Call, …) replace that band: each button is an overlay card of its own
+  (`Modifier.overlayCard`), straight on the dimmed backdrop, and Open Keyboard floats with them.
 - A bottom search bar floats as its own card. It shares that card (`InsetSearchCard`) with the compact
   engine row, a tool action (Ask follow up, …), or the quick-action pills (Number Keyboard, Call, …)
   when any of them show. The regular search screen shares the card for the engine row and tool
@@ -531,7 +533,7 @@ too. Other search fields keep `MaterialSymbols.Search`.
 | `ExpandButton`, `CollapseButton` | A section's More and Collapse actions: chevron and `labelLarge` in `primary` |
 | `SectionActionPill` | The Collapse button's frosted pill, reused by other section actions that should match it; `compact` gives a 36dp size with a 16dp icon (All Apps) |
 | `InformationCard`, `InformationCardFooter` | Tool and AI answer cards. The footer is the Material card action area: source at the start, outlined 20dp `IconButton`s with tooltips at the end |
-| `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping. Their fill is a raised step above what they sit on, not `secondaryContainer`, which can match the engine strip: a white lift in dark mode, `AccentTintTonal` in light mode, and in the overlay a step above its row tone (white in light mode). Light mode uses an `onSurface` label with an `Accent` icon |
+| `QuickActionButton` and pills (`searchScreen/components/Pills.kt`) | Search quick actions: 32dp tonal extra-small buttons that share one line and shrink labels instead of wrapping. Their fill is a raised step above what they sit on, not `secondaryContainer`, which can match the engine strip: a white lift in dark mode, `AccentTintTonal` in light mode, and in the overlay a step above its row tone (white in light mode), or `overlayCard` when they float on the backdrop. Light mode uses an `onSurface` label with an `Accent` icon |
 | `BottomChromeBand` | The full-bleed surface docked above the keyboard, with a hairline on top: the compact engine strip, the AI follow-up input, and the quick-action pills when they are on their own |
 | `InsetSearchCard` (`searchEngines/engineStrip/`) | The rounded card a bottom search bar shares with the compact engine row, tool action, AI follow-up input, or quick-action pills below it. Its border width and corner radius are fixed outside the overlay. While the keyboard or number pad is open (only the number pad in the overlay) it goes full bleed and squares its bottom corners |
 | `Modifier.overlayCard` (`overlay/OverlayCardSurfaces.kt`) | Any floating overlay card (see [Overlay surfaces](#overlay-surfaces)). Does nothing outside the overlay |

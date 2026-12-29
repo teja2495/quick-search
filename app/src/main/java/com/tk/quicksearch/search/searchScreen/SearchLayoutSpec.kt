@@ -113,10 +113,6 @@ internal data class SearchLayoutSpec(
     val overlayFloatsEnginePill: Boolean
         get() = isOverlay && compactEngines && nothingExpanded
 
-    /** The overlay's Open Keyboard buttons sit on the dimmed backdrop, not inside a bottom strip. */
-    val openKeyboardOnBackdrop: Boolean
-        get() = isOverlay && compactEngines
-
     /** The overlay's results card may have nothing in it. */
     val overlayContentMayBeEmpty: Boolean
         get() = !hasQuery && nothingExpanded
@@ -137,12 +133,14 @@ internal data class SearchLayoutSpec(
      * @param hasBarAction a tool action (Ask follow up, …), the AI follow-up input, or the overlay's
      *   quick-action pills or number pad show with the search bar
      * @param hasToolAction a tool action button shows
+     * @param hasQuickActions the overlay's quick-action pills show, or are still animating out
      */
     fun bottomArea(
         enginesState: SearchEnginesVisibility,
         hasBarAction: Boolean,
         hasToolAction: Boolean,
         isFollowUpInputVisible: Boolean,
+        hasQuickActions: Boolean = false,
     ): BottomAreaSpec {
         val barSharesCard =
             barAtBottom && (compactEngines || hasBarAction) && nothingExpanded && !hasEngineOrSectionAlias
@@ -153,11 +151,17 @@ internal data class SearchLayoutSpec(
                 cardHoldsOnlyPills ||
                 enginesState is SearchEnginesVisibility.Compact ||
                 (enginesState is SearchEnginesVisibility.Hidden && hasToolAction)
+        val actionsFloat =
+            isOverlay && !compactEngines && !barSharesCard && nothingExpanded &&
+                (hasToolAction || hasQuickActions) &&
+                !isFollowUpInputVisible && enginesState is SearchEnginesVisibility.Hidden
         return BottomAreaSpec(
             barSharesCard = barSharesCard,
             cardHoldsOnlyPills = cardHoldsOnlyPills,
             engineAreaHostsPills =
                 (barSharesCard || !barAtBottom) && !isSearchHistoryExpanded && hasEngineArea,
+            actionsFloat = actionsFloat,
+            openKeyboardOnBackdrop = isOverlay && (compactEngines || actionsFloat),
         )
     }
 }
@@ -173,6 +177,14 @@ internal data class BottomAreaSpec(
     val cardHoldsOnlyPills: Boolean,
     /** The quick-action pills sit inside the engine strip or card, rather than in a band of their own. */
     val engineAreaHostsPills: Boolean,
+    /**
+     * With inline engines, the overlay's tool action (Get weather, Ask follow up, …) and
+     * quick-action pills (Number Keyboard, Call, …) are floating cards of their own on the dimmed
+     * backdrop, with no strip behind them.
+     */
+    val actionsFloat: Boolean,
+    /** The overlay's Open Keyboard buttons sit on the dimmed backdrop, not inside a bottom strip. */
+    val openKeyboardOnBackdrop: Boolean,
 )
 
 internal fun searchLayoutSpec(

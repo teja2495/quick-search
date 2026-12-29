@@ -494,6 +494,8 @@ internal fun SearchScreenContent(
         }
     }
 
+    // Held until the pills have animated away, also on the slower number pad move.
+    val overlayPillsHeld = rememberBarCardHeld(layout.isOverlay && quickActions.hasAny, AppMotion.DurationStandard)
     val bottomArea = layout.bottomArea(
         enginesState = state.searchEnginesState,
         hasBarAction = activeToolCardConfig != null || isAiFollowUpInputVisible ||
@@ -502,6 +504,7 @@ internal fun SearchScreenContent(
             rememberBarCardHeld(layout.isOverlay && showInlineNumberPad, AppMotion.DurationStandard),
         hasToolAction = activeToolCardConfig != null,
         isFollowUpInputVisible = isAiFollowUpInputVisible,
+        hasQuickActions = overlayPillsHeld,
     )
     val searchBarGeometry = rememberSearchBarGeometry(
         layout = layout,
@@ -770,6 +773,7 @@ internal fun SearchScreenContent(
             barAtBottom = layout.barAtBottom,
             bottomChromeHasOwnCard = bottomArea.barSharesCard,
             compactEnginePill = layout.overlayFloatsEnginePill,
+            actionsFloat = bottomArea.actionsFloat,
             contentMayBeEmpty = layout.overlayContentMayBeEmpty,
             searchBar =
                 if (layout.barAtBottom) null else { { Box(Modifier.fillMaxWidth().then(bottomBarSwipeModifier)) { searchFieldContent() } } },

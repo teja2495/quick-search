@@ -80,6 +80,11 @@ internal fun OverlaySplitLayout(
     bottomChromeHasOwnCard: Boolean,
     /** The compact engine strip leads the bottom chrome as a pill, so the chrome takes the cards' width. */
     compactEnginePill: Boolean,
+    /**
+     * The tool action and quick-action pills are cards of their own, so the chrome takes the cards'
+     * width with nothing behind it.
+     */
+    actionsFloat: Boolean,
     searchBar: (@Composable () -> Unit)?,
     content: @Composable (Modifier) -> Unit,
     bottomChrome: @Composable () -> Unit,
@@ -176,14 +181,21 @@ internal fun OverlaySplitLayout(
                 Column(cardWidthModifier.padding(horizontal = cardReach)) { bottomChrome() }
             }
         } else {
+            // One slot with and without the strip, so an action appearing never resets the chrome.
+            val hasStrip = !bottomChromeHasOwnCard && !actionsFloat
             Box(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .overlayCard(RectangleShape, enabled = !bottomChromeHasOwnCard),
+                modifier = Modifier.fillMaxWidth().overlayCard(RectangleShape, enabled = hasStrip),
+                contentAlignment = Alignment.Center,
             ) {
                 // Same inset as the regular search screen, so full-bleed strips reach the edges.
-                CompositionLocalProvider(LocalOnOverlayCard provides !bottomChromeHasOwnCard) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)) { bottomChrome() }
+                CompositionLocalProvider(LocalOnOverlayCard provides hasStrip) {
+                    Column(
+                        if (actionsFloat) {
+                            cardWidthModifier
+                        } else {
+                            Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingLarge)
+                        },
+                    ) { bottomChrome() }
                 }
             }
         }

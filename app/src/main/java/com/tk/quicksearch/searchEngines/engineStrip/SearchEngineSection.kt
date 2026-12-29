@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import com.tk.quicksearch.app.navigation.excludeFromPageSwipe
 import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateFloatAsState
@@ -155,6 +156,8 @@ fun SearchEngineIconsSection(
     toolActionAppIconPackage: String? = null,
     onToolActionClick: (() -> Unit)? = null,
     showOnlyToolAction: Boolean = false,
+    /** The tool action is an overlay card of its own, with no strip or pill behind it. */
+    toolActionFloats: Boolean = false,
     useInsetContainer: Boolean = false,
     insetOverlap: Dp = SearchEngineSectionConstants.INSET_CONTAINER_OVERLAP,
     insetFullBleedFraction: () -> Float = { 0f },
@@ -211,6 +214,7 @@ fun SearchEngineIconsSection(
                         appIconPackage = toolActionAppIconPackage,
                         onClick = onToolActionClick,
                         addTopPadding = true,
+                        floats = toolActionFloats,
                     )
                 }
             } else {
@@ -251,6 +255,11 @@ fun SearchEngineIconsSection(
                 modifier = sectionModifier,
                 content = sectionContent,
             )
+        } else if (toolActionFloats) {
+            Column(modifier = sectionModifier.fillMaxWidth()) {
+                sectionContent()
+                LocalSearchEngineAreaFooter.current?.invoke(this)
+            }
         } else if (LocalOverlayCards.current) {
             // The overlay floats the strip as a pill, as wide as its cards, with the cards' gap below
             // it (to the bottom search bar or the keyboard). Its edge stands in for the top hairline.
@@ -379,6 +388,8 @@ private fun CompactToolActionContent(
     appIconPackage: String?,
     onClick: () -> Unit,
     addTopPadding: Boolean,
+    /** Draws the button as one of the overlay's cards, at their full width and with their gap below it. */
+    floats: Boolean = false,
 ) {
     val view = LocalView.current
     val appIconResult = if (appIconPackage != null) rememberAppIcon(appIconPackage) else null
@@ -386,27 +397,33 @@ private fun CompactToolActionContent(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(
-                    start = SearchEngineSectionConstants.HORIZONTAL_PADDING,
-                    end = SearchEngineSectionConstants.HORIZONTAL_PADDING,
-                    top =
-                        if (addTopPadding) {
-                            SearchEngineSectionConstants.VERTICAL_PADDING
-                        } else {
-                            0.dp
-                        },
-                    bottom = SearchEngineSectionConstants.VERTICAL_PADDING,
+                .then(
+                    if (floats) {
+                        Modifier.padding(bottom = DesignTokens.SpacingSmall)
+                    } else {
+                        Modifier.padding(
+                            start = SearchEngineSectionConstants.HORIZONTAL_PADDING,
+                            end = SearchEngineSectionConstants.HORIZONTAL_PADDING,
+                            top = if (addTopPadding) SearchEngineSectionConstants.VERTICAL_PADDING else 0.dp,
+                            bottom = SearchEngineSectionConstants.VERTICAL_PADDING,
+                        )
+                    },
                 ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
             shape = AppShapes.inlineInput,
-            color = AppColors.InlineEngineHighlightBackground,
-            border = BorderStroke(DesignTokens.BorderWidth, AppColors.InlineEngineHighlightBorder),
+            // Floating, its fill and outline come from overlayCard.
+            color = if (floats) Color.Transparent else AppColors.InlineEngineHighlightBackground,
+            border =
+                if (floats) null else BorderStroke(DesignTokens.BorderWidth, AppColors.InlineEngineHighlightBorder),
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    .then(
+                        if (floats) Modifier.overlayCard(AppShapes.inlineInput).clip(AppShapes.inlineInput) else Modifier,
+                    )
                     .combinedClickable(
                         role = Role.Button,
                         onClick = {

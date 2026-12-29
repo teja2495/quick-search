@@ -7,6 +7,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import com.tk.quicksearch.searchEngines.extendToScreenEdges
 import com.tk.quicksearch.searchEngines.engineStrip.compactTopDividerColor
@@ -22,15 +23,23 @@ internal fun BottomChromeBand(
     showWallpaperBackground: Boolean,
     modifier: Modifier = Modifier,
     showTopDivider: Boolean = true,
+    /** The content is floating cards of its own in the overlay, so the band draws nothing behind it. */
+    contentFloats: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
-        modifier = modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
-        color = insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground)),
+        modifier =
+            if (contentFloats) modifier else modifier.extendToScreenEdges().insetCardBackdrop(true, RectangleShape),
+        color =
+            if (contentFloats) {
+                Color.Transparent
+            } else {
+                insetCardBackground(true, AppColors.getSearchEngineSectionBackground(showWallpaperBackground))
+            },
         shape = RectangleShape,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (showTopDivider) {
+            if (showTopDivider && !contentFloats) {
                 HorizontalDivider(
                     color = compactTopDividerColor(showWallpaperBackground),
                     thickness = DesignTokens.BorderWidth,

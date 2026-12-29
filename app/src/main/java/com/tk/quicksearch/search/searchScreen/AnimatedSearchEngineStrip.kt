@@ -26,6 +26,7 @@ internal fun AnimatedSearchEngineStrip(
     predictedTargetForIndicator: PredictedSubmitTarget?,
     activeToolCardConfig: ToolCardConfig?,
     showOnlyToolActionInCompactSection: Boolean,
+    toolActionFloats: Boolean,
     geometry: SearchBarGeometry,
     searchEnginesModifier: Modifier,
 ) {
@@ -50,6 +51,7 @@ internal fun AnimatedSearchEngineStrip(
             toolActionAppIconPackage = activeToolCardConfig?.appIconPackage,
             onToolActionClick = activeToolCardConfig?.onClick,
             showOnlyToolAction = showOnlyToolAction,
+            toolActionFloats = toolActionFloats,
             useInsetContainer = geometry.useInsetEngineStrip,
             insetOverlap = geometry.insetEngineStripOverlap,
             insetFullBleedFraction = geometry.insetEngineStripFullBleedFraction,

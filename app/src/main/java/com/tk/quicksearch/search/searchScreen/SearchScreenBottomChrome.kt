@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.searchScreen
 
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadSlot
 import com.tk.quicksearch.search.searchScreen.numberPad.SearchNumberPadState
+import com.tk.quicksearch.search.searchScreen.components.LocalQuickActionPillsFloat
 import com.tk.quicksearch.search.searchScreen.components.OpenKeyboardAction
 import com.tk.quicksearch.search.searchScreen.components.openKeyboardNavigationBarBand
 import androidx.compose.runtime.DisposableEffect
@@ -138,6 +139,7 @@ internal fun SearchScreenBottomChrome(
                         predictedTargetForIndicator = predictedTargetForIndicator,
                         activeToolCardConfig = activeToolCardConfig,
                         showOnlyToolActionInCompactSection = showOnlyToolActionInCompactSection,
+                        toolActionFloats = bottomArea.actionsFloat,
                         geometry = geometry,
                         searchEnginesModifier = searchEnginesModifier,
                     )
@@ -151,22 +153,24 @@ internal fun SearchScreenBottomChrome(
         bottomPadding,
         topOverlap,
     ->
-        SearchQuickActionPills(
-            query = state.query,
-            keyboardSwitchText = keyboardSwitchText,
-            shouldShowPhoneCallAction = shouldShowPhoneCallAction,
-            detectedAlarmTime = detectedAlarmTime,
-            detectedTimerSeconds = detectedTimerSeconds,
-            detectedReminderSchedule = detectedReminderSchedule,
-            onKeyboardSwitchToggle = onKeyboardSwitchToggle,
-            onQuickActionCompleted = onQuickActionCompleted,
-            topPadding = topPadding,
-            bottomPadding = bottomPadding,
-            topOverlap = topOverlap,
-            exitWithLayoutMove = numberPad != null,
-            // That card is composed together with its pills, so they have to animate in on their own.
-            animateFirstAppearance = pillsOnlyCard,
-        )
+        CompositionLocalProvider(LocalQuickActionPillsFloat provides bottomArea.actionsFloat) {
+            SearchQuickActionPills(
+                query = state.query,
+                keyboardSwitchText = keyboardSwitchText,
+                shouldShowPhoneCallAction = shouldShowPhoneCallAction,
+                detectedAlarmTime = detectedAlarmTime,
+                detectedTimerSeconds = detectedTimerSeconds,
+                detectedReminderSchedule = detectedReminderSchedule,
+                onKeyboardSwitchToggle = onKeyboardSwitchToggle,
+                onQuickActionCompleted = onQuickActionCompleted,
+                topPadding = topPadding,
+                bottomPadding = bottomPadding,
+                topOverlap = topOverlap,
+                exitWithLayoutMove = numberPad != null,
+                // That card is composed together with its pills, so they have to animate in on their own.
+                animateFirstAppearance = pillsOnlyCard,
+            )
+        }
     }
 
     val hasQuickActions = quickActions.hasAny
@@ -186,11 +190,12 @@ internal fun SearchScreenBottomChrome(
                     quickActionPills(
                             // Nothing above the pills to provide the gap when they have the card alone.
                             if (pillsOnlyCard) DesignTokens.SpacingSmall else 0.dp,
-                            pillsBottomPadding(DesignTokens.SpacingSmall),
-                            if (pillsOnlyCard) {
-                                0.dp
-                            } else {
-                                SearchEngineSectionConstants.VERTICAL_PADDING - DesignTokens.SpacingSmall
+                            // Floating pills are spaced by their own 48dp touch height.
+                            if (bottomArea.actionsFloat) 0.dp else pillsBottomPadding(DesignTokens.SpacingSmall),
+                            when {
+                                pillsOnlyCard -> 0.dp
+                                bottomArea.actionsFloat -> DesignTokens.SpacingSmall
+                                else -> SearchEngineSectionConstants.VERTICAL_PADDING - DesignTokens.SpacingSmall
                             },
                     )
                 }
@@ -203,10 +208,11 @@ internal fun SearchScreenBottomChrome(
             BottomChromeBand(
                     showWallpaperBackground = state.showWallpaperBackground,
                     showTopDivider = hasQuickActions,
+                    contentFloats = bottomArea.actionsFloat,
             ) {
                     quickActionPills(
-                            DesignTokens.SpacingMedium,
-                            pillsBottomPadding(DesignTokens.SpacingMedium),
+                            if (bottomArea.actionsFloat) 0.dp else DesignTokens.SpacingMedium,
+                            if (bottomArea.actionsFloat) 0.dp else pillsBottomPadding(DesignTokens.SpacingMedium),
                             0.dp,
                     )
             }
@@ -277,7 +283,7 @@ internal fun SearchScreenBottomChrome(
         // compact engine pill (the cards' width, in the cards' tone), or inside the full-width
         // bottom card (one step up, in the row tone, so they separate from it).
         val overlayTones = LocalOverlaySurfaceTones.current
-        val openKeyboardOnBackdrop = layout.openKeyboardOnBackdrop
+        val openKeyboardOnBackdrop = bottomArea.openKeyboardOnBackdrop
         val openKeyboardOverlayButtonColor =
                 when {
                     !layout.isOverlay || overlayTones == null -> null
