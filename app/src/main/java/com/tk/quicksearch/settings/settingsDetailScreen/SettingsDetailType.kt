@@ -187,16 +187,16 @@ enum class SettingsDetailType(
         ),
     ),
     /** Reachable only in builds with BuildConfig.DEVICE_LOCATION. */
-    LOCATION_ITEMS(
-        titleResId = R.string.location_items_title,
+    ROUTINES(
+        titleResId = R.string.routines_title,
         level = 3,
         fallbackBackDestination = { SettingsDetailType.AT_A_GLANCE },
         searchShortcut =
             if (BuildConfig.DEVICE_LOCATION) {
                 SettingsPageSearchShortcut(
-                    id = "app_settings_location_items",
-                    descriptionRes = R.string.location_items_desc,
-                    keywords = listOf("at a glance", "place", "nearby", "gps", "gym", "office", "store", "geofence", "home"),
+                    id = "app_settings_routines",
+                    descriptionRes = R.string.routines_desc,
+                    keywords = listOf("at a glance", "routine", "schedule", "time", "date", "day", "location", "place", "gps", "geofence"),
                 )
             } else {
                 null

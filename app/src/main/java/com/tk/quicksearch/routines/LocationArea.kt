@@ -1,6 +1,7 @@
-package com.tk.quicksearch.locationItems
+package com.tk.quicksearch.routines
 
-import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.max
@@ -9,21 +10,13 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** A place the user saved, and the search results Home shows At a Glance while they are there. */
-internal data class SavedLocation(
-    val id: Int,
-    val name: String,
-    val address: String,
-    val area: LocationArea,
-    val items: List<CustomWidgetButtonAction> = emptyList(),
-)
-
 /** A circle on the map. */
+@Parcelize
 internal data class LocationArea(
     val latitude: Double,
     val longitude: Double,
     val radiusMeters: Int = DEFAULT_RADIUS_METERS,
-) {
+) : Parcelable {
     /**
      * Whether a position with [accuracyMeters] of uncertainty counts as being here. Arriving needs a
      * reasonably exact fix; leaving needs one that is clearly outside, so rows don't flicker at the edge.

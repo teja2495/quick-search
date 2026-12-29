@@ -1,4 +1,4 @@
-package com.tk.quicksearch.locationItems
+package com.tk.quicksearch.routines
 
 import android.content.Context
 import android.location.Geocoder

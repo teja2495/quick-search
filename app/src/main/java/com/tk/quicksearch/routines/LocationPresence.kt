@@ -1,4 +1,4 @@
-package com.tk.quicksearch.locationItems
+package com.tk.quicksearch.routines
 
 import android.content.Context
 import android.os.SystemClock
@@ -16,9 +16,7 @@ import java.util.concurrent.TimeUnit
  * screen, never in the background, and nothing about it is stored.
  */
 internal object LocationPresence {
-    /** How often to look again while Home stays open. */
-    val RefreshIntervalMs = TimeUnit.MINUTES.toMillis(2)
-
+    /** Home asks every minute, so this makes the phone look again about every other time. */
     private val FixMaxAgeNanos = TimeUnit.SECONDS.toNanos(90)
 
     /** Past this, the last answer says nothing about now, so it isn't shown while a new one loads. */

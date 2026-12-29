@@ -1,4 +1,4 @@
-package com.tk.quicksearch.settings.locationItemsSettings
+package com.tk.quicksearch.settings.routinesSettings
 
 import android.content.Context
 import android.content.Intent
@@ -9,7 +9,6 @@ import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -39,24 +37,20 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.tk.quicksearch.R
-import com.tk.quicksearch.locationItems.LocationArea
-import com.tk.quicksearch.locationItems.PlaceLookup
-import com.tk.quicksearch.locationItems.PlaceMatch
-import com.tk.quicksearch.locationItems.SavedLocation
+import com.tk.quicksearch.routines.LocationArea
+import com.tk.quicksearch.routines.PlaceLookup
+import com.tk.quicksearch.routines.PlaceMatch
+import com.tk.quicksearch.routines.RoutinePlace
 import com.tk.quicksearch.shared.location.DeviceLocation
 import com.tk.quicksearch.shared.permissions.hasPreciseLocationPermission
 import com.tk.quicksearch.shared.permissions.rememberLocationPermissionRequest
-import com.tk.quicksearch.shared.ui.components.AppAlertDialog
 import com.tk.quicksearch.shared.ui.components.AppBottomSheet
 import com.tk.quicksearch.shared.ui.components.AppButton
-import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import com.tk.quicksearch.shared.ui.components.AppDrawerHeader
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import com.tk.quicksearch.shared.ui.components.AppOutlinedTextField
-import com.tk.quicksearch.shared.ui.components.AppTonalButton
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -76,42 +70,29 @@ private val CurrentFixMaxAgeNanos = TimeUnit.SECONDS.toNanos(30)
 private const val MAX_CURRENT_ACCURACY_METERS = 500f
 
 /**
- * Adds a location when [location] is null, otherwise edits it. The place comes from an address or
- * name search, pasted coordinates, or where the user is now, so it can be set up from anywhere.
+ * Picks where a routine applies. The place comes from an address or name search, pasted coordinates,
+ * or where the user is now, so it can be set up from anywhere.
  */
 @Composable
-internal fun LocationEditorSheet(
-    location: SavedLocation?,
+internal fun RoutineLocationSheet(
+    place: RoutinePlace?,
     onDismiss: () -> Unit,
-    onSave: (name: String, address: String, area: LocationArea) -> Unit,
-    onDelete: () -> Unit,
+    onSave: (RoutinePlace) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val keyboardController = LocalSoftwareKeyboardController.current
     var query by rememberSaveable { mutableStateOf("") }
-    var name by rememberSaveable { mutableStateOf(location?.name.orEmpty()) }
-    // The name last filled in from a place, which picking another place may replace.
-    var suggestedName by rememberSaveable { mutableStateOf("") }
-    var radius by rememberSaveable { mutableIntStateOf(location?.area?.radiusMeters ?: LocationArea.DEFAULT_RADIUS_METERS) }
+    var radius by rememberSaveable { mutableIntStateOf(place?.area?.radiusMeters ?: LocationArea.DEFAULT_RADIUS_METERS) }
     var selected by rememberSaveable {
-        mutableStateOf(location?.let { PlaceMatch("", it.address, it.area.latitude, it.area.longitude) })
+        mutableStateOf(place?.let { PlaceMatch("", it.label, it.area.latitude, it.area.longitude) })
     }
     var places by remember { mutableStateOf(listOfNotNull(selected)) }
     var lookup by remember { mutableStateOf<Job?>(null) }
     var isLoading by remember { mutableStateOf(false) }
     var errorRes by remember { mutableStateOf<Int?>(null) }
-    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
     // Runs once the sheet has animated closed, so a second tap can't save twice.
     var onClosed by remember { mutableStateOf<(() -> Unit)?>(null) }
-
-    fun select(place: PlaceMatch) {
-        selected = place
-        if (name.isBlank() || name == suggestedName) {
-            name = place.name
-            suggestedName = place.name
-        }
-    }
 
     fun find(block: suspend () -> Result<List<PlaceMatch>>, @StringRes failureRes: Int) {
         keyboardController?.hide()
@@ -125,18 +106,17 @@ internal fun LocationEditorSheet(
                 val found = result.getOrNull()
                 when {
                     found == null -> errorRes = failureRes
-                    found.isEmpty() -> errorRes = R.string.location_items_no_matches
+                    found.isEmpty() -> errorRes = R.string.routines_no_matches
                     else -> {
                         places = found
-                        selected = null
-                        found.singleOrNull()?.let(::select)
+                        selected = found.singleOrNull()
                     }
                 }
             }
     }
 
     fun search() {
-        if (query.isNotBlank()) find({ PlaceLookup.search(context, query) }, R.string.location_items_search_failed)
+        if (query.isNotBlank()) find({ PlaceLookup.search(context, query) }, R.string.routines_search_failed)
     }
 
     fun useCurrentLocation() = find({ currentPlace(context) }, R.string.weather_current_location_error)
@@ -152,25 +132,6 @@ internal fun LocationEditorSheet(
         swipeToDismissEnabled = false,
         onDismissStarted = { keyboardController?.hide() },
     ) { dismiss ->
-        fun closeThen(action: () -> Unit) {
-            if (onClosed != null) return
-            onClosed = action
-            dismiss()
-        }
-        if (showDeleteConfirm) {
-            AppAlertDialog(
-                onDismissRequest = { showDeleteConfirm = false },
-                title = { Text(stringResource(R.string.location_items_delete_title, location?.name.orEmpty())) },
-                text = { Text(stringResource(R.string.location_items_delete_message)) },
-                confirmLabel = stringResource(R.string.dialog_delete),
-                onConfirm = {
-                    showDeleteConfirm = false
-                    closeThen(onDelete)
-                },
-                dismissLabel = stringResource(R.string.dialog_cancel),
-                destructive = true,
-            )
-        }
         Column(
             modifier = Modifier.fillMaxWidth().padding(bottom = DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
@@ -182,11 +143,7 @@ internal fun LocationEditorSheet(
                         .padding(horizontal = DesignTokens.ContentHorizontalPadding)
                         .padding(top = DesignTokens.SpacingLarge),
             ) {
-                Text(
-                    stringResource(
-                        if (location == null) R.string.widget_world_clock_add_location else R.string.location_items_edit_location,
-                    ),
-                )
+                Text(stringResource(R.string.routines_select_location))
             }
             Column(
                 modifier =
@@ -198,7 +155,7 @@ internal fun LocationEditorSheet(
             ) {
                 PlaceSearchField(query = query, onQueryChange = { query = it }, isLoading = isLoading, onSearch = ::search)
                 TonalButton(
-                    text = stringResource(R.string.location_items_use_current),
+                    text = stringResource(R.string.routines_use_current),
                     icon = MaterialSymbols.MyLocation,
                     onClick = {
                         if (hasPreciseLocationPermission(context)) useCurrentLocation() else permissionRequest.launch()
@@ -221,23 +178,15 @@ internal fun LocationEditorSheet(
                                 isSelected = place == selected,
                                 index = index,
                                 count = places.size,
-                                onClick = { select(place) },
+                                onClick = { selected = place },
                                 onViewOnMap = { viewOnMap(context, place) },
                             )
                         }
                     }
                 }
                 if (selected != null) {
-                    AppOutlinedTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        label = stringResource(R.string.settings_app_sort_name),
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    )
                     Text(
-                        text = stringResource(R.string.location_items_radius),
+                        text = stringResource(R.string.routines_radius),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -248,40 +197,33 @@ internal fun LocationEditorSheet(
                     )
                 }
                 Text(
-                    text = stringResource(R.string.location_items_search_credit),
+                    text = stringResource(R.string.routines_search_credit),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Row(
+            val picked = selected
+            AppButton(
+                onClick = {
+                    if (picked != null && onClosed == null) {
+                        onClosed = {
+                            onSave(
+                                RoutinePlace(
+                                    label = picked.name.ifEmpty { picked.address },
+                                    area = LocationArea(picked.latitude, picked.longitude, radius),
+                                ),
+                            )
+                        }
+                        dismiss()
+                    }
+                },
+                enabled = picked != null,
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = DesignTokens.ContentHorizontalPadding)
                         .padding(top = DesignTokens.SpacingSmall),
-                horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (location != null) {
-                    AppTonalButton(
-                        onClick = { showDeleteConfirm = true },
-                        tone = AppButtonTone.Error,
-                        modifier = Modifier.weight(1f),
-                    ) { Text(stringResource(R.string.dialog_delete)) }
-                }
-                val place = selected
-                AppButton(
-                    onClick = {
-                        if (place != null) {
-                            closeThen {
-                                onSave(name.trim(), place.address, LocationArea(place.latitude, place.longitude, radius))
-                            }
-                        }
-                    },
-                    enabled = place != null && name.isNotBlank(),
-                    modifier = Modifier.weight(1f),
-                ) { Text(stringResource(if (location == null) R.string.common_action_add else R.string.dialog_save)) }
-            }
+            ) { Text(stringResource(R.string.dialog_save)) }
         }
     }
 }
@@ -295,8 +237,8 @@ private fun PlaceSearchField(
 ) = AppOutlinedTextField(
     value = query,
     onValueChange = onQueryChange,
-    label = stringResource(R.string.location_items_search_label),
-    supportingText = { Text(stringResource(R.string.location_items_search_hint)) },
+    label = stringResource(R.string.routines_search_label),
+    supportingText = { Text(stringResource(R.string.routines_search_hint)) },
     modifier = Modifier.fillMaxWidth(),
     singleLine = true,
     trailingIcon = {
@@ -321,7 +263,7 @@ private fun PlaceTile(
     onClick: () -> Unit,
     onViewOnMap: () -> Unit,
 ) {
-    val mapLabel = stringResource(R.string.location_items_view_on_map)
+    val mapLabel = stringResource(R.string.routines_view_on_map)
     SegmentedTile(
         index = index,
         count = count,

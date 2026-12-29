@@ -23,7 +23,7 @@
     <exclude domain="sharedpref" path="profile_app_launch_times.xml"/>
     <exclude domain="sharedpref" path="app_launch_history.xml"/>
     <!-- Exclude the coordinates of saved locations -->
-    <exclude domain="sharedpref" path="location_items.xml"/>
+    <exclude domain="sharedpref" path="routines.xml"/>
     <!-- Exclude captured notification contents -->
     <exclude domain="database" path="notification_history.db"/>
 </full-backup-content>

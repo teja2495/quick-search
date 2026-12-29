@@ -185,7 +185,7 @@ internal fun rememberAtAGlanceItems(
     val hotspot = rememberHotspotGlance(enabled)
     val tomorrowEvents = rememberTomorrowEventsGlance(enabled)
     val customInfo = rememberCustomInfoGlance(enabled)
-    val locationItems = rememberLocationItemsGlance(enabled)
+    val routineItems = rememberRoutinesGlance(enabled)
     val fileConversions = rememberFileConversionGlance(enabled)
     val appNotifications = rememberAppNotificationsGlance(enabled, hasNotificationAccess, excludedKeys = setOfNotNull(notifications.otp?.key))
     // Most time-critical first: live and expiring items, then things due soon, then what needs a
@@ -276,8 +276,8 @@ internal fun rememberAtAGlanceItems(
                     )
                 }
             },
-            locationItems.map { item ->
-                AtAGlanceItem(key = item.key) { LocationItemRow(item) }
+            routineItems.map { item ->
+                AtAGlanceItem(key = item.key) { RoutineItemRow(item) }
             },
             customInfo.items.map { item ->
                 AtAGlanceItem(key = "custom-info-${item.id}") {

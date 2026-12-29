@@ -185,7 +185,7 @@ fun AtAGlanceSettingsSection(
     /** App-wide boolean settings, for options nested under a toggle (the album color gradient). */
     booleanSettings: Map<String, Boolean> = emptyMap(),
     onApplySettingsCommand: ((SettingsCommand) -> Unit)? = null,
-    onOpenLocationItems: (() -> Unit)? = null,
+    onOpenRoutines: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val appContext = context.applicationContext
@@ -376,14 +376,14 @@ fun AtAGlanceSettingsSection(
                 AppNotificationsSettingsRow(hasNotificationAccess, isFirst, isLast)
             }
         }
-    val locationItemsTitle = stringResource(R.string.location_items_title)
-    val locationItemsDescription = stringResource(R.string.location_items_desc)
-    val locationItemsRow =
-        onOpenLocationItems?.takeIf { BuildConfig.DEVICE_LOCATION }?.let { onOpen ->
-            GlanceToggle("$locationItemsTitle $locationItemsDescription") { isFirst, isLast ->
+    val routinesTitle = stringResource(R.string.routines_title)
+    val routinesDescription = stringResource(R.string.routines_desc)
+    val routinesRow =
+        onOpenRoutines?.takeIf { BuildConfig.DEVICE_LOCATION }?.let { onOpen ->
+            GlanceToggle("$routinesTitle $routinesDescription") { isFirst, isLast ->
                 SettingsToggleRow(
-                    title = locationItemsTitle,
-                    subtitle = locationItemsDescription,
+                    title = routinesTitle,
+                    subtitle = routinesDescription,
                     checked = false,
                     onCheckedChange = {},
                     onRowClick = onOpen,
@@ -402,7 +402,7 @@ fun AtAGlanceSettingsSection(
         }
     val toggles =
         customInfoToggles + listOfNotNull(
-            locationItemsRow,
+            routinesRow,
             notificationToggle(
                 item = GlanceItem.NOW_PLAYING,
                 title = stringResource(R.string.section_media),
