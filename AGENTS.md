@@ -14,6 +14,14 @@ Repository playbook for coding agents. When prose and code disagree, trust the c
 - When asked to hide a feature or hold it for a later release, put it behind a `FeatureFlag`; don't comment it out or add a one-off constant. Read `shared/featureFlags/feature-flags.md` first. Don't flag a feature unless asked.
 - In app action menus, never leave placeholder gaps between options; reflow so any gap is only at the end of the last row.
 
+## Public repository
+
+This repository is public, including its commit history.
+
+- Before writing anything private to a tracked file, stop and warn me, and suggest keeping it out of the repo (local settings, the keychain, or an ignored file). This holds even when I gave you the value myself and asked for it. Private means real names, email addresses, phone numbers, addresses, or account details of me or anyone else, as well as API keys, tokens, passwords, and personal data in tests, fixtures, screenshots, or logs.
+- Before any commit or push, check the full diff and the commit message for the same things, and warn me before going ahead if you find any.
+- If something private was already pushed, tell me right away. Removing it in a new commit isn't enough, as it stays in the history.
+
 ## Project shape
 
 - Android launcher + unified search app: Kotlin, Jetpack Compose, Material 3. MVVM with unidirectional data flow, `StateFlow`, immutable state.
