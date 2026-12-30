@@ -1325,6 +1325,15 @@
     <string name="speed_test_error_unavailable">현재 사용할 수 있는 속도 테스트 서버가 없습니다. 나중에 다시 시도하세요.</string>
     <string name="place_finder_toggle_title">장소 찾기</string>
     <string name="place_finder_toggle_desc">AI로 장소의 주소, 평점, 전화번호를 찾습니다</string>
+    <string name="notification_summary_action">알림 요약하기</string>
+    <string name="notification_summary_title">알림 요약</string>
+    <string name="notification_summary_toggle_desc">“notification summary”를 검색하여 AI 요약 받기</string>
+    <string name="notification_summary_apps_title">알림을 요약할 앱</string>
+    <string name="notification_summary_needs_access">알림을 요약하려면 Quick Search에 알림 접근 권한이 필요합니다</string>
+    <string name="notification_summary_allow_access">알림 접근 허용</string>
+    <string name="notification_summary_read_error">알림을 읽을 수 없습니다. 다시 시도하세요.</string>
+    <string name="notification_summary_empty">요약할 알림이 없습니다</string>
+    <string name="notification_summary_privacy_note">현재 알림이 선택한 모델의 AI 제공업체로 전송됩니다. 웹 검색은 사용되지 않습니다.</string>
     <string name="place_finder_current_location">결과에 현재 위치 사용</string>
     <string name="search_hint_place_finder">장소 검색</string>
     <string name="place_finder_find">장소 찾기</string>

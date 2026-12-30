@@ -215,12 +215,13 @@ internal fun searchLayoutSpec(
 /**
  * Whether a loading or finished AI answer is on screen whose question also makes sense on a
  * search engine.
- * Custom tool and `@help` questions don't.
+ * Custom tool, `@help` and notification summary questions don't.
  */
 internal fun hasSearchableAiAnswer(state: SearchUiState): Boolean =
     (state.QuickAnswerState.status == QuickAnswerStatus.Loading ||
         state.QuickAnswerState.status == QuickAnswerStatus.Success) &&
         !state.QuickAnswerState.isQuickSearchHelp &&
+        !state.QuickAnswerState.isNotificationSummary &&
         state.detectedCustomToolId == null
 
 /** Whether a tool, AI answer, or alias takes over the results, leaving the regular ones out. */

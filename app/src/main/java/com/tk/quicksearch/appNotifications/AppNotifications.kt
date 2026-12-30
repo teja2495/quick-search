@@ -99,7 +99,7 @@ internal object AppNotifications {
         return notification.category !in SKIPPED_CATEGORIES
     }
 
-    private fun StatusBarNotification.toAppNotification(): AppNotification? {
+    fun StatusBarNotification.toAppNotification(): AppNotification? {
         val extras = notification.extras ?: return null
         fun CharSequence?.clean() = this?.toString()?.trim()?.takeIf(String::isNotEmpty)
         val style =

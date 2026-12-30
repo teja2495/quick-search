@@ -22,6 +22,8 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenCallbacks
 import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import com.tk.quicksearch.settings.toolsSettings.DateCalculatorInfoSection
 import com.tk.quicksearch.settings.toolsSettings.UnitConverterInfoSection
+import com.tk.quicksearch.settings.notificationSummarySettings.NotificationSummarySettingsSection
+import com.tk.quicksearch.tools.quickAnswer.LlmModelSelection
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.settings.routinesSettings.RoutinesSettingsSection
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
@@ -244,6 +246,18 @@ internal fun ColumnScope.SettingsNestedDetailBody(
 
         SettingsDetailType.DATE_CALCULATOR_INFO -> {
             DateCalculatorInfoSection(modifier = Modifier.fillMaxWidth())
+        }
+
+        SettingsDetailType.NOTIFICATION_SUMMARY -> {
+            NotificationSummarySettingsSection(
+                hasApiKey = state.hasApiKey,
+                quickAnswerModel = LlmModelSelection(state.quickAnswerLlmProviderId, state.activeLlmModel),
+                availableModelsByProvider = state.availableLlmModelsByProvider,
+                configuredProviderIds = state.llmApiKeyLast4ByProvider.keys,
+                onRefreshAvailableModels = callbacks.onRefreshAvailableLlmModels,
+                onSetUpApiKey = { onNavigateToDetail(SettingsDetailType.API_KEY_SETUP) },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
 
         else -> Unit

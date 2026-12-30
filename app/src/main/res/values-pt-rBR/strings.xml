@@ -1342,6 +1342,15 @@
     <string name="speed_test_error_unavailable">Nenhum servidor de teste está disponível no momento. Tente novamente mais tarde.</string>
     <string name="place_finder_toggle_title">Localizador de lugares</string>
     <string name="place_finder_toggle_desc">Encontre o endereço, a avaliação e o telefone de um lugar com IA</string>
+    <string name="notification_summary_action">Resumir notificações</string>
+    <string name="notification_summary_title">Resumo de notificações</string>
+    <string name="notification_summary_toggle_desc">Receba um resumo com IA pesquisando “notification summary”</string>
+    <string name="notification_summary_apps_title">Resumir notificações de</string>
+    <string name="notification_summary_needs_access">O Quick Search precisa de acesso às notificações para resumi-las</string>
+    <string name="notification_summary_allow_access">Permitir acesso às notificações</string>
+    <string name="notification_summary_read_error">Não foi possível ler suas notificações. Tente novamente.</string>
+    <string name="notification_summary_empty">Nenhuma notificação para resumir</string>
+    <string name="notification_summary_privacy_note">Suas notificações atuais são enviadas ao provedor de IA do modelo selecionado. A pesquisa na Web nunca é usada.</string>
     <string name="place_finder_current_location">Usar a localização atual nos resultados</string>
     <string name="search_hint_place_finder">Pesquise um lugar</string>
     <string name="place_finder_find">Encontrar lugar</string>

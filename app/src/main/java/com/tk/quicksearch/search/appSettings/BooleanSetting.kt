@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 
@@ -227,6 +228,7 @@ internal val registeredBooleanSettings: List<BooleanSetting>
         SearchToolType.entries.mapTo(this) { it.setting }
         if (BuildConfig.INTERNET_SPEED_TEST) add(SpeedTestSetting)
         add(PlaceFinderSetting)
+        add(NotificationSummarySetting)
     }
 
 /** Reuses the startup preference batch. Unset keys are resolved by the definition's default. */

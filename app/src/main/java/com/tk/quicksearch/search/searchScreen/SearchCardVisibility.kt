@@ -15,6 +15,8 @@ import com.tk.quicksearch.tools.aiTools.WeatherIntentParser
 import com.tk.quicksearch.tools.aiTools.WorldClockIntentParser
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus
 import com.tk.quicksearch.tools.speedTest.SpeedTestIntentParser
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummaryIntentParser
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
 
@@ -26,6 +28,7 @@ internal data class SearchCardVisibility(
     val showWeatherSearchCard: Boolean,
     val showSpeedTestCard: Boolean,
     val showPlaceFinderSearchCard: Boolean,
+    val showNotificationSummaryCard: Boolean,
     /** The place the "Get weather" button names: the one in the query, else the home location. */
     val weatherLocation: String?,
     val showCustomToolSearchCard: Boolean,
@@ -133,6 +136,7 @@ internal fun searchCardVisibility(
             state.QuickAnswerState.status == QuickAnswerStatus.Success &&
                     !state.QuickAnswerState.answer.isNullOrBlank() &&
                     !state.QuickAnswerState.isWikipedia &&
+                    !state.QuickAnswerState.isNotificationSummary &&
                     state.detectedCustomToolId == null
     val hasNoActiveAlias =
             state.detectedShortcutTarget == null &&
@@ -151,6 +155,15 @@ internal fun searchCardVisibility(
                     state.matchesSpeedTestQuery(trimmedQuery)
     val showPlaceFinderSearchCard =
             state.isPlaceFinderAliasMode && !toolResults.any && trimmedQuery.isNotBlank()
+    val showNotificationSummaryCard =
+            hasNoActiveAlias &&
+                    !toolResults.any &&
+                    state.hasApiKey &&
+                    // Kept while access is off, to try again once it's granted.
+                    (state.QuickAnswerState.status == QuickAnswerStatus.Idle ||
+                            state.QuickAnswerState.needsNotificationAccess) &&
+                    state.isBooleanSettingEnabled(NotificationSummarySetting) &&
+                    NotificationSummaryIntentParser.matches(trimmedQuery)
     // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.
     val isQuickSearchHelpQuery =
             hasNoActiveAlias &&
@@ -166,6 +179,7 @@ internal fun searchCardVisibility(
         showWeatherSearchCard = showWeatherSearchCard,
         showSpeedTestCard = showSpeedTestCard,
         showPlaceFinderSearchCard = showPlaceFinderSearchCard,
+        showNotificationSummaryCard = showNotificationSummaryCard,
         weatherLocation =
             confirmedWeatherQuery?.requestedLocation?.trim()?.takeIf { it.isNotEmpty() }
                 ?: state.weatherLocation.trim().takeIf { it.isNotEmpty() },

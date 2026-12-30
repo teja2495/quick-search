@@ -1371,6 +1371,15 @@
     <string name="speed_test_error_unavailable">Сейчас нет доступных серверов для теста скорости. Попробуйте позже.</string>
     <string name="place_finder_toggle_title">Поиск мест</string>
     <string name="place_finder_toggle_desc">Найдите адрес, рейтинг и телефон места с помощью ИИ</string>
+    <string name="notification_summary_action">Обобщить уведомления</string>
+    <string name="notification_summary_title">Сводка уведомлений</string>
+    <string name="notification_summary_toggle_desc">Введите в поиске «notification summary», чтобы получить сводку от ИИ</string>
+    <string name="notification_summary_apps_title">Обобщать уведомления из</string>
+    <string name="notification_summary_needs_access">Quick Search нужен доступ к уведомлениям, чтобы составить их сводку</string>
+    <string name="notification_summary_allow_access">Разрешить доступ к уведомлениям</string>
+    <string name="notification_summary_read_error">Не удалось прочитать уведомления. Повторите попытку.</string>
+    <string name="notification_summary_empty">Нет уведомлений для сводки</string>
+    <string name="notification_summary_privacy_note">Текущие уведомления отправляются поставщику ИИ выбранной модели. Веб-поиск никогда не используется.</string>
     <string name="place_finder_current_location">Использовать текущее местоположение для результатов</string>
     <string name="search_hint_place_finder">Найдите место</string>
     <string name="place_finder_find">Найти место</string>

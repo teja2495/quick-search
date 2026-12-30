@@ -28,6 +28,7 @@ internal fun submitSearchBarAction(
     onWeatherSearchClick: () -> Unit,
     showPlaceFinderSearchCard: Boolean,
     onPlaceFinderClick: () -> Unit,
+    onNotificationSummaryClick: (() -> Unit)?,
     showCustomToolSearchCard: Boolean,
     onCustomToolSearchClick: () -> Unit,
     showTaskerIntentCard: Boolean,
@@ -94,6 +95,10 @@ internal fun submitSearchBarAction(
                     }
                     if (showPlaceFinderSearchCard) {
                         onPlaceFinderClick()
+                        return true
+                    }
+                    if (onNotificationSummaryClick != null) {
+                        onNotificationSummaryClick()
                         return true
                     }
                     if (showCustomToolSearchCard) {

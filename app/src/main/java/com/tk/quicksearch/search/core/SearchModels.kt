@@ -225,6 +225,10 @@ data class QuickAnswerState(
         val isWikipediaNoMatch: Boolean = false,
         /** False for setup errors (missing key or model) where retrying the request can't help. */
         val canRetry: Boolean = true,
+        /** True for a summary of the posted notifications: titled, never saved to history, no follow-ups. */
+        val isNotificationSummary: Boolean = false,
+        /** The summary failed because notification access is off. */
+        val needsNotificationAccess: Boolean = false,
         /** One page per model when the question was sent to several models at once; empty otherwise. */
         val modelPages: List<AiModelAnswerPage> = emptyList(),
 )

@@ -224,7 +224,7 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
   corners, to match the app's pill buttons.
 - **Inline editors.** The note editor (`NoteEditor.kt`), the Home quick note
   (`WidgetPanelQuickNote.kt`), the folder title rename (`FolderContentsPopup.kt`), the AI personal
-  context card (`AiProviderSettings.kt`), and the notification reply box
+  context and notification summary prompt cards (`SettingsInlineTextCard.kt`), and the notification reply box
   (`AppNotificationActionsFooter.kt`) use `BasicTextField`. The text is edited in place on its own
   surface, so a form field's container and label would be wrong.
 - **Ripple-free taps.** The theme palette drawer and the theme tiles in Appearance apply the choice

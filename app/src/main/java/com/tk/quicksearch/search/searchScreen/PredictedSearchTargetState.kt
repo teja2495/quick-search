@@ -121,6 +121,7 @@ internal fun rememberPredictedSearchTargetState(
                     !cardVisibility.showDictionarySearchCard &&
                     !cardVisibility.showWeatherSearchCard &&
                     !cardVisibility.showPlaceFinderSearchCard &&
+                    !cardVisibility.showNotificationSummaryCard &&
                     !cardVisibility.showWorldClockSearchCard &&
                     !hasSuffixAliasKeywordAtQueryEnd &&
                     !NotedToDoListAlias.isShowing(state.query)) {

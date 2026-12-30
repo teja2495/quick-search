@@ -1326,6 +1326,15 @@
     <string name="speed_test_error_unavailable">Hiện không có máy chủ kiểm tra tốc độ nào. Hãy thử lại sau.</string>
     <string name="place_finder_toggle_title">Tìm địa điểm</string>
     <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
+    <string name="notification_summary_action">Tóm tắt thông báo</string>
+    <string name="notification_summary_title">Bản tóm tắt thông báo</string>
+    <string name="notification_summary_toggle_desc">Nhận bản tóm tắt bằng AI khi tìm “notification summary”</string>
+    <string name="notification_summary_apps_title">Tóm tắt thông báo từ</string>
+    <string name="notification_summary_needs_access">Quick Search cần quyền truy cập thông báo để tóm tắt thông báo của bạn</string>
+    <string name="notification_summary_allow_access">Cho phép truy cập thông báo</string>
+    <string name="notification_summary_read_error">Không thể đọc thông báo của bạn. Hãy thử lại.</string>
+    <string name="notification_summary_empty">Không có thông báo nào để tóm tắt</string>
+    <string name="notification_summary_privacy_note">Các thông báo hiện tại của bạn được gửi đến nhà cung cấp AI của mô hình đã chọn. Tìm kiếm trên web không bao giờ được sử dụng.</string>
     <string name="place_finder_current_location">Dùng vị trí hiện tại cho kết quả</string>
     <string name="search_hint_place_finder">Tìm một địa điểm</string>
     <string name="place_finder_find">Tìm địa điểm</string>

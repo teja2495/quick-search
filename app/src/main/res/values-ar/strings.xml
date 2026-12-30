@@ -1401,6 +1401,15 @@
     <string name="speed_test_error_unavailable">لا يتوفر خادم لاختبار السرعة الآن. حاول مرة أخرى لاحقًا.</string>
     <string name="place_finder_toggle_title">البحث عن الأماكن</string>
     <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
+    <string name="notification_summary_action">تلخيص الإشعارات</string>
+    <string name="notification_summary_title">ملخص الإشعارات</string>
+    <string name="notification_summary_toggle_desc">احصل على ملخص بالذكاء الاصطناعي بالبحث عن “notification summary”</string>
+    <string name="notification_summary_apps_title">تلخيص الإشعارات من</string>
+    <string name="notification_summary_needs_access">يحتاج Quick Search إلى إذن الوصول إلى الإشعارات لتلخيص إشعاراتك</string>
+    <string name="notification_summary_allow_access">السماح بالوصول إلى الإشعارات</string>
+    <string name="notification_summary_read_error">تعذّرت قراءة إشعاراتك. حاول مرة أخرى.</string>
+    <string name="notification_summary_empty">لا توجد إشعارات لتلخيصها</string>
+    <string name="notification_summary_privacy_note">تُرسل إشعاراتك الحالية إلى مزوّد الذكاء الاصطناعي للنموذج المحدد. لا يُستخدم البحث على الويب أبدًا.</string>
     <string name="place_finder_current_location">استخدام الموقع الحالي للنتائج</string>
     <string name="search_hint_place_finder">ابحث عن مكان</string>
     <string name="place_finder_find">البحث عن المكان</string>

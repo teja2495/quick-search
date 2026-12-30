@@ -5,6 +5,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.QuickAnswerState
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.tools.notificationSummary.launchNotificationSummary
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -418,6 +419,21 @@ class QuickAnswerHandler(
         quickAnswerJob = scope.launchWikipediaAnswer(context = context, state = _quickAnswerState, query = query)
     }
 
+    /** Summarizes the posted notifications in the Quick Answer card. */
+    fun requestNotificationSummary(query: String) =
+        runWhenInitialized {
+            clearQuickAnswerState()
+            quickAnswerJob =
+                scope.launchNotificationSummary(
+                    context = context,
+                    preferences = userPreferences,
+                    state = _quickAnswerState,
+                    query = query.trim(),
+                    activeModel = LlmModelSelection(activeProviderId, selectedModelId),
+                    activeModels = availableModels,
+                )
+        }
+
     private fun requestQuickAnswerInternal(
         query: String,
         isFollowUp: Boolean,
@@ -584,27 +600,7 @@ class QuickAnswerHandler(
                     }
                     .onFailure { error ->
                         if (error is CancellationException) return@onFailure
-                        val message =
-                            when {
-                                error.message?.startsWith("Request failed") == true -> {
-                                    val code =
-                                        error.message
-                                            ?.substringAfter("Request failed (")
-                                            ?.substringBefore(")")
-                                            ?.toIntOrNull()
-                                    if (code != null) {
-                                        context.getString(R.string.error_gemini_request_failed, code)
-                                    } else {
-                                        error.message
-                                    }
-                                }
-
-                                error.message == "Unable to load Gemini models" ->
-                                    context.getString(R.string.error_gemini_load_models_failed)
-                                error.message == "Empty response from Gemini" ->
-                                    context.getString(R.string.error_gemini_empty_response)
-                                else -> error.message ?: context.getString(R.string.quick_answer_error_generic)
-                            }
+                        val message = quickAnswerErrorMessage(context, error)
                         _quickAnswerState.update {
                             QuickAnswerState(
                                 status = QuickAnswerStatus.Error,
@@ -746,27 +742,7 @@ class QuickAnswerHandler(
                     }
                     .onFailure { error ->
                         if (error is CancellationException) return@onFailure
-                        val message =
-                            when {
-                                error.message?.startsWith("Request failed") == true -> {
-                                    val code =
-                                        error.message
-                                            ?.substringAfter("Request failed (")
-                                            ?.substringBefore(")")
-                                            ?.toIntOrNull()
-                                    if (code != null) {
-                                        context.getString(R.string.error_gemini_request_failed, code)
-                                    } else {
-                                        error.message
-                                    }
-                                }
-
-                                error.message == "Unable to load Gemini models" ->
-                                    context.getString(R.string.error_gemini_load_models_failed)
-                                error.message == "Empty response from Gemini" ->
-                                    context.getString(R.string.error_gemini_empty_response)
-                                else -> error.message ?: context.getString(R.string.quick_answer_error_generic)
-                            }
+                        val message = quickAnswerErrorMessage(context, error)
                         _quickAnswerState.update {
                             QuickAnswerState(
                                 status = QuickAnswerStatus.Error,

@@ -103,7 +103,8 @@ internal class SearchViewModelSpecialFlowsDelegate(
                     }
                     setShouldRecordPendingQuickAnswerQueryInHistory(true)
                 }
-                if (aiState.status == QuickAnswerStatus.Success && !aiState.isFollowUp) {
+                // A summary holds other people's messages, so only its query is kept.
+                if (aiState.status == QuickAnswerStatus.Success && !aiState.isFollowUp && !aiState.isNotificationSummary) {
                     val activeQuery = aiState.activeQuery?.trim().orEmpty()
                     val answer = aiState.answer?.trim().orEmpty()
                     if (activeQuery.isNotEmpty() && answer.isNotEmpty()) {

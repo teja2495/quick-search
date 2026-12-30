@@ -290,6 +290,10 @@ class NotificationDotsListenerService : NotificationListenerService() {
         @Volatile
         private var connected: NotificationDotsListenerService? = null
 
+        /** Every posted notification, or null when the listener isn't connected. A binder call; keep it off Main. */
+        fun postedNotifications(): List<StatusBarNotification>? =
+            connected?.let { service -> runCatching { service.activeNotifications?.toList() }.getOrNull() }
+
         /** Clears a posted notification from the shade; the system ignores ongoing ones. */
         fun cancelNotification(key: String) {
             connected?.let { service -> runCatching { service.cancelNotification(key) } }

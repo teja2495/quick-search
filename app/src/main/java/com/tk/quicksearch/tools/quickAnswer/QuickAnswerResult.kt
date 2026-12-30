@@ -26,8 +26,11 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
 import com.tk.quicksearch.search.core.QuickAnswerState
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.shared.ui.components.TipBanner
@@ -66,11 +69,15 @@ fun QuickAnswerResult(
 
     @Suppress("DEPRECATION")
     val clipboardManager = LocalClipboardManager.current
+    // "No notifications" comes from the app rather than a model, so there is nothing to credit or copy.
+    val isEmptyNotificationSummary =
+            quickAnswerState.isNotificationSummary && quickAnswerState.usedModelId == null
     val showAttribution =
             quickAnswerState.status == QuickAnswerStatus.Success &&
                     !quickAnswerState.answer.isNullOrBlank() &&
                     !quickAnswerState.isQuickSearchHelp &&
-                    !quickAnswerState.isWikipedia
+                    !quickAnswerState.isWikipedia &&
+                    !isEmptyNotificationSummary
     val uriHandler = LocalUriHandler.current
     val wikipediaFooter =
             stringResource(R.string.search_engine_wikipedia).takeIf {
@@ -117,7 +124,7 @@ fun QuickAnswerResult(
             isAttributionClickable = true,
             onGeminiModelInfoClick = onGeminiModelInfoClick,
             onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
-            copyText = quickAnswerState.answer,
+            copyText = quickAnswerState.answer.takeUnless { isEmptyNotificationSummary },
             showSpeakAndShare = true,
             footerText = wikipediaFooter,
             onFooterClick = wikipediaArticleUrl?.let { url -> { uriHandler.openUri(url) } },
@@ -143,6 +150,14 @@ fun QuickAnswerResult(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
                     ) {
+                        if (quickAnswerState.isNotificationSummary && !isLoading) {
+                            Text(
+                                text = stringResource(R.string.notification_summary_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.semantics { heading() },
+                            )
+                        }
                         when (quickAnswerState.status) {
                             QuickAnswerStatus.Loading -> {
                                 // The card draws the loading animation; this holds its height.
@@ -193,6 +208,9 @@ fun QuickAnswerResult(
                             modifier = Modifier.padding(top = DesignTokens.SpacingMedium),
                         )
                     }
+                    if (quickAnswerState.needsNotificationAccess) {
+                        NotificationAccessButton(modifier = Modifier.padding(top = DesignTokens.SpacingMedium))
+                    }
                     if (noMatchQuery != null) {
                         WikipediaNoMatchActions(
                             showAiProvider = hasApiKey,
@@ -225,6 +243,23 @@ private fun QuickSearchHelpContactButton(
     ) {
         Text(
             text = stringResource(R.string.quick_search_help_contact_developer),
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
+
+@Composable
+private fun NotificationAccessButton(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    AppTonalButton(
+        onClick = { NotificationDotsPermission.openNotificationListenerSettings(context) },
+        modifier = modifier,
+        tone = AppButtonTone.Secondary,
+        size = AppButtonSize.ExtraSmall,
+        icon = MaterialSymbols.Notifications,
+    ) {
+        Text(
+            text = stringResource(R.string.notification_summary_allow_access),
             style = MaterialTheme.typography.labelMedium,
         )
     }

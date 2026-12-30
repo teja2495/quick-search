@@ -10,6 +10,7 @@ import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.speedTest.SpeedTestSetting
 
@@ -117,6 +118,19 @@ internal object ToolSettingsRegistry {
                 defaultDescriptionResId = R.string.speed_test_toggle_desc,
                 iconProvider = { MaterialSymbols.Speed },
                 booleanSetting = SpeedTestSetting,
+            ),
+            ToolSettingDefinition(
+                id = NotificationSummarySetting.preferenceKey,
+                settingsOrder = 7,
+                searchSettingsOrder = 8,
+                titleResId = NotificationSummarySetting.titleRes,
+                defaultDescriptionResId = R.string.notification_summary_toggle_desc,
+                iconProvider = { MaterialSymbols.Notifications },
+                requiresLlmApiKey = true,
+                requiresLlmApiKeyDescriptionResId = R.string.currency_converter_requires_gemini_key,
+                booleanSetting = NotificationSummarySetting,
+                searchDestination = AppSettingsTarget.Page(SettingsDetailType.NOTIFICATION_SUMMARY),
+                infoDestination = SettingsDetailType.NOTIFICATION_SUMMARY,
             ),
             ToolSettingDefinition(
                 id = PlaceFinderSetting.preferenceKey,

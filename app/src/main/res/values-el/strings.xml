@@ -1341,6 +1341,15 @@
     <string name="speed_test_error_unavailable">Δεν υπάρχει διαθέσιμος διακομιστής δοκιμής ταχύτητας αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="place_finder_toggle_title">Εύρεση τοποθεσιών</string>
     <string name="place_finder_toggle_desc">Βρείτε τη διεύθυνση, τη βαθμολογία και το τηλέφωνο ενός μέρους με AI</string>
+    <string name="notification_summary_action">Σύνοψη ειδοποιήσεων</string>
+    <string name="notification_summary_title">Περίληψη ειδοποιήσεων</string>
+    <string name="notification_summary_toggle_desc">Λάβετε σύνοψη με AI αναζητώντας «notification summary»</string>
+    <string name="notification_summary_apps_title">Σύνοψη ειδοποιήσεων από</string>
+    <string name="notification_summary_needs_access">Το Quick Search χρειάζεται πρόσβαση στις ειδοποιήσεις για να τις συνοψίσει</string>
+    <string name="notification_summary_allow_access">Να επιτρέπεται η πρόσβαση στις ειδοποιήσεις</string>
+    <string name="notification_summary_read_error">Δεν ήταν δυνατή η ανάγνωση των ειδοποιήσεών σας. Δοκιμάστε ξανά.</string>
+    <string name="notification_summary_empty">Δεν υπάρχουν ειδοποιήσεις για σύνοψη</string>
+    <string name="notification_summary_privacy_note">Οι τρέχουσες ειδοποιήσεις σας αποστέλλονται στον πάροχο AI του επιλεγμένου μοντέλου. Η αναζήτηση ιστού δεν χρησιμοποιείται ποτέ.</string>
     <string name="place_finder_current_location">Χρήση τρέχουσας τοποθεσίας για αποτελέσματα</string>
     <string name="search_hint_place_finder">Αναζήτηση τοποθεσίας</string>
     <string name="place_finder_find">Εύρεση μέρους</string>

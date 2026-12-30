@@ -1341,6 +1341,15 @@
     <string name="speed_test_error_unavailable">अभी कोई स्पीड टेस्ट सर्वर उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="place_finder_toggle_title">स्थान खोजक</string>
     <string name="place_finder_toggle_desc">AI से किसी जगह का पता, रेटिंग और फ़ोन नंबर खोजें</string>
+    <string name="notification_summary_action">नोटिफ़िकेशन का सारांश बनाएं</string>
+    <string name="notification_summary_title">नोटिफ़िकेशन सारांश</string>
+    <string name="notification_summary_toggle_desc">“notification summary” खोजकर AI सारांश पाएं</string>
+    <string name="notification_summary_apps_title">इन ऐप्स के नोटिफ़िकेशन का सारांश बनाएं</string>
+    <string name="notification_summary_needs_access">आपके नोटिफ़िकेशन का सारांश बनाने के लिए Quick Search को नोटिफ़िकेशन एक्सेस चाहिए</string>
+    <string name="notification_summary_allow_access">नोटिफ़िकेशन एक्सेस की अनुमति दें</string>
+    <string name="notification_summary_read_error">आपके नोटिफ़िकेशन पढ़े नहीं जा सके। फिर से कोशिश करें।</string>
+    <string name="notification_summary_empty">सारांश बनाने के लिए कोई नोटिफ़िकेशन नहीं है</string>
+    <string name="notification_summary_privacy_note">आपके मौजूदा नोटिफ़िकेशन चुने गए मॉडल के AI प्रदाता को भेजे जाते हैं। वेब खोज का इस्तेमाल कभी नहीं होता।</string>
     <string name="place_finder_current_location">नतीजों के लिए मौजूदा लोकेशन का इस्तेमाल करें</string>
     <string name="search_hint_place_finder">कोई जगह खोजें</string>
     <string name="place_finder_find">जगह खोजें</string>

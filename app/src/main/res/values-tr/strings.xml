@@ -1341,6 +1341,15 @@
     <string name="speed_test_error_unavailable">Şu anda kullanılabilir hız testi sunucusu yok. Daha sonra tekrar deneyin.</string>
     <string name="place_finder_toggle_title">Yer Bulucu</string>
     <string name="place_finder_toggle_desc">Yapay zekâ ile bir yerin adresini, puanını ve telefon numarasını bulun</string>
+    <string name="notification_summary_action">Bildirimleri özetle</string>
+    <string name="notification_summary_title">Bildirim Özeti</string>
+    <string name="notification_summary_toggle_desc">“notification summary” araması yaparak yapay zeka özeti alın</string>
+    <string name="notification_summary_apps_title">Bildirimleri özetlenecek uygulamalar</string>
+    <string name="notification_summary_needs_access">Quick Search’ün bildirimlerinizi özetlemek için bildirim erişimine ihtiyacı var</string>
+    <string name="notification_summary_allow_access">Bildirim erişimine izin ver</string>
+    <string name="notification_summary_read_error">Bildirimleriniz okunamadı. Tekrar deneyin.</string>
+    <string name="notification_summary_empty">Özetlenecek bildirim yok</string>
+    <string name="notification_summary_privacy_note">Mevcut bildirimleriniz seçilen modelin yapay zeka sağlayıcısına gönderilir. Web araması hiçbir zaman kullanılmaz.</string>
     <string name="place_finder_current_location">Sonuçlar için mevcut konumu kullan</string>
     <string name="search_hint_place_finder">Bir yer arayın</string>
     <string name="place_finder_find">Yeri bul</string>

@@ -1337,6 +1337,15 @@
     <string name="speed_test_error_unavailable">Tidak ada server tes kecepatan yang tersedia saat ini. Coba lagi nanti.</string>
     <string name="place_finder_toggle_title">Pencari Tempat</string>
     <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
+    <string name="notification_summary_action">Ringkas notifikasi</string>
+    <string name="notification_summary_title">Ringkasan Notifikasi</string>
+    <string name="notification_summary_toggle_desc">Dapatkan ringkasan AI dengan menelusuri “notification summary”</string>
+    <string name="notification_summary_apps_title">Ringkas notifikasi dari</string>
+    <string name="notification_summary_needs_access">Quick Search memerlukan akses notifikasi untuk meringkas notifikasi Anda</string>
+    <string name="notification_summary_allow_access">Izinkan akses notifikasi</string>
+    <string name="notification_summary_read_error">Tidak dapat membaca notifikasi Anda. Coba lagi.</string>
+    <string name="notification_summary_empty">Tidak ada notifikasi untuk diringkas</string>
+    <string name="notification_summary_privacy_note">Notifikasi Anda saat ini dikirim ke penyedia AI dari model yang dipilih. Penelusuran web tidak pernah digunakan.</string>
     <string name="place_finder_current_location">Gunakan lokasi saat ini untuk hasil</string>
     <string name="search_hint_place_finder">Cari tempat</string>
     <string name="place_finder_find">Cari tempat</string>

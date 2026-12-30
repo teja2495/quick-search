@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.data.userAppPreferences
 import android.content.Context
 import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.data.CalendarRepository
+import com.tk.quicksearch.search.data.preferences.NotificationSummaryPreferences
 import com.tk.quicksearch.search.data.preferences.SpeedTestPreferences
 import com.tk.quicksearch.search.glance.TodayGlanceEvents
 import com.tk.quicksearch.search.glance.loadTodayGlanceEvents
@@ -43,6 +44,7 @@ open class UserAppPreferencesCore(protected val context: Context) {
     protected val taskerIntentPreferences by lazy { TaskerIntentPreferences(context) }
     protected val weatherPreferences by lazy { WeatherPreferences(context) }
     protected val speedTestPreferences by lazy { SpeedTestPreferences(context) }
+    val notificationSummary by lazy { NotificationSummaryPreferences(context) }
     protected val searchEnginePreferences by lazy { SearchEnginePreferences(context) }
     protected val aliasPreferences by lazy { AliasPreferences(context) }
     protected val customLlmProviderPreferences by lazy { CustomLlmProviderPreferences(context) }

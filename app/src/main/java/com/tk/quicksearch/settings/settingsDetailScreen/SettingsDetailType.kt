@@ -277,6 +277,11 @@ enum class SettingsDetailType(
         level = 3,
         fallbackBackDestination = { SettingsDetailType.TOOLS },
     ),
+    NOTIFICATION_SUMMARY(
+        titleResId = R.string.notification_summary_title,
+        level = 3,
+        fallbackBackDestination = { SettingsDetailType.TOOLS },
+    ),
     CUSTOM_TOOL_EDITOR(
         titleResId = R.string.settings_custom_tool_editor_title,
         level = 3,

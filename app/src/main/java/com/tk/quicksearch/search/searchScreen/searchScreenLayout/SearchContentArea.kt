@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction
 import com.tk.quicksearch.search.searchScreen.rememberImeSettledHeight
 import com.tk.quicksearch.search.searchScreen.rememberImeTargetVisible
 import com.tk.quicksearch.search.searchScreen.extendAboveImeSlide
@@ -724,10 +725,13 @@ internal fun SearchContentArea(
             }
 
             if (showRetryButton) {
+                val retryNotificationSummary = LocalNotificationSummaryAction.current
                 RetryQuickAnswerButton(
                     onClick = {
                         val retryQuery = quickAnswerState.activeQuery.trim()
-                        if (retryQuery.isNotEmpty()) {
+                        if (quickAnswerState.isNotificationSummary) {
+                            retryNotificationSummary()
+                        } else if (retryQuery.isNotEmpty()) {
                             onSearchTargetClick(
                                 retryQuery,
                                 SearchTarget.Engine(
