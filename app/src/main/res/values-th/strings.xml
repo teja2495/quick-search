@@ -1091,6 +1091,7 @@
     <string name="settings_quick_answer_setup_desc">เพิ่มคีย์ API เพื่อรับคำตอบจาก AI โดยไม่ต้องออกจากแอป</string>
     <string name="settings_quick_answer_thinking_label">การคิด</string>
     <string name="settings_quick_answer_fast_mode_label">โหมดเร็ว</string>
+    <string name="settings_decision_model_label">โมเดลการตัดสินใจ</string>
     <string name="settings_edit_search_engine_dialog_title">แก้ไขเครื่องมือค้นหา</string>
     <string name="settings_gemini_api_config_desc">กำหนดค่าผู้ให้บริการ AI สำหรับการค้นหาและเครื่องมือที่ขับเคลื่อนด้วย AI</string>
     <string name="settings_gemini_api_desc">กำหนดค่าผู้ให้บริการ AI</string>

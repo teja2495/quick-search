@@ -48,6 +48,7 @@ enum class AppSettingsRouteAction : AppSettingsTarget {
     OPEN_EVENTS_IN,
     PINNED_NOTIFICATION_ITEMS,
     AI_MODEL,
+    DECISION_MODEL,
     EXPORT_SETTINGS,
     IMPORT_SETTINGS,
     APP_LANGUAGE,

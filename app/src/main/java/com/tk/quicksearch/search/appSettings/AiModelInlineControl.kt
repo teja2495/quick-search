@@ -25,6 +25,8 @@ import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.isWebSearchAvailable
 import com.tk.quicksearch.tools.quickAnswer.modelSupportsGrounding
 import com.tk.quicksearch.tools.quickAnswer.alwaysSearchesWeb
+import com.tk.quicksearch.tools.quickAnswer.decisionModelSummary
+import com.tk.quicksearch.tools.quickAnswer.rememberDecisionModelState
 import com.tk.quicksearch.tools.quickAnswer.rememberLlmFastMode
 import com.tk.quicksearch.tools.quickAnswer.supportsThinkingControl
 
@@ -112,6 +114,28 @@ internal fun AiModelInlineContent(state: AiModelInlineState) {
             )
         }
     }
+}
+
+/** The decision model in use; tapping the row opens its picker. */
+@Composable
+internal fun DecisionModelInlineContent(configuredProviderIds: Set<QuickAnswerLlmProviderId>) {
+    val state = rememberDecisionModelState(configuredProviderIds) ?: return
+    if (state.isLoading) {
+        AppLoadingIndicator(
+            modifier =
+                Modifier
+                    .padding(top = DesignTokens.SpacingXSmall)
+                    .size(DesignTokens.InlineProgressSize),
+        )
+        return
+    }
+    Text(
+        text = decisionModelSummary(state),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 /** Material 3 filter chip for an on/off model feature, small enough to sit under a result row's subtitle. */

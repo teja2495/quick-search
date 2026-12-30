@@ -556,6 +556,7 @@ abstract class BasePreferences(
         // In-App Browser: sites where the ad blocker is turned off
         const val KEY_IN_APP_BROWSER_AD_ALLOWED_SITES = "in_app_browser_ad_allowed_sites"
         const val KEY_QUICK_ANSWER_LLM_PROVIDER = "direct_search_llm_provider"
+        const val KEY_DECISION_MODEL = "decision_model"
         const val KEY_CUSTOM_LLM_PROVIDERS = "custom_llm_providers"
 
         // AI web search provider keys. The Tavily names predate Keenable and stay for compatibility.

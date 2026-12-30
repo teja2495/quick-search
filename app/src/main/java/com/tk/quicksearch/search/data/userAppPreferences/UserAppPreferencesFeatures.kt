@@ -15,6 +15,7 @@ import com.tk.quicksearch.tools.quickAnswer.CustomLlmProviderConfig
 import com.tk.quicksearch.tools.quickAnswer.LlmModelSelection
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.quickAnswer.isAvailable
+import com.tk.quicksearch.tools.quickAnswer.DecisionModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.WebSearchCredentials
 import com.tk.quicksearch.tools.quickAnswer.WebSearchMode
 import com.tk.quicksearch.tools.quickAnswer.WebSearchProviderId
@@ -186,6 +187,11 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setMultiModelSelections(selections: List<LlmModelSelection>) =
         llmPreferences.setMultiModelSelections(selections)
 
+    fun getDecisionModelSelection(): LlmModelSelection? = llmPreferences.getDecisionModelSelection()
+
+    fun setDecisionModelSelection(selection: LlmModelSelection) =
+        llmPreferences.setDecisionModelSelection(selection)
+
     fun isLlmGroundingEnabled(providerId: QuickAnswerLlmProviderId): Boolean =
         if (providerId.isCustom) {
             customLlmProviderPreferences.getProvider(providerId)?.groundingEnabled ?: true
@@ -228,11 +234,18 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun hasConfiguredAiProviderHint(): Boolean =
         aiStartupPreferences.getBoolean(KEY_HAS_CONFIGURED_AI_PROVIDER, false)
 
+    /** Cheap cached hint that a provider with a Decisions API has a stored API key. */
+    fun hasDecisionModelProviderHint(): Boolean =
+        aiStartupPreferences.getBoolean(KEY_HAS_DECISION_MODEL_PROVIDER, false)
+
     /** Opens encrypted storage only from an AI/settings or long-idle path. */
     fun refreshConfiguredAiProviderHint(): Boolean =
         hasAnyLlmApiKey().also { configured ->
+            val hasDecisionProvider =
+                DecisionModelCatalog.PROVIDER_ORDER.any { !llmPreferences.getApiKey(it).isNullOrBlank() }
             aiStartupPreferences.edit()
                     .putBoolean(KEY_HAS_CONFIGURED_AI_PROVIDER, configured)
+                    .putBoolean(KEY_HAS_DECISION_MODEL_PROVIDER, hasDecisionProvider)
                     .apply()
         }
 

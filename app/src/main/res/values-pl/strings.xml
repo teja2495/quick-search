@@ -1194,6 +1194,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_quick_answer_setup_desc">Dodaj klucz API, aby otrzymywać odpowiedzi AI bez opuszczania aplikacji</string>
     <string name="settings_quick_answer_thinking_label">Myślenie</string>
     <string name="settings_quick_answer_fast_mode_label">Tryb szybki</string>
+    <string name="settings_decision_model_label">Model decyzyjny</string>
     <string name="settings_edit_search_engine_dialog_title">Edytuj wyszukiwarkę</string>
     <string name="settings_gemini_api_config_desc">Skonfiguruj dostawcę AI dla wyszukiwania opartego na AI i narzędzi</string>
     <string name="settings_gemini_api_desc">Skonfiguruj dostawcę AI</string>

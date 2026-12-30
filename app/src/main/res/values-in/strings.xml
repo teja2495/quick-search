@@ -1157,6 +1157,7 @@
     <string name="settings_quick_answer_setup_desc">Tambahkan kunci API untuk mendapatkan jawaban AI tanpa keluar dari aplikasi</string>
     <string name="settings_quick_answer_thinking_label">Berpikir</string>
     <string name="settings_quick_answer_fast_mode_label">Mode Cepat</string>
+    <string name="settings_decision_model_label">Model Keputusan</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Mesin Pencari</string>
     <string name="settings_gemini_api_config_desc">Konfigurasikan penyedia AI Anda untuk pencarian dan alat bertenaga AI</string>
     <string name="settings_gemini_api_desc">Konfigurasi penyedia AI</string>

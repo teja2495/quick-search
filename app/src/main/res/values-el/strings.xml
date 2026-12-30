@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">Προσθέστε ένα κλειδί API για απαντήσεις AI χωρίς να φύγετε από την εφαρμογή</string>
     <string name="settings_quick_answer_thinking_label">Σκέψη</string>
     <string name="settings_quick_answer_fast_mode_label">Γρήγορη λειτουργία</string>
+    <string name="settings_decision_model_label">Μοντέλο αποφάσεων</string>
     <string name="settings_edit_search_engine_dialog_title">Επεξεργασία μηχανής αναζήτησης</string>
     <string name="settings_gemini_api_config_desc">Διαμορφώστε τον πάροχο AI για αναζήτηση και εργαλεία με υποστήριξη AI</string>
     <string name="settings_gemini_api_desc">Διαμόρφωση παρόχου AI</string>

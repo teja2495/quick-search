@@ -51,6 +51,8 @@ fun ModelPickerDialog(
     onProviderModelSelected: (QuickAnswerLlmProviderId, String) -> Unit = { _, modelId ->
         onModelSelected(modelId)
     },
+    /** The models a provider lists before the user searches. */
+    featuredModels: (QuickAnswerLlmProviderId, List<LlmTextModel>) -> List<LlmTextModel> = ::defaultFeaturedModels,
 ) {
     val listState = rememberLazyListState()
     val selectedModel = models.firstOrNull { it.id == selectedModelId }
@@ -63,7 +65,7 @@ fun ModelPickerDialog(
     // Without a query, show only each provider's latest models (plus the selection); search covers all.
     val featuredOptions =
         remember(pickerOptions, selectedProviderId, selectedModelId) {
-            featuredModelPickerOptions(pickerOptions) { option ->
+            featuredModelPickerOptions(pickerOptions, featuredModels) { option ->
                 option.providerId == selectedProviderId && option.model.id == selectedModelId
             }
         }
@@ -202,6 +204,7 @@ internal fun buildModelPickerOptions(
 /** Each provider's latest models, plus any option [keep] accepts (such as the selection). */
 internal fun featuredModelPickerOptions(
     options: List<LlmModelPickerOption>,
+    featuredModels: (QuickAnswerLlmProviderId, List<LlmTextModel>) -> List<LlmTextModel> = ::defaultFeaturedModels,
     keep: (LlmModelPickerOption) -> Boolean,
 ): List<LlmModelPickerOption> {
     val featuredIds =
@@ -228,7 +231,7 @@ internal fun filterModelPickerOptions(
 }
 
 /** The provider's latest models shown before the user searches. */
-private fun featuredModels(
+private fun defaultFeaturedModels(
     providerId: QuickAnswerLlmProviderId,
     models: List<LlmTextModel>,
 ): List<LlmTextModel> =

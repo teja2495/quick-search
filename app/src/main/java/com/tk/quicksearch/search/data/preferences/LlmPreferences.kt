@@ -133,6 +133,13 @@ class LlmPreferences(
         prefs.edit().putString(KEY_MULTI_MODEL_SELECTIONS, encoded.takeIf { it.isNotEmpty() }).apply()
     }
 
+    /** The decision model the user picked, or null to follow the default. */
+    fun getDecisionModelSelection(): LlmModelSelection? =
+        prefs.getString(KEY_DECISION_MODEL, null)?.let(LlmModelSelection::decode)
+
+    fun setDecisionModelSelection(selection: LlmModelSelection) =
+        prefs.edit().putString(KEY_DECISION_MODEL, selection.encode()).apply()
+
     /**
      * The Quick Answer source the user picked in settings, or null if they never picked one. Only a
      * pick is saved, so an unpicked source can follow the API key ([QuickAnswerSource.resolve]).

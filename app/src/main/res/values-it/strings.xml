@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">Aggiungi una chiave API per ottenere risposte AI senza uscire dall’app</string>
     <string name="settings_quick_answer_thinking_label">Pensiero</string>
     <string name="settings_quick_answer_fast_mode_label">Modalità veloce</string>
+    <string name="settings_decision_model_label">Modello decisionale</string>
     <string name="settings_edit_search_engine_dialog_title">Modifica motore di ricerca</string>
     <string name="settings_gemini_api_config_desc">Configura il tuo fornitore AI per la ricerca e gli strumenti basati su intelligenza artificiale</string>
     <string name="settings_gemini_api_desc">Configura fornitore AI</string>

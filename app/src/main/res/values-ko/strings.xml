@@ -1145,6 +1145,7 @@
     <string name="settings_quick_answer_setup_desc">API 키를 추가하면 앱에서 바로 AI 답변을 받을 수 있습니다.</string>
     <string name="settings_quick_answer_thinking_label">추론</string>
     <string name="settings_quick_answer_fast_mode_label">빠른 모드</string>
+    <string name="settings_decision_model_label">결정 모델</string>
     <string name="settings_edit_search_engine_dialog_title">검색 엔진 편집</string>
     <string name="settings_gemini_api_config_desc">AI 검색과 도구에 사용할 AI 제공업체를 설정합니다.</string>
     <string name="settings_gemini_api_desc">AI 제공업체 설정</string>

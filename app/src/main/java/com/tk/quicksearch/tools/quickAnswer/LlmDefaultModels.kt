@@ -43,7 +43,7 @@ object LlmDefaultModels {
         latestVersion(models) { id -> openAiLunaRegex.find(id)?.groupValues?.get(1)?.split('.') }
 
     /** Highest numeric version among matching ids; ties prefer the shorter (alias) id. */
-    private fun latestVersion(
+    internal fun latestVersion(
         models: List<LlmTextModel>,
         versionParts: (String) -> List<String>?,
     ): String? =

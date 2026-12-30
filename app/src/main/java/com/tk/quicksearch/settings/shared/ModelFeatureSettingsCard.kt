@@ -18,7 +18,10 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.tools.quickAnswer.AiProviderBadge
+import com.tk.quicksearch.tools.quickAnswer.DecisionModelPickerDialog
+import com.tk.quicksearch.tools.quickAnswer.DecisionModelState
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.decisionModelSummary
 import com.tk.quicksearch.tools.quickAnswer.aiProviderDisplayName
 import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
@@ -61,7 +64,7 @@ fun rememberWebSearchKeyState(): WebSearchKeyState {
 }
 
 @Composable
-fun ModelFeatureSettingsCard(
+internal fun ModelFeatureSettingsCard(
     selectedModelId: String,
     selectedProviderId: QuickAnswerLlmProviderId = QuickAnswerLlmProviderId.GEMINI,
     availableModels: List<LlmTextModel>,
@@ -84,8 +87,11 @@ fun ModelFeatureSettingsCard(
     groundingCheckboxEnabled: Boolean = true,
     webSearchKeyState: WebSearchKeyState = rememberWebSearchKeyState(),
     isLoading: Boolean = false,
+    /** Adds a row to pick the decision model, where the feature lets the user choose one. */
+    decisionModel: DecisionModelState? = null,
 ) {
     var showModelDialog by remember { mutableStateOf(false) }
+    var showDecisionModelDialog by remember { mutableStateOf(false) }
 
     val modelOptions =
         remember(availableModels) {
@@ -168,6 +174,12 @@ fun ModelFeatureSettingsCard(
                     count = count,
                 )
             }
+            tile(
+                visible = decisionModel != null,
+                onClick = if (decisionModel?.isLoading == false) ({ showDecisionModelDialog = true }) else null,
+            ) {
+                decisionModel?.let { DecisionModelRow(it) }
+            }
         }
     }
 
@@ -192,4 +204,28 @@ fun ModelFeatureSettingsCard(
             configuredProviderIds = configuredProviderIds,
         )
     }
+
+    if (showDecisionModelDialog && decisionModel != null) {
+        DecisionModelPickerDialog(state = decisionModel, onDismiss = { showDecisionModelDialog = false })
+    }
+}
+
+@Composable
+private fun DecisionModelRow(state: DecisionModelState) {
+    SegmentedTileRow(
+        title = stringResource(R.string.settings_decision_model_label),
+        description = if (state.isLoading) null else decisionModelSummary(state),
+        leading = { AiProviderBadge(providerId = state.selection?.providerId ?: state.providerIds.first()) },
+        trailing = {
+            if (state.isLoading) {
+                AppLoadingIndicator(modifier = Modifier.size(DesignTokens.InlineProgressSize))
+            } else {
+                Icon(
+                    imageVector = MaterialSymbols.UnfoldMore,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+    )
 }

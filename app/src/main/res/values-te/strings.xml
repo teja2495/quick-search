@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">యాప్ నుండి బయటకు వెళ్లకుండా AI సమాధానాలు పొందడానికి API కీని జోడించండి</string>
     <string name="settings_quick_answer_thinking_label">ఆలోచించడం (Thinking)</string>
     <string name="settings_quick_answer_fast_mode_label">ఫాస్ట్ మోడ్</string>
+    <string name="settings_decision_model_label">నిర్ణయ మోడల్</string>
     <string name="settings_edit_search_engine_dialog_title">శోధన ఇంజిన్‌ను సవరించండి</string>
     <string name="settings_gemini_api_config_desc">AI-ఆధారిత శోధన మరియు సాధనాల కోసం మీ AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>
     <string name="settings_gemini_api_desc">AI ప్రొవైడర్‌ను కాన్ఫిగర్ చేయండి</string>

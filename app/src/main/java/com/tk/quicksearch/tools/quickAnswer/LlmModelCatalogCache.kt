@@ -8,20 +8,25 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
 
+private const val TIMESTAMP_PREFIX = "fetched_at/"
+private const val KEY_ID = "id"
+private const val KEY_DISPLAY_NAME = "name"
+private const val KEY_SYSTEM_INSTRUCTIONS = "system"
+private const val KEY_GROUNDING = "grounding"
+
+/** The text models of every provider. */
+object LlmModelCatalogCache : LlmModelCatalogStore("llm_model_catalog_cache") {
+    const val STARTUP_MAX_AGE_MS = 6L * 60 * 60 * 1_000
+    const val SETTINGS_MAX_AGE_MS = 10L * 60 * 1_000
+}
+
 /**
  * Process-wide memory of the last live model catalog per provider, also kept on disk so model
  * pickers show the previous list immediately while a fresh one loads in the background.
  */
-object LlmModelCatalogCache {
-    private const val PREFS_NAME = "llm_model_catalog_cache"
-    const val STARTUP_MAX_AGE_MS = 6L * 60 * 60 * 1_000
-    const val SETTINGS_MAX_AGE_MS = 10L * 60 * 1_000
-    private const val TIMESTAMP_PREFIX = "fetched_at/"
-    private const val KEY_ID = "id"
-    private const val KEY_DISPLAY_NAME = "name"
-    private const val KEY_SYSTEM_INSTRUCTIONS = "system"
-    private const val KEY_GROUNDING = "grounding"
-
+abstract class LlmModelCatalogStore internal constructor(
+    private val prefsName: String,
+) {
     private val catalogs = ConcurrentHashMap<QuickAnswerLlmProviderId, List<LlmTextModel>>()
 
     private val fetchedAt = ConcurrentHashMap<QuickAnswerLlmProviderId, Long>()
@@ -38,7 +43,7 @@ object LlmModelCatalogCache {
         if (restored) return
         synchronized(this) {
             if (restored) return
-            val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val prefs = context.applicationContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             prefs.all.forEach { (key, value) ->
                 if (key.startsWith(TIMESTAMP_PREFIX)) {
                     (value as? Long)?.let { fetchedAt[QuickAnswerLlmProviderId(key.removePrefix(TIMESTAMP_PREFIX))] = it }
@@ -61,7 +66,7 @@ object LlmModelCatalogCache {
         catalogs[providerId] = models
         fetchedAt[providerId] = now
         context.applicationContext
-            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getSharedPreferences(prefsName, Context.MODE_PRIVATE)
             .edit()
             .putString(providerId.storageValue, encode(models))
             .putLong(TIMESTAMP_PREFIX + providerId.storageValue, now)

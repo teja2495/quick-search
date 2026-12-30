@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">ऐप छोड़े बिना AI जवाब पाने के लिए API key जोड़ें</string>
     <string name="settings_quick_answer_thinking_label">विचार</string>
     <string name="settings_quick_answer_fast_mode_label">फ़ास्ट मोड</string>
+    <string name="settings_decision_model_label">निर्णय मॉडल</string>
     <string name="settings_edit_search_engine_dialog_title">सर्च इंजन संपादित करें</string>
     <string name="settings_gemini_api_config_desc">AI-आधारित खोज और टूल्स के लिए अपना AI provider कॉन्फ़िगर करें</string>
     <string name="settings_gemini_api_desc">AI provider कॉन्फ़िगर करें</string>

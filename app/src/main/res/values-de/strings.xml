@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">API-Schlüssel hinzufügen, um KI-Antworten direkt in der App zu erhalten</string>
     <string name="settings_quick_answer_thinking_label">Nachdenken</string>
     <string name="settings_quick_answer_fast_mode_label">Schneller Modus</string>
+    <string name="settings_decision_model_label">Entscheidungsmodell</string>
     <string name="settings_edit_search_engine_dialog_title">Suchmaschine bearbeiten</string>
     <string name="settings_gemini_api_config_desc">AI-Anbieter für KI-gestützte Suche und Tools konfigurieren</string>
     <string name="settings_gemini_api_desc">AI-Anbieter konfigurieren</string>

@@ -1162,6 +1162,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_quick_answer_setup_desc">APIキーを追加すると、アプリ内でAIの回答を取得できます</string>
     <string name="settings_quick_answer_thinking_label">思考プロセス</string>
     <string name="settings_quick_answer_fast_mode_label">高速モード</string>
+    <string name="settings_decision_model_label">判定モデル</string>
     <string name="settings_edit_search_engine_dialog_title">検索エンジンを編集</string>
     <string name="settings_gemini_api_config_desc">AI検索やツール用のAIプロバイダーを設定</string>
     <string name="settings_gemini_api_desc">AIプロバイダーを設定</string>

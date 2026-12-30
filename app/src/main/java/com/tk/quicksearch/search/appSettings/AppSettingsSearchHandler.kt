@@ -163,6 +163,8 @@ class AppSettingsSearchHandler(
                     userPreferences.areAppSuggestionsEnabled()
                 AppSettingVisibilityRule.AI_PROVIDER ->
                     userPreferences.hasConfiguredAiProviderHint()
+                AppSettingVisibilityRule.DECISION_MODEL ->
+                    userPreferences.hasDecisionModelProviderHint()
                 AppSettingVisibilityRule.PLACE_FINDER_LOCATION ->
                     userPreferences.hasConfiguredAiProviderHint() &&
                         userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
@@ -254,6 +256,8 @@ class AppSettingsSearchHandler(
                     setting.id == AI_CURRENT_LOCATION_ID ||
                     setting.destination == AppSettingsRouteAction.AI_MODEL ->
                     AppSettingVisibilityRule.AI_PROVIDER
+                setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
+                    AppSettingVisibilityRule.DECISION_MODEL
                 setting.id == PLACE_FINDER_LOCATION_ID ->
                     AppSettingVisibilityRule.PLACE_FINDER_LOCATION
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->

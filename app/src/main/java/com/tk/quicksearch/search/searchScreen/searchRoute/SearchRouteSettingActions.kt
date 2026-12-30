@@ -276,6 +276,8 @@ internal fun rememberRouteSettingActions(
                             activeDialog.value = AppSettingRouteDialog.PINNED_NOTIFICATION_ITEMS
                         AppSettingsRouteAction.AI_MODEL ->
                             activeDialog.value = AppSettingRouteDialog.AI_MODEL
+                        AppSettingsRouteAction.DECISION_MODEL ->
+                            activeDialog.value = AppSettingRouteDialog.DECISION_MODEL
                         AppSettingsRouteAction.EXPORT_SETTINGS ->
                             activeDialog.value = AppSettingRouteDialog.EXPORT_SETTINGS
                         AppSettingsRouteAction.IMPORT_SETTINGS ->

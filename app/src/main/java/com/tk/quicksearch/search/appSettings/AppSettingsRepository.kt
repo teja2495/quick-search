@@ -96,6 +96,12 @@ class AppSettingsRepository(
                 destination = AppSettingsRouteAction.AI_MODEL,
                 keywords = listOf("ai model", "llm", "thinking", "web search", "grounding", "fast mode"),
             )
+            addNavigation(
+                id = "app_settings_decision_model",
+                titleRes = R.string.settings_decision_model_label,
+                destination = AppSettingsRouteAction.DECISION_MODEL,
+                keywords = listOf("decisions api", "ai model", "llm"),
+            )
             addPageShortcut(SettingsDetailType.API_KEY_SETUP)
             addPageShortcut(SettingsDetailType.TOOLS)
             addPageShortcut(SettingsDetailType.AT_A_GLANCE)

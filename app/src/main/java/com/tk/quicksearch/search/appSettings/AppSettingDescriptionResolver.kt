@@ -13,11 +13,12 @@ internal class AppSettingDescriptionResolver(private val context: Context) {
         setting: AppSettingResult,
         queryContext: SearchQueryContext,
     ): String? {
-        // The AI model row shows the selected model inline, so it keeps no keyword description.
+        // The AI and decision model rows show the selected model inline, so they keep no keyword description.
         if (
             !setting.isNavigateAction ||
             queryContext.tokens.isEmpty() ||
-            setting.destination == AppSettingsRouteAction.AI_MODEL
+            setting.destination == AppSettingsRouteAction.AI_MODEL ||
+            setting.destination == AppSettingsRouteAction.DECISION_MODEL
         ) {
             return setting.description
         }

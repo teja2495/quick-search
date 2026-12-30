@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">ایپ کو چھوڑے بغیر AI جوابات حاصل کرنے کے لیے ایک API کلید شامل کریں</string>
     <string name="settings_quick_answer_thinking_label">تھنکنگ</string>
     <string name="settings_quick_answer_fast_mode_label">فاسٹ موڈ</string>
+    <string name="settings_decision_model_label">فیصلہ ماڈل</string>
     <string name="settings_edit_search_engine_dialog_title">سرچ انجن میں ترمیم کریں</string>
     <string name="settings_gemini_api_config_desc">AI سرچ اور ٹولز کے لیے اپنا AI فراہم کنندہ ترتیب دیں</string>
     <string name="settings_gemini_api_desc">AI فراہم کنندہ کو ترتیب دیں</string>

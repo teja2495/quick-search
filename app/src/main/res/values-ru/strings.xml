@@ -1188,6 +1188,7 @@
     <string name="settings_quick_answer_setup_desc">Добавьте API-ключ, чтобы получать ответы ИИ, не выходя из приложения</string>
     <string name="settings_quick_answer_thinking_label">Рассуждения</string>
     <string name="settings_quick_answer_fast_mode_label">Быстрый режим</string>
+    <string name="settings_decision_model_label">Модель решений</string>
     <string name="settings_edit_search_engine_dialog_title">Редактировать поисковую систему</string>
     <string name="settings_gemini_api_config_desc">Настройте AI-провайдера для поиска и инструментов на базе искусственного интеллекта</string>
     <string name="settings_gemini_api_desc">Настройка AI-провайдера</string>

@@ -1175,6 +1175,7 @@
     <string name="settings_quick_answer_setup_desc">Додайте ключ API, щоб отримувати відповіді ШІ прямо в застосунку</string>
     <string name="settings_quick_answer_thinking_label">Мислення</string>
     <string name="settings_quick_answer_fast_mode_label">Швидкий режим</string>
+    <string name="settings_decision_model_label">Модель рішень</string>
     <string name="settings_edit_search_engine_dialog_title">Редагувати пошукову систему</string>
     <string name="settings_gemini_api_config_desc">Налаштуйте свого постачальника ШІ для пошуку та інструментів на основі ШІ</string>
     <string name="settings_gemini_api_desc">Налаштувати постачальника ШІ</string>

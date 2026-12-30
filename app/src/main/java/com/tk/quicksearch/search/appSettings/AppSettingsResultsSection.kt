@@ -390,7 +390,10 @@ internal fun AppSettingResultRow(
                 selectedRowCount = appSettingAppResultRowCount,
                 onSelectRowCount = onAppSettingAppResultRowCountChange,
             )
-        } else if (setting.destination == AppSettingsRouteAction.AI_MODEL) {
+        } else if (
+            setting.destination == AppSettingsRouteAction.AI_MODEL ||
+            setting.destination == AppSettingsRouteAction.DECISION_MODEL
+        ) {
             Icon(
                 imageVector = MaterialSymbols.UnfoldMore,
                 contentDescription = null,

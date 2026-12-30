@@ -1216,6 +1216,7 @@
     <string name="settings_quick_answer_setup_desc">أضف مفتاح API للحصول على إجابات AI دون مغادرة التطبيق</string>
     <string name="settings_quick_answer_thinking_label">التفكير</string>
     <string name="settings_quick_answer_fast_mode_label">الوضع السريع</string>
+    <string name="settings_decision_model_label">نموذج القرار</string>
     <string name="settings_edit_search_engine_dialog_title">تعديل محرك البحث</string>
     <string name="settings_gemini_api_config_desc">إعداد مزود AI المفضل لديك لتفعيل ميزات البحث والأدوات المدعومة بـ AI</string>
     <string name="settings_gemini_api_desc">إعداد مزود AI</string>

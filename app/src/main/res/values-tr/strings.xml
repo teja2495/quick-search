@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">Uygulamadan çıkmadan AI yanıtları almak için bir API anahtarı ekleyin</string>
     <string name="settings_quick_answer_thinking_label">Düşünme</string>
     <string name="settings_quick_answer_fast_mode_label">Hızlı Mod</string>
+    <string name="settings_decision_model_label">Karar modeli</string>
     <string name="settings_edit_search_engine_dialog_title">Arama motorunu düzenle</string>
     <string name="settings_gemini_api_config_desc">AI destekli arama ve araçlar için AI sağlayıcını yapılandır</string>
     <string name="settings_gemini_api_desc">AI sağlayıcısını yapılandır</string>

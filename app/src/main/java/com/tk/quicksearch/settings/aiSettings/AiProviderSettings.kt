@@ -29,6 +29,7 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
+import com.tk.quicksearch.tools.quickAnswer.rememberDecisionModelState
 import com.tk.quicksearch.settings.shared.ModelFeatureSettingsCard
 import com.tk.quicksearch.settings.shared.SettingsInlineTextCard
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -107,6 +108,7 @@ fun AiProviderSettingsSection(
                                 onSetActiveLlmGroundingEnabled(checked)
                         },
                         showThinkingCheckbox = showThinkingCheckbox,
+                        decisionModel = rememberDecisionModelState(apiKeyLast4ByProvider.keys),
                 )
 
                 // Both are sent as instructions, so a model without them turns both off.

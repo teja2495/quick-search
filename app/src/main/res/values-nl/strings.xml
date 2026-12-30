@@ -1166,6 +1166,7 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_quick_answer_setup_desc">Voeg een API-sleutel toe voor AI-antwoorden zonder de app te verlaten</string>
     <string name="settings_quick_answer_thinking_label">Nadenken</string>
     <string name="settings_quick_answer_fast_mode_label">Snelle modus</string>
+    <string name="settings_decision_model_label">Beslissingsmodel</string>
     <string name="settings_edit_search_engine_dialog_title">Zoekmachine bewerken</string>
     <string name="settings_gemini_api_config_desc">Configureer je AI-provider voor AI-gestuurd zoeken en tools</string>
     <string name="settings_gemini_api_desc">AI-provider configureren</string>

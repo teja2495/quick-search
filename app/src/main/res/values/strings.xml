@@ -1186,6 +1186,7 @@
     <string name="settings_quick_answer_setup_desc">Add an API key to get AI answers without leaving the app</string>
     <string name="settings_quick_answer_thinking_label">Thinking</string>
     <string name="settings_quick_answer_fast_mode_label">Fast Mode</string>
+    <string name="settings_decision_model_label">Decision Model</string>
     <string name="settings_edit_search_engine_dialog_title">Edit Search Engine</string>
     <string name="settings_gemini_api_config_desc">Configure your AI provider for AI-powered search and tools</string>
     <string name="settings_gemini_api_desc">Configure AI provider</string>

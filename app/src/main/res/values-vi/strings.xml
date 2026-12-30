@@ -1146,6 +1146,7 @@
     <string name="settings_quick_answer_setup_desc">Thêm khóa API để nhận câu trả lời AI mà không cần rời khỏi ứng dụng</string>
     <string name="settings_quick_answer_thinking_label">Suy nghĩ</string>
     <string name="settings_quick_answer_fast_mode_label">Chế độ nhanh</string>
+    <string name="settings_decision_model_label">Mô hình quyết định</string>
     <string name="settings_edit_search_engine_dialog_title">Chỉnh sửa công cụ tìm kiếm</string>
     <string name="settings_gemini_api_config_desc">Định cấu hình nhà cung cấp AI của bạn cho các công cụ và tìm kiếm được hỗ trợ bởi AI</string>
     <string name="settings_gemini_api_desc">Định cấu hình nhà cung cấp AI</string>

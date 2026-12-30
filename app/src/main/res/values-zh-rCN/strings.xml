@@ -1146,6 +1146,7 @@
     <string name="settings_quick_answer_setup_desc">添加 API 密钥，无需离开应用即可获取 AI 回答</string>
     <string name="settings_quick_answer_thinking_label">思考过程</string>
     <string name="settings_quick_answer_fast_mode_label">快速模式</string>
+    <string name="settings_decision_model_label">决策模型</string>
     <string name="settings_edit_search_engine_dialog_title">编辑搜索引擎</string>
     <string name="settings_gemini_api_config_desc">配置您的 AI 提供商来支持 AI 搜索和专属工具</string>
     <string name="settings_gemini_api_desc">配置 AI 提供商</string>

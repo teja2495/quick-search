@@ -147,7 +147,8 @@ internal val AppSettingResult.hasInlineControl: Boolean
             id == ALL_APPS_SETTING_ID ||
             id == BooleanSettings.IN_APP_BROWSER_FULL_SCREEN.setting.searchId ||
             id == BooleanSettings.APP_USAGE_FROM_SYSTEM.setting.searchId ||
-            destination == AppSettingsRouteAction.AI_MODEL
+            destination == AppSettingsRouteAction.AI_MODEL ||
+            destination == AppSettingsRouteAction.DECISION_MODEL
 
 @Composable
 internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
@@ -250,6 +251,8 @@ internal fun AppSettingInlineControlContent(setting: AppSettingResult) {
                 modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
             )
         setting.destination == AppSettingsRouteAction.AI_MODEL -> AiModelInlineContent(controls.aiModel)
+        setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
+            DecisionModelInlineContent(controls.aiModel.configuredProviderIds)
     }
 }
 

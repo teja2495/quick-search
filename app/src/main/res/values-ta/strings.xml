@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">பயன்பாட்டிலிருந்து வெளியேறாமல் AI பதில்களைப் பெற, API விசையைச் சேர்க்கவும்</string>
     <string name="settings_quick_answer_thinking_label">சிந்தனை முறை</string>
     <string name="settings_quick_answer_fast_mode_label">வேகப் பயன்முறை</string>
+    <string name="settings_decision_model_label">முடிவெடுக்கும் மாதிரி</string>
     <string name="settings_edit_search_engine_dialog_title">தேடுபொறியைத் திருத்து</string>
     <string name="settings_gemini_api_config_desc">AI இயங்கும் தேடல் மற்றும் கருவிகளுக்கு உங்கள் AI வழங்குநரை உள்ளமைக்கவும்</string>
     <string name="settings_gemini_api_desc">AI வழங்குநரை உள்ளமைக்கவும்</string>

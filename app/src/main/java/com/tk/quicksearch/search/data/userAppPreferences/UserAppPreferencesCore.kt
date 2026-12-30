@@ -16,6 +16,7 @@ import com.tk.quicksearch.search.searchHistory.SearchHistoryPreferences
 
 internal const val AI_STARTUP_PREFS_NAME = "ai_startup_state"
 internal const val KEY_HAS_CONFIGURED_AI_PROVIDER = "has_configured_ai_provider"
+internal const val KEY_HAS_DECISION_MODEL_PROVIDER = "has_decision_model_provider"
 
 open class UserAppPreferencesCore(protected val context: Context) {
 

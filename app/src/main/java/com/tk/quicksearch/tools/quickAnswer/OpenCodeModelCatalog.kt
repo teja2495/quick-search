@@ -83,8 +83,8 @@ object OpenCodeModelCatalog {
 
     /**
      * Endpoint format per model, following the endpoint tables in opencode.ai/docs/zen and
-     * opencode.ai/docs/go. Null for formats this client does not speak (Gemini's Google format and
-     * Jev's systemone format), which are left out of the picker.
+     * opencode.ai/docs/go. Null for formats this client does not speak (Gemini's Google format) and
+     * for decision models, which are left out of the text model picker.
      */
     fun apiFormatFor(
         tier: OpenCodeTier,
@@ -92,7 +92,7 @@ object OpenCodeModelCatalog {
     ): OpenCodeApiFormat? {
         val id = modelId.trim().lowercase()
         return when {
-            id.startsWith("gemini-") || id.startsWith("jev-") -> null
+            id.startsWith("gemini-") || DecisionModelCatalog.isOpenCodeDecisionModel(id) -> null
             id.startsWith("claude-") || id in MESSAGES_MODELS.getValue(tier) -> OpenCodeApiFormat.MESSAGES
             id == "grok-code" -> OpenCodeApiFormat.CHAT_COMPLETIONS
             id.startsWith("gpt-") || id.startsWith("grok-") || id.startsWith("muse-spark") ->

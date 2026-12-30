@@ -1160,6 +1160,7 @@
     <string name="settings_quick_answer_setup_desc">অ্যাপ ছাড়াই AI উত্তর পেতে একটি API কী যোগ করুন</string>
     <string name="settings_quick_answer_thinking_label">চিন্তা করছে</string>
     <string name="settings_quick_answer_fast_mode_label">দ্রুত মোড</string>
+    <string name="settings_decision_model_label">সিদ্ধান্ত মডেল</string>
     <string name="settings_edit_search_engine_dialog_title">অনুসন্ধান ইঞ্জিন সম্পাদনা করুন</string>
     <string name="settings_gemini_api_config_desc">AI-চালিত অনুসন্ধান এবং সরঞ্জামগুলির জন্য আপনার AI প্রদানকারীকে কনফিগার করুন।</string>
     <string name="settings_gemini_api_desc">AI প্রদানকারী কনফিগার করুন</string>
