@@ -1,6 +1,7 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncherHost
+import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpLauncher
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -19,13 +20,11 @@ import com.tk.quicksearch.settings.appShortcutsSettings.AppShortcutsSettingsSect
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 import androidx.compose.foundation.layout.ColumnScope
-import android.content.Context
 
 @Composable
 internal fun ColumnScope.AppShortcutsDetailContent(
     state: SettingsScreenState,
     callbacks: SettingsScreenCallbacks,
-    context: Context,
     isLoading: Boolean,
     searchQuery: String,
     collapseAllTrigger: Int,
@@ -35,6 +34,8 @@ internal fun ColumnScope.AppShortcutsDetailContent(
     focusPackageName: String?,
     onFocusHandled: () -> Unit,
 ) {
+                val speedBumpLauncher = rememberSpeedBumpLauncher()
+                SpeedBumpLauncherHost(speedBumpLauncher, state.selectedIconPackPackage, state.appIconShape)
 
                 AppShortcutsSettingsSection(
                     shortcuts = state.allAppShortcuts,
@@ -46,7 +47,7 @@ internal fun ColumnScope.AppShortcutsDetailContent(
                     onShortcutEnabledChange = callbacks.onToggleAppShortcutEnabled,
                     onAllAppShortcutsEnabledChange = callbacks.onToggleAllAppShortcutsEnabled,
                     onShortcutNameClick = { shortcut ->
-                        AppLockGate.runAfterUnlock(context, shortcut.packageName, shortcut.appLabel) {
+                        speedBumpLauncher.launchShortcut(shortcut) {
                             callbacks.onLaunchAppShortcut(shortcut)
                         }
                     },

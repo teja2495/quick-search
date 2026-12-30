@@ -280,7 +280,6 @@ internal fun SettingsNestedDetailScreen(
                 AppShortcutsDetailContent(
                     state = state,
                     callbacks = callbacks,
-                    context = context,
                     isLoading = isAppShortcutsLoading,
                     searchQuery = appShortcutsSearchQuery,
                     collapseAllTrigger = appShortcutsCollapseAllTrigger,

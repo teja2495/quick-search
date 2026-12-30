@@ -44,10 +44,9 @@ import com.tk.quicksearch.search.apps.AppLabelText
 import com.tk.quicksearch.search.apps.RegularAppIconSize
 import com.tk.quicksearch.search.apps.rememberPinnedGridDragModifier
 import com.tk.quicksearch.search.apps.swipeGestures.swipeGestures
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
-import com.tk.quicksearch.search.apps.speedBump.SpeedBump
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLaunchWatcher
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpOverlay
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncher
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncherHost
+import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpLauncher
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.data.preferences.UiPreferences
@@ -379,14 +378,18 @@ internal fun BoxScope.FolderPanelGridItem(
         )
     }
 
+    // Outside the popup, which closes on tap: the pause has to outlive it.
+    val speedBumpLauncher = rememberSpeedBumpLauncher()
     if (isOpen) {
         PanelFolderPopup(
             folder = folder,
             appearance = appearance,
             actions = actions,
+            speedBumpLauncher = speedBumpLauncher,
             onDismiss = { isOpen = false },
         )
     }
+    SpeedBumpLauncherHost(speedBumpLauncher, appearance.iconPackPackage, appearance.appIconShape)
 }
 
 /**
@@ -398,19 +401,10 @@ private fun PanelFolderPopup(
     folder: ResolvedAppFolder,
     appearance: PanelFolderAppearance,
     actions: WidgetPanelFolderActions,
+    speedBumpLauncher: SpeedBumpLauncher,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    var speedBumpApp by remember { mutableStateOf<AppInfo?>(null) }
-    val launchApp: (AppInfo) -> Unit = { app ->
-        if (SpeedBump.shouldShow(context, app.packageName)) {
-            speedBumpApp = app
-        } else {
-            AppLockGate.runAfterUnlock(context, app.packageName, app.appName) {
-                actions.launchApp(app, context)
-            }
-        }
-    }
     FolderContentsPopup(
         folder = folder,
         actions = actions.folderActions,
@@ -429,13 +423,14 @@ private fun PanelFolderPopup(
                             onClick = {
                                 dismiss()
                                 when (member) {
-                                    is AppFolderMember.App -> launchApp(member.app)
+                                    is AppFolderMember.App ->
+                                        speedBumpLauncher.launchApp(member.app) {
+                                            actions.launchApp(member.app, context)
+                                        }
                                     is AppFolderMember.Shortcut ->
-                                        AppLockGate.runAfterUnlock(
-                                            context,
-                                            member.shortcut.packageName,
-                                            member.shortcut.appLabel,
-                                        ) { actions.launchShortcut(member.shortcut) }
+                                        speedBumpLauncher.launchShortcut(member.shortcut) {
+                                            actions.launchShortcut(member.shortcut)
+                                        }
                                 }
                             },
                             modifier = Modifier.weight(1f),
@@ -445,21 +440,6 @@ private fun PanelFolderPopup(
                 }
             }
         }
-    }
-    speedBumpApp?.let { app ->
-        SpeedBumpOverlay(
-            appInfo = app,
-            iconPackPackage = appearance.iconPackPackage,
-            appIconShape = appearance.appIconShape,
-            onOpen = {
-                speedBumpApp = null
-                AppLockGate.runAfterUnlock(context, app.packageName, app.appName) {
-                    SpeedBumpLaunchWatcher.allowLaunchFromQuickSearch(app.packageName)
-                    actions.launchApp(app, context)
-                }
-            },
-            onCancel = { speedBumpApp = null },
-        )
     }
 }
 

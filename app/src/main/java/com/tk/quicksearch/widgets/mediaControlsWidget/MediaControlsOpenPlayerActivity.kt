@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import com.tk.quicksearch.media.openMediaSessionPlayer
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
 import com.tk.quicksearch.search.data.MediaPlaybackRepository
 
@@ -22,8 +22,8 @@ class MediaControlsOpenPlayerActivity : FragmentActivity() {
         when {
             !repository.mediaControlsHasAccess() -> NotificationDotsPermission.openNotificationListenerSettings(this)
             controller != null -> {
-                // A locked player stays shut until the prompt succeeds; finish either way after.
-                AppLockGate.runAfterUnlock(this, controller.packageName, onCancelled = ::finish) {
+                // A bumped player waits out its pause and a locked one the prompt; finish either way after.
+                SpeedBumpGate.runBeforeOpening(this, controller.packageName, onCancelled = ::finish) {
                     openMediaSessionPlayer(this, controller)
                     finish()
                 }

@@ -10,9 +10,9 @@ import android.content.Intent
 import android.content.ActivityNotFoundException
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
-import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.DeviceFile
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpOverlay
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncher
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncherHost
 import com.tk.quicksearch.shared.permissions.PermissionSettingsDialog
 import com.tk.quicksearch.settings.calendarSettings.DefaultCalendarDialog
 import com.tk.quicksearch.settings.appearanceSettings.IconPackPickerDialog
@@ -43,9 +43,7 @@ internal fun SearchRouteOverlays(
     defaultCalendarPackage: String?,
     onCalendarSelected: (String?) -> Unit,
     onDefaultCalendarDismiss: () -> Unit,
-    speedBumpApp: AppInfo?,
-    onSpeedBumpOpen: (AppInfo) -> Unit,
-    onSpeedBumpCancel: () -> Unit,
+    speedBumpLauncher: SpeedBumpLauncher,
     previewFile: DeviceFile?,
     onPreviewDismiss: () -> Unit,
     onPreviewOpen: (DeviceFile) -> Unit,
@@ -86,17 +84,7 @@ internal fun SearchRouteOverlays(
 
         AppSettingRouteDialogs(settingActions = appSettingActions, viewModel = viewModel, uiState = uiState)
 
-        speedBumpApp?.let { app ->
-            SpeedBumpOverlay(
-                appInfo = app,
-                iconPackPackage = uiState.selectedIconPackPackage,
-                appIconShape = uiState.appIconShape,
-                onOpen = {
-                    onSpeedBumpOpen(app)
-                },
-                onCancel = onSpeedBumpCancel,
-            )
-        }
+        SpeedBumpLauncherHost(speedBumpLauncher, uiState.selectedIconPackPackage, uiState.appIconShape)
 
         com.tk.quicksearch.search.apps.swipeGestures.AppSwipeGesturePickerHost(
             searchState = uiState,

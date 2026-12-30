@@ -6,10 +6,11 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.apps.appLock.SearchTargetAppLock
 import com.tk.quicksearch.search.contacts.utils.ContactIntentHelpers
 import com.tk.quicksearch.search.core.intentHelpers.IntentHelpers
+import com.tk.quicksearch.search.core.intentHelpers.SearchIntents
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.searchEngines.CustomEngineOpen
 import com.tk.quicksearch.searchEngines.customEngineOpen
@@ -160,7 +161,11 @@ class NavigationHandler(
             }
         if (alternate && !IntentHelpers.hasAlternateSearchUrl(application, trimmedQuery, searchEngine, amazonDomain)) return
         val targetPackages = SearchTargetAppLock.enginePackages(application, trimmedQuery, searchEngine, amazonDomain)
-        AppLockGate.runAfterUnlockAny(application, targetPackages) {
+        SpeedBumpGate.runBeforeSearching(
+            application,
+            targetPackages,
+            openedPackage = { SearchIntents.openedPackage(application, trimmedQuery, searchEngine, amazonDomain, alternate) },
+        ) {
             // Save the query to recent queries
             if (addToSearchHistory && trimmedQuery.isNotEmpty()) {
                 userPreferences.addRecentItem(RecentSearchEntry.Query(trimmedQuery))
@@ -193,7 +198,11 @@ class NavigationHandler(
                 // Long press on another browser opens the In-App Browser; on the In-App Browser it does nothing.
                 if (alternate && target.app.packageName == IN_APP_BROWSER_PACKAGE) return
                 val browserPackage = if (alternate) IN_APP_BROWSER_PACKAGE else target.app.packageName
-                AppLockGate.runAfterUnlockAny(application, SearchTargetAppLock.packagesFor(application, trimmedQuery, target)) {
+                SpeedBumpGate.runBeforeSearching(
+                    application,
+                    SearchTargetAppLock.packagesFor(application, trimmedQuery, target),
+                    openedPackage = { SearchTargetAppLock.browserPackages(browserPackage).firstOrNull() },
+                ) {
                     if (addToSearchHistory && trimmedQuery.isNotEmpty()) {
                         userPreferences.addRecentItem(RecentSearchEntry.Query(trimmedQuery))
                     }
@@ -221,7 +230,7 @@ class NavigationHandler(
                 val open = customEngineOpen(application, target.custom, longPress = alternate)
                 val browserPackage = (open as? CustomEngineOpen.InBrowser ?: return).browser
                 val lockedPackages = SearchTargetAppLock.customPackages(application, trimmedQuery, urlTemplate, browserPackage)
-                AppLockGate.runAfterUnlockAny(application, lockedPackages) {
+                SpeedBumpGate.runBeforeSearching(application, lockedPackages, openedPackage = lockedPackages::firstOrNull) {
                     if (addToSearchHistory && trimmedQuery.isNotEmpty()) {
                         userPreferences.addRecentItem(RecentSearchEntry.Query(trimmedQuery))
                     }

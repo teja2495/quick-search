@@ -7,9 +7,10 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
 import com.tk.quicksearch.app.MainActivity
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.apps.appLock.SearchTargetAppLock
 import com.tk.quicksearch.search.core.intentHelpers.IntentHelpers
+import com.tk.quicksearch.search.core.intentHelpers.SearchIntents
 import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.shared.util.isLikelyWebUrl
 import com.tk.quicksearch.search.data.appShortcutRepository.SearchTargetShortcutMode
@@ -27,7 +28,14 @@ class SearchTargetQueryShortcutActivity : FragmentActivity() {
         AppLanguageManager.applySavedAppLanguage(this)
         super.onCreate(savedInstanceState)
         val shortcutIntent = intent
-        AppLockGate.runAfterUnlockAny(this, shortcutTargetPackages(shortcutIntent), onCancelled = ::finish) {
+        val lockPackages = shortcutTargetPackages(shortcutIntent)
+        SpeedBumpGate.runBeforeSearching(
+            this,
+            lockPackages,
+            // Null when the shortcut was opened from Quick Search, which already ran the pause.
+            openedPackage = { shortcutOpenedPackage(shortcutIntent, lockPackages)?.takeUnless(SpeedBumpGate::consumePass) },
+            onCancelled = ::finish,
+        ) {
             handleShortcutIntent(shortcutIntent)
             finish()
         }
@@ -58,6 +66,21 @@ class SearchTargetQueryShortcutActivity : FragmentActivity() {
                 )
             else -> emptyList()
         }
+    }
+
+    /** The app this shortcut opens; only an engine has more than one candidate in [lockPackages]. */
+    private fun shortcutOpenedPackage(
+        intent: Intent?,
+        lockPackages: List<String>,
+    ): String? {
+        if (intent?.getStringExtra(EXTRA_TARGET_TYPE) != TARGET_TYPE_ENGINE) return lockPackages.firstOrNull()
+        val engine =
+            intent.getStringExtra(EXTRA_ENGINE_NAME)
+                ?.let { runCatching { SearchEngine.valueOf(it) }.getOrNull() }
+                ?.takeUnless { it == SearchEngine.DIRECT_SEARCH }
+                ?: return null
+        val amazonDomain = if (engine == SearchEngine.AMAZON) UserAppPreferences(this).getAmazonDomain() else null
+        return SearchIntents.openedPackage(application, intent.getStringExtra(EXTRA_QUERY)?.trim().orEmpty(), engine, amazonDomain)
     }
 
     private fun handleShortcutIntent(intent: Intent?) {

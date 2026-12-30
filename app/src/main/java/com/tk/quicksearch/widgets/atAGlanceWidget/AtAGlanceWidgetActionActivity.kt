@@ -24,6 +24,7 @@ import com.tk.quicksearch.customInfo.CustomInfoRepository
 import com.tk.quicksearch.customInfo.CustomInfoScheduler
 import com.tk.quicksearch.reminders.ReminderEditorRequests
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.core.intentHelpers.IntentHelpers
 import com.tk.quicksearch.search.data.ContactBirthday
 import com.tk.quicksearch.search.data.ContactBirthdaysRepository
@@ -64,10 +65,16 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
         when (type) {
             AtAGlanceWidgetTapType.NOTIFICATION -> {
                 packageName ?: return finish()
-                // Ask before opening a locked app; finish either way after.
-                AppLockGate.runAfterUnlock(this, packageName, onCancelled = ::finish) {
+                // Pause or ask before opening a bumped or locked app; finish either way after.
+                val open = {
                     launchNotificationTarget(this, packageName, notificationIntent(key))
                     finish()
+                }
+                // No SpeedBump pause: getting back to a call that is under way can't wait.
+                if (GlanceNotificationsStore.ongoingCalls.value.any { it.key == key }) {
+                    AppLockGate.runAfterUnlock(this, packageName, onCancelled = ::finish, action = open)
+                } else {
+                    SpeedBumpGate.runBeforeOpening(this, packageName, onCancelled = ::finish, action = open)
                 }
                 return
             }
@@ -75,7 +82,7 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
             AtAGlanceWidgetTapType.MISSED_CALLS -> {
                 val call = GlanceNotificationsStore.missedCalls.value.firstOrNull { it.key == key }
                 val callPackage = call?.packageName ?: packageName ?: return finish()
-                AppLockGate.runAfterUnlock(this, callPackage, onCancelled = ::finish) {
+                SpeedBumpGate.runBeforeOpening(this, callPackage, onCancelled = ::finish) {
                     if (call != null) openCallHistoryUnlocked(this, call) else launchApp(callPackage)
                     finish()
                 }
@@ -86,7 +93,7 @@ class AtAGlanceWidgetActionActivity : FragmentActivity() {
                 val now = System.currentTimeMillis()
                 val alarm = repository.nextWithinFortyFiveMinutes(now) ?: repository.tomorrowsFirstAlarm(now)
                 if (alarm != null) {
-                    AppLockGate.runAfterUnlock(this, alarm.showIntent?.creatorPackage ?: this.packageName, onCancelled = ::finish) {
+                    SpeedBumpGate.runBeforeOpening(this, alarm.showIntent?.creatorPackage ?: this.packageName, onCancelled = ::finish) {
                         repository.open(alarm)
                         finish()
                     }

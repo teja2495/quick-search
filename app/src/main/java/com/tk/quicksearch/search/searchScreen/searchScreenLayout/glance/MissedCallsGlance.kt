@@ -45,7 +45,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.glance.MissedCallNotification
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -281,10 +281,10 @@ internal fun openCallHistory(
     context: Context,
     latest: MissedCallNotification,
 ) {
-    AppLockGate.runAfterUnlock(context, latest.packageName) { openCallHistoryUnlocked(context, latest) }
+    SpeedBumpGate.runBeforeOpening(context, latest.packageName) { openCallHistoryUnlocked(context, latest) }
 }
 
-/** [openCallHistory] for callers that have already passed the app lock. */
+/** [openCallHistory] for callers that have already passed the SpeedBump pause and app lock. */
 internal fun openCallHistoryUnlocked(
     context: Context,
     latest: MissedCallNotification,

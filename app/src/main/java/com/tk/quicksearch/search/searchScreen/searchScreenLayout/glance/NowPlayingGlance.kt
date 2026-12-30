@@ -6,7 +6,7 @@ import com.tk.quicksearch.shared.ui.theme.AppColors
 import androidx.compose.ui.semantics.Role
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -401,7 +401,7 @@ private fun rememberLiveNowPlayingGlance(enabled: Boolean): NowPlayingGlance? {
             dismissal.sawNonPlayingState = false
         },
         open = {
-            AppLockGate.runAfterUnlock(context, activeController.packageName) {
+            SpeedBumpGate.runBeforeOpening(context, activeController.packageName) {
                 openMediaSessionPlayer(context, activeController)
             }
         },

@@ -7,6 +7,7 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Bundle
+import androidx.activity.ComponentActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -159,6 +160,10 @@ object AppLockGate {
         }
     }
 
+    /** The activity behind [context], or the one on screen when [context] is the application. */
+    internal fun hostActivity(context: Context): ComponentActivity? =
+        (context.findComponentActivity() ?: resumedActivity?.get())?.takeUnless { it.isFinishing || it.isDestroyed }
+
     /** Errors the user caused or that need no explanation; everything else is shown. */
     private val SilentErrorCodes =
         setOf(
@@ -185,11 +190,18 @@ object AppLockGate {
             BiometricManager.Authenticators.DEVICE_CREDENTIAL
     }
 
-    private fun appLabel(context: Context, packageName: String): String =
+    internal fun appLabel(context: Context, packageName: String): String =
         runCatching {
             val packageManager = context.packageManager
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(packageName, 0)).toString()
         }.getOrDefault(packageName)
+
+    private tailrec fun Context.findComponentActivity(): ComponentActivity? =
+        when (this) {
+            is ComponentActivity -> this
+            is ContextWrapper -> baseContext.findComponentActivity()
+            else -> null
+        }
 
     private tailrec fun Context.findFragmentActivity(): FragmentActivity? =
         when (this) {

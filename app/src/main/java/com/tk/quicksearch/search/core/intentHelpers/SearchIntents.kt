@@ -5,6 +5,7 @@ import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.browser.customtabs.CustomTabsClient
@@ -105,6 +106,47 @@ internal object SearchIntents {
             return
         }
         tryOpenInEngineApp(context, query, searchEngine, searchUrl)
+    }
+
+    /**
+     * The app [openSearchUrl] (or [openSearchUrlAlternate] when [alternate]) will open, without opening
+     * it. Null for the In-App Browser and when it can't be told, such as when Android would ask.
+     */
+    fun openedPackage(
+        context: Application,
+        query: String,
+        searchEngine: SearchEngine,
+        amazonDomain: String? = null,
+        alternate: Boolean = false,
+    ): String? {
+        val searchUrl = buildSearchUrl(query, searchEngine, amazonDomain)
+        val installedApp = searchEngine.appPackages.firstOrNull { isAppInstalled(context, it) }
+        if (!isWebUrl(searchUrl)) return installedApp
+        val engineApp =
+            installedApp?.takeIf { searchEngine.nativeLaunch != null }
+                ?: linkedAppPackage(context, searchUrl)
+                ?: engineAppIntent(context, query, searchEngine, searchUrl)?.`package`
+        val tapOpensApp = engineApp != null && allowsApp(context, searchEngine)
+        return when {
+            tapOpensApp != alternate -> engineApp
+            prefersInAppBrowser(context) -> null
+            else -> resolveDefaultBrowserPackage(context)?.takeUnless { it == "android" }
+        }
+    }
+
+    /** The non-browser app Android opens [url] in without asking. */
+    private fun linkedAppPackage(
+        context: Application,
+        url: String,
+    ): String? {
+        fun handler(link: String) =
+            runCatching {
+                context.packageManager.resolveActivity(
+                    Intent(Intent.ACTION_VIEW, Uri.parse(link)).addCategory(Intent.CATEGORY_BROWSABLE),
+                    PackageManager.MATCH_DEFAULT_ONLY,
+                )?.activityInfo?.packageName
+            }.getOrNull()
+        return handler(url)?.takeUnless { it == "android" || it == handler("https://example.com") }
     }
 
     fun openBrowserSearch(

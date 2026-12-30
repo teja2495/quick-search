@@ -3,6 +3,8 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance
 import com.tk.quicksearch.shared.util.laterResumeObserver
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBump
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -154,8 +156,11 @@ internal fun rememberUpcomingAlarmGlance(enabled: Boolean): UpcomingAlarmGlance?
         creatorPackage = current.creatorPackage,
         open = {
             val clockPackage = current.creatorPackage
-            if (clockPackage != null && AppLockGate.isProtected(context, clockPackage)) {
-                AppLockGate.runAfterUnlock(context, clockPackage) { repository.open(nextAlarm) }
+            if (
+                clockPackage != null &&
+                (AppLockGate.isProtected(context, clockPackage) || SpeedBump.shouldShow(context, clockPackage))
+            ) {
+                SpeedBumpGate.runBeforeOpening(context, clockPackage) { repository.open(nextAlarm) }
                 true
             } else {
                 repository.open(nextAlarm)

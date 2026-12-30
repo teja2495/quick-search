@@ -8,7 +8,7 @@ import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppShapes
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import android.content.Context
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -255,7 +255,7 @@ fun NotificationHistorySettingsSection(
                                     appLabel = appLabel,
                                     timeLabel = timeFormatters.format(entry.postTime),
                                     onClick = {
-                                        AppLockGate.runAfterUnlock(context, entry.packageName, appLabel) {
+                                        SpeedBumpGate.runBeforeOpening(context, entry.packageName, appLabel) {
                                             if (!NotificationHistoryLauncher.open(context, entry)) {
                                                 AppMessages.show(context, context.getString(R.string.common_error_unable_to_open, appLabel))
                                             }

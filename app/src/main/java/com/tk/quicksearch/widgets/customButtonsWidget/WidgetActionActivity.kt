@@ -13,7 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.contacts.dialogs.ContactActionsPopup
 import com.tk.quicksearch.search.contacts.dialogs.ContactActionsPopupState
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
@@ -54,13 +54,13 @@ class WidgetActionActivity : FragmentActivity() {
                 )
             } else {
                 // Widgets, pinned notifications, home shortcuts, and gestures all open apps through
-                // here, so a locked app is gated once for every one of those surfaces.
-                val lockTarget = action.appLockTarget()
-                if (lockTarget != null) {
-                    AppLockGate.runAfterUnlock(
+                // here, so a bumped or locked app is gated once for every one of those surfaces.
+                val target = action.appTarget()
+                if (target != null) {
+                    SpeedBumpGate.runBeforeOpening(
                         context = this,
-                        packageName = lockTarget.first,
-                        appName = lockTarget.second,
+                        packageName = target.first,
+                        appName = target.second,
                         onCancelled = ::finish,
                     ) {
                         handleAction(action)
@@ -76,7 +76,7 @@ class WidgetActionActivity : FragmentActivity() {
         }
     }
 
-    private fun CustomWidgetButtonAction.appLockTarget(): Pair<String, String>? =
+    private fun CustomWidgetButtonAction.appTarget(): Pair<String, String>? =
         when (this) {
             is CustomWidgetButtonAction.App -> packageName to appName
             is CustomWidgetButtonAction.AppShortcut -> packageName to appLabel

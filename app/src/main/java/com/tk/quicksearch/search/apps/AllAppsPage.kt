@@ -34,9 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
-import com.tk.quicksearch.search.apps.speedBump.SpeedBump
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLaunchWatcher
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpOverlay
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLauncherHost
+import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpLauncher
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.models.AppInfo
@@ -96,7 +95,7 @@ private fun AllAppsPageContent(
     val context = LocalContext.current
     var nicknameApp by remember { mutableStateOf<AppInfo?>(null) }
     var triggerApp by remember { mutableStateOf<AppInfo?>(null) }
-    var speedBumpApp by remember { mutableStateOf<AppInfo?>(null) }
+    val speedBumpLauncher = rememberSpeedBumpLauncher()
     val pageApps =
         remember(uiState.allApps, uiState.allAppsExcludedApps, uiState.includeNonLaunchableAppsInSearch) {
             uiState.allApps.withoutAllAppsHidden(uiState.allAppsExcludedApps, uiState.includeNonLaunchableAppsInSearch)
@@ -120,17 +119,13 @@ private fun AllAppsPageContent(
         asPage = true,
         onDismiss = onLeaveForLaunch,
         onAppClick = { app ->
-            if (SpeedBump.shouldShow(context, app.packageName)) {
-                speedBumpApp = app
-            } else {
-                runAfterUnlock(app.packageName, app.appName) {
-                    viewModel.launchApp(app, context)
-                    onLeaveForLaunch()
-                }
+            speedBumpLauncher.launchApp(app) {
+                viewModel.launchApp(app, context)
+                onLeaveForLaunch()
             }
         },
         onAppShortcutClick = { shortcut ->
-            runAfterUnlock(shortcut.packageName, shortcut.appLabel) {
+            speedBumpLauncher.launchShortcut(shortcut) {
                 viewModel.launchAppShortcut(shortcut)
                 onLeaveForLaunch()
             }
@@ -146,7 +141,7 @@ private fun AllAppsPageContent(
         onNicknameClick = { app -> nicknameApp = app },
         onTriggerClick = { app -> triggerApp = app },
         onOpenInSplitScreen = { app ->
-            runAfterUnlock(app.packageName, app.appName) {
+            speedBumpLauncher.launchApp(app) {
                 viewModel.launchAppInSplitScreen(app, context)
                 onLeaveForLaunch()
             }
@@ -186,22 +181,7 @@ private fun AllAppsPageContent(
             onDismiss = { triggerApp = null },
         )
     }
-    speedBumpApp?.let { app ->
-        SpeedBumpOverlay(
-            appInfo = app,
-            iconPackPackage = uiState.selectedIconPackPackage,
-            appIconShape = uiState.appIconShape,
-            onOpen = {
-                speedBumpApp = null
-                runAfterUnlock(app.packageName, app.appName) {
-                    SpeedBumpLaunchWatcher.allowLaunchFromQuickSearch(app.packageName)
-                    viewModel.launchApp(app, context)
-                    onLeaveForLaunch()
-                }
-            },
-            onCancel = { speedBumpApp = null },
-        )
-    }
+    SpeedBumpLauncherHost(speedBumpLauncher, uiState.selectedIconPackPackage, uiState.appIconShape)
 }
 
 /** Whether All Apps is shown as [AllAppsPage], over a gradient instead of the drawer's solid sheet. */

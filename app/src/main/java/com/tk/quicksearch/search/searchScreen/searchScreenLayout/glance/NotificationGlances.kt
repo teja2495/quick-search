@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.appLock.AppLockGate
+import com.tk.quicksearch.search.apps.speedBump.SpeedBumpGate
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.glance.FinishedProgressNotification
 import com.tk.quicksearch.search.glance.GlanceNotificationAction
@@ -206,18 +207,21 @@ internal fun rememberNotificationGlances(
     )
 }
 
-/** Opens the notification's own target, behind the app lock, falling back to launching the app. */
+/**
+ * Opens the notification's own target, after the SpeedBump pause and behind the app lock, falling
+ * back to launching the app.
+ */
 internal fun openNotificationTarget(
     context: Context,
     packageName: String,
     contentIntent: PendingIntent?,
 ) {
-    AppLockGate.runAfterUnlock(context, packageName) {
+    SpeedBumpGate.runBeforeOpening(context, packageName) {
         launchNotificationTarget(context, packageName, contentIntent)
     }
 }
 
-/** [openNotificationTarget] for callers already past the app lock. */
+/** [openNotificationTarget] for callers already past the pause and the app lock. */
 internal fun launchNotificationTarget(
     context: Context,
     packageName: String,
@@ -374,7 +378,12 @@ internal fun OngoingCallRow(
 ) {
     val context = LocalContext.current
     val subtitle = call.caller ?: rememberAppLabel(call.packageName)
-    val openCallScreen = { openNotificationTarget(context, call.packageName, call.contentIntent) }
+    // No SpeedBump pause: getting back to a call that is under way can't wait.
+    val openCallScreen = {
+        AppLockGate.runAfterUnlock(context, call.packageName) {
+            launchNotificationTarget(context, call.packageName, call.contentIntent)
+        }
+    }
     val endCallPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (!isGranted || !endCallThroughTelecom(context)) openCallScreen()

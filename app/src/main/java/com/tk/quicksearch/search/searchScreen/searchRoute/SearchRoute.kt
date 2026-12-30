@@ -73,8 +73,7 @@ import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.search.apps.LocalAllAppsDrawerController
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockAuthenticator
 import com.tk.quicksearch.search.apps.appLock.LocalAppLockCredentialAuthenticator
-import com.tk.quicksearch.search.apps.speedBump.SpeedBump
-import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLaunchWatcher
+import com.tk.quicksearch.search.apps.speedBump.rememberSpeedBumpLauncher
 import com.tk.quicksearch.search.apps.swipeGestures.AppSwipeGestures
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -217,8 +216,7 @@ fun SearchRoute(
     var pendingPermissionSettingsType by remember { mutableStateOf<Int?>(null) }
     var pendingDirectDialToggleFromAppSetting by remember { mutableStateOf(false) }
     var previewFile by remember { mutableStateOf<DeviceFile?>(null) }
-    // Non-null while a SpeedBump app is waiting out its interstitial before launching.
-    var speedBumpApp by remember { mutableStateOf<com.tk.quicksearch.search.models.AppInfo?>(null) }
+    val speedBumpLauncher = rememberSpeedBumpLauncher()
     val calendarPreferences = remember(context) { CalendarPreferences(context) }
     var defaultCalendarPackage by remember { mutableStateOf(calendarPreferences.getDefaultCalendarPackage()) }
 
@@ -423,18 +421,10 @@ fun SearchRoute(
             onOtherSearchItemAction = undoActions.onOtherSearchItemAction,
             onSettingsClick = onSettingsClick,
             onAppClick = { app: com.tk.quicksearch.search.models.AppInfo ->
-                if (SpeedBump.shouldShow(context, app.packageName)) {
-                    speedBumpApp = app
-                } else {
-                    runAfterAppUnlock(app.packageName, app.appName) {
-                        viewModel.launchApp(app, context)
-                    }
-                }
+                speedBumpLauncher.launchApp(app) { viewModel.launchApp(app, context) }
             },
             onOpenInSplitScreen = { app: com.tk.quicksearch.search.models.AppInfo ->
-                runAfterAppUnlock(app.packageName, app.appName) {
-                    viewModel.launchAppInSplitScreen(app, context)
-                }
+                speedBumpLauncher.launchApp(app) { viewModel.launchAppInSplitScreen(app, context) }
             },
             onAppInfoClick = { app: com.tk.quicksearch.search.models.AppInfo ->
                 runAfterAppUnlock(app.packageName, app.appName) {
@@ -549,9 +539,7 @@ fun SearchRoute(
             onMovePinnedSetting = viewModel::movePinnedSetting,
             onExcludeSetting = onExcludeSettingWithUndo,
             onAppShortcutClick = { shortcut: com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut ->
-                runAfterAppUnlock(shortcut.packageName, shortcut.appLabel) {
-                    viewModel.launchAppShortcut(shortcut)
-                }
+                speedBumpLauncher.launchShortcut(shortcut) { viewModel.launchAppShortcut(shortcut) }
             },
             onUnavailableShortcutTrigger = viewModel::showUnavailableShortcutTrigger,
             onPinAppShortcut = viewModel::pinAppShortcut,
@@ -771,15 +759,7 @@ fun SearchRoute(
                 showDefaultCalendarDialog = false
             },
             onDefaultCalendarDismiss = { showDefaultCalendarDialog = false },
-            speedBumpApp = speedBumpApp,
-            onSpeedBumpOpen = { app ->
-                speedBumpApp = null
-                runAfterAppUnlock(app.packageName, app.appName) {
-                    SpeedBumpLaunchWatcher.allowLaunchFromQuickSearch(app.packageName)
-                    viewModel.launchApp(app, context)
-                }
-            },
-            onSpeedBumpCancel = { speedBumpApp = null },
+            speedBumpLauncher = speedBumpLauncher,
             previewFile = previewFile,
             onPreviewDismiss = { previewFile = null },
             onPreviewOpen = { file ->
