@@ -5,6 +5,7 @@ import android.app.Application
 import com.tk.quicksearch.search.core.IconPackInfo
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.widgets.utils.requestAppIconWidgetsRefresh
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,6 +41,7 @@ class IconPackService(
 
             if (normalizedSelection == null && selectedIconPackPackage != null) {
                 userPreferences.setSelectedIconPackPackage(null)
+                requestAppIconWidgetsRefresh(application)
             }
 
             selectedIconPackPackage = normalizedSelection
@@ -111,6 +113,7 @@ class IconPackService(
             selectedIconPackPackage = normalizedSelection
             userPreferences.setSelectedIconPackPackage(normalizedSelection)
             if (normalizedSelection != null) onIconPackApplied()
+            requestAppIconWidgetsRefresh(application)
 
             onStateUpdate { state ->
                 state.copy(selectedIconPackPackage = normalizedSelection)
@@ -133,6 +136,7 @@ class IconPackService(
 
             if (!alreadyUsingSystemIcons || overriddenPackages.isNotEmpty()) {
                 invalidateAppIconCache()
+                requestAppIconWidgetsRefresh(application)
             }
 
             onStateUpdate { state ->

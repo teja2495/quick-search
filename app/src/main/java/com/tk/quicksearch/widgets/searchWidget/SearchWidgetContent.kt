@@ -41,6 +41,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.tk.quicksearch.R
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import com.tk.quicksearch.search.apps.appIconCacheVersion
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.widgets.customButtonsWidget.WidgetCommandActionCallback
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
@@ -101,10 +102,8 @@ internal fun CustomButtonsOnlyWidgetContent(
     grid: WidgetLayoutUtils.CustomButtonsGrid,
 ) {
     val context = LocalContext.current
-    val iconPackPackage =
-        remember(context) {
-            UserAppPreferences(context).uiPreferences.getSelectedIconPackPackage()
-        }
+    // Read on every redraw: a running widget session outlives an icon pack change.
+    val iconPackPackage = UserAppPreferences(context).uiPreferences.getSelectedIconPackPackage()
     val density = context.resources.displayMetrics.density
     val iconSizePx = (iconSize.value * density).roundToInt().coerceAtLeast(1)
     val touchSpace = grid.cellSize
@@ -209,6 +208,7 @@ private fun CustomWidgetButtonCell(
             iconSizePx,
             textIconColor,
             context.commandButtonIconKey(action),
+            appIconCacheVersion.value,
         ) {
             rememberWidgetButtonIcon(
                 context = context,
@@ -278,10 +278,8 @@ internal fun WidgetContent(
     customButtons: List<CustomWidgetButtonAction>,
 ) {
     val context = LocalContext.current
-    val iconPackPackage =
-        remember(context) {
-            UserAppPreferences(context).uiPreferences.getSelectedIconPackPackage()
-        }
+    // Read on every redraw: a running widget session outlives an icon pack change.
+    val iconPackPackage = UserAppPreferences(context).uiPreferences.getSelectedIconPackPackage()
     val density = context.resources.displayMetrics.density
     val iconSizePx = (iconSize.value * density).roundToInt().coerceAtLeast(1)
     val outerHorizontalPadding =
@@ -523,6 +521,7 @@ private fun SearchCustomButtonIcon(
             iconSizePx,
             textIconColor,
             context.commandButtonIconKey(action),
+            appIconCacheVersion.value,
         ) {
             rememberWidgetButtonIcon(
                 context = context,

@@ -44,7 +44,6 @@ import com.tk.quicksearch.shared.ui.components.TipBanner
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
-import com.tk.quicksearch.search.data.appShortcutRepository.loadAppIconBase64
 import com.tk.quicksearch.search.data.appShortcutRepository.rememberShortcutIcon
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.AppInfo
@@ -435,18 +434,6 @@ private sealed class CustomWidgetSearchResult {
 
     fun toPersistedAction(context: Context): CustomWidgetButtonAction =
         when (this) {
-            is App -> {
-                CustomWidgetButtonAction.App(
-                    packageName = app.packageName,
-                    appName = app.appName,
-                    userHandleId = app.userHandleId,
-                    // A package-only bitmap would turn a cloned app back into the original icon.
-                    // The live icon loader can apply the profile badge for this case instead.
-                    customIconBase64 =
-                        if (app.userHandleId == null) loadAppIconBase64(context, app.packageName) else null,
-                )
-            }
-
             is AppShortcut -> {
                 // No app-icon fallback here: the icon loaders fall back at render time, and a
                 // persisted app icon would be badged with a second copy of itself.
@@ -471,6 +458,7 @@ private sealed class CustomWidgetSearchResult {
                 )
             }
 
+            // App icons load live, so they follow the icon pack, icon overrides and profile badge.
             else -> toAction()
         }
 }

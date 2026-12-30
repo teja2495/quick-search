@@ -95,7 +95,10 @@ sealed class CustomWidgetButtonAction : Parcelable {
                 .put(KEY_TYPE, type.value)
                 .put(KEY_PACKAGE_NAME, packageName)
                 .put(KEY_APP_NAME, appName)
-                .apply { userHandleId?.let { put(KEY_USER_HANDLE_ID, it) } }
+                .apply {
+                    userHandleId?.let { put(KEY_USER_HANDLE_ID, it) }
+                    if (customIconBase64 != null) put(KEY_CUSTOM_ICON_CHOSEN, true)
+                }
                 .put(KEY_CUSTOM_ICON_BASE64, customIconBase64)
                 .toString()
     }
@@ -468,7 +471,10 @@ sealed class CustomWidgetButtonAction : Parcelable {
                         null
                     }
                 }
-                val customIconBase64 = json.optString(KEY_CUSTOM_ICON_BASE64).nullIfBlankOrLiteralNull()
+                val customIconBase64 =
+                    json.optString(KEY_CUSTOM_ICON_BASE64).nullIfBlankOrLiteralNull()?.takeUnless {
+                        action is App && !json.optBoolean(KEY_CUSTOM_ICON_CHOSEN) && it.startsWith(LEGACY_APP_ICON_PREFIX)
+                    }
                 if (customIconBase64 != null) action?.withCustomIcon(customIconBase64) else action
             }.getOrNull()
         }
@@ -477,6 +483,15 @@ sealed class CustomWidgetButtonAction : Parcelable {
 
 private const val KEY_TYPE = "type"
 private const val KEY_CUSTOM_ICON_BASE64 = "customIconBase64"
+
+/** Marks an app's custom icon as picked by the user, unlike the copies [LEGACY_APP_ICON_PREFIX] matches. */
+private const val KEY_CUSTOM_ICON_CHOSEN = "customIconChosen"
+
+/**
+ * Base64 of a 96x96 PNG's header. App buttons used to save a copy of the system icon at this size as
+ * their custom icon, which hid the icon pack's icon; those copies are dropped when read.
+ */
+private const val LEGACY_APP_ICON_PREFIX = "iVBORw0KGgoAAAANSUhEUgAAAGAAAABg"
 private const val KEY_FOLDER_ICON_COLOR_ARGB = "folderIconColorArgb"
 private const val KEY_PACKAGE_NAME = "packageName"
 private const val KEY_APP_NAME = "appName"

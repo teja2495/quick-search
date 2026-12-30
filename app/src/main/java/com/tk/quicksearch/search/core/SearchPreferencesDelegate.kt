@@ -791,6 +791,7 @@ internal class SearchPreferencesDelegate(
             stateAccess.maskUnsupportedIconPackIcons = enabled
             updateConfigState { it.copy(maskUnsupportedIconPackIcons = enabled) }
             com.tk.quicksearch.search.apps.invalidateAppIconCache()
+            com.tk.quicksearch.widgets.utils.requestAppIconWidgetsRefresh(applicationProvider())
         }
     }
 

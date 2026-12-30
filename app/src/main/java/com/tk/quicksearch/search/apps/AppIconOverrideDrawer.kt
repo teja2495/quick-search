@@ -50,6 +50,7 @@ import com.tk.quicksearch.shared.ui.components.AppBottomPopup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.widgets.utils.requestAppIconWidgetsRefresh
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.tk.quicksearch.shared.ui.components.AppButton
@@ -93,6 +94,7 @@ fun AppIconOverrideDrawer(
                 drawableName = drawableName,
             )
             invalidateAppIconCache()
+            requestAppIconWidgetsRefresh(context)
             onDismiss()
         },
         footer = {
@@ -101,6 +103,7 @@ fun AppIconOverrideDrawer(
                     onClick = {
                         UserAppPreferences(context).setAppIconToSystemDefault(packageName)
                         invalidateAppIconCache()
+                        requestAppIconWidgetsRefresh(context)
                         onDismiss()
                     },
                     modifier = Modifier.fillMaxWidth(),

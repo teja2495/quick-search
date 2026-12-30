@@ -111,7 +111,12 @@ suspend fun refreshAtAGlanceWidgets(context: Context) = AtAGlanceWidgetUpdater.r
  * Fire-and-forget redraw of the search and custom-buttons widgets, whose Accent option follows the
  * app's accent, e.g. after the accent mode, custom accent or background changes.
  */
-fun requestAccentWidgetsRefresh(context: Context) {
+fun requestAccentWidgetsRefresh(context: Context) = requestButtonWidgetsRefresh(context)
+
+/** Fire-and-forget redraw of the widgets with app buttons, after the icon pack or an app's icon changes. */
+fun requestAppIconWidgetsRefresh(context: Context) = requestButtonWidgetsRefresh(context)
+
+private fun requestButtonWidgetsRefresh(context: Context) {
     requestBuiltInWidgetRefresh(context, BuiltInWidget.SEARCH)
     requestBuiltInWidgetRefresh(context, BuiltInWidget.CUSTOM_BUTTONS)
 }
