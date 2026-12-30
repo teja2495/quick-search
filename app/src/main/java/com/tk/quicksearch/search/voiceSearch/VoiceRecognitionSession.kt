@@ -7,6 +7,9 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognition.putLanguage
+import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrReadyModels
+import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrSession
+import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +17,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * The one in-app voice input for the process. [SpeechRecognizer] allows a single session at a time,
  * and MainActivity and OverlayActivity can both be alive, so each session belongs to an owner (the
- * activity that started it), which cancels it when it stops. Main thread only.
+ * activity that started it), which cancels it when it stops. Listens with TinyASR when it's chosen
+ * in More Options and a language is ready, otherwise with the system recognizer. Main thread only.
  */
 object VoiceRecognitionSession {
     private val _isListening = MutableStateFlow(false)
@@ -28,6 +32,7 @@ object VoiceRecognitionSession {
     val level: StateFlow<Float> = _level.asStateFlow()
 
     private var recognizer: SpeechRecognizer? = null
+    private var tinyAsr: TinyAsrSession? = null
     private var owner: Any? = null
 
     /**
@@ -44,6 +49,47 @@ object VoiceRecognitionSession {
     ): Boolean {
         cancel()
         val appContext = context.applicationContext
+        val tinyAsrModels = TinyAsrStore.readyModels(appContext)
+        if (tinyAsrModels != null) {
+            startTinyAsr(appContext, tinyAsrModels, owner, onText, onUnavailable)
+            return true
+        }
+        TinyAsrStore.downloadIfUnmetered(appContext)
+        return startSystem(appContext, owner, onText, onUnavailable)
+    }
+
+    private fun startTinyAsr(
+        appContext: Context,
+        models: TinyAsrReadyModels,
+        owner: Any,
+        onText: (String) -> Unit,
+        onUnavailable: () -> Unit,
+    ) {
+        val session =
+            TinyAsrSession(
+                models = models,
+                onText = onText,
+                onLevel = { _level.value = it },
+                onEnd = ::release,
+                onError = { unreadable ->
+                    release()
+                    if (unreadable.isNotEmpty()) TinyAsrStore.discard(appContext, unreadable)
+                    startSystem(appContext, owner, onText, onUnavailable)
+                },
+            )
+        tinyAsr = session
+        this.owner = owner
+        _level.value = 0f
+        _isListening.value = true
+        session.start()
+    }
+
+    private fun startSystem(
+        appContext: Context,
+        owner: Any,
+        onText: (String) -> Unit,
+        onUnavailable: () -> Unit,
+    ): Boolean {
         val speechRecognizer =
             runCatching { SpeechRecognizer.createSpeechRecognizer(appContext) }.getOrNull()
                 ?: run {
@@ -72,6 +118,7 @@ object VoiceRecognitionSession {
 
     /** Stops listening and keeps what was heard; the final text still arrives. */
     fun stop() {
+        tinyAsr?.stop()
         val current = recognizer ?: return
         runCatching { current.stopListening() }.onFailure { release() }
     }
@@ -79,6 +126,7 @@ object VoiceRecognitionSession {
     /** Cancels listening; when [owner] is given, only if that owner started it. */
     fun cancel(owner: Any? = null) {
         if (owner != null && owner !== this.owner) return
+        tinyAsr?.cancel()
         recognizer?.let { runCatching { it.cancel() } }
         release()
     }
@@ -86,6 +134,7 @@ object VoiceRecognitionSession {
     private fun release() {
         recognizer?.let { runCatching { it.destroy() } }
         recognizer = null
+        tinyAsr = null
         owner = null
         _isListening.value = false
         _level.value = 0f

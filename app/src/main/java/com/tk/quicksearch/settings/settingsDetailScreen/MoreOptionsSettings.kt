@@ -273,6 +273,15 @@ fun MoreOptionsSettings(
                 )
             }
         }
+        SpeechToTextModelCard(
+            usesTinyAsr = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.valueIn(booleanSettings),
+            onSelect = { usesTinyAsr ->
+                onApplySettingsCommand(
+                    SettingsCommand.SetBoolean(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting, usesTinyAsr),
+                )
+            },
+            modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
+        )
         IntegrationSettings()
     }
 }

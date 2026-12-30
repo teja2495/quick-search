@@ -11,23 +11,29 @@ import androidx.activity.result.ActivityResult
 import androidx.core.content.ContextCompat
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
+import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.shared.util.AppLanguageManager
 import java.util.Locale
 
 /**
  * Chooses between Quick Search's own voice input ([VoiceRecognitionSession], drawn in the search
  * bar) and the fallback: the system voice screen opened with [RecognizerIntent.ACTION_RECOGNIZE_SPEECH].
- * The own input needs a speech recognition service on the device and the microphone permission.
+ * The own input needs the microphone permission, and a speech recognition service on the device or
+ * a downloaded TinyASR model.
  */
 object VoiceRecognition {
     @Volatile
-    private var cachedSupported: Boolean? = null
+    private var cachedSystemSupported: Boolean? = null
+
+    /** Whether something on the device can turn speech into text for the search bar. */
+    fun isSupported(context: Context): Boolean =
+        isSystemSupported(context) || TinyAsrStore.readyModels(context) != null
 
     /** Whether the device has a speech recognition service. Cached: it only changes on app installs. */
-    fun isSupported(context: Context): Boolean =
-        cachedSupported ?: runCatching { SpeechRecognizer.isRecognitionAvailable(context.applicationContext) }
+    private fun isSystemSupported(context: Context): Boolean =
+        cachedSystemSupported ?: runCatching { SpeechRecognizer.isRecognitionAvailable(context.applicationContext) }
             .getOrDefault(false)
-            .also { cachedSupported = it }
+            .also { cachedSystemSupported = it }
 
     fun hasPermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
@@ -57,6 +63,14 @@ object VoiceRecognition {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
     }
+
+    /** The language voice search listens in, for a recognizer without a default of its own. */
+    internal fun voiceLanguageTag(context: Context): String =
+        if (VoiceSearchPreferences.usesEnglish(context)) {
+            Locale.ENGLISH.language
+        } else {
+            speechLanguageTag(context) ?: Locale.ENGLISH.language
+        }
 
     /**
      * The app language, or the device language when the app follows the system. A bare language

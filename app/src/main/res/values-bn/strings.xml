@@ -858,6 +858,17 @@
     <string name="app_usage_source_title">অ্যাপ সাজেশনের উৎস</string>
     <string name="app_usage_source_desc">সাম্প্রতিক ও সর্বাধিক ব্যবহৃত তালিকা সিস্টেমের তথ্য অনুযায়ী, অথবা শুধু Quick Search থেকে খোলা অ্যাপ অনুযায়ী সাজান।</string>
     <string name="app_usage_source_system">সিস্টেম</string>
+    <string name="speech_to_text_model_title">স্পিচ টু টেক্সট মডেল</string>
+    <string name="speech_to_text_model_desc">যা আপনার কণ্ঠকে লেখায় রূপান্তর করে। আপনার ভাষাগুলো ডাউনলোড করার পর TinyASR আপনার ডিভাইসে অফলাইনে কাজ করে।</string>
+    <string name="speech_to_text_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="speech_to_text_ready">প্রস্তুত। আপনার কণ্ঠ আপনার ডিভাইসেই থাকে।</string>
+    <string name="speech_to_text_needed">আপনার ভাষার মডেল এখনও ডাউনলোড হয়নি। প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_download_failed">ডাউনলোড ব্যর্থ হয়েছে। মডেল প্রস্তুত না হওয়া পর্যন্ত সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_unsupported">TinyASR আপনার ভাষা সমর্থন করে না, তাই সিস্টেম ব্যবহার করা হয়।</string>
+    <string name="speech_to_text_choose_languages">ভাষা বেছে নিন</string>
+    <string name="speech_to_text_languages_hint">আপনি যে ভাষাগুলোতে কথা বলেন সেগুলো বেছে নিন। একাধিক হলে, আপনি কোনটি বলছেন TinyASR তা শনাক্ত করে।</string>
+    <string name="speech_to_text_some_needed">আপনার কিছু ভাষা এখনও ডাউনলোড হয়নি।</string>
+    <string name="speech_to_text_some_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার কিছু ভাষা এখনও প্রস্তুত নয়।</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>

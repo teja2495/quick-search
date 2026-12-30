@@ -876,6 +876,18 @@
     <string name="app_usage_source_title">App Suggestions Source</string>
     <string name="app_usage_source_desc">Rank Recents and Most Used based on what the system reports, or only on apps opened from Quick Search.</string>
     <string name="app_usage_source_system">System</string>
+    <string name="speech_to_text_model_title">Speech to Text Model</string>
+    <string name="speech_to_text_model_desc">What turns your voice into text. TinyASR works offline on your device after you download your languages.</string>
+    <string name="speech_to_text_downloading">Downloading… %1$d%%</string>
+    <string name="speech_to_text_ready">Ready. Your voice stays on your device.</string>
+    <string name="speech_to_text_needed">The model for your language isn\'t downloaded yet. System is used until it\'s ready.</string>
+    <string name="speech_to_text_download_failed">Download failed. System is used until the model is ready.</string>
+    <string name="speech_to_text_unsupported">TinyASR doesn\'t support your language, so System is used.</string>
+    <string name="speech_to_text_choose_languages">Choose languages</string>
+    <string name="speech_to_text_languages_hint">Choose the languages you speak. With more than one, TinyASR detects which one you\'re using.</string>
+    <string name="speech_to_text_some_needed">Some of your languages aren\'t downloaded yet.</string>
+    <string name="speech_to_text_some_failed">Download failed. Some of your languages aren\'t ready yet.</string>
+    <string name="speech_to_text_tinyasr" translatable="false">TinyASR</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>

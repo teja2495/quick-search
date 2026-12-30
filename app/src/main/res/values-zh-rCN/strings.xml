@@ -846,6 +846,17 @@
     <string name="app_usage_source_title">应用建议来源</string>
     <string name="app_usage_source_desc">根据系统提供的数据，或仅根据从 Quick Search 打开的应用，对“最近使用”和“最常使用”进行排序。</string>
     <string name="app_usage_source_system">系统</string>
+    <string name="speech_to_text_model_title">语音转文字模型</string>
+    <string name="speech_to_text_model_desc">用于将您的语音转换为文字。下载所需语言后，TinyASR 即可在设备上离线使用。</string>
+    <string name="speech_to_text_downloading">正在下载… %1$d%%</string>
+    <string name="speech_to_text_ready">已就绪。您的语音只保留在设备上。</string>
+    <string name="speech_to_text_needed">您的语言模型尚未下载。就绪之前将使用“系统”。</string>
+    <string name="speech_to_text_download_failed">下载失败。模型就绪之前将使用“系统”。</string>
+    <string name="speech_to_text_unsupported">TinyASR 不支持您的语言，因此使用“系统”。</string>
+    <string name="speech_to_text_choose_languages">选择语言</string>
+    <string name="speech_to_text_languages_hint">选择您所说的语言。选择多种时，TinyASR 会检测您正在使用哪一种。</string>
+    <string name="speech_to_text_some_needed">您的部分语言尚未下载。</string>
+    <string name="speech_to_text_some_failed">下载失败。您的部分语言尚未就绪。</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>

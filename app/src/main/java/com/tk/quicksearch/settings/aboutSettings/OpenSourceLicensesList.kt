@@ -5,6 +5,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import android.content.Intent
+import android.content.res.AssetManager
 import android.content.res.Resources
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -51,7 +52,7 @@ internal fun OpenSourceLicensesList(
         produceState<List<OpenSourceLicenseEntry>?>(initialValue = null, context) {
             value =
                 withContext(Dispatchers.IO) {
-                    runCatching { OpenSourceLicenseParser.load(context.resources) }.getOrNull()
+                    runCatching { OpenSourceLicenseParser.load(context.resources, context.assets) }.getOrNull()
                 }
         }
 
@@ -144,7 +145,10 @@ internal fun OpenSourceLicensesList(
 }
 
 private object OpenSourceLicenseParser {
-    fun load(resources: Resources): List<OpenSourceLicenseEntry> {
+    /** Licenses of code that isn't a Gradle dependency, one "<name>.txt" each. F-Droid builds have none. */
+    private const val ASSETS_FOLDER = "licenses"
+
+    fun load(resources: Resources, assets: AssetManager): List<OpenSourceLicenseEntry> {
         val metadataBytes =
             resources.openRawResource(R.raw.third_party_license_metadata).use { input ->
                 input.readBytes()
@@ -176,6 +180,11 @@ private object OpenSourceLicenseParser {
                 val text = licenseBytes.copyOfRange(offset, endExclusive).decodeToString()
                 entries += OpenSourceLicenseEntry(title = title, text = text.trim())
             }
+
+        assets.list(ASSETS_FOLDER).orEmpty().forEach { fileName ->
+            val text = assets.open("$ASSETS_FOLDER/$fileName").use { it.readBytes().decodeToString() }
+            entries += OpenSourceLicenseEntry(title = fileName.removeSuffix(".txt"), text = text.trim())
+        }
 
         return entries.sortedBy { it.title.lowercase() }
     }

@@ -859,6 +859,17 @@
     <string name="app_usage_source_title">アプリ候補の基準</string>
     <string name="app_usage_source_desc">「最近」と「よく使う項目」を、システムの情報、または Quick Search から開いたアプリのみに基づいて並べます。</string>
     <string name="app_usage_source_system">システム</string>
+    <string name="speech_to_text_model_title">音声文字変換モデル</string>
+    <string name="speech_to_text_model_desc">音声をテキストに変換する方法です。TinyASR は、使う言語をダウンロードするとデバイス上でオフラインで動作します。</string>
+    <string name="speech_to_text_downloading">ダウンロード中… %1$d%%</string>
+    <string name="speech_to_text_ready">準備完了。音声はデバイスの外に送信されません。</string>
+    <string name="speech_to_text_needed">お使いの言語のモデルはまだダウンロードされていません。準備ができるまでシステムを使用します。</string>
+    <string name="speech_to_text_download_failed">ダウンロードできませんでした。モデルの準備ができるまでシステムを使用します。</string>
+    <string name="speech_to_text_unsupported">TinyASR はお使いの言語に対応していないため、システムを使用します。</string>
+    <string name="speech_to_text_choose_languages">言語を選択</string>
+    <string name="speech_to_text_languages_hint">話す言語を選択してください。複数選択すると、TinyASR が話している言語を検出します。</string>
+    <string name="speech_to_text_some_needed">一部の言語はまだダウンロードされていません。</string>
+    <string name="speech_to_text_some_failed">ダウンロードできませんでした。一部の言語はまだ準備できていません。</string>
     <string name="settings_more_options_search_card_desc">検索ヒント、キーボードを開くなど</string>
     <string name="settings_calendar_options_card_desc">予定を開くアプリ、過去の予定など</string>
     <string name="settings_compact_layout_desc">ホームと検索をカードなしのレイアウトにして、画面により多くの内容を表示します</string>

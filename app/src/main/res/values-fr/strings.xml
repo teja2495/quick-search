@@ -858,6 +858,17 @@
     <string name="app_usage_source_title">Source des suggestions d’applications</string>
     <string name="app_usage_source_desc">Classer Récents et Les plus utilisés selon les données du système, ou uniquement selon les applications ouvertes depuis Quick Search.</string>
     <string name="app_usage_source_system">Système</string>
+    <string name="speech_to_text_model_title">Modèle de reconnaissance vocale</string>
+    <string name="speech_to_text_model_desc">Ce qui transforme votre voix en texte. TinyASR fonctionne hors ligne sur votre appareil après le téléchargement de vos langues.</string>
+    <string name="speech_to_text_downloading">Téléchargement… %1$d %%</string>
+    <string name="speech_to_text_ready">Prêt. Votre voix reste sur votre appareil.</string>
+    <string name="speech_to_text_needed">Le modèle de votre langue n\'est pas encore téléchargé. Système est utilisé en attendant.</string>
+    <string name="speech_to_text_download_failed">Échec du téléchargement. Système est utilisé jusqu\'à ce que le modèle soit prêt.</string>
+    <string name="speech_to_text_unsupported">TinyASR ne prend pas en charge votre langue, Système est donc utilisé.</string>
+    <string name="speech_to_text_choose_languages">Choisir les langues</string>
+    <string name="speech_to_text_languages_hint">Choisissez les langues que vous parlez. S\'il y en a plusieurs, TinyASR détecte celle que vous utilisez.</string>
+    <string name="speech_to_text_some_needed">Certaines de vos langues ne sont pas encore téléchargées.</string>
+    <string name="speech_to_text_some_failed">Échec du téléchargement. Certaines de vos langues ne sont pas encore prêtes.</string>
     <string name="settings_more_options_search_card_desc">Astuces de recherche, ouvrir le clavier, etc.</string>
     <string name="settings_calendar_options_card_desc">Ouvrir les événements avec, événements passés, etc.</string>
     <string name="settings_compact_layout_desc">Mise en page sans cartes dans l\'accueil et la recherche pour afficher plus de contenu à l\'écran</string>

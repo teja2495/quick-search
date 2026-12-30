@@ -906,6 +906,17 @@
     <string name="app_usage_source_title">مصدر اقتراحات التطبيقات</string>
     <string name="app_usage_source_desc">رتّب «الأخيرة» و«الأكثر استخداماً» حسب بيانات النظام، أو حسب التطبيقات المفتوحة من Quick Search فقط.</string>
     <string name="app_usage_source_system">النظام</string>
+    <string name="speech_to_text_model_title">نموذج تحويل الكلام إلى نص</string>
+    <string name="speech_to_text_model_desc">ما يحوّل صوتك إلى نص. يعمل TinyASR على جهازك بلا إنترنت بعد تنزيل لغاتك.</string>
+    <string name="speech_to_text_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="speech_to_text_ready">جاهز. يبقى صوتك على جهازك.</string>
+    <string name="speech_to_text_needed">لم يُنزَّل نموذج لغتك بعد. يُستخدم خيار النظام حتى يصبح جاهزًا.</string>
+    <string name="speech_to_text_download_failed">فشل التنزيل. يُستخدم خيار النظام حتى يصبح النموذج جاهزًا.</string>
+    <string name="speech_to_text_unsupported">لا يدعم TinyASR لغتك، لذلك يُستخدم خيار النظام.</string>
+    <string name="speech_to_text_choose_languages">اختيار اللغات</string>
+    <string name="speech_to_text_languages_hint">اختر اللغات التي تتحدثها. عند اختيار أكثر من لغة، يتعرّف TinyASR على اللغة التي تستخدمها.</string>
+    <string name="speech_to_text_some_needed">لم تُنزَّل بعض لغاتك بعد.</string>
+    <string name="speech_to_text_some_failed">فشل التنزيل. بعض لغاتك ليست جاهزة بعد.</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>

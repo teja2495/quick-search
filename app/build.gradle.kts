@@ -113,6 +113,9 @@ android {
         buildConfigField("boolean", "WEB_SUGGESTIONS_ON_BY_DEFAULT", "true")
         // Lets custom AI providers use http://, such as a server on the local network. Play requires encryption.
         buildConfigField("boolean", "HTTP_AI_PROVIDERS", "true")
+        // Voice typing can use TinyASR, whose prebuilt library is in src/standard/jniLibs (see native/tinyasr).
+        // F-Droid accepts no prebuilt binaries, so that build has the system recognizer only.
+        buildConfigField("boolean", "TINY_ASR", "true")
         manifestPlaceholders["profileCaptureExported"] =
             providers.gradleProperty("profileCapture").orElse("false").get().toBoolean()
 
@@ -145,6 +148,7 @@ android {
         }
         create("fdroid") {
             dimension = "distribution"
+            buildConfigField("boolean", "TINY_ASR", "false")
         }
         // The author's own phone: the GitHub build, plus the Noted and PM integrations in src/personal.
         // Never publish it.
@@ -191,6 +195,8 @@ android {
         sourceSets.getByName(flavor) {
             kotlin.directories.add("src/standard/java")
             res.srcDir("src/standard/res")
+            assets.srcDir("src/standard/assets")
+            jniLibs.srcDir("src/standard/jniLibs")
         }
     }
     // Google Play updates through Play and GitHub through its releases; F-Droid and personal share a no-op.

@@ -858,6 +858,17 @@
     <string name="app_usage_source_title">Origine dei suggerimenti app</string>
     <string name="app_usage_source_desc">Ordina Recenti e Più usati in base ai dati del sistema o solo in base alle app aperte da Quick Search.</string>
     <string name="app_usage_source_system">Sistema</string>
+    <string name="speech_to_text_model_title">Modello di riconoscimento vocale</string>
+    <string name="speech_to_text_model_desc">Ciò che trasforma la tua voce in testo. TinyASR funziona offline sul tuo dispositivo dopo aver scaricato le tue lingue.</string>
+    <string name="speech_to_text_downloading">Download in corso… %1$d%%</string>
+    <string name="speech_to_text_ready">Pronto. La tua voce resta sul tuo dispositivo.</string>
+    <string name="speech_to_text_needed">Il modello per la tua lingua non è ancora stato scaricato. Finché non è pronto viene usato Sistema.</string>
+    <string name="speech_to_text_download_failed">Download non riuscito. Finché il modello non è pronto viene usato Sistema.</string>
+    <string name="speech_to_text_unsupported">TinyASR non supporta la tua lingua, quindi viene usato Sistema.</string>
+    <string name="speech_to_text_choose_languages">Scegli le lingue</string>
+    <string name="speech_to_text_languages_hint">Scegli le lingue che parli. Se sono più di una, TinyASR rileva quale stai usando.</string>
+    <string name="speech_to_text_some_needed">Alcune delle tue lingue non sono ancora state scaricate.</string>
+    <string name="speech_to_text_some_failed">Download non riuscito. Alcune delle tue lingue non sono ancora pronte.</string>
     <string name="settings_more_options_search_card_desc">Suggerimenti di ricerca, apri tastiera, ecc.</string>
     <string name="settings_calendar_options_card_desc">Apri eventi con, eventi passati, ecc.</string>
     <string name="settings_compact_layout_desc">Layout senza schede in Home e Ricerca per mostrare più contenuti sullo schermo</string>

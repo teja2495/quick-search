@@ -8,7 +8,7 @@ This project ships three published **distribution flavors** from one codebase:
 | `github` | `assembleGithubRelease` | GitHub releases |
 | `fdroid` | `assembleFdroidRelease` | [F-Droid](https://f-droid.org/) |
 
-Only the `googlePlay` flavor has Google Play in-app review and in-app updates; `github` updates through GitHub releases. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, and uses the system font. Web suggestions are on by default in every flavor except `googlePlay`.
+Only the `googlePlay` flavor has Google Play in-app review and in-app updates; `github` updates through GitHub releases. The `fdroid` flavor uses the same app with no-op stubs, does not bundle Play Core libraries, and uses the system font. It also leaves out the TinyASR speech to text model (`BuildConfig.TINY_ASR` is false), whose prebuilt native library is in `app/src/standard/jniLibs/` and is packaged only in the other flavors. Web suggestions are on by default in every flavor except `googlePlay`.
 
 ## Build locally
 
@@ -42,6 +42,10 @@ It auto-updates from tags matching `^([0-9.]+)-fdroid$` and declares the `NonFre
 for optional proprietary network services (AI providers, web suggestions/search integrations).
 Updates only need a new tag from this repo; don't edit the fdroiddata entry unless the build or
 anti-features change.
+
+F-Droid's scanner checks the whole source tree, so the prebuilt libraries in `app/src/standard/jniLibs/`
+need a `scandelete` (or `rm`) entry in fdroiddata before the first release that contains them.
+The `fdroid` flavor doesn't use that folder.
 
 ## Release checklist
 

@@ -858,6 +858,17 @@
     <string name="app_usage_source_title">యాప్ సూచనల మూలం</string>
     <string name="app_usage_source_desc">ఇటీవలివి మరియు ఎక్కువగా ఉపయోగించినవి జాబితాలను సిస్టమ్ అందించే సమాచారం ఆధారంగా లేదా Quick Search నుండి తెరిచిన యాప్‌ల ఆధారంగా మాత్రమే క్రమబద్ధీకరించండి.</string>
     <string name="app_usage_source_system">సిస్టమ్</string>
+    <string name="speech_to_text_model_title">స్పీచ్ టు టెక్స్ట్ మోడల్</string>
+    <string name="speech_to_text_model_desc">మీ వాయిస్‌ను టెక్స్ట్‌గా మార్చేది. మీ భాషలను డౌన్‌లోడ్ చేసిన తర్వాత TinyASR మీ పరికరంలో ఆఫ్‌లైన్‌లో పని చేస్తుంది.</string>
+    <string name="speech_to_text_downloading">డౌన్‌లోడ్ అవుతోంది… %1$d%%</string>
+    <string name="speech_to_text_ready">సిద్ధంగా ఉంది. మీ వాయిస్ మీ పరికరంలోనే ఉంటుంది.</string>
+    <string name="speech_to_text_needed">మీ భాష మోడల్ ఇంకా డౌన్‌లోడ్ కాలేదు. అది సిద్ధమయ్యే వరకు సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_download_failed">డౌన్‌లోడ్ విఫలమైంది. మోడల్ సిద్ధమయ్యే వరకు సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_unsupported">TinyASR మీ భాషకు మద్దతు ఇవ్వదు, కాబట్టి సిస్టమ్ ఉపయోగించబడుతుంది.</string>
+    <string name="speech_to_text_choose_languages">భాషలను ఎంచుకోండి</string>
+    <string name="speech_to_text_languages_hint">మీరు మాట్లాడే భాషలను ఎంచుకోండి. ఒకటి కంటే ఎక్కువ ఉంటే, మీరు ఏది ఉపయోగిస్తున్నారో TinyASR గుర్తిస్తుంది.</string>
+    <string name="speech_to_text_some_needed">మీ భాషల్లో కొన్ని ఇంకా డౌన్‌లోడ్ కాలేదు.</string>
+    <string name="speech_to_text_some_failed">డౌన్‌లోడ్ విఫలమైంది. మీ భాషల్లో కొన్ని ఇంకా సిద్ధంగా లేవు.</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>

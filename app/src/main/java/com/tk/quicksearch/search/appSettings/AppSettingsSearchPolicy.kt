@@ -36,6 +36,7 @@ enum class AppSettingVisibilityRule {
     KEYBOARD_RECENT_APPS_ONLY,
     HOME_SECTION_TITLES,
     OVERLAY_TRANSPARENCY,
+    SPEECH_TO_TEXT_MODEL,
 }
 
 /**

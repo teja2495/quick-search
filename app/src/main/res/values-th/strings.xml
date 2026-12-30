@@ -795,6 +795,17 @@
     <string name="app_usage_source_title">แหล่งข้อมูลแอปที่แนะนำ</string>
     <string name="app_usage_source_desc">จัดอันดับล่าสุดและใช้บ่อยที่สุดตามข้อมูลจากระบบ หรือตามแอปที่เปิดจาก Quick Search เท่านั้น</string>
     <string name="app_usage_source_system">ระบบ</string>
+    <string name="speech_to_text_model_title">โมเดลแปลงเสียงพูดเป็นข้อความ</string>
+    <string name="speech_to_text_model_desc">สิ่งที่แปลงเสียงของคุณเป็นข้อความ TinyASR ทำงานแบบออฟไลน์บนอุปกรณ์ของคุณหลังจากดาวน์โหลดภาษาของคุณแล้ว</string>
+    <string name="speech_to_text_downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="speech_to_text_ready">พร้อมใช้งาน เสียงของคุณจะอยู่ในอุปกรณ์เท่านั้น</string>
+    <string name="speech_to_text_needed">ยังไม่ได้ดาวน์โหลดโมเดลสำหรับภาษาของคุณ จะใช้ตัวเลือก \"ระบบ\" จนกว่าจะพร้อม</string>
+    <string name="speech_to_text_download_failed">ดาวน์โหลดไม่สำเร็จ จะใช้ตัวเลือก \"ระบบ\" จนกว่าโมเดลจะพร้อม</string>
+    <string name="speech_to_text_unsupported">TinyASR ไม่รองรับภาษาของคุณ จึงใช้ตัวเลือก \"ระบบ\"</string>
+    <string name="speech_to_text_choose_languages">เลือกภาษา</string>
+    <string name="speech_to_text_languages_hint">เลือกภาษาที่คุณพูด หากมีมากกว่าหนึ่งภาษา TinyASR จะตรวจหาว่าคุณกำลังใช้ภาษาใด</string>
+    <string name="speech_to_text_some_needed">ยังไม่ได้ดาวน์โหลดบางภาษาของคุณ</string>
+    <string name="speech_to_text_some_failed">ดาวน์โหลดไม่สำเร็จ บางภาษาของคุณยังไม่พร้อม</string>
     <string name="settings_more_options_search_card_desc">คำแนะนำการค้นหา เปิดแป้นพิมพ์ ฯลฯ</string>
     <string name="settings_calendar_options_card_desc">เปิดกิจกรรมด้วย กิจกรรมที่ผ่านมา ฯลฯ</string>
     <string name="settings_compact_layout_desc">เลย์เอาต์แบบไม่มีการ์ดในหน้าหลักและหน้าค้นหา เพื่อให้แสดงเนื้อหาบนหน้าจอได้มากขึ้น</string>

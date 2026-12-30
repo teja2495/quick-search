@@ -846,6 +846,17 @@
     <string name="app_usage_source_title">Nguồn đề xuất ứng dụng</string>
     <string name="app_usage_source_desc">Xếp hạng Gần đây và Được sử dụng nhiều nhất theo dữ liệu của hệ thống, hoặc chỉ theo các ứng dụng mở từ Quick Search.</string>
     <string name="app_usage_source_system">Hệ thống</string>
+    <string name="speech_to_text_model_title">Mô hình chuyển giọng nói thành văn bản</string>
+    <string name="speech_to_text_model_desc">Thành phần chuyển giọng nói của bạn thành văn bản. TinyASR hoạt động ngoại tuyến trên thiết bị sau khi bạn tải ngôn ngữ của mình xuống.</string>
+    <string name="speech_to_text_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="speech_to_text_ready">Sẵn sàng. Giọng nói của bạn chỉ ở trên thiết bị.</string>
+    <string name="speech_to_text_needed">Mô hình cho ngôn ngữ của bạn chưa được tải xuống. Hệ thống được dùng cho đến khi mô hình sẵn sàng.</string>
+    <string name="speech_to_text_download_failed">Tải xuống không thành công. Hệ thống được dùng cho đến khi mô hình sẵn sàng.</string>
+    <string name="speech_to_text_unsupported">TinyASR không hỗ trợ ngôn ngữ của bạn nên Hệ thống được dùng.</string>
+    <string name="speech_to_text_choose_languages">Chọn ngôn ngữ</string>
+    <string name="speech_to_text_languages_hint">Chọn các ngôn ngữ bạn nói. Nếu có nhiều hơn một, TinyASR sẽ phát hiện ngôn ngữ bạn đang dùng.</string>
+    <string name="speech_to_text_some_needed">Một số ngôn ngữ của bạn chưa được tải xuống.</string>
+    <string name="speech_to_text_some_failed">Tải xuống không thành công. Một số ngôn ngữ của bạn chưa sẵn sàng.</string>
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
