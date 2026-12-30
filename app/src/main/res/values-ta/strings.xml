@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">திறக்கும் நேரம்: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 மணிநேரமும் திறந்திருக்கும்</string>
     <string name="place_finder_rating_description">5-க்கு %1$s மதிப்பீடு</string>
+    <string name="extension_books_title">புத்தகங்கள்</string>
+    <string name="extension_books_desc">Open Library-இல் புத்தகத்தின் அட்டை, மதிப்பீடு, விளக்கத்தைப் பார்க்கவும்</string>
+    <string name="extension_movies_tv_title">திரைப்படங்கள் &amp; டிவி</string>
+    <string name="extension_movies_tv_desc">திரைப்படம் அல்லது தொடரின் போஸ்டர், IMDb மதிப்பீடு, விளக்கத்தைப் பார்க்கவும்</string>
+    <string name="extension_github_desc">களஞ்சியத்தின் நட்சத்திரங்களையும் விளக்கத்தையும் பார்க்கவும்</string>
+    <string name="extension_games_desc">Steam-இல் PC கேமின் அட்டை, மதிப்பீடு, விளக்கத்தைப் பார்க்கவும்</string>
+    <string name="search_hint_extension_books">புத்தகத்தைத் தேடுங்கள்</string>
+    <string name="search_hint_extension_movies_tv">திரைப்படம் அல்லது தொடரைத் தேடுங்கள்</string>
+    <string name="search_hint_extension_github">களஞ்சியத்தைத் தேடுங்கள்</string>
+    <string name="search_hint_extension_games">கேமைத் தேடுங்கள்</string>
+    <string name="extension_error_generic">முடிவுகளை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="extension_error_rate_limited">அதிகமான தேடல்கள். ஒரு நிமிடம் காத்திருந்து மீண்டும் முயலவும்.</string>
+    <string name="extension_no_results">“%1$s”-க்கு முடிவுகள் இல்லை</string>
+    <string name="extension_view_on">%1$s-இல் காண்க</string>
+    <string name="extension_rating_out_of_ten">10-க்கு %1$s மதிப்பீடு</string>
+    <string name="extension_rating_positive">%1$s நேர்மறை</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d நட்சத்திரம்</item>
+        <item quantity="other">%1$d நட்சத்திரங்கள்</item>
+    </plurals>
     <string name="place_finder_without_web_search">இணையத் தேடல் இல்லாமல் பதிலளிக்கப்பட்டது, எனவே விவரங்கள் பழையதாக இருக்கலாம்.</string>
     <string name="place_finder_error_no_web_search">தேர்ந்தெடுத்த AI மாடலால் இணையத்தில் தேட முடியாது. AI அமைப்புகளில் வேறு மாடலைத் தேர்வுசெய்யவும் அல்லது இணையத் தேடல் வழங்குநரைச் சேர்க்கவும்.</string>
     <string name="place_finder_error_not_found">அந்த இடத்தைக் கண்டறிய முடியவில்லை. நகரம் அல்லது கூடுதல் விவரங்களைச் சேர்த்துப் பார்க்கவும்.</string>

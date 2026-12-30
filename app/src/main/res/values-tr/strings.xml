@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">Açılış: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 saat açık</string>
     <string name="place_finder_rating_description">5 üzerinden %1$s puan</string>
+    <string name="extension_books_title">Kitaplar</string>
+    <string name="extension_books_desc">Bir kitabın kapağına, puanına ve açıklamasına Open Library’de bakın</string>
+    <string name="extension_movies_tv_title">Filmler ve TV</string>
+    <string name="extension_movies_tv_desc">Bir filmin veya dizinin afişine, IMDb puanına ve açıklamasına bakın</string>
+    <string name="extension_github_desc">Bir deponun yıldızlarına ve açıklamasına bakın</string>
+    <string name="extension_games_desc">Bir PC oyununun kapağına, puanına ve açıklamasına Steam’de bakın</string>
+    <string name="search_hint_extension_books">Kitap arayın</string>
+    <string name="search_hint_extension_movies_tv">Film veya dizi arayın</string>
+    <string name="search_hint_extension_github">Depo arayın</string>
+    <string name="search_hint_extension_games">Oyun arayın</string>
+    <string name="extension_error_generic">Sonuçlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="extension_error_rate_limited">Çok fazla arama yapıldı. Bir dakika bekleyip tekrar deneyin.</string>
+    <string name="extension_no_results">“%1$s” için sonuç yok</string>
+    <string name="extension_view_on">%1$s üzerinde görüntüle</string>
+    <string name="extension_rating_out_of_ten">10 üzerinden %1$s puan</string>
+    <string name="extension_rating_positive">%1$s olumlu</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d yıldız</item>
+        <item quantity="other">%1$d yıldız</item>
+    </plurals>
     <string name="place_finder_without_web_search">Web araması olmadan yanıtlandı; bilgiler güncel olmayabilir.</string>
     <string name="place_finder_error_no_web_search">Seçilen yapay zekâ modeli web’de arama yapamıyor. Yapay zekâ ayarlarından başka bir model seçin veya web arama sağlayıcısı ekleyin.</string>
     <string name="place_finder_error_not_found">Bu yer bulunamadı. Şehir veya daha fazla ayrıntı eklemeyi deneyin.</string>

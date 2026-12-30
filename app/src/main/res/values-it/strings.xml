@@ -1363,6 +1363,26 @@
     <string name="place_finder_opens_next">Apre %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Aperto 24 ore su 24</string>
     <string name="place_finder_rating_description">Valutazione %1$s su 5</string>
+    <string name="extension_books_title">Libri</string>
+    <string name="extension_books_desc">Cerca copertina, valutazione e descrizione di un libro su Open Library</string>
+    <string name="extension_movies_tv_title">Film e TV</string>
+    <string name="extension_movies_tv_desc">Cerca locandina, valutazione IMDb e descrizione di un film o una serie</string>
+    <string name="extension_github_desc">Cerca stelle e descrizione di un repository</string>
+    <string name="extension_games_desc">Cerca copertina, valutazione e descrizione di un gioco per PC su Steam</string>
+    <string name="search_hint_extension_books">Cerca un libro</string>
+    <string name="search_hint_extension_movies_tv">Cerca un film o una serie</string>
+    <string name="search_hint_extension_github">Cerca un repository</string>
+    <string name="search_hint_extension_games">Cerca un gioco</string>
+    <string name="extension_error_generic">Impossibile caricare i risultati. Controlla la connessione e riprova.</string>
+    <string name="extension_error_rate_limited">Troppe ricerche. Attendi un minuto e riprova.</string>
+    <string name="extension_no_results">Nessun risultato per “%1$s”</string>
+    <string name="extension_view_on">Vedi su %1$s</string>
+    <string name="extension_rating_out_of_ten">Valutazione %1$s su 10</string>
+    <string name="extension_rating_positive">%1$s positive</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d stella</item>
+        <item quantity="other">%1$d stelle</item>
+    </plurals>
     <string name="place_finder_without_web_search">Risposta senza ricerca web: i dettagli potrebbero non essere aggiornati.</string>
     <string name="place_finder_error_no_web_search">Il modello di IA selezionato non può cercare sul web. Scegli un altro modello o aggiungi un provider di ricerca web nelle impostazioni IA.</string>
     <string name="place_finder_error_not_found">Luogo non trovato. Prova ad aggiungere una città o altri dettagli.</string>

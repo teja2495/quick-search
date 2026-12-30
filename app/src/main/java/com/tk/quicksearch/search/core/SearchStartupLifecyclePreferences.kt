@@ -124,7 +124,8 @@ internal fun SearchStartupLifecycleDelegate.shouldRetainDirectOrGeminiQueryOnSto
             state.worldClockState.status != WorldClockStatus.Idle ||
             state.dictionaryState.status != DictionaryStatus.Idle ||
             // Its buttons open the dialer or Maps; the place is still there when the user comes back.
-            state.placeFinderState.status != com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus.Idle
+            state.placeFinderState.status != com.tk.quicksearch.tools.placeFinder.PlaceFinderStatus.Idle ||
+            state.extensionState.status != com.tk.quicksearch.tools.extensions.ExtensionStatus.Idle
     }
 
 internal fun SearchStartupLifecycleDelegate.refreshAppsUsageAndPermissions() {

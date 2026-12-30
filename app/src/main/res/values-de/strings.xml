@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">Öffnet %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">24 Stunden geöffnet</string>
     <string name="place_finder_rating_description">Mit %1$s von 5 bewertet</string>
+    <string name="extension_books_title">Bücher</string>
+    <string name="extension_books_desc">Cover, Bewertung und Beschreibung eines Buchs bei Open Library nachschlagen</string>
+    <string name="extension_movies_tv_title">Filme &amp; Serien</string>
+    <string name="extension_movies_tv_desc">Poster, IMDb-Bewertung und Beschreibung eines Films oder einer Serie nachschlagen</string>
+    <string name="extension_github_desc">Sterne und Beschreibung eines Repositorys nachschlagen</string>
+    <string name="extension_games_desc">Cover, Bewertung und Beschreibung eines PC-Spiels bei Steam nachschlagen</string>
+    <string name="search_hint_extension_books">Nach einem Buch suchen</string>
+    <string name="search_hint_extension_movies_tv">Nach einem Film oder einer Serie suchen</string>
+    <string name="search_hint_extension_github">Nach einem Repository suchen</string>
+    <string name="search_hint_extension_games">Nach einem Spiel suchen</string>
+    <string name="extension_error_generic">Ergebnisse konnten nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="extension_error_rate_limited">Zu viele Suchanfragen. Warte eine Minute und versuche es noch einmal.</string>
+    <string name="extension_no_results">Keine Ergebnisse für „%1$s“</string>
+    <string name="extension_view_on">Bei %1$s ansehen</string>
+    <string name="extension_rating_out_of_ten">Mit %1$s von 10 bewertet</string>
+    <string name="extension_rating_positive">%1$s positiv</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d Stern</item>
+        <item quantity="other">%1$d Sterne</item>
+    </plurals>
     <string name="place_finder_without_web_search">Ohne Websuche beantwortet, daher können Angaben veraltet sein.</string>
     <string name="place_finder_error_no_web_search">Das ausgewählte KI-Modell kann nicht im Web suchen. Wähle ein anderes Modell oder füge in den KI-Einstellungen einen Websuchanbieter hinzu.</string>
     <string name="place_finder_error_not_found">Dieser Ort wurde nicht gefunden. Füge eine Stadt oder weitere Angaben hinzu.</string>

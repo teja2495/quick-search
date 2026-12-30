@@ -1347,6 +1347,25 @@
     <string name="place_finder_opens_next">Mở cửa %1$s %2$s</string>
     <string name="place_finder_open_24_hours">Mở cửa 24 giờ</string>
     <string name="place_finder_rating_description">Được đánh giá %1$s trên 5</string>
+    <string name="extension_books_title">Sách</string>
+    <string name="extension_books_desc">Tra cứu bìa, điểm đánh giá và mô tả sách trên Open Library</string>
+    <string name="extension_movies_tv_title">Phim và TV</string>
+    <string name="extension_movies_tv_desc">Tra cứu áp phích, điểm IMDb và mô tả của phim hoặc chương trình</string>
+    <string name="extension_github_desc">Tra cứu số sao và mô tả của kho lưu trữ</string>
+    <string name="extension_games_desc">Tra cứu ảnh bìa, điểm đánh giá và mô tả trò chơi PC trên Steam</string>
+    <string name="search_hint_extension_books">Tìm một cuốn sách</string>
+    <string name="search_hint_extension_movies_tv">Tìm phim hoặc chương trình</string>
+    <string name="search_hint_extension_github">Tìm một kho lưu trữ</string>
+    <string name="search_hint_extension_games">Tìm một trò chơi</string>
+    <string name="extension_error_generic">Không thể tải kết quả. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="extension_error_rate_limited">Quá nhiều lượt tìm kiếm. Hãy đợi một phút rồi thử lại.</string>
+    <string name="extension_no_results">Không có kết quả cho “%1$s”</string>
+    <string name="extension_view_on">Xem trên %1$s</string>
+    <string name="extension_rating_out_of_ten">Được đánh giá %1$s trên 10</string>
+    <string name="extension_rating_positive">%1$s tích cực</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="other">%1$d sao</item>
+    </plurals>
     <string name="place_finder_without_web_search">Trả lời mà không tìm kiếm trên web nên thông tin có thể đã cũ.</string>
     <string name="place_finder_error_no_web_search">Mô hình AI đã chọn không thể tìm kiếm trên web. Hãy chọn mô hình khác hoặc thêm nhà cung cấp tìm kiếm web trong cài đặt AI.</string>
     <string name="place_finder_error_not_found">Không tìm thấy địa điểm đó. Hãy thử thêm thành phố hoặc chi tiết khác.</string>

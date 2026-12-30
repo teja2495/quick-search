@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.core.WeatherStatus
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.WorldClockStatus
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.tools.extensions.ExtensionStatus
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.tools.aiTools.CurrencyConversionIntentParser
 import com.tk.quicksearch.tools.aiTools.DictionaryIntentParser
@@ -28,6 +29,8 @@ internal data class SearchCardVisibility(
     val showWeatherSearchCard: Boolean,
     val showSpeedTestCard: Boolean,
     val showPlaceFinderSearchCard: Boolean,
+    /** Submitting searches the active extension; there is no button for it, since typing also does. */
+    val canSearchExtension: Boolean,
     val showNotificationSummaryCard: Boolean,
     /** The place the "Get weather" button names: the one in the query, else the home location. */
     val weatherLocation: String?,
@@ -69,6 +72,8 @@ internal fun searchCardVisibility(
                 speedTest = state.speedTestEnabled && state.speedTestState.status != SpeedTestStatus.Idle,
                 placeFinder =
                     state.isPlaceFinderAliasMode && state.placeFinderState.status != PlaceFinderStatus.Idle,
+                extension =
+                    state.detectedExtension != null && state.extensionState.status != ExtensionStatus.Idle,
             )
     val trimmedQuery = state.query.trim()
     val showCurrencyConverterSearchCard =
@@ -148,7 +153,8 @@ internal fun searchCardVisibility(
                     !isWeatherAliasMode &&
                     !state.isPlaceFinderAliasMode &&
                     state.detectedCustomToolId == null &&
-                    state.detectedTaskerIntentId == null
+                    state.detectedTaskerIntentId == null &&
+                    state.detectedExtension == null
     val showSpeedTestCard =
             hasNoActiveAlias &&
                     !toolResults.any &&
@@ -179,6 +185,7 @@ internal fun searchCardVisibility(
         showWeatherSearchCard = showWeatherSearchCard,
         showSpeedTestCard = showSpeedTestCard,
         showPlaceFinderSearchCard = showPlaceFinderSearchCard,
+        canSearchExtension = state.detectedExtension != null && trimmedQuery.isNotBlank(),
         showNotificationSummaryCard = showNotificationSummaryCard,
         weatherLocation =
             confirmedWeatherQuery?.requestedLocation?.trim()?.takeIf { it.isNotEmpty() }

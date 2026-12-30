@@ -1284,6 +1284,25 @@
     <string name="place_finder_opens_next">เปิด %2$s %1$s</string>
     <string name="place_finder_open_24_hours">เปิด 24 ชั่วโมง</string>
     <string name="place_finder_rating_description">ได้คะแนน %1$s จาก 5</string>
+    <string name="extension_books_title">หนังสือ</string>
+    <string name="extension_books_desc">ค้นหาปก คะแนน และคำอธิบายของหนังสือใน Open Library</string>
+    <string name="extension_movies_tv_title">ภาพยนตร์และทีวี</string>
+    <string name="extension_movies_tv_desc">ค้นหาโปสเตอร์ คะแนน IMDb และคำอธิบายของภาพยนตร์หรือรายการทีวี</string>
+    <string name="extension_github_desc">ค้นหาจำนวนดาวและคำอธิบายของที่เก็บ</string>
+    <string name="extension_games_desc">ค้นหาภาพปก คะแนน และคำอธิบายของเกม PC ใน Steam</string>
+    <string name="search_hint_extension_books">ค้นหาหนังสือ</string>
+    <string name="search_hint_extension_movies_tv">ค้นหาภาพยนตร์หรือรายการทีวี</string>
+    <string name="search_hint_extension_github">ค้นหาที่เก็บ</string>
+    <string name="search_hint_extension_games">ค้นหาเกม</string>
+    <string name="extension_error_generic">โหลดผลลัพธ์ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="extension_error_rate_limited">ค้นหาบ่อยเกินไป รอสักครู่แล้วลองอีกครั้ง</string>
+    <string name="extension_no_results">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
+    <string name="extension_view_on">ดูใน %1$s</string>
+    <string name="extension_rating_out_of_ten">ได้คะแนน %1$s จาก 10</string>
+    <string name="extension_rating_positive">%1$s เป็นบวก</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="other">%1$d ดาว</item>
+    </plurals>
     <string name="place_finder_without_web_search">ตอบโดยไม่ได้ค้นหาเว็บ รายละเอียดจึงอาจไม่เป็นปัจจุบัน</string>
     <string name="place_finder_error_no_web_search">โมเดล AI ที่เลือกค้นหาเว็บไม่ได้ เลือกโมเดลอื่นหรือเพิ่มผู้ให้บริการค้นหาเว็บในการตั้งค่า AI</string>
     <string name="place_finder_error_not_found">ไม่พบสถานที่นั้น ลองเพิ่มเมืองหรือรายละเอียดอื่นๆ</string>

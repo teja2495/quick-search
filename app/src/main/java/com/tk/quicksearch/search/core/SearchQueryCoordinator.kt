@@ -11,6 +11,7 @@ import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.AliasTarget
+import com.tk.quicksearch.tools.extensions.ExtensionSearchCoordinator
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -20,6 +21,7 @@ internal class SearchQueryCoordinator(
     private val workerDispatcher: CoroutineDispatcher,
     private val handlers: SearchHandlerContainer,
     private val toolCoordinator: SearchToolCoordinator,
+    private val extensionCoordinator: ExtensionSearchCoordinator,
     private val userPreferences: com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences,
     private val appSearchDebounceMs: Long,
     private val aliasStateProvider: () -> SearchQueryAliasState,
@@ -85,7 +87,7 @@ internal class SearchQueryCoordinator(
         setDetectedAliasMode(shortcutTarget = null, section = section, toolMode = null)
         val currentQuery = currentResultsStateProvider().query
         toolCoordinator.clearSpeedTest()
-        toolCoordinator.clearPlaceFinder()
+        toolCoordinator.clearPlaceFinder(); extensionCoordinator.clear()
         updateResultsState { state ->
             state.copy(
                 detectedShortcutTarget = null,
@@ -93,7 +95,7 @@ internal class SearchQueryCoordinator(
                 isCurrencyConverterAliasMode = false,
                 isWorldClockAliasMode = false,
                 isDictionaryAliasMode = false,
-                isWeatherAliasMode = false, isPlaceFinderAliasMode = false,
+                isWeatherAliasMode = false, isPlaceFinderAliasMode = false, detectedExtension = null,
                 calculatorState = CalculatorState(),
                 currencyConverterState = CurrencyConverterState(),
                 worldClockState = WorldClockState(),
@@ -148,7 +150,7 @@ internal class SearchQueryCoordinator(
 
     fun clearDetectedShortcut() {
         clearDetectedAliasMode()
-        toolCoordinator.clearPlaceFinder()
+        toolCoordinator.clearPlaceFinder(); extensionCoordinator.clear()
         updateResultsState {
             it.copy(
                 detectedShortcutTarget = null,
@@ -156,7 +158,7 @@ internal class SearchQueryCoordinator(
                 isCurrencyConverterAliasMode = false,
                 isWorldClockAliasMode = false,
                 isDictionaryAliasMode = false,
-                isWeatherAliasMode = false, isPlaceFinderAliasMode = false,
+                isWeatherAliasMode = false, isPlaceFinderAliasMode = false, detectedExtension = null,
                 detectedCustomToolId = null,
                 detectedTaskerIntentId = null,
                 calculatorState = CalculatorState(),
@@ -201,6 +203,7 @@ internal class SearchQueryCoordinator(
                 lockedPlaceFinderAlias = if (isExclusive) false else current.lockedPlaceFinderAlias,
                 lockedCustomToolId = if (isExclusive) null else current.lockedCustomToolId,
                 lockedTaskerIntentId = if (isExclusive) null else current.lockedTaskerIntentId,
+                lockedExtension = if (isExclusive) null else current.lockedExtension,
             ),
         )
     }
@@ -234,7 +237,7 @@ internal class SearchQueryCoordinator(
 
         val (queryWithoutAlias, aliasTarget) =
             aliasHandler.detectAliasAtEnd(newQuery) ?: return AliasQueryResolution.None
-        // A search engine or Place Finder alias after the query runs right away; others enter their mode.
+        // A search engine, Place Finder or extension alias after the query runs right away; others enter their mode.
         if (aliasTarget is AliasTarget.Search) {
             return AliasQueryResolution.ExecuteSearchTarget(queryWithoutAlias, aliasTarget.target)
         }
@@ -244,8 +247,11 @@ internal class SearchQueryCoordinator(
 
     private fun reprocessQuery(resolution: AliasQueryResolution.ReprocessQuery) {
         onQueryChangeInternal(resolution.queryWithoutAlias, clearShortcutWhenBlank = false)
-        // Does nothing unless the alias was Place Finder's.
-        if (resolution.aliasAfterQuery) toolCoordinator.executePlaceFinder()
+        // Each does nothing unless the alias was its own.
+        if (resolution.aliasAfterQuery) {
+            toolCoordinator.executePlaceFinder()
+            extensionCoordinator.execute()
+        }
     }
 
     private fun applyAliasTarget(aliasTarget: AliasTarget) {
@@ -276,7 +282,7 @@ internal class SearchQueryCoordinator(
                     lockedDictionaryAlias = false,
                     lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
                     lockedCustomToolId = null,
-                    lockedTaskerIntentId = featureId,
+                    lockedTaskerIntentId = featureId, lockedExtension = null,
                 ),
             )
             return
@@ -297,7 +303,7 @@ internal class SearchQueryCoordinator(
                     lockedWorldClockAlias = false,
                     lockedDictionaryAlias = false,
                     lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
-                    lockedCustomToolId = featureId,
+                    lockedCustomToolId = featureId, lockedExtension = null,
                     lockedTaskerIntentId = null,
                 ),
             )
@@ -316,7 +322,7 @@ internal class SearchQueryCoordinator(
         }
 
         val standaloneMode = definition.standaloneMode
-        if (standaloneMode != null) {
+        if (standaloneMode != null || definition.extension != null) {
             val current = aliasStateProvider()
             updateAliasState(
                 current.copy(
@@ -334,6 +340,7 @@ internal class SearchQueryCoordinator(
                         standaloneMode == AliasHandler.StandaloneFeatureAliasMode.WEATHER,
                     lockedPlaceFinderAlias =
                         standaloneMode == AliasHandler.StandaloneFeatureAliasMode.PLACE_FINDER,
+                    lockedExtension = definition.extension,
                     lockedCustomToolId = null,
                     lockedTaskerIntentId = null,
                 ),
@@ -354,7 +361,7 @@ internal class SearchQueryCoordinator(
                 lockedWorldClockAlias = false,
                 lockedDictionaryAlias = false,
                 lockedWeatherAlias = false, lockedPlaceFinderAlias = false,
-                lockedCustomToolId = null,
+                lockedCustomToolId = null, lockedExtension = null,
                 lockedTaskerIntentId = null,
             ),
         )
@@ -432,6 +439,7 @@ internal class SearchQueryCoordinator(
         }
         toolCoordinator.clearStaleSpeedTest(trimmedQuery)
         toolCoordinator.clearStalePlaceFinder(trimmedQuery)
+        extensionCoordinator.onQueryChanged(trimmedQuery)
 
         if (trimmedQuery.isBlank()) {
             val aliasState = aliasStateProvider()
@@ -473,7 +481,7 @@ internal class SearchQueryCoordinator(
                         isDictionaryAliasMode = aliasState.lockedDictionaryAlias,
                         isWeatherAliasMode = aliasState.lockedWeatherAlias, isPlaceFinderAliasMode = aliasState.lockedPlaceFinderAlias,
                         detectedCustomToolId = aliasState.lockedCustomToolId,
-                        detectedTaskerIntentId = aliasState.lockedTaskerIntentId,
+                        detectedTaskerIntentId = aliasState.lockedTaskerIntentId, detectedExtension = aliasState.lockedExtension,
                         webSuggestionWasSelected = false,
                     )
                 }
@@ -534,6 +542,7 @@ internal class SearchQueryCoordinator(
                         if (clearShortcutWhenBlank) null else updatedAliasState.lockedCustomToolId,
                     detectedTaskerIntentId =
                         if (clearShortcutWhenBlank) null else updatedAliasState.lockedTaskerIntentId,
+                    detectedExtension = if (clearShortcutWhenBlank) null else updatedAliasState.lockedExtension,
                     webSuggestionWasSelected = false,
                 )
             }
@@ -655,7 +664,7 @@ internal class SearchQueryCoordinator(
                 isDictionaryAliasMode = aliasState.lockedDictionaryAlias,
                 isWeatherAliasMode = aliasState.lockedWeatherAlias, isPlaceFinderAliasMode = aliasState.lockedPlaceFinderAlias,
                 detectedCustomToolId = aliasState.lockedCustomToolId,
-                detectedTaskerIntentId = aliasState.lockedTaskerIntentId,
+                detectedTaskerIntentId = aliasState.lockedTaskerIntentId, detectedExtension = aliasState.lockedExtension,
                 // Keep stale secondary results during debounce so cards don't flicker.
                 // When secondary search is not going to run (tool mode, alias mode, etc.),
                 // clear them immediately since the orchestrator won't clean them up.

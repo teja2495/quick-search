@@ -562,7 +562,8 @@ internal fun SearchScreenStateManagement(
                     state.isWorldClockAliasMode ||
                     state.isDictionaryAliasMode ||
                     state.isWeatherAliasMode ||
-                    state.isPlaceFinderAliasMode,
+                    state.isPlaceFinderAliasMode ||
+                    state.detectedExtension != null,
             hasReminderResults = derivedState.hasReminderResults,
             hasPinnedReminders = derivedState.hasPinnedReminders,
             shouldShowReminders = derivedState.shouldShowReminders,

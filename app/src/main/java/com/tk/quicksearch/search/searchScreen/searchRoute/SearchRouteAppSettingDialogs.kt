@@ -28,6 +28,7 @@ import com.tk.quicksearch.settings.settingsScreen.AppLanguagePickerDialog
 import com.tk.quicksearch.settings.settingsScreen.SettingsBackupFlow
 import com.tk.quicksearch.settings.settingsScreen.SettingsBackupRequest
 import com.tk.quicksearch.settings.shared.applySettingsCommand
+import com.tk.quicksearch.settings.toolsSettings.ExtensionAliasDialog
 import com.tk.quicksearch.shared.util.AppLanguageManager
 import com.tk.quicksearch.tools.quickAnswer.ModelPickerDialog
 
@@ -159,6 +160,18 @@ internal fun AppSettingRouteDialogs(
         onRequestHandled = onDismiss,
         onSettingsImported = viewModel::onSettingsImported,
     )
+
+    settingActions.pendingExtension.value?.let { extension ->
+        ExtensionAliasDialog(
+            type = extension,
+            shortcutCodes = uiState.shortcutCodes,
+            onSave = { code ->
+                viewModel.setAlias(extension.aliasFeatureId, code)
+                viewModel.applySettingsCommand(SettingsCommand.SetBoolean(extension.setting, true))
+            },
+            onDismiss = { settingActions.pendingExtension.value = null },
+        )
+    }
 
     settingActions.activeGestureDialog.value?.let { target ->
         // Keyed so tapping another gesture row starts a fresh dialog chain.

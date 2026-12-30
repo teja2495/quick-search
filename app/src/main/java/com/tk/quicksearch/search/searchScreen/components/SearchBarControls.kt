@@ -50,6 +50,8 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionUiMetadataRegistry
+import com.tk.quicksearch.tools.extensions.ExtensionType
+import com.tk.quicksearch.tools.extensions.icon
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.searchEngines.shared.IconRenderStyle
@@ -130,6 +132,15 @@ internal fun SearchBarLeadingIcon(
             )
         }
 
+        is LeadingIconState.Extension -> {
+            Icon(
+                imageVector = iconState.type.icon(),
+                contentDescription = stringResource(iconState.type.titleRes),
+                tint = iconTint,
+                modifier = Modifier.padding(start = DesignTokens.SpacingXSmall).size(DesignTokens.IconSize),
+            )
+        }
+
         is LeadingIconState.Shortcut -> {
             SearchTargetIcon(
                 target = iconState.target,
@@ -201,6 +212,8 @@ internal sealed interface LeadingIconState {
 
     data object PlaceFinder : LeadingIconState
 
+    data class Extension(val type: ExtensionType) : LeadingIconState
+
     data class Shortcut(
         val target: SearchTarget,
     ) : LeadingIconState
@@ -262,6 +275,7 @@ internal fun isSearchBarAliasActive(
     isPlaceFinderAliasMode: Boolean,
     detectedCustomToolId: String?,
     detectedTaskerIntentId: String?,
+    detectedExtension: ExtensionType?,
 ): Boolean =
     detectedShortcutTarget != null ||
         detectedAliasSearchSection != null ||
@@ -272,7 +286,8 @@ internal fun isSearchBarAliasActive(
         isWeatherAliasMode ||
         isPlaceFinderAliasMode ||
         detectedCustomToolId != null ||
-        detectedTaskerIntentId != null
+        detectedTaskerIntentId != null ||
+        detectedExtension != null
 
 /** True while search is rebuilt after returning from Settings or Widgets; skips launch auto-focus. */
 internal val LocalSearchReturningFromInAppPage = staticCompositionLocalOf { false }

@@ -21,6 +21,7 @@ import com.tk.quicksearch.searchEngines.engineCards.NoResultsSearchEngineCards
 import com.tk.quicksearch.search.webSuggestions.WebSuggestionsSection
 import com.tk.quicksearch.tools.aiTools.CurrencyConverterResult
 import com.tk.quicksearch.tools.aiTools.DictionaryResult
+import com.tk.quicksearch.tools.extensions.ExtensionResultContent
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerResult
 import com.tk.quicksearch.tools.aiTools.WorldClockResult
 import com.tk.quicksearch.tools.aiTools.WeatherResult
@@ -245,6 +246,18 @@ internal fun NonSectionLayoutItem(
                         showWallpaperBackground = effectiveShowWallpaperBackground,
                         onGeminiModelInfoClick = onGeminiModelInfoClick,
                         onOpenQuickAnswerConfigure = onOpenQuickAnswerConfigure,
+                        onSearchOnGoogle = { query ->
+                            onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
+                        },
+                    )
+                }
+            }
+
+            ItemPriorityConfig.ItemType.EXTENSION_RESULT -> {
+                if (toolResults.extension) {
+                    ExtensionResultContent(
+                        state = state.extensionState,
+                        showWallpaperBackground = effectiveShowWallpaperBackground,
                         onSearchOnGoogle = { query ->
                             onSearchTargetClick(query, SearchTarget.Engine(SearchEngine.GOOGLE))
                         },

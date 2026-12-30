@@ -114,6 +114,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
                     !isDictionaryAliasMode &&
                     !isWeatherAliasMode &&
                     !isPlaceFinderAliasMode &&
+                    state.detectedExtension == null &&
                     activeCustomTool == null &&
                     state.detectedAliasSearchSection == null
 
@@ -143,6 +144,7 @@ internal fun rememberSearchHint(state: SearchUiState): String {
                 isDictionaryAliasMode -> stringResource(R.string.search_hint_dictionary)
                 isWeatherAliasMode -> stringResource(R.string.search_hint_weather)
                 isPlaceFinderAliasMode -> stringResource(R.string.search_hint_place_finder)
+                state.detectedExtension != null -> stringResource(state.detectedExtension.hintRes)
                 activeCustomTool != null -> activeCustomTool.name
                 state.detectedAliasSearchSection != null ->
                     stringResource(

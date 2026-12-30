@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">తెరిచే సమయం: %2$s %1$s</string>
     <string name="place_finder_open_24_hours">24 గంటలూ తెరిచి ఉంటుంది</string>
     <string name="place_finder_rating_description">5కు %1$s రేటింగ్</string>
+    <string name="extension_books_title">పుస్తకాలు</string>
+    <string name="extension_books_desc">Open Libraryలో పుస్తకం కవర్, రేటింగ్, వివరణను చూడండి</string>
+    <string name="extension_movies_tv_title">సినిమాలు &amp; టీవీ</string>
+    <string name="extension_movies_tv_desc">సినిమా లేదా షో పోస్టర్, IMDb రేటింగ్, వివరణను చూడండి</string>
+    <string name="extension_github_desc">రిపోజిటరీ స్టార్‌లు, వివరణను చూడండి</string>
+    <string name="extension_games_desc">Steamలో PC గేమ్ కవర్, రేటింగ్, వివరణను చూడండి</string>
+    <string name="search_hint_extension_books">పుస్తకం కోసం వెతకండి</string>
+    <string name="search_hint_extension_movies_tv">సినిమా లేదా షో కోసం వెతకండి</string>
+    <string name="search_hint_extension_github">రిపోజిటరీ కోసం వెతకండి</string>
+    <string name="search_hint_extension_games">గేమ్ కోసం వెతకండి</string>
+    <string name="extension_error_generic">ఫలితాలను లోడ్ చేయలేకపోయాం. మీ కనెక్షన్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి.</string>
+    <string name="extension_error_rate_limited">చాలా ఎక్కువ సెర్చ్‌లు చేశారు. ఒక నిమిషం ఆగి, మళ్లీ ట్రై చేయండి.</string>
+    <string name="extension_no_results">“%1$s” కోసం ఫలితాలు లేవు</string>
+    <string name="extension_view_on">%1$sలో చూడండి</string>
+    <string name="extension_rating_out_of_ten">10కు %1$s రేటింగ్</string>
+    <string name="extension_rating_positive">%1$s పాజిటివ్</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d స్టార్</item>
+        <item quantity="other">%1$d స్టార్‌లు</item>
+    </plurals>
     <string name="place_finder_without_web_search">వెబ్ శోధన లేకుండా సమాధానం ఇవ్వబడింది, కాబట్టి వివరాలు పాతవి కావచ్చు.</string>
     <string name="place_finder_error_no_web_search">ఎంచుకున్న AI మోడల్ వెబ్‌లో శోధించలేదు. AI సెట్టింగ్‌లలో మరో మోడల్‌ను ఎంచుకోండి లేదా వెబ్ శోధన ప్రొవైడర్‌ను జోడించండి.</string>
     <string name="place_finder_error_not_found">ఆ స్థలం కనబడలేదు. నగరం లేదా మరిన్ని వివరాలు జోడించి చూడండి.</string>

@@ -6,6 +6,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.models.FileType
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
@@ -37,6 +38,7 @@ class AliasHandler(
         val requiresLlmApiKey: Boolean = false,
         /** Set for a tool whose alias stops working, and types normally, while the tool is off. */
         val requiredSetting: BooleanSetting? = null,
+        val extension: ExtensionType? = null,
     )
 
     enum class StandaloneFeatureAliasMode {
@@ -98,7 +100,9 @@ class AliasHandler(
                     requiresLlmApiKey = true,
                     requiredSetting = PlaceFinderSetting,
                 ),
-            )
+            ) + ExtensionType.entries.map {
+                FeatureAliasDefinition(featureId = it.aliasFeatureId, requiredSetting = it.setting, extension = it)
+            }
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
         private val FEATURE_ALIAS_DEFINITIONS_BY_ID: Map<String, FeatureAliasDefinition> =

@@ -15,6 +15,7 @@ import com.tk.quicksearch.search.data.FileNameIndex
 import com.tk.quicksearch.search.data.FileSearchRepository
 import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.shared.util.WallpaperUtils
+import com.tk.quicksearch.tools.extensions.clearExtensionImageMemoryCache
 import com.tk.quicksearch.widgetsPanel.WidgetPanelSnapshots
 import com.tk.quicksearch.widgetsPanel.WidgetPickerCatalogCache
 import java.util.concurrent.atomic.AtomicInteger
@@ -77,6 +78,7 @@ object UiSurfaceMemoryManager {
         clearFileThumbnailMemoryCache()
         clearShortcutSourceIconMemoryCache()
         clearBookmarkFaviconMemoryCache()
+        clearExtensionImageMemoryCache()
         IconPackManager.clearAllCaches()
         ContactImageCache.clear()
         WidgetPanelSnapshots.clearMemoryCache()

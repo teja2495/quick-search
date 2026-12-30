@@ -24,6 +24,8 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
+import com.tk.quicksearch.tools.extensions.ExtensionState
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
@@ -116,6 +118,7 @@ data class SearchResultsState(
         val weatherState: WeatherState = WeatherState(),
         val speedTestState: SpeedTestState = SpeedTestState(),
         val placeFinderState: PlaceFinderState = PlaceFinderState(),
+        val extensionState: ExtensionState = ExtensionState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val QuickAnswerState: QuickAnswerState = QuickAnswerState(),
         val webSuggestions: List<String> = emptyList(),
@@ -133,6 +136,7 @@ data class SearchResultsState(
         val isPlaceFinderAliasMode: Boolean = false,
         val detectedCustomToolId: String? = null,
         val detectedTaskerIntentId: String? = null,
+        val detectedExtension: ExtensionType? = null,
         // Recent items (shown when query is blank)
         val recentItems: List<RecentSearchItem> = emptyList(),
         // Saved search history tab, loaded with recentItems

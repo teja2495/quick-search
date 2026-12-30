@@ -15,10 +15,12 @@ internal data class ToolResultVisibility(
     val weather: Boolean = false,
     val speedTest: Boolean = false,
     val placeFinder: Boolean = false,
+    val extension: Boolean = false,
 ) {
     val any: Boolean
         get() =
-            calculator || currencyConverter || worldClock || dictionary || weather || speedTest || placeFinder
+            calculator || currencyConverter || worldClock || dictionary || weather || speedTest || placeFinder ||
+                extension
 }
 
 /**
@@ -237,5 +239,6 @@ internal fun hidesRegularResults(state: SearchUiState, toolResults: ToolResultVi
         state.isPlaceFinderAliasMode ||
         state.detectedCustomToolId != null ||
         state.detectedTaskerIntentId != null ||
+        state.detectedExtension != null ||
         QuickSearchHelp.questionOrNull(state.query) != null ||
         NotedToDoListAlias.isShowing(state.query)

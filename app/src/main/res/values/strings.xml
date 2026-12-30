@@ -1392,6 +1392,26 @@
     <string name="place_finder_opens_next">Opens %1$s %2$s</string>
     <string name="place_finder_open_24_hours">Open 24 hours</string>
     <string name="place_finder_rating_description">Rated %1$s out of 5</string>
+    <string name="extension_books_title">Books</string>
+    <string name="extension_books_desc">Look up a book’s cover, rating, and description on Open Library</string>
+    <string name="extension_movies_tv_title">Movies &amp; TV</string>
+    <string name="extension_movies_tv_desc">Look up a movie or show’s poster, IMDb rating, and description</string>
+    <string name="extension_github_desc">Look up a repository’s stars and description</string>
+    <string name="extension_games_desc">Look up a PC game’s cover, rating, and description on Steam</string>
+    <string name="search_hint_extension_books">Search for a book</string>
+    <string name="search_hint_extension_movies_tv">Search for a movie or show</string>
+    <string name="search_hint_extension_github">Search for a repository</string>
+    <string name="search_hint_extension_games">Search for a game</string>
+    <string name="extension_error_generic">Couldn’t load results. Check your connection and try again.</string>
+    <string name="extension_error_rate_limited">Too many searches. Wait a minute and try again.</string>
+    <string name="extension_no_results">No results for “%1$s”</string>
+    <string name="extension_view_on">View on %1$s</string>
+    <string name="extension_rating_out_of_ten">Rated %1$s out of 10</string>
+    <string name="extension_rating_positive">%1$s positive</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
     <string name="place_finder_without_web_search">Answered without web search, so details may be out of date.</string>
     <string name="place_finder_error_no_web_search">The selected AI model can’t search the web. Choose another model or add a web search provider in AI settings.</string>
     <string name="place_finder_error_not_found">Couldn’t find that place. Try adding a city or more details.</string>

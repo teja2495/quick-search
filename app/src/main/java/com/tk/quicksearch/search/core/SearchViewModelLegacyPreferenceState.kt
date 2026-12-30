@@ -5,6 +5,7 @@ import com.tk.quicksearch.app.LauncherAppIcon
 import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.models.FileType
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 
 internal class SearchViewModelLegacyPreferenceState(
@@ -62,6 +63,7 @@ internal class SearchViewModelLegacyPreferenceState(
     var lockedPlaceFinderAlias: Boolean = false
     var lockedCustomToolId: String? = null
     var lockedTaskerIntentId: String? = null
+    var lockedExtension: ExtensionType? = null
     var clearQueryOnLaunch: Boolean = clearQueryOnLaunch
     var amazonDomain: String? = null
 

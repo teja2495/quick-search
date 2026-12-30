@@ -24,6 +24,8 @@ import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.searchHistory.SearchHistoryTab
 import com.tk.quicksearch.search.utils.RecentResultRankingUtils
+import com.tk.quicksearch.tools.extensions.ExtensionState
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.GeminiModelCatalog
 import com.tk.quicksearch.tools.quickAnswer.LlmTextModel
@@ -385,6 +387,7 @@ data class SearchUiState(
         val weatherState: WeatherState = WeatherState(),
         val speedTestState: SpeedTestState = SpeedTestState(),
         val placeFinderState: PlaceFinderState = PlaceFinderState(),
+        val extensionState: ExtensionState = ExtensionState(),
         val screenTimeState: ScreenTimeState = ScreenTimeState.Hidden,
         val webSuggestions: List<String> = emptyList(),
         val webSuggestionsLoading: Boolean = false,
@@ -400,6 +403,7 @@ data class SearchUiState(
         val isPlaceFinderAliasMode: Boolean = false,
         val detectedCustomToolId: String? = null,
         val detectedTaskerIntentId: String? = null,
+        val detectedExtension: ExtensionType? = null,
         val webSuggestionWasSelected: Boolean = false,
         // Onboarding / hints
         val showSearchBarWelcomeAnimation: Boolean = false,
@@ -525,6 +529,7 @@ fun SearchUiState(
                 weatherState = results.weatherState,
                 speedTestState = results.speedTestState,
                 placeFinderState = results.placeFinderState,
+                extensionState = results.extensionState,
                 screenTimeState = results.screenTimeState,
                 QuickAnswerState = results.QuickAnswerState,
                 webSuggestions = results.webSuggestions,
@@ -542,6 +547,7 @@ fun SearchUiState(
                 isPlaceFinderAliasMode = results.isPlaceFinderAliasMode,
                 detectedCustomToolId = results.detectedCustomToolId,
                 detectedTaskerIntentId = results.detectedTaskerIntentId,
+                detectedExtension = results.detectedExtension,
                 recentItems = results.recentItems,
                 searchHistorySelectedTab = results.searchHistorySelectedTab,
                 aliasRecentItems = results.aliasRecentItems,

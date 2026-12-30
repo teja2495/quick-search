@@ -153,6 +153,7 @@ internal fun PersistentSearchBar(
     isPlaceFinderAliasMode: Boolean = false,
     detectedCustomToolId: String? = null,
     detectedTaskerIntentId: String? = null,
+    detectedExtension: com.tk.quicksearch.tools.extensions.ExtensionType? = null,
     activeToolType: SearchToolType? = null,
     isCalculatorMode: Boolean = false,
     placeholderText: String,
@@ -219,6 +220,7 @@ internal fun PersistentSearchBar(
             isPlaceFinderAliasMode = isPlaceFinderAliasMode,
             detectedCustomToolId = detectedCustomToolId,
             detectedTaskerIntentId = detectedTaskerIntentId,
+            detectedExtension = detectedExtension,
         )
     val activePrefixAliases =
         remember(shortcutCodes, shortcutEnabled) {
@@ -246,6 +248,7 @@ internal fun PersistentSearchBar(
             isDictionaryAliasMode -> LeadingIconState.Dictionary
             isWeatherAliasMode -> LeadingIconState.Weather
             isPlaceFinderAliasMode -> LeadingIconState.PlaceFinder
+            detectedExtension != null -> LeadingIconState.Extension(detectedExtension)
             detectedShortcutTarget != null -> LeadingIconState.Shortcut(detectedShortcutTarget)
             detectedAliasSearchSection != null -> LeadingIconState.Section(detectedAliasSearchSection)
             else -> LeadingIconState.Search

@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">Ανοίγει %2$s, %1$s</string>
     <string name="place_finder_open_24_hours">Ανοιχτά όλο το 24ωρο</string>
     <string name="place_finder_rating_description">Βαθμολογία %1$s στα 5</string>
+    <string name="extension_books_title">Βιβλία</string>
+    <string name="extension_books_desc">Βρείτε το εξώφυλλο, τη βαθμολογία και την περιγραφή ενός βιβλίου στο Open Library</string>
+    <string name="extension_movies_tv_title">Ταινίες και τηλεόραση</string>
+    <string name="extension_movies_tv_desc">Βρείτε την αφίσα, τη βαθμολογία IMDb και την περιγραφή μιας ταινίας ή σειράς</string>
+    <string name="extension_github_desc">Βρείτε τα αστέρια και την περιγραφή ενός αποθετηρίου</string>
+    <string name="extension_games_desc">Βρείτε το εξώφυλλο, τη βαθμολογία και την περιγραφή ενός παιχνιδιού PC στο Steam</string>
+    <string name="search_hint_extension_books">Αναζητήστε ένα βιβλίο</string>
+    <string name="search_hint_extension_movies_tv">Αναζητήστε ταινία ή σειρά</string>
+    <string name="search_hint_extension_github">Αναζητήστε ένα αποθετήριο</string>
+    <string name="search_hint_extension_games">Αναζητήστε ένα παιχνίδι</string>
+    <string name="extension_error_generic">Δεν ήταν δυνατή η φόρτωση των αποτελεσμάτων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="extension_error_rate_limited">Πάρα πολλές αναζητήσεις. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
+    <string name="extension_no_results">Δεν υπάρχουν αποτελέσματα για «%1$s»</string>
+    <string name="extension_view_on">Προβολή στο %1$s</string>
+    <string name="extension_rating_out_of_ten">Βαθμολογία %1$s στα 10</string>
+    <string name="extension_rating_positive">%1$s θετικές</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d αστέρι</item>
+        <item quantity="other">%1$d αστέρια</item>
+    </plurals>
     <string name="place_finder_without_web_search">Απαντήθηκε χωρίς αναζήτηση στον ιστό, οπότε τα στοιχεία μπορεί να μην είναι ενημερωμένα.</string>
     <string name="place_finder_error_no_web_search">Το επιλεγμένο μοντέλο AI δεν μπορεί να κάνει αναζήτηση στον ιστό. Επιλέξτε άλλο μοντέλο ή προσθέστε πάροχο αναζήτησης ιστού στις ρυθμίσεις AI.</string>
     <string name="place_finder_error_not_found">Δεν βρέθηκε αυτό το μέρος. Προσθέστε μια πόλη ή περισσότερες λεπτομέρειες.</string>

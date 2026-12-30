@@ -83,8 +83,7 @@ internal fun ColumnScope.ToolsAndExtensionsContent(
             when (ToolsPageTab.entries[page]) {
                 ToolsPageTab.TOOLS ->
                     ToolsDetailContent(state, callbacks, context, onNavigateToDetail, toolsScrollState)
-                // Extensions aren't available yet.
-                ToolsPageTab.EXTENSIONS -> Unit
+                ToolsPageTab.EXTENSIONS -> ExtensionsDetailContent(state, callbacks)
             }
         }
     }

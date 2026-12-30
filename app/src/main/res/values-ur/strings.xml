@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">%2$s %1$s کھلے گا</string>
     <string name="place_finder_open_24_hours">24 گھنٹے کھلا</string>
     <string name="place_finder_rating_description">5 میں سے %1$s ریٹنگ</string>
+    <string name="extension_books_title">کتابیں</string>
+    <string name="extension_books_desc">Open Library پر کتاب کا سرورق، ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="extension_movies_tv_title">فلمیں اور ٹی وی</string>
+    <string name="extension_movies_tv_desc">فلم یا شو کا پوسٹر، IMDb ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="extension_github_desc">ریپوزٹری کے ستارے اور تفصیل دیکھیں</string>
+    <string name="extension_games_desc">Steam پر PC گیم کا کور، ریٹنگ اور تفصیل دیکھیں</string>
+    <string name="search_hint_extension_books">کوئی کتاب تلاش کریں</string>
+    <string name="search_hint_extension_movies_tv">کوئی فلم یا شو تلاش کریں</string>
+    <string name="search_hint_extension_github">کوئی ریپوزٹری تلاش کریں</string>
+    <string name="search_hint_extension_games">کوئی گیم تلاش کریں</string>
+    <string name="extension_error_generic">نتائج لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="extension_error_rate_limited">بہت زیادہ تلاشیں ہو گئیں۔ ایک منٹ انتظار کر کے دوبارہ کوشش کریں۔</string>
+    <string name="extension_no_results">“%1$s” کے لیے کوئی نتیجہ نہیں</string>
+    <string name="extension_view_on">%1$s پر دیکھیں</string>
+    <string name="extension_rating_out_of_ten">10 میں سے %1$s ریٹنگ</string>
+    <string name="extension_rating_positive">%1$s مثبت</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
     <string name="place_finder_without_web_search">ویب سرچ کے بغیر جواب دیا گیا، اس لیے تفصیلات پرانی ہو سکتی ہیں۔</string>
     <string name="place_finder_error_no_web_search">منتخب کردہ AI ماڈل ویب پر تلاش نہیں کر سکتا۔ AI سیٹنگز میں کوئی اور ماڈل منتخب کریں یا ویب سرچ فراہم کنندہ شامل کریں۔</string>
     <string name="place_finder_error_not_found">وہ مقام نہیں ملا۔ شہر یا مزید تفصیلات شامل کر کے دیکھیں۔</string>

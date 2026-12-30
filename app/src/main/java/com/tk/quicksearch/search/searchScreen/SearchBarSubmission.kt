@@ -28,6 +28,8 @@ internal fun submitSearchBarAction(
     onWeatherSearchClick: () -> Unit,
     showPlaceFinderSearchCard: Boolean,
     onPlaceFinderClick: () -> Unit,
+    /** Null unless an extension's alias is active with something typed. */
+    onExtensionSearch: (() -> Unit)?,
     onNotificationSummaryClick: (() -> Unit)?,
     showCustomToolSearchCard: Boolean,
     onCustomToolSearchClick: () -> Unit,
@@ -95,6 +97,10 @@ internal fun submitSearchBarAction(
                     }
                     if (showPlaceFinderSearchCard) {
                         onPlaceFinderClick()
+                        return true
+                    }
+                    if (onExtensionSearch != null) {
+                        onExtensionSearch()
                         return true
                     }
                     if (onNotificationSummaryClick != null) {

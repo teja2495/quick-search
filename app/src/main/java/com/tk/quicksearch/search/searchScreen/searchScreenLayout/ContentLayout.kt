@@ -388,9 +388,9 @@ internal fun ContentLayout(
             null
         }
     val nowPlaying = rememberNowPlayingGlance(enabled = !hasQuery)
-    // The Place Finder alias opens on an empty screen, ready for a place.
+    // The Place Finder and extension aliases open on an empty screen, ready for a query.
     val hasAtAGlanceSection =
-        !state.isPlaceFinderAliasMode &&
+        !state.isPlaceFinderAliasMode && state.detectedExtension == null &&
             (hasStandaloneTodayCalendarSection || atAGlanceItems.isNotEmpty() || nowPlaying != null)
     val pinnedCalendarEventsForPinnedBlock =
         if (!hasQuery && standaloneTodayEventIds.isNotEmpty()) {

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.core
 
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CoroutineDispatcher
@@ -19,6 +20,7 @@ internal data class SearchQueryAliasState(
     val lockedPlaceFinderAlias: Boolean,
     val lockedCustomToolId: String? = null,
     val lockedTaskerIntentId: String? = null,
+    val lockedExtension: ExtensionType? = null,
 ) {
     val hasLockedAlias: Boolean
         get() =
@@ -36,7 +38,8 @@ internal data class SearchQueryAliasState(
                 lockedWeatherAlias ||
                 lockedPlaceFinderAlias ||
                 lockedCustomToolId != null ||
-                lockedTaskerIntentId != null
+                lockedTaskerIntentId != null ||
+                lockedExtension != null
 }
 
 internal class LatestSearchJobRunner<T>(

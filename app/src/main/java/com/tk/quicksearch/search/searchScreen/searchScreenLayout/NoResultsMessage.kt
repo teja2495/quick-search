@@ -48,6 +48,7 @@ internal fun computeShouldShowNoResults(state: SearchUiState): Boolean {
         !state.isPlaceFinderAliasMode &&
         state.detectedCustomToolId == null &&
         state.detectedTaskerIntentId == null &&
+        state.detectedExtension == null &&
         com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp.questionOrNull(state.query) == null &&
         (
             !state.webSuggestionsEnabled ||

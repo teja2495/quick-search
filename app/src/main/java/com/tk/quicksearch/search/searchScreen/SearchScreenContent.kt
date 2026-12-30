@@ -279,13 +279,13 @@ internal fun SearchScreenContent(
     }
     val showTaskerIntentCard = activeTaskerIntent != null
     val speedTestActions = com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions.current
-    val placeFinderActions = com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions.current
+    val placeFinderActions = com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions.current; val onExtensionSearch = com.tk.quicksearch.tools.extensions.LocalExtensionActions.current.search.takeIf { cardVisibility.canSearchExtension }
     val onNotificationSummary = com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction.current.takeIf { cardVisibility.showNotificationSummaryCard }
     val isToolAliasMode =
             isCurrencyConverterAliasMode ||
                     isWorldClockAliasMode ||
                     isDictionaryAliasMode ||
-                    state.isWeatherAliasMode || state.isPlaceFinderAliasMode ||
+                    state.isWeatherAliasMode || state.isPlaceFinderAliasMode || state.detectedExtension != null ||
                     activeCustomTool != null || activeTaskerIntent != null || cardVisibility.isQuickSearchHelpQuery
     val numberPad = LocalSearchNumberPad.current
     val isNumberPadVisible = numberPad?.isVisible == true
@@ -350,7 +350,7 @@ internal fun SearchScreenContent(
                             !isCurrencyConverterAliasMode &&
                             !isWorldClockAliasMode &&
                             !isDictionaryAliasMode &&
-                            !state.isWeatherAliasMode && !state.isPlaceFinderAliasMode &&
+                            !state.isWeatherAliasMode && !state.isPlaceFinderAliasMode && state.detectedExtension == null &&
                             activeCustomTool == null
             ) {
                 stringResource(R.string.keyboard_switch_to_number)
@@ -542,7 +542,7 @@ internal fun SearchScreenContent(
                 isWeatherAliasMode = state.isWeatherAliasMode,
                 isPlaceFinderAliasMode = state.isPlaceFinderAliasMode,
                 detectedCustomToolId = state.detectedCustomToolId,
-                detectedTaskerIntentId = state.detectedTaskerIntentId,
+                detectedTaskerIntentId = state.detectedTaskerIntentId, detectedExtension = state.detectedExtension,
                 activeToolType = activeToolType,
                 isCalculatorMode = isCalculatorMode,
                 placeholderText = searchHintText,
@@ -584,7 +584,7 @@ internal fun SearchScreenContent(
                         showWeatherSearchCard = cardVisibility.showWeatherSearchCard,
                         onWeatherSearchClick = onWeatherSearchClick,
                         showPlaceFinderSearchCard = cardVisibility.showPlaceFinderSearchCard,
-                        onPlaceFinderClick = placeFinderActions.find,
+                        onPlaceFinderClick = placeFinderActions.find, onExtensionSearch = onExtensionSearch,
                         onNotificationSummaryClick = onNotificationSummary,
                         showCustomToolSearchCard = cardVisibility.showCustomToolSearchCard,
                         onCustomToolSearchClick = onCustomToolSearchClick,

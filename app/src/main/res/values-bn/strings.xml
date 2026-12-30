@@ -1362,6 +1362,26 @@
     <string name="place_finder_opens_next">খুলবে %2$s %1$s</string>
     <string name="place_finder_open_24_hours">২৪ ঘণ্টা খোলা</string>
     <string name="place_finder_rating_description">৫-এর মধ্যে %1$s রেটিং</string>
+    <string name="extension_books_title">বই</string>
+    <string name="extension_books_desc">Open Library-তে বইয়ের প্রচ্ছদ, রেটিং ও বিবরণ দেখুন</string>
+    <string name="extension_movies_tv_title">মুভি ও টিভি</string>
+    <string name="extension_movies_tv_desc">মুভি বা শোয়ের পোস্টার, IMDb রেটিং ও বিবরণ দেখুন</string>
+    <string name="extension_github_desc">রিপোজিটরির স্টার সংখ্যা ও বিবরণ দেখুন</string>
+    <string name="extension_games_desc">Steam-এ পিসি গেমের কভার, রেটিং ও বিবরণ দেখুন</string>
+    <string name="search_hint_extension_books">একটি বই খুঁজুন</string>
+    <string name="search_hint_extension_movies_tv">একটি মুভি বা শো খুঁজুন</string>
+    <string name="search_hint_extension_github">একটি রিপোজিটরি খুঁজুন</string>
+    <string name="search_hint_extension_games">একটি গেম খুঁজুন</string>
+    <string name="extension_error_generic">ফলাফল লোড করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="extension_error_rate_limited">অনেক বেশি সার্চ হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="extension_no_results">“%1$s”-এর জন্য কোনো ফলাফল নেই</string>
+    <string name="extension_view_on">%1$s-এ দেখুন</string>
+    <string name="extension_rating_out_of_ten">১০-এর মধ্যে %1$s রেটিং</string>
+    <string name="extension_rating_positive">%1$s ইতিবাচক</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="one">%1$dটি স্টার</item>
+        <item quantity="other">%1$dটি স্টার</item>
+    </plurals>
     <string name="place_finder_without_web_search">ওয়েব সার্চ ছাড়াই উত্তর দেওয়া হয়েছে, তাই তথ্য পুরোনো হতে পারে।</string>
     <string name="place_finder_error_no_web_search">নির্বাচিত AI মডেল ওয়েবে সার্চ করতে পারে না। AI সেটিংসে অন্য মডেল বাছুন বা একটি ওয়েব সার্চ প্রদানকারী যোগ করুন।</string>
     <string name="place_finder_error_not_found">স্থানটি খুঁজে পাওয়া যায়নি। শহর বা আরও তথ্য যোগ করে দেখুন।</string>

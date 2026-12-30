@@ -1358,6 +1358,25 @@
     <string name="place_finder_opens_next">Buka %2$s %1$s</string>
     <string name="place_finder_open_24_hours">Buka 24 jam</string>
     <string name="place_finder_rating_description">Rating %1$s dari 5</string>
+    <string name="extension_books_title">Buku</string>
+    <string name="extension_books_desc">Cari sampul, rating, dan deskripsi buku di Open Library</string>
+    <string name="extension_movies_tv_title">Film &amp; TV</string>
+    <string name="extension_movies_tv_desc">Cari poster, rating IMDb, dan deskripsi film atau acara TV</string>
+    <string name="extension_github_desc">Cari jumlah bintang dan deskripsi repositori</string>
+    <string name="extension_games_desc">Cari sampul, rating, dan deskripsi game PC di Steam</string>
+    <string name="search_hint_extension_books">Cari buku</string>
+    <string name="search_hint_extension_movies_tv">Cari film atau acara TV</string>
+    <string name="search_hint_extension_github">Cari repositori</string>
+    <string name="search_hint_extension_games">Cari game</string>
+    <string name="extension_error_generic">Tidak dapat memuat hasil. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="extension_error_rate_limited">Terlalu banyak pencarian. Tunggu sebentar dan coba lagi.</string>
+    <string name="extension_no_results">Tidak ada hasil untuk “%1$s”</string>
+    <string name="extension_view_on">Lihat di %1$s</string>
+    <string name="extension_rating_out_of_ten">Rating %1$s dari 10</string>
+    <string name="extension_rating_positive">%1$s positif</string>
+    <plurals name="extension_rating_stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
     <string name="place_finder_without_web_search">Dijawab tanpa penelusuran web, jadi detailnya mungkin sudah usang.</string>
     <string name="place_finder_error_no_web_search">Model AI yang dipilih tidak dapat menelusuri web. Pilih model lain atau tambahkan penyedia penelusuran web di setelan AI.</string>
     <string name="place_finder_error_not_found">Tempat itu tidak ditemukan. Coba tambahkan kota atau detail lainnya.</string>

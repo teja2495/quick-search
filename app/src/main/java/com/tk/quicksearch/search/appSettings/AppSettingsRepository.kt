@@ -12,6 +12,7 @@ import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isDefaultDigitalAssistant
 import com.tk.quicksearch.search.data.preferences.RATE_QUICK_SEARCH_ENABLED
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.tools.extensions.ExtensionType
 
 class AppSettingsRepository(
     private val context: Context,
@@ -199,6 +200,7 @@ class AppSettingsRepository(
                         (it != BooleanSettings.AI_CURRENT_LOCATION && it != BooleanSettings.PLACE_FINDER_CURRENT_LOCATION)
                 }
                 .forEach { addBooleanSetting(it.setting) }
+            ExtensionType.entries.forEach { addBooleanSetting(it.setting) }
             addNavigation(
                 id = "app_settings_refresh_data",
                 titleRes = R.string.settings_refresh_data_title,
