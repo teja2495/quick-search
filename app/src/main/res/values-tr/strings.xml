@@ -992,6 +992,8 @@
     <string name="settings_tools_desc">Hesap makinesi, birim dönüştürücü, sözlük ve daha fazlası</string>
     <string name="settings_tools_info_examples_header">Arama çubuğunda sorabileceğin şeylere dair some örnekler</string>
     <string name="settings_tools_title">Araçlar</string>
+    <string name="settings_extensions_title">Uzantılar</string>
+    <string name="settings_tools_extensions_title">Araçlar ve uzantılar</string>
     <string name="settings_at_a_glance_title">Bir Bakışta</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Özel Bilgi</string>

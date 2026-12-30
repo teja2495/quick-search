@@ -438,8 +438,12 @@ internal suspend fun PointerInputScope.detectPageSwipe(
  * Like `detectHorizontalDragGestures`, but a gesture whose touch-slop movement is mostly vertical
  * is ignored entirely. Otherwise a vertical swipe that drifts sideways would start revealing the
  * neighbouring page.
+ *
+ * [canStart] gets the signed movement past touch slop; returning false leaves the gesture
+ * unconsumed for a detector further up.
  */
 internal suspend fun PointerInputScope.detectHorizontalDominantDrag(
+    canStart: (dragAmount: Float) -> Boolean = { true },
     onDragStart: () -> Unit,
     onHorizontalDrag: (change: PointerInputChange, dragAmount: Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -460,7 +464,7 @@ internal suspend fun PointerInputScope.detectHorizontalDominantDrag(
         // the drag before this does, or a slightly diagonal scroll turns into a page swipe.
         if (abs(moved.y) >= touchSlop && abs(moved.y) >= abs(moved.x)) return@awaitEachGesture
         if (abs(moved.x) >= touchSlop) {
-            if (abs(moved.x) <= abs(moved.y)) return@awaitEachGesture
+            if (abs(moved.x) <= abs(moved.y) || !canStart(moved.x)) return@awaitEachGesture
             start = change
             break
         }

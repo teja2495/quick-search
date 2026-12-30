@@ -980,6 +980,8 @@
     <string name="settings_tools_desc">Máy tính, Bộ chuyển đổi đơn vị, Từ điển và hơn thế nữa</string>
     <string name="settings_tools_info_examples_header">Dưới đây là một số ví dụ về những điều bạn có thể hỏi trong thanh tìm kiếm</string>
     <string name="settings_tools_title">Công cụ</string>
+    <string name="settings_extensions_title">Tiện ích mở rộng</string>
+    <string name="settings_tools_extensions_title">Công cụ và tiện ích mở rộng</string>
     <string name="settings_at_a_glance_title">Tổng quan</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">Thông tin tùy chỉnh</string>

@@ -49,9 +49,9 @@ internal fun ColumnScope.ToolsDetailContent(
                                         .fillMaxHeight()
                                         .align(Alignment.CenterHorizontally)
                                         .padding(
-                                                start = DesignTokens.ContentHorizontalPadding,
-                                                end = DesignTokens.ContentHorizontalPadding,
-                                                bottom = DesignTokens.SectionTopPadding,
+                                                start = DesignTokens.SpacingLarge,
+                                                end = DesignTokens.SpacingLarge,
+                                                bottom = DesignTokens.SpacingXXLarge,
                                         ),
                 ) {
                     ToolsSettingsSection(

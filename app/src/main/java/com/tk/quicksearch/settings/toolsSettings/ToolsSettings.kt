@@ -1,17 +1,18 @@
 package com.tk.quicksearch.settings.toolsSettings
 
 import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
-import com.tk.quicksearch.shared.ui.components.AppExtendedFloatingActionButton
+import com.tk.quicksearch.shared.ui.components.AppButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.BuildConfig
@@ -152,12 +153,7 @@ internal fun ToolsSettingsSection(
     // scrolls its rows inside, shrinking to fit when they don't fill it.
     Column(
             modifier =
-                    modifier.fillMaxSize()
-                            .padding(
-                                    start = DesignTokens.SpacingSmall,
-                                    end = DesignTokens.SpacingSmall,
-                                    bottom = DesignTokens.SpacingSmall,
-                            ),
+                    modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
         if (automationApp != null) {
@@ -180,18 +176,18 @@ internal fun ToolsSettingsSection(
                 scrollState = scrollState,
         )
 
-        // Matches the new-item button in Calendar Events settings.
-        AppExtendedFloatingActionButton(
+        AppButton(
                 onClick = {
                     if (hasApiKey) onCreateNewTool() else showApiKeyRequiredDialog = true
                 },
-                text = stringResource(R.string.settings_create_new_tool_button),
                 icon = MaterialSymbols.Add,
                 modifier =
                     Modifier
-                        .fillMaxWidth()
-                        .padding(top = DesignTokens.SpacingSmall),
-        )
+                        .align(Alignment.CenterHorizontally)
+                        .padding(top = DesignTokens.SpacingLarge),
+        ) {
+            Text(stringResource(R.string.settings_create_new_tool_button))
+        }
     }
 
     if (showApiKeyRequiredDialog) {

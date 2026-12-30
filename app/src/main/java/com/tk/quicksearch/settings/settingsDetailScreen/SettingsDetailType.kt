@@ -169,7 +169,7 @@ enum class SettingsDetailType(
         ),
     ),
     TOOLS(
-        titleResId = R.string.settings_tools_title,
+        titleResId = R.string.settings_tools_extensions_title,
         level = 2,
         searchShortcut = SettingsPageSearchShortcut(
             id = "app_settings_tools",

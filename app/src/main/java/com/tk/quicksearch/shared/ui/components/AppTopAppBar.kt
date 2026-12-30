@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import com.tk.quicksearch.R
@@ -27,6 +28,7 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
  * bar, so content never passes under it. The caller's root normally applies the window insets;
  * a page hosted in a `Scaffold` passes the status bar insets as [windowInsets] instead. A
  * full-screen dialog (such as a widget configuration screen) passes a close [navigationIcon].
+ * [titleContent] replaces the [title] text, which then only names the page for screen readers.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,19 +39,24 @@ fun AppTopAppBar(
     navigationIcon: ImageVector = MaterialSymbols.ArrowBack,
     navigationContentDescription: String = stringResource(R.string.desc_navigate_back),
     windowInsets: WindowInsets = WindowInsets(0),
+    titleContent: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     TopAppBar(
         title = {
-            Text(
-                text = title,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.semantics { heading() },
-            )
+            if (titleContent != null) {
+                titleContent()
+            } else {
+                Text(
+                    text = title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
         },
-        modifier = modifier,
+        modifier = if (titleContent != null) modifier.semantics { paneTitle = title } else modifier,
         navigationIcon = {
             if (onBack != null) {
                 AppIconButton(onClick = onBack, tooltip = navigationContentDescription) {

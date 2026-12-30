@@ -1040,6 +1040,8 @@
     <string name="settings_tools_desc">الآلة الحاسبة، محول الوحدات، القاموس والمزيد</string>
     <string name="settings_tools_info_examples_header">أمثلة للبحث السريع في شريط البحث</string>
     <string name="settings_tools_title">الأدوات</string>
+    <string name="settings_extensions_title">الإضافات</string>
+    <string name="settings_tools_extensions_title">الأدوات والإضافات</string>
     <string name="settings_at_a_glance_title">نظرة سريعة</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">معلومات مخصصة</string>

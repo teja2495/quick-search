@@ -992,6 +992,8 @@
     <string name="settings_tools_desc">کیلکولیٹر، اکائیوں کی تبدیلی، لغت اور مزید</string>
     <string name="settings_tools_info_examples_header">تلاش کی پٹی میں ان مثالوں کو آزما کر دیکھیں</string>
     <string name="settings_tools_title">ٹولز</string>
+    <string name="settings_extensions_title">ایکسٹینشنز</string>
+    <string name="settings_tools_extensions_title">ٹولز اور ایکسٹینشنز</string>
     <string name="settings_at_a_glance_title">ایک نظر میں</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">حسب ضرورت معلومات</string>

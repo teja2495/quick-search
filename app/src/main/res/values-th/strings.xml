@@ -929,6 +929,8 @@
     <string name="settings_tools_desc">เครื่องคิดเลข ตัวแปลงหน่วย พจนานุกรม และอื่นๆ</string>
     <string name="settings_tools_info_examples_header">ตัวอย่างสิ่งที่คุณถามได้ในแถบค้นหา</string>
     <string name="settings_tools_title">เครื่องมือ</string>
+    <string name="settings_extensions_title">ส่วนขยาย</string>
+    <string name="settings_tools_extensions_title">เครื่องมือ &amp; ส่วนขยาย</string>
     <string name="settings_at_a_glance_title">ภาพรวม</string>
     <string name="home_section_title_with_count">%1$s (%2$d)</string>
     <string name="custom_info_title">ข้อมูลที่กำหนดเอง</string>

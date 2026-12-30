@@ -248,7 +248,7 @@ fun SettingsScreen(
                     )
                     add(
                         SettingsCardItem(
-                            title = stringResource(R.string.settings_tools_title),
+                            title = stringResource(R.string.settings_tools_extensions_title),
                             description = stringResource(R.string.settings_tools_desc),
                             icon = MaterialSymbols.Build,
                             actionOnPress = {

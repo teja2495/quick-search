@@ -15,7 +15,7 @@ import com.tk.quicksearch.settings.remindersSettings.RemindersSettingsSection
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
 import com.tk.quicksearch.settings.toolsSettings.CustomToolEditorDetailContent
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
-import com.tk.quicksearch.settings.toolsSettings.ToolsDetailContent
+import com.tk.quicksearch.settings.toolsSettings.ToolsAndExtensionsContent
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppFabTone
 import com.tk.quicksearch.shared.ui.components.AppFloatingActionButton
@@ -203,7 +203,11 @@ internal fun SettingsNestedDetailScreen(
                 .safeDrawingPadding(),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            if (!(detailType == SettingsDetailType.NOTE_EDITOR && hideNoteEditorAppBar)) {
+            // Tools & Extensions draws its own header, with its tabs in place of the title.
+            if (
+                detailType != SettingsDetailType.TOOLS &&
+                    !(detailType == SettingsDetailType.NOTE_EDITOR && hideNoteEditorAppBar)
+            ) {
                 SettingsDetailHeader(
                     title = stringResource(
                         if (detailType == SettingsDetailType.CUSTOM_TOOL_EDITOR) {
@@ -290,7 +294,7 @@ internal fun SettingsNestedDetailScreen(
                     onFocusHandled = onAppShortcutFocusHandled,
                 )
             } else if (detailType == SettingsDetailType.TOOLS) {
-                ToolsDetailContent(state, callbacks, context, onNavigateToDetail, scrollState)
+                ToolsAndExtensionsContent(state, callbacks, context, onNavigateToDetail, scrollState)
             } else if (detailType == SettingsDetailType.TASKER_INTEGRATION) {
                 TaskerIntegrationScreen(
                     tools = state.taskerIntentTools,
