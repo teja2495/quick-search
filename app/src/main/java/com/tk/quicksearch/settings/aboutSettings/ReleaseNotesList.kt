@@ -132,12 +132,12 @@ private fun ReleaseNotesVersionSection(
             Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall)) {
                 Text(
                     text = "\u2022",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text = item,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
