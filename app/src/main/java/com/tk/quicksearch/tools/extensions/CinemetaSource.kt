@@ -1,6 +1,5 @@
 package com.tk.quicksearch.tools.extensions
 
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import org.json.JSONObject
@@ -18,6 +17,8 @@ internal class CinemetaSource : ExtensionSource {
             merge(query, responses[0].getOrDefault(emptyList()), responses[1].getOrDefault(emptyList()))
         }
 
+    override val searchLacksRowInfo get() = true
+
     override suspend fun loadDetails(result: ExtensionResult): ExtensionResult =
         parseDetails(result, ExtensionHttp.getText("$BASE_URL/meta/${result.id}.json"))
 
@@ -26,17 +27,10 @@ internal class CinemetaSource : ExtensionSource {
         encodedQuery: String,
     ) = parseSearch(kind, ExtensionHttp.getText("$BASE_URL/catalog/$kind/top/search=$encodedQuery.json"))
 
-    private suspend fun <T> attempt(block: suspend () -> T): Result<T> =
-        try {
-            Result.success(block())
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-
     companion object {
         private const val BASE_URL = "https://v3-cinemeta.strem.io"
+        private val RuntimeHours = Regex("(\\d{1,4})\\s*h")
+        private val RuntimeMinutes = Regex("(\\d{1,5})\\s*m")
         const val MOVIE = "movie"
         const val SERIES = "series"
 
@@ -71,17 +65,21 @@ internal class CinemetaSource : ExtensionSource {
             return rankByTitle(query, alternated) { it.title }.take(EXTENSION_RESULT_LIMIT)
         }
 
+        /** Reads "170 min", and "2h 50min" in case an entry uses it. */
+        fun parseRuntimeMinutes(text: String): Int? {
+            val hours = RuntimeHours.find(text)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+            val minutes = RuntimeMinutes.find(text)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+            return (hours * 60 + minutes).takeIf { it > 0 }
+        }
+
         fun parseDetails(
             result: ExtensionResult,
             json: String,
         ): ExtensionResult {
             val meta = JSONObject(json).optJSONObject("meta") ?: return result.copy(hasDetails = true)
             return result.copy(
-                subtitle =
-                    subtitleOf(
-                        meta.text("releaseInfo") ?: result.subtitle,
-                        meta.text("runtime"),
-                    ),
+                subtitle = meta.text("releaseInfo") ?: result.subtitle,
+                runtimeMinutes = meta.text("runtime")?.let(::parseRuntimeMinutes),
                 category = subtitleOf(meta.optJSONArray("genres").strings().take(2).joinToString(", ")),
                 description = meta.text("description")?.let(::plainText),
                 rating = meta.positiveDouble("imdbRating")?.let(ExtensionRating::OutOfTen),

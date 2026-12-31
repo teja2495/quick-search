@@ -56,6 +56,9 @@ class ExtensionSourcesTest {
         assertEquals(picked, state.selected)
         assertEquals(listOf(b, a), state.others)
         assertEquals(listOf(b, picked), state.withSelected(a).others)
+        val loadedRow = b.copy(category = "Action")
+        assertEquals(listOf(loadedRow, a), state.withRow(loadedRow).others)
+        assertEquals(state, state.withRow(picked))
     }
 
     @Test
@@ -100,7 +103,10 @@ class ExtensionSourcesTest {
                 """{"meta":{"releaseInfo":"1995","genres":["Crime","Drama","Action"],"runtime":"170 min",
                 "imdbRating":"8.3","description":"A heist."}}""",
             )
-        assertEquals("1995 · 170 min", detailed.subtitle)
+        assertEquals("1995", detailed.subtitle)
+        assertEquals(170, detailed.runtimeMinutes)
+        assertEquals(170, CinemetaSource.parseRuntimeMinutes("2h 50min"))
+        assertNull(CinemetaSource.parseRuntimeMinutes("N/A"))
         assertEquals("Crime, Drama", detailed.category)
         assertEquals(ExtensionRating.OutOfTen(8.3), detailed.rating)
         assertEquals("A heist.", detailed.description)
@@ -147,10 +153,47 @@ class ExtensionSourcesTest {
         assertEquals("Think & play", detailed.description)
         assertEquals(ExtensionRating.PercentPositive(98.0), detailed.rating)
         assertNull(SteamSource.parseDetails(games.first(), "{}").rating)
-        assertEquals(
-            "https://img.example/h.jpg",
-            SteamSource.parseHeaderImage("400", """{"400":{"data":{"header_image":"https://img.example/h.jpg"}}}"""),
-        )
+    }
+
+    @Test
+    fun steamFillsAnEmptyHoverCardFromTheStorePage() {
+        val game = ExtensionResult(id = "400", title = "GTA+", pageUrl = "", hasDetails = false)
+        val store =
+            SteamSource.parseStoreDetails(
+                game,
+                """{"400":{"data":{"header_image":"https://img.example/h.jpg","short_description":"Join &amp; play",
+                "genres":[{"description":"Action"},{"description":"RPG"}],"release_date":{"date":"4 Mar, 2025"}}}}""",
+            )
+        assertEquals("2025", store.subtitle)
+        assertEquals("Action, RPG", store.category)
+        assertEquals("Join & play", store.description)
+        assertEquals("https://img.example/h.jpg", store.largeImageUrl)
+        assertTrue(store.hasDetails)
+        // What the hover card leaves out keeps the store page's value.
+        assertEquals(store, SteamSource.parseDetails(store, "{}"))
+    }
+
+    @Test
+    fun cardWaitsForTheBannerInsteadOfShowingTheThumbnail() {
+        val found =
+            ExtensionResult(id = "1", title = "Game", pageUrl = "", imageUrl = "small", hasDetails = false)
+        assertNull(found.cardImageUrl)
+        assertEquals("large", found.copy(largeImageUrl = "large").cardImageUrl)
+        assertEquals("small", found.copy(hasDetails = true).cardImageUrl)
+    }
+
+    @Test
+    fun steamOrderStandsUnlessATitleMatchesExactly() {
+        fun titles(query: String) =
+            SteamSource
+                .parseSearch(
+                    query,
+                    """{"items":[{"type":"app","id":1,"name":"Grand Theft Auto V"},{"type":"app","id":2,"name":"GTA+"},
+                    {"type":"app","id":3,"name":"Portal™"}]}""",
+                ).map { it.title }
+        assertEquals("Grand Theft Auto V", titles("gta").first())
+        assertEquals("GTA+", titles("gta+").first())
+        assertEquals("Portal™", titles("portal").first())
     }
 
     @Test

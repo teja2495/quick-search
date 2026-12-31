@@ -1,6 +1,9 @@
 package com.tk.quicksearch.tools.extensions
 
 import android.icu.text.CompactDecimalFormat
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -66,7 +69,6 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private const val COLLAPSED_DESCRIPTION_MAX_LINES = 4
-private const val ROW_TEXT_MAX_LINES = 2
 private val RowMinHeight = 52.dp
 
 /** Only the top edge, since a long card can be taller than the screen. */
@@ -159,7 +161,7 @@ private fun ResultDetails(
     type: ExtensionType,
     result: ExtensionResult,
 ) {
-    val imageUrl = result.largeImageUrl ?: result.imageUrl
+    val imageUrl = result.cardImageUrl
     val size = type.cardImageSize
     if (type == ExtensionType.GAMES) {
         ExtensionImage(
@@ -236,8 +238,11 @@ private fun ResultHeading(
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
+        val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+        val runtime =
+            remember(result.runtimeMinutes, locale) { result.runtimeMinutes?.let { formatRuntime(it, locale) } }
         val pages = result.pageCount?.let { pluralStringResource(R.plurals.extension_page_count, it, it) }
-        listOfNotNull(result.subtitle, result.category, pages).forEach { line ->
+        listOfNotNull(subtitleOf(result.subtitle, result.category), runtime, pages).forEach { line ->
             Text(
                 text = line,
                 style = MaterialTheme.typography.bodyMedium,
@@ -304,6 +309,23 @@ private fun RatingLabel(
             )
         }
     }
+}
+
+/** "2 hr 50 min", "2 hr" or "45 min", in the user's language. */
+private fun formatRuntime(
+    totalMinutes: Int,
+    locale: Locale,
+): String {
+    val hours = totalMinutes / 60
+    val minutes = totalMinutes % 60
+    val parts =
+        listOfNotNull(
+            Measure(hours, MeasureUnit.HOUR).takeIf { hours > 0 },
+            Measure(minutes, MeasureUnit.MINUTE).takeIf { minutes > 0 || hours == 0 },
+        )
+    // Joined with a space: the measure format's own comma reads as a list next to the year.
+    val format = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
+    return parts.joinToString(" ") { format.formatMeasures(it) }
 }
 
 private fun formatRating(
@@ -427,16 +449,12 @@ private fun OtherResultRow(
                 text = result.title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = ROW_TEXT_MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
             )
             subtitleOf(result.subtitle, result.category)?.let { subtitle ->
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = ROW_TEXT_MAX_LINES,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
