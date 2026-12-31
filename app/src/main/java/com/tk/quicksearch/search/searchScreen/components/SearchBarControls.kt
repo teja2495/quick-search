@@ -27,6 +27,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -47,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.search.core.SearchSection
@@ -190,11 +192,17 @@ internal fun SearchBarLeadingIcon(
                 imageVector = ImageVector.vectorResource(R.drawable.ic_quick_search_logo),
                 contentDescription = stringResource(R.string.common_search),
                 tint = iconTint,
-                modifier = Modifier.padding(start = DesignTokens.SpacingXSmall),
+                modifier = Modifier.padding(start = DesignTokens.SpacingXSmall).searchBarLogoNudge(),
             )
         }
     }
 }
+
+/**
+ * Optical centering for the Quick Search logo in the bar: its flame rises above the magnifier, so the
+ * magnifier sits low beside the text when the artwork's bounds are centered.
+ */
+internal fun Modifier.searchBarLogoNudge(): Modifier = offset(y = (-1).dp)
 
 internal sealed interface LeadingIconState {
     data object Search : LeadingIconState

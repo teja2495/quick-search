@@ -63,6 +63,7 @@ import com.tk.quicksearch.shared.ui.components.AppFilterChip
 import com.tk.quicksearch.shared.ui.components.AppMessages
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.vectorResource
+import com.tk.quicksearch.search.searchScreen.components.searchBarLogoNudge
 import com.tk.quicksearch.shared.ui.components.ExpandableSegmentedGroup
 import com.tk.quicksearch.settings.shared.SettingsToggleRow
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
@@ -486,7 +487,11 @@ private fun SearchBarStylePreview(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingXSmall),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PreviewIconSlot(icon = ImageVector.vectorResource(R.drawable.ic_quick_search_logo), tint = iconTint)
+            PreviewIconSlot(
+                icon = ImageVector.vectorResource(R.drawable.ic_quick_search_logo),
+                tint = iconTint,
+                iconModifier = Modifier.searchBarLogoNudge(),
+            )
             Text(
                 text = stringResource(R.string.common_search),
                 style = MaterialTheme.typography.titleMedium,
@@ -511,9 +516,10 @@ private fun SearchBarStylePreview(
 private fun PreviewIconSlot(
     icon: ImageVector,
     tint: Color,
+    iconModifier: Modifier = Modifier,
 ) {
     Box(modifier = Modifier.size(DesignTokens.Spacing48), contentAlignment = Alignment.Center) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint)
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = iconModifier)
     }
 }
 

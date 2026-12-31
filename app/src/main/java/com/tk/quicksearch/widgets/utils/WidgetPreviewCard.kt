@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -480,7 +481,7 @@ private fun PreviewSearchIcon(
         painter = painterResource(id = R.drawable.ic_quick_search_logo),
         contentDescription = stringResource(R.string.common_search),
         tint = tint,
-        modifier = Modifier.size(iconSize),
+        modifier = Modifier.offset(y = -WidgetLayoutUtils.searchLogoNudge(iconSize)).size(iconSize),
     )
 }
 

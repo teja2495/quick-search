@@ -369,7 +369,8 @@ fun SettingsScreen(
             SettingsLegalLinks(
                 onOpenPrivacyPolicy = { onNavigateToDetail(SettingsDetailType.PRIVACY_POLICY) },
                 onOpenAbout = { onNavigateToDetail(SettingsDetailType.ABOUT) },
-                modifier = Modifier.padding(top = DesignTokens.SpacingMedium, bottom = DesignTokens.Spacing48),
+                // Equal space above and below centers the links between the tiles and the navigation bar.
+                modifier = Modifier.padding(vertical = DesignTokens.SectionTopPadding),
             )
         }
     }

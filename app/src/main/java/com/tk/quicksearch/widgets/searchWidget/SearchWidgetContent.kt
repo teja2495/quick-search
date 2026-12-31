@@ -556,12 +556,15 @@ private fun SearchBarIcon(
     tint: ColorProvider,
 ) {
     val context = LocalContext.current
-    Image(
-        provider = ImageProvider(R.drawable.ic_quick_search_logo),
-        contentDescription = context.getString(R.string.common_search),
-        modifier = GlanceModifier.size(iconSize),
-        colorFilter = ColorFilter.tint(tint),
-    )
+    // Glance has no offset; twice the nudge as bottom padding raises the centered logo by the nudge.
+    Box(modifier = GlanceModifier.padding(bottom = WidgetLayoutUtils.searchLogoNudge(iconSize) * 2)) {
+        Image(
+            provider = ImageProvider(R.drawable.ic_quick_search_logo),
+            contentDescription = context.getString(R.string.common_search),
+            modifier = GlanceModifier.size(iconSize),
+            colorFilter = ColorFilter.tint(tint),
+        )
+    }
 }
 
 @Composable

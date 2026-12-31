@@ -167,61 +167,64 @@ fun SettingsMoreOptions(
             ),
         )
 
-    // Feedback rows, then More apps closes the group.
-    val count = feedbackItems.size + 1
+    // Feedback rows, then More apps closes the group. More apps is hidden for now behind its feature flag;
+    // while it is off, the last feedback row closes the group instead.
+    val count = feedbackItems.size + if (FeatureFlag.MORE_DEVELOPER_APPS.isEnabled) 1 else 0
     SegmentedGroup(modifier = modifier) {
         feedbackItems.forEachIndexed { index, item ->
             SettingsSegmentNavigationRow(item = item, index = index, count = count)
         }
 
-        SegmentedTile(index = count - 1, count = count) {
-            // Title row, then a connected Google Play / GitHub pair in the Backup button style.
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(DesignTokens.SpacingLarge),
-                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
+        if (FeatureFlag.MORE_DEVELOPER_APPS.isEnabled) {
+            SegmentedTile(index = count - 1, count = count) {
+                // Title row, then a connected Google Play / GitHub pair in the Backup button style.
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(DesignTokens.SpacingLarge),
+                    verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
                 ) {
-                    TonalIconBadge(icon = MaterialSymbols.Apps)
-                    Text(
-                        text = stringResource(R.string.settings_more_apps_from_developer_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-                ConnectedButtonRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    height = BackupButtonHeight,
-                    pressMorph = false,
-                ) {
-                    backupButton(
-                        text = stringResource(R.string.search_engine_google_play),
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.google_play),
-                                contentDescription = null,
-                                tint = androidx.compose.ui.graphics.Color.Unspecified,
-                                modifier = Modifier.size(ButtonDefaults.IconSize),
-                            )
-                        },
-                        onClick = onOpenDeveloperGooglePlay,
-                    )
-                    backupButton(
-                        text = stringResource(R.string.settings_github_label),
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_github),
-                                contentDescription = null,
-                                modifier = Modifier.size(ButtonDefaults.IconSize),
-                            )
-                        },
-                        onClick = onOpenDeveloperGitHub,
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge),
+                    ) {
+                        TonalIconBadge(icon = MaterialSymbols.Apps)
+                        Text(
+                            text = stringResource(R.string.settings_more_apps_from_developer_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    ConnectedButtonRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        height = BackupButtonHeight,
+                        pressMorph = false,
+                    ) {
+                        backupButton(
+                            text = stringResource(R.string.search_engine_google_play),
+                            icon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.google_play),
+                                    contentDescription = null,
+                                    tint = androidx.compose.ui.graphics.Color.Unspecified,
+                                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                                )
+                            },
+                            onClick = onOpenDeveloperGooglePlay,
+                        )
+                        backupButton(
+                            text = stringResource(R.string.settings_github_label),
+                            icon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_github),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                                )
+                            },
+                            onClick = onOpenDeveloperGitHub,
+                        )
+                    }
                 }
             }
         }

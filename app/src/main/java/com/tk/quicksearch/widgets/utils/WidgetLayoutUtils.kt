@@ -5,6 +5,12 @@ import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 object WidgetLayoutUtils {
+    /**
+     * How far to raise the Quick Search logo so its magnifier, which sits low under the flame, lines up
+     * with the label. Matches the in-app bar's 1dp nudge at its 24dp icon size.
+     */
+    fun searchLogoNudge(iconSize: Dp): Dp = iconSize / 24
+
     const val DEFAULT_HEIGHT_DP = 72f
 
     /** Search bar icon size at 100% icon scale; the Custom Buttons widget keeps 20dp. */

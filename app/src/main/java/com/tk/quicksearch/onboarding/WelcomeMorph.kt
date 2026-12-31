@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.components.searchBarLogoNudge
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.coroutineScope
@@ -558,7 +559,7 @@ private fun TravellingSearchBar(
                     imageVector = ImageVector.vectorResource(R.drawable.ic_quick_search_logo),
                     contentDescription = null,
                     tint = barIconColor,
-                    modifier = Modifier.size(DesignTokens.IconSize),
+                    modifier = Modifier.searchBarLogoNudge().size(DesignTokens.IconSize),
                 )
                 Spacer(modifier = Modifier.width(DesignTokens.SpacingMedium))
                 Text(

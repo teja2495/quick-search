@@ -102,10 +102,13 @@ object InsetSearchBarGeometry {
         lerp(BarHorizontalInset, FullBleedBarHorizontalInset, fullBleedFraction)
 
     /** Gap between the top of the card and the top of the bar. */
-    val BarTopSpacing = DesignTokens.SpacingSmall
+    val BarTopSpacing = 6.dp
 
-    /** Gap between the bottom of the bar and the divider above the engine row. */
-    val BarBottomSpacing = DesignTokens.SpacingXSmall
+    /**
+     * Gap between the bottom of the bar and the divider above the engine row. Equal to the top gap,
+     * so the bar's icons and text are vertically centered between the card's top edge and the divider.
+     */
+    val BarBottomSpacing = BarTopSpacing
 
     val ContainerOverlap = overlapFor(BarHeight)
 

@@ -16,6 +16,9 @@ enum class FeatureFlag {
 
     /** The Decision Model picker in AI provider settings and in search results. */
     DECISION_MODEL,
+
+    /** The More Apps from the Developer tile near the bottom of Settings. */
+    MORE_DEVELOPER_APPS,
     ;
 
     /** Observable from Compose. Read it at the point of use instead of storing the result. */
