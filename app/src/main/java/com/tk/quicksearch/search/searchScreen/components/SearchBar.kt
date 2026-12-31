@@ -191,7 +191,7 @@ internal fun PersistentSearchBar(
         } else if (opaqueBackground) {
             AppColors.DialogBackground
         } else {
-            searchBarStyle.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground))
+            searchBarStyle.fillColor(AppColors.getSearchBarBackground(showWallpaperBackground))
         }
     val accentColor = AppColors.Accent
     val restingBorderColor = searchBarStyle.borderColor(accentColor)
@@ -482,7 +482,7 @@ internal fun PersistentSearchBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .welcomeMorphTarget(cornerRadius, searchBarBackground)
+                .welcomeMorphTarget(cornerRadius, searchBarBackground.withTransparency(searchBarStyle.backgroundTransparency))
                 .then(if (transparentBackground || isOverlayCard) Modifier else Modifier.insetCardGlow(restingBorderColor, barShape))
                 .searchBarListeningGlow(listeningGlow, cornerRadius, accentColor)
                 .graphicsLayer {
@@ -570,7 +570,7 @@ internal fun PersistentSearchBar(
                     },
                 ).clip(barShape)
                 .insetCardBackdrop(!transparentBackground && !opaqueBackground, barShape, anywhere = true)
-                .background(insetCardBackground(!opaqueBackground, searchBarBackground, anywhere = true)),
+                .background(insetCardBackground(!opaqueBackground, searchBarBackground, true, searchBarStyle.backgroundTransparency)),
     ) {
         InterceptPlatformTextInput(
             interceptor = { request, nextHandler ->

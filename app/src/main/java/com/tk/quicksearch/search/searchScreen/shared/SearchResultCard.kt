@@ -73,6 +73,13 @@ internal fun resultCardOuterCorner(): Dp = LocalResultCardStyle.current.cornerRa
 @Composable
 internal fun resultCardInnerCorner(): Dp = minOf(DesignTokens.SegmentedListInnerCorner, resultCardOuterCorner())
 
+/** Outline of hosted widgets and the Quick Note card, on Home and in the widgets panel. */
+@Composable
+internal fun widgetCardShape(): RoundedCornerShape {
+    val corner = resultCardOuterCorner()
+    return remember(corner) { RoundedCornerShape(corner) }
+}
+
 @Immutable
 data class SearchResultCardStyleOverrides(
     val shape: Shape? = null,

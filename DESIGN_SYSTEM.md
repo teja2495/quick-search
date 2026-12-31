@@ -433,7 +433,8 @@ Before changing the bar, the area above the keyboard, or result placement, read
   `LocalResultCardStyle`), or the corner radius and outline in overlay mode.
   `SearchResultCardDefaults.shape`, `SearchResultCardDefaults.containerColor`, and `ResultSegment`
   apply it; read those (or `resultCardOuterCorner()`) instead of `resultCard` or
-  `SegmentedListOuterCorner` for anything drawn as a result card.
+  `SegmentedListOuterCorner` for anything drawn as a result card. Hosted widgets and the Quick Note
+  card follow the same radius through `widgetCardShape()`, on Home and in the widgets panel.
   `frostedCardBackground` skips the blur when it is off; search chrome passes
   `followCardBlurSetting = false` because its own Blurred Background setting controls it.
 - **Builders:** `corners(...)`, `segment(...)`, `connected(...)`, `stacked(...)`.

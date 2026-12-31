@@ -3,7 +3,6 @@ package com.tk.quicksearch.widgetsPanel
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import com.tk.quicksearch.search.notes.NoteLinkOutputTransformation
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +35,7 @@ import com.tk.quicksearch.search.data.NotesRepository
 import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
 import com.tk.quicksearch.search.searchScreen.frostedCardBackground
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
+import com.tk.quicksearch.search.searchScreen.shared.widgetCardShape
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.CoroutineScope
@@ -122,8 +122,8 @@ internal fun CompactQuickNoteWidget(
     // Over a frosted wallpaper the note matches search result cards: frost behind a lighter scrim.
     val isFrosted = LocalFrostedCardSource.current?.isActive == true
     Surface(
-        modifier = modifier.frostedCardBackground(AppShapes.widgetPanelCard),
-        shape = AppShapes.widgetPanelCard,
+        modifier = modifier.frostedCardBackground(widgetCardShape()),
+        shape = widgetCardShape(),
         color =
             if (isFrosted) {
                 SearchResultCardDefaults.containerColor(

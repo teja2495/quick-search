@@ -27,11 +27,15 @@ internal fun SearchBarStyle.borderColor(accent: Color): Color =
 /** The user's own fill color, or null for the theme's. */
 internal fun SearchBarStyle.customBackgroundColor(): Color? = backgroundColorArgb?.let { Color(it) }
 
-/** Fill color with the custom color and transparency applied over [themeBackground]. */
-internal fun SearchBarStyle.backgroundColor(themeBackground: Color): Color {
-    val base = customBackgroundColor() ?: themeBackground
-    return base.copy(alpha = base.alpha * (1f - backgroundTransparency.coerceIn(0f, 1f)))
-}
+/**
+ * Fill color before the user's transparency, which `insetCardBackground` takes separately: it has to
+ * come after the blur and readability handling, or those would undo it.
+ */
+internal fun SearchBarStyle.fillColor(themeBackground: Color): Color = customBackgroundColor() ?: themeBackground
+
+/** This color with [transparency] applied: 0 keeps its own alpha, 1 makes it fully clear. */
+internal fun Color.withTransparency(transparency: Float): Color =
+    copy(alpha = alpha * (1f - transparency.coerceIn(0f, 1f)))
 
 /** Resolves foregrounds against the same fill used by standalone and inset search chrome. */
 @Composable
@@ -43,7 +47,12 @@ internal fun searchBarContrastBackground(
     val fill = if (opaqueBackground) {
         AppColors.DialogBackground
     } else {
-        insetCardBackground(true, style.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground)), anywhere = true)
+        insetCardBackground(
+            true,
+            style.fillColor(AppColors.getSearchBarBackground(showWallpaperBackground)),
+            anywhere = true,
+            transparency = style.backgroundTransparency,
+        )
     }
     val backing = if (LocalAmoledThemeActive.current) Color.Black else MaterialTheme.colorScheme.surfaceContainer
     return fill.compositeOver(backing)

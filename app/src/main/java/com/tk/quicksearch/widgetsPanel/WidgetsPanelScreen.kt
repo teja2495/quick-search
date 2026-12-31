@@ -68,8 +68,10 @@ import com.tk.quicksearch.shared.util.hapticGestureThreshold
 import com.tk.quicksearch.app.navigation.PageBackHandler
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.BackgroundSource
+import com.tk.quicksearch.search.core.ResultCardStyle
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.searchScreen.LocalSharedPageWallpaper
+import com.tk.quicksearch.search.searchScreen.shared.LocalResultCardStyle
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenWallpaperLogic
 import com.tk.quicksearch.settings.shared.SettingsScreenBackground
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -438,6 +440,8 @@ internal fun WidgetsPanelScreen(
     CompositionLocalProvider(
         LocalImageBackgroundIsDark provides imageBackgroundIsDark,
         LocalHomeTextColorOverride provides uiState.homeTextColorOverride,
+        // Only the corners: the panel keeps its own card transparency and blur.
+        LocalResultCardStyle provides ResultCardStyle(cornerRadiusDp = uiState.resultCardStyle.cornerRadiusDp),
     ) {
         SettingsScreenBackground(
             appTheme = effectiveAppTheme,

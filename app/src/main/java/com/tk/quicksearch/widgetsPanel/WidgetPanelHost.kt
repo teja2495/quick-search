@@ -41,9 +41,6 @@ import kotlinx.coroutines.withContext
 
 private const val WIDGET_EDIT_LONG_PRESS_CONFIRMATION_MS = 100L
 
-// Matches AppShapes.widgetPanelCard used by the Quick Note card.
-private val widgetCornerRadiusDp = DesignTokens.WidgetPanelCornerRadius.value
-
 /** Key describing the displayed widget bounds/config options synced to [AppWidgetManager]. */
 internal data class DisplayedWidgetOptionsKey(
     val widthDp: Int,
@@ -181,6 +178,11 @@ internal class WidgetPanelHost(
                 )
             }
         }
+    }
+
+    /** Clips [view] to the user's card corner radius (see `widgetCardShape`). */
+    fun setCornerRadius(view: AppWidgetHostView, radiusPx: Float) {
+        (view as? WidgetPanelHostView)?.cornerRadiusPx = radiusPx
     }
 
     /** Ids of widgets whose kept view can be shown again without fetching and inflating it. */
@@ -511,6 +513,13 @@ private class WidgetPanelHostView(
     context: Context,
     private val isPanelHost: Boolean,
 ) : AppWidgetHostView(context) {
+    /** Set by the composable showing this view, before its first draw. */
+    var cornerRadiusPx = DesignTokens.WidgetPanelCornerRadius.value * resources.displayMetrics.density
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidateOutline()
+        }
     var onLongPress: (() -> Unit)? = null
     var isLongPressEnabled: () -> Boolean = { false }
     var onDragMove: ((deltaX: Float, deltaY: Float) -> Unit)? = null
@@ -637,7 +646,6 @@ private class WidgetPanelHostView(
     }
 
     init {
-        val cornerRadiusPx = widgetCornerRadiusDp * resources.displayMetrics.density
         outlineProvider =
             object : ViewOutlineProvider() {
                 override fun getOutline(

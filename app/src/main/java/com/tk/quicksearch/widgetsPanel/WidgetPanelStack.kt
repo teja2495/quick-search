@@ -63,6 +63,7 @@ import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.LocalFrostedCardSource
 import com.tk.quicksearch.search.searchScreen.frostedCardBackground
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
+import com.tk.quicksearch.search.searchScreen.shared.widgetCardShape
 import com.tk.quicksearch.shared.ui.components.AppLoadingIndicator
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
@@ -211,7 +212,7 @@ internal fun BoxScope.WidgetPanelPageContent(
             bitmap = currentPreview,
             contentDescription = null,
             contentScale = ContentScale.FillBounds,
-            modifier = Modifier.matchParentSize().clip(AppShapes.widgetPanelCard),
+            modifier = Modifier.matchParentSize().clip(widgetCardShape()),
         )
     }
     if (showHostedWidget) {
@@ -224,7 +225,7 @@ internal fun BoxScope.WidgetPanelPageContent(
             height = height,
             columnSpan = columnSpan,
             rowSpan = rowSpan,
-            modifier = Modifier.fillMaxSize().clip(AppShapes.widgetPanelCard),
+            modifier = Modifier.fillMaxSize().clip(widgetCardShape()),
         )
     }
     if (isNearViewport && !showsLiveContent && preview == null && !snapshotPending) {
@@ -235,7 +236,7 @@ internal fun BoxScope.WidgetPanelPageContent(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .frostedCardBackground(AppShapes.widgetPanelCard)
+                    .frostedCardBackground(widgetCardShape())
                     .background(
                         color =
                             if (LocalFrostedCardSource.current?.isActive == true) {
@@ -246,7 +247,7 @@ internal fun BoxScope.WidgetPanelPageContent(
                             } else {
                                 MaterialTheme.colorScheme.surfaceVariant
                             },
-                        shape = AppShapes.widgetPanelCard,
+                        shape = widgetCardShape(),
                     ),
             contentAlignment = Alignment.Center,
         ) {
@@ -438,7 +439,7 @@ internal fun BoxScope.WidgetStackPager(
         modifier =
             Modifier
                 .matchParentSize()
-                .clip(AppShapes.widgetPanelCard)
+                .clip(widgetCardShape())
                 .pointerInput(state, pageCount, canSwipe, isRtl) {
                     if (!canSwipe) return@pointerInput
                     // Finger moving towards the start edge shows the next page.

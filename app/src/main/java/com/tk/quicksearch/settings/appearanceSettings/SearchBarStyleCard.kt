@@ -41,7 +41,7 @@ import com.tk.quicksearch.search.apps.AppIconShape
 import com.tk.quicksearch.search.core.SearchBarStyle
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
-import com.tk.quicksearch.search.searchScreen.components.backgroundColor
+import com.tk.quicksearch.search.searchScreen.components.fillColor
 import com.tk.quicksearch.search.searchScreen.components.borderColor
 import com.tk.quicksearch.search.searchScreen.components.borderWidth
 import com.tk.quicksearch.search.searchScreen.components.cornerRadius
@@ -535,7 +535,14 @@ private fun Modifier.searchBarPreviewSurface(
                 Modifier
             },
         ).clip(shape)
-        .background(insetCardBackground(true, style.backgroundColor(AppColors.getSearchBarBackground(showWallpaperBackground)), anywhere = true))
+        .background(
+            insetCardBackground(
+                true,
+                style.fillColor(AppColors.getSearchBarBackground(showWallpaperBackground)),
+                anywhere = true,
+                transparency = style.backgroundTransparency,
+            ),
+        )
 }
 
 @Composable

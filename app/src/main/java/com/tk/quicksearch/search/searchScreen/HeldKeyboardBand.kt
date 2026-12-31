@@ -22,7 +22,7 @@ import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
  * Not a backdrop target like the surface above it: the results would extend down to its bottom edge.
  */
 @Composable
-internal fun HeldKeyboardBand(color: Color) {
+internal fun HeldKeyboardBand(color: Color, transparency: Float = 0f) {
     if (LocalOpenPopupTracker.current?.isKeyboardSpaceHeld != true) return
     val ime = WindowInsets.ime
     val navigationBars = WindowInsets.navigationBars
@@ -41,6 +41,6 @@ internal fun HeldKeyboardBand(color: Color) {
                     Modifier
                 },
             )
-            .background(insetCardBackground(true, color)),
+            .background(insetCardBackground(true, color, transparency = transparency)),
     )
 }

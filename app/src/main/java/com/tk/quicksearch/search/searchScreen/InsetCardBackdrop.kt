@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import com.tk.quicksearch.shared.ui.theme.LocalAmoledThemeActive
+import com.tk.quicksearch.search.searchScreen.components.withTransparency
 import com.tk.quicksearch.search.searchScreen.shared.readableFrostedCardScrim
 
 /** Blur applied to results showing through the bottom chrome surfaces. */
@@ -271,15 +272,21 @@ internal fun Modifier.insetCardBackdrop(enabled: Boolean, shape: Shape, anywhere
  * Surface colour, made translucent while it draws the blurred results behind it. Over a frosted
  * wallpaper it takes the result cards' scrim ([readableFrostedCardScrim]) so the
  * chrome shows the same blur as the cards. With chrome blur off it is made opaque instead.
+ * The user's [transparency] is applied to that result, as result cards do, so every step shows.
  */
 @Composable
-internal fun insetCardBackground(enabled: Boolean, color: Color, anywhere: Boolean = false): Color {
+internal fun insetCardBackground(
+    enabled: Boolean,
+    color: Color,
+    anywhere: Boolean = false,
+    transparency: Float = 0f,
+): Color {
     if (!enabled) return color
     val eligible = anywhere || LocalInsetCardBackdropTargetsEnabled.current
-    val background = seeThroughInsetCardBackground(eligible, color)
+    val background = seeThroughInsetCardBackground(eligible, color).withTransparency(transparency)
     // A transparent surface (the bar over the engine card) stays transparent; only real fills fade.
     val solidFraction =
-        if (eligible && color.alpha > 0f) LocalInsetCardSolidFraction.current?.value ?: 0f else 0f
+        if (eligible && background.alpha > 0f) LocalInsetCardSolidFraction.current?.value ?: 0f else 0f
     if (solidFraction <= 0f) return background
     return lerp(background, solidChromeColor(color), solidFraction.coerceAtMost(1f))
 }

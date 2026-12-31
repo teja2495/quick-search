@@ -64,6 +64,8 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.viewinterop.AndroidView
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.shared.resultCardOuterCorner
+import com.tk.quicksearch.search.searchScreen.shared.widgetCardShape
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlin.math.roundToInt
@@ -163,6 +165,7 @@ internal fun HostedWidget(
     val heightPx = with(density) { height.roundToPx() }
     val widthDp = width.value.toInt()
     val heightDp = height.value.toInt()
+    val cornerRadiusPx = with(density) { resultCardOuterCorner().toPx() }
     val displayDensity = context.resources.displayMetrics.density
     val orientation = configuration.orientation
     val optionsKey =
@@ -207,6 +210,7 @@ internal fun HostedWidget(
                 }
             },
             update = { hostView ->
+                appWidgetHost.setCornerRadius(hostView, cornerRadiusPx)
                 if (hostView.layoutParams.width != widthPx || hostView.layoutParams.height != heightPx) {
                     hostView.layoutParams = ViewGroup.LayoutParams(widthPx, heightPx)
                 }
@@ -401,7 +405,7 @@ internal fun BoxScope.WidgetEditBadgeScrim() {
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .height(WidgetEditBadgeScrimHeight)
-                .clip(AppShapes.widgetPanelCard)
+                .clip(widgetCardShape())
                 .background(
                     Brush.verticalGradient(
                         listOf(scrim.copy(alpha = AppColors.ContentSecondaryAlpha), Color.Transparent),
@@ -423,7 +427,7 @@ internal fun BoxScope.WidgetEditBorder() {
                 .border(
                     width = WidgetEditBorderWidth,
                     color = MaterialTheme.colorScheme.primary.copy(alpha = AppColors.ContentSecondaryAlpha),
-                    shape = AppShapes.widgetPanelCard,
+                    shape = widgetCardShape(),
                 ),
     )
 }

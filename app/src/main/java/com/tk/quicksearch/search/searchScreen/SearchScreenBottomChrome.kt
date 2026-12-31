@@ -400,7 +400,10 @@ internal fun SearchScreenBottomChrome(
                     }
             // Only below a surface that meets the keyboard; a search bar on its own floats above it.
             if (!layout.isSectionExpanded && (engineAreaHostsPills || hasQuickActions)) {
-                HeldKeyboardBand(color = bottomSurfaceColor)
+                HeldKeyboardBand(
+                        color = bottomSurfaceColor,
+                        transparency = if (useInsetEngineStrip) state.searchBarStyle.backgroundTransparency else 0f,
+                )
             }
             Box(modifier = Modifier.fillMaxWidth().extendToScreenEdges()) {
                 SearchNumberPadSlot(
