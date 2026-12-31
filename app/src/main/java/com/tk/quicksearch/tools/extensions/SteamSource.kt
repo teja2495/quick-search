@@ -66,13 +66,11 @@ internal class SteamSource : ExtensionSource {
             val negative = reviews?.optInt("cRecommendationsNegative") ?: 0
             val total = positive + negative
             return result.copy(
-                subtitle =
-                    subtitleOf(
-                        details.text("strReleaseDate")?.let { Year.find(it)?.value },
-                        details.text("strGenres")?.let(::plainText),
-                    ),
+                subtitle = details.text("strReleaseDate")?.let { Year.find(it)?.value },
+                category = details.text("strGenres")?.let(::plainText),
                 description = details.text("strDescription")?.let(::plainText),
                 rating = if (total > 0) ExtensionRating.PercentPositive(positive * 100.0 / total) else null,
+                ratingCount = total.takeIf { it > 0 },
                 hasDetails = true,
             )
         }

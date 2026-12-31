@@ -1383,10 +1383,18 @@
     <string name="extension_error_rate_limited">搜索次数过多。请稍等一分钟后重试。</string>
     <string name="extension_no_results">没有“%1$s”的相关结果</string>
     <string name="extension_view_on">在 %1$s 上查看</string>
+    <string name="extension_read_more">阅读更多</string>
+    <string name="extension_read_less">收起</string>
     <string name="extension_rating_out_of_ten">评分 %1$s（满分 10 分）</string>
     <string name="extension_rating_positive">%1$s 好评</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">%1$d 个星标</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d 个评分</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d 页</item>
     </plurals>
     <string name="place_finder_without_web_search">未使用网页搜索作答，信息可能已过时。</string>
     <string name="place_finder_error_no_web_search">所选 AI 模型无法搜索网页。请在 AI 设置中选择其他模型或添加网页搜索服务商。</string>

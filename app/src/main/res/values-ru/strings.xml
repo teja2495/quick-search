@@ -1428,6 +1428,8 @@
     <string name="extension_error_rate_limited">Слишком много запросов. Подождите минуту и повторите попытку.</string>
     <string name="extension_no_results">Нет результатов по запросу «%1$s»</string>
     <string name="extension_view_on">Открыть в %1$s</string>
+    <string name="extension_read_more">Читать далее</string>
+    <string name="extension_read_less">Свернуть</string>
     <string name="extension_rating_out_of_ten">Рейтинг %1$s из 10</string>
     <string name="extension_rating_positive">%1$s положительных</string>
     <plurals name="extension_rating_stars">
@@ -1435,6 +1437,18 @@
         <item quantity="few">%1$d звезды</item>
         <item quantity="many">%1$d звёзд</item>
         <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d оценка</item>
+        <item quantity="few">%1$d оценки</item>
+        <item quantity="many">%1$d оценок</item>
+        <item quantity="other">%1$d оценки</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d страница</item>
+        <item quantity="few">%1$d страницы</item>
+        <item quantity="many">%1$d страниц</item>
+        <item quantity="other">%1$d страницы</item>
     </plurals>
     <string name="place_finder_without_web_search">Ответ дан без поиска в интернете, данные могут быть устаревшими.</string>
     <string name="place_finder_error_no_web_search">Выбранная модель ИИ не умеет искать в интернете. Выберите другую модель или добавьте поставщика веб-поиска в настройках ИИ.</string>

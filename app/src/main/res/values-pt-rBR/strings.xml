@@ -1399,11 +1399,21 @@
     <string name="extension_error_rate_limited">Muitas pesquisas. Aguarde um minuto e tente novamente.</string>
     <string name="extension_no_results">Nenhum resultado para “%1$s”</string>
     <string name="extension_view_on">Ver em %1$s</string>
+    <string name="extension_read_more">Ler mais</string>
+    <string name="extension_read_less">Ler menos</string>
     <string name="extension_rating_out_of_ten">Avaliação %1$s de 10</string>
     <string name="extension_rating_positive">%1$s positivas</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d estrela</item>
         <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d avaliação</item>
+        <item quantity="other">%1$d avaliações</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d página</item>
+        <item quantity="other">%1$d páginas</item>
     </plurals>
     <string name="place_finder_without_web_search">Respondido sem pesquisa na web; os detalhes podem estar desatualizados.</string>
     <string name="place_finder_error_no_web_search">O modelo de IA selecionado não pode pesquisar na web. Escolha outro modelo ou adicione um provedor de pesquisa na web nas configurações de IA.</string>

@@ -67,6 +67,8 @@ internal fun GeminiResultCard(
         @DrawableRes footerIconRes: Int? = null,
         /** Pinned to the bottom of the card, just above the footer, however short the content. */
         aboveFooter: (@Composable () -> Unit)? = null,
+        /** Shown at the end of the footer, after any copy action. */
+        footerAction: (@Composable () -> Unit)? = null,
         /** Draws the loading animation over the card while [isLoading], then brings the content into focus. */
         aurora: AnswerAuroraState? = null,
         isLoading: Boolean = false,
@@ -88,6 +90,7 @@ internal fun GeminiResultCard(
             onFooterClick = onFooterClick,
             footerIconRes = footerIconRes,
             aboveFooter = aboveFooter,
+            footerAction = footerAction,
             aurora = aurora,
             isLoading = isLoading,
     )
@@ -116,6 +119,7 @@ private fun ColumnWithContent(
         onFooterClick: (() -> Unit)?,
         @DrawableRes footerIconRes: Int?,
         aboveFooter: (@Composable () -> Unit)?,
+        footerAction: (@Composable () -> Unit)?,
         aurora: AnswerAuroraState?,
         isLoading: Boolean,
 ) {
@@ -152,7 +156,7 @@ private fun ColumnWithContent(
         }
         val copyAnswer = copyText?.takeIf { it.isNotBlank() }
         val footerLabel = footerText?.takeIf { it.isNotBlank() }
-        if (toolAttribution != null || showAttribution || footerLabel != null || copyAnswer != null) {
+        if (toolAttribution != null || showAttribution || footerLabel != null || copyAnswer != null || footerAction != null) {
             // Pins the footer to the card's bottom edge when the answer is shorter than the minimum height.
             Spacer(modifier = Modifier.weight(1f))
             aboveFooter?.let { pinned ->
@@ -213,6 +217,7 @@ private fun ColumnWithContent(
                             InformationCardCopyAction(text = it)
                             if (showSpeakAndShare) InformationCardShareAction(text = it)
                         }
+                        footerAction?.invoke()
                     },
             )
         }

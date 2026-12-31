@@ -1428,11 +1428,21 @@
     <string name="extension_error_rate_limited">Too many searches. Wait a minute and try again.</string>
     <string name="extension_no_results">No results for “%1$s”</string>
     <string name="extension_view_on">View on %1$s</string>
+    <string name="extension_read_more">Read More</string>
+    <string name="extension_read_less">Read Less</string>
     <string name="extension_rating_out_of_ten">Rated %1$s out of 10</string>
     <string name="extension_rating_positive">%1$s positive</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d star</item>
         <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d rating</item>
+        <item quantity="other">%1$d ratings</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
     </plurals>
     <string name="place_finder_without_web_search">Answered without web search, so details may be out of date.</string>
     <string name="place_finder_error_no_web_search">The selected AI model can’t search the web. Choose another model or add a web search provider in AI settings.</string>

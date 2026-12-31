@@ -53,6 +53,7 @@ internal class CinemetaSource : ExtensionSource {
                     pageUrl = "https://www.imdb.com/title/$imdbId",
                     subtitle = meta.text("releaseInfo"),
                     imageUrl = meta.text("poster"),
+                    largeImageUrl = meta.text("poster")?.replace("/poster/small/", "/poster/medium/"),
                     hasDetails = false,
                 )
             }
@@ -79,9 +80,9 @@ internal class CinemetaSource : ExtensionSource {
                 subtitle =
                     subtitleOf(
                         meta.text("releaseInfo") ?: result.subtitle,
-                        meta.optJSONArray("genres").strings().take(2).joinToString(", "),
                         meta.text("runtime"),
                     ),
+                category = subtitleOf(meta.optJSONArray("genres").strings().take(2).joinToString(", ")),
                 description = meta.text("description")?.let(::plainText),
                 rating = meta.positiveDouble("imdbRating")?.let(ExtensionRating::OutOfTen),
                 hasDetails = true,

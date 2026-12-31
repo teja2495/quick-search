@@ -1,9 +1,9 @@
 package com.tk.quicksearch.search.searchScreen.shared
 
-import com.tk.quicksearch.shared.ui.theme.AppColors
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,21 +24,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.shared.ui.theme.AppColors
+import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.delay
-import com.tk.quicksearch.shared.ui.components.AppIconButton
 
 /** Tonal step of the footer band over the card container (works on frosted and overlay cards). */
 private val FooterMinHeight = 48.dp
 private val FooterActionIconSize = 20.dp
+private val FooterLinkIconSize = 16.dp
 private const val CopyConfirmationMillis = 1500L
 
 /**
@@ -102,6 +110,40 @@ fun InformationCardFooterAction(
             imageVector = icon,
             contentDescription = label,
             modifier = Modifier.size(FooterActionIconSize),
+        )
+    }
+}
+
+/** Labelled link to the web page a result came from, for the end of [InformationCardFooter]. */
+@Composable
+fun InformationCardFooterLink(
+    text: String,
+    /** Says what the link opens, for screen readers. */
+    description: String,
+    onClick: () -> Unit,
+) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier =
+            Modifier
+                .heightIn(min = FooterMinHeight)
+                .clip(AppShapes.small)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = DesignTokens.SpacingMedium),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.semantics { contentDescription = description },
+            style = MaterialTheme.typography.labelMedium,
+            color = color,
+        )
+        Icon(
+            imageVector = MaterialSymbols.OpenInNew,
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(FooterLinkIconSize),
         )
     }
 }

@@ -1382,10 +1382,18 @@
     <string name="extension_error_rate_limited">검색 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.</string>
     <string name="extension_no_results">‘%1$s’에 대한 결과가 없습니다</string>
     <string name="extension_view_on">%1$s에서 보기</string>
+    <string name="extension_read_more">더 읽기</string>
+    <string name="extension_read_less">접기</string>
     <string name="extension_rating_out_of_ten">10점 만점에 %1$s점</string>
     <string name="extension_rating_positive">%1$s 긍정적</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">스타 %1$d개</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">평점 %1$d개</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d페이지</item>
     </plurals>
     <string name="place_finder_without_web_search">웹 검색 없이 답변했으므로 정보가 오래되었을 수 있습니다.</string>
     <string name="place_finder_error_no_web_search">선택한 AI 모델은 웹을 검색할 수 없습니다. AI 설정에서 다른 모델을 선택하거나 웹 검색 제공업체를 추가하세요.</string>

@@ -1394,10 +1394,18 @@
     <string name="extension_error_rate_limited">Terlalu banyak pencarian. Tunggu sebentar dan coba lagi.</string>
     <string name="extension_no_results">Tidak ada hasil untuk “%1$s”</string>
     <string name="extension_view_on">Lihat di %1$s</string>
+    <string name="extension_read_more">Baca selengkapnya</string>
+    <string name="extension_read_less">Baca lebih sedikit</string>
     <string name="extension_rating_out_of_ten">Rating %1$s dari 10</string>
     <string name="extension_rating_positive">%1$s positif</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d rating</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d halaman</item>
     </plurals>
     <string name="place_finder_without_web_search">Dijawab tanpa penelusuran web, jadi detailnya mungkin sudah usang.</string>
     <string name="place_finder_error_no_web_search">Model AI yang dipilih tidak dapat menelusuri web. Pilih model lain atau tambahkan penyedia penelusuran web di setelan AI.</string>

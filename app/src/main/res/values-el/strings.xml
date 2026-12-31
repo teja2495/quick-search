@@ -1398,11 +1398,21 @@
     <string name="extension_error_rate_limited">Πάρα πολλές αναζητήσεις. Περιμένετε ένα λεπτό και δοκιμάστε ξανά.</string>
     <string name="extension_no_results">Δεν υπάρχουν αποτελέσματα για «%1$s»</string>
     <string name="extension_view_on">Προβολή στο %1$s</string>
+    <string name="extension_read_more">Διαβάστε περισσότερα</string>
+    <string name="extension_read_less">Λιγότερα</string>
     <string name="extension_rating_out_of_ten">Βαθμολογία %1$s στα 10</string>
     <string name="extension_rating_positive">%1$s θετικές</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d αστέρι</item>
         <item quantity="other">%1$d αστέρια</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d αξιολόγηση</item>
+        <item quantity="other">%1$d αξιολογήσεις</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d σελίδα</item>
+        <item quantity="other">%1$d σελίδες</item>
     </plurals>
     <string name="place_finder_without_web_search">Απαντήθηκε χωρίς αναζήτηση στον ιστό, οπότε τα στοιχεία μπορεί να μην είναι ενημερωμένα.</string>
     <string name="place_finder_error_no_web_search">Το επιλεγμένο μοντέλο AI δεν μπορεί να κάνει αναζήτηση στον ιστό. Επιλέξτε άλλο μοντέλο ή προσθέστε πάροχο αναζήτησης ιστού στις ρυθμίσεις AI.</string>

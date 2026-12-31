@@ -19,7 +19,8 @@ internal class OpenLibrarySource : ExtensionSource {
 
     companion object {
         private const val BASE_URL = "https://openlibrary.org"
-        private const val FIELDS = "key,title,author_name,first_publish_year,cover_i,ratings_average,description"
+        private const val FIELDS =
+            "key,title,author_name,first_publish_year,cover_i,ratings_average,ratings_count,number_of_pages_median,description"
 
         fun parseSearch(json: String): List<ExtensionResult> =
             JSONObject(json).optJSONArray("docs").objects().mapNotNull { book ->
@@ -38,7 +39,10 @@ internal class OpenLibrarySource : ExtensionSource {
                         ),
                     description = description,
                     imageUrl = cover?.let { "https://covers.openlibrary.org/b/id/$it-M.jpg" },
+                    largeImageUrl = cover?.let { "https://covers.openlibrary.org/b/id/$it-L.jpg" },
                     rating = book.positiveDouble("ratings_average")?.let(ExtensionRating::OutOfFive),
+                    ratingCount = book.optInt("ratings_count").takeIf { it > 0 },
+                    pageCount = book.optInt("number_of_pages_median").takeIf { it > 0 },
                     hasDetails = description != null,
                 )
             }

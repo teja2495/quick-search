@@ -1398,11 +1398,21 @@
     <string name="extension_error_rate_limited">بہت زیادہ تلاشیں ہو گئیں۔ ایک منٹ انتظار کر کے دوبارہ کوشش کریں۔</string>
     <string name="extension_no_results">“%1$s” کے لیے کوئی نتیجہ نہیں</string>
     <string name="extension_view_on">%1$s پر دیکھیں</string>
+    <string name="extension_read_more">مزید پڑھیں</string>
+    <string name="extension_read_less">کم پڑھیں</string>
     <string name="extension_rating_out_of_ten">10 میں سے %1$s ریٹنگ</string>
     <string name="extension_rating_positive">%1$s مثبت</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d ستارہ</item>
         <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d ریٹنگ</item>
+        <item quantity="other">%1$d ریٹنگز</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d صفحہ</item>
+        <item quantity="other">%1$d صفحات</item>
     </plurals>
     <string name="place_finder_without_web_search">ویب سرچ کے بغیر جواب دیا گیا، اس لیے تفصیلات پرانی ہو سکتی ہیں۔</string>
     <string name="place_finder_error_no_web_search">منتخب کردہ AI ماڈل ویب پر تلاش نہیں کر سکتا۔ AI سیٹنگز میں کوئی اور ماڈل منتخب کریں یا ویب سرچ فراہم کنندہ شامل کریں۔</string>

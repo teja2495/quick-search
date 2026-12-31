@@ -1398,11 +1398,21 @@
     <string name="extension_error_rate_limited">చాలా ఎక్కువ సెర్చ్‌లు చేశారు. ఒక నిమిషం ఆగి, మళ్లీ ట్రై చేయండి.</string>
     <string name="extension_no_results">“%1$s” కోసం ఫలితాలు లేవు</string>
     <string name="extension_view_on">%1$sలో చూడండి</string>
+    <string name="extension_read_more">మరింత చదవండి</string>
+    <string name="extension_read_less">తక్కువ చదవండి</string>
     <string name="extension_rating_out_of_ten">10కు %1$s రేటింగ్</string>
     <string name="extension_rating_positive">%1$s పాజిటివ్</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d స్టార్</item>
         <item quantity="other">%1$d స్టార్‌లు</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d రేటింగ్</item>
+        <item quantity="other">%1$d రేటింగ్‌లు</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d పేజీ</item>
+        <item quantity="other">%1$d పేజీలు</item>
     </plurals>
     <string name="place_finder_without_web_search">వెబ్ శోధన లేకుండా సమాధానం ఇవ్వబడింది, కాబట్టి వివరాలు పాతవి కావచ్చు.</string>
     <string name="place_finder_error_no_web_search">ఎంచుకున్న AI మోడల్ వెబ్‌లో శోధించలేదు. AI సెట్టింగ్‌లలో మరో మోడల్‌ను ఎంచుకోండి లేదా వెబ్ శోధన ప్రొవైడర్‌ను జోడించండి.</string>

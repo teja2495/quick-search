@@ -94,15 +94,15 @@ internal class ExtensionSearchCoordinator(
             }
     }
 
-    /** Shows [result] in the card and drops the list below it. */
+    /** Swaps [result] into the card; the other matches stay listed below it. */
     fun select(result: ExtensionResult) {
         val state = currentResults().extensionState
         val type = state.type ?: return
-        if (state.status != ExtensionStatus.Success) return
+        if (state.status != ExtensionStatus.Success || state.selected?.id == result.id) return
         searchJob?.cancel()
         val selectVersion = ++version
         val selected = cachedOrSame(type, result)
-        updateResultsState { it.copy(extensionState = it.extensionState.copy(selected = selected, others = emptyList())) }
+        updateResultsState { it.copy(extensionState = it.extensionState.withSelected(selected)) }
         searchJob = scope.launch(workerDispatcher) { loadDetails(type, selected, selectVersion) }
     }
 

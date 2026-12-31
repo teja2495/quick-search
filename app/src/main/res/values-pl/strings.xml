@@ -1434,6 +1434,8 @@ www.google.com/search?q={{query}}</string>
     <string name="extension_error_rate_limited">Zbyt wiele wyszukiwań. Odczekaj minutę i spróbuj ponownie.</string>
     <string name="extension_no_results">Brak wyników dla „%1$s”</string>
     <string name="extension_view_on">Zobacz w %1$s</string>
+    <string name="extension_read_more">Czytaj więcej</string>
+    <string name="extension_read_less">Czytaj mniej</string>
     <string name="extension_rating_out_of_ten">Ocena %1$s na 10</string>
     <string name="extension_rating_positive">%1$s pozytywnych</string>
     <plurals name="extension_rating_stars">
@@ -1441,6 +1443,18 @@ www.google.com/search?q={{query}}</string>
         <item quantity="few">%1$d gwiazdki</item>
         <item quantity="many">%1$d gwiazdek</item>
         <item quantity="other">%1$d gwiazdki</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d ocena</item>
+        <item quantity="few">%1$d oceny</item>
+        <item quantity="many">%1$d ocen</item>
+        <item quantity="other">%1$d oceny</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d strona</item>
+        <item quantity="few">%1$d strony</item>
+        <item quantity="many">%1$d stron</item>
+        <item quantity="other">%1$d strony</item>
     </plurals>
     <string name="place_finder_without_web_search">Odpowiedź bez wyszukiwania w sieci, więc dane mogą być nieaktualne.</string>
     <string name="place_finder_error_no_web_search">Wybrany model AI nie może wyszukiwać w sieci. Wybierz inny model lub dodaj dostawcę wyszukiwania w ustawieniach AI.</string>

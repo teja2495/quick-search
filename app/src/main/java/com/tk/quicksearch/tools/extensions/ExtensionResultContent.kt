@@ -1,6 +1,7 @@
 package com.tk.quicksearch.tools.extensions
 
 import android.icu.text.CompactDecimalFormat
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,15 +11,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
@@ -28,24 +37,22 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
+import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
+import com.tk.quicksearch.search.searchScreen.shared.InformationCardFooterLink
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
-import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
-import com.tk.quicksearch.search.searchScreen.shared.LocalSegmentedRowsStyle
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
 import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
-import com.tk.quicksearch.search.searchScreen.shared.SearchResultCard
-import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
-import com.tk.quicksearch.search.searchScreen.shared.SegmentedRowsStyle
-import com.tk.quicksearch.shared.ui.components.AppButtonTone
-import com.tk.quicksearch.shared.ui.components.TonalButton
+import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
+import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -53,12 +60,17 @@ import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.tools.aiTools.SearchOnGoogleButton
 import com.tk.quicksearch.tools.quickAnswer.GeminiResultCard
 import com.tk.quicksearch.tools.quickAnswer.InformationCardLoadingAnimation
+import com.tk.quicksearch.tools.quickAnswer.ToolAttribution
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private const val DESCRIPTION_MAX_LINES = 8
+private const val COLLAPSED_DESCRIPTION_MAX_LINES = 4
+private const val ROW_TEXT_MAX_LINES = 2
 private val RowMinHeight = 52.dp
+
+/** Only the top edge, since a long card can be taller than the screen. */
+private val CardTopEdge = Rect(0f, 0f, 1f, 1f)
 
 /** Steam's header images, the only wide ones. */
 private const val BANNER_ASPECT_RATIO = 460f / 215f
@@ -80,7 +92,7 @@ private val ExtensionType.rowImageSize: DpSize
             ExtensionType.GAMES -> DpSize(80.dp, 38.dp)
         }
 
-/** The best match in a tool card, with the other matches in a compact list below until one is picked. */
+/** The best match in a tool card, with the other matches listed below. Picking one swaps it into the card. */
 @Composable
 internal fun ExtensionResultContent(
     state: ExtensionState,
@@ -89,14 +101,38 @@ internal fun ExtensionResultContent(
 ) {
     val type = state.type ?: return
     if (state.status == ExtensionStatus.Idle) return
+    val actions = LocalExtensionActions.current
+    val cardTopRequester = remember { BringIntoViewRequester() }
+    val selectedId = state.selected?.id
+    var shownId by remember(state.type, state.activeQuery) { mutableStateOf(selectedId) }
+    // A result picked far down the list opens in the card above it, which may be scrolled away.
+    LaunchedEffect(state.type, state.activeQuery, selectedId) {
+        val picked = shownId != null && selectedId != null && shownId != selectedId
+        shownId = selectedId
+        if (picked) cardTopRequester.bringIntoView(CardTopEdge)
+    }
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(cardTopRequester),
         verticalArrangement = Arrangement.spacedBy(LocalCardlessStackSpacing.current),
     ) {
         GeminiResultCard(
             showWallpaperBackground = showWallpaperBackground,
             showAttribution = false,
             usedModelId = null,
+            toolAttribution =
+                ToolAttribution(type.icon(), type.titleRes)
+                    // The link at the other end of the footer already says GitHub.
+                    .takeIf { state.status == ExtensionStatus.Success && type != ExtensionType.GITHUB },
+            footerAction =
+                state.selected?.takeIf { state.status == ExtensionStatus.Success }?.let { result ->
+                    {
+                        InformationCardFooterLink(
+                            text = type.siteName,
+                            description = stringResource(R.string.extension_view_on, type.siteName),
+                            onClick = { actions.openPage(result.pageUrl) },
+                        )
+                    }
+                },
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(DesignTokens.SpacingLarge),
@@ -153,24 +189,39 @@ private fun ResultDetails(
     if (!result.hasDetails) {
         InformationCardLoadingAnimation()
     } else {
-        result.description?.let { description ->
+        result.description?.let { ResultDescription(it) }
+    }
+}
+
+/** The first lines, with a Read More link that opens the rest in place when there is more. */
+@Composable
+private fun ResultDescription(description: String) {
+    var expanded by rememberSaveable(description) { mutableStateOf(false) }
+    var isTruncatable by rememberSaveable(description) { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = description,
+            modifier = Modifier.fillMaxWidth().animateContentSize(),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = if (expanded) Int.MAX_VALUE else COLLAPSED_DESCRIPTION_MAX_LINES,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (it.hasVisualOverflow) isTruncatable = true },
+        )
+        if (isTruncatable) {
+            // Small visual; Compose expands the hit area to the 48dp minimum.
             Text(
-                text = description,
-                style = MaterialTheme.typography.bodyMedium,
+                text = stringResource(if (expanded) R.string.extension_read_less else R.string.extension_read_more),
+                modifier =
+                    Modifier
+                        .clip(AppShapes.small)
+                        .clickable(role = Role.Button) { expanded = !expanded }
+                        .padding(vertical = DesignTokens.SpacingXSmall),
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = DESCRIPTION_MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }
-    val actions = LocalExtensionActions.current
-    TonalButton(
-        stringResource(R.string.extension_view_on, type.siteName),
-        { actions.openPage(result.pageUrl) },
-        Modifier.fillMaxWidth(),
-        MaterialSymbols.OpenInNew,
-        tone = AppButtonTone.Secondary,
-    )
 }
 
 @Composable
@@ -185,22 +236,22 @@ private fun ResultHeading(
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        result.subtitle?.let { subtitle ->
+        val pages = result.pageCount?.let { pluralStringResource(R.plurals.extension_page_count, it, it) }
+        listOfNotNull(result.subtitle, result.category, pages).forEach { line ->
             Text(
-                text = subtitle,
+                text = line,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        result.rating?.let { RatingLabel(it, MaterialTheme.typography.titleMedium) }
+        result.rating?.let { RatingLabel(it, result.ratingCount) }
     }
 }
 
 @Composable
 private fun RatingLabel(
     rating: ExtensionRating,
-    style: TextStyle,
-    modifier: Modifier = Modifier,
+    ratingCount: Int?,
 ) {
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val number = remember(rating, locale) { formatRating(rating, locale) }
@@ -221,8 +272,16 @@ private fun RatingLabel(
                 pluralStringResource(R.plurals.extension_rating_stars, count, count)
             }
         }
+    val spokenCount = ratingCount?.let { pluralStringResource(R.plurals.extension_rating_count, it, it) }
+    val countText =
+        remember(ratingCount, locale) {
+            ratingCount?.let { "(${NumberFormat.getIntegerInstance(locale).format(it)})" }
+        }
     Row(
-        modifier = modifier.clearAndSetSemantics { contentDescription = spoken },
+        modifier =
+            Modifier.clearAndSetSemantics {
+                contentDescription = listOfNotNull(spoken, spokenCount).joinToString(", ")
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
     ) {
@@ -232,7 +291,18 @@ private fun RatingLabel(
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(DesignTokens.ButtonIconSizeSmall),
         )
-        Text(text = text, style = style, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        countText?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -293,32 +363,31 @@ private fun OtherResults(
     results: List<ExtensionResult>,
     showWallpaperBackground: Boolean,
 ) {
-    if (LocalCompactLayoutEnabled.current) {
-        SearchResultCard(modifier = Modifier.fillMaxWidth(), showWallpaperBackground = showWallpaperBackground) {
-            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = DesignTokens.SpacingMedium)) {
-                OtherResultRows(type, results, showWallpaperBackground)
+    ExpandableResultsCard(
+        segmented = true,
+        resultCount = results.size,
+        isExpanded = false,
+        showAllResults = true,
+        showExpandControls = false,
+        expandedCardMaxHeight = Dp.Infinity,
+        hasScrollableContent = false,
+        fillExpandedHeight = false,
+        showWallpaperBackground = showWallpaperBackground,
+        overlayCardColor = LocalOverlayResultCardColor.current,
+    ) { contentModifier, _ ->
+        Column(
+            modifier =
+                contentModifier.padding(
+                    horizontal = resultRowsContainerPadding(DesignTokens.SpacingMedium),
+                    vertical = resultRowsContainerVerticalPadding(DesignTokens.SpacingXSmall),
+                ),
+        ) {
+            results.forEachIndexed { index, result ->
+                key(result.id) {
+                    ResultSegment(index = index, count = results.size) { OtherResultRow(type, result) }
+                    if (index < results.lastIndex) ResultRowDivider(showWallpaperBackground)
+                }
             }
-        }
-    } else {
-        val containerColor = SearchResultCardDefaults.containerColor(showWallpaperBackground)
-        CompositionLocalProvider(LocalSegmentedRowsStyle provides SegmentedRowsStyle(containerColor)) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                OtherResultRows(type, results, showWallpaperBackground)
-            }
-        }
-    }
-}
-
-@Composable
-private fun OtherResultRows(
-    type: ExtensionType,
-    results: List<ExtensionResult>,
-    showWallpaperBackground: Boolean,
-) {
-    results.forEachIndexed { index, result ->
-        key(result.id) {
-            ResultSegment(index = index, count = results.size) { OtherResultRow(type, result) }
-            if (index < results.lastIndex) ResultRowDivider(showWallpaperBackground)
         }
     }
 }
@@ -358,19 +427,18 @@ private fun OtherResultRow(
                 text = result.title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                maxLines = ROW_TEXT_MAX_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
-            result.subtitle?.let { subtitle ->
+            subtitleOf(result.subtitle, result.category)?.let { subtitle ->
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = ROW_TEXT_MAX_LINES,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
         }
-        result.rating?.let { RatingLabel(it, MaterialTheme.typography.labelLarge) }
     }
 }

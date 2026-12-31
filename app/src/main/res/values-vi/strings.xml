@@ -1383,10 +1383,18 @@
     <string name="extension_error_rate_limited">Quá nhiều lượt tìm kiếm. Hãy đợi một phút rồi thử lại.</string>
     <string name="extension_no_results">Không có kết quả cho “%1$s”</string>
     <string name="extension_view_on">Xem trên %1$s</string>
+    <string name="extension_read_more">Đọc thêm</string>
+    <string name="extension_read_less">Thu gọn</string>
     <string name="extension_rating_out_of_ten">Được đánh giá %1$s trên 10</string>
     <string name="extension_rating_positive">%1$s tích cực</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">%1$d sao</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d lượt đánh giá</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$d trang</item>
     </plurals>
     <string name="place_finder_without_web_search">Trả lời mà không tìm kiếm trên web nên thông tin có thể đã cũ.</string>
     <string name="place_finder_error_no_web_search">Mô hình AI đã chọn không thể tìm kiếm trên web. Hãy chọn mô hình khác hoặc thêm nhà cung cấp tìm kiếm web trong cài đặt AI.</string>

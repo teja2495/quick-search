@@ -1458,6 +1458,8 @@
     <string name="extension_error_rate_limited">عمليات بحث كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
     <string name="extension_no_results">لا توجد نتائج لـ “%1$s”</string>
     <string name="extension_view_on">عرض على %1$s</string>
+    <string name="extension_read_more">قراءة المزيد</string>
+    <string name="extension_read_less">قراءة أقل</string>
     <string name="extension_rating_out_of_ten">التقييم %1$s من 10</string>
     <string name="extension_rating_positive">%1$s إيجابية</string>
     <plurals name="extension_rating_stars">
@@ -1467,6 +1469,22 @@
         <item quantity="few">%1$d نجوم</item>
         <item quantity="many">%1$d نجمة</item>
         <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="zero">%1$d تقييم</item>
+        <item quantity="one">تقييم واحد (%1$d)</item>
+        <item quantity="two">تقييمان (%1$d)</item>
+        <item quantity="few">%1$d تقييمات</item>
+        <item quantity="many">%1$d تقييمًا</item>
+        <item quantity="other">%1$d تقييم</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="zero">%1$d صفحة</item>
+        <item quantity="one">صفحة واحدة (%1$d)</item>
+        <item quantity="two">صفحتان (%1$d)</item>
+        <item quantity="few">%1$d صفحات</item>
+        <item quantity="many">%1$d صفحة</item>
+        <item quantity="other">%1$d صفحة</item>
     </plurals>
     <string name="place_finder_without_web_search">تمت الإجابة بدون بحث على الويب، لذا قد تكون التفاصيل قديمة.</string>
     <string name="place_finder_error_no_web_search">لا يستطيع نموذج الذكاء الاصطناعي المحدد البحث على الويب. اختر نموذجًا آخر أو أضف موفّر بحث على الويب في إعدادات الذكاء الاصطناعي.</string>

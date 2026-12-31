@@ -1413,6 +1413,8 @@
     <string name="extension_error_rate_limited">Забагато запитів. Зачекайте хвилину й спробуйте ще раз.</string>
     <string name="extension_no_results">Немає результатів за запитом «%1$s»</string>
     <string name="extension_view_on">Відкрити в %1$s</string>
+    <string name="extension_read_more">Читати далі</string>
+    <string name="extension_read_less">Згорнути</string>
     <string name="extension_rating_out_of_ten">Рейтинг %1$s з 10</string>
     <string name="extension_rating_positive">%1$s позитивних</string>
     <plurals name="extension_rating_stars">
@@ -1420,6 +1422,18 @@
         <item quantity="few">%1$d зірки</item>
         <item quantity="many">%1$d зірок</item>
         <item quantity="other">%1$d зірки</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d оцінка</item>
+        <item quantity="few">%1$d оцінки</item>
+        <item quantity="many">%1$d оцінок</item>
+        <item quantity="other">%1$d оцінки</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d сторінка</item>
+        <item quantity="few">%1$d сторінки</item>
+        <item quantity="many">%1$d сторінок</item>
+        <item quantity="other">%1$d сторінки</item>
     </plurals>
     <string name="place_finder_without_web_search">Відповідь без пошуку в інтернеті, тож дані можуть бути застарілими.</string>
     <string name="place_finder_error_no_web_search">Вибрана модель ШІ не може шукати в інтернеті. Виберіть іншу модель або додайте постачальника вебпошуку в налаштуваннях ШІ.</string>

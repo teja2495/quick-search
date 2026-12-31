@@ -1399,11 +1399,21 @@
     <string name="extension_error_rate_limited">Trop de recherches. Attendez une minute et réessayez.</string>
     <string name="extension_no_results">Aucun résultat pour « %1$s »</string>
     <string name="extension_view_on">Voir sur %1$s</string>
+    <string name="extension_read_more">Lire la suite</string>
+    <string name="extension_read_less">Réduire</string>
     <string name="extension_rating_out_of_ten">Noté %1$s sur 10</string>
     <string name="extension_rating_positive">%1$s positifs</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
     </plurals>
     <string name="place_finder_without_web_search">Réponse sans recherche web : les informations peuvent être obsolètes.</string>
     <string name="place_finder_error_no_web_search">Le modèle d’IA sélectionné ne peut pas effectuer de recherche web. Choisissez un autre modèle ou ajoutez un fournisseur de recherche web dans les paramètres d’IA.</string>

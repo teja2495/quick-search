@@ -1404,11 +1404,21 @@ www.google.com/search?q={{query}}</string>
     <string name="extension_error_rate_limited">Te veel zoekopdrachten. Wacht een minuut en probeer het opnieuw.</string>
     <string name="extension_no_results">Geen resultaten voor ‘%1$s’</string>
     <string name="extension_view_on">Bekijken op %1$s</string>
+    <string name="extension_read_more">Meer lezen</string>
+    <string name="extension_read_less">Minder lezen</string>
     <string name="extension_rating_out_of_ten">Beoordeeld met %1$s van 10</string>
     <string name="extension_rating_positive">%1$s positief</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d ster</item>
         <item quantity="other">%1$d sterren</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d beoordeling</item>
+        <item quantity="other">%1$d beoordelingen</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d pagina</item>
+        <item quantity="other">%1$d pagina’s</item>
     </plurals>
     <string name="place_finder_without_web_search">Beantwoord zonder zoeken op het web, dus gegevens kunnen verouderd zijn.</string>
     <string name="place_finder_error_no_web_search">Het geselecteerde AI-model kan niet op het web zoeken. Kies een ander model of voeg een webzoekprovider toe in de AI-instellingen.</string>

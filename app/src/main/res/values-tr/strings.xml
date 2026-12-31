@@ -1398,11 +1398,21 @@
     <string name="extension_error_rate_limited">Çok fazla arama yapıldı. Bir dakika bekleyip tekrar deneyin.</string>
     <string name="extension_no_results">“%1$s” için sonuç yok</string>
     <string name="extension_view_on">%1$s üzerinde görüntüle</string>
+    <string name="extension_read_more">Devamını oku</string>
+    <string name="extension_read_less">Daha az göster</string>
     <string name="extension_rating_out_of_ten">10 üzerinden %1$s puan</string>
     <string name="extension_rating_positive">%1$s olumlu</string>
     <plurals name="extension_rating_stars">
         <item quantity="one">%1$d yıldız</item>
         <item quantity="other">%1$d yıldız</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="one">%1$d puanlama</item>
+        <item quantity="other">%1$d puanlama</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="one">%1$d sayfa</item>
+        <item quantity="other">%1$d sayfa</item>
     </plurals>
     <string name="place_finder_without_web_search">Web araması olmadan yanıtlandı; bilgiler güncel olmayabilir.</string>
     <string name="place_finder_error_no_web_search">Seçilen yapay zekâ modeli web’de arama yapamıyor. Yapay zekâ ayarlarından başka bir model seçin veya web arama sağlayıcısı ekleyin.</string>

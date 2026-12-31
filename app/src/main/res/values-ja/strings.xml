@@ -1399,10 +1399,18 @@ www.google.com/search?q={{query}}</string>
     <string name="extension_error_rate_limited">検索回数が多すぎます。1 分ほど待ってからもう一度お試しください。</string>
     <string name="extension_no_results">「%1$s」の結果はありません</string>
     <string name="extension_view_on">%1$s で見る</string>
+    <string name="extension_read_more">続きを読む</string>
+    <string name="extension_read_less">閉じる</string>
     <string name="extension_rating_out_of_ten">10 段階中 %1$s の評価</string>
     <string name="extension_rating_positive">好評 %1$s</string>
     <plurals name="extension_rating_stars">
         <item quantity="other">スター %1$d 個</item>
+    </plurals>
+    <plurals name="extension_rating_count">
+        <item quantity="other">%1$d件の評価</item>
+    </plurals>
+    <plurals name="extension_page_count">
+        <item quantity="other">%1$dページ</item>
     </plurals>
     <string name="place_finder_without_web_search">ウェブ検索なしの回答のため、情報が古い可能性があります。</string>
     <string name="place_finder_error_no_web_search">選択した AI モデルはウェブ検索ができません。AI 設定で別のモデルを選ぶか、ウェブ検索プロバイダを追加してください。</string>
