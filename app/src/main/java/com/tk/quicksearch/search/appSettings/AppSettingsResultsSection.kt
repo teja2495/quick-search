@@ -1,22 +1,8 @@
 package com.tk.quicksearch.search.appSettings
 
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.clickable
-import com.tk.quicksearch.search.data.preferences.AppColumns
-import com.tk.quicksearch.settings.appearanceSettings.AppColumnsChoices
-import com.tk.quicksearch.shared.ui.components.ChoiceOption
-import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
-import com.tk.quicksearch.shared.ui.components.AppSwitch
-import com.tk.quicksearch.search.searchScreen.components.ExpandButtonSegment
-import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
-import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
-import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
-import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
-import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
-import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
-import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,35 +23,50 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.BuildConfig
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.apps.rememberAppIcon
+import com.tk.quicksearch.search.data.preferences.AppColumns
 import com.tk.quicksearch.search.searchScreen.LocalOverlayDividerColor
 import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.search.searchScreen.SearchScreenConstants
-import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.ExpandButtonDivider
-import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
-import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
+import com.tk.quicksearch.search.searchScreen.components.ExpandButtonSegment
+import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.rememberQueryHighlightedText
+import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
+import com.tk.quicksearch.search.searchScreen.components.topPredictedRowContainer
+import com.tk.quicksearch.search.searchScreen.shared.LocalCompactLayoutEnabled
+import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
+import com.tk.quicksearch.search.searchScreen.shared.ResultSegment
+import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerPadding
+import com.tk.quicksearch.search.searchScreen.shared.resultRowsContainerVerticalPadding
+import com.tk.quicksearch.search.searchScreen.shared.segmentedRowsActive
+import com.tk.quicksearch.settings.appearanceSettings.AppColumnsChoices
+import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
+import com.tk.quicksearch.settings.settingsDetailScreen.TinyAsrSettingHost
+import com.tk.quicksearch.settings.settingsDetailScreen.TinyAsrStatus
+import com.tk.quicksearch.shared.ui.components.AppSwitch
+import com.tk.quicksearch.shared.ui.components.ChoiceOption
+import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.AppLanguageManager
-import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
+import com.tk.quicksearch.shared.util.hapticConfirm
 import com.tk.quicksearch.shared.util.hapticToggle
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import kotlin.math.roundToInt
@@ -209,7 +211,6 @@ fun AppSettingsResultsSection(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun AppSettingResultRow(
     setting: AppSettingResult,
@@ -225,6 +226,57 @@ internal fun AppSettingResultRow(
     isPredicted: Boolean = false,
     appIconBitmap: androidx.compose.ui.graphics.ImageBitmap? = null,
     isDefaultLauncher: Boolean? = null,
+) {
+    val rowContent: @Composable (AppSettingResult, (AppSettingResult, Boolean) -> Unit, (() -> Unit)?) -> Unit =
+        { rowSetting, onRowToggle, onRowClick ->
+            AppSettingResultRowContent(
+                setting = rowSetting,
+                checked = checked,
+                onToggle = onRowToggle,
+                onWebSuggestionsCountChange = onWebSuggestionsCountChange,
+                onClick = onClick,
+                webSuggestionsCount = webSuggestionsCount,
+                appSettingAppGridColumns = appSettingAppGridColumns,
+                onAppSettingAppGridColumnsChange = onAppSettingAppGridColumnsChange,
+                appSettingAppResultRowCount = appSettingAppResultRowCount,
+                onAppSettingAppResultRowCountChange = onAppSettingAppResultRowCountChange,
+                isPredicted = isPredicted,
+                appIconBitmap = appIconBitmap,
+                isDefaultLauncher = isDefaultLauncher,
+                onRowClick = onRowClick,
+            )
+        }
+    if (setting.id == BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId) {
+        TinyAsrSettingHost(checked = checked, onCheckedChange = { onToggle(setting, it) }) { row ->
+            rowContent(
+                setting.copy(description = row.languageNames ?: setting.description),
+                { _, enabled -> row.onCheckedChange(enabled) },
+                row.onRowClick,
+            )
+        }
+    } else {
+        rowContent(setting, onToggle, null)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AppSettingResultRowContent(
+    setting: AppSettingResult,
+    checked: Boolean,
+    onToggle: (AppSettingResult, Boolean) -> Unit,
+    onWebSuggestionsCountChange: (Int) -> Unit,
+    onClick: (AppSettingResult) -> Unit,
+    webSuggestionsCount: Int,
+    appSettingAppGridColumns: AppColumns,
+    onAppSettingAppGridColumnsChange: (AppColumns) -> Unit,
+    appSettingAppResultRowCount: Int,
+    onAppSettingAppResultRowCountChange: (Int) -> Unit,
+    isPredicted: Boolean,
+    appIconBitmap: androidx.compose.ui.graphics.ImageBitmap?,
+    isDefaultLauncher: Boolean?,
+    /** Makes the row's body open something else than the setting's own destination, next to its switch. */
+    onRowClick: (() -> Unit)?,
 ) {
     val view = LocalView.current
     val resolvedIconBitmap =
@@ -264,12 +316,14 @@ internal fun AppSettingResultRow(
             setting.description
         }
 
+    val isTinyAsrSetting = setting.id == BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId
+    val isNavigationToggle = setting.isNavigationToggle || onRowClick != null
     val rowActionModifier =
         when {
-            setting.isNavigateAction || setting.isNavigationToggle ->
+            setting.isNavigateAction || isNavigationToggle ->
                 Modifier.clickable(enabled = !isBlockedByLauncher, role = Role.Button) {
                     hapticConfirm(view)()
-                    onClick(setting)
+                    if (onRowClick != null) onRowClick() else onClick(setting)
                 }
             !isAppsPerRowSetting && !isAppResultRowsSetting && !setting.hasInlineControl ->
                 Modifier.toggleable(value = checked, enabled = !isBlockedByLauncher, role = Role.Switch) { enabled ->
@@ -334,7 +388,7 @@ internal fun AppSettingResultRow(
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
-                    maxLines = if (isWebSuggestionsToggle) Int.MAX_VALUE else 2,
+                    maxLines = if (isWebSuggestionsToggle || isTinyAsrSetting) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -354,7 +408,9 @@ internal fun AppSettingResultRow(
                 )
             }
 
-            if (isWebSuggestionsToggle && checked) {
+            if (isTinyAsrSetting) {
+                TinyAsrStatus(checked = checked, modifier = Modifier.padding(top = DesignTokens.SpacingXSmall))
+            } else if (isWebSuggestionsToggle && checked) {
                 InlineSliderRow(
                     value = webSuggestionsCount.toFloat(),
                     onValueChange = { value -> onWebSuggestionsCountChange(value.roundToInt()) },
@@ -403,7 +459,7 @@ internal fun AppSettingResultRow(
         } else if (setting.hasInlineControl) {
             // The inline control is rendered above.
         } else if (setting.isToggleAction) {
-            if (setting.isNavigationToggle) {
+            if (isNavigationToggle) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = MaterialSymbols.ChevronRight,

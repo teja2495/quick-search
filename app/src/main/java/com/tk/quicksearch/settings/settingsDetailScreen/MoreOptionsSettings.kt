@@ -184,6 +184,15 @@ fun MoreOptionsSettings(
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
+        TinyAsrCard(
+            checked = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.valueIn(booleanSettings),
+            onCheckedChange = { enabled ->
+                onApplySettingsCommand(
+                    SettingsCommand.SetBoolean(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting, enabled),
+                )
+            },
+            modifier = Modifier.padding(bottom = DesignTokens.SpacingLarge),
+        )
         MoreOptionsToggleGroup(
             items = otherToggleItems,
             isDefaultLauncher = isDefaultLauncher,
@@ -273,15 +282,6 @@ fun MoreOptionsSettings(
                 )
             }
         }
-        SpeechToTextModelCard(
-            usesTinyAsr = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.valueIn(booleanSettings),
-            onSelect = { usesTinyAsr ->
-                onApplySettingsCommand(
-                    SettingsCommand.SetBoolean(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting, usesTinyAsr),
-                )
-            },
-            modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
-        )
         IntegrationSettings()
     }
 }

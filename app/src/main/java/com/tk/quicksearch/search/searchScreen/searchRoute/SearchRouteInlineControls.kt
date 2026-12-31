@@ -164,12 +164,6 @@ internal fun appSettingInlineControls(
             )
             if (fromSystem && !uiState.hasUsagePermission) viewModel.openUsageAccessSettings()
         },
-        speechToTextTinyAsr = uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting),
-        onSpeechToTextTinyAsrChange = { usesTinyAsr ->
-            viewModel.applySettingsCommand(
-                SettingsCommand.SetBoolean(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting, usesTinyAsr),
-            )
-        },
         placeFinderCurrentLocation =
             uiState.isBooleanSettingEnabled(BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting),
         onPlaceFinderCurrentLocationChange = { enabled ->

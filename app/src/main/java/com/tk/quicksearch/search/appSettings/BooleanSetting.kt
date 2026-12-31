@@ -91,8 +91,8 @@ enum class BooleanSettings(val setting: BooleanSetting) {
         ),
     ),
     /**
-     * Shown as a System / TinyASR choice, not a switch. On turns voice into text on the device with
-     * TinyASR, which downloads its model when chosen; off uses Android's speech recognition service.
+     * On turns voice into text on the device with TinyASR, which downloads the models of the chosen
+     * languages; off uses Android's speech recognition service.
      */
     SPEECH_TO_TEXT_TINY_ASR(
         BooleanSetting(
@@ -101,7 +101,7 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             searchId = "app_setting_speech_to_text_model",
             titleRes = R.string.speech_to_text_model_title,
             descriptionRes = R.string.speech_to_text_model_desc,
-            keywords = listOf("voice", "voice typing", "voice search", "mic", "microphone", "dictation", "offline", "tinyasr"),
+            keywords = listOf("voice", "voice typing", "voice search", "mic", "microphone", "dictation", "speech to text", "offline", "telegram", "tinyasr"),
         ),
     ),
     OPEN_KEYBOARD_BUTTON(
