@@ -18,6 +18,8 @@ internal const val SuggestionsEnterDurationMillis = AppMotion.DurationMedium
 internal val AppGridRowSpacing = DesignTokens.SpacingXSmall
 internal val AppGridWidthRoundingSlack = 1.dp
 internal val RegularAppIconSize = DesignTokens.IconSizeXLarge - DesignTokens.SpacingXSmall
+/** Gap between an app icon's tile and the label below it. */
+internal val AppIconLabelSpacing = DesignTokens.SpacingXSmall / 2
 internal val TopResultIndicatorTopPadding = 0.dp
 internal val TopResultIndicatorBottomPadding = DesignTokens.SpacingSmall
 // Flat search results: the icon's own empty space is a little taller than the label's descent, so the

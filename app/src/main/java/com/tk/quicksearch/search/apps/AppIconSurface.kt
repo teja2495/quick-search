@@ -360,7 +360,7 @@ internal fun AppLabelText(
         showFullName: Boolean = false,
 ) {
     val labelColor = homeTextColor()
-    Spacer(modifier = Modifier.height(DesignTokens.SpacingXSmall))
+    Spacer(modifier = Modifier.height(AppIconLabelSpacing))
     Text(
             text = rememberQueryHighlightedText(appName),
             style = if (isOverlayPresentation) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,

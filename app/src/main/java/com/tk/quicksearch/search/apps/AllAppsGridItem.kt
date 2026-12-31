@@ -205,7 +205,7 @@ internal fun AllAppsDialogGridItem(
                                         vertical = DesignTokens.SpacingXSmall,
                                 ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXSmall),
+                verticalArrangement = Arrangement.spacedBy(AppIconLabelSpacing),
         ) {
             Box(
                     modifier =

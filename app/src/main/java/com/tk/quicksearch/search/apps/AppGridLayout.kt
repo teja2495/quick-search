@@ -198,13 +198,7 @@ internal fun AppGrid(
                                         with(density) {
                                             MaterialTheme.typography.labelSmall.fontSize.toDp()
                                         }
-                                val labelSpacing =
-                                        if (isOverlayPresentation) {
-                                            4.dp
-                                        } else {
-                                            DesignTokens.SpacingXSmall
-                                        }
-                                labelSpacing + labelTextHeight
+                                AppIconLabelSpacing + labelTextHeight
                             } else {
                                 0.dp
                             }
