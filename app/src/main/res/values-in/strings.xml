@@ -1362,7 +1362,7 @@
     <string name="speed_test_error_connection">Tidak dapat menyelesaikan tes kecepatan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="speed_test_error_unavailable">Tidak ada server tes kecepatan yang tersedia saat ini. Coba lagi nanti.</string>
     <string name="place_finder_toggle_title">Pencari Tempat</string>
-    <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
+    <string name="place_finder_toggle_desc">Temukan detail tempat apa pun seperti alamat, telepon, dan rating</string>
     <string name="notification_summary_action">Ringkas notifikasi</string>
     <string name="notification_summary_title">Ringkasan Notifikasi</string>
     <string name="notification_summary_toggle_desc">Dapatkan ringkasan cepat notifikasi Anda saat ini</string>

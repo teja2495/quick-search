@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">Hız testi tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="speed_test_error_unavailable">Şu anda kullanılabilir hız testi sunucusu yok. Daha sonra tekrar deneyin.</string>
     <string name="place_finder_toggle_title">Yer Bulucu</string>
-    <string name="place_finder_toggle_desc">Yapay zekâ ile bir yerin adresini, puanını ve telefon numarasını bulun</string>
+    <string name="place_finder_toggle_desc">Herhangi bir yerin adres, telefon ve puan gibi ayrıntılarını bulun</string>
     <string name="notification_summary_action">Bildirimleri özetle</string>
     <string name="notification_summary_title">Bildirim Özeti</string>
     <string name="notification_summary_toggle_desc">Mevcut bildirimlerinizin kısa bir özetini alın</string>

@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">اسپیڈ ٹیسٹ مکمل نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="speed_test_error_unavailable">اس وقت کوئی اسپیڈ ٹیسٹ سرور دستیاب نہیں ہے۔ بعد میں دوبارہ کوشش کریں۔</string>
     <string name="place_finder_toggle_title">مقام تلاش کنندہ</string>
-    <string name="place_finder_toggle_desc">AI کے ذریعے کسی مقام کا پتہ، ریٹنگ اور فون نمبر تلاش کریں</string>
+    <string name="place_finder_toggle_desc">کسی بھی مقام کی تفصیلات تلاش کریں، جیسے پتہ، فون اور ریٹنگ</string>
     <string name="notification_summary_action">اطلاعات کا خلاصہ کریں</string>
     <string name="notification_summary_title">اطلاعات کا خلاصہ</string>
     <string name="notification_summary_toggle_desc">اپنی موجودہ اطلاعات کا فوری خلاصہ حاصل کریں</string>

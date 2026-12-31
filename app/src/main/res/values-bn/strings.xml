@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">গতি পরীক্ষা শেষ করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="speed_test_error_unavailable">এই মুহূর্তে কোনো গতি পরীক্ষার সার্ভার উপলব্ধ নেই। পরে আবার চেষ্টা করুন।</string>
     <string name="place_finder_toggle_title">স্থান অনুসন্ধান</string>
-    <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
+    <string name="place_finder_toggle_desc">ঠিকানা, ফোন ও রেটিংয়ের মতো যেকোনো স্থানের বিবরণ খুঁজুন</string>
     <string name="notification_summary_action">নোটিফিকেশনের সারসংক্ষেপ করুন</string>
     <string name="notification_summary_title">নোটিফিকেশনের সারসংক্ষেপ</string>
     <string name="notification_summary_toggle_desc">আপনার বর্তমান নোটিফিকেশনগুলোর দ্রুত সারসংক্ষেপ পান</string>

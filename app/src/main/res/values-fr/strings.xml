@@ -1367,7 +1367,7 @@
     <string name="speed_test_error_connection">Impossible de terminer le test de vitesse. Vérifiez votre connexion et réessayez.</string>
     <string name="speed_test_error_unavailable">Aucun serveur de test n’est disponible pour le moment. Réessayez plus tard.</string>
     <string name="place_finder_toggle_title">Recherche de lieux</string>
-    <string name="place_finder_toggle_desc">Trouvez l’adresse, la note et le numéro de téléphone d’un lieu avec l’IA</string>
+    <string name="place_finder_toggle_desc">Trouvez les détails de n’importe quel lieu : adresse, téléphone, note</string>
     <string name="notification_summary_action">Résumer les notifications</string>
     <string name="notification_summary_title">Résumé des notifications</string>
     <string name="notification_summary_toggle_desc">Obtenez un résumé rapide de vos notifications actuelles</string>

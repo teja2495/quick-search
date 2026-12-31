@@ -1426,7 +1426,7 @@
     <string name="speed_test_error_connection">تعذر إكمال اختبار السرعة. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="speed_test_error_unavailable">لا يتوفر خادم لاختبار السرعة الآن. حاول مرة أخرى لاحقًا.</string>
     <string name="place_finder_toggle_title">البحث عن الأماكن</string>
-    <string name="place_finder_toggle_desc">اعثر على عنوان المكان وتقييمه ورقم هاتفه بالذكاء الاصطناعي</string>
+    <string name="place_finder_toggle_desc">اعثر على تفاصيل أي مكان مثل العنوان والهاتف والتقييم</string>
     <string name="notification_summary_action">تلخيص الإشعارات</string>
     <string name="notification_summary_title">ملخص الإشعارات</string>
     <string name="notification_summary_toggle_desc">احصل على ملخص سريع لإشعاراتك الحالية</string>

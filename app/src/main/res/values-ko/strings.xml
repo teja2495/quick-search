@@ -1350,7 +1350,7 @@
     <string name="speed_test_error_connection">속도 테스트를 완료하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="speed_test_error_unavailable">현재 사용할 수 있는 속도 테스트 서버가 없습니다. 나중에 다시 시도하세요.</string>
     <string name="place_finder_toggle_title">장소 찾기</string>
-    <string name="place_finder_toggle_desc">AI로 장소의 주소, 평점, 전화번호를 찾습니다</string>
+    <string name="place_finder_toggle_desc">주소, 전화번호, 평점 등 모든 장소의 세부정보를 찾습니다</string>
     <string name="notification_summary_action">알림 요약하기</string>
     <string name="notification_summary_title">알림 요약</string>
     <string name="notification_summary_toggle_desc">현재 알림을 빠르게 요약해 보기</string>

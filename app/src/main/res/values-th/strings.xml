@@ -1288,7 +1288,7 @@
     <string name="speed_test_error_connection">ทดสอบความเร็วไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="speed_test_error_unavailable">ขณะนี้ไม่มีเซิร์ฟเวอร์ทดสอบความเร็วที่ใช้ได้ โปรดลองอีกครั้งในภายหลัง</string>
     <string name="place_finder_toggle_title">ค้นหาสถานที่</string>
-    <string name="place_finder_toggle_desc">ค้นหาที่อยู่ คะแนน และหมายเลขโทรศัพท์ของสถานที่ด้วย AI</string>
+    <string name="place_finder_toggle_desc">ค้นหารายละเอียดของสถานที่ใดก็ได้ เช่น ที่อยู่ โทรศัพท์ และคะแนน</string>
     <string name="notification_summary_action">สรุปการแจ้งเตือน</string>
     <string name="notification_summary_title">ข้อมูลสรุปการแจ้งเตือน</string>
     <string name="notification_summary_toggle_desc">รับสรุปการแจ้งเตือนปัจจุบันของคุณอย่างรวดเร็ว</string>

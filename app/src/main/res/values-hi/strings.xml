@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">स्पीड टेस्ट पूरा नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="speed_test_error_unavailable">अभी कोई स्पीड टेस्ट सर्वर उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="place_finder_toggle_title">स्थान खोजक</string>
-    <string name="place_finder_toggle_desc">AI से किसी जगह का पता, रेटिंग और फ़ोन नंबर खोजें</string>
+    <string name="place_finder_toggle_desc">किसी भी जगह की जानकारी खोजें, जैसे पता, फ़ोन और रेटिंग</string>
     <string name="notification_summary_action">नोटिफ़िकेशन का सारांश बनाएं</string>
     <string name="notification_summary_title">नोटिफ़िकेशन सारांश</string>
     <string name="notification_summary_toggle_desc">अपने मौजूदा नोटिफ़िकेशन का झटपट सारांश पाएं</string>

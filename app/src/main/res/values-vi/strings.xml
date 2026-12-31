@@ -1351,7 +1351,7 @@
     <string name="speed_test_error_connection">Không thể hoàn tất kiểm tra tốc độ. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="speed_test_error_unavailable">Hiện không có máy chủ kiểm tra tốc độ nào. Hãy thử lại sau.</string>
     <string name="place_finder_toggle_title">Tìm địa điểm</string>
-    <string name="place_finder_toggle_desc">Tìm địa chỉ, điểm đánh giá và số điện thoại của địa điểm bằng AI</string>
+    <string name="place_finder_toggle_desc">Tìm thông tin chi tiết của mọi địa điểm như địa chỉ, điện thoại và điểm đánh giá</string>
     <string name="notification_summary_action">Tóm tắt thông báo</string>
     <string name="notification_summary_title">Bản tóm tắt thông báo</string>
     <string name="notification_summary_toggle_desc">Nhận bản tóm tắt nhanh các thông báo hiện tại của bạn</string>

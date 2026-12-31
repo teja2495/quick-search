@@ -1381,7 +1381,7 @@
     <string name="speed_test_error_connection">Не вдалося завершити тест швидкості. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="speed_test_error_unavailable">Зараз немає доступних серверів для тесту швидкості. Спробуйте пізніше.</string>
     <string name="place_finder_toggle_title">Пошук місць</string>
-    <string name="place_finder_toggle_desc">Знайдіть адресу, рейтинг і телефон місця за допомогою ШІ</string>
+    <string name="place_finder_toggle_desc">Знайдіть відомості про будь-яке місце: адресу, телефон, рейтинг</string>
     <string name="notification_summary_action">Підсумувати сповіщення</string>
     <string name="notification_summary_title">Підсумок сповіщень</string>
     <string name="notification_summary_toggle_desc">Отримайте короткий підсумок поточних сповіщень</string>

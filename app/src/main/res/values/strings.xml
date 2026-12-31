@@ -1395,8 +1395,8 @@
     <string name="speed_test_error_connection">Couldn’t finish the speed test. Check your connection and try again.</string>
     <string name="speed_test_error_unavailable">No speed test server is available right now. Try again later.</string>
     <string name="place_finder_toggle_title">Place Finder</string>
-    <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
-    <string name="notification_summary_action">Summarize notifications</string>
+    <string name="place_finder_toggle_desc">Find details of any place like address, phone and rating</string>
+    <string name="notification_summary_action">Summarize Notifications</string>
     <string name="notification_summary_title">Notification Summary</string>
     <string name="notification_summary_toggle_desc">Get a quick summary of your current notifications</string>
     <string name="notification_summary_apps_title">Summarize notifications from</string>

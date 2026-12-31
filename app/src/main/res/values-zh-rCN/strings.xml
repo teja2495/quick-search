@@ -1351,7 +1351,7 @@
     <string name="speed_test_error_connection">无法完成网速测试。请检查网络连接后重试。</string>
     <string name="speed_test_error_unavailable">目前没有可用的测速服务器。请稍后重试。</string>
     <string name="place_finder_toggle_title">地点查找</string>
-    <string name="place_finder_toggle_desc">用 AI 查找地点的地址、评分和电话号码</string>
+    <string name="place_finder_toggle_desc">查找任意地点的详细信息，如地址、电话和评分</string>
     <string name="notification_summary_action">总结通知</string>
     <string name="notification_summary_title">通知摘要</string>
     <string name="notification_summary_toggle_desc">快速获取您当前通知的摘要</string>

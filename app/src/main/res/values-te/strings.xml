@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">వేగ పరీక్షను పూర్తి చేయలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.</string>
     <string name="speed_test_error_unavailable">ప్రస్తుతం వేగ పరీక్ష సర్వర్ ఏదీ అందుబాటులో లేదు. తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
     <string name="place_finder_toggle_title">స్థలాల శోధన</string>
-    <string name="place_finder_toggle_desc">AIతో ఒక స్థలం చిరునామా, రేటింగ్, ఫోన్ నంబర్‌ను కనుగొనండి</string>
+    <string name="place_finder_toggle_desc">చిరునామా, ఫోన్, రేటింగ్ వంటి ఏ స్థలం వివరాలనైనా కనుగొనండి</string>
     <string name="notification_summary_action">నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_title">నోటిఫికేషన్ సారాంశం</string>
     <string name="notification_summary_toggle_desc">మీ ప్రస్తుత నోటిఫికేషన్‌ల శీఘ్ర సారాంశాన్ని పొందండి</string>

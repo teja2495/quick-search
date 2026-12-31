@@ -1366,7 +1366,7 @@
     <string name="speed_test_error_connection">Der Geschwindigkeitstest konnte nicht abgeschlossen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="speed_test_error_unavailable">Derzeit ist kein Server für den Geschwindigkeitstest verfügbar. Versuche es später erneut.</string>
     <string name="place_finder_toggle_title">Ortssuche</string>
-    <string name="place_finder_toggle_desc">Adresse, Bewertung und Telefonnummer eines Ortes mit KI finden</string>
+    <string name="place_finder_toggle_desc">Details zu jedem Ort finden, z. B. Adresse, Telefon und Bewertung</string>
     <string name="notification_summary_action">Benachrichtigungen zusammenfassen</string>
     <string name="notification_summary_title">Benachrichtigungsübersicht</string>
     <string name="notification_summary_toggle_desc">Erhalte eine kurze Zusammenfassung deiner aktuellen Benachrichtigungen</string>
