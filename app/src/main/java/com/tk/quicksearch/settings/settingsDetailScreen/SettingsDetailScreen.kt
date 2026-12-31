@@ -284,6 +284,7 @@ internal fun SettingsDetailLevel1Screen(
                             }
 
                         AppearanceSettingsSection(
+                            scrollState = scrollState,
                             oneHandedMode = state.oneHandedMode,
                             onToggleOneHandedMode = { enabled ->
                                 callbacks.onApplySettingsCommand(

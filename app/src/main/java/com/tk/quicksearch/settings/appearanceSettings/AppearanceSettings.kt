@@ -1,5 +1,6 @@
 package com.tk.quicksearch.settings.appearanceSettings
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import com.tk.quicksearch.search.data.preferences.AppColumns
@@ -136,6 +137,7 @@ fun AppearanceSettingsSection(
         onCustomAccentColorChange: (Int) -> Unit,
         hasWallpaperPermission: Boolean = true,
         wallpaperAvailable: Boolean = false,
+        scrollState: ScrollState,
         modifier: Modifier = Modifier,
 ) {
     val appearanceContext = androidx.compose.ui.platform.LocalContext.current
@@ -159,14 +161,14 @@ fun AppearanceSettingsSection(
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
-    var fontCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_FONT)) }
-    var themeCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_THEME)) }
-    var backgroundCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_BACKGROUND)) }
-    var searchBarCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_SEARCH_BAR)) }
-    var resultCardsCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_RESULT_CARDS)) }
-    var layoutCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_LAYOUT)) }
-    var pinnedCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_PINNED)) }
-    var appIconsCardExpanded by remember { mutableStateOf(gesturePreferences.isAppearanceCardExpanded(CARD_APP_ICONS)) }
+    // One card is open at a time, so the page stays short enough to scan.
+    var expandedCard by remember {
+        mutableStateOf(APPEARANCE_CARDS.firstOrNull { gesturePreferences.isAppearanceCardExpanded(it) })
+    }
+    val setCardExpanded = { card: String, expanded: Boolean ->
+        expandedCard = card.takeIf { expanded }
+        APPEARANCE_CARDS.forEach { gesturePreferences.setAppearanceCardExpanded(it, it == expandedCard) }
+    }
     var showIconPackDialog by remember { mutableStateOf(false) }
     var showPinnedSectionOrderDialog by rememberSaveable { mutableStateOf(false) }
     val hasIconPacks = availableIconPacks.isNotEmpty()
@@ -177,26 +179,8 @@ fun AppearanceSettingsSection(
                         ?: systemIconPackLabel
             }
 
-    ExpandableCardStack(modifier = modifier) {
-        card(expanded = fontCardExpanded) {
-            FontSizeCard(
-                    fontScaleMultiplier = fontScaleMultiplier,
-                    onFontScaleMultiplierChange = onFontScaleMultiplierChange,
-                    useSystemFont = useSystemFont,
-                    onUseSystemFontChange = onUseSystemFontChange,
-                    homeTextColorOverride = homeTextColorOverride,
-                    onHomeTextColorChange = onHomeTextColorChange,
-                    backgroundSource = backgroundSource,
-                    customImageUri = customImageUri,
-                    compactLayoutEnabled = compactLayoutEnabled,
-                    expanded = fontCardExpanded,
-                    onExpandedChange = { expanded ->
-                        fontCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_FONT, expanded)
-                    },
-            )
-        }
-        card(expanded = themeCardExpanded) {
+    ExpandableCardStack(modifier = modifier, holdOpenedCardIn = scrollState) {
+        card(expanded = expandedCard == CARD_THEME) {
             AppThemeCard(
                     selectedTheme = appTheme,
                     overlayThemeIntensity = overlayThemeIntensity,
@@ -233,14 +217,11 @@ fun AppearanceSettingsSection(
                     showLauncherIcon = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O,
                     launcherAppIcon = launcherAppIcon,
                     onSetLauncherAppIcon = onSetLauncherAppIcon,
-                    expanded = themeCardExpanded,
-                    onExpandedChange = { expanded ->
-                        themeCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_THEME, expanded)
-                    },
+                    expanded = expandedCard == CARD_THEME,
+                    onExpandedChange = { setCardExpanded(CARD_THEME, it) },
             )
         }
-        card(expanded = backgroundCardExpanded && !overlayModeEnabled) {
+        card(expanded = expandedCard == CARD_BACKGROUND && !overlayModeEnabled) {
             WallpaperCard(
                     wallpaperBackgroundAlpha = wallpaperBackgroundAlpha,
                     wallpaperBlurRadius = wallpaperBlurRadius,
@@ -258,15 +239,12 @@ fun AppearanceSettingsSection(
                     overlayThemeIntensity = overlayThemeIntensity,
                     amoledThemeEnabled = amoledThemeEnabled,
                     deviceThemeEnabled = deviceThemeEnabled,
-                    expanded = backgroundCardExpanded,
-                    onExpandedChange = { expanded ->
-                        backgroundCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_BACKGROUND, expanded)
-                    },
+                    expanded = expandedCard == CARD_BACKGROUND,
+                    onExpandedChange = { setCardExpanded(CARD_BACKGROUND, it) },
                     overlayModeEnabled = overlayModeEnabled,
             )
         }
-        card(expanded = searchBarCardExpanded) {
+        card(expanded = expandedCard == CARD_SEARCH_BAR) {
             SearchBarStyleCard(
                     searchBarStyle = searchBarStyle,
                     onSetSearchBarStyle = onSetSearchBarStyle,
@@ -282,26 +260,74 @@ fun AppearanceSettingsSection(
                     appIconShape = appIconShape,
                     iconPackPackage = selectedIconPackPackage,
                     overlayModeEnabled = overlayModeEnabled,
-                    expanded = searchBarCardExpanded,
-                    onExpandedChange = { expanded ->
-                        searchBarCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_SEARCH_BAR, expanded)
-                    },
+                    expanded = expandedCard == CARD_SEARCH_BAR,
+                    onExpandedChange = { setCardExpanded(CARD_SEARCH_BAR, it) },
             )
         }
-        card(expanded = resultCardsCardExpanded) {
+        card(expanded = expandedCard == CARD_RESULT_CARDS) {
             ResultCardStyleCard(
                     resultCardStyle = resultCardStyle,
                     onSetResultCardStyle = onSetResultCardStyle,
                     overlayModeEnabled = overlayModeEnabled,
-                    expanded = resultCardsCardExpanded,
-                    onExpandedChange = { expanded ->
-                        resultCardsCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_RESULT_CARDS, expanded)
-                    },
+                    expanded = expandedCard == CARD_RESULT_CARDS,
+                    onExpandedChange = { setCardExpanded(CARD_RESULT_CARDS, it) },
             )
         }
-        card(expanded = layoutCardExpanded) {
+        card(expanded = expandedCard == CARD_APP_ICONS) {
+            AppIconCard(
+                    showAppLabels = showAppLabels,
+                    onToggleAppLabels = onToggleAppLabels,
+                    showFullAppNames = showFullAppNames,
+                    onToggleFullAppNames = onToggleFullAppNames,
+                    appGridColumns = appGridColumns,
+                    onSetAppGridColumns = onSetAppGridColumns,
+                    allAppsColumns = allAppsColumns,
+                    onSetAllAppsColumns = onSetAllAppsColumns,
+                    appIconSizeStep = appIconSizeStep,
+                    onSetAppIconSizeStep = onSetAppIconSizeStep,
+                    iconPackTitle =
+                            androidx.compose.ui.res.stringResource(R.string.settings_icon_pack_title),
+                    iconPackDescription =
+                            if (hasIconPacks) {
+                                androidx.compose.ui.res.stringResource(
+                                        R.string.settings_app_language_desc,
+                                        selectedIconPackLabel,
+                                )
+                            } else {
+                                androidx.compose.ui.res.stringResource(
+                                        R.string.settings_icon_pack_description_no_packs,
+                                )
+                            },
+                    onIconPackClick = {
+                        onRefreshIconPacks()
+                        showIconPackDialog = true
+                    },
+                    appIconShape = appIconShape,
+                    onSetAppIconShape = onSetAppIconShape,
+                    onSetAppIconCornerPercent = onSetAppIconCornerPercent,
+                    showThemedIconsToggle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
+                    themedIconsEnabled = themedIconsEnabled,
+                    onThemedIconsToggle = onThemedIconsToggle,
+                    expanded = expandedCard == CARD_APP_ICONS,
+                    onExpandedChange = { setCardExpanded(CARD_APP_ICONS, it) },
+            )
+        }
+        card(expanded = expandedCard == CARD_FONT) {
+            FontSizeCard(
+                    fontScaleMultiplier = fontScaleMultiplier,
+                    onFontScaleMultiplierChange = onFontScaleMultiplierChange,
+                    useSystemFont = useSystemFont,
+                    onUseSystemFontChange = onUseSystemFontChange,
+                    homeTextColorOverride = homeTextColorOverride,
+                    onHomeTextColorChange = onHomeTextColorChange,
+                    backgroundSource = backgroundSource,
+                    customImageUri = customImageUri,
+                    compactLayoutEnabled = compactLayoutEnabled,
+                    expanded = expandedCard == CARD_FONT,
+                    onExpandedChange = { setCardExpanded(CARD_FONT, it) },
+            )
+        }
+        card(expanded = expandedCard == CARD_LAYOUT) {
             val layoutToggles =
                     listOf(
                             Triple(R.string.settings_layout_option_bottom_title, R.string.settings_layout_option_bottom_desc, oneHandedMode to onToggleOneHandedMode),
@@ -313,11 +339,8 @@ fun AppearanceSettingsSection(
                     title = stringResource(R.string.settings_layout_card_title),
                     icon = MaterialSymbols.HorizontalSplit,
                     description = stringResource(R.string.settings_layout_card_desc),
-                    expanded = layoutCardExpanded,
-                    onExpandedChange = { expanded ->
-                        layoutCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_LAYOUT, expanded)
-                    },
+                    expanded = expandedCard == CARD_LAYOUT,
+                    onExpandedChange = { setCardExpanded(CARD_LAYOUT, it) },
                     tileCount = 1 + layoutToggles.size,
                     firstTileContent = null,
             ) {
@@ -355,16 +378,13 @@ fun AppearanceSettingsSection(
                 }
             }
         }
-        card(expanded = pinnedCardExpanded) {
+        card(expanded = expandedCard == CARD_PINNED) {
             ExpandableSegmentedGroup(
                     title = stringResource(R.string.settings_pinned_items_card_title),
                     icon = MaterialSymbols.PushPin,
                     description = stringResource(R.string.settings_pinned_items_card_desc),
-                    expanded = pinnedCardExpanded,
-                    onExpandedChange = { expanded ->
-                        pinnedCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_PINNED, expanded)
-                    },
+                    expanded = expandedCard == CARD_PINNED,
+                    onExpandedChange = { setCardExpanded(CARD_PINNED, it) },
                     tileCount = if (unifiedPinnedItemsEnabled) 4 else 5,
                     firstTileContent = null,
             ) {
@@ -417,48 +437,6 @@ fun AppearanceSettingsSection(
                 }
             }
         }
-        card(expanded = appIconsCardExpanded) {
-            AppIconCard(
-                    showAppLabels = showAppLabels,
-                    onToggleAppLabels = onToggleAppLabels,
-                    showFullAppNames = showFullAppNames,
-                    onToggleFullAppNames = onToggleFullAppNames,
-                    appGridColumns = appGridColumns,
-                    onSetAppGridColumns = onSetAppGridColumns,
-                    allAppsColumns = allAppsColumns,
-                    onSetAllAppsColumns = onSetAllAppsColumns,
-                    appIconSizeStep = appIconSizeStep,
-                    onSetAppIconSizeStep = onSetAppIconSizeStep,
-                    iconPackTitle =
-                            androidx.compose.ui.res.stringResource(R.string.settings_icon_pack_title),
-                    iconPackDescription =
-                            if (hasIconPacks) {
-                                androidx.compose.ui.res.stringResource(
-                                        R.string.settings_app_language_desc,
-                                        selectedIconPackLabel,
-                                )
-                            } else {
-                                androidx.compose.ui.res.stringResource(
-                                        R.string.settings_icon_pack_description_no_packs,
-                                )
-                            },
-                    onIconPackClick = {
-                        onRefreshIconPacks()
-                        showIconPackDialog = true
-                    },
-                    appIconShape = appIconShape,
-                    onSetAppIconShape = onSetAppIconShape,
-                    onSetAppIconCornerPercent = onSetAppIconCornerPercent,
-                    showThemedIconsToggle = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
-                    themedIconsEnabled = themedIconsEnabled,
-                    onThemedIconsToggle = onThemedIconsToggle,
-                    expanded = appIconsCardExpanded,
-                    onExpandedChange = { expanded ->
-                        appIconsCardExpanded = expanded
-                        gesturePreferences.setAppearanceCardExpanded(CARD_APP_ICONS, expanded)
-                    },
-            )
-        }
     }
 
     if (showPinnedSectionOrderDialog) {
@@ -492,6 +470,19 @@ private const val CARD_RESULT_CARDS = "result_cards"
 private const val CARD_LAYOUT = "layout"
 private const val CARD_PINNED = "pinned_items"
 private const val CARD_APP_ICONS = "app_icons"
+
+/** Top to bottom, from the biggest visual change to the smallest. */
+private val APPEARANCE_CARDS =
+    listOf(
+        CARD_THEME,
+        CARD_BACKGROUND,
+        CARD_SEARCH_BAR,
+        CARD_RESULT_CARDS,
+        CARD_APP_ICONS,
+        CARD_FONT,
+        CARD_LAYOUT,
+        CARD_PINNED,
+    )
 
 @Composable
 internal fun PinnedSectionsOrderDrawer(
