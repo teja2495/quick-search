@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Chỉ báo kết quả hàng đầu</string>
     <string name="auto_open_top_result_toggle_title">Tự động mở kết quả hàng đầu</string>
     <string name="auto_open_top_result_toggle_desc">Mở kết quả hàng đầu sau khi bạn nhập xong</string>
+    <string name="auto_open_top_result_delay_title">Độ trễ sau khi nhập</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s giây</string>
     <string name="auto_open_top_result_voice_only">Chỉ khi dùng tìm kiếm bằng giọng nói</string>
     <string name="auto_open_top_result_apps_only">Chỉ kết quả ứng dụng</string>
     <string name="auto_open_top_result_search_engine">Tìm bằng công cụ tìm kiếm mặc định</string>

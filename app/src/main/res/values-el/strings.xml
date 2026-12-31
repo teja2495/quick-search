@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Δείκτης κορυφαίου αποτελέσματος</string>
     <string name="auto_open_top_result_toggle_title">Αυτόματο άνοιγμα κορυφαίου αποτελέσματος</string>
     <string name="auto_open_top_result_toggle_desc">Ανοίγει το κορυφαίο αποτέλεσμα όταν ολοκληρώσετε την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_delay_title">Καθυστέρηση μετά την πληκτρολόγηση</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s δ.</string>
     <string name="auto_open_top_result_voice_only">Μόνο κατά τη χρήση φωνητικής αναζήτησης</string>
     <string name="auto_open_top_result_apps_only">Μόνο αποτελέσματα εφαρμογών</string>
     <string name="auto_open_top_result_search_engine">Αναζήτηση στην προεπιλεγμένη μηχανή αναζήτησης</string>

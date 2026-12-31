@@ -231,6 +231,7 @@ internal object SearchStateExtractor {
             enabledFileTypes = s.enabledFileTypes,
             showFolders = s.showFolders,
             booleanSettings = s.booleanSettings,
+            autoOpenTopResultDelayMs = s.autoOpenTopResultDelayMs,
             showSystemFiles = s.showSystemFiles,
             folderWhitelistPatterns = s.folderWhitelistPatterns,
             folderBlacklistPatterns = s.folderBlacklistPatterns,

@@ -381,6 +381,8 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
 
     fun setTopMatchesLimit(limit: Int) = uiPreferences.setTopMatchesLimit(limit)
 
+    fun setAutoOpenTopResultDelayMs(delayMs: Int) = uiPreferences.setAutoOpenTopResultDelayMs(delayMs)
+
     fun getTopMatchesSectionOrder(): List<SearchSection> =
             uiPreferences.getTopMatchesSectionOrder()
 

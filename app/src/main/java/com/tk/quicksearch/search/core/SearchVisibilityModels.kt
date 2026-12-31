@@ -270,6 +270,7 @@ data class SearchUiState(
         val assistantLaunchVoiceModeEnabled: Boolean = false,
         // File display preferences
         val booleanSettings: Map<String, Boolean> = emptyMap(),
+        val autoOpenTopResultDelayMs: Int = UiPreferences.DEFAULT_AUTO_OPEN_TOP_RESULT_DELAY_MS,
         val enabledFileTypes: Set<com.tk.quicksearch.search.models.FileType> =
                 com.tk.quicksearch.search.models.FileType.values().toSet(),
         val showFolders: Boolean = false,
@@ -688,6 +689,7 @@ fun SearchUiState(
                 enabledFileTypes = config.enabledFileTypes,
                 showFolders = config.showFolders,
                 booleanSettings = config.booleanSettings,
+                autoOpenTopResultDelayMs = config.autoOpenTopResultDelayMs,
                 showSystemFiles = config.showSystemFiles,
                 folderWhitelistPatterns = config.folderWhitelistPatterns,
                 folderBlacklistPatterns = config.folderBlacklistPatterns,

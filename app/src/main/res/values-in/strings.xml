@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Indikator Hasil Teratas</string>
     <string name="auto_open_top_result_toggle_title">Buka Hasil Teratas Otomatis</string>
     <string name="auto_open_top_result_toggle_desc">Membuka hasil teratas setelah Anda selesai mengetik</string>
+    <string name="auto_open_top_result_delay_title">Jeda setelah mengetik</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s dtk</string>
     <string name="auto_open_top_result_voice_only">Hanya saat menggunakan penelusuran suara</string>
     <string name="auto_open_top_result_apps_only">Hanya hasil aplikasi</string>
     <string name="auto_open_top_result_search_engine">Telusuri di mesin telusur default</string>

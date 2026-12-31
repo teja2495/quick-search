@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Индикатор лучшего результата</string>
     <string name="auto_open_top_result_toggle_title">Автоматически открывать лучший результат</string>
     <string name="auto_open_top_result_toggle_desc">Открывает лучший результат, когда вы заканчиваете печатать</string>
+    <string name="auto_open_top_result_delay_title">Задержка после ввода</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s с</string>
     <string name="auto_open_top_result_voice_only">Только при голосовом поиске</string>
     <string name="auto_open_top_result_apps_only">Только приложения</string>
     <string name="auto_open_top_result_search_engine">Искать в поисковой системе по умолчанию</string>

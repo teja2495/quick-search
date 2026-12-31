@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Indicador do principal resultado</string>
     <string name="auto_open_top_result_toggle_title">Abrir o principal resultado automaticamente</string>
     <string name="auto_open_top_result_toggle_desc">Abre o principal resultado quando você termina de digitar</string>
+    <string name="auto_open_top_result_delay_title">Atraso após digitar</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Somente ao usar a pesquisa por voz</string>
     <string name="auto_open_top_result_apps_only">Somente resultados de apps</string>
     <string name="auto_open_top_result_search_engine">Pesquisar no mecanismo de pesquisa padrão</string>

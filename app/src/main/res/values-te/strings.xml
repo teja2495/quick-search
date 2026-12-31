@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">అగ్ర ఫలిత సూచిక</string>
     <string name="auto_open_top_result_toggle_title">అగ్ర ఫలితాన్ని ఆటోమేటిక్‌గా తెరువు</string>
     <string name="auto_open_top_result_toggle_desc">మీరు టైప్ చేయడం పూర్తయిన తర్వాత అగ్ర ఫలితాన్ని తెరుస్తుంది</string>
+    <string name="auto_open_top_result_delay_title">టైప్ చేసిన తర్వాత ఆలస్యం</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s సె</string>
     <string name="auto_open_top_result_voice_only">వాయిస్ సెర్చ్ ఉపయోగించినప్పుడు మాత్రమే</string>
     <string name="auto_open_top_result_apps_only">యాప్ ఫలితాలు మాత్రమే</string>
     <string name="auto_open_top_result_search_engine">డిఫాల్ట్ సెర్చ్ ఇంజిన్‌లో వెతుకు</string>

@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">टॉप परिणाम संकेतक</string>
     <string name="auto_open_top_result_toggle_title">शीर्ष परिणाम अपने आप खोलें</string>
     <string name="auto_open_top_result_toggle_desc">टाइप करना खत्म होने पर शीर्ष परिणाम खोलता है</string>
+    <string name="auto_open_top_result_delay_title">टाइप करने के बाद देरी</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s से॰</string>
     <string name="auto_open_top_result_voice_only">सिर्फ़ वॉइस सर्च इस्तेमाल करते समय</string>
     <string name="auto_open_top_result_apps_only">केवल ऐप परिणाम</string>
     <string name="auto_open_top_result_search_engine">डिफ़ॉल्ट सर्च इंजन में खोजें</string>

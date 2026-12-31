@@ -395,6 +395,8 @@
     <string name="top_result_indicator_toggle_title">Top Result Indicator</string>
     <string name="auto_open_top_result_toggle_title">Automatically Open Top Result</string>
     <string name="auto_open_top_result_toggle_desc">Opens the top result after you finish typing</string>
+    <string name="auto_open_top_result_delay_title">Delay after typing</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Only when using voice search</string>
     <string name="auto_open_top_result_apps_only">App results only</string>
     <string name="auto_open_top_result_search_engine">Search in default search engine</string>

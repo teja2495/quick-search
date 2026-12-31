@@ -51,6 +51,11 @@ internal fun decodeStartupPreferences(
         enabledFileTypes = enabledFileTypes,
         showFolders = boolean(BasePreferences.KEY_SHOW_FOLDERS_IN_RESULTS),
         booleanSettings = readBooleanSettings(allPrefs),
+        autoOpenTopResultDelayMs =
+            UiPreferences.normalizeAutoOpenTopResultDelayMs(
+                allPrefs[UiPreferences.KEY_AUTO_OPEN_TOP_RESULT_DELAY_MS] as? Int
+                    ?: UiPreferences.DEFAULT_AUTO_OPEN_TOP_RESULT_DELAY_MS,
+            ),
         showSystemFiles = boolean(BasePreferences.KEY_SHOW_SYSTEM_FILES),
         folderWhitelistPatterns = strings(BasePreferences.KEY_FOLDER_WHITELIST_PATTERNS),
         folderBlacklistPatterns = strings(BasePreferences.KEY_FOLDER_BLACKLIST_PATTERNS),

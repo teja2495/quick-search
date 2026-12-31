@@ -21,9 +21,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** How long typing must pause before it counts as finished. */
-private const val AUTO_OPEN_TYPING_PAUSE_MS = 1_000L
-
 /** Shows the final spoken text before its result opens over it. */
 private const val AUTO_OPEN_VOICE_PAUSE_MS = 500L
 
@@ -41,8 +38,9 @@ internal fun AutoOpenTopResult(
     val voiceOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting)
     val appsOnly = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting)
     val searchEngine = state.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting)
+    val typingPauseMs = state.autoOpenTopResultDelayMs
     // Changing the setting from its search result must not act on the query already entered.
-    LaunchedEffect(enabled, voiceOnly, appsOnly, searchEngine) { queryTracker.consume() }
+    LaunchedEffect(enabled, voiceOnly, appsOnly, searchEngine, typingPauseMs) { queryTracker.consume() }
     if (!enabled) return
 
     val currentState by rememberUpdatedState(state)
@@ -59,7 +57,7 @@ internal fun AutoOpenTopResult(
                 snapshotFlow { windowInfo.isWindowFocused }.first { it }
             }
         } else {
-            delay(AUTO_OPEN_TYPING_PAUSE_MS)
+            delay(typingPauseMs.toLong())
         }
         snapshotFlow { currentState }.first {
             !it.isAppSearchInProgress &&

@@ -95,6 +95,7 @@ class SearchStateExtractorTest {
     fun configStateRoundTripPreservesRepresentativeNonBooleanValues() {
         val config =
             SearchUiConfigState(
+                autoOpenTopResultDelayMs = 2_000,
                 startupPhase = StartupPhase.COMPLETE,
                 errorMessage = "startup failed",
                 wallpaperBackgroundAlpha = 0.42f,

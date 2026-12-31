@@ -343,6 +343,7 @@ internal fun SearchStartupLifecycleDelegate.applyStartupPreferences(
                 customImageUri = snapshot.customImageUri,
                 showFolders = snapshot.showFolders,
                 booleanSettings = prefs.booleanSettings,
+                autoOpenTopResultDelayMs = prefs.autoOpenTopResultDelayMs,
                 showSystemFiles = snapshot.showSystemFiles,
                 folderWhitelistPatterns = snapshot.folderWhitelistPatterns,
                 folderBlacklistPatterns = snapshot.folderBlacklistPatterns,

@@ -16,6 +16,7 @@ import com.tk.quicksearch.search.core.SearchSectionRegistry
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.SearchViewModel
+import com.tk.quicksearch.search.core.setAutoOpenTopResultDelay
 import com.tk.quicksearch.search.core.setBooleanSetting
 import com.tk.quicksearch.search.core.setOverlayTransparency
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
@@ -45,6 +46,8 @@ sealed interface SettingsCommand {
     ) : SettingsCommand
 
     data class TopMatchesLimit(val limit: Int) : SettingsCommand
+
+    data class AutoOpenTopResultDelay(val delayMs: Int) : SettingsCommand
 
     data class TopMatchesSectionOrder(val order: List<SearchSection>) : SettingsCommand
 
@@ -213,6 +216,7 @@ internal fun SearchViewModel.applySettingsCommand(command: SettingsCommand) {
         is SettingsCommand.AppSuggestionTabEnabled ->
             setAppSuggestionTabEnabled(command.tab, command.enabled)
         is SettingsCommand.TopMatchesLimit -> setTopMatchesLimit(command.limit)
+        is SettingsCommand.AutoOpenTopResultDelay -> setAutoOpenTopResultDelay(command.delayMs)
         is SettingsCommand.TopMatchesSectionOrder -> setTopMatchesSectionOrder(command.order)
         is SettingsCommand.HomePinnedSectionOrder -> setHomePinnedSectionOrder(command.order)
         is SettingsCommand.TopMatchesSectionEnabled ->

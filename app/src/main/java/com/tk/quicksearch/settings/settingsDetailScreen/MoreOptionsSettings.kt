@@ -1,7 +1,6 @@
 package com.tk.quicksearch.settings.settingsDetailScreen
 
 import android.os.Build
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -38,13 +37,11 @@ import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.settings.shared.BooleanSettingTile
 import com.tk.quicksearch.settings.shared.SettingsCommand
-import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
 import com.tk.quicksearch.shared.ui.components.SegmentedToggleTile
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.rememberPhysicalKeyboardConnected
@@ -54,6 +51,7 @@ fun MoreOptionsSettings(
     isToggleEnabled: (AppSettingsToggleKey) -> Boolean,
     notificationCountsEnabled: Boolean,
     booleanSettings: Map<String, Boolean>,
+    autoOpenDelayMs: Int,
     bottomSearchBarEnabled: Boolean,
     hasUsagePermission: Boolean,
     onRequestUsagePermission: () -> Unit,
@@ -193,6 +191,12 @@ fun MoreOptionsSettings(
             },
             modifier = Modifier.padding(bottom = DesignTokens.SpacingLarge),
         )
+        AutoOpenTopResultCard(
+            booleanSettings = booleanSettings,
+            delayMs = autoOpenDelayMs,
+            onApplySettingsCommand = onApplySettingsCommand,
+            modifier = Modifier.padding(bottom = DesignTokens.SpacingLarge),
+        )
         MoreOptionsToggleGroup(
             items = otherToggleItems,
             isDefaultLauncher = isDefaultLauncher,
@@ -265,12 +269,6 @@ fun MoreOptionsSettings(
                         } else {
                             emptyList()
                         },
-                    // Below Top Result Indicator, or below Enter Opens Top Result while that one is hidden.
-                    autoOpenTopResultIndex =
-                        searchToggleItems.indexOfLast {
-                            it.key == AppSettingsToggleKey.OPEN_TOP_RESULT_USING_KEYBOARD ||
-                                it.key == AppSettingsToggleKey.TOP_RESULT_INDICATOR
-                        } + 1,
                     booleanSettings = booleanSettings,
                     isDefaultLauncher = isDefaultLauncher,
                     isToggleEnabled = isMoreOptionEnabled,
@@ -299,45 +297,6 @@ private fun IntegrationSettings() {
     }
 }
 
-/** The checkboxes under Automatically Open Top Result, in Settings and in its app-setting search result. */
-@Composable
-internal fun AutoOpenTopResultCheckboxes(
-    voiceOnly: Boolean,
-    onVoiceOnlyChange: (Boolean) -> Unit,
-    appsOnly: Boolean,
-    onAppsOnlyChange: (Boolean) -> Unit,
-    searchEngine: Boolean,
-    onSearchEngineChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(DesignTokens.SegmentedListGap),
-    ) {
-        SettingsNestedCheckbox(
-            label = stringResource(R.string.auto_open_top_result_apps_only),
-            checked = appsOnly,
-            onCheckedChange = onAppsOnlyChange,
-            modifier = Modifier.fillMaxWidth(),
-            shape = AppShapes.segment(index = 0, count = 3, outer = DesignTokens.CornerLarge),
-        )
-        SettingsNestedCheckbox(
-            label = stringResource(R.string.auto_open_top_result_search_engine),
-            checked = searchEngine,
-            onCheckedChange = onSearchEngineChange,
-            modifier = Modifier.fillMaxWidth(),
-            shape = AppShapes.segment(index = 1, count = 3, outer = DesignTokens.CornerLarge),
-        )
-        SettingsNestedCheckbox(
-            label = stringResource(R.string.auto_open_top_result_voice_only),
-            checked = voiceOnly,
-            onCheckedChange = onVoiceOnlyChange,
-            modifier = Modifier.fillMaxWidth(),
-            shape = AppShapes.segment(index = 2, count = 3, outer = DesignTokens.CornerLarge),
-        )
-    }
-}
-
 /** A card of toggles; with a [title] it is a collapsible card whose header is that title. */
 @Composable
 private fun MoreOptionsToggleGroup(
@@ -355,8 +314,6 @@ private fun MoreOptionsToggleGroup(
     appUsageSourceTile: (@Composable (index: Int, count: Int) -> Unit)? = null,
     /** Adds the In-App Browser choice right after [items]. */
     showInAppBrowserStyle: Boolean = false,
-    /** Where among [items] the Automatically Open Top Result tile goes; null leaves it out. */
-    autoOpenTopResultIndex: Int? = null,
     title: String? = null,
     icon: ImageVector? = null,
     description: String? = null,
@@ -366,39 +323,14 @@ private fun MoreOptionsToggleGroup(
     val inAppBrowserTileCount = if (showInAppBrowserStyle) 1 else 0
     val leadingTileCount = if (appUsageSourceTile != null) 1 else 0
     val extraTileCount =
-        leadingTileCount + trailingBooleanSettings.size + inAppBrowserTileCount +
-            if (autoOpenTopResultIndex != null) 1 else 0
+        leadingTileCount + trailingBooleanSettings.size + inAppBrowserTileCount
     val tiles: @Composable () -> Unit = {
         val headerTileCount = if (title != null) 1 else 0
         val firstIndex = headerTileCount + leadingTileCount
         val count = items.size + extraTileCount + headerTileCount
         appUsageSourceTile?.invoke(headerTileCount, count)
         items.forEachIndexed { itemIndex, item ->
-            if (itemIndex == autoOpenTopResultIndex) {
-                BooleanSettingTile(
-                    setting = BooleanSettings.AUTO_OPEN_TOP_RESULT.setting,
-                    values = booleanSettings,
-                    onCommand = onApplySettingsCommand,
-                    icon = MaterialSymbols.OpenInNew,
-                    index = itemIndex + firstIndex,
-                    count = count,
-                    expandedContent = {
-                        val voiceOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_VOICE_ONLY.setting
-                        val appsOnly = BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting
-                        val searchEngine = BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting
-                        AutoOpenTopResultCheckboxes(
-                            voiceOnly = voiceOnly.valueIn(booleanSettings),
-                            onVoiceOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(voiceOnly, it)) },
-                            appsOnly = appsOnly.valueIn(booleanSettings),
-                            onAppsOnlyChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(appsOnly, it)) },
-                            searchEngine = searchEngine.valueIn(booleanSettings),
-                            onSearchEngineChange = { onApplySettingsCommand(SettingsCommand.SetBoolean(searchEngine, it)) },
-                        )
-                    },
-                )
-            }
-            val isAfterAutoOpen = autoOpenTopResultIndex != null && itemIndex >= autoOpenTopResultIndex
-            val index = itemIndex + firstIndex + if (isAfterAutoOpen) 1 else 0
+            val index = itemIndex + firstIndex
             val isItemEnabled = if (item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY) !isDefaultLauncher else true
             val itemSubtitle = when {
                 item.key == AppSettingsToggleKey.AUTO_CLOSE_OVERLAY && isDefaultLauncher ->

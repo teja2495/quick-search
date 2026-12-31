@@ -143,6 +143,10 @@ internal fun appSettingInlineControls(
                 SettingsCommand.SetBoolean(BooleanSettings.AUTO_OPEN_TOP_RESULT_APPS_ONLY.setting, enabled),
             )
         },
+        autoOpenDelayMs = uiState.autoOpenTopResultDelayMs,
+        onAutoOpenDelayChange = { delayMs ->
+            viewModel.applySettingsCommand(SettingsCommand.AutoOpenTopResultDelay(delayMs))
+        },
         autoOpenSearchEngine =
             uiState.isBooleanSettingEnabled(BooleanSettings.AUTO_OPEN_TOP_RESULT_SEARCH_ENGINE.setting),
         onAutoOpenSearchEngineChange = { enabled ->

@@ -257,6 +257,15 @@ open class UiPreferencesCore(context: Context) : BasePreferences(context) {
                 .apply()
     }
 
+    fun setAutoOpenTopResultDelayMs(delayMs: Int) {
+        prefs.edit()
+                .putInt(
+                        UiPreferences.KEY_AUTO_OPEN_TOP_RESULT_DELAY_MS,
+                        UiPreferences.normalizeAutoOpenTopResultDelayMs(delayMs),
+                )
+                .apply()
+    }
+
     fun getTopMatchesSectionOrder(): List<SearchSection> {
         val savedOrder =
                 prefs.getString(UiPreferences.KEY_TOP_MATCHES_SECTION_ORDER, null)

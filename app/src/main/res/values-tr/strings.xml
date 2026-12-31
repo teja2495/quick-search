@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">En iyi sonuç göstergesi</string>
     <string name="auto_open_top_result_toggle_title">En iyi sonucu otomatik aç</string>
     <string name="auto_open_top_result_toggle_desc">Yazmayı bitirdiğinizde en iyi sonucu açar</string>
+    <string name="auto_open_top_result_delay_title">Yazdıktan sonra gecikme</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s sn</string>
     <string name="auto_open_top_result_voice_only">Yalnızca sesli arama kullanılırken</string>
     <string name="auto_open_top_result_apps_only">Yalnızca uygulama sonuçları</string>
     <string name="auto_open_top_result_search_engine">Varsayılan arama motorunda ara</string>

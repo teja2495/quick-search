@@ -24,6 +24,7 @@ class StartupPreferencesFacade(
             val enabledFileTypes: Set<FileType>,
             val showFolders: Boolean,
             val booleanSettings: Map<String, Boolean>,
+            val autoOpenTopResultDelayMs: Int,
             val showSystemFiles: Boolean,
             val folderWhitelistPatterns: Set<String>,
             val folderBlacklistPatterns: Set<String>,

@@ -639,6 +639,7 @@ internal fun SettingsDetailLevel1Screen(
                             },
                             notificationCountsEnabled = uiState.notificationCountsEnabled,
                             booleanSettings = state.booleanSettings,
+                            autoOpenDelayMs = uiState.autoOpenTopResultDelayMs,
                             bottomSearchBarEnabled = uiState.bottomSearchBarEnabled,
                             hasUsagePermission = uiState.hasUsagePermission,
                             onRequestUsagePermission = callbacks.onRequestUsagePermission,

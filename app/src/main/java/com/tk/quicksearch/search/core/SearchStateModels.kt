@@ -320,6 +320,7 @@ data class SearchUiConfigState(
         val availableIconPacks: List<IconPackInfo> = emptyList(),
         val maskUnsupportedIconPackIcons: Boolean = true,
         val booleanSettings: Map<String, Boolean> = emptyMap(),
+        val autoOpenTopResultDelayMs: Int = UiPreferences.DEFAULT_AUTO_OPEN_TOP_RESULT_DELAY_MS,
         // File display preferences
         val enabledFileTypes: Set<FileType> = FileType.values().toSet(),
         val showFolders: Boolean = false,

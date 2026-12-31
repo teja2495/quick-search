@@ -391,6 +391,8 @@
     <string name="top_result_indicator_toggle_title">Indicateur du premier résultat</string>
     <string name="auto_open_top_result_toggle_title">Ouvrir automatiquement le premier résultat</string>
     <string name="auto_open_top_result_toggle_desc">Ouvre le premier résultat une fois la saisie terminée</string>
+    <string name="auto_open_top_result_delay_title">Délai après la saisie</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s s</string>
     <string name="auto_open_top_result_voice_only">Uniquement avec la recherche vocale</string>
     <string name="auto_open_top_result_apps_only">Résultats d’applications uniquement</string>
     <string name="auto_open_top_result_search_engine">Rechercher avec le moteur par défaut</string>

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.appSettings.BooleanSettings
+import com.tk.quicksearch.search.data.preferences.UiPreferences
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -21,5 +22,15 @@ internal fun SearchViewModel.setBooleanSetting(setting: BooleanSetting, enabled:
             state.copy(booleanSettings = state.booleanSettings + (setting.preferenceKey to enabled))
         }
         if (setting == BooleanSettings.APP_USAGE_FROM_SYSTEM.setting) refreshAppUsageMetadata()
+    }
+}
+
+/** Saves how long typing must pause before Automatically Open Top Result acts. */
+internal fun SearchViewModel.setAutoOpenTopResultDelay(delayMs: Int) {
+    viewModelScope.launch(booleanSettingWrites) {
+        userPreferences.setAutoOpenTopResultDelayMs(delayMs)
+        updateConfigState { state ->
+            state.copy(autoOpenTopResultDelayMs = UiPreferences.normalizeAutoOpenTopResultDelayMs(delayMs))
+        }
     }
 }

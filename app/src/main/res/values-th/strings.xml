@@ -376,6 +376,8 @@
     <string name="top_result_indicator_toggle_title">ตัวบ่งชี้ผลลัพธ์แรก</string>
     <string name="auto_open_top_result_toggle_title">เปิดผลลัพธ์แรกโดยอัตโนมัติ</string>
     <string name="auto_open_top_result_toggle_desc">เปิดผลลัพธ์แรกเมื่อคุณพิมพ์เสร็จ</string>
+    <string name="auto_open_top_result_delay_title">หน่วงเวลาหลังพิมพ์</string>
+    <string name="auto_open_top_result_delay_seconds">%1$s วินาที</string>
     <string name="auto_open_top_result_voice_only">เฉพาะเมื่อใช้การค้นหาด้วยเสียง</string>
     <string name="auto_open_top_result_apps_only">เฉพาะผลลัพธ์แอป</string>
     <string name="auto_open_top_result_search_engine">ค้นหาด้วยเครื่องมือค้นหาเริ่มต้น</string>
