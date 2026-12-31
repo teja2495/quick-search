@@ -30,8 +30,6 @@ internal fun toolCardConfig(
     onWeatherSearchClick: () -> Unit,
     showSpeedTestCard: Boolean,
     onSpeedTestClick: () -> Unit,
-    /** Null unless the query asks for a notification summary. */
-    onNotificationSummaryClick: (() -> Unit)?,
     showPlaceFinderSearchCard: Boolean,
     onPlaceFinderClick: () -> Unit,
     showCustomToolSearchCard: Boolean,
@@ -83,12 +81,6 @@ internal fun toolCardConfig(
                                     label = stringResource(R.string.check_internet_speed),
                                     icon = MaterialSymbols.Speed,
                                     onClick = onSpeedTestClick,
-                            )
-                    onNotificationSummaryClick != null ->
-                            ToolCardConfig(
-                                    label = stringResource(R.string.notification_summary_action),
-                                    icon = MaterialSymbols.Notifications,
-                                    onClick = onNotificationSummaryClick,
                             )
                     showPlaceFinderSearchCard ->
                             ToolCardConfig(

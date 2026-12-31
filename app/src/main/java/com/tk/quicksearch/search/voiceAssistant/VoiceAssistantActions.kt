@@ -36,6 +36,7 @@ import com.tk.quicksearch.shared.ui.components.AppMessages
 import com.tk.quicksearch.shared.util.PackageConstants
 import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.detectInlineSearchTool
+import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
@@ -126,7 +127,9 @@ internal class VoiceAssistantActions(private val viewModel: SearchViewModel) {
             VoiceTool.SPEED_TEST ->
                 BuildConfig.INTERNET_SPEED_TEST && userPreferences.isBooleanSettingEnabled(SpeedTestSetting)
             VoiceTool.NOTIFICATION_SUMMARY ->
-                hasAiKey() && userPreferences.isBooleanSettingEnabled(NotificationSummarySetting)
+                hasAiKey() &&
+                    userPreferences.isBooleanSettingEnabled(NotificationSummarySetting) &&
+                    !userPreferences.getAliasCode(AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID).isNullOrEmpty()
             VoiceTool.PLACE_FINDER -> hasAiKey() && userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
         }
 

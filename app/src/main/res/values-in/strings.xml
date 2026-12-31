@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Ketik alias ini di awal kueri untuk memulai pencarian dengan cepat menggunakan %1$s.</string>
     <string name="dialog_alias_info_search_type">Ketik alias ini di awal kueri untuk memicu pencarian %1$s.</string>
     <string name="dialog_alias_info_tool">Ketik alias ini di awal kueri untuk masuk ke mode %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Ketik alias ini diikuti spasi untuk meringkas notifikasi Anda saat ini.</string>
     <string name="dialog_cancel">Batal</string>
     <string name="dialog_reset">Atur ulang</string>
     <string name="dialog_choose_contact_action_title">Pilih Tindakan untuk Mengganti %1$s</string>
@@ -1365,13 +1366,12 @@
     <string name="place_finder_toggle_desc">Temukan alamat, rating, dan nomor telepon suatu tempat dengan AI</string>
     <string name="notification_summary_action">Ringkas notifikasi</string>
     <string name="notification_summary_title">Ringkasan Notifikasi</string>
-    <string name="notification_summary_toggle_desc">Dapatkan ringkasan AI dengan menelusuri “notification summary”</string>
+    <string name="notification_summary_toggle_desc">Dapatkan ringkasan cepat notifikasi Anda saat ini</string>
     <string name="notification_summary_apps_title">Ringkas notifikasi dari</string>
     <string name="notification_summary_needs_access">Quick Search memerlukan akses notifikasi untuk meringkas notifikasi Anda</string>
     <string name="notification_summary_allow_access">Izinkan akses notifikasi</string>
     <string name="notification_summary_read_error">Tidak dapat membaca notifikasi Anda. Coba lagi.</string>
     <string name="notification_summary_empty">Tidak ada notifikasi untuk diringkas</string>
-    <string name="notification_summary_privacy_note">Notifikasi Anda saat ini dikirim ke penyedia AI dari model yang dipilih. Penelusuran web tidak pernah digunakan.</string>
     <string name="place_finder_current_location">Gunakan lokasi saat ini untuk hasil</string>
     <string name="search_hint_place_finder">Cari tempat</string>
     <string name="place_finder_find">Cari tempat</string>

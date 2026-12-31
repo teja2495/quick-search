@@ -188,7 +188,7 @@ internal object VoiceIntentRules {
     // Tools
 
     internal const val SPEED_TEST_QUERY = "speed test"
-    internal const val NOTIFICATION_SUMMARY_QUERY = "summarize notifications"
+    internal const val NOTIFICATION_SUMMARY_QUERY = NotificationSummaryIntentParser.DEFAULT_QUERY
 
     private val speedTestPattern =
         pattern(

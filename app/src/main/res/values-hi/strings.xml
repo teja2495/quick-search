@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s के साथ जल्दी खोज शुरू करने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
     <string name="dialog_alias_info_search_type">%1$s खोज ट्रिगर करने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
     <string name="dialog_alias_info_tool">%1$s मोड में जाने के लिए अपनी क्वेरी की शुरुआत में यह उपनाम लिखें।</string>
+    <string name="dialog_alias_info_notification_summary">अपने मौजूदा नोटिफ़िकेशन का सारांश पाने के लिए यह उपनाम लिखें और फिर स्पेस दें।</string>
     <string name="dialog_cancel">रद्द करें</string>
     <string name="dialog_reset">रीसेट करें</string>
     <string name="dialog_choose_contact_action_title">%1$s को बदलने के लिए कोई क्रिया चुनें</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">AI से किसी जगह का पता, रेटिंग और फ़ोन नंबर खोजें</string>
     <string name="notification_summary_action">नोटिफ़िकेशन का सारांश बनाएं</string>
     <string name="notification_summary_title">नोटिफ़िकेशन सारांश</string>
-    <string name="notification_summary_toggle_desc">“notification summary” खोजकर AI सारांश पाएं</string>
+    <string name="notification_summary_toggle_desc">अपने मौजूदा नोटिफ़िकेशन का झटपट सारांश पाएं</string>
     <string name="notification_summary_apps_title">इन ऐप्स के नोटिफ़िकेशन का सारांश बनाएं</string>
     <string name="notification_summary_needs_access">आपके नोटिफ़िकेशन का सारांश बनाने के लिए Quick Search को नोटिफ़िकेशन एक्सेस चाहिए</string>
     <string name="notification_summary_allow_access">नोटिफ़िकेशन एक्सेस की अनुमति दें</string>
     <string name="notification_summary_read_error">आपके नोटिफ़िकेशन पढ़े नहीं जा सके। फिर से कोशिश करें।</string>
     <string name="notification_summary_empty">सारांश बनाने के लिए कोई नोटिफ़िकेशन नहीं है</string>
-    <string name="notification_summary_privacy_note">आपके मौजूदा नोटिफ़िकेशन चुने गए मॉडल के AI प्रदाता को भेजे जाते हैं। वेब खोज का इस्तेमाल कभी नहीं होता।</string>
     <string name="place_finder_current_location">नतीजों के लिए मौजूदा लोकेशन का इस्तेमाल करें</string>
     <string name="search_hint_place_finder">कोई जगह खोजें</string>
     <string name="place_finder_find">जगह खोजें</string>

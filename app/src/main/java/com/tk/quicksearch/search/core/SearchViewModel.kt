@@ -672,6 +672,7 @@ class SearchViewModel(
         handlers.quickAnswerHandler.requestQuickSearchHelp(query)
     }
     fun requestNotificationSummary() = handlers.quickAnswerHandler.requestNotificationSummary(_resultsState.value.query)
+    fun summarizeNotifications() { queryCoordinator.summarizeNotifications() }
     fun executeCurrencyConversion() = toolCoordinator.executeCurrencyConversion()
     fun executeWorldClockLookup() = toolCoordinator.executeWorldClockLookup()
     fun submitWorldClockQuery(): Boolean = toolCoordinator.submitWorldClockQuery()

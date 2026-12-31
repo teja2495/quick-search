@@ -26,6 +26,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import com.tk.quicksearch.R
+import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
 import com.tk.quicksearch.searchEngines.AliasValidator.isValidGeneralAliasCode
 import com.tk.quicksearch.searchEngines.AliasValidator.normalizeShortcutCodeInput
@@ -125,7 +126,10 @@ fun AddEditAliasDialog(
                 )
             AliasInfoType.TOOL ->
                 stringResource(
-                    if (isAliasSuffixEnabled) {
+                    if (currentShortcutId == AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID) {
+                        // Runs on its own instead of opening a mode for a query.
+                        R.string.dialog_alias_info_notification_summary
+                    } else if (isAliasSuffixEnabled) {
                         R.string.dialog_alias_info_tool_start_or_end
                     } else {
                         R.string.dialog_alias_info_tool

@@ -7,6 +7,9 @@ import com.tk.quicksearch.search.core.WeatherStatus
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.WorldClockStatus
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.other.OtherSearchItemId
+import com.tk.quicksearch.search.other.OtherSearchItemRegistry
+import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.tools.extensions.ExtensionStatus
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.tools.aiTools.CurrencyConversionIntentParser
@@ -31,7 +34,8 @@ internal data class SearchCardVisibility(
     val showPlaceFinderSearchCard: Boolean,
     /** Submitting searches the active extension; there is no button for it, since typing also does. */
     val canSearchExtension: Boolean,
-    val showNotificationSummaryCard: Boolean,
+    /** The query is a phrase asking for the summary, so submitting runs it. */
+    val canSubmitNotificationSummary: Boolean,
     /** The place the "Get weather" button names: the one in the query, else the home location. */
     val weatherLocation: String?,
     val showCustomToolSearchCard: Boolean,
@@ -39,6 +43,53 @@ internal data class SearchCardVisibility(
     val isQuickSearchHelpQuery: Boolean,
     val showQuickSearchHelpCard: Boolean,
 )
+
+internal val SearchUiState.hasNoActiveAlias: Boolean
+    get() =
+        detectedShortcutTarget == null &&
+            detectedAliasSearchSection == null &&
+            !calculatorState.isToolMode &&
+            !isCurrencyConverterAliasMode &&
+            !isWorldClockAliasMode &&
+            !isDictionaryAliasMode &&
+            !isWeatherAliasMode &&
+            !isPlaceFinderAliasMode &&
+            detectedCustomToolId == null &&
+            detectedTaskerIntentId == null &&
+            detectedExtension == null
+
+/** The summary can be started now: its tool is on, with a key and an alias, and no alias is active. */
+private val SearchUiState.isNotificationSummaryOn: Boolean
+    get() =
+        hasApiKey &&
+            isBooleanSettingEnabled(NotificationSummarySetting) &&
+            !AliasHandler.isRequiredAliasMissing(NotificationSummarySetting, shortcutCodes) &&
+            hasNoActiveAlias
+
+/** Whether the "Summarize notifications" result may show; it leaves once an answer takes over. */
+private val SearchUiState.canShowNotificationSummaryResult: Boolean
+    get() =
+        QuickAnswerState.status == QuickAnswerStatus.Idle &&
+            !OtherSearchItemRegistry.isExcluded(OtherSearchItemId.NOTIFICATION_SUMMARY, excludedOtherItemIds) &&
+            isNotificationSummaryOn
+
+/** The hard-coded results that match the query. */
+internal fun SearchUiState.visibleOtherSearchItemIds(): List<OtherSearchItemId> =
+    OtherSearchItemRegistry.visibleSearchItemIds(
+        query = query,
+        pinnedItemOrder = pinnedNonAppItemOrder,
+        screenTimeState = screenTimeState,
+        canSummarizeNotifications = canShowNotificationSummaryResult,
+    )
+
+/** Whether any hard-coded result shows, pinned ones included. */
+internal fun SearchUiState.hasVisibleOtherResult(): Boolean =
+    OtherSearchItemRegistry.hasVisibleResult(
+        query = query,
+        pinnedItemOrder = pinnedNonAppItemOrder,
+        screenTimeState = screenTimeState,
+        canSummarizeNotifications = canShowNotificationSummaryResult,
+    )
 
 private val SearchUiState.speedTestEnabled: Boolean
     get() = BuildConfig.INTERNET_SPEED_TEST && isBooleanSettingEnabled(SpeedTestSetting)
@@ -143,33 +194,20 @@ internal fun searchCardVisibility(
                     !state.QuickAnswerState.isWikipedia &&
                     !state.QuickAnswerState.isNotificationSummary &&
                     state.detectedCustomToolId == null
-    val hasNoActiveAlias =
-            state.detectedShortcutTarget == null &&
-                    state.detectedAliasSearchSection == null &&
-                    !state.calculatorState.isToolMode &&
-                    !isCurrencyConverterAliasMode &&
-                    !isWorldClockAliasMode &&
-                    !isDictionaryAliasMode &&
-                    !isWeatherAliasMode &&
-                    !state.isPlaceFinderAliasMode &&
-                    state.detectedCustomToolId == null &&
-                    state.detectedTaskerIntentId == null &&
-                    state.detectedExtension == null
+    val hasNoActiveAlias = state.hasNoActiveAlias
     val showSpeedTestCard =
             hasNoActiveAlias &&
                     !toolResults.any &&
                     state.matchesSpeedTestQuery(trimmedQuery)
     val showPlaceFinderSearchCard =
             state.isPlaceFinderAliasMode && !toolResults.any && trimmedQuery.isNotBlank()
-    val showNotificationSummaryCard =
-            hasNoActiveAlias &&
+    val canSubmitNotificationSummary =
+            NotificationSummaryIntentParser.matches(trimmedQuery) &&
                     !toolResults.any &&
-                    state.hasApiKey &&
+                    state.isNotificationSummaryOn &&
                     // Kept while access is off, to try again once it's granted.
                     (state.QuickAnswerState.status == QuickAnswerStatus.Idle ||
-                            state.QuickAnswerState.needsNotificationAccess) &&
-                    state.isBooleanSettingEnabled(NotificationSummarySetting) &&
-                    NotificationSummaryIntentParser.matches(trimmedQuery)
+                            state.QuickAnswerState.needsNotificationAccess)
     // Built-in `@help` alias; it doesn't lock the query, so any alias chip takes precedence.
     val isQuickSearchHelpQuery =
             hasNoActiveAlias &&
@@ -186,7 +224,7 @@ internal fun searchCardVisibility(
         showSpeedTestCard = showSpeedTestCard,
         showPlaceFinderSearchCard = showPlaceFinderSearchCard,
         canSearchExtension = state.detectedExtension != null && trimmedQuery.isNotBlank(),
-        showNotificationSummaryCard = showNotificationSummaryCard,
+        canSubmitNotificationSummary = canSubmitNotificationSummary,
         weatherLocation =
             confirmedWeatherQuery?.requestedLocation?.trim()?.takeIf { it.isNotEmpty() }
                 ?: state.weatherLocation.trim().takeIf { it.isNotEmpty() },

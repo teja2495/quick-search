@@ -253,7 +253,10 @@ internal class SearchStartupLifecycleDelegate(
             refreshAppUsageMetadata()
             WeatherWidgetUpdater.onAppVisible(applicationProvider())
             // Automation apps can be installed or uninstalled while the app is in the background.
-            scope.launch(Dispatchers.IO) { aliasHandler.refreshInstalledAutomationApps() }
+            scope.launch(Dispatchers.IO) {
+                aliasHandler.refreshInstalledAutomationApps()
+                aliasHandler.seedNotificationSummaryAlias()
+            }
         }
 
         scope.launch(Dispatchers.IO) { searchEngineManager.refreshDefaultBrowserPackage() }

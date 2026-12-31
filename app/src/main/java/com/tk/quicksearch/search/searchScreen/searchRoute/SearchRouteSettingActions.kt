@@ -32,6 +32,7 @@ import com.tk.quicksearch.search.deviceSettings.NOTIFICATION_HISTORY_SETTING_ID
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberAppNotificationsConfig
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.search.voiceSearch.rememberMicIconToggle
+import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.settings.gestureSettings.GestureSettingTarget
 import com.tk.quicksearch.search.appSettings.BooleanSetting
 import com.tk.quicksearch.search.appSettings.BooleanSettings
@@ -42,7 +43,6 @@ import com.tk.quicksearch.settings.toolsSettings.ToolSettingsRegistry
 import com.tk.quicksearch.shared.permissions.hasLocationPermission
 import com.tk.quicksearch.shared.permissions.rememberLocationPermissionRequest
 import com.tk.quicksearch.shared.util.isDefaultHomeApp
-import com.tk.quicksearch.tools.extensions.ExtensionType
 
 /**
  * Whether an app setting toggle row is on. App notifications keeps its state in
@@ -79,12 +79,14 @@ internal fun rememberAppSettingToggleChecked(
         }
     val booleanSettings = configState.booleanSettings
     val hasApiKey = featureState.hasApiKey
-    return remember(toggleStates, booleanSettings, hasApiKey, hasLocationAccess, appNotificationsChecked, speedBumpOn, appLockOn) {
+    val aliasCodes = featureState.shortcutCodes
+    return remember(toggleStates, booleanSettings, hasApiKey, aliasCodes, hasLocationAccess, appNotificationsChecked, speedBumpOn, appLockOn) {
         { setting ->
             when (val toggleKey = setting.toggleKey) {
                 null ->
                     setting.booleanSetting?.valueIn(booleanSettings) == true &&
                         (hasApiKey || !setting.requiresLlmApiKey()) &&
+                        !AliasHandler.isRequiredAliasMissing(setting.booleanSetting, aliasCodes) &&
                         (setting.booleanSetting !in locationSettings || hasLocationAccess)
                 AppSettingsToggleKey.APP_NOTIFICATIONS -> appNotificationsChecked
                 AppSettingsToggleKey.SPEED_BUMP_OUTSIDE_QUICK_SEARCH -> speedBumpOn
@@ -101,8 +103,8 @@ internal data class RouteSettingActions(
     val onAppSettingClick: (AppSettingResult) -> Unit,
     val activeDialog: MutableState<AppSettingRouteDialog?>,
     val activeGestureDialog: MutableState<GestureSettingTarget?>,
-    /** The extension being turned on, which needs an alias first. */
-    val pendingExtension: MutableState<ExtensionType?>,
+    /** The tool or extension being turned on, which needs an alias first. */
+    val pendingAliasSetting: MutableState<BooleanSetting?>,
     val onOpenAppSettingDestination: (AppSettingsTarget.Host) -> Unit,
     val speedBumpToggle: SpeedBumpOutsideQuickSearchToggleState,
     val appLockToggle: AppLockOutsideQuickSearchToggleState,
@@ -124,7 +126,7 @@ internal fun rememberRouteSettingActions(
 ): RouteSettingActions {
     val context = LocalContext.current
     val activeDialog = remember { mutableStateOf<AppSettingRouteDialog?>(null) }
-    val pendingExtension = remember { mutableStateOf<ExtensionType?>(null) }
+    val pendingAliasSetting = remember { mutableStateOf<BooleanSetting?>(null) }
     val activeGestureDialog = remember { mutableStateOf<GestureSettingTarget?>(null) }
     val onNotificationDotsCheckedChange =
         rememberNotificationDotsCheckedChange { enabled ->
@@ -194,9 +196,8 @@ internal fun rememberRouteSettingActions(
                     activeDialog.value = AppSettingRouteDialog.API_KEY_REQUIRED
                     return@onAppSettingToggle
                 }
-                val extension = setting.booleanSetting?.let(ExtensionType::forSetting)
-                if (extension != null && enabled) {
-                    pendingExtension.value = extension
+                if (enabled && AliasHandler.requiredAliasIdFor(setting.booleanSetting) != null) {
+                    pendingAliasSetting.value = setting.booleanSetting
                     return@onAppSettingToggle
                 }
                 if (setting.booleanSetting in locationSettings && enabled && !hasLocationPermission(context)) {
@@ -313,7 +314,7 @@ internal fun rememberRouteSettingActions(
             onAppSettingClick,
             activeDialog,
             activeGestureDialog,
-            pendingExtension,
+            pendingAliasSetting,
             onOpenAppSettingDestination,
             speedBumpToggle,
             appLockToggle,

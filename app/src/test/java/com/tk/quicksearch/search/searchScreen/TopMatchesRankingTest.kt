@@ -26,6 +26,15 @@ class TopMatchesRankingTest {
     }
 
     @Test
+    fun everySummaryPhraseIsAnExactMatchForTheNotificationSummaryResult() {
+        val exact = otherSearchItemMatchPriority(OtherSearchItemId.NOTIFICATION_SUMMARY, "summarize notifications")
+        assertFalse(SearchRankingUtils.isOtherMatch(exact))
+        listOf("notification digest", "summary of my notifications", "summarise my notifications").forEach {
+            assertEquals(it, exact, otherSearchItemMatchPriority(OtherSearchItemId.NOTIFICATION_SUMMARY, it))
+        }
+    }
+
+    @Test
     fun secondaryScoreOrdersTopMatchesWithinSameMatchTier() {
         val lowerScore = topMatch("lower", priority = 1, secondaryScore = 2L, index = 0)
         val higherScore = topMatch("higher", priority = 1, secondaryScore = 9L, index = 1)

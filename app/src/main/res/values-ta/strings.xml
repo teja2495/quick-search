@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s மூலம் தேடலை விரைவாகத் தொடங்க, உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
     <string name="dialog_alias_info_search_type">%1$s தேடலைத் தூண்ட உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
     <string name="dialog_alias_info_tool">%1$s பயன்முறையில் நுழைய உங்கள் தேடல் உரையின் தொடக்கத்தில் இந்த மாற்றுப்பெயரை உள்ளிடவும்.</string>
+    <string name="dialog_alias_info_notification_summary">உங்கள் தற்போதைய அறிவிப்புகளைச் சுருக்க இந்த மாற்றுப்பெயரை உள்ளிட்டு, அதன்பின் ஒரு இடைவெளி விடவும்.</string>
     <string name="dialog_cancel">ரத்து செய்</string>
     <string name="dialog_reset">மீட்டமை</string>
     <string name="dialog_choose_contact_action_title">%1$s ஐ மாற்ற ஒரு செயலைத் தேர்வு செய்யவும்</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">AI மூலம் ஒரு இடத்தின் முகவரி, மதிப்பீடு, தொலைபேசி எண்ணைக் கண்டறியவும்</string>
     <string name="notification_summary_action">அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_title">அறிவிப்புச் சுருக்கம்</string>
-    <string name="notification_summary_toggle_desc">“notification summary” எனத் தேடி AI சுருக்கத்தைப் பெறுங்கள்</string>
+    <string name="notification_summary_toggle_desc">உங்கள் தற்போதைய அறிவிப்புகளின் விரைவான சுருக்கத்தைப் பெறுங்கள்</string>
     <string name="notification_summary_apps_title">இவற்றின் அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_needs_access">உங்கள் அறிவிப்புகளைச் சுருக்க Quick Search-க்கு அறிவிப்பு அணுகல் தேவை</string>
     <string name="notification_summary_allow_access">அறிவிப்பு அணுகலை அனுமதிக்கவும்</string>
     <string name="notification_summary_read_error">உங்கள் அறிவிப்புகளைப் படிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="notification_summary_empty">சுருக்குவதற்கு அறிவிப்புகள் இல்லை</string>
-    <string name="notification_summary_privacy_note">உங்கள் தற்போதைய அறிவிப்புகள் தேர்ந்தெடுத்த மாடலின் AI வழங்குநருக்கு அனுப்பப்படும். இணையத் தேடல் ஒருபோதும் பயன்படுத்தப்படாது.</string>
     <string name="place_finder_current_location">முடிவுகளுக்கு தற்போதைய இருப்பிடத்தைப் பயன்படுத்து</string>
     <string name="search_hint_place_finder">ஒரு இடத்தைத் தேடுங்கள்</string>
     <string name="place_finder_find">இடத்தைக் கண்டறி</string>

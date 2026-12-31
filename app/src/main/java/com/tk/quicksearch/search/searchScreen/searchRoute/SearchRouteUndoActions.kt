@@ -257,6 +257,7 @@ internal fun rememberRouteUndoActions(
             OtherSearchItemAction.TOGGLE_PIN ->
                 when (itemId) {
                     OtherSearchItemId.SCREEN_TIME -> toggleScreenTimePin()
+                    OtherSearchItemId.NOTIFICATION_SUMMARY -> Unit
                 }
             OtherSearchItemAction.HIDE -> {
                 val wasPinned = OtherSearchItemRegistry.isPinned(itemId, latestUiState.pinnedNonAppItemOrder)

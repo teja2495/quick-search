@@ -11,7 +11,7 @@ import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.core.rememberSectionRenderContext
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
-import com.tk.quicksearch.search.other.OtherSearchItemRegistry
+import com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction
 
 /**
  * Top matches built once per frame and shared by the keyboard submit path and the displayed
@@ -97,6 +97,7 @@ internal fun rememberTopMatchSubmission(
                     bookmarksParams = com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams.current,
                     notedParams = com.tk.quicksearch.search.noted.LocalNotedSectionParams.current,
                     onPMItemClick = com.tk.quicksearch.search.pm.LocalPMOpener.current,
+                    onNotificationSummaryClick = LocalNotificationSummaryAction.current,
             )
     // Contact and file lookups debounce longer than the normal Top Matches deadline.
     val isProviderSearchRefreshing =
@@ -132,14 +133,7 @@ internal fun rememberTopMatchSubmission(
                     secondaryRankingSignal = state.secondaryRankingSignal,
                     filterStaleCandidates = isLocalSearchRefreshing,
                     enabled = shouldComputeTopMatches,
-                    otherSearchItemIds =
-                        remember(state.query, state.pinnedNonAppItemOrder, state.screenTimeState) {
-                            OtherSearchItemRegistry.visibleSearchItemIds(
-                                query = state.query,
-                                pinnedItemOrder = state.pinnedNonAppItemOrder,
-                                screenTimeState = state.screenTimeState,
-                            )
-                        },
+                    otherSearchItemIds = remember(state) { state.visibleOtherSearchItemIds() },
                 )
     val settledTopMatchesForSubmit =
             topMatchesBuffer.displayedValue(

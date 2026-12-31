@@ -85,4 +85,6 @@ internal sealed interface AliasQueryResolution {
             val queryWithoutAlias: String,
             val target: SearchTarget,
         ) : AliasQueryResolution
+
+        data object SummarizeNotifications : AliasQueryResolution
     }

@@ -64,10 +64,6 @@ enum class ExtensionType(
             descriptionRes = descriptionRes,
             keywords = keywords,
         )
-
-    companion object {
-        fun forSetting(setting: BooleanSetting): ExtensionType? = entries.firstOrNull { it.setting == setting }
-    }
 }
 
 @Composable

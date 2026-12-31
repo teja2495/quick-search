@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.searchScreen.hasAnySearchResults
 import com.tk.quicksearch.search.core.SearchUiState
+import com.tk.quicksearch.search.searchScreen.hasVisibleOtherResult
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import kotlinx.coroutines.delay
@@ -34,11 +35,7 @@ internal fun computeShouldShowNoResults(state: SearchUiState): Boolean {
         !state.isSecondarySearchInProgress &&
         state.screenTimeState != com.tk.quicksearch.search.core.ScreenTimeState.Loading &&
         !hasAnySearchResults &&
-        !com.tk.quicksearch.search.other.OtherSearchItemRegistry.hasVisibleResult(
-            query = state.query,
-            pinnedItemOrder = state.pinnedNonAppItemOrder,
-            screenTimeState = state.screenTimeState,
-        ) &&
+        !state.hasVisibleOtherResult() &&
         state.detectedShortcutTarget == null &&
         state.detectedAliasSearchSection == null &&
         !state.isCurrencyConverterAliasMode &&

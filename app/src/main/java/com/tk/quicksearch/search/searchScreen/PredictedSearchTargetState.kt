@@ -103,6 +103,7 @@ internal fun rememberPredictedSearchTargetState(
                 )
             }
     val hasSuffixAliasKeywordAtQueryEnd = suffixAliasMatchIgnoringTrailingSpace != null
+    // Screen Time only: it opens nothing, so Enter must not skip past it to a web search.
     val isOtherSearchResultVisible =
         OtherSearchItemRegistry.hasVisibleResult(
             query = state.query,
@@ -122,7 +123,7 @@ internal fun rememberPredictedSearchTargetState(
                     !cardVisibility.showWeatherSearchCard &&
                     !cardVisibility.showPlaceFinderSearchCard &&
                     !cardVisibility.canSearchExtension &&
-                    !cardVisibility.showNotificationSummaryCard &&
+                    !cardVisibility.canSubmitNotificationSummary &&
                     !cardVisibility.showWorldClockSearchCard &&
                     !hasSuffixAliasKeywordAtQueryEnd &&
                     !NotedToDoListAlias.isShowing(state.query)) {

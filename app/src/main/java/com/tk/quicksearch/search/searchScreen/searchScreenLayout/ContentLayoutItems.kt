@@ -30,7 +30,9 @@ import com.tk.quicksearch.search.searchScreen.renderSection
 import com.tk.quicksearch.search.searchScreen.PredictedSubmitTarget
 import com.tk.quicksearch.search.searchScreen.SearchLayoutSpec
 import com.tk.quicksearch.search.searchScreen.ToolResultVisibility
+import com.tk.quicksearch.search.searchScreen.visibleOtherSearchItemIds
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
+import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.search.other.OtherSearchResults
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderResult
 import com.tk.quicksearch.tools.speedTest.SpeedTestResult
@@ -271,6 +273,8 @@ internal fun NonSectionLayoutItem(
                         query = state.query,
                         pinnedItemOrder = state.pinnedNonAppItemOrder,
                         state = state.screenTimeState,
+                        showNotificationSummary =
+                            OtherSearchItemId.NOTIFICATION_SUMMARY in state.visibleOtherSearchItemIds(),
                         showWallpaperBackground = effectiveShowWallpaperBackground,
                         iconPackPackage = state.selectedIconPackPackage,
                         onAction = onOtherSearchItemAction,

@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Saisissez cet alias au début de votre recherche pour lancer rapidement une recherche avec %1$s.</string>
     <string name="dialog_alias_info_search_type">Saisissez cet alias au début de votre recherche pour déclencher la recherche %1$s.</string>
     <string name="dialog_alias_info_tool">Saisissez cet alias au début de votre recherche pour passer en mode %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Saisissez cet alias suivi d’une espace pour résumer vos notifications actuelles.</string>
     <string name="dialog_cancel">Annuler</string>
     <string name="dialog_reset">Réinitialiser</string>
     <string name="dialog_choose_contact_action_title">Choisir une action pour remplacer %1$s</string>
@@ -1370,13 +1371,12 @@
     <string name="place_finder_toggle_desc">Trouvez l’adresse, la note et le numéro de téléphone d’un lieu avec l’IA</string>
     <string name="notification_summary_action">Résumer les notifications</string>
     <string name="notification_summary_title">Résumé des notifications</string>
-    <string name="notification_summary_toggle_desc">Obtenez un résumé par IA en recherchant « notification summary »</string>
+    <string name="notification_summary_toggle_desc">Obtenez un résumé rapide de vos notifications actuelles</string>
     <string name="notification_summary_apps_title">Résumer les notifications de</string>
     <string name="notification_summary_needs_access">Quick Search a besoin de l’accès aux notifications pour les résumer</string>
     <string name="notification_summary_allow_access">Autoriser l’accès aux notifications</string>
     <string name="notification_summary_read_error">Impossible de lire vos notifications. Réessayez.</string>
     <string name="notification_summary_empty">Aucune notification à résumer</string>
-    <string name="notification_summary_privacy_note">Vos notifications actuelles sont envoyées au fournisseur d’IA du modèle sélectionné. La recherche web n’est jamais utilisée.</string>
     <string name="place_finder_current_location">Utiliser la position actuelle pour les résultats</string>
     <string name="search_hint_place_finder">Rechercher un lieu</string>
     <string name="place_finder_find">Trouver le lieu</string>

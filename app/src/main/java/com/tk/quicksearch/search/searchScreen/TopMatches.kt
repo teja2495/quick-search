@@ -27,6 +27,7 @@ import com.tk.quicksearch.search.models.NoteInfo
 import com.tk.quicksearch.search.models.SecondaryRankingSignal
 import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummaryIntentParser
 import com.tk.quicksearch.search.pm.PMItem
 import com.tk.quicksearch.search.pm.PMService
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.SectionRenderingState
@@ -295,7 +296,9 @@ internal fun buildTopMatches(
             TopMatchItem.Other(
                 itemId = itemId,
                 priority = otherSearchItemMatchPriority(itemId, queryContext, matcher),
-                sectionOrder = Int.MAX_VALUE,
+                sectionOrder =
+                    // Asking for the summary outranks its own app setting, which has the same name.
+                    if (itemId.isRequestedBy(query)) Int.MIN_VALUE else Int.MAX_VALUE,
                 secondaryScore = 0L,
                 index = index,
             )
@@ -605,10 +608,19 @@ private fun otherSearchItemMatchPriority(
     itemId: OtherSearchItemId,
     queryContext: SearchQueryContext,
     matcher: SearchMatcher,
-): Int =
-    OtherSearchItemRegistry.searchTerms(itemId).minOf { searchTerm ->
-        matcher.match(primaryText = searchTerm, query = queryContext)
-    }
+): Int {
+    // Every phrase asking for the summary counts as an exact match, however it's worded.
+    val query =
+        if (itemId.isRequestedBy(queryContext.normalizedQuery)) {
+            SearchQueryContext.fromRawQuery(NotificationSummaryIntentParser.DEFAULT_QUERY)
+        } else {
+            queryContext
+        }
+    return OtherSearchItemRegistry.searchTerms(itemId).minOf { matcher.match(primaryText = it, query = query) }
+}
+
+private fun OtherSearchItemId.isRequestedBy(query: String): Boolean =
+    this == OtherSearchItemId.NOTIFICATION_SUMMARY && NotificationSummaryIntentParser.matches(query)
 
 internal fun rankTopMatches(
     matches: List<TopMatchItem>,

@@ -376,4 +376,25 @@ class OtherSearchItemRegistryTest {
 
         assertEquals(15 * minute, usage.durationByPackage["app.one"])
     }
+
+    @Test
+    fun notificationSummaryMatchesItsPhrasesAndTheirBeginnings() {
+        listOf("summarize notifications", "notification digest", "notif", "Notif Sum", "summarize", "summary")
+            .forEach { assertTrue(it, OtherSearchItemRegistry.matchesNotificationSummary(it)) }
+        listOf("", "no", "ion", "notes", "notification settings", "summarize notifications now")
+            .forEach { assertFalse(it, OtherSearchItemRegistry.matchesNotificationSummary(it)) }
+    }
+
+    @Test
+    fun notificationSummaryShowsOnlyWhileItCanRun() {
+        fun visible(canSummarize: Boolean) =
+            OtherSearchItemRegistry.visibleSearchItemIds(
+                query = "summarize notifications",
+                pinnedItemOrder = emptyList(),
+                screenTimeState = ScreenTimeState.Hidden,
+                canSummarizeNotifications = canSummarize,
+            )
+        assertEquals(listOf(OtherSearchItemId.NOTIFICATION_SUMMARY), visible(canSummarize = true))
+        assertEquals(emptyList<OtherSearchItemId>(), visible(canSummarize = false))
+    }
 }

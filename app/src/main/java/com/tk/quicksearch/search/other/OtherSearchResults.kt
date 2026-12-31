@@ -50,6 +50,7 @@ fun OtherSearchResults(
     query: String,
     pinnedItemOrder: List<String>,
     state: ScreenTimeState,
+    showNotificationSummary: Boolean,
     showWallpaperBackground: Boolean,
     iconPackPackage: String?,
     onAction: OtherSearchItemActionHandler,
@@ -72,6 +73,26 @@ fun OtherSearchResults(
                         onTogglePin = { onAction(definition.id, OtherSearchItemAction.TOGGLE_PIN) },
                         onHide = { onAction(definition.id, OtherSearchItemAction.HIDE) },
                     )
+                }
+
+            OtherSearchItemId.NOTIFICATION_SUMMARY ->
+                if (showNotificationSummary) {
+                    SearchResultCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        showWallpaperBackground = showWallpaperBackground,
+                    ) {
+                        Column(
+                            modifier =
+                                Modifier.padding(
+                                    horizontal = DesignTokens.SpacingLarge,
+                                    vertical = DesignTokens.SpacingXSmall,
+                                ),
+                        ) {
+                            NotificationSummaryResultRow(
+                                onHide = { onAction(definition.id, OtherSearchItemAction.HIDE) },
+                            )
+                        }
+                    }
                 }
         }
     }

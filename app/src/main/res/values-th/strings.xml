@@ -240,6 +240,7 @@
     <string name="dialog_alias_info_search_engine_start_only">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเริ่มค้นหาด้วย %1$s ได้อย่างรวดเร็ว</string>
     <string name="dialog_alias_info_search_type">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเริ่มการค้นหา%1$s</string>
     <string name="dialog_alias_info_tool">พิมพ์นามแฝงนี้ที่ต้นคำค้นหาเพื่อเข้าสู่โหมด %1$s</string>
+    <string name="dialog_alias_info_notification_summary">พิมพ์นามแฝงนี้ตามด้วยเว้นวรรคเพื่อสรุปการแจ้งเตือนปัจจุบันของคุณ</string>
     <string name="dialog_cancel">ยกเลิก</string>
     <string name="dialog_reset">รีเซ็ต</string>
     <string name="dialog_choose_contact_action_title">เลือกการกระทำที่จะใช้แทน %1$s</string>
@@ -1291,13 +1292,12 @@
     <string name="place_finder_toggle_desc">ค้นหาที่อยู่ คะแนน และหมายเลขโทรศัพท์ของสถานที่ด้วย AI</string>
     <string name="notification_summary_action">สรุปการแจ้งเตือน</string>
     <string name="notification_summary_title">ข้อมูลสรุปการแจ้งเตือน</string>
-    <string name="notification_summary_toggle_desc">ค้นหา “notification summary” เพื่อรับสรุปจาก AI</string>
+    <string name="notification_summary_toggle_desc">รับสรุปการแจ้งเตือนปัจจุบันของคุณอย่างรวดเร็ว</string>
     <string name="notification_summary_apps_title">สรุปการแจ้งเตือนจาก</string>
     <string name="notification_summary_needs_access">Quick Search ต้องมีสิทธิ์เข้าถึงการแจ้งเตือนเพื่อสรุปการแจ้งเตือนของคุณ</string>
     <string name="notification_summary_allow_access">อนุญาตการเข้าถึงการแจ้งเตือน</string>
     <string name="notification_summary_read_error">อ่านการแจ้งเตือนของคุณไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="notification_summary_empty">ไม่มีการแจ้งเตือนให้สรุป</string>
-    <string name="notification_summary_privacy_note">การแจ้งเตือนปัจจุบันของคุณจะถูกส่งไปยังผู้ให้บริการ AI ของโมเดลที่เลือก โดยไม่มีการใช้การค้นหาเว็บ</string>
     <string name="place_finder_current_location">ใช้ตำแหน่งปัจจุบันสำหรับผลลัพธ์</string>
     <string name="search_hint_place_finder">ค้นหาสถานที่</string>
     <string name="place_finder_find">ค้นหาสถานที่</string>

@@ -1,5 +1,6 @@
 package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
+import com.tk.quicksearch.search.searchScreen.hasVisibleOtherResult
 import com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction
 import com.tk.quicksearch.search.searchScreen.rememberImeSettledHeight
 import com.tk.quicksearch.search.searchScreen.rememberImeTargetVisible
@@ -337,11 +338,7 @@ internal fun SearchContentArea(
                 shouldShowNoResults &&
                         !toolResults.any &&
                         !showQuickAnswer &&
-                        !com.tk.quicksearch.search.other.OtherSearchItemRegistry.hasVisibleResult(
-                            query = state.query,
-                            pinnedItemOrder = state.pinnedNonAppItemOrder,
-                            screenTimeState = state.screenTimeState,
-                        ) &&
+                        !state.hasVisibleOtherResult() &&
                         !hasInlineSearchEngines
 
             val heightModifier =

@@ -10,6 +10,7 @@ import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.inlineSearch.SearchToolType
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummarySetting
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerHandler
 import com.tk.quicksearch.searchEngines.AliasValidator.hasExactAliasConflict
@@ -30,6 +31,7 @@ class AliasHandler(
     private val quickAnswerHandler: QuickAnswerHandler,
     private val searchTargetsProvider: () -> List<SearchTarget>,
     private val installedAutomationApps: () -> Set<AutomationApp>,
+    private val hasNotificationAccess: () -> Boolean,
 ) {
     data class FeatureAliasDefinition(
         val featureId: String,
@@ -39,6 +41,8 @@ class AliasHandler(
         /** Set for a tool whose alias stops working, and types normally, while the tool is off. */
         val requiredSetting: BooleanSetting? = null,
         val extension: ExtensionType? = null,
+        /** The alias can't be removed, and the tool counts as off until it has one. */
+        val aliasRequired: Boolean = false,
     )
 
     enum class StandaloneFeatureAliasMode {
@@ -57,6 +61,8 @@ class AliasHandler(
         const val DEFAULT_WEATHER_ALIAS = "wtr"
         const val PLACE_FINDER_ALIAS_FEATURE_ID = "place_finder_mode"
         const val DEFAULT_PLACE_FINDER_ALIAS = "plc"
+        const val NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID = "notification_summary_mode"
+        const val DEFAULT_NOTIFICATION_SUMMARY_ALIAS = "nsm"
         const val SEARCH_SECTION_APPS_ALIAS_ID = SearchSectionRegistry.SEARCH_SECTION_APPS_ALIAS_ID
         const val SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID =
             SearchSectionRegistry.SEARCH_SECTION_APP_SHORTCUTS_ALIAS_ID
@@ -100,15 +106,51 @@ class AliasHandler(
                     requiresLlmApiKey = true,
                     requiredSetting = PlaceFinderSetting,
                 ),
+                // Has no mode: the alias on its own runs the summary.
+                FeatureAliasDefinition(
+                    featureId = NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID,
+                    requiresLlmApiKey = true,
+                    requiredSetting = NotificationSummarySetting,
+                    aliasRequired = true,
+                ),
             ) + ExtensionType.entries.map {
-                FeatureAliasDefinition(featureId = it.aliasFeatureId, requiredSetting = it.setting, extension = it)
+                FeatureAliasDefinition(
+                    featureId = it.aliasFeatureId,
+                    requiredSetting = it.setting,
+                    extension = it,
+                    aliasRequired = true,
+                )
             }
+
+        private val DEFAULT_ALIAS_FEATURE_IDS =
+            setOf(WEATHER_ALIAS_FEATURE_ID, PLACE_FINDER_ALIAS_FEATURE_ID, NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID)
 
         val TOOL_ALIAS_IDS = FEATURE_ALIAS_DEFINITIONS.mapTo(linkedSetOf()) { it.featureId }
         private val FEATURE_ALIAS_DEFINITIONS_BY_ID: Map<String, FeatureAliasDefinition> =
             FEATURE_ALIAS_DEFINITIONS.associateBy { it.featureId }
         private val SWITCHABLE_FEATURE_ALIASES = FEATURE_ALIAS_DEFINITIONS.filter { it.requiredSetting != null }
+        private val REQUIRED_ALIAS_IDS: Map<BooleanSetting?, String> =
+            FEATURE_ALIAS_DEFINITIONS.filter { it.aliasRequired }.associate { it.requiredSetting to it.featureId }
+        private val NOTIFICATION_SUMMARY_TARGET = AliasTarget.Feature(NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID)
         val SEARCH_SECTION_ALIAS_IDS = SearchSectionRegistry.searchSectionAliasIds
+
+        /** The alias the tool behind [setting] can't be on without, or null when it doesn't need one. */
+        fun requiredAliasIdFor(setting: BooleanSetting?): String? = REQUIRED_ALIAS_IDS[setting]
+
+        /** The alias suggested for a tool that needs one, or empty when it has none or the word is taken. */
+        fun defaultRequiredAlias(
+            aliasId: String,
+            aliasCodes: Map<String, String>,
+        ): String =
+            DEFAULT_NOTIFICATION_SUMMARY_ALIAS.takeIf {
+                aliasId == NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID && !hasExactAliasConflict(it, aliasCodes)
+            }.orEmpty()
+
+        /** Whether the tool behind [setting] needs an alias it doesn't have, so it counts as off. */
+        fun isRequiredAliasMissing(
+            setting: BooleanSetting?,
+            aliasCodes: Map<String, String>,
+        ): Boolean = requiredAliasIdFor(setting)?.let { aliasCodes[it].isNullOrEmpty() } == true
 
         // File types the Files alias filter chips offer; each alias opens Files with that chip selected.
         val FILE_TYPE_ALIAS_IDS: Map<FileType, String> =
@@ -189,7 +231,10 @@ class AliasHandler(
             codes[sectionAliasId] = userPreferences.getAliasCodeAllowSingleChar(sectionAliasId).orEmpty()
         }
 
-        seedPlaceFinderAlias(codes)
+        seedDefaultAlias(PLACE_FINDER_ALIAS_FEATURE_ID, DEFAULT_PLACE_FINDER_ALIAS, codes)
+        if (canSeedNotificationSummaryAlias()) {
+            seedDefaultAlias(NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID, DEFAULT_NOTIFICATION_SUMMARY_ALIAS, codes)
+        }
 
         aliasCodes = codes
         aliasEnabled = codes.mapValues { it.value.isNotEmpty() }
@@ -229,13 +274,38 @@ class AliasHandler(
     }
 
     /** Gives the tool its first alias, unless the user already uses that word for something else. */
-    private fun seedPlaceFinderAlias(codes: MutableMap<String, String>) {
-        if (userPreferences.getAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID) != null) return
-        val alias = DEFAULT_PLACE_FINDER_ALIAS
-        if (hasExactAliasConflict(alias, codes.filterValues { it.isNotBlank() })) return
-        if (hasTriggerAliasConflict(alias, userPreferences.getAllTriggerWordsById().values)) return
-        userPreferences.setAliasCode(PLACE_FINDER_ALIAS_FEATURE_ID, alias)
-        codes[PLACE_FINDER_ALIAS_FEATURE_ID] = alias
+    private fun seedDefaultAlias(
+        featureId: String,
+        alias: String,
+        codes: MutableMap<String, String>,
+    ): Boolean {
+        if (userPreferences.getAliasCode(featureId) != null) return false
+        if (hasExactAliasConflict(alias, codes.filterValues { it.isNotBlank() })) return false
+        if (hasTriggerAliasConflict(alias, userPreferences.getAllTriggerWordsById().values)) return false
+        userPreferences.setAliasCode(featureId, alias)
+        codes[featureId] = alias
+        return true
+    }
+
+    private fun canSeedNotificationSummaryAlias(): Boolean =
+        userPreferences.getAliasCode(NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID) == null &&
+            userPreferences.isBooleanSettingEnabled(NotificationSummarySetting) &&
+            hasNotificationAccess()
+
+    /**
+     * Gives Notification Summary its default alias once notification access has been granted, which
+     * can happen while the app is in the background. Call off the main thread.
+     */
+    fun seedNotificationSummaryAlias() {
+        ensureInitialized()
+        if (!canSeedNotificationSummaryAlias()) return
+        synchronized(loadLock) {
+            val codes = aliasCodes.toMutableMap()
+            if (!seedDefaultAlias(NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID, DEFAULT_NOTIFICATION_SUMMARY_ALIAS, codes)) return
+            aliasCodes = codes
+            aliasEnabled = aliasEnabled + (NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID to true)
+        }
+        uiStateUpdater { it.copy(shortcutCodes = aliasCodes, shortcutEnabled = aliasEnabled) }
     }
 
     private fun ensureInitialized() {
@@ -293,7 +363,7 @@ class AliasHandler(
             if (normalizedCode.isEmpty()) {
                 if (engineTarget != null) {
                     userPreferences.setAliasCode(engineTarget, "")
-                } else if (targetId == WEATHER_ALIAS_FEATURE_ID || targetId == PLACE_FINDER_ALIAS_FEATURE_ID) {
+                } else if (targetId in DEFAULT_ALIAS_FEATURE_IDS) {
                     // Stored as empty, so the default alias doesn't come back.
                     userPreferences.setAliasCode(targetId, "")
                 } else {
@@ -380,13 +450,16 @@ class AliasHandler(
         ensureInitialized()
 
         val match = AliasParser.detectPrefixAlias(query, leadingAliases()) ?: return null
+        // It takes no query, so with anything after it the word is ordinary text.
+        if (match.target == NOTIFICATION_SUMMARY_TARGET && match.queryWithoutAlias.isNotBlank()) return null
         return Pair(match.queryWithoutAlias, match.target)
     }
 
-    /** False while the alias's tool lacks an AI provider key or is turned off. */
+    /** False while the alias's tool lacks an AI provider key or a required alias, or is turned off. */
     fun isFeatureAliasAvailable(definition: FeatureAliasDefinition): Boolean =
         (!definition.requiresLlmApiKey || quickAnswerHandler.hasAnyLlmApiKeyCached()) &&
-            definition.requiredSetting?.let(userPreferences::isBooleanSettingEnabled) != false
+            definition.requiredSetting?.let(userPreferences::isBooleanSettingEnabled) != false &&
+            (!definition.aliasRequired || getAlias(definition.featureId).isNotEmpty())
 
     private fun leadingAliases(): Map<String, AliasTarget> {
         val targets = searchTargetsProvider()
@@ -428,6 +501,7 @@ class AliasHandler(
             leadingAliases(),
             requireTrailingSpace = requireTrailingSpace,
         ) ?: return null
+        if (match.target == NOTIFICATION_SUMMARY_TARGET) return null
         return Pair(match.queryWithoutAlias, match.target)
     }
 

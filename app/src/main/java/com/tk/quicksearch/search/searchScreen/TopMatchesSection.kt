@@ -68,6 +68,7 @@ import com.tk.quicksearch.search.notes.NoteRow
 import com.tk.quicksearch.search.other.OtherSearchItemId
 import com.tk.quicksearch.search.other.OtherSearchItemAction
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
+import com.tk.quicksearch.search.other.NotificationSummaryResultRow
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
 import com.tk.quicksearch.search.other.ScreenTimeResultCard
 import com.tk.quicksearch.search.pm.LocalPMOpener
@@ -203,30 +204,27 @@ internal fun TopMatchesSection(
                                 showWallpaperBackground = showWallpaperBackground,
                             )
                         }
-                    } else if (item is TopMatchItem.Other) {
-                        when (item.itemId) {
-                            OtherSearchItemId.SCREEN_TIME ->
-                                ScreenTimeResultCard(
-                                    state = screenTimeState,
-                                    isPinned =
-                                        OtherSearchItemRegistry.isPinned(
-                                            item.itemId,
-                                            pinnedNonAppItemOrder,
-                                        ),
-                                    showWallpaperBackground = showWallpaperBackground,
-                                    iconPackPackage = iconPackPackage,
-                                    onTogglePin = { onOtherSearchItemAction(item.itemId, OtherSearchItemAction.TOGGLE_PIN) },
-                                    onHide = { onOtherSearchItemAction(item.itemId, OtherSearchItemAction.HIDE) },
-                                    modifier =
-                                        Modifier
-                                            .fillMaxWidth()
-                                            .predictedSubmitHighlight(
-                                                isPredicted = isTopPredicted,
-                                                shape = SearchResultCardDefaults.shape,
-                                                opaqueCardTopResultBorder = true,
-                                            ),
-                                )
-                        }
+                    } else if (item.isScreenTime()) {
+                        ScreenTimeResultCard(
+                            state = screenTimeState,
+                            isPinned =
+                                OtherSearchItemRegistry.isPinned(
+                                    OtherSearchItemId.SCREEN_TIME,
+                                    pinnedNonAppItemOrder,
+                                ),
+                            showWallpaperBackground = showWallpaperBackground,
+                            iconPackPackage = iconPackPackage,
+                            onTogglePin = { onOtherSearchItemAction(OtherSearchItemId.SCREEN_TIME, OtherSearchItemAction.TOGGLE_PIN) },
+                            onHide = { onOtherSearchItemAction(OtherSearchItemId.SCREEN_TIME, OtherSearchItemAction.HIDE) },
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .predictedSubmitHighlight(
+                                        isPredicted = isTopPredicted,
+                                        shape = SearchResultCardDefaults.shape,
+                                        opaqueCardTopResultBorder = true,
+                                    ),
+                        )
                     } else {
                         val styleOverrides = if (segmented) segmentStyle(segment) else SearchResultCardStyleOverrides()
                         SearchResultCard(
@@ -253,6 +251,12 @@ internal fun TopMatchesSection(
                                     item = item,
                                     params = params,
                                     isPredicted = false,
+                                    onHideNotificationSummary = {
+                                        onOtherSearchItemAction(
+                                            OtherSearchItemId.NOTIFICATION_SUMMARY,
+                                            OtherSearchItemAction.HIDE,
+                                        )
+                                    },
                                 )
                             }
                         }
@@ -276,12 +280,16 @@ internal fun segmentStyle(segment: Pair<Int, Int>?): SearchResultCardStyleOverri
         border = NoSegmentBorder,
     )
 
+/** Screen Time is a card of its own; every other match is a row. */
+private fun TopMatchItem.isScreenTime(): Boolean =
+    this is TopMatchItem.Other && itemId == OtherSearchItemId.SCREEN_TIME
+
 /**
  * Position of each match within its run of consecutive result rows as (index, count), or null for
  * other cards, which aren't part of a segmented group.
  */
 private fun topMatchSegmentPositions(matches: List<TopMatchItem>): List<Pair<Int, Int>?> {
-    fun isRow(item: TopMatchItem) = item !is TopMatchItem.Other
+    fun isRow(item: TopMatchItem) = !item.isScreenTime()
     val positions = MutableList<Pair<Int, Int>?>(matches.size) { null }
     var start = 0
     while (start < matches.size) {
@@ -376,7 +384,10 @@ internal fun openTopMatch(
             params.bookmarksParams?.onBookmarkClick?.invoke(item.bookmark) ?: return null
         is TopMatchItem.Noted -> params.notedParams?.onItemClick?.invoke(item.item) ?: return null
         is TopMatchItem.PM -> params.onPMItemClick?.invoke(item.item) ?: return null
-        is TopMatchItem.Other -> return true
+        is TopMatchItem.Other -> {
+            if (item.itemId == OtherSearchItemId.NOTIFICATION_SUMMARY) params.onNotificationSummaryClick?.invoke()
+            return true
+        }
     }
     return false
 }
@@ -386,6 +397,7 @@ internal fun TopMatchRow(
     item: TopMatchItem,
     params: SectionRenderParams,
     isPredicted: Boolean,
+    onHideNotificationSummary: () -> Unit = {},
 ) {
     when (item) {
         is TopMatchItem.App -> TopMatchAppRow(
@@ -558,7 +570,10 @@ internal fun TopMatchRow(
             )
         }
 
-        is TopMatchItem.Other -> Unit
+        is TopMatchItem.Other ->
+            if (item.itemId == OtherSearchItemId.NOTIFICATION_SUMMARY) {
+                NotificationSummaryResultRow(onHide = onHideNotificationSummary, isPredicted = isPredicted)
+            }
     }
 }
 

@@ -84,7 +84,10 @@ internal fun ToolsSettingsSection(
                         },
                         leadingIcon = definition.icon,
                         aliasCode =
-                                if (isAvailable && definition.aliasFeatureId != null) {
+                                if (isAvailable &&
+                                                definition.aliasFeatureId != null &&
+                                                (toolState.enabled || !definition.aliasRequired)
+                                ) {
                                     toolState.aliasCode
                                 } else {
                                     null
@@ -96,6 +99,7 @@ internal fun ToolsSettingsSection(
                         },
                         existingShortcuts = existingShortcuts,
                         aliasFeatureId = definition.aliasFeatureId,
+                        allowAliasClear = !definition.aliasRequired,
                         onRowClick =
                                 if (definition.aiBackedModelConfigurable ||
                                                 definition.infoDestination != null

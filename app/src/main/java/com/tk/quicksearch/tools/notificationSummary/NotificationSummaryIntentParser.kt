@@ -4,6 +4,9 @@ import java.util.Locale
 
 /** Matches whole queries only, so searches that merely contain "notification" are left alone. */
 object NotificationSummaryIntentParser {
+    /** The phrase put in the search bar when the summary is started without typing one. */
+    const val DEFAULT_QUERY = "summarize notifications"
+
     private val phrases =
         setOf(
             "notification summary",

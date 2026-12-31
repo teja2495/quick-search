@@ -30,7 +30,8 @@ internal fun submitSearchBarAction(
     onPlaceFinderClick: () -> Unit,
     /** Null unless an extension's alias is active with something typed. */
     onExtensionSearch: (() -> Unit)?,
-    onNotificationSummaryClick: (() -> Unit)?,
+    /** Null unless the query is a phrase asking for a notification summary. */
+    onNotificationSummary: (() -> Unit)?,
     showCustomToolSearchCard: Boolean,
     onCustomToolSearchClick: () -> Unit,
     showTaskerIntentCard: Boolean,
@@ -103,8 +104,8 @@ internal fun submitSearchBarAction(
                         onExtensionSearch()
                         return true
                     }
-                    if (onNotificationSummaryClick != null) {
-                        onNotificationSummaryClick()
+                    if (onNotificationSummary != null) {
+                        onNotificationSummary()
                         return true
                     }
                     if (showCustomToolSearchCard) {

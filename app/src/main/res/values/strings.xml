@@ -251,6 +251,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Type this alias at the start of your query to quickly initiate search with %1$s.</string>
     <string name="dialog_alias_info_search_type">Type this alias at the start of your query to trigger the %1$s search.</string>
     <string name="dialog_alias_info_tool">Type this alias at the start of your query to enter into %1$s mode.</string>
+    <string name="dialog_alias_info_notification_summary">Type this alias followed by a space to summarize your current notifications.</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_reset">Reset</string>
     <string name="dialog_choose_contact_action_title">Choose an Action to Replace %1$s</string>
@@ -1399,13 +1400,12 @@
     <string name="place_finder_toggle_desc">Find a place’s address, rating, and phone number with AI</string>
     <string name="notification_summary_action">Summarize notifications</string>
     <string name="notification_summary_title">Notification Summary</string>
-    <string name="notification_summary_toggle_desc">Get an AI summary by searching “notification summary”</string>
+    <string name="notification_summary_toggle_desc">Get a quick summary of your current notifications</string>
     <string name="notification_summary_apps_title">Summarize notifications from</string>
     <string name="notification_summary_needs_access">Quick Search needs notification access to summarize your notifications</string>
     <string name="notification_summary_allow_access">Allow notification access</string>
     <string name="notification_summary_read_error">Couldn’t read your notifications. Try again.</string>
     <string name="notification_summary_empty">No notifications to summarize</string>
-    <string name="notification_summary_privacy_note">Your current notifications are sent to the AI provider of the selected model. Web search is never used.</string>
     <string name="notification_summary_default_prompt" translatable="false">Summarize my notifications so I can catch up quickly. Start with anything urgent or that needs a reply or action, then group the rest by topic or app. Keep names, times, amounts and codes exact. Combine related notifications, and mention promotions and minor updates only briefly. Keep it short.</string>
     <string name="place_finder_current_location">Use current location for results</string>
     <string name="search_hint_place_finder">Search for a place</string>

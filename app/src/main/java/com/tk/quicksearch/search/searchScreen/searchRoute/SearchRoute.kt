@@ -408,7 +408,7 @@ fun SearchRoute(
             com.tk.quicksearch.tools.speedTest.LocalSpeedTestActions provides remember(viewModel) { com.tk.quicksearch.tools.speedTest.SpeedTestActions(viewModel::executeSpeedTest, viewModel::acceptSpeedTestConsent) },
             com.tk.quicksearch.tools.placeFinder.LocalPlaceFinderActions provides com.tk.quicksearch.tools.placeFinder.rememberPlaceFinderActions(viewModel::executePlaceFinder),
             com.tk.quicksearch.tools.extensions.LocalExtensionActions provides com.tk.quicksearch.tools.extensions.rememberExtensionActions(viewModel::executeExtensionSearch, viewModel::selectExtensionResult),
-            com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction provides viewModel::requestNotificationSummary,
+            com.tk.quicksearch.tools.notificationSummary.LocalNotificationSummaryAction provides viewModel::summarizeNotifications,
             com.tk.quicksearch.widgetsPanel.LocalHomeWidgetEditGuard provides gestures.homeWidgetEditGuard,
         ) {
             SearchScreenComposable(

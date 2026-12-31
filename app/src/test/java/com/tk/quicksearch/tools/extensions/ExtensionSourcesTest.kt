@@ -16,7 +16,7 @@ class ExtensionSourcesTest {
         for (type in ExtensionType.entries) {
             assertFalse(type.setting.defaultValue)
             assertTrue(type.setting in registeredBooleanSettings)
-            assertEquals(type, ExtensionType.forSetting(type.setting))
+            assertEquals(type.aliasFeatureId, AliasHandler.requiredAliasIdFor(type.setting))
         }
     }
 

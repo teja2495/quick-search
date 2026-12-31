@@ -40,6 +40,9 @@ internal data class ToolSettingDefinition(
     val aiBackedModelConfigurable: Boolean = false,
 ) {
     val icon: ImageVector get() = iconProvider()
+
+    /** The tool can't be on without an alias, so turning it on asks for one. */
+    val aliasRequired: Boolean get() = AliasHandler.requiredAliasIdFor(booleanSetting) != null
 }
 
 internal data class ToolSettingUiState(
@@ -123,6 +126,7 @@ internal object ToolSettingsRegistry {
                 id = NotificationSummarySetting.preferenceKey,
                 settingsOrder = 7,
                 searchSettingsOrder = 8,
+                aliasFeatureId = AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID,
                 titleResId = NotificationSummarySetting.titleRes,
                 defaultDescriptionResId = R.string.notification_summary_toggle_desc,
                 iconProvider = { MaterialSymbols.Notifications },

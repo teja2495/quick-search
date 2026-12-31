@@ -73,11 +73,11 @@ internal fun ColumnScope.ExtensionsDetailContent(
     }
 
     pendingType?.let { type ->
-        ExtensionAliasDialog(
-            type = type,
+        RequiredAliasDialog(
+            setting = type.setting,
             shortcutCodes = state.shortcutCodes,
-            onSave = { code ->
-                callbacks.onSetSearchSectionAlias(type.aliasFeatureId, code)
+            onSave = { aliasId, code ->
+                callbacks.onSetSearchSectionAlias(aliasId, code)
                 setEnabled(type, true)
             },
             onDismiss = { pendingType = null },

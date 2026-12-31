@@ -4,9 +4,6 @@ import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -92,12 +89,6 @@ internal fun NotificationSummarySettingsSection(
         }
         SummarySourceRows(context = context, savedApps = settings.apps, onAppsChange = preferences::setApps)
         SummaryPromptCard(savedPrompt = settings.systemPrompt, onPromptChange = preferences::setSystemPrompt)
-        Text(
-            text = stringResource(R.string.notification_summary_privacy_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = DesignTokens.SpacingLarge),
-        )
     }
 }
 

@@ -12,6 +12,7 @@ import com.tk.quicksearch.search.utils.SearchTextNormalizer
 import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.AliasTarget
 import com.tk.quicksearch.tools.extensions.ExtensionSearchCoordinator
+import com.tk.quicksearch.tools.notificationSummary.NotificationSummaryIntentParser
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -140,8 +141,23 @@ internal class SearchQueryCoordinator(
 
     /** Activates the same tool mode used after a leading alias, without requiring an alias word. */
     fun activateGestureTool(featureId: String) {
+        if (featureId == AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID && summarizeNotifications()) return
         applyFeatureAliasMode(featureId)
         refreshGestureAliasMode()
+    }
+
+    /**
+     * Puts the phrase in the search bar and runs the summary, for its alias, result, and gesture.
+     * False when the tool is off or has no AI provider key.
+     */
+    fun summarizeNotifications(): Boolean {
+        val tool = aliasHandler.getFeatureAliasDefinition(AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID)
+        if (tool == null || !aliasHandler.isFeatureAliasAvailable(tool)) return false
+        clearDetectedAliasMode()
+        val query = NotificationSummaryIntentParser.DEFAULT_QUERY
+        onQueryChangeInternal(query, clearShortcutWhenBlank = false, force = true)
+        handlers.quickAnswerHandler.requestNotificationSummary(query)
+        return true
     }
 
     /**
@@ -235,6 +251,9 @@ internal class SearchQueryCoordinator(
     ): AliasQueryResolution {
         if (QuickSearchHelp.questionOrNull(newQuery) != null) return AliasQueryResolution.None
         aliasHandler.detectAliasAtStart(newQuery)?.let { (queryWithoutAlias, aliasTarget) ->
+            if ((aliasTarget as? AliasTarget.Feature)?.featureId == AliasHandler.NOTIFICATION_SUMMARY_ALIAS_FEATURE_ID) {
+                return AliasQueryResolution.SummarizeNotifications
+            }
             applyAliasTarget(aliasTarget)
             return AliasQueryResolution.ReprocessQuery(queryWithoutAlias)
         }
@@ -258,6 +277,27 @@ internal class SearchQueryCoordinator(
             toolCoordinator.executePlaceFinder()
             extensionCoordinator.execute()
         }
+    }
+
+    /** Acts on the alias found in the query. False when there was none. */
+    private fun handleAliasResolution(resolution: AliasQueryResolution): Boolean {
+        when (resolution) {
+            is AliasQueryResolution.ReprocessQuery -> reprocessQuery(resolution)
+
+            is AliasQueryResolution.ExecuteSearchTarget -> {
+                navigationHandler.openSearchTarget(resolution.queryWithoutAlias.trim(), resolution.target)
+                if (resolution.queryWithoutAlias.isBlank()) {
+                    clearQuery()
+                } else {
+                    onQueryChange(resolution.queryWithoutAlias)
+                }
+            }
+
+            AliasQueryResolution.SummarizeNotifications -> summarizeNotifications()
+
+            AliasQueryResolution.None -> return false
+        }
+        return true
     }
 
     private fun applyAliasTarget(aliasTarget: AliasTarget) {
@@ -389,25 +429,7 @@ internal class SearchQueryCoordinator(
         val trimmedQuery = newQuery.trim()
         if (!force && trimmedQuery.isNotBlank() && trimmedQuery == previousQuery.trim()) {
             updateResultsState { it.copy(query = newQuery) }
-            when (val aliasResolution = resolveAliasQueryResolution(newQuery)) {
-                is AliasQueryResolution.ReprocessQuery -> {
-                    reprocessQuery(aliasResolution)
-                }
-
-                is AliasQueryResolution.ExecuteSearchTarget -> {
-                    navigationHandler.openSearchTarget(
-                        aliasResolution.queryWithoutAlias.trim(),
-                        aliasResolution.target,
-                    )
-                    if (aliasResolution.queryWithoutAlias.isBlank()) {
-                        clearQuery()
-                    } else {
-                        onQueryChange(aliasResolution.queryWithoutAlias)
-                    }
-                }
-
-                AliasQueryResolution.None -> Unit
-            }
+            handleAliasResolution(resolveAliasQueryResolution(newQuery))
             return
         }
         val quickAnswerState = currentResultsStateProvider().QuickAnswerState
@@ -559,27 +581,7 @@ internal class SearchQueryCoordinator(
         }
 
         // A forced re-run keeps the alias state its original run resolved (resolution has side effects).
-        when (val aliasResolution = if (force) AliasQueryResolution.None else resolveAliasQueryResolution(newQuery)) {
-            is AliasQueryResolution.ReprocessQuery -> {
-                reprocessQuery(aliasResolution)
-                return
-            }
-
-            is AliasQueryResolution.ExecuteSearchTarget -> {
-                navigationHandler.openSearchTarget(
-                    aliasResolution.queryWithoutAlias.trim(),
-                    aliasResolution.target,
-                )
-                if (aliasResolution.queryWithoutAlias.isBlank()) {
-                    clearQuery()
-                } else {
-                    onQueryChange(aliasResolution.queryWithoutAlias)
-                }
-                return
-            }
-
-            AliasQueryResolution.None -> Unit
-        }
+        if (!force && handleAliasResolution(resolveAliasQueryResolution(newQuery))) return
 
         val aliasState = aliasStateProvider()
         val detectedTarget: SearchTarget? = aliasState.lockedShortcutTarget

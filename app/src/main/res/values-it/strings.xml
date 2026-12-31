@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Digita questo alias all\u2019inizio della query per avviare rapidamente la ricerca con %1$s.</string>
     <string name="dialog_alias_info_search_type">Digita questo alias all\u2019inizio della query per attivare la ricerca di tipo %1$s.</string>
     <string name="dialog_alias_info_tool">Digita questo alias all\u2019inizio della query per accedere alla modalità %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Digita questo alias seguito da uno spazio per riassumere le tue notifiche attuali.</string>
     <string name="dialog_cancel">Annulla</string>
     <string name="dialog_reset">Ripristina</string>
     <string name="dialog_choose_contact_action_title">Scegli un\u2019azione per sostituire %1$s</string>
@@ -1370,13 +1371,12 @@
     <string name="place_finder_toggle_desc">Trova indirizzo, valutazione e numero di telefono di un luogo con l’IA</string>
     <string name="notification_summary_action">Riassumi notifiche</string>
     <string name="notification_summary_title">Riepilogo notifiche</string>
-    <string name="notification_summary_toggle_desc">Ottieni un riepilogo IA cercando “notification summary”</string>
+    <string name="notification_summary_toggle_desc">Ottieni un breve riepilogo delle tue notifiche attuali</string>
     <string name="notification_summary_apps_title">Riassumi le notifiche di</string>
     <string name="notification_summary_needs_access">Quick Search ha bisogno dell’accesso alle notifiche per riassumerle</string>
     <string name="notification_summary_allow_access">Consenti accesso alle notifiche</string>
     <string name="notification_summary_read_error">Impossibile leggere le tue notifiche. Riprova.</string>
     <string name="notification_summary_empty">Nessuna notifica da riassumere</string>
-    <string name="notification_summary_privacy_note">Le tue notifiche attuali vengono inviate al fornitore di IA del modello selezionato. La ricerca web non viene mai usata.</string>
     <string name="place_finder_current_location">Usa la posizione attuale per i risultati</string>
     <string name="search_hint_place_finder">Cerca un luogo</string>
     <string name="place_finder_find">Trova luogo</string>

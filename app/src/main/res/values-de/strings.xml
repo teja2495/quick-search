@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Gib diesen Alias am Anfang deiner Suchanfrage ein, um die Suche mit %1$s zu starten.</string>
     <string name="dialog_alias_info_search_type">Gib diesen Alias am Anfang deiner Suchanfrage ein, um die %1$s-Suche auszulösen.</string>
     <string name="dialog_alias_info_tool">Gib diesen Alias am Anfang deiner Suchanfrage ein, um den %1$s-Modus zu aktivieren.</string>
+    <string name="dialog_alias_info_notification_summary">Gib diesen Alias gefolgt von einem Leerzeichen ein, um deine aktuellen Benachrichtigungen zusammenzufassen.</string>
     <string name="dialog_cancel">Abbrechen</string>
     <string name="dialog_reset">Zurücksetzen</string>
     <string name="dialog_choose_contact_action_title">Aktion zum Ersetzen von %1$s auswählen</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">Adresse, Bewertung und Telefonnummer eines Ortes mit KI finden</string>
     <string name="notification_summary_action">Benachrichtigungen zusammenfassen</string>
     <string name="notification_summary_title">Benachrichtigungsübersicht</string>
-    <string name="notification_summary_toggle_desc">Suche nach „notification summary“ für eine KI-Zusammenfassung</string>
+    <string name="notification_summary_toggle_desc">Erhalte eine kurze Zusammenfassung deiner aktuellen Benachrichtigungen</string>
     <string name="notification_summary_apps_title">Benachrichtigungen zusammenfassen von</string>
     <string name="notification_summary_needs_access">Quick Search benötigt Zugriff auf Benachrichtigungen, um sie zusammenzufassen</string>
     <string name="notification_summary_allow_access">Benachrichtigungszugriff erlauben</string>
     <string name="notification_summary_read_error">Deine Benachrichtigungen konnten nicht gelesen werden. Versuche es erneut.</string>
     <string name="notification_summary_empty">Keine Benachrichtigungen zum Zusammenfassen</string>
-    <string name="notification_summary_privacy_note">Deine aktuellen Benachrichtigungen werden an den KI-Anbieter des ausgewählten Modells gesendet. Die Websuche wird nie verwendet.</string>
     <string name="place_finder_current_location">Aktuellen Standort für Ergebnisse verwenden</string>
     <string name="search_hint_place_finder">Nach einem Ort suchen</string>
     <string name="place_finder_find">Ort finden</string>

@@ -35,6 +35,7 @@ import com.tk.quicksearch.search.files.FileManagementHandler
 import com.tk.quicksearch.search.files.FileSearchHandler
 import com.tk.quicksearch.search.noted.NotedIntegration
 import com.tk.quicksearch.search.webSuggestions.WebSuggestionHandler
+import com.tk.quicksearch.search.apps.notificationDots.NotificationDotsPermission
 import com.tk.quicksearch.searchEngines.AliasHandler
 import com.tk.quicksearch.searchEngines.SearchEngineManager
 import com.tk.quicksearch.searchEngines.SecondarySearchOrchestrator
@@ -267,6 +268,7 @@ internal class SearchHandlerContainer(
             quickAnswerHandler = quickAnswerHandler,
             searchTargetsProvider = { searchEngineManager.searchTargetsOrder },
             installedAutomationApps = { AutomationApp.installed(appContext) },
+            hasNotificationAccess = { NotificationDotsPermission.hasNotificationListenerAccess(appContext) },
         )
     }
 

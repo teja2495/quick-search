@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s سے فوری تلاش کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
     <string name="dialog_alias_info_search_type">%1$s کی تلاش شروع کرنے کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
     <string name="dialog_alias_info_tool">%1$s موڈ کھولنے کے لیے تلاش کی عبارت کے شروع میں یہ عرف لکھیں۔</string>
+    <string name="dialog_alias_info_notification_summary">اپنی موجودہ اطلاعات کا خلاصہ کرنے کے لیے یہ عرف لکھیں اور اس کے بعد اسپیس دیں۔</string>
     <string name="dialog_cancel">منسوخ کریں</string>
     <string name="dialog_reset">دوبارہ ترتیب دیں</string>
     <string name="dialog_choose_contact_action_title">%1$s کی جگہ دوسری کارروائی منتخب کریں</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">AI کے ذریعے کسی مقام کا پتہ، ریٹنگ اور فون نمبر تلاش کریں</string>
     <string name="notification_summary_action">اطلاعات کا خلاصہ کریں</string>
     <string name="notification_summary_title">اطلاعات کا خلاصہ</string>
-    <string name="notification_summary_toggle_desc">“notification summary” تلاش کر کے AI خلاصہ حاصل کریں</string>
+    <string name="notification_summary_toggle_desc">اپنی موجودہ اطلاعات کا فوری خلاصہ حاصل کریں</string>
     <string name="notification_summary_apps_title">ان ایپس کی اطلاعات کا خلاصہ کریں</string>
     <string name="notification_summary_needs_access">آپ کی اطلاعات کا خلاصہ کرنے کے لیے Quick Search کو اطلاعات تک رسائی درکار ہے</string>
     <string name="notification_summary_allow_access">اطلاعات تک رسائی کی اجازت دیں</string>
     <string name="notification_summary_read_error">آپ کی اطلاعات نہیں پڑھی جا سکیں۔ دوبارہ کوشش کریں۔</string>
     <string name="notification_summary_empty">خلاصہ کرنے کے لیے کوئی اطلاع نہیں</string>
-    <string name="notification_summary_privacy_note">آپ کی موجودہ اطلاعات منتخب ماڈل کے AI فراہم کنندہ کو بھیجی جاتی ہیں۔ ویب تلاش کبھی استعمال نہیں ہوتی۔</string>
     <string name="place_finder_current_location">نتائج کے لیے موجودہ مقام استعمال کریں</string>
     <string name="search_hint_place_finder">کوئی جگہ تلاش کریں</string>
     <string name="place_finder_find">مقام تلاش کریں</string>

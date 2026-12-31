@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s দিয়ে দ্রুত অনুসন্ধান শুরু করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_search_type">%1$s অনুসন্ধানটি ট্রিগার করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
     <string name="dialog_alias_info_tool">%1$s মোডে প্রবেশ করতে আপনার অনুসন্ধানের লেখার শুরুতে এই অ্যালিয়াসটি টাইপ করুন।</string>
+    <string name="dialog_alias_info_notification_summary">আপনার বর্তমান নোটিফিকেশনগুলোর সারসংক্ষেপ পেতে এই অ্যালিয়াসটি টাইপ করে একটি স্পেস দিন।</string>
     <string name="dialog_cancel">বাতিল করুন</string>
     <string name="dialog_reset">রিসেট করুন</string>
     <string name="dialog_choose_contact_action_title">%1$s-এর বদলে একটি অ্যাকশন বেছে নিন</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">AI দিয়ে কোনো স্থানের ঠিকানা, রেটিং ও ফোন নম্বর খুঁজুন</string>
     <string name="notification_summary_action">নোটিফিকেশনের সারসংক্ষেপ করুন</string>
     <string name="notification_summary_title">নোটিফিকেশনের সারসংক্ষেপ</string>
-    <string name="notification_summary_toggle_desc">“notification summary” সার্চ করে AI সারসংক্ষেপ পান</string>
+    <string name="notification_summary_toggle_desc">আপনার বর্তমান নোটিফিকেশনগুলোর দ্রুত সারসংক্ষেপ পান</string>
     <string name="notification_summary_apps_title">যেসব অ্যাপের নোটিফিকেশনের সারসংক্ষেপ হবে</string>
     <string name="notification_summary_needs_access">আপনার নোটিফিকেশনের সারসংক্ষেপ করতে Quick Search-এর নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="notification_summary_allow_access">নোটিফিকেশন অ্যাক্সেসের অনুমতি দিন</string>
     <string name="notification_summary_read_error">আপনার নোটিফিকেশন পড়া যায়নি। আবার চেষ্টা করুন।</string>
     <string name="notification_summary_empty">সারসংক্ষেপ করার মতো কোনো নোটিফিকেশন নেই</string>
-    <string name="notification_summary_privacy_note">আপনার বর্তমান নোটিফিকেশনগুলো নির্বাচিত মডেলের AI প্রদানকারীর কাছে পাঠানো হয়। ওয়েব সার্চ কখনও ব্যবহার করা হয় না।</string>
     <string name="place_finder_current_location">ফলাফলের জন্য বর্তমান অবস্থান ব্যবহার করুন</string>
     <string name="search_hint_place_finder">একটি জায়গা খুঁজুন</string>
     <string name="place_finder_find">স্থান খুঁজুন</string>

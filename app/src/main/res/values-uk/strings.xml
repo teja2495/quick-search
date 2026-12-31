@@ -246,6 +246,7 @@
     <string name="dialog_alias_info_search_engine_start_only">Введіть цей псевдонім на початку запиту, щоб швидко розпочати пошук за допомогою %1$s.</string>
     <string name="dialog_alias_info_search_type">Введіть цей псевдонім на початку запиту, щоб запустити пошук %1$s.</string>
     <string name="dialog_alias_info_tool">Введіть цей псевдонім на початку запиту, щоб увійти в режим %1$s.</string>
+    <string name="dialog_alias_info_notification_summary">Введіть цей псевдонім і пробіл після нього, щоб підсумувати поточні сповіщення.</string>
     <string name="dialog_cancel">Скасувати</string>
     <string name="dialog_reset">Скинути</string>
     <string name="dialog_choose_contact_action_title">Виберіть дію для заміни %1$s</string>
@@ -1384,13 +1385,12 @@
     <string name="place_finder_toggle_desc">Знайдіть адресу, рейтинг і телефон місця за допомогою ШІ</string>
     <string name="notification_summary_action">Підсумувати сповіщення</string>
     <string name="notification_summary_title">Підсумок сповіщень</string>
-    <string name="notification_summary_toggle_desc">Введіть у пошуку «notification summary», щоб отримати підсумок від ШІ</string>
+    <string name="notification_summary_toggle_desc">Отримайте короткий підсумок поточних сповіщень</string>
     <string name="notification_summary_apps_title">Підсумовувати сповіщення з</string>
     <string name="notification_summary_needs_access">Quick Search потрібен доступ до сповіщень, щоб підсумувати їх</string>
     <string name="notification_summary_allow_access">Дозволити доступ до сповіщень</string>
     <string name="notification_summary_read_error">Не вдалося прочитати сповіщення. Спробуйте ще раз.</string>
     <string name="notification_summary_empty">Немає сповіщень для підсумку</string>
-    <string name="notification_summary_privacy_note">Поточні сповіщення надсилаються постачальнику ШІ вибраної моделі. Вебпошук ніколи не використовується.</string>
     <string name="place_finder_current_location">Використовувати поточне розташування для результатів</string>
     <string name="search_hint_place_finder">Знайдіть місце</string>
     <string name="place_finder_find">Знайти місце</string>

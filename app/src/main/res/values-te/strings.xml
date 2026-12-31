@@ -247,6 +247,7 @@
     <string name="dialog_alias_info_search_engine_start_only">%1$s తో త్వరగా శోధించడానికి మీ ప్రశ్న ప్రారంభంలో ఈ అలియాస్ టైప్ చేయండి.</string>
     <string name="dialog_alias_info_search_type">%1$s శోధనను ప్రారంభించడానికి మీ ప్రశ్న ప్రారంభంలో ఈ అలియాస్ టైప్ చేయండి.</string>
     <string name="dialog_alias_info_tool">%1$s మోడ్‌లోకి ప్రవేశించడానికి మీ ప్రశ్న ప్రారంభంలో ఈ అలియాస్ టైప్ చేయండి.</string>
+    <string name="dialog_alias_info_notification_summary">మీ ప్రస్తుత నోటిఫికేషన్‌లను సంగ్రహించడానికి ఈ అలియాస్ టైప్ చేసి, ఆ తర్వాత స్పేస్ ఇవ్వండి.</string>
     <string name="dialog_cancel">రద్దు చేయి</string>
     <string name="dialog_reset">రీసెట్ చేయండి</string>
     <string name="dialog_choose_contact_action_title">%1$s స్థానంలో ఉంచడానికి ఒక చర్యను ఎంచుకోండి</string>
@@ -1369,13 +1370,12 @@
     <string name="place_finder_toggle_desc">AIతో ఒక స్థలం చిరునామా, రేటింగ్, ఫోన్ నంబర్‌ను కనుగొనండి</string>
     <string name="notification_summary_action">నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_title">నోటిఫికేషన్ సారాంశం</string>
-    <string name="notification_summary_toggle_desc">“notification summary” అని వెతికి AI సారాంశాన్ని పొందండి</string>
+    <string name="notification_summary_toggle_desc">మీ ప్రస్తుత నోటిఫికేషన్‌ల శీఘ్ర సారాంశాన్ని పొందండి</string>
     <string name="notification_summary_apps_title">వీటి నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_needs_access">మీ నోటిఫికేషన్‌లను సంగ్రహించడానికి Quick Searchకు నోటిఫికేషన్ యాక్సెస్ అవసరం</string>
     <string name="notification_summary_allow_access">నోటిఫికేషన్ యాక్సెస్‌ను అనుమతించండి</string>
     <string name="notification_summary_read_error">మీ నోటిఫికేషన్‌లను చదవడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.</string>
     <string name="notification_summary_empty">సంగ్రహించడానికి నోటిఫికేషన్‌లు లేవు</string>
-    <string name="notification_summary_privacy_note">మీ ప్రస్తుత నోటిఫికేషన్‌లు ఎంచుకున్న మోడల్ యొక్క AI ప్రొవైడర్‌కు పంపబడతాయి. వెబ్ శోధన ఎప్పుడూ ఉపయోగించబడదు.</string>
     <string name="place_finder_current_location">ఫలితాల కోసం ప్రస్తుత లొకేషన్‌ను ఉపయోగించండి</string>
     <string name="search_hint_place_finder">ఒక ప్రదేశం కోసం వెతకండి</string>
     <string name="place_finder_find">స్థలాన్ని కనుగొనండి</string>

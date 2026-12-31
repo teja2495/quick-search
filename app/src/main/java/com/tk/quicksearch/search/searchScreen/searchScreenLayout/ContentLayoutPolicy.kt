@@ -9,7 +9,7 @@ import com.tk.quicksearch.search.core.SectionRenderParams
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.ItemPriorityConfig
 import com.tk.quicksearch.search.core.SearchSectionRegistry
-import com.tk.quicksearch.search.other.OtherSearchItemRegistry
+import com.tk.quicksearch.search.searchScreen.hasVisibleOtherResult
 import com.tk.quicksearch.search.searchHistory.RecentSearchItem
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.searchScreen.TopMatchItem
@@ -83,11 +83,7 @@ internal fun bottomAnchoredResultsEndWithAppGrid(
             state.screenState !is ScreenVisibilityState.Error &&
             (
                 state.topMatchesEnabled ||
-                    !OtherSearchItemRegistry.hasVisibleResult(
-                        query = state.query,
-                        pinnedItemOrder = state.pinnedNonAppItemOrder,
-                        screenTimeState = state.screenTimeState,
-                    )
+                    !state.hasVisibleOtherResult()
             )
     }
 

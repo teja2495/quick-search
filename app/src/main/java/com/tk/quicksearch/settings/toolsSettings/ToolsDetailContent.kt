@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +41,8 @@ internal fun ColumnScope.ToolsDetailContent(
     onNavigateToDetail: (SettingsDetailType) -> Unit,
     scrollState: androidx.compose.foundation.ScrollState,
 ) {
+    // The tool being turned on, which needs an alias first.
+    var pendingAliasToolId by rememberSaveable { mutableStateOf<String?>(null) }
     val automationApp by produceState<AutomationApp?>(null, context) {
         value = withContext(Dispatchers.IO) { AutomationApp.installed(context).firstOrNull() }
     }
@@ -58,7 +62,10 @@ internal fun ColumnScope.ToolsDetailContent(
                             toolStates =
                                     ToolSettingsRegistry.definitions.associate { definition ->
                                         val enabled =
-                                                definition.booleanSetting?.valueIn(state.booleanSettings)
+                                                definition.booleanSetting?.let {
+                                                    it.valueIn(state.booleanSettings) &&
+                                                            !AliasHandler.isRequiredAliasMissing(it, state.shortcutCodes)
+                                                }
                                                         ?: when (definition.id) {
                                                             ToolSettingId.CURRENCY_CONVERTER -> state.currencyConverterEnabled
                                                             ToolSettingId.WORD_CLOCK -> state.worldClockEnabled
@@ -92,6 +99,10 @@ internal fun ColumnScope.ToolsDetailContent(
                                     return@ToolsSettingsSection
                                 }
                                 definition.booleanSetting?.let { setting ->
+                                    if (enabled && definition.aliasRequired) {
+                                        pendingAliasToolId = toolId
+                                        return@ToolsSettingsSection
+                                    }
                                     callbacks.onApplySettingsCommand(SettingsCommand.SetBoolean(setting, enabled))
                                     return@ToolsSettingsSection
                                 }
@@ -171,6 +182,18 @@ internal fun ColumnScope.ToolsDetailContent(
                             scrollState = scrollState,
                     )
                 }
+
+    pendingAliasToolId?.let { ToolSettingsRegistry.definitionFor(it)?.booleanSetting }?.let { setting ->
+        RequiredAliasDialog(
+            setting = setting,
+            shortcutCodes = state.shortcutCodes,
+            onSave = { aliasId, code ->
+                callbacks.onSetSearchSectionAlias(aliasId, code)
+                callbacks.onApplySettingsCommand(SettingsCommand.SetBoolean(setting, true))
+            },
+            onDismiss = { pendingAliasToolId = null },
+        )
+    }
 }
 
 @Composable

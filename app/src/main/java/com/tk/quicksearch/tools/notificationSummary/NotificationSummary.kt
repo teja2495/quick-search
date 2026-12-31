@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Summarizes the current notifications for the query on screen. */
+/** Starts the notification summary, as its alias does. */
 internal val LocalNotificationSummaryAction = staticCompositionLocalOf<() -> Unit> { {} }
 
 private const val LISTENER_CHECKS = 10
@@ -70,7 +70,7 @@ internal fun CoroutineScope.launchNotificationSummary(
 
         state.value = base.copy(status = QuickAnswerStatus.Loading)
         if (!withContext(Dispatchers.IO) { NotificationDotsPermission.hasNotificationListenerAccess(context) }) {
-            fail(context.getString(R.string.notification_summary_needs_access), needsAccess = true)
+            fail(context.getString(R.string.notification_summary_needs_access), canRetry = true, needsAccess = true)
             return@launch
         }
 
