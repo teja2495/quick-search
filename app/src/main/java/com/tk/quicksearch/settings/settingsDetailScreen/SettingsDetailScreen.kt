@@ -22,11 +22,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -46,8 +43,9 @@ import com.tk.quicksearch.settings.appearanceSettings.AppearanceSettingsSection
 import com.tk.quicksearch.shared.permissions.PermissionHelper
 import com.tk.quicksearch.settings.aboutSettings.FeaturesList
 import com.tk.quicksearch.settings.aboutSettings.ReleaseNotesList
-import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicenseEntry
-import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicensesList
+import com.tk.quicksearch.settings.aboutSettings.AboutPage
+import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicenseNavigationMemory
+import com.tk.quicksearch.settings.aboutSettings.OpenSourceLicensePage
 import com.tk.quicksearch.settings.aboutSettings.downloadAndShareFeatures
 import com.tk.quicksearch.settings.searchEngineSettings.SearchEngines
 import com.tk.quicksearch.settings.searchEngineSettings.openSearchResultsOptions
@@ -111,21 +109,15 @@ internal fun SettingsDetailLevel1Screen(
             exportFeatures()
         }
     }
-    var selectedOpenSourceLicense by
-        remember(detailType) { mutableStateOf<OpenSourceLicenseEntry?>(null) }
-    val onBackAction: () -> Unit =
-        if (detailType == SettingsDetailType.OPEN_SOURCE_LICENSES && selectedOpenSourceLicense != null) {
-            { selectedOpenSourceLicense = null }
-        } else {
-            callbacks.onBack
+    val openLicense =
+        remember(detailType) {
+            OpenSourceLicenseNavigationMemory.selected.takeIf { detailType == SettingsDetailType.OPEN_SOURCE_LICENSE }
         }
     val backPreview = rememberPredictiveBackPreviewState()
-    // Closing an open license entry keeps this page, so it gets no page-level preview.
-    val backPreviewsPage = !(detailType == SettingsDetailType.OPEN_SOURCE_LICENSES && selectedOpenSourceLicense != null)
     SettingsPageBackHandler(
         previewState = backPreview,
-        preview = backPreviewsPage,
-        onBack = onBackAction,
+        preview = true,
+        onBack = callbacks.onBack,
     )
     val hasExcludedItems =
         state.suggestionExcludedApps.isNotEmpty() ||
@@ -153,7 +145,7 @@ internal fun SettingsDetailLevel1Screen(
         modifier =
             modifier
                 .predictiveBackPreview(backPreview)
-                .settingsSwipeBack(seekable = backPreviewsPage, onBack = onBackAction),
+                .settingsSwipeBack(seekable = true, onBack = callbacks.onBack),
     ) {
     MonoThemeWrapper(
         applyMono = shouldForceMonochromeTheme,
@@ -169,8 +161,8 @@ internal fun SettingsDetailLevel1Screen(
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             SettingsDetailHeader(
-                title = stringResource(detailType.titleResId()),
-                onBack = onBackAction,
+                title = openLicense?.title ?: stringResource(detailType.titleResId()),
+                onBack = callbacks.onBack,
                 trailingContent =
                     if (detailType == SettingsDetailType.FEATURES_LIST) {
                         {
@@ -686,14 +678,20 @@ internal fun SettingsDetailLevel1Screen(
                         )
                     }
 
-                    SettingsDetailType.OPEN_SOURCE_LICENSES -> {
-                        OpenSourceLicensesList(
-                            selectedEntry = selectedOpenSourceLicense,
-                            onSelectedEntryChange = { selectedOpenSourceLicense = it },
-                            modifier =
-                                Modifier.padding(
-                                    bottom = DesignTokens.SectionTopPadding,
-                                ),
+                    SettingsDetailType.ABOUT -> {
+                        AboutPage(
+                            onOpenLicense = { license ->
+                                OpenSourceLicenseNavigationMemory.selected = license
+                                onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSE)
+                            },
+                            modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
+                        )
+                    }
+
+                    SettingsDetailType.OPEN_SOURCE_LICENSE -> {
+                        OpenSourceLicensePage(
+                            entry = openLicense,
+                            modifier = Modifier.padding(bottom = DesignTokens.SectionTopPadding),
                         )
                     }
 

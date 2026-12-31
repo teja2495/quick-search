@@ -1278,7 +1278,8 @@
     <string name="settings_feedback_send_desc">Báo cáo lỗi hoặc yêu cầu tính năng</string>
     <string name="settings_feedback_send_title">Gửi phản hồi</string>
     <string name="settings_open_source_licenses_load_failed">Không thể tải giấy phép.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Nhấn để xem văn bản giấy phép</string>
+    <string name="settings_about_title">Giới thiệu</string>
+    <string name="settings_about_apis_title">API và dữ liệu mở</string>
     <string name="settings_open_source_licenses_title">Giấy phép nguồn mở</string>
 
     <!-- ============================================================================

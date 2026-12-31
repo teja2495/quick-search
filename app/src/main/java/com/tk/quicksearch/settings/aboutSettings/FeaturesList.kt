@@ -38,7 +38,8 @@ private sealed interface FeaturesMarkdownState {
 }
 
 @Volatile
-private var cachedFeaturesMarkdown: String? = null
+internal var cachedFeaturesMarkdown: String? = null
+    private set
 
 /**
  * Reads FEATURES.md once per process so the Features page can render its full content on the

@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">বাগ রিপোর্ট করুন বা বৈশিষ্ট্য অনুরোধ করুন</string>
     <string name="settings_feedback_send_title">প্রতিক্রিয়া পাঠান</string>
     <string name="settings_open_source_licenses_load_failed">লাইসেন্স লোড করা যায়নি।</string>
-    <string name="settings_open_source_licenses_tap_to_view">লাইসেন্সের পাঠ্য দেখতে ট্যাপ করুন</string>
+    <string name="settings_about_title">অ্যাপ সম্পর্কে</string>
+    <string name="settings_about_apis_title">ওপেন API ও ডেটা</string>
     <string name="settings_open_source_licenses_title">ওপেন সোর্স লাইসেন্স</string>
 
     <!-- ============================================================================

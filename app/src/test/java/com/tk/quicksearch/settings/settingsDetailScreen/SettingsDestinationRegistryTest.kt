@@ -43,6 +43,14 @@ class SettingsDestinationRegistryTest {
     }
 
     @Test
+    fun openSourceLicenseReturnsToAbout() {
+        val license = SettingsDetailType.OPEN_SOURCE_LICENSE
+        assertEquals(SettingsDetailType.ABOUT, license.resolveBackDestination(sourceDetailType = null))
+        assertEquals(SettingsDetailType.ABOUT, license.resolveBackDestination(SettingsDetailType.ABOUT))
+        assertNull(SettingsDetailType.ABOUT.resolveBackDestination(license))
+    }
+
+    @Test
     fun geminiApiConfigPrefersSourceDestinationWhenProvided() {
         assertEquals(
             SettingsDetailType.TOOLS,

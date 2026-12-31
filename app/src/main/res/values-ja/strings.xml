@@ -1294,7 +1294,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">バグの報告や機能のリクエスト</string>
     <string name="settings_feedback_send_title">フィードバックを送信</string>
     <string name="settings_open_source_licenses_load_failed">ライセンスを読み込めませんでした。</string>
-    <string name="settings_open_source_licenses_tap_to_view">タップしてライセンス本文を表示</string>
+    <string name="settings_about_title">このアプリについて</string>
+    <string name="settings_about_apis_title">オープン API とデータ</string>
     <string name="settings_open_source_licenses_title">オープンソースライセンス</string>
 
     <!-- ============================================================================

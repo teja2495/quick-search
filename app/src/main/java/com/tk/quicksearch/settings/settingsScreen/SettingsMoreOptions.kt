@@ -229,20 +229,20 @@ fun SettingsMoreOptions(
 }
 
 /**
- * Quiet Privacy Policy and Open Source Licenses links that end the settings screen. They share one
+ * Quiet Privacy Policy and About links that end the settings screen. They share one
  * line with a dot between them; when a translation or large font doesn't fit, they stack without it.
  */
 @Composable
 fun SettingsLegalLinks(
     onOpenPrivacyPolicy: () -> Unit,
-    onOpenOssLicenses: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Layout(
         modifier = modifier.fillMaxWidth(),
         content = {
             SettingsLegalLink(R.string.common_privacy_policy, onOpenPrivacyPolicy)
-            SettingsLegalLink(R.string.settings_open_source_licenses_title, onOpenOssLicenses)
+            SettingsLegalLink(R.string.settings_about_title, onOpenAbout)
             Box(
                 modifier =
                     Modifier
@@ -251,21 +251,21 @@ fun SettingsLegalLinks(
             )
         },
     ) { measurables, constraints ->
-        val (privacy, licenses, dot) = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val (privacy, about, dot) = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
         val width = constraints.maxWidth
-        val rowWidth = privacy.width + dot.width + licenses.width
+        val rowWidth = privacy.width + dot.width + about.width
         if (rowWidth <= width) {
-            val height = maxOf(privacy.height, licenses.height)
+            val height = maxOf(privacy.height, about.height)
             layout(width, height) {
                 val start = (width - rowWidth) / 2
                 privacy.placeRelative(start, (height - privacy.height) / 2)
                 dot.placeRelative(start + privacy.width, (height - dot.height) / 2)
-                licenses.placeRelative(start + privacy.width + dot.width, (height - licenses.height) / 2)
+                about.placeRelative(start + privacy.width + dot.width, (height - about.height) / 2)
             }
         } else {
-            layout(width, privacy.height + licenses.height) {
+            layout(width, privacy.height + about.height) {
                 privacy.placeRelative((width - privacy.width) / 2, 0)
-                licenses.placeRelative((width - licenses.width) / 2, privacy.height)
+                about.placeRelative((width - about.width) / 2, privacy.height)
             }
         }
     }
@@ -526,20 +526,7 @@ fun SettingsVersionDisplay(
                     )
                 }
                 Spacer(modifier = Modifier.width(DesignTokens.SpacingSmall))
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .size(DesignTokens.Spacing40)
-                            .background(MaterialTheme.colorScheme.secondaryContainer, AppShapes.cookie4),
-                ) {
-                    Icon(
-                        imageVector = MaterialSymbols.OpenInNew,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.size(DesignTokens.ButtonIconSizeSmall),
-                    )
-                }
+                ExternalLinkCookie()
             }
         }
     }

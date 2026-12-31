@@ -1329,7 +1329,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">Zgłaszaj błędy lub proponuj nowe funkcje</string>
     <string name="settings_feedback_send_title">Prześlij opinię</string>
     <string name="settings_open_source_licenses_load_failed">Nie udało się załadować licencji.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Dotknij, aby wyświetlić tekst licencji</string>
+    <string name="settings_about_title">O aplikacji</string>
+    <string name="settings_about_apis_title">Otwarte API i dane</string>
     <string name="settings_open_source_licenses_title">Licencje open source</string>
 
     <!-- ============================================================================

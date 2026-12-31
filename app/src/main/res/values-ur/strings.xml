@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">بگز کی اطلاع دیں یا نئی خصوصیات کی درخواست کریں</string>
     <string name="settings_feedback_send_title">تاثرات بھیجیں</string>
     <string name="settings_open_source_licenses_load_failed">لائسنس لوڈ کرنے سے قاصر۔</string>
-    <string name="settings_open_source_licenses_tap_to_view">لائسنس کا متن دیکھنے کے لیے ٹیپ کریں</string>
+    <string name="settings_about_title">ایپ کے بارے میں</string>
+    <string name="settings_about_apis_title">اوپن APIs اور ڈیٹا</string>
     <string name="settings_open_source_licenses_title">اوپن سورس لائسنس</string>
 
     <!-- ============================================================================

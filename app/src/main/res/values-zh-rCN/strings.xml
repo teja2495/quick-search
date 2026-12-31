@@ -1278,7 +1278,8 @@
     <string name="settings_feedback_send_desc">反馈故障 Bug 或提交新功能需求</string>
     <string name="settings_feedback_send_title">发送反馈</string>
     <string name="settings_open_source_licenses_load_failed">无法加载开源许可证。</string>
-    <string name="settings_open_source_licenses_tap_to_view">点击以查看许可证正文文本</string>
+    <string name="settings_about_title">关于</string>
+    <string name="settings_about_apis_title">开放 API 与数据</string>
     <string name="settings_open_source_licenses_title">开源许可证</string>
 
     <!-- ============================================================================

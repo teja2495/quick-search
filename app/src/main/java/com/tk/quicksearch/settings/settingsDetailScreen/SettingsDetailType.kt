@@ -263,9 +263,20 @@ enum class SettingsDetailType(
             keywords = listOf("privacy", "data policy"),
         ),
     ),
-    OPEN_SOURCE_LICENSES(
+    ABOUT(
+        titleResId = R.string.settings_about_title,
+        level = 1,
+        searchShortcut = SettingsPageSearchShortcut(
+            id = "app_settings_about",
+            keywords = listOf("open source", "licenses", "credits", "libraries", "api", "developer"),
+        ),
+    ),
+    // One library's license. Level 1 for its layout; it still goes back to About, which opens it.
+    OPEN_SOURCE_LICENSE(
         titleResId = R.string.settings_open_source_licenses_title,
         level = 1,
+        fallbackBackDestination = { SettingsDetailType.ABOUT },
+        preferSourceBackDestination = true,
     ),
     UNIT_CONVERTER_INFO(
         titleResId = R.string.unit_converter_info_title,

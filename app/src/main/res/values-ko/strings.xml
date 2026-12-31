@@ -1277,7 +1277,8 @@
     <string name="settings_feedback_send_desc">버그 신고 또는 기능 요청</string>
     <string name="settings_feedback_send_title">의견 보내기</string>
     <string name="settings_open_source_licenses_load_failed">라이선스를 불러올 수 없습니다.</string>
-    <string name="settings_open_source_licenses_tap_to_view">눌러서 라이선스 전문 보기</string>
+    <string name="settings_about_title">앱 정보</string>
+    <string name="settings_about_apis_title">오픈 API 및 데이터</string>
     <string name="settings_open_source_licenses_title">오픈소스 라이선스</string>
 
     <!-- ============================================================================

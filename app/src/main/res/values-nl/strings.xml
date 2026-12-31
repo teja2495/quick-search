@@ -1299,7 +1299,8 @@ www.google.com/search?q={{query}}</string>
     <string name="settings_feedback_send_desc">Meld bugs of vraag nieuwe functies aan</string>
     <string name="settings_feedback_send_title">Feedback verzenden</string>
     <string name="settings_open_source_licenses_load_failed">Kan licenties niet laden.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tik om de licentietekst te bekijken</string>
+    <string name="settings_about_title">Over</string>
+    <string name="settings_about_apis_title">Open API\'s en gegevens</string>
     <string name="settings_open_source_licenses_title">Open source-licenties</string>
 
     <!-- ============================================================================

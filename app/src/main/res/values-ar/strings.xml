@@ -1353,7 +1353,8 @@
     <string name="settings_feedback_send_desc">الإبلاغ عن الأخطاء أو طلب ميزات جديدة</string>
     <string name="settings_feedback_send_title">إرسال الملاحظات</string>
     <string name="settings_open_source_licenses_load_failed">تعذر تحميل التراخيص.</string>
-    <string name="settings_open_source_licenses_tap_to_view">اضغط لعرض نص الترخيص</string>
+    <string name="settings_about_title">حول التطبيق</string>
+    <string name="settings_about_apis_title">واجهات API والبيانات المفتوحة</string>
     <string name="settings_open_source_licenses_title">تراخيص مفتوحة المصدر</string>
 
     <!-- ============================================================================

@@ -368,7 +368,7 @@ fun SettingsScreen(
 
             SettingsLegalLinks(
                 onOpenPrivacyPolicy = { onNavigateToDetail(SettingsDetailType.PRIVACY_POLICY) },
-                onOpenOssLicenses = { onNavigateToDetail(SettingsDetailType.OPEN_SOURCE_LICENSES) },
+                onOpenAbout = { onNavigateToDetail(SettingsDetailType.ABOUT) },
                 modifier = Modifier.padding(top = DesignTokens.SpacingMedium, bottom = DesignTokens.Spacing48),
             )
         }

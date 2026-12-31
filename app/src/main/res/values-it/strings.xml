@@ -1294,7 +1294,8 @@
     <string name="settings_feedback_send_desc">Segnala bug o richiedi funzionalità</string>
     <string name="settings_feedback_send_title">Invia feedback</string>
     <string name="settings_open_source_licenses_load_failed">Impossibile caricare le licenze.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tocca per visualizzare il testo della licenza</string>
+    <string name="settings_about_title">Informazioni</string>
+    <string name="settings_about_apis_title">API e dati aperti</string>
     <string name="settings_open_source_licenses_title">Licenze Open Source</string>
 
     <!-- ============================================================================

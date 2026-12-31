@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">Αναφέρετε σφάλματα ή ζητήστε νέες δυνατότητες</string>
     <string name="settings_feedback_send_title">Αποστολή σχολίων</string>
     <string name="settings_open_source_licenses_load_failed">Αδυναμία φόρτωσης αδειών χρήσης.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Πατήστε για να δείτε το κείμενο της άδειας</string>
+    <string name="settings_about_title">Σχετικά</string>
+    <string name="settings_about_apis_title">Ανοιχτά API και δεδομένα</string>
     <string name="settings_open_source_licenses_title">Άδειες ανοιχτού κώδικα</string>
 
     <!-- ============================================================================

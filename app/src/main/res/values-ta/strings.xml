@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">பிழைகளைப் புகாரளிக்கவும் அல்லது புதிய அம்சங்களைக் கோரவும்</string>
     <string name="settings_feedback_send_title">கருத்தை அனுப்பவும்</string>
     <string name="settings_open_source_licenses_load_failed">உரிமங்களை ஏற்ற முடியவில்லை.</string>
-    <string name="settings_open_source_licenses_tap_to_view">உரிம உரையைப் பார்க்க தட்டவும்</string>
+    <string name="settings_about_title">செயலி பற்றி</string>
+    <string name="settings_about_apis_title">திறந்த API-கள் &amp; தரவு</string>
     <string name="settings_open_source_licenses_title">திறந்த மூல உரிமங்கள்</string>
 
     <!-- ============================================================================

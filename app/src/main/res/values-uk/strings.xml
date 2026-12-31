@@ -1309,7 +1309,8 @@
     <string name="settings_feedback_send_desc">Повідомляйте про помилки або запитуйте функції</string>
     <string name="settings_feedback_send_title">Надіслати відгук</string>
     <string name="settings_open_source_licenses_load_failed">Не вдалося завантажити ліцензії.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Торкніться, щоб переглянути текст ліцензії</string>
+    <string name="settings_about_title">Про застосунок</string>
+    <string name="settings_about_apis_title">Відкриті API та дані</string>
     <string name="settings_open_source_licenses_title">Ліцензії з відкритим кодом</string>
     <!-- ============================================================================
          Tools - Calculator, Converter, Time &amp; Dictionary

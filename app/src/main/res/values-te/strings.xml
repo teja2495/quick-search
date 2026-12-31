@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">లోపాలను నివేదించండి లేదా ఫీచర్లను అభ్యర్థించండి</string>
     <string name="settings_feedback_send_title">ఫీడ్‌బ్యాక్ పంపండి</string>
     <string name="settings_open_source_licenses_load_failed">లైసెన్స్‌లను లోడ్ చేయడం సాధ్యపడలేదు.</string>
-    <string name="settings_open_source_licenses_tap_to_view">లైసెన్స్ వచనాన్ని చూడటానికి నొక్కండి</string>
+    <string name="settings_about_title">యాప్ గురించి</string>
+    <string name="settings_about_apis_title">ఓపెన్ APIలు &amp; డేటా</string>
     <string name="settings_open_source_licenses_title">ఓపెన్ సోర్స్ లైసెన్స్‌లు</string>
 
     <!-- ============================================================================

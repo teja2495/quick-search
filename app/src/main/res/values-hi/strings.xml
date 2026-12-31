@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">बग रिपोर्ट करें या फ़ीचर्स का अनुरोध करें</string>
     <string name="settings_feedback_send_title">प्रतिक्रिया भेजें</string>
     <string name="settings_open_source_licenses_load_failed">लाइसेंस लोड नहीं हो सके।</string>
-    <string name="settings_open_source_licenses_tap_to_view">लाइसेंस टेक्स्ट देखने के लिए टैप करें</string>
+    <string name="settings_about_title">ऐप के बारे में</string>
+    <string name="settings_about_apis_title">ओपन API और डेटा</string>
     <string name="settings_open_source_licenses_title">ओपन सोर्स लाइसेंस</string>
 
     <!-- ============================================================================

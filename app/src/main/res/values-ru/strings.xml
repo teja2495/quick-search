@@ -1323,7 +1323,8 @@
     <string name="settings_feedback_send_desc">Сообщить об ошибке или предложить функцию</string>
     <string name="settings_feedback_send_title">Отправить отзыв</string>
     <string name="settings_open_source_licenses_load_failed">Не удалось загрузить лицензии.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Нажмите, чтобы просмотреть текст лицензии</string>
+    <string name="settings_about_title">О приложении</string>
+    <string name="settings_about_apis_title">Открытые API и данные</string>
     <string name="settings_open_source_licenses_title">Лицензии открытого ПО</string>
 
     <!-- ============================================================================

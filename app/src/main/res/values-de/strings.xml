@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">Fehler melden oder neue Funktionen vorschlagen</string>
     <string name="settings_feedback_send_title">Feedback senden</string>
     <string name="settings_open_source_licenses_load_failed">Lizenzen konnten nicht geladen werden.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tippe, um den Lizenztext anzuzeigen</string>
+    <string name="settings_about_title">Über die App</string>
+    <string name="settings_about_apis_title">Offene APIs und Daten</string>
     <string name="settings_open_source_licenses_title">Open-Source-Lizenzen</string>
 
     <!-- ============================================================================

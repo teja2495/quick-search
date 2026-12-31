@@ -1322,7 +1322,8 @@
     <string name="settings_feedback_send_desc">Report bugs or request features</string>
     <string name="settings_feedback_send_title">Send Feedback</string>
     <string name="settings_open_source_licenses_load_failed">Unable to load licenses.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Tap to view license text</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_apis_title">Open APIs &amp; Data</string>
     <string name="settings_open_source_licenses_title">Open Source Licenses</string>
 
     <!-- ============================================================================

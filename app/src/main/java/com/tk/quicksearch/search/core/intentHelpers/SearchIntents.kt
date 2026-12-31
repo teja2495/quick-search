@@ -486,6 +486,12 @@ internal object SearchIntents {
         url: String,
     ) = openUrlInCustomTabsOrFallback(context, url, onShowToast = null, skipBrowserDrawer = true)
 
+    /** Opens [url] in the In-App Browser, as the drawer or a full-screen Custom Tab per the user's setting. */
+    fun openInAppBrowser(
+        context: Application,
+        url: String,
+    ) = openUrlInCustomTabsOrFallback(context, url, onShowToast = null)
+
     private fun openUrlInCustomTabsOrFallback(
         context: Application,
         url: String,

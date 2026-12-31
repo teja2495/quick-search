@@ -268,10 +268,6 @@ Long-press most results for quick actions.
 
 ### Note from the Developer
 
-I've been an Android enthusiast my whole life, and it's been awesome working on this project. Because I have the privilege of a full-time job, I decided to keep this app completely free, ad-free, and open source — my small contribution to the Android community that's given me so much.
-
-This is what I ask in return: if this app brings value to your life, share it with the people around you and consider leaving a 5-star review on the Play Store. That means a lot to me.
-
-Your feedback is important — it's what shapes every update and improvement. So please, keep it coming. Thank you for downloading, using, and being a part of this journey.
+Hello! Thank you for using Quick Search. I've been an Android enthusiast my whole life, and it's been awesome working on this app. It's completely free and has no ads. Quick Search needs a ton of permissions to unlock its full potential. That's why I kept it open source, so you can trust it. Your feedback shapes every update, so please keep it coming. And if you like the app, share it with the people around you and leave a 5-star review on the Play Store. That means a lot to me.
 
 [Teja Karlapudi](https://teja2495.github.io/teja-karlapudi-links/)

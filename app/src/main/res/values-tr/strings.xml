@@ -1293,7 +1293,8 @@
     <string name="settings_feedback_send_desc">Hataları bildir veya özellik iste</string>
     <string name="settings_feedback_send_title">Geri bildirim gönder</string>
     <string name="settings_open_source_licenses_load_failed">Lisanslar yüklenemedi.</string>
-    <string name="settings_open_source_licenses_tap_to_view">Lisans metnini görüntülemek için dokun</string>
+    <string name="settings_about_title">Hakkında</string>
+    <string name="settings_about_apis_title">Açık API\'ler ve Veriler</string>
     <string name="settings_open_source_licenses_title">Açık kaynak lisansları</string>
 
     <!-- ============================================================================

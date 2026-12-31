@@ -1219,7 +1219,8 @@
     <string name="settings_feedback_send_desc">รายงานข้อบกพร่องหรือขอฟีเจอร์</string>
     <string name="settings_feedback_send_title">ส่งความคิดเห็น</string>
     <string name="settings_open_source_licenses_load_failed">ไม่สามารถโหลดสัญญาอนุญาตได้</string>
-    <string name="settings_open_source_licenses_tap_to_view">แตะเพื่อดูข้อความสัญญาอนุญาต</string>
+    <string name="settings_about_title">เกี่ยวกับแอป</string>
+    <string name="settings_about_apis_title">API และข้อมูลแบบเปิด</string>
     <string name="settings_open_source_licenses_title">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="calculator_enter_math_expression_hint">ป้อนนิพจน์ทางคณิตศาสตร์</string>
     <string name="calculator_invalid_or_unsupported_expression">นิพจน์ไม่ถูกต้องหรือไม่รองรับ</string>
