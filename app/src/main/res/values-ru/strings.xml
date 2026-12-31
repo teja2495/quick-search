@@ -1101,7 +1101,6 @@
     <string name="routines_radius">Показывать элементы в радиусе</string>
     <string name="routines_no_matches">Места не найдены. Попробуйте добавить город.</string>
     <string name="routines_search_failed">Не удалось найти места. Проверьте подключение и повторите попытку.</string>
-    <string name="routines_search_credit">Запросы отправляются в Photon. Данные о местах © участники OpenStreetMap.</string>
     <string name="routines_permission_title">Разрешить точное местоположение</string>
     <string name="routines_title">Элементы по распорядку</string>
     <string name="routines_desc">Показывать выбранные элементы в заданное время или в заданном месте</string>

@@ -1077,7 +1077,6 @@
     <string name="routines_radius">இந்தத் தூரத்திற்குள் உருப்படிகளைக் காட்டவும்</string>
     <string name="routines_no_matches">இடங்கள் எதுவும் கிடைக்கவில்லை. நகரத்தின் பெயரைச் சேர்த்துப் பார்க்கவும்.</string>
     <string name="routines_search_failed">இடங்களைத் தேட முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
-    <string name="routines_search_credit">தேடல்கள் Photon-க்கு அனுப்பப்படும். இடத் தரவு © OpenStreetMap பங்களிப்பாளர்கள்.</string>
     <string name="routines_permission_title">துல்லியமான இருப்பிடத்தை அனுமதிக்கவும்</string>
     <string name="routines_title">வழக்கம் சார்ந்த உருப்படிகள்</string>
     <string name="routines_desc">குறிப்பிட்ட நேரம் அல்லது இருப்பிடத்தில் தேர்ந்தெடுத்த உருப்படிகளைக் காட்டும்</string>

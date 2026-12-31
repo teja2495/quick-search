@@ -1077,7 +1077,6 @@
     <string name="routines_radius">اتنے فاصلے کے اندر آئٹمز دکھائیں</string>
     <string name="routines_no_matches">کوئی جگہ نہیں ملی۔ شہر کا نام شامل کر کے دیکھیں۔</string>
     <string name="routines_search_failed">جگہیں تلاش نہیں کی جا سکیں۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
-    <string name="routines_search_credit">تلاشیں Photon کو بھیجی جاتی ہیں۔ جگہوں کا ڈیٹا © OpenStreetMap کے شراکت دار۔</string>
     <string name="routines_permission_title">درست مقام کی اجازت دیں</string>
     <string name="routines_title">معمول پر مبنی آئٹمز</string>
     <string name="routines_desc">مقررہ وقت یا مقام پر منتخب آئٹمز دکھائیں</string>

@@ -1014,7 +1014,6 @@
     <string name="routines_radius">แสดงรายการภายในระยะ</string>
     <string name="routines_no_matches">ไม่พบสถานที่ ลองเพิ่มชื่อเมือง</string>
     <string name="routines_search_failed">ค้นหาสถานที่ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
-    <string name="routines_search_credit">คำค้นหาจะถูกส่งไปยัง Photon ข้อมูลสถานที่ © ผู้ร่วมให้ข้อมูล OpenStreetMap</string>
     <string name="routines_permission_title">อนุญาตตำแหน่งที่แม่นยำ</string>
     <string name="routines_title">รายการตามกิจวัตร</string>
     <string name="routines_desc">แสดงรายการที่เลือกตามเวลาหรือตำแหน่งที่กำหนด</string>

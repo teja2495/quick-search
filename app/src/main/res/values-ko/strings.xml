@@ -1064,7 +1064,6 @@
     <string name="routines_radius">항목 표시 반경</string>
     <string name="routines_no_matches">장소를 찾을 수 없습니다. 도시 이름을 추가해 보세요.</string>
     <string name="routines_search_failed">장소를 검색할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
-    <string name="routines_search_credit">검색어는 Photon으로 전송됩니다. 장소 데이터 © OpenStreetMap 기여자</string>
     <string name="routines_permission_title">정확한 위치 허용</string>
     <string name="routines_title">루틴 기반 항목</string>
     <string name="routines_desc">지정한 시간 또는 위치에서 선택한 항목을 표시합니다</string>

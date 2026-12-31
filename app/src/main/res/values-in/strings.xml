@@ -1076,7 +1076,6 @@
     <string name="routines_radius">Tampilkan item dalam jarak</string>
     <string name="routines_no_matches">Tempat tidak ditemukan. Coba tambahkan nama kota.</string>
     <string name="routines_search_failed">Tidak dapat mencari tempat. Periksa koneksi Anda dan coba lagi.</string>
-    <string name="routines_search_credit">Pencarian dikirim ke Photon. Data tempat © kontributor OpenStreetMap.</string>
     <string name="routines_permission_title">Izinkan lokasi akurat</string>
     <string name="routines_title">Item Berbasis Rutinitas</string>
     <string name="routines_desc">Tampilkan item pilihan pada waktu atau lokasi tertentu</string>

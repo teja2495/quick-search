@@ -69,6 +69,17 @@ class RoutinesTest {
     }
 
     @Test
+    fun currentSpotIsNamedAfterItsStreet() {
+        fun match(line: String?, street: String?, number: String?) =
+            addressMatch(line, street, number, 48.8584, 2.2945).let { it.name to it.address }
+        assertEquals("10 Downing St" to "London SW1A 2AA, UK", match("10 Downing St, London SW1A 2AA, UK", "Downing St", "10"))
+        assertEquals("Pariser Platz 1" to "10117 Berlin", match("Pariser Platz 1, 10117 Berlin", "Pariser Platz", "1"))
+        assertEquals("Via Roma, 5" to "00100 Roma", match("Via Roma, 5, 00100 Roma", "Via Roma", "5"))
+        assertEquals("48.85840, 2.29450" to "Paris, France", match("Paris, France", null, null))
+        assertEquals("48.85840, 2.29450" to "48.85840, 2.29450", match(null, null, null))
+    }
+
+    @Test
     fun readsPhotonMatches() {
         val body =
             """

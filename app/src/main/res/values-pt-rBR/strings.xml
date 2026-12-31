@@ -1077,7 +1077,6 @@
     <string name="routines_radius">Mostrar itens a até</string>
     <string name="routines_no_matches">Nenhum lugar encontrado. Tente adicionar a cidade.</string>
     <string name="routines_search_failed">Não foi possível buscar lugares. Verifique sua conexão e tente novamente.</string>
-    <string name="routines_search_credit">As buscas são enviadas ao Photon. Dados dos lugares © colaboradores do OpenStreetMap.</string>
     <string name="routines_permission_title">Permitir localização precisa</string>
     <string name="routines_title">Itens por rotina</string>
     <string name="routines_desc">Mostra os itens escolhidos em um horário ou local definido</string>

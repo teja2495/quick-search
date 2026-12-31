@@ -1077,7 +1077,6 @@
     <string name="routines_radius">Öğeleri şu mesafede göster</string>
     <string name="routines_no_matches">Yer bulunamadı. Şehri eklemeyi deneyin.</string>
     <string name="routines_search_failed">Yerler aranamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="routines_search_credit">Aramalar Photon\'a gönderilir. Yer verileri © OpenStreetMap katkıda bulunanları.</string>
     <string name="routines_permission_title">Kesin konuma izin ver</string>
     <string name="routines_title">Rutine Dayalı Öğeler</string>
     <string name="routines_desc">Seçilen öğeleri belirli bir saatte veya konumda göster</string>

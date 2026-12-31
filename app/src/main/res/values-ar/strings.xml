@@ -1125,7 +1125,6 @@
     <string name="routines_radius">عرض العناصر ضمن مسافة</string>
     <string name="routines_no_matches">لم يتم العثور على أماكن. جرّب إضافة اسم المدينة.</string>
     <string name="routines_search_failed">تعذّر البحث عن الأماكن. تحقق من اتصالك وحاول مرة أخرى.</string>
-    <string name="routines_search_credit">تُرسَل عمليات البحث إلى Photon. بيانات الأماكن © مساهمو OpenStreetMap.</string>
     <string name="routines_permission_title">السماح بالموقع الدقيق</string>
     <string name="routines_title">عناصر حسب الروتين</string>
     <string name="routines_desc">عرض العناصر المختارة في وقت أو موقع محدد</string>

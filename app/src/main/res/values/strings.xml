@@ -1096,7 +1096,6 @@
     <string name="routines_radius">Show items within</string>
     <string name="routines_no_matches">No places found. Try adding the city.</string>
     <string name="routines_search_failed">Couldn\'t search for places. Check your connection and try again.</string>
-    <string name="routines_search_credit">Searches are sent to Photon. Place data © OpenStreetMap contributors.</string>
     <string name="routines_permission_title">Allow precise location</string>
     <string name="routines_title">Routine-based Items</string>
     <string name="routines_desc">Show chosen items at a set time or location</string>

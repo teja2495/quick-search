@@ -1078,7 +1078,6 @@
     <string name="routines_radius">項目を表示する範囲</string>
     <string name="routines_no_matches">場所が見つかりませんでした。都市名を追加してみてください。</string>
     <string name="routines_search_failed">場所を検索できませんでした。接続を確認して、もう一度お試しください。</string>
-    <string name="routines_search_credit">検索内容はPhotonに送信されます。場所のデータ © OpenStreetMap contributors</string>
     <string name="routines_permission_title">正確な位置情報を許可</string>
     <string name="routines_title">ルーティンに応じた項目</string>
     <string name="routines_desc">指定した時間や場所で、選んだ項目を表示します</string>

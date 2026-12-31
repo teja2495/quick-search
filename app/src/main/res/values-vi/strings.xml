@@ -1065,7 +1065,6 @@
     <string name="routines_radius">Hiển thị mục trong phạm vi</string>
     <string name="routines_no_matches">Không tìm thấy địa điểm nào. Hãy thử thêm tên thành phố.</string>
     <string name="routines_search_failed">Không thể tìm kiếm địa điểm. Hãy kiểm tra kết nối rồi thử lại.</string>
-    <string name="routines_search_credit">Nội dung tìm kiếm được gửi đến Photon. Dữ liệu địa điểm © những người đóng góp cho OpenStreetMap.</string>
     <string name="routines_permission_title">Cho phép vị trí chính xác</string>
     <string name="routines_title">Mục theo thói quen</string>
     <string name="routines_desc">Hiển thị các mục đã chọn vào thời gian hoặc vị trí đã đặt</string>

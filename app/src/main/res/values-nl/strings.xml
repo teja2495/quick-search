@@ -1080,7 +1080,6 @@
     <string name="routines_radius">Items tonen binnen</string>
     <string name="routines_no_matches">Geen plaatsen gevonden. Probeer de stad toe te voegen.</string>
     <string name="routines_search_failed">Kan niet naar plaatsen zoeken. Controleer je verbinding en probeer het opnieuw.</string>
-    <string name="routines_search_credit">Zoekopdrachten worden naar Photon gestuurd. Plaatsgegevens © OpenStreetMap-bijdragers.</string>
     <string name="routines_permission_title">Precieze locatie toestaan</string>
     <string name="routines_title">Routinegebonden items</string>
     <string name="routines_desc">Toon gekozen items op een ingestelde tijd of locatie</string>

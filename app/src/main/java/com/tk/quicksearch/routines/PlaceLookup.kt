@@ -6,7 +6,9 @@ import android.os.Parcelable
 import com.tk.quicksearch.tools.quickAnswer.trackCancellation
 import com.tk.quicksearch.tools.quickAnswer.withCancellableHttp
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -26,7 +28,7 @@ internal data class PlaceMatch(
 /**
  * Finds places by address, business name, or pasted coordinates. Text goes to Photon, a free
  * OpenStreetMap search that needs no key, then to Android's own geocoder. Only the typed text is
- * sent, never where the user is.
+ * sent to Photon, never where the user is.
  */
 internal object PlaceLookup {
     private const val PHOTON_URL = "https://photon.komoot.io/api/"
@@ -49,6 +51,28 @@ internal object PlaceLookup {
             if (device.isSuccess) device else photon
         }
     }
+
+    /** The street address at an exact spot, from Android's geocoder; its coordinates when there is none. */
+    suspend fun addressAt(
+        context: Context,
+        latitude: Double,
+        longitude: Double,
+    ): PlaceMatch =
+        withContext(Dispatchers.IO) {
+            // The callback version needs Android 13; this one is fine off the main thread.
+            @Suppress("DEPRECATION")
+            val addresses =
+                runCatching {
+                    check(Geocoder.isPresent()) { "No geocoder" }
+                    Geocoder(context, Locale.getDefault()).getFromLocation(latitude, longitude, MAX_MATCHES)
+                }.getOrNull().orEmpty()
+            // The first answer can be a whole town, so prefer one with a street.
+            val best =
+                addresses.firstOrNull { it.thoroughfare != null && it.subThoroughfare != null }
+                    ?: addresses.firstOrNull { it.thoroughfare != null }
+                    ?: addresses.firstOrNull()
+            addressMatch(best?.getAddressLine(0), best?.thoroughfare, best?.subThoroughfare, latitude, longitude)
+        }
 
     private fun CoroutineScope.photonMatches(text: String): Result<List<PlaceMatch>> =
         runCatching {
@@ -80,6 +104,31 @@ internal object PlaceLookup {
                 .orEmpty()
                 .map { PlaceMatch("", it.getAddressLine(0).orEmpty().ifBlank { text }, it.latitude, it.longitude) }
         }
+}
+
+/**
+ * Names a spot after its street ("12 Main St"), with the rest of [line] as the address. Without a
+ * street, the name is the coordinates, as a town alone wouldn't say where in it the spot is.
+ */
+internal fun addressMatch(
+    line: String?,
+    street: String?,
+    number: String?,
+    latitude: Double,
+    longitude: Double,
+): PlaceMatch {
+    val full = line.orEmpty().trim()
+    val streetStart = if (street.isNullOrBlank()) -1 else full.indexOf(street)
+    if (streetStart < 0) {
+        val coordinates = String.format(Locale.US, "%.5f, %.5f", latitude, longitude)
+        return PlaceMatch(coordinates, full.ifEmpty { coordinates }, latitude, longitude)
+    }
+    var end = streetStart + street.orEmpty().length
+    // Some countries write the number after the street, and some after a comma ("Via Roma, 5").
+    if (!number.isNullOrBlank() && full.startsWith(", $number", end)) end += number.length + 2
+    end = full.indexOf(',', end).takeIf { it >= 0 } ?: full.length
+    val name = full.substring(0, end)
+    return PlaceMatch(name, full.substring(end).trimStart(',', ' ').ifEmpty { name }, latitude, longitude)
 }
 
 private val CoordinatesPattern = Regex("""^\(?\s*([+-]?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*([+-]?\d{1,3}(?:\.\d+)?)\s*\)?$""")

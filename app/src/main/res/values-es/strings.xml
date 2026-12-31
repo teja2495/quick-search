@@ -1077,7 +1077,6 @@
     <string name="routines_radius">Mostrar elementos a menos de</string>
     <string name="routines_no_matches">No se han encontrado lugares. Prueba a añadir la ciudad.</string>
     <string name="routines_search_failed">No se han podido buscar lugares. Comprueba tu conexión e inténtalo de nuevo.</string>
-    <string name="routines_search_credit">Las búsquedas se envían a Photon. Datos de lugares © colaboradores de OpenStreetMap.</string>
     <string name="routines_permission_title">Permitir ubicación precisa</string>
     <string name="routines_title">Elementos según rutinas</string>
     <string name="routines_desc">Muestra los elementos elegidos a una hora o en una ubicación concretas</string>

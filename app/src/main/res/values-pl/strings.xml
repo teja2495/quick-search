@@ -1104,7 +1104,6 @@
     <string name="routines_radius">Pokazuj elementy w promieniu</string>
     <string name="routines_no_matches">Nie znaleziono miejsc. Spróbuj dodać miasto.</string>
     <string name="routines_search_failed">Nie udało się wyszukać miejsc. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="routines_search_credit">Wyszukiwania są wysyłane do Photon. Dane miejsc © współtwórcy OpenStreetMap.</string>
     <string name="routines_permission_title">Zezwól na dokładną lokalizację</string>
     <string name="routines_title">Elementy oparte na rutynach</string>
     <string name="routines_desc">Pokazuj wybrane elementy o określonej godzinie lub w danym miejscu</string>

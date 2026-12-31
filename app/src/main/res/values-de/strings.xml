@@ -1077,7 +1077,6 @@
     <string name="routines_radius">Elemente anzeigen im Umkreis von</string>
     <string name="routines_no_matches">Keine Orte gefunden. Füge die Stadt hinzu.</string>
     <string name="routines_search_failed">Die Ortssuche ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="routines_search_credit">Suchanfragen werden an Photon gesendet. Ortsdaten © OpenStreetMap-Mitwirkende.</string>
     <string name="routines_permission_title">Genauen Standort erlauben</string>
     <string name="routines_title">Routinebasierte Elemente</string>
     <string name="routines_desc">Ausgewählte Elemente zu einer bestimmten Zeit oder an einem Ort anzeigen</string>

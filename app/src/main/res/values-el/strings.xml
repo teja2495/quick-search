@@ -1077,7 +1077,6 @@
     <string name="routines_radius">Εμφάνιση στοιχείων σε ακτίνα</string>
     <string name="routines_no_matches">Δεν βρέθηκαν μέρη. Δοκιμάστε να προσθέσετε την πόλη.</string>
     <string name="routines_search_failed">Η αναζήτηση μερών απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
-    <string name="routines_search_credit">Οι αναζητήσεις αποστέλλονται στο Photon. Δεδομένα τοποθεσιών © συνεισφέροντες του OpenStreetMap.</string>
     <string name="routines_permission_title">Να επιτρέπεται η ακριβής τοποθεσία</string>
     <string name="routines_title">Στοιχεία βάσει ρουτίνας</string>
     <string name="routines_desc">Εμφάνιση επιλεγμένων στοιχείων σε συγκεκριμένη ώρα ή τοποθεσία</string>
