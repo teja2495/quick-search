@@ -12,6 +12,8 @@ import com.tk.quicksearch.search.searchScreen.forOverlayBackground
 import com.tk.quicksearch.search.searchScreen.forPinnedGlanceOnly
 import android.Manifest
 import android.app.Activity
+import com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController
+import com.tk.quicksearch.search.voiceAssistant.rememberVoiceAssistantController
 import com.tk.quicksearch.search.voiceSearch.rememberVoiceInputStarter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -129,6 +131,14 @@ fun SearchRoute(
         .let { if (pinnedGlanceOnly) it.forPinnedGlanceOnly() else it }
     val context = LocalContext.current
     val startVoiceInput = rememberVoiceInputStarter(viewModel::onVoiceQueryChange)
+    val voiceAssistantController =
+        rememberVoiceAssistantController(
+            onQueryChange = viewModel::onQueryChange,
+            onClearQuery = viewModel::clearQuery,
+            onRequestAnswer = viewModel::requestQuickAnswerFromSource,
+        ).takeIf {
+            !pinnedGlanceOnly && uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
+        }
 
     val nicknameUpdateVersion = uiState.nicknameUpdateVersion
     val getAppNickname: (String) -> String? =
@@ -377,6 +387,7 @@ fun SearchRoute(
     Box(modifier = containerModifier) {
         CompositionLocalProvider(
             LocalHomeHorizontalSwipeHandler provides handleHomeHorizontalSwipe,
+            LocalVoiceAssistantController provides voiceAssistantController,
             LocalAllAppsDrawerController provides gestures.allAppsDrawer,
             LocalItemCustomizationRemover provides itemCustomizationRemover,
             LocalAppLockAuthenticator provides requestBiometricAuthentication,

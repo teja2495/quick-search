@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">குரல் தேடலைத் தொடங்கவும்</string>
     <string name="desc_voice_search_stop">கேட்பதை நிறுத்து</string>
     <string name="voice_search_listening">கேட்கிறது…</string>
+    <string name="voice_assistant_title">குரல் உதவியாளர்</string>
+    <string name="voice_assistant_tap_to_speak">பேச தட்டவும்</string>
+    <string name="voice_assistant_show_more_results">மேலும் முடிவுகளைக் காட்டு</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

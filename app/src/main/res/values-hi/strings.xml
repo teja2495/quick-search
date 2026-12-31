@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">वॉइस खोज शुरू करें</string>
     <string name="desc_voice_search_stop">सुनना बंद करें</string>
     <string name="voice_search_listening">सुन रहा है…</string>
+    <string name="voice_assistant_title">वॉइस असिस्टेंट</string>
+    <string name="voice_assistant_tap_to_speak">बोलने के लिए टैप करें</string>
+    <string name="voice_assistant_show_more_results">और परिणाम दिखाएं</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

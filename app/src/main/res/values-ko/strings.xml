@@ -306,6 +306,9 @@
     <string name="desc_voice_search_icon">음성 검색 시작</string>
     <string name="desc_voice_search_stop">음성 인식 중지</string>
     <string name="voice_search_listening">듣는 중…</string>
+    <string name="voice_assistant_title">음성 어시스턴트</string>
+    <string name="voice_assistant_tap_to_speak">탭하여 말하기</string>
+    <string name="voice_assistant_show_more_results">결과 더보기</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

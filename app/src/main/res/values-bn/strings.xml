@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">ভয়েস অনুসন্ধান শুরু করুন</string>
     <string name="desc_voice_search_stop">শোনা বন্ধ করুন</string>
     <string name="voice_search_listening">শোনা হচ্ছে…</string>
+    <string name="voice_assistant_title">ভয়েস অ্যাসিস্ট্যান্ট</string>
+    <string name="voice_assistant_tap_to_speak">কথা বলতে ট্যাপ করুন</string>
+    <string name="voice_assistant_show_more_results">আরও ফলাফল দেখুন</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

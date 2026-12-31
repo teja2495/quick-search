@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Запустить голосовой поиск</string>
     <string name="desc_voice_search_stop">Остановить прослушивание</string>
     <string name="voice_search_listening">Слушаю…</string>
+    <string name="voice_assistant_title">Голосовой помощник</string>
+    <string name="voice_assistant_tap_to_speak">Нажмите, чтобы говорить</string>
+    <string name="voice_assistant_show_more_results">Показать больше результатов</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

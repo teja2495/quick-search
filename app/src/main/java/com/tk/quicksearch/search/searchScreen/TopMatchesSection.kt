@@ -267,7 +267,7 @@ private val NoSegmentBorder = BorderStroke(0.dp, Color.Transparent)
 
 /** Tile at [segment] (index, count). Tiles are set apart by their gap, so they drop the wallpaper outline. */
 @Composable
-private fun segmentStyle(segment: Pair<Int, Int>?): SearchResultCardStyleOverrides =
+internal fun segmentStyle(segment: Pair<Int, Int>?): SearchResultCardStyleOverrides =
     SearchResultCardStyleOverrides(
         shape =
             segment?.let { (index, count) ->
@@ -382,7 +382,7 @@ internal fun openTopMatch(
 }
 
 @Composable
-private fun TopMatchRow(
+internal fun TopMatchRow(
     item: TopMatchItem,
     params: SectionRenderParams,
     isPredicted: Boolean,

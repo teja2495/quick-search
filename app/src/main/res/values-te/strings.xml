@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">వాయిస్ శోధనను ప్రారంభించు</string>
     <string name="desc_voice_search_stop">వినడం ఆపు</string>
     <string name="voice_search_listening">వింటోంది…</string>
+    <string name="voice_assistant_title">వాయిస్ అసిస్టెంట్</string>
+    <string name="voice_assistant_tap_to_speak">మాట్లాడటానికి నొక్కండి</string>
+    <string name="voice_assistant_show_more_results">మరిన్ని ఫలితాలను చూపించు</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

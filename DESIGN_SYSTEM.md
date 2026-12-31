@@ -260,6 +260,15 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
 - **Folder shape.** Folder tiles take the shape of the app icons beside them
   (`rememberAppIconContainerShape`): the user's corner radius when Circular App Icons is on, a circle
   for themed icons, otherwise the device's icon shape.
+- **Voice Assistant.** Material 3 has no voice assistant pattern. `VoiceAssistantLayer`
+  (`search/voiceAssistant/`) covers the search surface with an opaque `surface` (black for AMOLED)
+  tinted by `AiAurora`, in every background and layout mode. The spoken text is the heading at the
+  top (`headlineSmall`, no container, lined up with the card text), with the matches (normal
+  segmented result rows) or the answer card below it and the blob at the bottom, above the close
+  button, and the search underneath is held and not drawn. The blob (`VoiceBlob`) is one AGSL square
+  on Android 13+ and layered gradient paths below. Its movement is integrated per frame from the
+  microphone level, not a spring, is read only while drawing, stops when it rests, and holds a still
+  pose when system animations are off. The search bar shows its button only while TinyASR is on.
 - **All Apps page.** A left or right swipe set to All Apps opens it as a full screen (`AllAppsPage`)
   that follows the finger beside Home, like the Widgets panel and Settings; the opposite swipe or back
   returns. The Apps row in Search Results settings opens the same page with a back arrow. Every other

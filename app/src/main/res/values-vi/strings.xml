@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Bắt đầu tìm kiếm bằng giọng nói</string>
     <string name="desc_voice_search_stop">Ngừng nghe</string>
     <string name="voice_search_listening">Đang nghe…</string>
+    <string name="voice_assistant_title">Trợ lý giọng nói</string>
+    <string name="voice_assistant_tap_to_speak">Nhấn để nói</string>
+    <string name="voice_assistant_show_more_results">Hiện thêm kết quả</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

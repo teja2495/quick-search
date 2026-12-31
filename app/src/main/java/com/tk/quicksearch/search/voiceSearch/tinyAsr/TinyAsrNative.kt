@@ -34,6 +34,15 @@ internal object TinyAsrNative {
     /** How many of the first [count] 16 kHz samples are speech, or negative on an error. */
     external fun speechSamples(detector: Long, samples: FloatArray, count: Int): Int
 
-    /** The likeliest of the comma-separated [candidates], or null when there is no speech. */
-    external fun detectLanguage(detector: Long, samples: FloatArray, count: Int, candidates: String): String?
+    /**
+     * The likeliest of the comma-separated [candidates], or null when there is no speech. Puts its
+     * probability, 0 to 1, in the first element of [confidence]; it's low when none of them fits well.
+     */
+    external fun detectLanguage(
+        detector: Long,
+        samples: FloatArray,
+        count: Int,
+        candidates: String,
+        confidence: FloatArray,
+    ): String?
 }

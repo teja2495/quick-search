@@ -30,6 +30,7 @@ import com.tk.quicksearch.shared.ui.theme.LocalHomeTextColorOverride
 import com.tk.quicksearch.search.contacts.models.ContactCardAction
 import com.tk.quicksearch.search.apps.AppSuggestionTabType
 import com.tk.quicksearch.search.core.DirectDialOption
+import com.tk.quicksearch.searchEngines.SearchEngine
 import com.tk.quicksearch.search.core.SearchTarget
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.models.AppInfo
@@ -45,6 +46,12 @@ import com.tk.quicksearch.search.searchHistory.RecentSearchEntry
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
+import com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController
+import com.tk.quicksearch.search.voiceAssistant.VoiceAnswerActions
+import com.tk.quicksearch.search.voiceAssistant.VoiceAssistantLayer
+import com.tk.quicksearch.search.voiceAssistant.coveredByVoiceAssistant
+import com.tk.quicksearch.search.voiceAssistant.rememberHeldWhile
+import com.tk.quicksearch.search.voiceAssistant.rememberVoiceAssistantCover
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenStateManagement
 import com.tk.quicksearch.search.searchScreen.searchRoute.SearchScreenDialogLogic
 import com.tk.quicksearch.shared.util.ImageAppearanceUtils
@@ -363,6 +370,22 @@ fun SearchScreen(
             }
         }
 
+    // The voice assistant searches through this screen's state, so the content under it keeps its last state.
+    val voiceAssistant = LocalVoiceAssistantController.current
+    val isVoiceAssistantOpen = voiceAssistant?.isOpen == true
+    val voiceAssistantCover = rememberVoiceAssistantCover(voiceAssistant)
+    val shownSearch = rememberHeldWhile(isVoiceAssistantOpen, stateResult)
+    val callPhoneNumber: (String) -> Unit = { phoneNumber ->
+        // Create a temporary ContactInfo to use the call functionality
+        onCallContact(
+            ContactInfo(
+                contactId = -1L,
+                lookupKey = "",
+                displayName = directAnswerContactName,
+                phoneNumbers = listOf(phoneNumber),
+            ),
+        )
+    }
     val routeHomeWidgetEditGuard = LocalHomeWidgetEditGuard.current
     val homeWidgetEditGuard = remember(routeHomeWidgetEditGuard) { routeHomeWidgetEditGuard ?: HomeWidgetEditGuard() }
     CompositionLocalProvider(
@@ -396,32 +419,30 @@ fun SearchScreen(
 
         // Main content
         ProvideSearchNumberPad(
-            manuallySwitched = stateResult.manuallySwitchedToNumberKeyboard,
-            isCalculatorMode = stateResult.effectiveStateForCards.calculatorState.isCalculatorMode,
-            focusRequester = stateResult.searchFocusRequester,
+            manuallySwitched = shownSearch.manuallySwitchedToNumberKeyboard,
+            isCalculatorMode = shownSearch.effectiveStateForCards.calculatorState.isCalculatorMode,
+            focusRequester = shownSearch.searchFocusRequester,
             onToggleManualSwitch = {
-                stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
+                shownSearch.setManuallySwitchedToNumberKeyboard(!shownSearch.manuallySwitchedToNumberKeyboard)
             },
         ) {
         SearchScreenContent(
             modifier =
-                if (wrapsContent) {
-                    Modifier.fillMaxWidth()
-                } else if (isOverlayPresentation) {
-                    Modifier.fillMaxSize()
-                } else {
-                    Modifier.fillMaxSize().welcomeContentReveal()
-                },
-            state = stateResult.effectiveStateForCards,
-            renderingState = stateResult.renderingState,
-            contactsParams = stateResult.sectionParams.contactsParams,
-            filesParams = stateResult.sectionParams.filesParams,
-            appShortcutsParams = stateResult.sectionParams.appShortcutsParams,
-            settingsParams = stateResult.sectionParams.settingsParams,
-            calendarParams = stateResult.sectionParams.calendarParams,
-            notesParams = stateResult.sectionParams.notesParams,
-            remindersParams = stateResult.sectionParams.remindersParams,
-            appsParams = stateResult.sectionParams.appsParams,
+                when {
+                    wrapsContent -> Modifier.fillMaxWidth()
+                    isOverlayPresentation -> Modifier.fillMaxSize()
+                    else -> Modifier.fillMaxSize().welcomeContentReveal()
+                }.coveredByVoiceAssistant(voiceAssistantCover, isVoiceAssistantOpen),
+            state = shownSearch.effectiveStateForCards,
+            renderingState = shownSearch.renderingState,
+            contactsParams = shownSearch.sectionParams.contactsParams,
+            filesParams = shownSearch.sectionParams.filesParams,
+            appShortcutsParams = shownSearch.sectionParams.appShortcutsParams,
+            settingsParams = shownSearch.sectionParams.settingsParams,
+            calendarParams = shownSearch.sectionParams.calendarParams,
+            notesParams = shownSearch.sectionParams.notesParams,
+            remindersParams = shownSearch.sectionParams.remindersParams,
+            appsParams = shownSearch.sectionParams.appsParams,
             onQueryChanged = onQueryChanged,
             onSelectRetainedQueryHandled = onSelectRetainedQueryHandled,
             onRestoreSearchKeyboardHandled = onRestoreSearchKeyboardHandled,
@@ -435,19 +456,9 @@ fun SearchScreen(
             onSearchTargetClick = onSearchTargetClick,
             onSearchEngineLongPress = onSearchEngineLongPress,
             onQuickAnswerEmailClick = onQuickAnswerEmailClick,
-            onOpenPersonalContextDialog = stateResult.openPersonalContextDialog,
+            onOpenPersonalContextDialog = shownSearch.openPersonalContextDialog,
             onWelcomeAnimationCompleted = onWelcomeAnimationCompleted,
-            onPhoneNumberClick = { phoneNumber ->
-                // Create a temporary ContactInfo to use the call functionality
-                val tempContact =
-                    ContactInfo(
-                        contactId = -1L,
-                        lookupKey = "",
-                        displayName = directAnswerContactName,
-                        phoneNumbers = listOf(phoneNumber),
-                    )
-                onCallContact(tempContact)
-            },
+            onPhoneNumberClick = callPhoneNumber,
             onWebSuggestionClick = onWebSuggestionClick,
             onRecentQueryClick = onRecentQueryClick,
             onCustomizeSearchEnginesClick = onCustomizeSearchEnginesClick,
@@ -456,7 +467,7 @@ fun SearchScreen(
             onAiFollowUpSubmit = onAiFollowUpSubmit,
             searchHistoryActions = searchHistoryActions,
             onGeminiModelInfoClick = {
-                val cardsState = stateResult.effectiveStateForCards
+                val cardsState = shownSearch.effectiveStateForCards
                 val customToolId = cardsState.detectedCustomToolId
                 when {
                     customToolId != null -> onOpenCustomToolSettings(customToolId)
@@ -475,12 +486,12 @@ fun SearchScreen(
             onCustomToolSearchClick = onCustomToolSearchClick,
             onTaskerIntentClick = onTaskerIntentClick,
             onKeyboardSwitchToggle = {
-                stateResult.setManuallySwitchedToNumberKeyboard(!stateResult.manuallySwitchedToNumberKeyboard)
+                shownSearch.setManuallySwitchedToNumberKeyboard(!shownSearch.manuallySwitchedToNumberKeyboard)
             },
-            expandedSection = stateResult.expandedSection,
-            manuallySwitchedToNumberKeyboard = stateResult.manuallySwitchedToNumberKeyboard,
-            scrollState = stateResult.scrollState,
-            searchFocusRequester = stateResult.searchFocusRequester,
+            expandedSection = shownSearch.expandedSection,
+            manuallySwitchedToNumberKeyboard = shownSearch.manuallySwitchedToNumberKeyboard,
+            scrollState = shownSearch.scrollState,
+            searchFocusRequester = shownSearch.searchFocusRequester,
             onClearDetectedShortcut = onClearDetectedShortcut,
             onSectionSelected = onSectionSelected,
             isOverlayPresentation = isOverlayPresentation,
@@ -512,6 +523,24 @@ fun SearchScreen(
         )
         }
 
+        if (voiceAssistant != null) {
+            VoiceAssistantLayer(
+                controller = voiceAssistant,
+                cover = voiceAssistantCover,
+                state = stateResult.effectiveStateForCards,
+                renderingState = stateResult.renderingState,
+                sections = stateResult.sectionParams,
+                answerActions =
+                    VoiceAnswerActions(
+                        onSearchOnGoogle = { onSearchTargetClick(it, SearchTarget.Engine(SearchEngine.GOOGLE)) },
+                        onSearchWithAiProvider = onSearchWithAiProvider,
+                        onOpenConfigure = onOpenQuickAnswerConfigure,
+                        onPhoneNumberClick = callPhoneNumber,
+                        onEmailClick = onQuickAnswerEmailClick,
+                    ),
+                onScreenTimeAction = onOtherSearchItemAction,
+            )
+        }
     }
     } // CompositionLocalProvider(LocalImageBackgroundIsDark)
 

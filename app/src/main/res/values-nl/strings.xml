@@ -306,6 +306,9 @@
     <string name="desc_voice_search_icon">Spraakgestuurd zoeken starten</string>
     <string name="desc_voice_search_stop">Stoppen met luisteren</string>
     <string name="voice_search_listening">Luisteren…</string>
+    <string name="voice_assistant_title">Spraakassistent</string>
+    <string name="voice_assistant_tap_to_speak">Tik om te spreken</string>
+    <string name="voice_assistant_show_more_results">Meer resultaten tonen</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

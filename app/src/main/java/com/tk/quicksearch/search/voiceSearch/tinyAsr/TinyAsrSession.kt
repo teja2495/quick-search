@@ -144,7 +144,8 @@ internal class TinyAsrSession(
             unknown.add(samples)
             when (unknown.next(at)) {
                 TinyAsrLanguageWait.Next.KEEP_LISTENING -> return
-                TinyAsrLanguageWait.Next.DETECT -> if (!chooseLanguage(unknown, at)) return
+                TinyAsrLanguageWait.Next.TRY_DETECTING -> if (!chooseLanguage(unknown, at, mustDecide = false)) return
+                TinyAsrLanguageWait.Next.DECIDE -> if (!chooseLanguage(unknown, at, mustDecide = true)) return
                 TinyAsrLanguageWait.Next.GIVE_UP -> {
                     isRecording = false
                     finish()
@@ -165,15 +166,18 @@ internal class TinyAsrSession(
         val at = samplesHeard.toDouble() / SAMPLE_RATE
         val unknown = unknownLanguage
         // Stopped before the language was known, such as right after a short word.
-        if (unknown != null && unknown.hasSpeech() && !chooseLanguage(unknown, at)) return
+        if (unknown != null && unknown.hasSpeech() && !chooseLanguage(unknown, at, mustDecide = true)) return
         if (unknownLanguage == null) TinyAsrEngine.finish()?.let { deliver(it, at) }
         close()
         post(onEnd)
     }
 
-    /** Starts transcribing everything heard so far in the language that was spoken. */
-    private fun chooseLanguage(unknown: UnknownLanguage, at: Double): Boolean {
-        val language = unknown.detect(models.languages)
+    /**
+     * Starts transcribing everything heard so far in the language that was spoken. Returns false when
+     * that isn't clear yet, or when the model can't be opened, which ends the session.
+     */
+    private fun chooseLanguage(unknown: UnknownLanguage, at: Double, mustDecide: Boolean): Boolean {
+        val language = unknown.detect(models.languages, mustDecide) ?: return false
         if (!tryOpening { TinyAsrEngine.openSession(language, models.voiceDetectorFile) }) return false
         unknownLanguage = null
         transcript.waitForWordsFrom(at)
@@ -227,10 +231,12 @@ internal class TinyAsrSession(
 
         fun hasSpeech(): Boolean = TinyAsrEngine.speechSeconds(samples, count) > 0
 
-        /** The likeliest of [languages]; the first one when it can't be told. */
-        fun detect(languages: List<TinyAsrReadyModel>): TinyAsrReadyModel {
-            val code = TinyAsrEngine.detectLanguage(samples, count, languages.map { it.detectorCode })
-            return languages.firstOrNull { it.detectorCode == code } ?: languages.first()
+        /** Which of [languages] is spoken; see [chooseSpokenLanguage]. */
+        fun detect(languages: List<TinyAsrReadyModel>, mustDecide: Boolean): TinyAsrReadyModel? {
+            val candidates = languages.map { it.detectorCode }
+            val code =
+                chooseSpokenLanguage(TinyAsrEngine.detectLanguage(samples, count, candidates), candidates, mustDecide)
+            return languages.firstOrNull { it.detectorCode == code }
         }
 
         fun audio(): FloatArray = samples.copyOf(count)

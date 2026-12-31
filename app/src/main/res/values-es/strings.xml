@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Iniciar búsqueda por voz</string>
     <string name="desc_voice_search_stop">Dejar de escuchar</string>
     <string name="voice_search_listening">Escuchando…</string>
+    <string name="voice_assistant_title">Asistente de voz</string>
+    <string name="voice_assistant_tap_to_speak">Toca para hablar</string>
+    <string name="voice_assistant_show_more_results">Mostrar más resultados</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

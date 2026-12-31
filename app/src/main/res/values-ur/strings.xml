@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">آواز سے تلاش شروع کریں</string>
     <string name="desc_voice_search_stop">سننا بند کریں</string>
     <string name="voice_search_listening">سنا جا رہا ہے…</string>
+    <string name="voice_assistant_title">وائس اسسٹنٹ</string>
+    <string name="voice_assistant_tap_to_speak">بولنے کے لیے تھپتھپائیں</string>
+    <string name="voice_assistant_show_more_results">مزید نتائج دکھائیں</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

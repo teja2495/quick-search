@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Mulai pencarian suara</string>
     <string name="desc_voice_search_stop">Berhenti mendengarkan</string>
     <string name="voice_search_listening">Mendengarkan…</string>
+    <string name="voice_assistant_title">Asisten suara</string>
+    <string name="voice_assistant_tap_to_speak">Ketuk untuk berbicara</string>
+    <string name="voice_assistant_show_more_results">Tampilkan hasil lainnya</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

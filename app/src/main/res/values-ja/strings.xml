@@ -306,6 +306,9 @@
     <string name="desc_voice_search_icon">音声検索を開始</string>
     <string name="desc_voice_search_stop">聞き取りを停止</string>
     <string name="voice_search_listening">聞き取り中…</string>
+    <string name="voice_assistant_title">音声アシスタント</string>
+    <string name="voice_assistant_tap_to_speak">タップして話す</string>
+    <string name="voice_assistant_show_more_results">検索結果をさらに表示</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

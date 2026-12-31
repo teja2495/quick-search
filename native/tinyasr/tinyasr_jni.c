@@ -161,20 +161,24 @@ JNIEXPORT jint JNICALL JNI_FN(speechSamples)(JNIEnv *env, jobject self, jlong de
     return (jint)length;
 }
 
-// The likeliest of the comma-separated candidates, or null when there is no speech.
+// The likeliest of the comma-separated candidates, or null when there is no speech. Its probability goes to
+// the first element of confidence.
 JNIEXPORT jstring JNICALL JNI_FN(detectLanguage)(JNIEnv *env, jobject self, jlong detector, jfloatArray samples,
-                                                 jint count, jstring candidates) {
+                                                 jint count, jstring candidates, jfloatArray confidence) {
     if (count <= 0 || count > (*env)->GetArrayLength(env, samples)) return NULL;
     const char *codes = (*env)->GetStringUTFChars(env, candidates, NULL);
     if (codes == NULL) return NULL;
     char language[32] = "";
+    float probability = 0;
     int32_t result = -1;
     jfloat *audio = (*env)->GetFloatArrayElements(env, samples, NULL);
     if (audio != NULL) {
         result = tinylid_detect((const TinylidModel *)(intptr_t)detector, audio, (size_t)count, codes, language,
-                                sizeof language, NULL);
+                                sizeof language, &probability);
         (*env)->ReleaseFloatArrayElements(env, samples, audio, JNI_ABORT);
     }
     (*env)->ReleaseStringUTFChars(env, candidates, codes);
-    return result == 1 ? (*env)->NewStringUTF(env, language) : NULL;
+    if (result != 1) return NULL;
+    (*env)->SetFloatArrayRegion(env, confidence, 0, 1, &probability);
+    return (*env)->NewStringUTF(env, language);
 }

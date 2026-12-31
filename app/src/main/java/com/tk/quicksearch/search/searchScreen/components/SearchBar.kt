@@ -408,6 +408,7 @@ internal fun PersistentSearchBar(
 
     val pageSettled = LocalRootPageSettled.current
     val latestPageSettled = rememberUpdatedState(pageSettled)
+    val voiceAssistant = com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController.current
     val skipLaunchAutoFocus = LocalSearchReturningFromInAppPage.current
     LaunchedEffect(autoFocusOnStart, hasLaidOutSearchField, pageSettled) {
         if (!pageSettled || hasCompletedStartupAutoFocus) return@LaunchedEffect
@@ -442,7 +443,7 @@ internal fun PersistentSearchBar(
                             if (
                                 autoFocusOnStart &&
                                 hasCompletedStartupAutoFocus &&
-                                latestPageSettled.value &&
+                                latestPageSettled.value && voiceAssistant?.isOpen != true &&
                                 (context as? HomeActivity)?.consumeResumeAutoFocusSuppression() != true
                             ) {
                                 focusRequester.requestFocus()

@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Έναρξη φωνητικής αναζήτησης</string>
     <string name="desc_voice_search_stop">Διακοπή ακρόασης</string>
     <string name="voice_search_listening">Ακρόαση…</string>
+    <string name="voice_assistant_title">Φωνητικός βοηθός</string>
+    <string name="voice_assistant_tap_to_speak">Πατήστε για να μιλήσετε</string>
+    <string name="voice_assistant_show_more_results">Εμφάνιση περισσότερων αποτελεσμάτων</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

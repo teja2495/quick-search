@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">بدء البحث الصوتي</string>
     <string name="desc_voice_search_stop">إيقاف الاستماع</string>
     <string name="voice_search_listening">جارٍ الاستماع…</string>
+    <string name="voice_assistant_title">المساعد الصوتي</string>
+    <string name="voice_assistant_tap_to_speak">انقر للتحدث</string>
+    <string name="voice_assistant_show_more_results">عرض المزيد من النتائج</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

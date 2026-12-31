@@ -296,6 +296,9 @@
     <string name="desc_voice_search_icon">เริ่มค้นหาด้วยเสียง</string>
     <string name="desc_voice_search_stop">หยุดฟัง</string>
     <string name="voice_search_listening">กำลังฟัง…</string>
+    <string name="voice_assistant_title">ผู้ช่วยเสียง</string>
+    <string name="voice_assistant_tap_to_speak">แตะเพื่อพูด</string>
+    <string name="voice_assistant_show_more_results">แสดงผลลัพธ์เพิ่มเติม</string>
     <string name="app_suggestions_tab_new_updated">ใหม่/อัปเดต</string>
     <string name="app_suggestions_tab_pinned">ปักหมุด</string>
     <string name="app_suggestions_tab_recent">ล่าสุด</string>

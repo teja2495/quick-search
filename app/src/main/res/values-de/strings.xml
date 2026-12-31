@@ -307,6 +307,9 @@
     <string name="desc_voice_search_icon">Sprachsuche starten</string>
     <string name="desc_voice_search_stop">Zuhören beenden</string>
     <string name="voice_search_listening">Hört zu…</string>
+    <string name="voice_assistant_title">Sprachassistent</string>
+    <string name="voice_assistant_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="voice_assistant_show_more_results">Weitere Ergebnisse anzeigen</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

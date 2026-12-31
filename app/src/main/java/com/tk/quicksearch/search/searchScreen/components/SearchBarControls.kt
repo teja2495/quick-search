@@ -10,6 +10,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import com.tk.quicksearch.search.voiceAssistant.LocalVoiceAssistantController
 import com.tk.quicksearch.shared.ui.components.AppIconButton
 import com.tk.quicksearch.shared.ui.components.AppPlainTooltip
 import com.tk.quicksearch.shared.ui.theme.AppMotion
@@ -362,7 +363,11 @@ internal fun SearchBarTrailingIcon(
                     )
                 }
 
-            SearchBarTrailingAction.Mic -> SearchBarMicIconButton(iconColor = iconColor, onClick = onMic)
+            SearchBarTrailingAction.Mic ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SearchBarMicIconButton(iconColor = iconColor, onClick = onMic)
+                    SearchBarVoiceAssistantIconButton(iconColor = iconColor)
+                }
 
             SearchBarTrailingAction.Settings -> SearchBarSettingsIconButton(iconColor = iconColor, onClick = onSettings)
 
@@ -371,6 +376,7 @@ internal fun SearchBarTrailingIcon(
             SearchBarTrailingAction.MicAndSettings ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SearchBarMicIconButton(iconColor = iconColor, onClick = onMic)
+                    SearchBarVoiceAssistantIconButton(iconColor = iconColor)
                     VerticalDivider(
                         modifier = Modifier.height(DesignTokens.SpacingXXLarge),
                         thickness = DesignTokens.BorderWidth,
@@ -382,6 +388,26 @@ internal fun SearchBarTrailingIcon(
             SearchBarTrailingAction.None -> Unit
         }
         }
+    }
+}
+
+/** Opens the voice assistant. Draws nothing where it isn't offered, such as while TinyASR is off. */
+@Composable
+private fun SearchBarVoiceAssistantIconButton(iconColor: Color) {
+    val voiceAssistant = LocalVoiceAssistantController.current ?: return
+    val strongHaptic = hapticStrong(LocalView.current)
+    AppIconButton(
+        onClick = {
+            strongHaptic()
+            voiceAssistant.open()
+        },
+        tooltip = stringResource(R.string.voice_assistant_title),
+    ) {
+        Icon(
+            imageVector = MaterialSymbols.GraphicEq,
+            contentDescription = stringResource(R.string.voice_assistant_title),
+            tint = iconColor,
+        )
     }
 }
 

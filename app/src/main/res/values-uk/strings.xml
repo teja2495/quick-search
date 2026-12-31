@@ -305,6 +305,9 @@
     <string name="desc_voice_search_icon">Розпочати голосовий пошук</string>
     <string name="desc_voice_search_stop">Припинити слухати</string>
     <string name="voice_search_listening">Слухаю…</string>
+    <string name="voice_assistant_title">Голосовий помічник</string>
+    <string name="voice_assistant_tap_to_speak">Торкніться, щоб говорити</string>
+    <string name="voice_assistant_show_more_results">Показати більше результатів</string>
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
          ============================================================================ -->

@@ -59,8 +59,12 @@ internal object TinyAsrEngine {
         TinyAsrNative.speechSamples(detector, samples, count).coerceAtLeast(0).toDouble() / SAMPLE_RATE
 
     /** Which of [candidates] is spoken, or null when that can't be told. After [openDetector]. */
-    fun detectLanguage(samples: FloatArray, count: Int, candidates: List<String>): String? =
-        TinyAsrNative.detectLanguage(detector, samples, count, candidates.joinToString(","))
+    fun detectLanguage(samples: FloatArray, count: Int, candidates: List<String>): TinyAsrDetectedLanguage? {
+        val confidence = FloatArray(1)
+        return TinyAsrNative
+            .detectLanguage(detector, samples, count, candidates.joinToString(","), confidence)
+            ?.let { TinyAsrDetectedLanguage(it, confidence[0]) }
+    }
 
     /** Loads the model if needed and starts listening in its language. Throws when it can't. */
     fun openSession(model: TinyAsrReadyModel, voiceDetector: File) {

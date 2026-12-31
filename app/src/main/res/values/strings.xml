@@ -311,6 +311,9 @@
     <string name="desc_voice_search_icon">Start voice search</string>
     <string name="desc_voice_search_stop">Stop listening</string>
     <string name="voice_search_listening">Listening…</string>
+    <string name="voice_assistant_title">Voice Assistant</string>
+    <string name="voice_assistant_tap_to_speak">Tap to speak</string>
+    <string name="voice_assistant_show_more_results">Show more results</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
