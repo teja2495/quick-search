@@ -33,6 +33,9 @@ class HomeActivity : MainActivity() {
 
     private var suppressNextResumeAutoFocus = false
 
+    /** True from onStop until the next onResume, so onNewIntent can tell a return from another app. */
+    private var isReturningFromStop = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         canShowSystemWallpaperBackdrop = isDefaultHomeApp()
         if (canShowSystemWallpaperBackdrop) {
@@ -47,9 +50,12 @@ class HomeActivity : MainActivity() {
     override fun onNewIntent(intent: Intent) {
         // A Home gesture while Home is already on screen arrives here with the activity only
         // paused (not stopped). Treat it as "dismiss the keyboard" instead of a no-op. Returning
-        // Home from another app finds the activity stopped and keeps its normal keyboard behavior.
+        // Home from another app keeps its normal keyboard behavior. The lifecycle state alone can't
+        // tell the two apart: Android restarts a stopped activity before delivering the intent, and
+        // the insets can still report the keyboard that was open when Home was left.
         val isHomeGestureWhileVisible =
-            intent.action == Intent.ACTION_MAIN &&
+            !isReturningFromStop &&
+                intent.action == Intent.ACTION_MAIN &&
                 intent.hasCategory(Intent.CATEGORY_HOME) &&
                 lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
         val isKeyboardVisible =
@@ -69,6 +75,16 @@ class HomeActivity : MainActivity() {
         val suppress = suppressNextResumeAutoFocus
         suppressNextResumeAutoFocus = false
         return suppress
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isReturningFromStop = false
+    }
+
+    override fun onStop() {
+        super.onStop()
+        isReturningFromStop = true
     }
 
     override fun onPause() {
