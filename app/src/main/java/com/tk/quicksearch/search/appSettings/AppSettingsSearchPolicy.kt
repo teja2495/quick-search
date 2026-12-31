@@ -26,6 +26,7 @@ enum class AppSettingVisibilityRule {
     APP_SUGGESTION_TABS,
     AI_PROVIDER,
     DECISION_MODEL,
+    ROUTINES,
     PLACE_FINDER_LOCATION,
     FUZZY_SEARCH,
     APP_RESULT_ROWS,

@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -106,6 +107,7 @@ internal data class DecisionModelState(
 /** The decision model in use, or null when no configured provider has a Decisions API. */
 @Composable
 internal fun rememberDecisionModelState(configuredProviderIds: Set<QuickAnswerLlmProviderId>): DecisionModelState? {
+    if (!FeatureFlag.DECISION_MODEL.isEnabled) return null
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     val providerIds =

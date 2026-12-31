@@ -9,6 +9,7 @@ import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
 
 internal const val APP_SETTINGS_RESULT_LIMIT = 25
@@ -165,7 +166,8 @@ class AppSettingsSearchHandler(
                 AppSettingVisibilityRule.AI_PROVIDER ->
                     userPreferences.hasConfiguredAiProviderHint()
                 AppSettingVisibilityRule.DECISION_MODEL ->
-                    userPreferences.hasDecisionModelProviderHint()
+                    FeatureFlag.DECISION_MODEL.isEnabled && userPreferences.hasDecisionModelProviderHint()
+                AppSettingVisibilityRule.ROUTINES -> FeatureFlag.ROUTINES.isEnabled
                 AppSettingVisibilityRule.PLACE_FINDER_LOCATION ->
                     userPreferences.hasConfiguredAiProviderHint() &&
                         userPreferences.isBooleanSettingEnabled(PlaceFinderSetting)
@@ -225,6 +227,7 @@ class AppSettingsSearchHandler(
         val PAGE_EXCLUDED_ITEMS = AppSettingsTarget.Page(SettingsDetailType.EXCLUDED_ITEMS)
         val PAGE_NICKNAMES = AppSettingsTarget.Page(SettingsDetailType.NICKNAMES)
         val PAGE_TRIGGERS = AppSettingsTarget.Page(SettingsDetailType.TRIGGERS)
+        val PAGE_ROUTINES = AppSettingsTarget.Page(SettingsDetailType.ROUTINES)
         val PAGE_GEMINI_API_CONFIG = AppSettingsTarget.Page(SettingsDetailType.GEMINI_API_CONFIG)
         val OPEN_KEYBOARD_BUTTON_ID = BooleanSettings.OPEN_KEYBOARD_BUTTON.setting.searchId
         val KEYBOARD_RECENT_APPS_ONLY_ID = BooleanSettings.KEYBOARD_RECENT_APPS_ONLY.setting.searchId
@@ -261,6 +264,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.AI_PROVIDER
                 setting.destination == AppSettingsRouteAction.DECISION_MODEL ->
                     AppSettingVisibilityRule.DECISION_MODEL
+                setting.destination == PAGE_ROUTINES ->
+                    AppSettingVisibilityRule.ROUTINES
                 setting.id == PLACE_FINDER_LOCATION_ID ->
                     AppSettingVisibilityRule.PLACE_FINDER_LOCATION
                 setting.toggleKey == AppSettingsToggleKey.FUZZY_SEARCH ->

@@ -2,6 +2,7 @@ package com.tk.quicksearch.settings.settingsDetailScreen
 
 import com.tk.quicksearch.settings.aiSettings.AiApiKeyRequiredDialog
 import com.tk.quicksearch.settings.calendarSettings.CalendarEventsBottomBar
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.ui.components.AppButtonTone
 import androidx.compose.material3.Icon
 import android.Manifest
@@ -379,7 +380,7 @@ fun AtAGlanceSettingsSection(
     val routinesTitle = stringResource(R.string.routines_title)
     val routinesDescription = stringResource(R.string.routines_desc)
     val routinesRow =
-        onOpenRoutines?.takeIf { BuildConfig.DEVICE_LOCATION }?.let { onOpen ->
+        onOpenRoutines?.takeIf { BuildConfig.DEVICE_LOCATION && FeatureFlag.ROUTINES.isEnabled }?.let { onOpen ->
             GlanceToggle("$routinesTitle $routinesDescription") { isFirst, isLast ->
                 SettingsToggleRow(
                     title = routinesTitle,

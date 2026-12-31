@@ -8,6 +8,14 @@ package com.tk.quicksearch.shared.featureFlags
  * Read `shared/featureFlags/feature-flags.md` before adding or removing one.
  */
 enum class FeatureFlag {
+    /** Routine-based Items: At a Glance shows chosen items at a set time or place, set up in its settings. */
+    ROUTINES,
+
+    /** The voice assistant button next to the search bar's mic, and the assistant it opens. */
+    VOICE_ASSISTANT,
+
+    /** The Decision Model picker in AI provider settings and in search results. */
+    DECISION_MODEL,
     ;
 
     /** Observable from Compose. Read it at the point of use instead of storing the result. */

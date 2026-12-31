@@ -16,6 +16,7 @@ import com.tk.quicksearch.routines.LocationArea
 import com.tk.quicksearch.routines.LocationPresence
 import com.tk.quicksearch.routines.Routine
 import com.tk.quicksearch.routines.RoutineRepository
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonIcon
@@ -37,7 +38,7 @@ internal class RoutineGlanceItem(
 /** The items of every routine whose time, days, and place all match now. */
 @Composable
 internal fun rememberRoutinesGlance(enabled: Boolean): List<RoutineGlanceItem> {
-    if (!BuildConfig.DEVICE_LOCATION) return emptyList()
+    if (!BuildConfig.DEVICE_LOCATION || !FeatureFlag.ROUTINES.isEnabled) return emptyList()
     val appContext = LocalContext.current.applicationContext
     val lifecycleOwner = LocalLifecycleOwner.current
     val repository = remember(appContext) { RoutineRepository(appContext) }

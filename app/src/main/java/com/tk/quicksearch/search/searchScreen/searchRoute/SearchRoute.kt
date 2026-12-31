@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen.searchRoute
 import com.tk.quicksearch.search.nudge.performNudgeAction
 import com.tk.quicksearch.search.searchHistory.SearchHistoryActions
 import com.tk.quicksearch.search.apps.AllAppsDrawerController
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.shared.ui.components.LocalOpenPopupTracker
 import com.tk.quicksearch.shared.ui.components.rememberSearchSurfacePopupTracker
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
@@ -133,7 +134,9 @@ fun SearchRoute(
     val startVoiceInput = rememberVoiceInputStarter(viewModel::onVoiceQueryChange)
     val voiceAssistantController =
         rememberVoiceAssistantController(viewModel).takeIf {
-            !pinnedGlanceOnly && uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
+            FeatureFlag.VOICE_ASSISTANT.isEnabled &&
+                !pinnedGlanceOnly &&
+                uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
         }
 
     val nicknameUpdateVersion = uiState.nicknameUpdateVersion

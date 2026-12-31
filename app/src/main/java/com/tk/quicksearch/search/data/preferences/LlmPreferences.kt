@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.data.preferences
 
 import android.content.Context
 import android.util.Log
+import com.tk.quicksearch.shared.featureFlags.FeatureFlag
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderId
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerLlmProviderRegistry
 import com.tk.quicksearch.tools.quickAnswer.LegacyPersonalContext
@@ -135,7 +136,11 @@ class LlmPreferences(
 
     /** The decision model the user picked, or null to follow the default. */
     fun getDecisionModelSelection(): LlmModelSelection? =
-        prefs.getString(KEY_DECISION_MODEL, null)?.let(LlmModelSelection::decode)
+        if (FeatureFlag.DECISION_MODEL.isEnabled) {
+            prefs.getString(KEY_DECISION_MODEL, null)?.let(LlmModelSelection::decode)
+        } else {
+            null
+        }
 
     fun setDecisionModelSelection(selection: LlmModelSelection) =
         prefs.edit().putString(KEY_DECISION_MODEL, selection.encode()).apply()
