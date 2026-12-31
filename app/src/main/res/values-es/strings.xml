@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Asistente de voz</string>
     <string name="voice_assistant_tap_to_speak">Toca para hablar</string>
     <string name="voice_assistant_show_more_results">Mostrar más resultados</string>
+    <string name="voice_assistant_calling">Llamando a %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">No se puede llamar a %1$s por %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">No se puede hacer una videollamada a %1$s por %2$s</string>
+    <string name="voice_assistant_cannot_video_call">No se puede hacer una videollamada a %1$s</string>
+    <string name="voice_assistant_cannot_message_on">No se puede enviar un mensaje a %1$s por %2$s</string>
+    <string name="voice_assistant_cannot_email">No se puede enviar un correo a %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarma configurada para las %1$s</string>
+    <string name="voice_assistant_note_saved">Nota guardada</string>
+    <string name="voice_assistant_save_failed">No se pudo guardar</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

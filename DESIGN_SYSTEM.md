@@ -269,6 +269,12 @@ to solid (`LocalInsetCardSolidFraction`) so the card and the pad read as one sur
   on Android 13+ and layered gradient paths below. Its movement is integrated per frame from the
   microphone level, not a spring, is read only while drawing, stops when it rests, and holds a still
   pose when system animations are off. The search bar shows its button only while TinyASR is on.
+  Tools, extensions, and answers use the search screen's own cards. A call first shows the contact's photo in
+  a `CircularWavyProgressIndicator` that runs out over 3 seconds (longer when accessibility settings ask for
+  it), with "Calling …", the number or the kind of app call, and a tonal Cancel button; other actions run at once and
+  leave a confirmation card (icon, `titleMedium`, `bodyMedium`). Something that can't be done, such as calling
+  a contact who isn't on WhatsApp, says so on the same card with an `onSurfaceVariant` info icon
+  (`VoiceAssistantCards.kt`).
 - **All Apps page.** A left or right swipe set to All Apps opens it as a full screen (`AllAppsPage`)
   that follows the finger beside Home, like the Widgets panel and Settings; the opposite swipe or back
   returns. The Apps row in Search Results settings opens the same page with a back arrow. Every other

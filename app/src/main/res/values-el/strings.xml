@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Φωνητικός βοηθός</string>
     <string name="voice_assistant_tap_to_speak">Πατήστε για να μιλήσετε</string>
     <string name="voice_assistant_show_more_results">Εμφάνιση περισσότερων αποτελεσμάτων</string>
+    <string name="voice_assistant_calling">Κλήση: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Δεν είναι δυνατή η κλήση στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Δεν είναι δυνατή η βιντεοκλήση στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Δεν είναι δυνατή η βιντεοκλήση: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Δεν είναι δυνατή η αποστολή μηνύματος στο %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Δεν είναι δυνατή η αποστολή email: %1$s</string>
+    <string name="voice_assistant_alarm_set">Το ξυπνητήρι ορίστηκε για τις %1$s</string>
+    <string name="voice_assistant_note_saved">Η σημείωση αποθηκεύτηκε</string>
+    <string name="voice_assistant_save_failed">Δεν ήταν δυνατή η αποθήκευση</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

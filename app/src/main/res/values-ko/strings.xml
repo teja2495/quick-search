@@ -309,6 +309,15 @@
     <string name="voice_assistant_title">음성 어시스턴트</string>
     <string name="voice_assistant_tap_to_speak">탭하여 말하기</string>
     <string name="voice_assistant_show_more_results">결과 더보기</string>
+    <string name="voice_assistant_calling">%1$s에게 전화 거는 중…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s에서 %1$s에게 전화할 수 없습니다</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s에서 %1$s에게 영상 통화를 걸 수 없습니다</string>
+    <string name="voice_assistant_cannot_video_call">%1$s에게 영상 통화를 걸 수 없습니다</string>
+    <string name="voice_assistant_cannot_message_on">%2$s에서 %1$s에게 메시지를 보낼 수 없습니다</string>
+    <string name="voice_assistant_cannot_email">%1$s에게 이메일을 보낼 수 없습니다</string>
+    <string name="voice_assistant_alarm_set">%1$s 알람이 설정되었습니다</string>
+    <string name="voice_assistant_note_saved">메모가 저장되었습니다</string>
+    <string name="voice_assistant_save_failed">저장하지 못했습니다</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

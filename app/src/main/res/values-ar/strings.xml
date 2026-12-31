@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">المساعد الصوتي</string>
     <string name="voice_assistant_tap_to_speak">انقر للتحدث</string>
     <string name="voice_assistant_show_more_results">عرض المزيد من النتائج</string>
+    <string name="voice_assistant_calling">جارٍ الاتصال بـ %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">لا يمكن الاتصال بـ %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">لا يمكن إجراء مكالمة فيديو مع %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_video_call">لا يمكن إجراء مكالمة فيديو مع %1$s</string>
+    <string name="voice_assistant_cannot_message_on">لا يمكن مراسلة %1$s عبر %2$s</string>
+    <string name="voice_assistant_cannot_email">لا يمكن إرسال بريد إلكتروني إلى %1$s</string>
+    <string name="voice_assistant_alarm_set">تم ضبط المنبه على %1$s</string>
+    <string name="voice_assistant_note_saved">تم حفظ الملاحظة</string>
+    <string name="voice_assistant_save_failed">تعذّر الحفظ</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

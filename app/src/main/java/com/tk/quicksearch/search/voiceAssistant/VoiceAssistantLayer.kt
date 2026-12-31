@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,10 +25,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tk.quicksearch.reminders.rememberFirstReminderPermissionFlow
 import com.tk.quicksearch.search.core.ResultCardStyle
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
@@ -51,8 +54,11 @@ import com.tk.quicksearch.tools.quickAnswer.LocalAnswerAurora
 import com.tk.quicksearch.tools.quickAnswer.rememberAnswerAuroraState
 import kotlinx.coroutines.delay
 
-/** Wait for a new query to reach every search before deciding that it found nothing. */
-private const val NoMatchConfirmMillis = 350L
+/** Wait after listening ends, so the last words and their matches are in. */
+private const val SpeechEndMillis = 350L
+
+/** Accessibility settings can ask for no time limit at all, but a call still has to go out. */
+private const val MaxCallDelayMillis = 30_000L
 
 /** How much of the aurora tints the backdrop behind the blob. */
 private const val BackdropTint = 0.12f
@@ -149,35 +155,20 @@ internal fun VoiceAssistantLayer(
         LocalAnswerAurora provides rememberAnswerAuroraState(state.QuickAnswerState),
     ) {
         val live = rememberVoiceAssistantMatches(state, renderingState, sections)
-        val needsAnswer =
-            controller.isOpen &&
-                needsVoiceAssistantAnswer(
-                    transcript = controller.transcript,
-                    query = state.query,
-                    isListening = isListening,
-                    isSettled = live.isSettled,
-                    hasMatches = live.items.isNotEmpty(),
-                    answerStatus = state.QuickAnswerState.status,
-                )
-        LaunchedEffect(needsAnswer, controller.transcript) {
-            if (!needsAnswer) return@LaunchedEffect
-            delay(NoMatchConfirmMillis)
-            controller.requestAnswer(
-                controller.transcript,
-                voiceAssistantAnswerSource(state.quickAnswerSource, state.hasApiKey),
-            )
-        }
-        // Closing clears the query. Hold the last results, so they fade out instead of vanishing.
-        val results = rememberHeldWhile(!controller.isOpen, voiceResults(live, state.QuickAnswerState))
+        val router = controller.router
+        ConnectRouter(controller, router, VoiceSearch(state, live), isListening, answerActions)
+        val results = rememberShownVoiceResults(controller.isOpen, router.phase, voiceResults(router.phase, live, state))
         VoiceAssistantScreen(
             transcript = controller.transcript,
             isListening = isListening && controller.isOpen,
-            isThinking = controller.isOpen && results.isThinking(needsAnswer),
+            isThinking = controller.isOpen && router.phase.isThinking(state.QuickAnswerState),
             results = results,
             state = state,
             answerActions = answerActions,
             onScreenTimeAction = onScreenTimeAction,
             onBlobClick = controller::toggleListening,
+            onCancelCall = router::cancelCall,
+            callDelayMillis = router.callDelayMillis,
             onShowMoreResults = controller::showMoreResults,
             onClose = { controller.close() },
             modifier =
@@ -190,6 +181,54 @@ internal fun VoiceAssistantLayer(
             contentProgress = { cover.progress.value },
         )
     }
+}
+
+/** Hands the router what it needs from the screen, and starts it once the user has finished speaking. */
+@Composable
+private fun ConnectRouter(
+    controller: VoiceAssistantController,
+    router: VoiceAssistantRouter,
+    search: VoiceSearch,
+    isListening: Boolean,
+    answerActions: VoiceAnswerActions,
+) {
+    val requestReminderPermissions = rememberFirstReminderPermissionFlow()
+    val accessibilityManager = LocalAccessibilityManager.current
+    SideEffect {
+        router.search = search.takeIf { controller.isOpen }
+        router.callNumber = answerActions.onPhoneNumberClick
+        router.onReminderCreated = requestReminderPermissions
+        router.callDelayMillis =
+            (
+                accessibilityManager?.calculateRecommendedTimeoutMillis(
+                    originalTimeoutMillis = VoiceAssistantRouter.CALL_DELAY_MS,
+                    containsText = true,
+                    containsControls = true,
+                ) ?: VoiceAssistantRouter.CALL_DELAY_MS
+            ).coerceAtMost(MaxCallDelayMillis)
+    }
+    LaunchedEffect(controller, controller.isOpen, controller.speechVersion, isListening) {
+        when {
+            !controller.isOpen -> router.reset()
+            isListening -> router.interrupt()
+            controller.hasNewRequest -> {
+                delay(SpeechEndMillis)
+                router.respond(controller.transcript)
+            }
+        }
+    }
+}
+
+/**
+ * The results to draw. Closing clears the query, so the last ones stay to fade out, and matches stay while the assistant
+ * thinks, as they are often what it settles on.
+ */
+@Composable
+private fun rememberShownVoiceResults(isOpen: Boolean, phase: VoicePhase, current: VoiceResults): VoiceResults {
+    val shown = remember { HeldValue(current) }
+    val isHeld = !isOpen || (phase is VoicePhase.Thinking && shown.value is VoiceResults.Matches)
+    if (!isHeld) shown.value = current
+    return shown.value
 }
 
 @Composable

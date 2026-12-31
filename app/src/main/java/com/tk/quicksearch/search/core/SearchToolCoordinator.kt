@@ -632,9 +632,9 @@ internal class SearchToolCoordinator(
     }
 
     /** Looks up the typed place. Runs only from its alias: on submit, or at once when the alias follows the query. */
-    fun executePlaceFinder() {
+    fun executePlaceFinder(requiresAlias: Boolean = true) {
         val trimmedQuery = currentQueryProvider().trim()
-        if (trimmedQuery.isBlank() || !toolAliasStateProvider().lockedPlaceFinderAlias) return
+        if (trimmedQuery.isBlank() || (requiresAlias && !toolAliasStateProvider().lockedPlaceFinderAlias)) return
 
         clearInformationCardsExcept(SearchViewModel.ActiveInformationCard.PLACE_FINDER)
         placeFinderJob?.cancel()

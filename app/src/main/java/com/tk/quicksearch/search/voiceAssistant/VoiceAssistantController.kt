@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -24,10 +25,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
+import com.tk.quicksearch.search.core.SearchViewModel
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
 import com.tk.quicksearch.search.voiceSearch.VoiceRecognitionSession
 import com.tk.quicksearch.shared.ui.components.AppMessages
-import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 
 /** The voice assistant of the search surface being shown, or null where it isn't offered. */
 internal val LocalVoiceAssistantController = staticCompositionLocalOf<VoiceAssistantController?> { null }
@@ -37,7 +38,9 @@ internal val LocalVoiceAssistantController = staticCompositionLocalOf<VoiceAssis
  * shows the same results as typing, and Show more results only has to step out of the way.
  */
 @Stable
-internal class VoiceAssistantController {
+internal class VoiceAssistantController(internal val actions: VoiceAssistantActions) {
+    val router = VoiceAssistantRouter(this)
+
     var isOpen by mutableStateOf(false)
         private set
 
@@ -49,9 +52,14 @@ internal class VoiceAssistantController {
     var closesInstantly by mutableStateOf(false)
         private set
 
-    internal var onQueryChange: (String) -> Unit = {}
-    internal var onClearQuery: () -> Unit = {}
-    internal var onRequestAnswer: (String, QuickAnswerSource) -> Unit = { _, _ -> }
+    /** Counts everything heard, so asking the same thing again is a new request. */
+    var speechVersion by mutableIntStateOf(0)
+        private set
+
+    /** False once the last thing said was dealt with, so listening again in silence doesn't repeat it. */
+    var hasNewRequest = false
+        private set
+
     internal var startListening: () -> Unit = {}
     internal var cancelListening: () -> Unit = {}
     internal var hideKeyboard: () -> Unit = {}
@@ -62,10 +70,13 @@ internal class VoiceAssistantController {
     fun open() {
         if (isOpen) return
         transcript = ""
+        hasNewRequest = false
+        router.reset()
         closesInstantly = false
         isOpen = true
         hideKeyboard()
-        onClearQuery()
+        actions.clearQuery()
+        actions.warmUp()
         startListening()
     }
 
@@ -77,7 +88,7 @@ internal class VoiceAssistantController {
     fun close(instantly: Boolean = false) {
         if (!isOpen) return
         leave(instantly)
-        onClearQuery()
+        actions.clearQuery()
     }
 
     /** Leaves the voice assistant but keeps the spoken query, so the regular results take over. */
@@ -85,12 +96,25 @@ internal class VoiceAssistantController {
         if (isOpen) leave(instantly = false)
     }
 
-    fun requestAnswer(query: String, source: QuickAnswerSource) = onRequestAnswer(query, source)
+    /** Searches for what the user meant, which can differ from the words in [transcript]. */
+    fun search(query: String) {
+        if (isOpen) actions.search(query)
+    }
+
+    fun markHandled() {
+        hasNewRequest = false
+    }
+
+    /** Claims the last thing said for an action. False when it was already acted on, or the user has left. */
+    fun takeRequest(): Boolean = (isOpen && hasNewRequest).also { hasNewRequest = false }
 
     internal fun onHeard(text: String) {
-        if (!isOpen || text.isBlank() || text == transcript) return
+        if (!isOpen || text.isBlank()) return
+        hasNewRequest = true
+        speechVersion++
+        router.reset()
         transcript = text
-        onQueryChange(text)
+        actions.search(text)
     }
 
     private fun leave(instantly: Boolean) {
@@ -106,17 +130,13 @@ internal class VoiceAssistantController {
  * to the system voice screen when listening inside the app isn't possible.
  */
 @Composable
-internal fun rememberVoiceAssistantController(
-    onQueryChange: (String) -> Unit,
-    onClearQuery: () -> Unit,
-    onRequestAnswer: (String, QuickAnswerSource) -> Unit,
-): VoiceAssistantController {
+internal fun rememberVoiceAssistantController(viewModel: SearchViewModel): VoiceAssistantController {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val owner = remember(context) { context.findActivity() ?: context }
-    val controller = remember { VoiceAssistantController() }
+    val controller = remember(viewModel) { VoiceAssistantController(VoiceAssistantActions(viewModel)) }
 
     val systemVoiceLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -149,9 +169,6 @@ internal fun rememberVoiceAssistantController(
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { currentStart() }
 
-    controller.onQueryChange = onQueryChange
-    controller.onClearQuery = onClearQuery
-    controller.onRequestAnswer = onRequestAnswer
     controller.cancelListening = { VoiceRecognitionSession.cancel(owner) }
     controller.hideKeyboard = {
         focusManager.clearFocus()

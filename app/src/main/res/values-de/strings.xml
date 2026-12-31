@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Sprachassistent</string>
     <string name="voice_assistant_tap_to_speak">Zum Sprechen tippen</string>
     <string name="voice_assistant_show_more_results">Weitere Ergebnisse anzeigen</string>
+    <string name="voice_assistant_calling">%1$s wird angerufen…</string>
+    <string name="voice_assistant_cannot_call_on">%1$s kann nicht über %2$s angerufen werden</string>
+    <string name="voice_assistant_cannot_video_call_on">Kein Videoanruf mit %1$s über %2$s möglich</string>
+    <string name="voice_assistant_cannot_video_call">Kein Videoanruf mit %1$s möglich</string>
+    <string name="voice_assistant_cannot_message_on">%1$s kann über %2$s keine Nachricht erhalten</string>
+    <string name="voice_assistant_cannot_email">E-Mail an %1$s nicht möglich</string>
+    <string name="voice_assistant_alarm_set">Wecker auf %1$s gestellt</string>
+    <string name="voice_assistant_note_saved">Notiz gespeichert</string>
+    <string name="voice_assistant_save_failed">Speichern fehlgeschlagen</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

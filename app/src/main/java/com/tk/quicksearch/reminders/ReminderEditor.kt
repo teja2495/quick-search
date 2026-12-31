@@ -333,7 +333,7 @@ fun rememberMissingReminderPermissionRequester(onResult: () -> Unit = {}): () ->
 }
 
 /** "Reminder set for today, 5:30 PM", so the user can check the date and time that was understood. */
-private fun reminderSetMessage(
+internal fun reminderSetMessage(
     context: Context,
     reminder: ReminderInfo,
     messageResId: Int = R.string.home_reminder_set,

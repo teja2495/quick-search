@@ -61,10 +61,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.core.QuickAnswerState
-import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchUiState
-import com.tk.quicksearch.search.core.SectionRenderParams
 import com.tk.quicksearch.search.other.OtherSearchItemAction
 import com.tk.quicksearch.search.other.OtherSearchItemActionHandler
 import com.tk.quicksearch.search.other.OtherSearchItemRegistry
@@ -82,7 +79,6 @@ import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.hapticConfirm
-import com.tk.quicksearch.tools.quickAnswer.QuickAnswerResult
 import kotlinx.coroutines.delay
 
 private val BlobMaxSize = 220.dp
@@ -103,25 +99,6 @@ private const val RowStaggerMillis = 45L
 private val RowRise = 28.dp
 private val BlobRise = 72.dp
 
-/** What the voice assistant shows between the spoken text and the blob. */
-internal sealed interface VoiceResults {
-    data object None : VoiceResults
-
-    class Matches(val items: List<TopMatchItem>, val params: SectionRenderParams) : VoiceResults
-
-    class Answer(val answer: QuickAnswerState) : VoiceResults
-}
-
-internal fun voiceResults(matches: VoiceAssistantMatches, answer: QuickAnswerState): VoiceResults =
-    when {
-        matches.items.isNotEmpty() -> VoiceResults.Matches(matches.items, matches.params)
-        answer.status != QuickAnswerStatus.Idle -> VoiceResults.Answer(answer)
-        else -> VoiceResults.None
-    }
-
-internal fun VoiceResults.isThinking(needsAnswer: Boolean): Boolean =
-    needsAnswer || (this is VoiceResults.Answer && answer.status == QuickAnswerStatus.Loading)
-
 @Composable
 internal fun VoiceAssistantScreen(
     transcript: String,
@@ -131,6 +108,8 @@ internal fun VoiceAssistantScreen(
     state: SearchUiState,
     answerActions: VoiceAnswerActions,
     onScreenTimeAction: OtherSearchItemActionHandler,
+    callDelayMillis: Long,
+    onCancelCall: () -> Unit,
     onBlobClick: () -> Unit,
     onShowMoreResults: () -> Unit,
     onClose: () -> Unit,
@@ -145,6 +124,8 @@ internal fun VoiceAssistantScreen(
                 state = state,
                 answerActions = answerActions,
                 onScreenTimeAction = onScreenTimeAction,
+                callDelayMillis = callDelayMillis,
+                onCancelCall = onCancelCall,
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(top = DesignTokens.SpacingLarge),
             )
             AnimatedVisibility(
@@ -379,17 +360,19 @@ private fun VoiceResultsArea(
     state: SearchUiState,
     answerActions: VoiceAnswerActions,
     onScreenTimeAction: OtherSearchItemActionHandler,
+    callDelayMillis: Long,
+    onCancelCall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     AnimatedContent(
         targetState = results,
         modifier = modifier,
-        contentKey = { it::class },
+        contentKey = VoiceResults::contentKey,
         contentAlignment = Alignment.TopCenter,
         transitionSpec = {
-            // Match rows bring themselves in one by one, so only the answer card moves as a whole.
+            // Match rows bring themselves in one by one, so only cards move as a whole.
             val enter =
-                if (targetState is VoiceResults.Answer) {
+                if (targetState !is VoiceResults.Matches && targetState !is VoiceResults.None) {
                     fadeIn(tween(AppMotion.DurationStandard)) +
                         slideInVertically(AppMotion.settle(IntOffset(1, 1))) { it / 10 }
                 } else {
@@ -402,21 +385,12 @@ private fun VoiceResultsArea(
         when (shown) {
             VoiceResults.None -> Box(Modifier.fillMaxSize())
             is VoiceResults.Matches -> VoiceMatchList(shown, state, onScreenTimeAction)
-            is VoiceResults.Answer ->
+            is VoiceResults.Calling ->
+                VoiceCallCountdown(shown.call, callDelayMillis, onCancelCall, Modifier.fillMaxSize())
+            else ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                     Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
-                        QuickAnswerResult(
-                            quickAnswerState = shown.answer,
-                            quickAnswerLlmProviderId = state.quickAnswerLlmProviderId,
-                            showWallpaperBackground = false,
-                            onGeminiModelInfoClick = answerActions.onOpenConfigure,
-                            onOpenQuickAnswerConfigure = answerActions.onOpenConfigure,
-                            hasApiKey = state.hasApiKey,
-                            onSearchOnGoogle = answerActions.onSearchOnGoogle,
-                            onSearchWithAiProvider = answerActions.onSearchWithAiProvider,
-                            onPhoneNumberClick = answerActions.onPhoneNumberClick,
-                            onEmailClick = answerActions.onEmailClick,
-                        )
+                        VoiceResultCard(shown, state, answerActions)
                     }
                 }
         }

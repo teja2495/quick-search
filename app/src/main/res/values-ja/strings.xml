@@ -309,6 +309,15 @@
     <string name="voice_assistant_title">音声アシスタント</string>
     <string name="voice_assistant_tap_to_speak">タップして話す</string>
     <string name="voice_assistant_show_more_results">検索結果をさらに表示</string>
+    <string name="voice_assistant_calling">%1$s に発信中…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s で %1$s に発信できません</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s で %1$s にビデオ通話できません</string>
+    <string name="voice_assistant_cannot_video_call">%1$s にビデオ通話できません</string>
+    <string name="voice_assistant_cannot_message_on">%2$s で %1$s にメッセージを送れません</string>
+    <string name="voice_assistant_cannot_email">%1$s にメールを送れません</string>
+    <string name="voice_assistant_alarm_set">%1$s にアラームを設定しました</string>
+    <string name="voice_assistant_note_saved">メモを保存しました</string>
+    <string name="voice_assistant_save_failed">保存できませんでした</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

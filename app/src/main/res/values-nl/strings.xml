@@ -309,6 +309,15 @@
     <string name="voice_assistant_title">Spraakassistent</string>
     <string name="voice_assistant_tap_to_speak">Tik om te spreken</string>
     <string name="voice_assistant_show_more_results">Meer resultaten tonen</string>
+    <string name="voice_assistant_calling">%1$s bellen…</string>
+    <string name="voice_assistant_cannot_call_on">Kan %1$s niet bellen via %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Kan %1$s niet videobellen via %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Kan %1$s niet videobellen</string>
+    <string name="voice_assistant_cannot_message_on">Kan %1$s geen bericht sturen via %2$s</string>
+    <string name="voice_assistant_cannot_email">Kan %1$s niet e-mailen</string>
+    <string name="voice_assistant_alarm_set">Wekker gezet voor %1$s</string>
+    <string name="voice_assistant_note_saved">Notitie opgeslagen</string>
+    <string name="voice_assistant_save_failed">Opslaan mislukt</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

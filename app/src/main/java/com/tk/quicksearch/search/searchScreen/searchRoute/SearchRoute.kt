@@ -132,11 +132,7 @@ fun SearchRoute(
     val context = LocalContext.current
     val startVoiceInput = rememberVoiceInputStarter(viewModel::onVoiceQueryChange)
     val voiceAssistantController =
-        rememberVoiceAssistantController(
-            onQueryChange = viewModel::onQueryChange,
-            onClearQuery = viewModel::clearQuery,
-            onRequestAnswer = viewModel::requestQuickAnswerFromSource,
-        ).takeIf {
+        rememberVoiceAssistantController(viewModel).takeIf {
             !pinnedGlanceOnly && uiState.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
         }
 

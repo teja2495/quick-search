@@ -309,6 +309,15 @@
     <string name="voice_assistant_title">Asystent głosowy</string>
     <string name="voice_assistant_tap_to_speak">Dotknij, aby mówić</string>
     <string name="voice_assistant_show_more_results">Pokaż więcej wyników</string>
+    <string name="voice_assistant_calling">Dzwonienie: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Nie można zadzwonić przez %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Nie można rozpocząć rozmowy wideo przez %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Nie można rozpocząć rozmowy wideo: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Nie można wysłać wiadomości przez %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Nie można wysłać e-maila: %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarm ustawiony na %1$s</string>
+    <string name="voice_assistant_note_saved">Notatka zapisana</string>
+    <string name="voice_assistant_save_failed">Nie udało się zapisać</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

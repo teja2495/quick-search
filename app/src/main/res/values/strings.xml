@@ -314,6 +314,15 @@
     <string name="voice_assistant_title">Voice Assistant</string>
     <string name="voice_assistant_tap_to_speak">Tap to speak</string>
     <string name="voice_assistant_show_more_results">Show more results</string>
+    <string name="voice_assistant_calling">Calling %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Can\'t call %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Can\'t video call %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Can\'t video call %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Can\'t message %1$s on %2$s</string>
+    <string name="voice_assistant_cannot_email">Can\'t email %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarm set for %1$s</string>
+    <string name="voice_assistant_note_saved">Note saved</string>
+    <string name="voice_assistant_save_failed">Couldn\'t save it</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

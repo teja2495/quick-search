@@ -32,6 +32,7 @@ import com.tk.quicksearch.shared.util.cachedDefaultHomeAppStatus
 import com.tk.quicksearch.shared.util.isLowRamDevice
 import com.tk.quicksearch.tools.extensions.ExtensionResult
 import com.tk.quicksearch.tools.extensions.ExtensionSearchCoordinator
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import com.tk.quicksearch.tools.quickAnswer.QuickSearchHelp
 import com.tk.quicksearch.tools.speedTest.SpeedTestStatus
@@ -599,6 +600,12 @@ class SearchViewModel(
         NotedEndAlias.sendIfTriggered(appContext, newQuery) { if (uiState.value.query == newQuery) clearQuery() }
     }
 
+    /** The voice assistant's query. Aliases are only for typing. */
+    fun onSpokenQueryChange(newQuery: String) {
+        inMemoryRetainedQuery = newQuery
+        queryCoordinator.onSpokenQueryChange(newQuery)
+    }
+
     fun toggleOtherSearchItemPin(itemId: OtherSearchItemId) = toggleOtherItemPin(itemId)
 
     fun excludeOtherSearchItem(itemId: OtherSearchItemId) = excludeOtherItem(itemId)
@@ -681,7 +688,9 @@ class SearchViewModel(
     }
     fun executeSpeedTest() = toolCoordinator.executeSpeedTest()
     fun executePlaceFinder() = toolCoordinator.executePlaceFinder()
+    fun executeSpokenPlaceSearch() = toolCoordinator.executePlaceFinder(requiresAlias = false)
     fun executeExtensionSearch() = extensionCoordinator.execute()
+    fun executeSpokenExtensionSearch(type: ExtensionType) = extensionCoordinator.execute(type)
     fun selectExtensionResult(result: ExtensionResult) = extensionCoordinator.select(result)
     fun acceptSpeedTestConsent() = toolCoordinator.acceptSpeedTestConsent()
     fun executeCustomToolSearch() {

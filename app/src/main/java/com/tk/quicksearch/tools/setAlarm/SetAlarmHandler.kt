@@ -33,15 +33,16 @@ object SetAlarmHandler {
 
     /**
      * Opens the system clock app prefilled with [time]. The clock app's own UI is shown so the user
-     * confirms before the alarm is created.
+     * confirms before the alarm is created, unless [skipUi] is set.
      *
      * @return false when no installed app handles [AlarmClock.ACTION_SET_ALARM].
      */
-    fun launchSetAlarm(context: Context, time: LocalTime): Boolean {
+    fun launchSetAlarm(context: Context, time: LocalTime, skipUi: Boolean = false): Boolean {
         val intent =
             Intent(AlarmClock.ACTION_SET_ALARM).apply {
                 putExtra(AlarmClock.EXTRA_HOUR, time.hour)
                 putExtra(AlarmClock.EXTRA_MINUTES, time.minute)
+                putExtra(AlarmClock.EXTRA_SKIP_UI, skipUi)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
         return try {

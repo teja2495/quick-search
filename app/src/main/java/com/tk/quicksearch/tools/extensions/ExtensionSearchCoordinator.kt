@@ -55,7 +55,11 @@ internal class ExtensionSearchCoordinator(
     }
 
     fun execute() {
-        val type = lockedExtension() ?: return
+        lockedExtension()?.let(::execute)
+    }
+
+    /** Searches [type] for the current query without its alias, for a request that was spoken. */
+    fun execute(type: ExtensionType) {
         val query = currentQuery().trim()
         if (query.isEmpty()) return
         pendingJob?.cancel()

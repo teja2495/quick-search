@@ -3,6 +3,8 @@ package com.tk.quicksearch.search.voiceAssistant
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.tk.quicksearch.search.bookmarks.LocalBookmarksSectionParams
+import com.tk.quicksearch.search.core.CalculatorState
+import com.tk.quicksearch.search.core.QuickAnswerState
 import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
@@ -158,25 +160,65 @@ internal fun List<TopMatchItem>.toVoiceAssistantRows(limit: Int = VOICE_ASSISTAN
         }
     }.take(limit)
 
-/** Whether speech and search have both finished without a match, so a Quick Answer should step in. */
-internal fun needsVoiceAssistantAnswer(
-    transcript: String,
-    query: String,
-    isListening: Boolean,
-    isSettled: Boolean,
-    hasMatches: Boolean,
-    answerStatus: QuickAnswerStatus,
-): Boolean =
-    transcript.isNotBlank() &&
-        transcript == query &&
-        !isListening &&
-        isSettled &&
-        !hasMatches &&
-        answerStatus == QuickAnswerStatus.Idle
-
 /** The user's Quick Answer source, or Wikipedia when no AI provider is set up. */
 internal fun voiceAssistantAnswerSource(
     source: QuickAnswerSource,
     hasApiKey: Boolean,
 ): QuickAnswerSource =
     if (source == QuickAnswerSource.AI_PROVIDER && !hasApiKey) QuickAnswerSource.WIKIPEDIA else source
+
+/** What the voice assistant shows between the spoken text and the blob. */
+internal sealed interface VoiceResults {
+    /** Results with the same key update in place instead of crossfading. */
+    val contentKey: Any get() = this::class
+
+    data object None : VoiceResults
+
+    class Matches(val items: List<TopMatchItem>, val params: SectionRenderParams) : VoiceResults
+
+    class Inline(val result: CalculatorState) : VoiceResults
+
+    /** [state] is kept with it, so the card stays whole while closing clears the search. */
+    class Tool(val tool: VoiceTool, val state: SearchUiState) : VoiceResults {
+        override val contentKey get() = tool
+    }
+
+    class Extension(val state: SearchUiState) : VoiceResults
+
+    class Calling(val call: VoiceCall) : VoiceResults
+
+    class Done(val confirmation: VoiceConfirmation) : VoiceResults {
+        override val contentKey get() = confirmation
+    }
+
+    class Answer(val answer: QuickAnswerState) : VoiceResults
+}
+
+internal fun voiceResults(phase: VoicePhase, matches: VoiceAssistantMatches, state: SearchUiState): VoiceResults =
+    when (phase) {
+        VoicePhase.Idle -> matchResults(matches.items, matches)
+        VoicePhase.Thinking -> VoiceResults.None
+        is VoicePhase.Matches -> matchResults(phase.select(matches), matches)
+        is VoicePhase.Inline -> VoiceResults.Inline(phase.result)
+        is VoicePhase.Tool -> VoiceResults.Tool(phase.tool, state)
+        VoicePhase.Extension -> VoiceResults.Extension(state)
+        is VoicePhase.Calling -> VoiceResults.Calling(phase.call)
+        is VoicePhase.Done -> VoiceResults.Done(phase.confirmation)
+        VoicePhase.Answer ->
+            if (state.QuickAnswerState.status == QuickAnswerStatus.Idle) {
+                VoiceResults.None
+            } else {
+                VoiceResults.Answer(state.QuickAnswerState)
+            }
+    }
+
+private fun matchResults(items: List<TopMatchItem>, matches: VoiceAssistantMatches): VoiceResults =
+    if (items.isEmpty()) VoiceResults.None else VoiceResults.Matches(items, matches.params)
+
+/** Whether the blob should look busy. Tool cards show their own progress. */
+internal fun VoicePhase.isThinking(answer: QuickAnswerState): Boolean =
+    when (this) {
+        VoicePhase.Thinking, is VoicePhase.Calling -> true
+        VoicePhase.Answer -> answer.status == QuickAnswerStatus.Idle || answer.status == QuickAnswerStatus.Loading
+        else -> false
+    }

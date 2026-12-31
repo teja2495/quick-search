@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Asisten suara</string>
     <string name="voice_assistant_tap_to_speak">Ketuk untuk berbicara</string>
     <string name="voice_assistant_show_more_results">Tampilkan hasil lainnya</string>
+    <string name="voice_assistant_calling">Memanggil %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Tidak dapat menelepon %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Tidak dapat melakukan panggilan video dengan %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Tidak dapat melakukan panggilan video dengan %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Tidak dapat mengirim pesan ke %1$s di %2$s</string>
+    <string name="voice_assistant_cannot_email">Tidak dapat mengirim email ke %1$s</string>
+    <string name="voice_assistant_alarm_set">Alarm disetel untuk %1$s</string>
+    <string name="voice_assistant_note_saved">Catatan disimpan</string>
+    <string name="voice_assistant_save_failed">Tidak dapat menyimpan</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

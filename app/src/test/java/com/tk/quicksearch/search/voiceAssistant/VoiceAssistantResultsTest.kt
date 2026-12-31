@@ -1,11 +1,9 @@
 package com.tk.quicksearch.search.voiceAssistant
 
-import com.tk.quicksearch.search.core.QuickAnswerStatus
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.searchScreen.TopMatchItem
 import com.tk.quicksearch.tools.quickAnswer.QuickAnswerSource
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -24,17 +22,6 @@ class VoiceAssistantResultsTest {
     }
 
     @Test
-    fun answerWaitsUntilSpeechAndSearchFindNothing() {
-        assertTrue(needsAnswer())
-        assertFalse(needsAnswer(isListening = true))
-        assertFalse(needsAnswer(isSettled = false))
-        assertFalse(needsAnswer(hasMatches = true))
-        assertFalse(needsAnswer(transcript = "", query = ""))
-        assertFalse(needsAnswer(query = "older words"))
-        assertFalse(needsAnswer(status = QuickAnswerStatus.Loading))
-    }
-
-    @Test
     fun answerUsesWikipediaOnlyWithoutAnAiKey() {
         assertEquals(QuickAnswerSource.WIKIPEDIA, voiceAssistantAnswerSource(QuickAnswerSource.AI_PROVIDER, hasApiKey = false))
         assertEquals(QuickAnswerSource.AI_PROVIDER, voiceAssistantAnswerSource(QuickAnswerSource.AI_PROVIDER, hasApiKey = true))
@@ -50,15 +37,6 @@ class VoiceAssistantResultsTest {
         }
         assertEquals(1f, value, 0f)
     }
-
-    private fun needsAnswer(
-        transcript: String = "tallest mountain",
-        query: String = transcript,
-        isListening: Boolean = false,
-        isSettled: Boolean = true,
-        hasMatches: Boolean = false,
-        status: QuickAnswerStatus = QuickAnswerStatus.Idle,
-    ) = needsVoiceAssistantAnswer(transcript, query, isListening, isSettled, hasMatches, status)
 
     private fun app(id: String) =
         AppInfo(

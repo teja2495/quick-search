@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Trợ lý giọng nói</string>
     <string name="voice_assistant_tap_to_speak">Nhấn để nói</string>
     <string name="voice_assistant_show_more_results">Hiện thêm kết quả</string>
+    <string name="voice_assistant_calling">Đang gọi %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Không thể gọi %1$s trên %2$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Không thể gọi video cho %1$s trên %2$s</string>
+    <string name="voice_assistant_cannot_video_call">Không thể gọi video cho %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Không thể nhắn tin cho %1$s trên %2$s</string>
+    <string name="voice_assistant_cannot_email">Không thể gửi email cho %1$s</string>
+    <string name="voice_assistant_alarm_set">Đã đặt báo thức lúc %1$s</string>
+    <string name="voice_assistant_note_saved">Đã lưu ghi chú</string>
+    <string name="voice_assistant_save_failed">Không thể lưu</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

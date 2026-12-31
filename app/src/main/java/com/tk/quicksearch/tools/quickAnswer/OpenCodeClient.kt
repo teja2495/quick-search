@@ -32,7 +32,7 @@ class OpenCodeClient(
 ) {
     companion object {
         private const val LOG_TAG = "AI_REQUEST"
-        private const val CLIENT_NAME = "quick-search"
+        internal const val CLIENT_NAME = "quick-search"
         private const val ANTHROPIC_VERSION = "2023-06-01"
         // Higher than AnthropicClient's limit: several messages-format models here think before
         // answering, and a tight budget ends the reply before any text block.

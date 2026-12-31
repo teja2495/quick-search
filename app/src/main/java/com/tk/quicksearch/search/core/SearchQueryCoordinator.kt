@@ -55,6 +55,12 @@ internal class SearchQueryCoordinator(
         onQueryChangeInternal(newQuery, clearShortcutWhenBlank = false)
     }
 
+    /** Like [onQueryChange], but a spoken word that happens to be an alias is searched for instead of starting it. */
+    fun onSpokenQueryChange(newQuery: String) {
+        if (newQuery == currentResultsStateProvider().query) return
+        onQueryChangeInternal(newQuery, clearShortcutWhenBlank = false, force = true)
+    }
+
     /**
      * Searches the current query again once data it needs has loaded (e.g. the startup app catalog),
      * keeping the alias state its original run resolved. The query and text field are untouched.

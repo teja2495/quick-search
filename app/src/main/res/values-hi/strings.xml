@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">वॉइस असिस्टेंट</string>
     <string name="voice_assistant_tap_to_speak">बोलने के लिए टैप करें</string>
     <string name="voice_assistant_show_more_results">और परिणाम दिखाएं</string>
+    <string name="voice_assistant_calling">%1$s को कॉल किया जा रहा है…</string>
+    <string name="voice_assistant_cannot_call_on">%2$s पर %1$s को कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$s पर %1$s को वीडियो कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_video_call">%1$s को वीडियो कॉल नहीं किया जा सकता</string>
+    <string name="voice_assistant_cannot_message_on">%2$s पर %1$s को मैसेज नहीं भेजा जा सकता</string>
+    <string name="voice_assistant_cannot_email">%1$s को ईमेल नहीं भेजा जा सकता</string>
+    <string name="voice_assistant_alarm_set">%1$s का अलार्म सेट किया गया</string>
+    <string name="voice_assistant_note_saved">नोट सेव किया गया</string>
+    <string name="voice_assistant_save_failed">सेव नहीं किया जा सका</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

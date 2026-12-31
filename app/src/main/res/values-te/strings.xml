@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">వాయిస్ అసిస్టెంట్</string>
     <string name="voice_assistant_tap_to_speak">మాట్లాడటానికి నొక్కండి</string>
     <string name="voice_assistant_show_more_results">మరిన్ని ఫలితాలను చూపించు</string>
+    <string name="voice_assistant_calling">%1$sకు కాల్ చేస్తోంది…</string>
+    <string name="voice_assistant_cannot_call_on">%2$sలో %1$sకు కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_video_call_on">%2$sలో %1$sకు వీడియో కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_video_call">%1$sకు వీడియో కాల్ చేయడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_message_on">%2$sలో %1$sకు సందేశం పంపడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_cannot_email">%1$sకు ఇమెయిల్ పంపడం సాధ్యం కాదు</string>
+    <string name="voice_assistant_alarm_set">%1$sకు అలారం సెట్ చేయబడింది</string>
+    <string name="voice_assistant_note_saved">గమనిక సేవ్ చేయబడింది</string>
+    <string name="voice_assistant_save_failed">సేవ్ చేయడం సాధ్యపడలేదు</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking

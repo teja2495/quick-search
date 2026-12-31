@@ -299,6 +299,15 @@
     <string name="voice_assistant_title">ผู้ช่วยเสียง</string>
     <string name="voice_assistant_tap_to_speak">แตะเพื่อพูด</string>
     <string name="voice_assistant_show_more_results">แสดงผลลัพธ์เพิ่มเติม</string>
+    <string name="voice_assistant_calling">กำลังโทรหา %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">โทรหา %1$s ทาง %2$s ไม่ได้</string>
+    <string name="voice_assistant_cannot_video_call_on">วิดีโอคอลหา %1$s ทาง %2$s ไม่ได้</string>
+    <string name="voice_assistant_cannot_video_call">วิดีโอคอลหา %1$s ไม่ได้</string>
+    <string name="voice_assistant_cannot_message_on">ส่งข้อความถึง %1$s ทาง %2$s ไม่ได้</string>
+    <string name="voice_assistant_cannot_email">ส่งอีเมลถึง %1$s ไม่ได้</string>
+    <string name="voice_assistant_alarm_set">ตั้งปลุกไว้เวลา %1$s แล้ว</string>
+    <string name="voice_assistant_note_saved">บันทึกโน้ตแล้ว</string>
+    <string name="voice_assistant_save_failed">บันทึกไม่ได้</string>
     <string name="app_suggestions_tab_new_updated">ใหม่/อัปเดต</string>
     <string name="app_suggestions_tab_pinned">ปักหมุด</string>
     <string name="app_suggestions_tab_recent">ล่าสุด</string>

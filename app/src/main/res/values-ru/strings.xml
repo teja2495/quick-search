@@ -310,6 +310,15 @@
     <string name="voice_assistant_title">Голосовой помощник</string>
     <string name="voice_assistant_tap_to_speak">Нажмите, чтобы говорить</string>
     <string name="voice_assistant_show_more_results">Показать больше результатов</string>
+    <string name="voice_assistant_calling">Звоним: %1$s…</string>
+    <string name="voice_assistant_cannot_call_on">Не удаётся позвонить через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call_on">Не удаётся начать видеозвонок через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_video_call">Не удаётся начать видеозвонок: %1$s</string>
+    <string name="voice_assistant_cannot_message_on">Не удаётся написать через %2$s: %1$s</string>
+    <string name="voice_assistant_cannot_email">Не удаётся написать на эл. почту: %1$s</string>
+    <string name="voice_assistant_alarm_set">Будильник установлен на %1$s</string>
+    <string name="voice_assistant_note_saved">Заметка сохранена</string>
+    <string name="voice_assistant_save_failed">Не удалось сохранить</string>
 
     <!-- ============================================================================
          Search Result Sections &amp; Ranking
