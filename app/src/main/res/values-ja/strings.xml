@@ -1080,9 +1080,9 @@
     <string name="routines_search_failed">場所を検索できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="routines_search_credit">検索内容はPhotonに送信されます。場所のデータ © OpenStreetMap contributors</string>
     <string name="routines_permission_title">正確な位置情報を許可</string>
-    <string name="routines_title">ルーティンに応じたイベント</string>
-    <string name="routines_desc">指定した時間、日付、場所で、選んだ項目を表示します</string>
-    <string name="routines_empty">ルーティンを作成し、適用するタイミングを選んでから、アプリ、連絡先、ファイルなどの検索結果を追加してください。条件を満たしている間、「ひと目で確認」に表示されます。</string>
+    <string name="routines_title">ルーティンに応じた項目</string>
+    <string name="routines_desc">指定した時間や場所で、選んだ項目を表示します</string>
+    <string name="routines_empty">ルーティンを作成すると、時間や場所に応じて検索結果を「ひと目で確認」に表示できます。</string>
     <string name="routines_add">ルーティンを追加</string>
     <string name="routines_edit">ルーティンを編集</string>
     <string name="routines_delete_message">このルーティンは完全に削除されます。</string>
@@ -1096,7 +1096,6 @@
     <string name="routines_start_time">開始時刻</string>
     <string name="routines_end_time">終了時刻</string>
     <string name="routines_days_of_week">曜日</string>
-    <string name="routines_specific_date">特定の日付</string>
     <string name="routines_select_location">場所を選択</string>
     <string name="app_notifications_intro">一致する通知は、閉じるまで「ひと目で確認」に表示されます</string>
     <string name="app_notifications_any_app">任意のアプリ</string>

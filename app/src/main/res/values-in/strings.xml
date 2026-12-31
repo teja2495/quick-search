@@ -1078,9 +1078,9 @@
     <string name="routines_search_failed">Tidak dapat mencari tempat. Periksa koneksi Anda dan coba lagi.</string>
     <string name="routines_search_credit">Pencarian dikirim ke Photon. Data tempat © kontributor OpenStreetMap.</string>
     <string name="routines_permission_title">Izinkan lokasi akurat</string>
-    <string name="routines_title">Acara Berbasis Rutinitas</string>
-    <string name="routines_desc">Tampilkan item pilihan pada waktu, tanggal, atau lokasi tertentu</string>
-    <string name="routines_empty">Buat rutinitas, pilih kapan berlakunya, lalu tambahkan aplikasi, kontak, file, atau hasil pencarian lain yang Anda inginkan. Item muncul di Sekilas setiap kali rutinitas berlaku.</string>
+    <string name="routines_title">Item Berbasis Rutinitas</string>
+    <string name="routines_desc">Tampilkan item pilihan pada waktu atau lokasi tertentu</string>
+    <string name="routines_empty">Anda dapat membuat rutinitas agar hasil pencarian muncul di Sekilas berdasarkan waktu atau lokasi.</string>
     <string name="routines_add">Tambah rutinitas</string>
     <string name="routines_edit">Edit rutinitas</string>
     <string name="routines_delete_message">Rutinitas ini akan dihapus secara permanen.</string>
@@ -1094,7 +1094,6 @@
     <string name="routines_start_time">Waktu mulai</string>
     <string name="routines_end_time">Waktu selesai</string>
     <string name="routines_days_of_week">Hari dalam seminggu</string>
-    <string name="routines_specific_date">Tanggal tertentu</string>
     <string name="routines_select_location">Pilih lokasi</string>
     <string name="app_notifications_intro">Notifikasi yang cocok akan muncul di Sekilas hingga Anda menutupnya</string>
     <string name="app_notifications_any_app">Aplikasi apa pun</string>

@@ -2,14 +2,12 @@ package com.tk.quicksearch.settings.routinesSettings
 
 import android.content.Context
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,10 +28,11 @@ import com.tk.quicksearch.routines.RoutineTime
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.shared.permissions.hasPreciseLocationPermission
 import com.tk.quicksearch.shared.permissions.rememberLocationPermissionRequest
+import com.tk.quicksearch.shared.ui.components.AppExtendedFloatingActionButton
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileRow
-import com.tk.quicksearch.shared.ui.components.TonalButton
+import com.tk.quicksearch.shared.ui.components.TipBanner
 import com.tk.quicksearch.shared.ui.components.TonalIconBadge
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
@@ -59,11 +58,9 @@ internal fun RoutinesSettingsSection(modifier: Modifier = Modifier) {
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingLarge)) {
         if (routines.isEmpty()) {
-            Text(
+            TipBanner(
                 text = stringResource(R.string.routines_empty),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = DesignTokens.SpacingLarge),
+                showDismissButton = false,
             )
         } else {
             if (routines.any { it.place != null }) PreciseLocationTile()
@@ -84,13 +81,22 @@ internal fun RoutinesSettingsSection(modifier: Modifier = Modifier) {
                 }
             }
         }
-        TonalButton(
-            text = stringResource(R.string.routines_add),
-            icon = MaterialSymbols.Add,
-            onClick = { RoutineEditorActivity.open(context) },
-            modifier = Modifier.fillMaxWidth(),
-        )
     }
+}
+
+/** The add action, floating at the bottom like the other settings lists. */
+@Composable
+internal fun RoutinesSettingsBottomBar(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    AppExtendedFloatingActionButton(
+        onClick = { RoutineEditorActivity.open(context) },
+        text = stringResource(R.string.routines_add),
+        icon = MaterialSymbols.Add,
+        modifier =
+            modifier
+                .padding(start = DesignTokens.SpacingLarge, end = DesignTokens.SpacingLarge, bottom = DesignTokens.SpacingMedium)
+                .fillMaxWidth(),
+    )
 }
 
 /** Asks for precise location while it's missing; routines with a place can't match without it. */
@@ -131,7 +137,7 @@ private fun routineIcon(routine: Routine) =
 private fun routineSummary(routine: Routine): String =
     listOfNotNull(
         routine.time?.let { routineTimeLabel(it) },
-        routineDayLabel(routine.days, routine.date),
+        routineDayLabel(routine.days),
         routine.place?.label,
     ).joinToString(" · ")
 
@@ -149,24 +155,11 @@ private fun timeLabel(
     return DateFormat.getTimeFormat(context).format(Date.from(instant))
 }
 
-/** "Mon, Tue" or "Thu, Jan 1, 2026"; null when neither is set. */
+/** "Mon, Tue"; null when no day is set. */
 @Composable
-internal fun routineDayLabel(
-    days: Set<DayOfWeek>,
-    date: LocalDate?,
-): String? {
-    val context = LocalContext.current
-    if (date != null) {
-        val millis = date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return DateUtils.formatDateTime(
-            context,
-            millis,
-            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_ALL,
-        )
-    }
+internal fun routineDayLabel(days: Set<DayOfWeek>): String? {
     if (days.isEmpty()) return null
-    val names = rememberWeekdayNames()
-    return names.filter { it.first in days }.joinToString { it.second }
+    return rememberWeekdayNames().filter { it.first in days }.joinToString { it.second }
 }
 
 /** Short day names in the app's language, from the phone's first day of the week. */

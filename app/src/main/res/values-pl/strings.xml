@@ -1106,9 +1106,9 @@
     <string name="routines_search_failed">Nie udało się wyszukać miejsc. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="routines_search_credit">Wyszukiwania są wysyłane do Photon. Dane miejsc © współtwórcy OpenStreetMap.</string>
     <string name="routines_permission_title">Zezwól na dokładną lokalizację</string>
-    <string name="routines_title">Wydarzenia oparte na rutynach</string>
-    <string name="routines_desc">Pokazuj wybrane elementy o określonej godzinie, w danym dniu lub miejscu</string>
-    <string name="routines_empty">Utwórz rutynę, wybierz, kiedy ma obowiązywać, a potem dodaj aplikacje, kontakty, pliki lub inne wyniki wyszukiwania. Pojawiają się w sekcji W skrócie, gdy rutyna obowiązuje.</string>
+    <string name="routines_title">Elementy oparte na rutynach</string>
+    <string name="routines_desc">Pokazuj wybrane elementy o określonej godzinie lub w danym miejscu</string>
+    <string name="routines_empty">Możesz tworzyć rutyny, aby wyniki wyszukiwania pojawiały się w sekcji W skrócie zależnie od czasu lub miejsca.</string>
     <string name="routines_add">Dodaj rutynę</string>
     <string name="routines_edit">Edytuj rutynę</string>
     <string name="routines_delete_message">Ta rutyna zostanie trwale usunięta.</string>
@@ -1122,7 +1122,6 @@
     <string name="routines_start_time">Godzina rozpoczęcia</string>
     <string name="routines_end_time">Godzina zakończenia</string>
     <string name="routines_days_of_week">Dni tygodnia</string>
-    <string name="routines_specific_date">Konkretna data</string>
     <string name="routines_select_location">Wybierz lokalizację</string>
     <string name="app_notifications_intro">Pasujące powiadomienia będą widoczne w sekcji W skrócie, dopóki ich nie odrzucisz</string>
     <string name="app_notifications_any_app">Dowolna aplikacja</string>

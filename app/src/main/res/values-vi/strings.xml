@@ -1067,9 +1067,9 @@
     <string name="routines_search_failed">Không thể tìm kiếm địa điểm. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="routines_search_credit">Nội dung tìm kiếm được gửi đến Photon. Dữ liệu địa điểm © những người đóng góp cho OpenStreetMap.</string>
     <string name="routines_permission_title">Cho phép vị trí chính xác</string>
-    <string name="routines_title">Sự kiện theo thói quen</string>
-    <string name="routines_desc">Hiển thị các mục đã chọn vào thời gian, ngày hoặc vị trí đã đặt</string>
-    <string name="routines_empty">Tạo một thói quen, chọn thời điểm áp dụng, rồi thêm các ứng dụng, liên hệ, tệp hoặc kết quả tìm kiếm khác mà bạn muốn. Chúng xuất hiện trong Tổng quan mỗi khi thói quen được áp dụng.</string>
+    <string name="routines_title">Mục theo thói quen</string>
+    <string name="routines_desc">Hiển thị các mục đã chọn vào thời gian hoặc vị trí đã đặt</string>
+    <string name="routines_empty">Bạn có thể tạo thói quen để kết quả tìm kiếm xuất hiện trong Tổng quan theo thời gian hoặc vị trí.</string>
     <string name="routines_add">Thêm thói quen</string>
     <string name="routines_edit">Chỉnh sửa thói quen</string>
     <string name="routines_delete_message">Thói quen này sẽ bị xóa vĩnh viễn.</string>
@@ -1083,7 +1083,6 @@
     <string name="routines_start_time">Giờ bắt đầu</string>
     <string name="routines_end_time">Giờ kết thúc</string>
     <string name="routines_days_of_week">Các ngày trong tuần</string>
-    <string name="routines_specific_date">Ngày cụ thể</string>
     <string name="routines_select_location">Chọn vị trí</string>
     <string name="app_notifications_intro">Thông báo trùng khớp sẽ hiển thị trong Tổng quan cho đến khi bạn loại bỏ chúng</string>
     <string name="app_notifications_any_app">Bất kỳ ứng dụng nào</string>

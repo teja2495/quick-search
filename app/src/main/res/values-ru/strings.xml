@@ -1103,9 +1103,9 @@
     <string name="routines_search_failed">Не удалось найти места. Проверьте подключение и повторите попытку.</string>
     <string name="routines_search_credit">Запросы отправляются в Photon. Данные о местах © участники OpenStreetMap.</string>
     <string name="routines_permission_title">Разрешить точное местоположение</string>
-    <string name="routines_title">События по распорядку</string>
-    <string name="routines_desc">Показывать выбранные элементы в заданное время, дату или в заданном месте</string>
-    <string name="routines_empty">Создайте распорядок, выберите, когда он действует, затем добавьте нужные приложения, контакты, файлы или другие результаты поиска. Они появляются в разделе «Кратко», пока распорядок действует.</string>
+    <string name="routines_title">Элементы по распорядку</string>
+    <string name="routines_desc">Показывать выбранные элементы в заданное время или в заданном месте</string>
+    <string name="routines_empty">Вы можете создавать распорядки, чтобы результаты поиска появлялись в разделе «Кратко» в зависимости от времени или места.</string>
     <string name="routines_add">Добавить распорядок</string>
     <string name="routines_edit">Изменить распорядок</string>
     <string name="routines_delete_message">Этот распорядок будет удалён навсегда.</string>
@@ -1119,7 +1119,6 @@
     <string name="routines_start_time">Время начала</string>
     <string name="routines_end_time">Время окончания</string>
     <string name="routines_days_of_week">Дни недели</string>
-    <string name="routines_specific_date">Определённая дата</string>
     <string name="routines_select_location">Выбрать место</string>
     <string name="app_notifications_intro">Подходящие уведомления будут показываться в разделе «Кратко», пока вы их не закроете</string>
     <string name="app_notifications_any_app">Любое приложение</string>

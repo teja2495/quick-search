@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">جگہیں تلاش نہیں کی جا سکیں۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="routines_search_credit">تلاشیں Photon کو بھیجی جاتی ہیں۔ جگہوں کا ڈیٹا © OpenStreetMap کے شراکت دار۔</string>
     <string name="routines_permission_title">درست مقام کی اجازت دیں</string>
-    <string name="routines_title">معمول پر مبنی ایونٹس</string>
-    <string name="routines_desc">مقررہ وقت، تاریخ یا مقام پر منتخب آئٹمز دکھائیں</string>
-    <string name="routines_empty">ایک معمول بنائیں، منتخب کریں کہ وہ کب لاگو ہو، پھر اپنی پسند کی ایپس، رابطے، فائلیں یا دیگر تلاش کے نتائج شامل کریں۔ جب بھی معمول لاگو ہو، وہ ایک نظر میں میں نظر آتے ہیں۔</string>
+    <string name="routines_title">معمول پر مبنی آئٹمز</string>
+    <string name="routines_desc">مقررہ وقت یا مقام پر منتخب آئٹمز دکھائیں</string>
+    <string name="routines_empty">آپ معمولات بنا سکتے ہیں تاکہ آپ کے تلاش کے نتائج وقت یا مقام کی بنیاد پر \"ایک نظر میں\" میں نظر آئیں۔</string>
     <string name="routines_add">معمول شامل کریں</string>
     <string name="routines_edit">معمول میں ترمیم کریں</string>
     <string name="routines_delete_message">یہ معمول مستقل طور پر حذف ہو جائے گا۔</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">شروع ہونے کا وقت</string>
     <string name="routines_end_time">ختم ہونے کا وقت</string>
     <string name="routines_days_of_week">ہفتے کے دن</string>
-    <string name="routines_specific_date">مخصوص تاریخ</string>
     <string name="routines_select_location">مقام منتخب کریں</string>
     <string name="app_notifications_intro">مماثل اطلاعات ایک نظر میں دکھائی دیں گی جب تک آپ انہیں ہٹا نہیں دیتے</string>
     <string name="app_notifications_any_app">کوئی بھی ایپ</string>

@@ -1127,9 +1127,9 @@
     <string name="routines_search_failed">تعذّر البحث عن الأماكن. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="routines_search_credit">تُرسَل عمليات البحث إلى Photon. بيانات الأماكن © مساهمو OpenStreetMap.</string>
     <string name="routines_permission_title">السماح بالموقع الدقيق</string>
-    <string name="routines_title">أحداث حسب الروتين</string>
-    <string name="routines_desc">عرض العناصر المختارة في وقت أو تاريخ أو موقع محدد</string>
-    <string name="routines_empty">أنشئ روتينًا، وحدد متى ينطبق، ثم أضف التطبيقات أو جهات الاتصال أو الملفات أو نتائج البحث الأخرى التي تريدها. ستظهر في نظرة سريعة كلما انطبق الروتين.</string>
+    <string name="routines_title">عناصر حسب الروتين</string>
+    <string name="routines_desc">عرض العناصر المختارة في وقت أو موقع محدد</string>
+    <string name="routines_empty">يمكنك إنشاء روتينات لتظهر نتائج البحث في نظرة سريعة حسب الوقت أو الموقع.</string>
     <string name="routines_add">إضافة روتين</string>
     <string name="routines_edit">تعديل الروتين</string>
     <string name="routines_delete_message">سيتم حذف هذا الروتين نهائيًا.</string>
@@ -1143,7 +1143,6 @@
     <string name="routines_start_time">وقت البدء</string>
     <string name="routines_end_time">وقت الانتهاء</string>
     <string name="routines_days_of_week">أيام الأسبوع</string>
-    <string name="routines_specific_date">تاريخ محدد</string>
     <string name="routines_select_location">تحديد الموقع</string>
     <string name="app_notifications_intro">ستظهر الإشعارات المطابقة في «نظرة سريعة» حتى تتجاهلها</string>
     <string name="app_notifications_any_app">أي تطبيق</string>

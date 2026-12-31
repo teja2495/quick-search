@@ -12,6 +12,7 @@ import com.tk.quicksearch.settings.notesSettings.NotesSettingsSection
 import com.tk.quicksearch.settings.notesSettings.noteEditorHeaderActions
 import com.tk.quicksearch.settings.notesSettings.noteEditorTitleRes
 import com.tk.quicksearch.settings.remindersSettings.RemindersSettingsSection
+import com.tk.quicksearch.settings.routinesSettings.RoutinesSettingsBottomBar
 import com.tk.quicksearch.settings.toolsSettings.AiBackedToolConfigId
 import com.tk.quicksearch.settings.toolsSettings.CustomToolEditorDetailContent
 import com.tk.quicksearch.settings.toolsSettings.CustomToolNavigationMemory
@@ -440,7 +441,7 @@ internal fun SettingsNestedDetailScreen(
                                 bottom =
                                     when (detailType) {
                                         SettingsDetailType.APP_SHORTCUTS -> 96.dp
-                                        SettingsDetailType.AT_A_GLANCE -> 92.dp
+                                        SettingsDetailType.AT_A_GLANCE, SettingsDetailType.ROUTINES -> 92.dp
                                         else -> DesignTokens.SectionTopPadding
                                     },
                             ),
@@ -535,6 +536,8 @@ internal fun SettingsNestedDetailScreen(
                 query = atAGlanceSearchQuery, onQueryChange = { atAGlanceSearchQuery = it }, onClear = { atAGlanceSearchQuery = "" },
                 onNavigateToApiKeySetup = { onNavigateToDetail(SettingsDetailType.API_KEY_SETUP) }, modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             )
+        } else if (detailType == SettingsDetailType.ROUTINES) {
+            RoutinesSettingsBottomBar(modifier = Modifier.align(Alignment.BottomCenter))
         }
 
         if (showClearAllConfirmation && detailType == SettingsDetailType.EXCLUDED_ITEMS) {

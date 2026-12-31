@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">Impossibile cercare i luoghi. Controlla la connessione e riprova.</string>
     <string name="routines_search_credit">Le ricerche vengono inviate a Photon. Dati dei luoghi © collaboratori di OpenStreetMap.</string>
     <string name="routines_permission_title">Consenti posizione precisa</string>
-    <string name="routines_title">Eventi basati su routine</string>
-    <string name="routines_desc">Mostra gli elementi scelti a un\'ora, in una data o in una località precisa</string>
-    <string name="routines_empty">Crea una routine, scegli quando si applica, poi aggiungi le app, i contatti, i file o altri risultati di ricerca che vuoi. Compaiono in In breve ogni volta che la routine si applica.</string>
+    <string name="routines_title">Elementi basati su routine</string>
+    <string name="routines_desc">Mostra gli elementi scelti a un\'ora o in una località precisa</string>
+    <string name="routines_empty">Puoi creare routine per far comparire i risultati di ricerca in In breve in base all\'ora o alla località.</string>
     <string name="routines_add">Aggiungi routine</string>
     <string name="routines_edit">Modifica routine</string>
     <string name="routines_delete_message">Questa routine verrà eliminata definitivamente.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">Ora di inizio</string>
     <string name="routines_end_time">Ora di fine</string>
     <string name="routines_days_of_week">Giorni della settimana</string>
-    <string name="routines_specific_date">Data specifica</string>
     <string name="routines_select_location">Seleziona località</string>
     <string name="app_notifications_intro">Le notifiche corrispondenti verranno mostrate in In breve finché non le ignori</string>
     <string name="app_notifications_any_app">Qualsiasi app</string>

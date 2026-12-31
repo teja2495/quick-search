@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">இடங்களைத் தேட முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="routines_search_credit">தேடல்கள் Photon-க்கு அனுப்பப்படும். இடத் தரவு © OpenStreetMap பங்களிப்பாளர்கள்.</string>
     <string name="routines_permission_title">துல்லியமான இருப்பிடத்தை அனுமதிக்கவும்</string>
-    <string name="routines_title">வழக்கம் சார்ந்த நிகழ்வுகள்</string>
-    <string name="routines_desc">குறிப்பிட்ட நேரம், தேதி அல்லது இருப்பிடத்தில் தேர்ந்தெடுத்த உருப்படிகளைக் காட்டும்</string>
-    <string name="routines_empty">ஒரு வழக்கத்தை உருவாக்கி, அது எப்போது பொருந்தும் என்பதைத் தேர்வுசெய்து, உங்களுக்குத் தேவையான பயன்பாடுகள், தொடர்புகள், கோப்புகள் அல்லது பிற தேடல் முடிவுகளைச் சேர்க்கவும். வழக்கம் பொருந்தும்போது அவை ஒரே பார்வையில் பகுதியில் தோன்றும்.</string>
+    <string name="routines_title">வழக்கம் சார்ந்த உருப்படிகள்</string>
+    <string name="routines_desc">குறிப்பிட்ட நேரம் அல்லது இருப்பிடத்தில் தேர்ந்தெடுத்த உருப்படிகளைக் காட்டும்</string>
+    <string name="routines_empty">நேரம் அல்லது இருப்பிடத்தின் அடிப்படையில் உங்கள் தேடல் முடிவுகள் ஒரே பார்வையில் பகுதியில் தோன்ற வழக்கங்களை உருவாக்கலாம்.</string>
     <string name="routines_add">வழக்கத்தைச் சேர்க்கவும்</string>
     <string name="routines_edit">வழக்கத்தைத் திருத்தவும்</string>
     <string name="routines_delete_message">இந்த வழக்கம் நிரந்தரமாக நீக்கப்படும்.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">தொடக்க நேரம்</string>
     <string name="routines_end_time">முடிவு நேரம்</string>
     <string name="routines_days_of_week">வாரத்தின் நாட்கள்</string>
-    <string name="routines_specific_date">குறிப்பிட்ட தேதி</string>
     <string name="routines_select_location">இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="app_notifications_intro">பொருந்தும் அறிவிப்புகள் நீங்கள் அவற்றை நீக்கும் வரை ஒரே பார்வையில் பகுதியில் காண்பிக்கப்படும்</string>
     <string name="app_notifications_any_app">எந்தப் பயன்பாடும்</string>

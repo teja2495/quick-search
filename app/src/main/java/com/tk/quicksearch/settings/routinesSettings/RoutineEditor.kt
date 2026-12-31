@@ -186,10 +186,9 @@ private fun RoutinePickers(
         RoutinePicker.DAY ->
             RoutineDayDialog(
                 days = routine.days,
-                date = routine.date,
                 onDismiss = onClose,
-                onSave = { days, date ->
-                    onChange(routine.copy(days = days, date = date))
+                onSave = {
+                    onChange(routine.copy(days = it))
                     onClose()
                 },
             )
@@ -273,11 +272,11 @@ private fun ConditionTiles(
     ConditionTile(
         index = 1,
         icon = MaterialSymbols.CalendarMonth,
-        title = stringResource(R.string.widget_countdown_date),
-        value = routineDayLabel(routine.days, routine.date),
+        title = stringResource(R.string.routines_days_of_week),
+        value = routineDayLabel(routine.days),
         unsetLabel = stringResource(R.string.routines_any_day),
         onClick = { onOpen(RoutinePicker.DAY) },
-        onClear = { onChange(routine.copy(days = emptySet(), date = null)) },
+        onClear = { onChange(routine.copy(days = emptySet())) },
     )
     ConditionTile(
         index = 2,

@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">স্থান অনুসন্ধান করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="routines_search_credit">অনুসন্ধান Photon-এ পাঠানো হয়। স্থানের ডেটা © OpenStreetMap অবদানকারীরা।</string>
     <string name="routines_permission_title">সুনির্দিষ্ট অবস্থানের অনুমতি দিন</string>
-    <string name="routines_title">রুটিন-ভিত্তিক ইভেন্ট</string>
-    <string name="routines_desc">নির্দিষ্ট সময়, তারিখ বা অবস্থানে বাছাই করা আইটেম দেখান</string>
-    <string name="routines_empty">একটি রুটিন তৈরি করুন, এটি কখন প্রযোজ্য তা বেছে নিন, তারপর আপনার পছন্দের অ্যাপ, পরিচিতি, ফাইল বা অন্যান্য অনুসন্ধান ফলাফল যোগ করুন। রুটিনটি প্রযোজ্য হলেই সেগুলি এক নজরে-তে দেখা যাবে।</string>
+    <string name="routines_title">রুটিন-ভিত্তিক আইটেম</string>
+    <string name="routines_desc">নির্দিষ্ট সময় বা অবস্থানে বাছাই করা আইটেম দেখান</string>
+    <string name="routines_empty">সময় বা অবস্থানের ভিত্তিতে আপনার অনুসন্ধান ফলাফল এক নজরে-তে দেখাতে আপনি রুটিন তৈরি করতে পারেন।</string>
     <string name="routines_add">রুটিন যোগ করুন</string>
     <string name="routines_edit">রুটিন সম্পাদনা করুন</string>
     <string name="routines_delete_message">এই রুটিনটি স্থায়ীভাবে মুছে যাবে।</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">শুরুর সময়</string>
     <string name="routines_end_time">শেষের সময়</string>
     <string name="routines_days_of_week">সপ্তাহের দিন</string>
-    <string name="routines_specific_date">নির্দিষ্ট তারিখ</string>
     <string name="routines_select_location">অবস্থান বেছে নিন</string>
     <string name="app_notifications_intro">আপনি সরিয়ে না দেওয়া পর্যন্ত মিল থাকা বিজ্ঞপ্তিগুলো এক নজরে দেখানো হবে</string>
     <string name="app_notifications_any_app">যেকোনো অ্যাপ</string>

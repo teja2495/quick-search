@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">जगहें खोजी नहीं जा सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="routines_search_credit">खोजें Photon को भेजी जाती हैं। जगहों का डेटा © OpenStreetMap योगदानकर्ता।</string>
     <string name="routines_permission_title">सटीक स्थान की अनुमति दें</string>
-    <string name="routines_title">रूटीन-आधारित इवेंट</string>
-    <string name="routines_desc">तय समय, तारीख या स्थान पर चुने गए आइटम दिखाएँ</string>
-    <string name="routines_empty">एक रूटीन बनाएँ, चुनें कि वह कब लागू हो, फिर अपनी पसंद के ऐप्स, संपर्क, फ़ाइलें या अन्य खोज परिणाम जोड़ें। रूटीन लागू होने पर वे एक नज़र में में दिखते हैं।</string>
+    <string name="routines_title">रूटीन-आधारित आइटम</string>
+    <string name="routines_desc">तय समय या स्थान पर चुने गए आइटम दिखाएँ</string>
+    <string name="routines_empty">आप रूटीन बना सकते हैं, ताकि आपके खोज परिणाम समय या स्थान के आधार पर \"एक नज़र में\" में दिखें।</string>
     <string name="routines_add">रूटीन जोड़ें</string>
     <string name="routines_edit">रूटीन संपादित करें</string>
     <string name="routines_delete_message">यह रूटीन हमेशा के लिए हटा दिया जाएगा।</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">शुरू होने का समय</string>
     <string name="routines_end_time">खत्म होने का समय</string>
     <string name="routines_days_of_week">सप्ताह के दिन</string>
-    <string name="routines_specific_date">खास तारीख</string>
     <string name="routines_select_location">स्थान चुनें</string>
     <string name="app_notifications_intro">मेल खाने वाली सूचनाएँ एक नज़र में तब तक दिखेंगी जब तक आप उन्हें खारिज नहीं करते</string>
     <string name="app_notifications_any_app">कोई भी ऐप</string>

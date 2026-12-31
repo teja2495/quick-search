@@ -8,7 +8,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
@@ -114,9 +113,6 @@ class RoutinesTest {
         assertTrue(routine.isDueAt("2026-01-06T05:59"))
         assertFalse(routine.isDueAt("2026-01-06T06:00"))
         assertFalse(routine.isDueAt("2026-01-06T23:00"))
-        val onDate = Routine(time = time("22:00", "06:00"), date = LocalDate.of(2026, 1, 5))
-        assertTrue(onDate.isDueAt("2026-01-06T01:00"))
-        assertFalse(onDate.isDueAt("2026-01-05T01:00"))
     }
 
     @Test
@@ -132,9 +128,7 @@ class RoutinesTest {
         assertTrue(weekdayMornings.isDueAt("2026-01-06T08:00"))
         assertFalse(weekdayMornings.isDueAt("2026-01-07T08:00"))
         assertFalse(weekdayMornings.isDueAt("2026-01-06T12:00"))
-        val oneDay = Routine(date = LocalDate.of(2026, 1, 5))
-        assertTrue(oneDay.isDueAt("2026-01-05T00:00"))
-        assertFalse(oneDay.isDueAt("2026-01-06T00:00"))
+        assertFalse(Routine().isDueAt("2026-01-05T08:00"))
     }
 
     @Test
@@ -159,7 +153,7 @@ class RoutinesTest {
                     place = RoutinePlace("Tower", area),
                     items = listOf(calculator),
                 ),
-                Routine(id = 4, name = "Trip", date = LocalDate.of(2026, 1, 5)),
+                Routine(id = 4, name = "Trip", days = setOf(DayOfWeek.SUNDAY)),
             )
         assertEquals(saved, decodeRoutines(encodeRoutines(saved)))
     }

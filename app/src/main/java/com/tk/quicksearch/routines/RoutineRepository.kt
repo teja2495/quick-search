@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.update
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.DayOfWeek
-import java.time.LocalDate
 import java.time.LocalTime
 
 /** The user's routines. They can hold places, so [PREFS_NAME] is left out of every backup. */
@@ -56,7 +55,6 @@ private fun Routine.toJson(): JSONObject =
         json.put("name", name)
         time?.let { json.put("start", it.start.toString()).put("end", it.end.toString()) }
         if (days.isNotEmpty()) json.put("days", JSONArray(days.map { it.value }))
-        date?.let { json.put("date", it.toString()) }
         place?.let {
             json.put(
                 "place",
@@ -84,7 +82,6 @@ private fun JSONObject.toRoutine(): Routine {
         name = getString("name"),
         time = if (has("start")) RoutineTime(LocalTime.parse(getString("start")), LocalTime.parse(getString("end"))) else null,
         days = (0 until dayValues.length()).mapTo(mutableSetOf()) { DayOfWeek.of(dayValues.getInt(it)) },
-        date = if (has("date")) LocalDate.parse(getString("date")) else null,
         place =
             optJSONObject("place")?.let {
                 RoutinePlace(

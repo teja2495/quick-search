@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">No se han podido buscar lugares. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="routines_search_credit">Las búsquedas se envían a Photon. Datos de lugares © colaboradores de OpenStreetMap.</string>
     <string name="routines_permission_title">Permitir ubicación precisa</string>
-    <string name="routines_title">Eventos según rutinas</string>
-    <string name="routines_desc">Muestra los elementos elegidos a una hora, en una fecha o en una ubicación concretas</string>
-    <string name="routines_empty">Crea una rutina, elige cuándo se aplica y añade las apps, contactos, archivos u otros resultados de búsqueda que quieras. Aparecen en De un vistazo siempre que se aplique la rutina.</string>
+    <string name="routines_title">Elementos según rutinas</string>
+    <string name="routines_desc">Muestra los elementos elegidos a una hora o en una ubicación concretas</string>
+    <string name="routines_empty">Puedes crear rutinas para que tus resultados de búsqueda aparezcan en De un vistazo según la hora o la ubicación.</string>
     <string name="routines_add">Añadir rutina</string>
     <string name="routines_edit">Editar rutina</string>
     <string name="routines_delete_message">Esta rutina se eliminará de forma permanente.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">Hora de inicio</string>
     <string name="routines_end_time">Hora de fin</string>
     <string name="routines_days_of_week">Días de la semana</string>
-    <string name="routines_specific_date">Fecha concreta</string>
     <string name="routines_select_location">Seleccionar ubicación</string>
     <string name="app_notifications_intro">Las notificaciones que coincidan aparecerán en De un vistazo hasta que las descartes</string>
     <string name="app_notifications_any_app">Cualquier app</string>

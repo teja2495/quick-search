@@ -1066,9 +1066,9 @@
     <string name="routines_search_failed">장소를 검색할 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="routines_search_credit">검색어는 Photon으로 전송됩니다. 장소 데이터 © OpenStreetMap 기여자</string>
     <string name="routines_permission_title">정확한 위치 허용</string>
-    <string name="routines_title">루틴 기반 이벤트</string>
-    <string name="routines_desc">지정한 시간, 날짜 또는 위치에서 선택한 항목을 표시합니다</string>
-    <string name="routines_empty">루틴을 만들고 적용할 시점을 선택한 다음 원하는 앱, 연락처, 파일 또는 기타 검색 결과를 추가하세요. 루틴이 적용되는 동안 한눈에 보기에 표시됩니다.</string>
+    <string name="routines_title">루틴 기반 항목</string>
+    <string name="routines_desc">지정한 시간 또는 위치에서 선택한 항목을 표시합니다</string>
+    <string name="routines_empty">루틴을 만들면 시간이나 위치에 따라 검색 결과를 한눈에 보기에 표시할 수 있습니다.</string>
     <string name="routines_add">루틴 추가</string>
     <string name="routines_edit">루틴 편집</string>
     <string name="routines_delete_message">이 루틴이 영구적으로 삭제됩니다.</string>
@@ -1082,7 +1082,6 @@
     <string name="routines_start_time">시작 시간</string>
     <string name="routines_end_time">종료 시간</string>
     <string name="routines_days_of_week">요일</string>
-    <string name="routines_specific_date">특정 날짜</string>
     <string name="routines_select_location">위치 선택</string>
     <string name="app_notifications_intro">조건에 맞는 알림은 직접 닫을 때까지 한눈에 보기에 표시됩니다.</string>
     <string name="app_notifications_any_app">모든 앱</string>

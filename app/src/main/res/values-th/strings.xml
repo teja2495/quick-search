@@ -1016,9 +1016,9 @@
     <string name="routines_search_failed">ค้นหาสถานที่ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="routines_search_credit">คำค้นหาจะถูกส่งไปยัง Photon ข้อมูลสถานที่ © ผู้ร่วมให้ข้อมูล OpenStreetMap</string>
     <string name="routines_permission_title">อนุญาตตำแหน่งที่แม่นยำ</string>
-    <string name="routines_title">กิจกรรมตามกิจวัตร</string>
-    <string name="routines_desc">แสดงรายการที่เลือกตามเวลา วันที่ หรือตำแหน่งที่กำหนด</string>
-    <string name="routines_empty">สร้างกิจวัตร เลือกว่าจะใช้เมื่อใด แล้วเพิ่มแอป รายชื่อติดต่อ ไฟล์ หรือผลการค้นหาอื่นๆ ที่ต้องการ รายการจะแสดงในภาพรวมเมื่อตรงกับเงื่อนไขของกิจวัตร</string>
+    <string name="routines_title">รายการตามกิจวัตร</string>
+    <string name="routines_desc">แสดงรายการที่เลือกตามเวลาหรือตำแหน่งที่กำหนด</string>
+    <string name="routines_empty">คุณสามารถสร้างกิจวัตรเพื่อให้ผลการค้นหาแสดงในภาพรวมตามเวลาหรือตำแหน่งได้</string>
     <string name="routines_add">เพิ่มกิจวัตร</string>
     <string name="routines_edit">แก้ไขกิจวัตร</string>
     <string name="routines_delete_message">กิจวัตรนี้จะถูกลบอย่างถาวร</string>
@@ -1032,7 +1032,6 @@
     <string name="routines_start_time">เวลาเริ่มต้น</string>
     <string name="routines_end_time">เวลาสิ้นสุด</string>
     <string name="routines_days_of_week">วันในสัปดาห์</string>
-    <string name="routines_specific_date">วันที่ที่ระบุ</string>
     <string name="routines_select_location">เลือกตำแหน่ง</string>
     <string name="app_notifications_intro">การแจ้งเตือนที่ตรงกันจะแสดงในภาพรวมจนกว่าคุณจะปิด</string>
     <string name="app_notifications_any_app">แอปใดก็ได้</string>

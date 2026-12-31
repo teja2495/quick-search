@@ -1082,9 +1082,9 @@
     <string name="routines_search_failed">Kan niet naar plaatsen zoeken. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="routines_search_credit">Zoekopdrachten worden naar Photon gestuurd. Plaatsgegevens © OpenStreetMap-bijdragers.</string>
     <string name="routines_permission_title">Precieze locatie toestaan</string>
-    <string name="routines_title">Routinegebonden gebeurtenissen</string>
-    <string name="routines_desc">Toon gekozen items op een ingestelde tijd, datum of locatie</string>
-    <string name="routines_empty">Maak een routine, kies wanneer deze geldt en voeg de gewenste apps, contacten, bestanden of andere zoekresultaten toe. Ze verschijnen in In één oogopslag zodra de routine geldt.</string>
+    <string name="routines_title">Routinegebonden items</string>
+    <string name="routines_desc">Toon gekozen items op een ingestelde tijd of locatie</string>
+    <string name="routines_empty">Je kunt routines maken om je zoekresultaten op basis van tijd of locatie in In één oogopslag te tonen.</string>
     <string name="routines_add">Routine toevoegen</string>
     <string name="routines_edit">Routine bewerken</string>
     <string name="routines_delete_message">Deze routine wordt definitief verwijderd.</string>
@@ -1098,7 +1098,6 @@
     <string name="routines_start_time">Begintijd</string>
     <string name="routines_end_time">Eindtijd</string>
     <string name="routines_days_of_week">Dagen van de week</string>
-    <string name="routines_specific_date">Specifieke datum</string>
     <string name="routines_select_location">Locatie selecteren</string>
     <string name="app_notifications_intro">Overeenkomende meldingen worden getoond in In één oogopslag totdat je ze sluit</string>
     <string name="app_notifications_any_app">Elke app</string>

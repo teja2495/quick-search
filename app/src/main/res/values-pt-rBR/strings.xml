@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">Não foi possível buscar lugares. Verifique sua conexão e tente novamente.</string>
     <string name="routines_search_credit">As buscas são enviadas ao Photon. Dados dos lugares © colaboradores do OpenStreetMap.</string>
     <string name="routines_permission_title">Permitir localização precisa</string>
-    <string name="routines_title">Eventos por rotina</string>
-    <string name="routines_desc">Mostra os itens escolhidos em um horário, data ou local definido</string>
-    <string name="routines_empty">Crie uma rotina, escolha quando ela se aplica e adicione os apps, contatos, arquivos ou outros resultados de busca que você quiser. Eles aparecem na Visão rápida sempre que a rotina se aplicar.</string>
+    <string name="routines_title">Itens por rotina</string>
+    <string name="routines_desc">Mostra os itens escolhidos em um horário ou local definido</string>
+    <string name="routines_empty">Você pode criar rotinas para que seus resultados de busca apareçam na Visão rápida com base no horário ou local.</string>
     <string name="routines_add">Adicionar rotina</string>
     <string name="routines_edit">Editar rotina</string>
     <string name="routines_delete_message">Esta rotina será excluída permanentemente.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">Horário de início</string>
     <string name="routines_end_time">Horário de término</string>
     <string name="routines_days_of_week">Dias da semana</string>
-    <string name="routines_specific_date">Data específica</string>
     <string name="routines_select_location">Selecionar local</string>
     <string name="app_notifications_intro">Notificações correspondentes aparecerão em Visão rápida até você dispensá-las</string>
     <string name="app_notifications_any_app">Qualquer app</string>

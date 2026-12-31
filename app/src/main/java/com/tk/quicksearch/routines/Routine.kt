@@ -4,36 +4,35 @@ import android.os.Parcelable
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonAction
 import kotlinx.parcelize.Parcelize
 import java.time.DayOfWeek
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
 /**
  * Search results Home shows At a Glance while every condition the user set holds: a time of day, days
- * of the week or one date, and a place. Unset conditions always hold, but at least one must be set.
+ * of the week, and a place. Unset conditions always hold, but at least one must be set.
  */
 @Parcelize
 internal data class Routine(
     val id: Int = 0,
     val name: String = "",
     val time: RoutineTime? = null,
-    /** Empty for any day. Not used together with [date]. */
+    /** Empty for any day. */
     val days: Set<DayOfWeek> = emptySet(),
-    val date: LocalDate? = null,
     val place: RoutinePlace? = null,
     val items: List<CustomWidgetButtonAction> = emptyList(),
 ) : Parcelable {
-    val hasCondition: Boolean get() = time != null || days.isNotEmpty() || date != null || place != null
+    val hasCondition: Boolean get() = time != null || days.isNotEmpty() || place != null
 
     val isComplete: Boolean get() = name.isNotBlank() && hasCondition && items.isNotEmpty()
 
-    /** Whether the time and date conditions hold at [now]. Being at [place] is checked separately. */
+    /** Whether the time and day conditions hold at [now]. Being at [place] is checked separately. */
     fun isDue(now: LocalDateTime): Boolean {
+        if (!hasCondition) return false
         val timeNow = now.toLocalTime()
         if (time != null && timeNow !in time) return false
         // After midnight, an overnight period still belongs to the day it started on.
         val day = if (time?.startedYesterday(timeNow) == true) now.toLocalDate().minusDays(1) else now.toLocalDate()
-        return (days.isEmpty() || day.dayOfWeek in days) && (date == null || day == date)
+        return days.isEmpty() || day.dayOfWeek in days
     }
 }
 

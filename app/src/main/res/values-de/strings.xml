@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">Die Ortssuche ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="routines_search_credit">Suchanfragen werden an Photon gesendet. Ortsdaten © OpenStreetMap-Mitwirkende.</string>
     <string name="routines_permission_title">Genauen Standort erlauben</string>
-    <string name="routines_title">Routinebasierte Ereignisse</string>
-    <string name="routines_desc">Ausgewählte Elemente zu einer bestimmten Zeit, an einem Datum oder Ort anzeigen</string>
-    <string name="routines_empty">Erstelle eine Routine, lege fest, wann sie gilt, und füge dann die gewünschten Apps, Kontakte, Dateien oder anderen Suchergebnisse hinzu. Sie erscheinen in „Auf einen Blick“, sobald die Routine gilt.</string>
+    <string name="routines_title">Routinebasierte Elemente</string>
+    <string name="routines_desc">Ausgewählte Elemente zu einer bestimmten Zeit oder an einem Ort anzeigen</string>
+    <string name="routines_empty">Du kannst Routinen erstellen, damit deine Suchergebnisse je nach Zeit oder Ort in „Auf einen Blick“ erscheinen.</string>
     <string name="routines_add">Routine hinzufügen</string>
     <string name="routines_edit">Routine bearbeiten</string>
     <string name="routines_delete_message">Diese Routine wird endgültig gelöscht.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">Startzeit</string>
     <string name="routines_end_time">Endzeit</string>
     <string name="routines_days_of_week">Wochentage</string>
-    <string name="routines_specific_date">Bestimmtes Datum</string>
     <string name="routines_select_location">Ort auswählen</string>
     <string name="app_notifications_intro">Passende Benachrichtigungen werden in „Auf einen Blick“ angezeigt, bis du sie schließt</string>
     <string name="app_notifications_any_app">Beliebige App</string>

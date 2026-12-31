@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">Impossible de rechercher des lieux. Vérifiez votre connexion et réessayez.</string>
     <string name="routines_search_credit">Les recherches sont envoyées à Photon. Données des lieux © contributeurs OpenStreetMap.</string>
     <string name="routines_permission_title">Autoriser la position exacte</string>
-    <string name="routines_title">Événements selon une routine</string>
-    <string name="routines_desc">Afficher les éléments choisis à une heure, une date ou un lieu donnés</string>
-    <string name="routines_empty">Créez une routine, choisissez quand elle s\'applique, puis ajoutez les applications, contacts, fichiers ou autres résultats de recherche voulus. Ils apparaissent dans En un coup d\'œil dès que la routine s\'applique.</string>
+    <string name="routines_title">Éléments selon une routine</string>
+    <string name="routines_desc">Afficher les éléments choisis à une heure ou dans un lieu donnés</string>
+    <string name="routines_empty">Vous pouvez créer des routines pour que vos résultats de recherche apparaissent dans En un coup d\'œil selon l\'heure ou le lieu.</string>
     <string name="routines_add">Ajouter une routine</string>
     <string name="routines_edit">Modifier la routine</string>
     <string name="routines_delete_message">Cette routine sera définitivement supprimée.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">Heure de début</string>
     <string name="routines_end_time">Heure de fin</string>
     <string name="routines_days_of_week">Jours de la semaine</string>
-    <string name="routines_specific_date">Date précise</string>
     <string name="routines_select_location">Sélectionner un lieu</string>
     <string name="app_notifications_intro">Les notifications correspondantes s\'afficheront dans En un coup d\'œil jusqu\'à ce que vous les ignoriez</string>
     <string name="app_notifications_any_app">N\'importe quelle application</string>

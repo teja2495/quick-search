@@ -1098,9 +1098,9 @@
     <string name="routines_search_failed">Couldn\'t search for places. Check your connection and try again.</string>
     <string name="routines_search_credit">Searches are sent to Photon. Place data © OpenStreetMap contributors.</string>
     <string name="routines_permission_title">Allow precise location</string>
-    <string name="routines_title">Routine-based Events</string>
-    <string name="routines_desc">Show chosen items at a set time, date, or location</string>
-    <string name="routines_empty">Create a routine, choose when it applies, then add the apps, contacts, files, or other search results you want. They appear in At a Glance whenever the routine applies.</string>
+    <string name="routines_title">Routine-based Items</string>
+    <string name="routines_desc">Show chosen items at a set time or location</string>
+    <string name="routines_empty">You can create routines to make your search results appear in At a Glance based on time or location.</string>
     <string name="routines_add">Add routine</string>
     <string name="routines_edit">Edit routine</string>
     <string name="routines_delete_message">This routine will be permanently deleted.</string>
@@ -1114,7 +1114,6 @@
     <string name="routines_start_time">Start time</string>
     <string name="routines_end_time">End time</string>
     <string name="routines_days_of_week">Days of the week</string>
-    <string name="routines_specific_date">Specific date</string>
     <string name="routines_select_location">Select location</string>
     <string name="app_notifications_intro">Matching notifications will show up in At a Glance until you dismiss them</string>
     <string name="app_notifications_any_app">Any App</string>

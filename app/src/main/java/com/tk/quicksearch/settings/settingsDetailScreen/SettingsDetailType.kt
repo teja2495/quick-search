@@ -196,7 +196,7 @@ enum class SettingsDetailType(
                 SettingsPageSearchShortcut(
                     id = "app_settings_routines",
                     descriptionRes = R.string.routines_desc,
-                    keywords = listOf("at a glance", "routine", "schedule", "time", "date", "day", "location", "place", "gps", "geofence"),
+                    keywords = listOf("at a glance", "routine", "schedule", "time", "day", "location", "place", "gps", "geofence"),
                 )
             } else {
                 null

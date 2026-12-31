@@ -34,7 +34,7 @@ internal class RoutineGlanceItem(
     val action: CustomWidgetButtonAction,
 )
 
-/** The items of every routine whose time, date, and place all match now. */
+/** The items of every routine whose time, days, and place all match now. */
 @Composable
 internal fun rememberRoutinesGlance(enabled: Boolean): List<RoutineGlanceItem> {
     if (!BuildConfig.DEVICE_LOCATION) return emptyList()

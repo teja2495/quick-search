@@ -1079,9 +1079,9 @@
     <string name="routines_search_failed">స్థలాల కోసం శోధించలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="routines_search_credit">శోధనలు Photonకు పంపబడతాయి. స్థల డేటా © OpenStreetMap సహకారులు.</string>
     <string name="routines_permission_title">ఖచ్చితమైన లొకేషన్‌ను అనుమతించండి</string>
-    <string name="routines_title">రొటీన్ ఆధారిత ఈవెంట్‌లు</string>
-    <string name="routines_desc">నిర్దిష్ట సమయం, తేదీ లేదా ప్రదేశంలో ఎంచుకున్న అంశాలను చూపుతుంది</string>
-    <string name="routines_empty">ఒక రొటీన్‌ను సృష్టించి, అది ఎప్పుడు వర్తించాలో ఎంచుకుని, మీకు కావలసిన యాప్‌లు, పరిచయాలు, ఫైల్‌లు లేదా ఇతర శోధన ఫలితాలను జోడించండి. రొటీన్ వర్తించినప్పుడల్లా అవి ఒక్క చూపులోలో కనిపిస్తాయి.</string>
+    <string name="routines_title">రొటీన్ ఆధారిత అంశాలు</string>
+    <string name="routines_desc">నిర్దిష్ట సమయం లేదా ప్రదేశంలో ఎంచుకున్న అంశాలను చూపుతుంది</string>
+    <string name="routines_empty">సమయం లేదా ప్రదేశం ఆధారంగా మీ శోధన ఫలితాలు \"ఒక్క చూపులో\"లో కనిపించేలా మీరు రొటీన్‌లను సృష్టించవచ్చు.</string>
     <string name="routines_add">రొటీన్‌ను జోడించండి</string>
     <string name="routines_edit">రొటీన్‌ను సవరించండి</string>
     <string name="routines_delete_message">ఈ రొటీన్ శాశ్వతంగా తొలగించబడుతుంది.</string>
@@ -1095,7 +1095,6 @@
     <string name="routines_start_time">ప్రారంభ సమయం</string>
     <string name="routines_end_time">ముగింపు సమయం</string>
     <string name="routines_days_of_week">వారంలోని రోజులు</string>
-    <string name="routines_specific_date">నిర్దిష్ట తేదీ</string>
     <string name="routines_select_location">ప్రదేశాన్ని ఎంచుకోండి</string>
     <string name="app_notifications_intro">సరిపోలే నోటిఫికేషన్‌లు మీరు తీసివేసే వరకు ఒక్క చూపులో కనిపిస్తాయి</string>
     <string name="app_notifications_any_app">ఏ యాప్ అయినా</string>

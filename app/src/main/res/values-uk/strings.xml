@@ -1091,9 +1091,9 @@
     <string name="routines_search_failed">Не вдалося знайти місця. Перевірте з’єднання та спробуйте ще раз.</string>
     <string name="routines_search_credit">Запити надсилаються до Photon. Дані про місця © учасники OpenStreetMap.</string>
     <string name="routines_permission_title">Дозволити точне місцезнаходження</string>
-    <string name="routines_title">Події за розпорядком</string>
-    <string name="routines_desc">Показувати вибрані елементи у заданий час, дату або в заданому місці</string>
-    <string name="routines_empty">Створіть розпорядок, виберіть, коли він діє, а потім додайте потрібні застосунки, контакти, файли чи інші результати пошуку. Вони з’являються в розділі «Короткий огляд», поки розпорядок діє.</string>
+    <string name="routines_title">Елементи за розпорядком</string>
+    <string name="routines_desc">Показувати вибрані елементи у заданий час або в заданому місці</string>
+    <string name="routines_empty">Ви можете створювати розпорядки, щоб результати пошуку з’являлися в розділі «Короткий огляд» залежно від часу або місця.</string>
     <string name="routines_add">Додати розпорядок</string>
     <string name="routines_edit">Змінити розпорядок</string>
     <string name="routines_delete_message">Цей розпорядок буде видалено назавжди.</string>
@@ -1107,7 +1107,6 @@
     <string name="routines_start_time">Час початку</string>
     <string name="routines_end_time">Час завершення</string>
     <string name="routines_days_of_week">Дні тижня</string>
-    <string name="routines_specific_date">Певна дата</string>
     <string name="routines_select_location">Вибрати місце</string>
     <string name="app_notifications_intro">Відповідні сповіщення залишатимуться в розділі «Короткий огляд», доки ви їх не приховаєте</string>
     <string name="app_notifications_any_app">Будь-який застосунок</string>
