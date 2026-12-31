@@ -119,6 +119,7 @@ class ExtensionSourcesTest {
         val repo =
             GitHubSource
                 .parseSearch(
+                    "okhttp",
                     """{"items":[{"full_name":"square/okhttp","name":"okhttp","html_url":"https://github.com/square/okhttp",
                     "description":null,"language":"Kotlin","stargazers_count":45000,
                     "owner":{"login":"square","avatar_url":"https://avatars.example/1"}}]}""",
@@ -129,6 +130,29 @@ class ExtensionSourcesTest {
         assertNull(repo.description)
         assertEquals(ExtensionRating.Stars(45000.0), repo.rating)
         assertTrue(repo.hasDetails)
+    }
+
+    @Test
+    fun gitHubPutsNameMatchesFirst() {
+        fun ids(
+            query: String,
+            vararg repos: Pair<String, String>,
+        ): List<String> {
+            val items =
+                repos.joinToString(",") { (id, description) ->
+                    """{"full_name":"$id","name":"${id.substringAfter('/')}","html_url":"u","description":"$description"}"""
+                }
+            return GitHubSource.parseSearch(query, """{"items":[$items]}""").map { it.id }
+        }
+        val repos = arrayOf("a/quickwit" to "Search", "b/pouchdb-quick-search" to "", "c/quick-search" to "", "d/quick-search" to "")
+        val expected = listOf("c/quick-search", "b/pouchdb-quick-search", "d/quick-search", "a/quickwit")
+        assertEquals(expected, ids("quick search", *repos))
+        assertEquals("c/quick-search", ids("quicksearch", *repos).first())
+        assertEquals("d/quick-search", ids("d/quick-search", *repos).first())
+        assertEquals(
+            "microsoft/vscode",
+            ids("visual studio code", "microsoft/vscode" to "Visual Studio Code", "e/visual-studio-code" to "Theme").first(),
+        )
     }
 
     @Test

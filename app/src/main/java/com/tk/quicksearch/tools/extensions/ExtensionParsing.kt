@@ -40,7 +40,7 @@ internal fun plainText(html: String): String =
 
 private val NonWord = Regex("[^\\p{L}\\p{N}]+")
 
-private fun matchKey(text: String): String =
+internal fun matchKey(text: String): String =
     text.lowercase().replace(NonWord, " ").trim().removePrefix("the ")
 
 /**

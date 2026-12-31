@@ -10,12 +10,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -40,16 +44,22 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.searchScreen.LocalInsetCardBackdrop
 import com.tk.quicksearch.search.searchScreen.LocalOverlayResultCardColor
 import com.tk.quicksearch.search.searchScreen.components.ExpandableResultsCard
 import com.tk.quicksearch.search.searchScreen.components.resultRowVerticalPadding
+import com.tk.quicksearch.search.searchScreen.contentTopInset
 import com.tk.quicksearch.search.searchScreen.shared.InformationCardFooterLink
 import com.tk.quicksearch.search.searchScreen.shared.LocalCardlessStackSpacing
 import com.tk.quicksearch.search.searchScreen.shared.ResultRowDivider
@@ -69,10 +79,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 private const val COLLAPSED_DESCRIPTION_MAX_LINES = 4
+private const val STAR_ICON_ID = "star"
 private val RowMinHeight = 52.dp
-
-/** Only the top edge, since a long card can be taller than the screen. */
-private val CardTopEdge = Rect(0f, 0f, 1f, 1f)
 
 /** Steam's header images, the only wide ones. */
 private const val BANNER_ASPECT_RATIO = 460f / 215f
@@ -106,12 +114,18 @@ internal fun ExtensionResultContent(
     val actions = LocalExtensionActions.current
     val cardTopRequester = remember { BringIntoViewRequester() }
     val selectedId = state.selected?.id
-    var shownId by remember(state.type, state.activeQuery) { mutableStateOf(selectedId) }
-    // A result picked far down the list opens in the card above it, which may be scrolled away.
-    LaunchedEffect(state.type, state.activeQuery, selectedId) {
-        val picked = shownId != null && selectedId != null && shownId != selectedId
-        shownId = selectedId
-        if (picked) cardTopRequester.bringIntoView(CardTopEdge)
+    // Results scroll behind the search bar, so the card has to stop below it to be seen.
+    val coveredTop = LocalInsetCardBackdrop.current?.contentTopInset() ?: 0.dp
+    val coveredTopPx = with(LocalDensity.current) { coveredTop.toPx() }
+    val firstId = remember(state.type, state.activeQuery, selectedId == null) { selectedId }
+    var hasPicked by remember(state.type, state.activeQuery) { mutableStateOf(false) }
+    // A result picked far down the list opens in the card above it, which may be scrolled away. Runs
+    // again once its details arrive: with results anchored to the bottom, the taller card grows upward.
+    LaunchedEffect(state.type, state.activeQuery, selectedId, state.selected?.hasDetails) {
+        if (selectedId == null) return@LaunchedEffect
+        if (selectedId != firstId) hasPicked = true
+        // Only the top edge, since a long card can be taller than the screen.
+        if (hasPicked) cardTopRequester.bringIntoView(Rect(0f, -coveredTopPx, 1f, 1f))
     }
     Column(
         modifier = Modifier.fillMaxWidth().bringIntoViewRequester(cardTopRequester),
@@ -125,6 +139,9 @@ internal fun ExtensionResultContent(
                 ToolAttribution(type.icon(), type.titleRes)
                     // The link at the other end of the footer already says GitHub.
                     .takeIf { state.status == ExtensionStatus.Success && type != ExtensionType.GITHUB },
+            // The developer, for the one type without an attribution.
+            footerText =
+                state.selected?.subtitle.takeIf { state.status == ExtensionStatus.Success && type == ExtensionType.GITHUB },
             footerAction =
                 state.selected?.takeIf { state.status == ExtensionStatus.Success }?.let { result ->
                     {
@@ -242,6 +259,12 @@ private fun ResultHeading(
         val runtime =
             remember(result.runtimeMinutes, locale) { result.runtimeMinutes?.let { formatRuntime(it, locale) } }
         val pages = result.pageCount?.let { pluralStringResource(R.plurals.extension_page_count, it, it) }
+        val rating = result.rating
+        if (rating is ExtensionRating.Stars) {
+            // Two lines in all, which is as tall as the avatar beside them. The footer names the developer.
+            StarsLine(rating, owner = null, language = result.category)
+            return@Column
+        }
         listOfNotNull(subtitleOf(result.subtitle, result.category), runtime, pages).forEach { line ->
             Text(
                 text = line,
@@ -249,8 +272,47 @@ private fun ResultHeading(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        result.rating?.let { RatingLabel(it, result.ratingCount) }
+        rating?.let { RatingLabel(it, result.ratingCount) }
     }
+}
+
+/** "owner · ★ 12K" in the list or "★ 12K · Kotlin" in the card, in one text so that it wraps like one. */
+@Composable
+private fun StarsLine(
+    stars: ExtensionRating.Stars,
+    owner: String?,
+    language: String?,
+) {
+    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val number = remember(stars, locale) { formatRating(stars, locale) }
+    val count = stars.value.roundToInt()
+    val spoken =
+        listOfNotNull(owner, pluralStringResource(R.plurals.extension_rating_stars, count, count), language)
+            .joinToString(", ")
+    Text(
+        text =
+            buildAnnotatedString {
+                owner?.let { append("$it · ") }
+                appendInlineContent(STAR_ICON_ID)
+                append("\u00A0$number")
+                language?.let { append(" · $it") }
+            },
+        inlineContent =
+            mapOf(
+                STAR_ICON_ID to
+                    InlineTextContent(Placeholder(1.2.em, 1.2.em, PlaceholderVerticalAlign.TextCenter)) {
+                        Icon(
+                            imageVector = MaterialSymbols.Star,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    },
+            ),
+        modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
@@ -450,12 +512,17 @@ private fun OtherResultRow(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            subtitleOf(result.subtitle, result.category)?.let { subtitle ->
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            val rating = result.rating
+            if (rating is ExtensionRating.Stars) {
+                StarsLine(rating, owner = result.subtitle, language = null)
+            } else {
+                subtitleOf(result.subtitle, result.category)?.let { subtitle ->
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
