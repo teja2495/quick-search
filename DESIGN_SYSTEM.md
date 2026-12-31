@@ -387,7 +387,9 @@ Before changing the bar, the area above the keyboard, or result placement, read
 - **Spacing (4dp grid):** `SpacingXSmall` 4, `SpacingSmall` 8, `SpacingMedium` 12,
   `SpacingLarge` 16, `SpacingXLarge` 20, `SpacingXXLarge` 24, `Spacing28`, `SpacingHuge` 32,
   `Spacing40`, `Spacing48`.
-- **Semantic spacing:** `ContentHorizontalPadding` 20, `Header*`, `Section*Padding`,
+- **Semantic spacing:** `ScreenHorizontalPadding` 16 (side inset of cards on the search page
+  and every Settings page, so they share one width), `ContentHorizontalPadding` 20 (sheets,
+  drawers, and other content), `Header*`, `Section*Padding`,
   `Card*Padding`, `ItemRowSpacing`, `TextColumnSpacing`, `Chip*`, `Onboarding*`, and the helpers
   `cardItemTopPadding(isFirstItem)` / `cardItemBottomPadding(isLastItem)`.
 - **Corner scale (Material 3 shape scale):** `CornerNone` 0, `CornerExtraSmall` 4, `CornerSmall`

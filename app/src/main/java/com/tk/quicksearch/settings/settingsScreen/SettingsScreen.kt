@@ -144,7 +144,7 @@ fun SettingsScreen(
                     .settingsContentWidth()
                     .fillMaxHeight()
                     .align(Alignment.CenterHorizontally)
-                    .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                    .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                     .settingsScrollClip(scrollState)
                     .verticalScroll(scrollState),
         ) {

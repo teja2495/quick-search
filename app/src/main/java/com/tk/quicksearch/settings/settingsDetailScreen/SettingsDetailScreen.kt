@@ -194,15 +194,7 @@ internal fun SettingsDetailLevel1Screen(
                         .settingsContentWidth()
                         .fillMaxHeight()
                         .align(Alignment.CenterHorizontally)
-                        .padding(
-                            horizontal =
-                                // Same card width as Tools & Extensions.
-                                if (detailType == SettingsDetailType.SEARCH_RESULTS) {
-                                    DesignTokens.SpacingLarge
-                                } else {
-                                    DesignTokens.ContentHorizontalPadding
-                                },
-                        )
+                        .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                         .settingsScrollClip(scrollState)
                         .verticalScroll(scrollState)
                         .padding(bottom = DesignTokens.SectionTopPadding),

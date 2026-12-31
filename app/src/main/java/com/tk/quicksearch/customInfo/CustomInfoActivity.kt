@@ -289,7 +289,7 @@ private fun CustomInfoEditor(
         ) {
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                    .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                    .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                     .padding(bottom = DesignTokens.SpacingLarge),
                 verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
             ) {
@@ -358,7 +358,7 @@ private fun CustomInfoEditor(
                     onClick = { onSave(draft) },
                     enabled = canSave,
                     size = AppButtonSize.Medium,
-                    modifier = Modifier.fillMaxWidth().padding(DesignTokens.ContentHorizontalPadding),
+                    modifier = Modifier.fillMaxWidth().padding(DesignTokens.ScreenHorizontalPadding),
                 ) {
                     Text(stringResource(R.string.dialog_save))
                 }

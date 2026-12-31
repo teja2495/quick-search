@@ -67,8 +67,8 @@ internal fun ColumnScope.AppShortcutsDetailContent(
                             .fillMaxHeight()
                             .align(androidx.compose.ui.Alignment.CenterHorizontally)
                             .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
+                                start = DesignTokens.ScreenHorizontalPadding,
+                                end = DesignTokens.ScreenHorizontalPadding,
                                 bottom = 96.dp,
                             ),
                 )

@@ -204,7 +204,7 @@ private fun AppNotificationsScreen(
                 text = stringResource(R.string.app_notifications_add_app),
                 icon = MaterialSymbols.Add,
                 modifier = Modifier.fillMaxWidth()
-                    .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                    .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                     .padding(bottom = DesignTokens.SpacingLarge),
             )
         },
@@ -212,7 +212,7 @@ private fun AppNotificationsScreen(
         Column(
             modifier = Modifier.fillMaxSize().padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                 .padding(bottom = DesignTokens.SpacingLarge),
             verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
         ) {

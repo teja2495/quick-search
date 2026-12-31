@@ -437,7 +437,7 @@ internal fun SearchScreenContent(
                 modifier.fillMaxWidth().padding(start = DesignTokens.SpacingXLarge, top = DesignTokens.Spacing28, end = DesignTokens.SpacingXLarge)
             } else {
                 modifier.fillMaxSize().safeDrawingPaddingWithImeSlide(layout.slidesWithKeyboard, imeInsets)
-                        .padding(start = DesignTokens.SpacingLarge, top = DesignTokens.SpacingSmall, end = DesignTokens.SpacingLarge)
+                        .padding(start = DesignTokens.ScreenHorizontalPadding, top = DesignTokens.SpacingSmall, end = DesignTokens.ScreenHorizontalPadding)
             }
 
     val searchEnginesModifier =

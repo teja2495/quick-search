@@ -306,8 +306,8 @@ internal fun SettingsNestedDetailScreen(
                         .fillMaxHeight()
                         .align(Alignment.CenterHorizontally)
                         .padding(
-                            start = DesignTokens.ContentHorizontalPadding,
-                            end = DesignTokens.ContentHorizontalPadding,
+                            start = DesignTokens.ScreenHorizontalPadding,
+                            end = DesignTokens.ScreenHorizontalPadding,
                             bottom = DesignTokens.SectionTopPadding,
                         )
                 )
@@ -322,8 +322,8 @@ internal fun SettingsNestedDetailScreen(
                             .fillMaxHeight()
                             .align(androidx.compose.ui.Alignment.CenterHorizontally)
                             .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
+                                start = DesignTokens.ScreenHorizontalPadding,
+                                end = DesignTokens.ScreenHorizontalPadding,
                                 bottom = 96.dp,
                             )
                 )
@@ -333,12 +333,12 @@ internal fun SettingsNestedDetailScreen(
                     availableBrowsers = state.searchEngineOrder.filterIsInstance<SearchTarget.Browser>().map { it.app },
                     addRequest = bookmarksAddRequest,
                     modifier = Modifier.settingsContentWidth().fillMaxHeight().align(Alignment.CenterHorizontally)
-                        .padding(start = DesignTokens.ContentHorizontalPadding, end = DesignTokens.ContentHorizontalPadding, bottom = 96.dp),
+                        .padding(start = DesignTokens.ScreenHorizontalPadding, end = DesignTokens.ScreenHorizontalPadding, bottom = 96.dp),
                 )
             } else if (detailType == SettingsDetailType.DEVICE_SETTINGS) {
                 DeviceSettingsSettingsSection(
                     modifier = Modifier.settingsContentWidth().fillMaxHeight().align(Alignment.CenterHorizontally)
-                        .padding(start = DesignTokens.ContentHorizontalPadding, end = DesignTokens.ContentHorizontalPadding, bottom = DesignTokens.SectionTopPadding),
+                        .padding(start = DesignTokens.ScreenHorizontalPadding, end = DesignTokens.ScreenHorizontalPadding, bottom = DesignTokens.SectionTopPadding),
                     settings = state.allDeviceSettings,
                     onSettingClick = { setting ->
                         if (setting.id == NOTIFICATION_HISTORY_SETTING_ID) {
@@ -357,7 +357,7 @@ internal fun SettingsNestedDetailScreen(
                     onHideEvent = callbacks.onHideCalendarEvent,
                     onUnhideEvent = callbacks.onUnhideCalendarEvent,
                     modifier = Modifier.settingsContentWidth().fillMaxHeight().align(Alignment.CenterHorizontally)
-                        .padding(start = DesignTokens.ContentHorizontalPadding, end = DesignTokens.ContentHorizontalPadding, bottom = 96.dp),
+                        .padding(start = DesignTokens.ScreenHorizontalPadding, end = DesignTokens.ScreenHorizontalPadding, bottom = 96.dp),
                 )
             } else if (detailType == SettingsDetailType.NOTIFICATION_HISTORY) {
                 NotificationHistorySettingsSection(
@@ -370,8 +370,8 @@ internal fun SettingsNestedDetailScreen(
                             .fillMaxHeight()
                             .align(androidx.compose.ui.Alignment.CenterHorizontally)
                             .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
+                                start = DesignTokens.ScreenHorizontalPadding,
+                                end = DesignTokens.ScreenHorizontalPadding,
                                 bottom = 96.dp,
                             )
                 )
@@ -403,8 +403,8 @@ internal fun SettingsNestedDetailScreen(
                             .fillMaxHeight()
                             .align(androidx.compose.ui.Alignment.CenterHorizontally)
                             .padding(
-                                start = DesignTokens.ContentHorizontalPadding,
-                                end = DesignTokens.ContentHorizontalPadding,
+                                start = DesignTokens.ScreenHorizontalPadding,
+                                end = DesignTokens.ScreenHorizontalPadding,
                                 bottom = 96.dp,
                             )
                 )
@@ -421,8 +421,8 @@ internal fun SettingsNestedDetailScreen(
                                 .fillMaxHeight()
                                 .align(androidx.compose.ui.Alignment.CenterHorizontally)
                                 .padding(
-                                    start = DesignTokens.ContentHorizontalPadding,
-                                    end = DesignTokens.ContentHorizontalPadding,
+                                    start = DesignTokens.ScreenHorizontalPadding,
+                                    end = DesignTokens.ScreenHorizontalPadding,
                                 )
                     )
                 }
@@ -433,7 +433,7 @@ internal fun SettingsNestedDetailScreen(
                             .settingsContentWidth()
                             .fillMaxHeight()
                             .align(androidx.compose.ui.Alignment.CenterHorizontally)
-                            .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                            .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                             // These pages keep a fixed header and scroll (and clip) only their list.
                             .then(if (detailType in setOf(SettingsDetailType.AT_A_GLANCE, SettingsDetailType.TRIGGERS, SettingsDetailType.EXCLUDED_ITEMS)) Modifier else Modifier.settingsScrollClip(scrollState).verticalScroll(scrollState))
                             .padding(

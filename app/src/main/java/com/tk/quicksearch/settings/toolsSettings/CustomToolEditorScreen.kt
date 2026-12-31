@@ -174,7 +174,7 @@ fun CustomToolEditorScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .padding(horizontal = DesignTokens.ContentHorizontalPadding)
+                .padding(horizontal = DesignTokens.ScreenHorizontalPadding)
                 .settingsScrollClip(scrollState)
                 .verticalScroll(scrollState)
                 .padding(bottom = DesignTokens.SpacingLarge),
@@ -253,7 +253,7 @@ fun CustomToolEditorScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(DesignTokens.ContentHorizontalPadding),
+                .padding(DesignTokens.ScreenHorizontalPadding),
         ) {
             AppButton(
                 onClick = {

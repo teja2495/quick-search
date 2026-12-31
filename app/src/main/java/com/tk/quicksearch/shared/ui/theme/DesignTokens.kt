@@ -51,6 +51,9 @@ object DesignTokens {
     /** Horizontal padding for content areas (screens, cards) */
     val ContentHorizontalPadding = SpacingXLarge // 20.dp
 
+    /** Side inset of the cards on the search page and every Settings page, so they share one width */
+    val ScreenHorizontalPadding = SpacingLarge // 16.dp
+
     /** Top padding between sections */
     val SectionTopPadding = SpacingXXLarge // 24.dp
 

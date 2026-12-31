@@ -53,8 +53,8 @@ internal fun ColumnScope.ToolsDetailContent(
                                         .fillMaxHeight()
                                         .align(Alignment.CenterHorizontally)
                                         .padding(
-                                                start = DesignTokens.SpacingLarge,
-                                                end = DesignTokens.SpacingLarge,
+                                                start = DesignTokens.ScreenHorizontalPadding,
+                                                end = DesignTokens.ScreenHorizontalPadding,
                                                 bottom = DesignTokens.SpacingXXLarge,
                                         ),
                 ) {

@@ -41,8 +41,8 @@ internal fun ColumnScope.ExtensionsDetailContent(
                 .weight(1f)
                 .align(Alignment.CenterHorizontally)
                 .padding(
-                    start = DesignTokens.SpacingLarge,
-                    end = DesignTokens.SpacingLarge,
+                    start = DesignTokens.ScreenHorizontalPadding,
+                    end = DesignTokens.ScreenHorizontalPadding,
                     bottom = DesignTokens.SpacingXXLarge,
                 ),
     ) {
