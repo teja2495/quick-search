@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">Hesap makinesi, birim dönüştürücü, sözlük ve daha fazlası</string>
     <string name="settings_tools_info_examples_header">Arama çubuğunda sorabileceğin şeylere dair some örnekler</string>
     <string name="settings_tools_title">Araçlar</string>
+    <string name="settings_ai_tools_title">AI Araçları</string>
     <string name="settings_extensions_title">Uzantılar</string>
     <string name="settings_tools_extensions_title">Araçlar ve uzantılar</string>
     <string name="settings_at_a_glance_title">Bir Bakışta</string>

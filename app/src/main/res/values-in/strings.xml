@@ -1013,6 +1013,7 @@
     <string name="settings_tools_desc">Kalkulator, Konverter satuan, Kamus, dan lainnya</string>
     <string name="settings_tools_info_examples_header">Berikut beberapa contoh yang dapat Anda tanyakan di bilah pencarian</string>
     <string name="settings_tools_title">Alat</string>
+    <string name="settings_ai_tools_title">Alat AI</string>
     <string name="settings_extensions_title">Ekstensi</string>
     <string name="settings_tools_extensions_title">Alat &amp; Ekstensi</string>
     <string name="settings_at_a_glance_title">Sekilas</string>

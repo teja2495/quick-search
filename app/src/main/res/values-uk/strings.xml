@@ -1026,6 +1026,7 @@
     <string name="settings_tools_desc">Калькулятор, конвертер одиниць, словник тощо</string>
     <string name="settings_tools_info_examples_header">Ось кілька прикладів речей, які ви можете запитати в рядку пошуку</string>
     <string name="settings_tools_title">Інструменти</string>
+    <string name="settings_ai_tools_title">Інструменти ШІ</string>
     <string name="settings_extensions_title">Розширення</string>
     <string name="settings_tools_extensions_title">Інструменти та розширення</string>
     <string name="settings_at_a_glance_title">Короткий огляд</string>

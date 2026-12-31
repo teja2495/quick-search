@@ -47,6 +47,7 @@ fun ToolToggleRows(
     tools: List<ToolToggleCardModel>,
     modifier: Modifier = Modifier,
     scrollState: ScrollState? = null,
+    title: String? = null,
 ) {
     // With a [scrollState], the tiles scroll inside the group; give [modifier] a bounded height.
     // The group is clipped to the outer corners so tiles scrolling past its edge stay rounded.
@@ -61,6 +62,7 @@ fun ToolToggleRows(
                         Modifier.clip(AppShapes.segmentGroup)
                     },
                 ),
+        title = title,
     ) {
         tools.forEachIndexed { index, tool ->
             SegmentedTile(index = index, count = tools.size) {

@@ -1017,6 +1017,7 @@
     <string name="settings_tools_desc">Rekenmachine, eenheden omrekenen, woordenboek en meer</string>
     <string name="settings_tools_info_examples_header">Hier zijn enkele voorbeelden van wat je in de zoekbalk kunt vragen</string>
     <string name="settings_tools_title">Hulpmiddelen</string>
+    <string name="settings_ai_tools_title">AI-hulpmiddelen</string>
     <string name="settings_extensions_title">Extensies</string>
     <string name="settings_tools_extensions_title">Hulpmiddelen en extensies</string>
     <string name="settings_at_a_glance_title">In één oogopslag</string>

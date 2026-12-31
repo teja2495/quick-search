@@ -1038,6 +1038,7 @@
     <string name="settings_tools_desc">Калькулятор, конвертер величин, словарь и многое другое</string>
     <string name="settings_tools_info_examples_header">Вот несколько примеров того, что можно ввести в поисковой строке</string>
     <string name="settings_tools_title">Инструменты</string>
+    <string name="settings_ai_tools_title">AI-инструменты</string>
     <string name="settings_extensions_title">Расширения</string>
     <string name="settings_tools_extensions_title">Инструменты и расширения</string>
     <string name="settings_at_a_glance_title">Кратко</string>

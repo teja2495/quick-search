@@ -1002,6 +1002,7 @@
     <string name="settings_tools_desc">计算器、单位转换、字典及更多工具</string>
     <string name="settings_tools_info_examples_header">以下是您可以在搜索栏中尝试输入的一些示例</string>
     <string name="settings_tools_title">实用工具</string>
+    <string name="settings_ai_tools_title">AI 工具</string>
     <string name="settings_extensions_title">扩展</string>
     <string name="settings_tools_extensions_title">实用工具与扩展</string>
     <string name="settings_at_a_glance_title">一览</string>

@@ -1015,6 +1015,7 @@
     <string name="settings_tools_desc">電卓、単位換算、辞書など</string>
     <string name="settings_tools_info_examples_header">検索バーに入力できる質問の例です</string>
     <string name="settings_tools_title">ツール</string>
+    <string name="settings_ai_tools_title">AIツール</string>
     <string name="settings_extensions_title">拡張機能</string>
     <string name="settings_tools_extensions_title">ツールと拡張機能</string>
     <string name="settings_at_a_glance_title">ひと目で確認</string>

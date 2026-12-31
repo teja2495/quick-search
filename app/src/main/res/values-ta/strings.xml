@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">கால்குலேட்டர், யூனிட் மாற்றி, அகராதி மற்றும் பல</string>
     <string name="settings_tools_info_examples_header">தேடல் பட்டியில் நீங்கள் கேட்கக்கூடிய சில எடுத்துக்காட்டுகள் இங்கே உள்ளன</string>
     <string name="settings_tools_title">கருவிகள்</string>
+    <string name="settings_ai_tools_title">AI கருவிகள்</string>
     <string name="settings_extensions_title">நீட்டிப்புகள்</string>
     <string name="settings_tools_extensions_title">கருவிகள் &amp; நீட்டிப்புகள்</string>
     <string name="settings_at_a_glance_title">ஒரே பார்வையில்</string>

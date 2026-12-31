@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">कैलकुलेटर, यूनिट कन्वर्टर, शब्दकोश और बहुत कुछ</string>
     <string name="settings_tools_info_examples_header">यहां कुछ उदाहरण हैं जिन्हें आप सर्च बार में पूछ सकते हैं</string>
     <string name="settings_tools_title">टूल्स</string>
+    <string name="settings_ai_tools_title">AI टूल्स</string>
     <string name="settings_extensions_title">एक्सटेंशन</string>
     <string name="settings_tools_extensions_title">टूल्स &amp; एक्सटेंशन</string>
     <string name="settings_at_a_glance_title">एक नज़र में</string>

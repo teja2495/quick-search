@@ -37,14 +37,6 @@ enum class ExtensionType(
         siteName = "IMDb",
         keywords = listOf("extension", "movie", "film", "series", "television", "imdb"),
     ),
-    GITHUB(
-        aliasFeatureId = "extension_github",
-        titleRes = R.string.settings_github_label,
-        descriptionRes = R.string.extension_github_desc,
-        hintRes = R.string.search_hint_extension_github,
-        siteName = "GitHub",
-        keywords = listOf("extension", "repository", "repo", "code", "open source"),
-    ),
     GAMES(
         aliasFeatureId = "extension_games",
         titleRes = R.string.app_category_games,
@@ -52,6 +44,14 @@ enum class ExtensionType(
         hintRes = R.string.search_hint_extension_games,
         siteName = "Steam",
         keywords = listOf("extension", "game", "video game", "steam", "pc"),
+    ),
+    GITHUB(
+        aliasFeatureId = "extension_github",
+        titleRes = R.string.settings_github_label,
+        descriptionRes = R.string.extension_github_desc,
+        hintRes = R.string.search_hint_extension_github,
+        siteName = "GitHub",
+        keywords = listOf("extension", "repository", "repo", "code", "open source"),
     ),
     ;
 
@@ -71,6 +71,6 @@ internal fun ExtensionType.icon(): ImageVector =
     when (this) {
         ExtensionType.BOOKS -> MaterialSymbols.MenuBook
         ExtensionType.MOVIES_TV -> MaterialSymbols.Movie
-        ExtensionType.GITHUB -> ImageVector.vectorResource(R.drawable.ic_github)
         ExtensionType.GAMES -> MaterialSymbols.SportsEsports
+        ExtensionType.GITHUB -> ImageVector.vectorResource(R.drawable.ic_github)
     }

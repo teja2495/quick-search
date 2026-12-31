@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">Αριθμομηχανή, Μετατροπέας μονάδων, Λεξικό και άλλα</string>
     <string name="settings_tools_info_examples_header">Ακολουθούν μερικά παραδείγματα για το τι μπορείτε να ζητήσετε στη γραμμή αναζήτησης</string>
     <string name="settings_tools_title">Εργαλεία</string>
+    <string name="settings_ai_tools_title">Εργαλεία AI</string>
     <string name="settings_extensions_title">Επεκτάσεις</string>
     <string name="settings_tools_extensions_title">Εργαλεία και επεκτάσεις</string>
     <string name="settings_at_a_glance_title">Με μια ματιά</string>

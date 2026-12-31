@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">Rechner, Einheitenumrechner, Wörterbuch und mehr</string>
     <string name="settings_tools_info_examples_header">Hier sind einige Beispiele, was du in der Suchleiste eingeben kannst</string>
     <string name="settings_tools_title">Tools</string>
+    <string name="settings_ai_tools_title">KI-Tools</string>
     <string name="settings_extensions_title">Erweiterungen</string>
     <string name="settings_tools_extensions_title">Tools &amp; Erweiterungen</string>
     <string name="settings_at_a_glance_title">Auf einen Blick</string>

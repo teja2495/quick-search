@@ -1041,6 +1041,7 @@
     <string name="settings_tools_desc">Kalkulator, konwerter jednostek, słownik i inne</string>
     <string name="settings_tools_info_examples_header">Oto kilka przykładów zapytań, które możesz wpisać w pasku wyszukiwania</string>
     <string name="settings_tools_title">Narzędzia</string>
+    <string name="settings_ai_tools_title">Narzędzia AI</string>
     <string name="settings_extensions_title">Rozszerzenia</string>
     <string name="settings_tools_extensions_title">Narzędzia i rozszerzenia</string>
     <string name="settings_at_a_glance_title">W skrócie</string>

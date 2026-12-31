@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +24,7 @@ import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
 import com.tk.quicksearch.settings.shared.ToolToggleCardModel
 import com.tk.quicksearch.settings.shared.ToolToggleRows
+import com.tk.quicksearch.settings.shared.settingsScrollClip
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.tools.placeFinder.PlaceFinderSetting
@@ -55,8 +57,10 @@ internal fun ToolsSettingsSection(
 ) {
     var showApiKeyRequiredDialog by remember { mutableStateOf(false) }
 
-    val builtInToolRows =
-            ToolSettingsRegistry.definitions.map { definition ->
+    // Tools that only work with an AI provider key get a card of their own.
+    val (aiToolDefinitions, otherToolDefinitions) =
+            ToolSettingsRegistry.definitions.partition { it.requiresLlmApiKey }
+    val toolRow: @Composable (ToolSettingDefinition) -> ToolToggleCardModel = { definition ->
                 val toolState =
                         toolStates[definition.id]
                                 ?: ToolSettingUiState(
@@ -153,8 +157,8 @@ internal fun ToolsSettingsSection(
                 )
             }
 
-    // The page doesn't scroll: the tools card takes the height left above the Create button and
-    // scrolls its rows inside, shrinking to fit when they don't fill it.
+    // The page doesn't scroll: the tool cards take the height left above the Create button and
+    // scroll together inside it, shrinking to fit when they don't fill it.
     Column(
             modifier =
                     modifier.fillMaxSize(),
@@ -174,11 +178,20 @@ internal fun ToolsSettingsSection(
             )
         }
 
-        ToolToggleRows(
-                tools = builtInToolRows + customToolRows,
-                modifier = Modifier.weight(1f, fill = false),
-                scrollState = scrollState,
-        )
+        Column(
+                modifier =
+                    Modifier
+                        .weight(1f, fill = false)
+                        .settingsScrollClip(scrollState)
+                        .verticalScroll(scrollState),
+                verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
+        ) {
+            ToolToggleRows(tools = otherToolDefinitions.map { toolRow(it) } + customToolRows)
+            ToolToggleRows(
+                    tools = aiToolDefinitions.map { toolRow(it) },
+                    title = stringResource(R.string.settings_ai_tools_title),
+            )
+        }
 
         AppButton(
                 onClick = {

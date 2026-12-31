@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">Calculatrice, convertisseur d\'unités, dictionnaire et plus</string>
     <string name="settings_tools_info_examples_header">Voici quelques exemples de requêtes que vous pouvez formuler dans la barre de recherche</string>
     <string name="settings_tools_title">Outils</string>
+    <string name="settings_ai_tools_title">Outils AI</string>
     <string name="settings_extensions_title">Extensions</string>
     <string name="settings_tools_extensions_title">Outils et extensions</string>
     <string name="settings_at_a_glance_title">En un coup d\'œil</string>

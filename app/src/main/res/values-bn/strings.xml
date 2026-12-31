@@ -1014,6 +1014,7 @@
     <string name="settings_tools_desc">ক্যালকুলেটর, ইউনিট রূপান্তরকারী, অভিধান এবং আরও অনেক কিছু</string>
     <string name="settings_tools_info_examples_header">এখানে কিছু উদাহরণ রয়েছে যা আপনি অনুসন্ধান বারে জিজ্ঞাসা করতে পারেন।</string>
     <string name="settings_tools_title">টুলস</string>
+    <string name="settings_ai_tools_title">AI টুলস</string>
     <string name="settings_extensions_title">এক্সটেনশন</string>
     <string name="settings_tools_extensions_title">টুলস &amp; এক্সটেনশন</string>
     <string name="settings_at_a_glance_title">এক নজরে</string>
