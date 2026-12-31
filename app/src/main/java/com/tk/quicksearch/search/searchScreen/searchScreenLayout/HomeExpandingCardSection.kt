@@ -2,7 +2,9 @@ package com.tk.quicksearch.search.searchScreen.searchScreenLayout
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,14 +34,16 @@ import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardDefaults
 import com.tk.quicksearch.search.searchScreen.shared.SearchResultCardStyleOverrides
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filter
 
 /**
  * Card-layout form of [HomeCollapsibleSection], drawn as one container transform: the collapsed
  * card grows into the content's bounds while its title rises out of the top and settles above it.
  * The content fades in inside the growing card once the title has cleared the first row, and
  * everything runs in reverse on collapse. [headerGestures] report presses to [interactionSource] and
- * draw no indication of their own: the ripple belongs to the card while collapsed, so it doesn't
- * trail behind the moving title.
+ * draw no indication of their own: the press ripple belongs to the collapsed card, so it doesn't
+ * trail behind the moving title or flash behind it when it settles.
  */
 @Composable
 internal fun HomeExpandingCardSection(
@@ -62,6 +66,12 @@ internal fun HomeExpandingCardSection(
     val showCollapsedCard by remember { derivedStateOf { progress.value < 1f } }
     // Composing the rows on press keeps that work out of the animation's first frames.
     val isPressed by interactionSource.collectIsPressedAsState()
+    val cardInteractions =
+        remember(interactionSource) {
+            interactionSource.filtered { it !is PressInteraction.Press || progress.value < CardPressMaxProgress }
+        }
+    val titleInteractions =
+        remember(interactionSource) { interactionSource.filtered { it !is PressInteraction } }
     val cardShape = SearchResultCardDefaults.shape
     val cardOpacity =
         if (LocalFrostedCardSource.current?.isActive == true) {
@@ -78,7 +88,7 @@ internal fun HomeExpandingCardSection(
                     Modifier
                         .graphicsLayer { alpha = collapsedCardAlpha(contentAlpha(progress.value), cardOpacity) }
                         .clip(cardShape)
-                        .indication(interactionSource, ripple()),
+                        .indication(cardInteractions, ripple()),
                 propagateMinConstraints = true,
             ) {
                 if (showCollapsedCard || !isExpanded) {
@@ -92,13 +102,14 @@ internal fun HomeExpandingCardSection(
             Box {
                 if (showContent || isExpanded || isPressed) content()
             }
-            // Press feedback of the settled, expanded title.
+            // Focus and hover highlight of the settled, expanded title. A tap moves the title at once,
+            // so a press ripple here would only flash as the animation starts or ends.
             Box(
                 modifier =
                     Modifier
-                        .graphicsLayer { alpha = ((progress.value - TitleRippleStart) / (1f - TitleRippleStart)).coerceIn(0f, 1f) }
+                        .graphicsLayer { alpha = ((progress.value - TitleHighlightStart) / (1f - TitleHighlightStart)).coerceIn(0f, 1f) }
                         .clip(cardShape)
-                        .indication(interactionSource, ripple()),
+                        .indication(titleInteractions, ripple()),
             )
             HomeSectionHeaderRow(
                 title = title,
@@ -111,7 +122,7 @@ internal fun HomeExpandingCardSection(
                         .collapsedHeaderInset { 1f - progress.value },
             )
         },
-    ) { (cardMeasurable, contentMeasurable, titleRippleMeasurable, headerMeasurable), constraints ->
+    ) { (cardMeasurable, contentMeasurable, titleHighlightMeasurable, headerMeasurable), constraints ->
         val fraction = progress.value
         val width = constraints.maxWidth
 
@@ -132,7 +143,7 @@ internal fun HomeExpandingCardSection(
         val cardHeight = (cardBottom - cardTop).coerceAtLeast(0)
         val card = cardMeasurable.measure(Constraints.fixed(width, cardHeight))
 
-        val titleRipple = titleRippleMeasurable.measure(Constraints.fixed(width, header.height))
+        val titleHighlight = titleHighlightMeasurable.measure(Constraints.fixed(width, header.height))
 
         layout(width, maxOf(cardBottom, header.height)) {
             card.place(0, cardTop)
@@ -144,9 +155,17 @@ internal fun HomeExpandingCardSection(
                     shape = TopBoundsShape(cardShape, cardHeight.toFloat())
                 }
             }
-            titleRipple.place(0, 0)
+            titleHighlight.place(0, 0)
             header.place(0, 0)
         }
+    }
+}
+
+/** This source with only the interactions that match [predicate]. */
+private fun InteractionSource.filtered(predicate: (Interaction) -> Boolean): InteractionSource {
+    val source = this
+    return object : InteractionSource {
+        override val interactions: Flow<Interaction> = source.interactions.filter { predicate(it) }
     }
 }
 
@@ -181,8 +200,11 @@ private fun collapsedCardAlpha(
 private const val ContentFadeStart = 0.4f
 private const val ContentFadeEnd = 0.95f
 
-/** Progress from which the expanded title shows its own ripple. */
-private const val TitleRippleStart = 0.9f
+/** Progress from which the expanded title shows its focus and hover highlight. */
+private const val TitleHighlightStart = 0.9f
+
+/** Presses that start below this progress land on the collapsed card, which shows their ripple. */
+private const val CardPressMaxProgress = 0.5f
 
 /** Below 1 so an opaque card still eases out instead of cutting off on the fade's last frame. */
 private const val MaxCardOpacity = 0.95f
