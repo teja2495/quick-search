@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.getValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -51,19 +50,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.isSpecified
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import kotlin.math.floor
 import com.tk.quicksearch.search.apps.rememberAppIcon
 import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
 import androidx.core.graphics.drawable.toBitmap
@@ -82,8 +74,8 @@ private val QuickActionIconSize = 16.dp
 
 private val QuickActionMinFontSize = 10.sp
 
-/** Auto-size step in sp, shared by the labels and the size they report to [QuickActionLabelSizing]. */
-private const val AutoSizeStep = 0.25f
+/** Small enough that labels in one row never look like different sizes. */
+private val QuickActionFontSizeStep = 0.25.sp
 
 /** Container opacity of the search quick actions (50% transparent). */
 private const val QuickActionTranslucentAlpha = 0.5f
@@ -111,26 +103,8 @@ private fun quickActionPillContainer(translucent: Boolean): Color {
     return if (translucent) container.copy(alpha = container.alpha * QuickActionTranslucentAlpha) else container
 }
 
-/**
- * Shared label size for one row of quick actions. Each label auto-shrinks on its own, so a longer
- * label would otherwise end up smaller than its neighbours; every label reports the size it settled
- * on and the row caps all of them at the smallest. Recreate it when the row's buttons change.
- */
-@Stable
-internal class QuickActionLabelSizing {
-    var fontSize by mutableStateOf(TextUnit.Unspecified)
-        private set
-
-    fun report(size: TextUnit) {
-        if (!size.isSp) return
-        if (!fontSize.isSpecified || size < fontSize) fontSize = size
-    }
-}
-
 /** The pills sit straight on the overlay's dimmed backdrop, so each one is an overlay card itself. */
 internal val LocalQuickActionPillsFloat = staticCompositionLocalOf { false }
-
-internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionLabelSizing?> { null }
 
 /**
  * Material 3 Expressive extra-small button for the search screen's quick actions (Number Keyboard,
@@ -138,7 +112,8 @@ internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionL
  * 8dp on press on the expressive fast spatial spring. The fill comes from [quickActionPillContainer];
  * light mode pairs it with an `onSurface` label and an accent icon. Content padding is symmetric so the icon and
  * label stay centered in the button. The label shrinks (down to 10sp) rather than wrapping or
- * ellipsizing, so a row of quick actions always fits on one line.
+ * ellipsizing, so a row of quick actions always fits on one line; [QuickActionPillRow] shrinks every
+ * label in the row by the same amount. [spokenLabel] is for a [label] too short to make sense aloud.
  */
 @Composable
 private fun QuickActionButton(
@@ -148,17 +123,14 @@ private fun QuickActionButton(
     leadingIcon: (@Composable () -> Unit)? = null,
     translucent: Boolean = true,
     iconOnly: Boolean = false,
+    spokenLabel: String? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val labelStyle = MaterialTheme.typography.labelLarge
-    val labelSizing = LocalQuickActionLabelSizing.current
-    val sharedFontSize = labelSizing?.fontSize ?: TextUnit.Unspecified
-    val maxFontSize =
-        if (sharedFontSize.isSpecified && sharedFontSize < labelStyle.fontSize) sharedFontSize else labelStyle.fontSize
     val textMeasurer = rememberTextMeasurer()
     val fullLabelWidth =
-        remember(label, labelStyle, textMeasurer) {
-            if (labelSizing == null || iconOnly) 0 else textMeasurer.measure(label, labelStyle, maxLines = 1, softWrap = false).size.width
+        remember(label, labelStyle, textMeasurer, iconOnly) {
+            if (iconOnly) 0 else textMeasurer.measure(label, labelStyle, maxLines = 1, softWrap = false).size.width
         }
     val floats = LocalQuickActionPillsFloat.current
     val shape = pressMorphButtonShape(interactionSource, DesignTokens.ButtonHeightExtraSmall, DesignTokens.ButtonPressedCornerSmall)
@@ -167,8 +139,15 @@ private fun QuickActionButton(
             modifier
                 .minimumInteractiveComponentSize()
                 .heightIn(min = DesignTokens.ButtonHeightExtraSmall)
+                .quickActionLabelWidth(fullLabelWidth)
                 // An icon-only button still announces its label to screen readers.
-                .then(if (iconOnly) Modifier.semantics { contentDescription = label } else Modifier)
+                .then(
+                    if (iconOnly || spokenLabel != null) {
+                        Modifier.semantics { contentDescription = spokenLabel ?: label }
+                    } else {
+                        Modifier
+                    },
+                )
                 // Clickable here, not through Surface(onClick), whose own 48dp touch padding would sit
                 // inside overlayCard and make the card taller than the button.
                 .then(if (floats) Modifier.overlayCard(shape) else Modifier)
@@ -208,24 +187,9 @@ private fun QuickActionButton(
                 autoSize =
                     TextAutoSize.StepBased(
                         minFontSize = QuickActionMinFontSize,
-                        maxFontSize = maxFontSize,
-                        stepSize = AutoSizeStep.sp,
+                        maxFontSize = labelStyle.fontSize,
+                        stepSize = QuickActionFontSizeStep,
                     ),
-                onTextLayout = { result ->
-                    // The layout result keeps the unshrunk style, so derive the size that fits the
-                    // label's width; text width scales linearly with font size.
-                    val available = result.layoutInput.constraints.maxWidth
-                    if (labelSizing != null && available != Constraints.Infinity && fullLabelWidth > 0) {
-                        val fullSize = labelStyle.fontSize.value
-                        val fitted =
-                            if (fullLabelWidth <= available) {
-                                fullSize
-                            } else {
-                                floor(fullSize * available / fullLabelWidth / AutoSizeStep) * AutoSizeStep
-                            }
-                        labelSizing.report(fitted.coerceAtLeast(QuickActionMinFontSize.value).sp)
-                    }
-                },
             )
         }
     }
@@ -247,8 +211,10 @@ internal fun KeyboardSwitchPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    useShortLabel: Boolean = false,
 ) = QuickActionButton(
-    label = text,
+    label = if (useShortLabel) stringResource(R.string.keyboard_switch_to_number_short) else text,
+    spokenLabel = if (useShortLabel) text else null,
     onClick = onClick,
     modifier = modifier,
     leadingIcon = if (showIcon) ({ QuickActionVectorIcon(MaterialSymbols.Keyboard) }) else null,

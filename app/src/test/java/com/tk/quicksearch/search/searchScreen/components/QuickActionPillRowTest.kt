@@ -6,17 +6,17 @@ import org.junit.Test
 class QuickActionPillRowTest {
     @Test
     fun pillsKeepNaturalWidthsWhenTheyFit() {
-        assertEquals(listOf(70, 72, 94, 48), fitWidths(listOf(70, 72, 94, 48), 347))
+        assertEquals(listOf(70, 72, 94, 48), fitWidths(listOf(70, 72, 94, 48), listOf(38, 40, 62, 0), 347))
     }
 
     @Test
-    fun widestPillsGiveUpWidthFirst() {
-        // 60 is shared after the 40 pill takes all it needs: 160 / 2 = 80 each.
-        assertEquals(listOf(40, 80, 80), fitWidths(listOf(40, 100, 120), 200))
+    fun everyLabelShrinksByTheSameFraction() {
+        // Labels keep 90 of 120: 3/4 each, on top of 30 of icon and padding per pill.
+        assertEquals(listOf(45, 60, 75), fitWidths(listOf(50, 70, 90), listOf(20, 40, 60), 180))
     }
 
     @Test
-    fun equalSharesWhenEveryPillIsTooWide() {
-        assertEquals(listOf(50, 50), fitWidths(listOf(100, 120), 100))
+    fun iconOnlyPillsKeepTheirWidth() {
+        assertEquals(listOf(48, 80), fitWidths(listOf(48, 130), listOf(0, 100), 128))
     }
 }

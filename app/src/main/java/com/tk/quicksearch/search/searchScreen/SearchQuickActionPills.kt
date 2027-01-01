@@ -15,9 +15,6 @@ import com.tk.quicksearch.search.utils.PhoneNumberUtils
 import com.tk.quicksearch.searchEngines.AmazonRegionDetector
 import com.tk.quicksearch.shared.util.PackageConstants
 import android.app.Application
-import com.tk.quicksearch.search.searchScreen.components.LocalQuickActionLabelSizing
-import com.tk.quicksearch.search.searchScreen.components.QuickActionLabelSizing
-import androidx.compose.runtime.CompositionLocalProvider
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
 import com.tk.quicksearch.tools.tickTick.TickTickTaskHandler
 import androidx.compose.runtime.getValue
@@ -142,13 +139,13 @@ internal fun SearchQuickActionPills(
                     detectedReminderSchedule != null,
                     showTickTickAction,
             ).count { it }
-    // Three or more buttons drop their icons so the labels keep a readable size on one row.
-    val showIcons = buttonCount < 3
+    // In a crowded row Number Keyboard shortens to "123", which leaves room for every button's icon.
+    val shortKeyboardLabel = keyboardSwitchText != null && buttonCount >= 3
+    // Other rows of three or more buttons drop their icons so the labels keep a readable size.
+    val showIcons = buttonCount < 3 || shortKeyboardLabel
     // Four or more buttons also shorten Set Alarm and Start Timer and reduce TickTick and New
     // Contact to their icons.
     val compactLabels = buttonCount >= 4
-    // A new set of buttons starts its shared label size over at full size.
-    val labelSizing = remember(shown, showTickTickAction) { QuickActionLabelSizing() }
     val tickTickPill: @Composable () -> Unit = {
         TickTickTaskPill(
                 showIcon = showIcons,
@@ -203,7 +200,6 @@ internal fun SearchQuickActionPills(
                                     )
                             },
             ) {
-                CompositionLocalProvider(LocalQuickActionLabelSizing provides labelSizing) {
                 QuickActionPillRow(
                         spacing = DesignTokens.SpacingSmall,
                         modifier =
@@ -218,7 +214,8 @@ internal fun SearchQuickActionPills(
                     if (keyboardSwitchText != null) {
                         KeyboardSwitchPill(
                                 showIcon = showIcons,
-text = keyboardSwitchText,
+                                useShortLabel = shortKeyboardLabel,
+                                text = keyboardSwitchText,
                                 onClick = onKeyboardSwitchToggle,
                         )
                     }
@@ -368,7 +365,6 @@ onClick = {
                         )
                     }
                     if (showTickTickAction) tickTickPill()
-                }
                 }
             }
 

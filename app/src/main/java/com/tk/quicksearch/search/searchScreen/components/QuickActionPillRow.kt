@@ -3,15 +3,15 @@ package com.tk.quicksearch.search.searchScreen.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 
 /**
  * One centered row of quick-action pills. Each pill takes its natural width when the row has room
- * for all of them; only when it does not is width taken from the widest pills first, so short
- * labels keep their full size and the longest ones are the ones that shrink. A weighted [Row]
- * would instead cap every pill at an equal share and leave the unused part of short pills' shares
- * empty, squeezing long labels while the row still has space.
+ * for all of them; when it does not, every label gives up the same fraction of its width, so the
+ * labels auto-shrink to one shared size while icons and padding keep theirs.
  */
 @Composable
 internal fun QuickActionPillRow(
@@ -26,7 +26,7 @@ internal fun QuickActionPillRow(
         val widths =
             if (constraints.hasBoundedWidth) {
                 val available = (constraints.maxWidth - spacingPx * (measurables.size - 1)).coerceAtLeast(0)
-                fitWidths(naturalWidths, available)
+                fitWidths(naturalWidths, measurables.map { it.parentData as? Int ?: 0 }, available)
             } else {
                 naturalWidths
             }
@@ -54,21 +54,21 @@ internal fun QuickActionPillRow(
     }
 }
 
+/** Tells [QuickActionPillRow] how much of a pill's natural width is its full-size label, in px. */
+internal fun Modifier.quickActionLabelWidth(widthPx: Int): Modifier = this then QuickActionLabelWidth(widthPx)
+
+private data class QuickActionLabelWidth(val widthPx: Int) : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any = widthPx
+}
+
 /**
- * Splits [available] across pills that want [natural] widths: narrow pills get all they need, and
- * whatever is left is shared equally among the rest, smallest first, so the widest give up width.
+ * Splits [available] across pills that want [natural] widths, of which [labels] is text. Only the
+ * text shrinks, by the same fraction in every pill.
  */
-internal fun fitWidths(natural: List<Int>, available: Int): List<Int> {
-    if (natural.sum() <= available) return natural
-    val result = IntArray(natural.size)
-    var remaining = available
-    var left = natural.size
-    natural.indices.sortedBy { natural[it] }.forEach { index ->
-        val share = remaining / left
-        val width = minOf(natural[index], share)
-        result[index] = width
-        remaining -= width
-        left--
-    }
-    return result.toList()
+internal fun fitWidths(natural: List<Int>, labels: List<Int>, available: Int): List<Int> {
+    val excess = natural.sum() - available
+    val labelTotal = labels.sum()
+    if (excess <= 0 || labelTotal <= 0) return natural
+    val keptFraction = ((labelTotal - excess).toFloat() / labelTotal).coerceAtLeast(0f)
+    return natural.mapIndexed { index, width -> width - labels[index] + (labels[index] * keptFraction).toInt() }
 }
