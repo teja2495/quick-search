@@ -259,7 +259,7 @@ Long-press most results for quick actions.
 - **Auto-Backup** - In **Export Data**, tap **Schedule Auto-Backup** to back up to a folder daily, every 3 days, or weekly, keeping the latest 1, 3, or 5 backups.
 - **Beta Features** - Tap the version number 5 times to unlock beta features. They aren't fully tested. Tap it 5 times again to turn them off.
 - **Send Feedback** - Send feedback, bug reports, and feature requests to [tejakarlapudi.apps@gmail.com](mailto:tejakarlapudi.apps@gmail.com). **Tip:** Long-press the version number to send feedback with the crash log attached.
-- **About** - Rate the app, view the [source code on GitHub](https://github.com/teja2495/quick-search), read release notes and this feature list, view open source licenses, see more apps from the developer, or tap the developer's name to get in touch.
+- **About** - Rate the app, view the [source code on GitHub](https://github.com/teja2495/quick-search), read release notes and this feature list, view open source licenses, or tap the developer's name to get in touch.
 
 ### Google Play vs Other Builds (GitHub & F-Droid)
 
