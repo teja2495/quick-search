@@ -345,32 +345,22 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
             .apply()
     }
 
-    /** Whether the first anniversary popup has been shown; it shows once per user. */
-    fun hasSeenAnniversaryCelebration(): Boolean =
-        firstLaunchPrefs.getBoolean(UiPreferences.KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION, false)
+    /** Whether the celebration popup recorded under [key] has been tapped through. */
+    fun hasSeenCelebration(key: String): Boolean = firstLaunchPrefs.getBoolean(key, false)
 
-    fun setHasSeenAnniversaryCelebration() {
-        firstLaunchPrefs
-            .edit()
-            .putBoolean(UiPreferences.KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION, true)
-            .apply()
+    fun setHasSeenCelebration(key: String) {
+        firstLaunchPrefs.edit().putBoolean(key, true).apply()
     }
 
-    /** How many times the first anniversary popup has been opened, tapped through or not. */
-    fun getAnniversaryCelebrationShowCount(): Int =
-        firstLaunchPrefs.getInt(UiPreferences.KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT, 0)
+    /** How many times the celebration popup counted under [key] has opened, tapped through or not. */
+    fun getCelebrationShowCount(key: String): Int = firstLaunchPrefs.getInt(key, 0)
 
     /**
-     * Counts one more opening of the anniversary popup. Written with commit, not apply, so the
+     * Counts one more opening of a celebration popup. Written with commit, not apply, so the
      * count is on disk before the popup draws: a crash while drawing it must still count.
      */
-    fun incrementAnniversaryCelebrationShowCount() {
-        firstLaunchPrefs
-            .edit()
-            .putInt(
-                UiPreferences.KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT,
-                getAnniversaryCelebrationShowCount() + 1,
-            ).commit()
+    fun incrementCelebrationShowCount(key: String) {
+        firstLaunchPrefs.edit().putInt(key, getCelebrationShowCount(key) + 1).commit()
     }
 
     // ============================================================================

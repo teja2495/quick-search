@@ -38,20 +38,21 @@ internal fun ReleaseNotesDrawer(
     versionName: String?,
     onAcknowledge: () -> Unit,
     onOpenPage: (SettingsDetailType) -> Unit,
-    // The anniversary popup's blur behind it; off in the overlay, which floats over other apps.
+    // The celebration popup's blur behind it; off in the overlay, which floats over other apps.
     blurBehind: Boolean = true,
 ) {
-    // The anniversary popup comes first when this user is due to see it (see AnniversaryCelebration),
+    // A celebration popup comes first when this user is due to see it (see AnniversaryCelebration),
     // and the release notes' back arrow returns to it. Once it has been on screen, another surface
     // showing these release notes opens on the notes instead.
-    val anniversaryIncluded = AnniversaryCelebration.isPartOfReleaseNotes
-    var showAnniversary by rememberSaveable {
-        mutableStateOf(anniversaryIncluded && !AnniversaryCelebration.hasShownPopup)
+    val celebration = AnniversaryCelebration.current
+    var showCelebration by rememberSaveable {
+        mutableStateOf(celebration != null && !AnniversaryCelebration.hasShownPopup)
     }
-    if (showAnniversary && anniversaryIncluded) {
+    if (showCelebration && celebration != null) {
         AnniversaryCelebrationPopup(
+            celebration = celebration,
             versionName = versionName,
-            onContinue = { showAnniversary = false },
+            onContinue = { showCelebration = false },
             blurBehind = blurBehind,
         )
         return
@@ -86,10 +87,10 @@ internal fun ReleaseNotesDrawer(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (anniversaryIncluded) {
+                if (celebration != null) {
                     val backLabel = stringResource(R.string.desc_navigate_back)
                     AppIconButton(
-                        onClick = { showAnniversary = true },
+                        onClick = { showCelebration = true },
                         tooltip = backLabel,
                         style = AppIconButtonStyle.Tonal,
                     ) {

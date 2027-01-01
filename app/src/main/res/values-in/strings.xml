@@ -1239,9 +1239,7 @@
     <string name="anniversary_see_whats_new_in_version">Lihat yang baru di v%1$s</string>
     <string name="anniversary_celebration_title">Quick Search berusia 1 tahun!</string>
     <string name="anniversary_celebration_message">Terima kasih atas dukungan dan masukan kalian semua 🥳</string>
-    <plurals name="anniversary_celebration_updates">
-        <item quantity="other">Kami merilis %d pembaruan di tahun pertama</item>
-    </plurals>
+    <string name="new_year_celebration_title">Selamat Tahun Baru!</string>
     <string name="settings_release_notes_title">Catatan Rilis</string>
     <string name="settings_release_notes_desc">Lihat catatan rilis untuk versi ini</string>
     <string name="update_card_title">Pembaruan baru tersedia untuk Quick Search!</string>

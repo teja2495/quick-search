@@ -1242,10 +1242,7 @@
     <string name="anniversary_see_whats_new_in_version">Neuerungen in v%1$s ansehen</string>
     <string name="anniversary_celebration_title">Quick Search wird 1 Jahr alt!</string>
     <string name="anniversary_celebration_message">Danke euch allen für eure Unterstützung und euer Feedback 🥳</string>
-    <plurals name="anniversary_celebration_updates">
-        <item quantity="one">%d Update in unserem ersten Jahr</item>
-        <item quantity="other">%d Updates in unserem ersten Jahr</item>
-    </plurals>
+    <string name="new_year_celebration_title">Frohes neues Jahr!</string>
     <string name="settings_release_notes_title">Versionshinweise</string>
     <string name="settings_release_notes_desc">Versionshinweise für diese Version ansehen</string>
     <string name="update_card_title">Ein neues Update ist für Quick Search verfügbar!</string>

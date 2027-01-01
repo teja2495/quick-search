@@ -16,19 +16,15 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,9 +40,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
@@ -54,21 +48,18 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -79,10 +70,8 @@ import com.tk.quicksearch.shared.ui.components.AppBottomPopup
 import com.tk.quicksearch.shared.ui.components.AppButton
 import com.tk.quicksearch.shared.ui.components.AppButtonSize
 import com.tk.quicksearch.shared.ui.components.LocalPopupOverlayContent
-import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
-import com.tk.quicksearch.shared.ui.theme.AppShapes
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.LocalAppIsDarkTheme
 import com.tk.quicksearch.shared.util.performHapticFeedbackSafely
@@ -94,18 +83,20 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-// Quick Search's anniversary: a popup shown once a year before the release notes popup. Which
-// users see it is decided in AnniversaryCelebration.kt, along with the steps to remove it.
+// The celebration popup shown before the release notes popup, for Quick Search's anniversary or
+// New Year. Which one shows, and to which users, is decided in AnniversaryCelebration.kt, along
+// with the steps to bring one back or remove them.
 
 /**
- * The anniversary popup: a cake drops in and lands with a bounce, confetti cannons fire across
- * the whole window, the candle lights, and the thank-you, the headline and the update
- * tally follow, with the button last. Tapping the cake throws more confetti. [onContinue] runs
+ * The popup for [celebration]: a cake (for New Year, the year under fireworks) drops in and lands with a bounce, confetti cannons fire across
+ * the whole window, the candle lights, and the headline and the thank-you
+ * follow, with the button last. Tapping the cake throws more confetti. [onContinue] runs
  * only from the button, which is the one way to close the popup, and should go on to the release
  * notes. [blurBehind] blurs the app's screen behind the popup; the overlay turns it off.
  */
 @Composable
 fun AnniversaryCelebrationPopup(
+    celebration: Celebration,
     versionName: String?,
     onContinue: () -> Unit,
     blurBehind: Boolean = true,
@@ -195,6 +186,7 @@ fun AnniversaryCelebrationPopup(
             },
         ) {
             AnniversaryCelebrationPage(
+                celebration = celebration,
                 reveal = { reveal.value },
                 confetti = confetti,
                 confettiColors = confettiColors,
@@ -238,8 +230,8 @@ private fun celebrationColors(): List<Color> {
     }
 }
 
-/** The page reveals in its first 1.5 s; the button waits 2 s more, then the popup grows to show it. */
-private const val ContentRevealMillis = 1_500
+/** The page reveals in its first 1.25 s; the button waits 2 s more, then the popup grows to show it. */
+private const val ContentRevealMillis = 1_250
 private const val ButtonWaitMillis = 2_000
 private const val ButtonRevealMillis = 600
 private const val ButtonGrowMillis = AppMotion.DurationLarge
@@ -261,8 +253,7 @@ private fun revealWindow(startMillis: Int, endMillis: Int): ClosedFloatingPointR
 // Each part fades up in turn.
 private val CakeReveal = revealWindow(0, 260)
 private val HeadlineReveal = revealWindow(480, 990)
-private val BodyReveal = revealWindow(750, 1_250)
-private val StatReveal = revealWindow(1_000, ContentRevealMillis)
+private val BodyReveal = revealWindow(750, ContentRevealMillis)
 private val ButtonReveal = revealWindow(ContentRevealMillis + ButtonWaitMillis, CelebrationRevealMillis)
 
 /**
@@ -310,12 +301,13 @@ private fun InfiniteTransition.loop(
     )
 
 /**
- * The popup's page: a birthday cake with a number-one candle, floating
- * confetti and twinkling sparkles around it, then the headline with a passing shine, the
- * thank-you and the update tally.
+ * The popup's page: a birthday cake with a number-one candle or the new year's number, floating
+ * confetti and twinkling sparkles around it, then the headline with a passing shine and
+ * the thank-you.
  */
 @Composable
 private fun AnniversaryCelebrationPage(
+    celebration: Celebration,
     reveal: () -> Float,
     confetti: ConfettiState,
     confettiColors: List<Color>,
@@ -419,6 +411,10 @@ private fun AnniversaryCelebrationPage(
             }
         }
 
+    val isNewYear = celebration == Celebration.NewYear
+    val yearDigits = if (isNewYear) rememberYearDigits() else emptyList()
+    val yearColors = listOf(colorScheme.primary, colorScheme.tertiary, AppColors.CelebrationFlame)
+
     Box(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier =
@@ -444,11 +440,11 @@ private fun AnniversaryCelebrationPage(
                         // Hidden treats: tapping the flame blows it out (and the wick relights it),
                         // tapping the rest of the cake throws more confetti. Decorative, so they
                         // add no accessibility actions.
-                        .pointerInput(animationsEnabled) {
+                        .pointerInput(animationsEnabled, isNewYear) {
                             if (!animationsEnabled) return@pointerInput
                             detectTapGestures { point ->
                                 val canvas = Size(size.width.toFloat(), size.height.toFloat())
-                                if (isOnCandleFlame(point, canvas)) onFlameTapped() else onCakeTapped()
+                                if (!isNewYear && isOnCandleFlame(point, canvas)) onFlameTapped() else onCakeTapped()
                             }
                         }
                         .graphicsLayer {
@@ -463,6 +459,12 @@ private fun AnniversaryCelebrationPage(
                             transformOrigin = TransformOrigin(0.5f, 1f)
                         },
             ) {
+                if (isNewYear) {
+                    // They start when the number lands, on the cue that lights the candle.
+                    drawFireworks(yearColors, ambient(), alpha = candleLit.value)
+                    drawNewYearNumber(yearDigits, yearColors)
+                    return@Canvas
+                }
                 val t = ambient() * 2f * PI.toFloat()
                 // Whole cycles per loop so the flicker never jumps when the loop restarts.
                 val flicker = 1f + 0.07f * sin(t * 10f) + 0.04f * sin(t * 23f)
@@ -479,7 +481,10 @@ private fun AnniversaryCelebrationPage(
                 )
             }
             Text(
-                text = stringResource(R.string.anniversary_celebration_title),
+                text =
+                    stringResource(
+                        if (isNewYear) R.string.new_year_celebration_title else R.string.anniversary_celebration_title,
+                    ),
                 // Balanced lines, so a two-line headline doesn't leave one word on its own.
                 style = MaterialTheme.typography.headlineMedium.copy(lineBreak = LineBreak.Heading),
                 fontWeight = FontWeight.SemiBold,
@@ -501,11 +506,16 @@ private fun AnniversaryCelebrationPage(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.revealIn(reveal, BodyReveal),
             )
-            UpdateTallyCard(
-                modifier = Modifier.padding(top = DesignTokens.SpacingXSmall).revealIn(reveal, StatReveal),
-            )
         }
     }
+}
+
+/** The new year's digits, measured one by one; drawing scales them to fit, whatever the font size. */
+@Composable
+private fun rememberYearDigits(): List<TextLayoutResult> {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.Black)
+    return remember(measurer, style) { NewYearNumber.map { measurer.measure(it.toString(), style) } }
 }
 
 /** Fraction of each shine loop spent crossing the headline; the rest it rests. */
@@ -538,106 +548,6 @@ private fun Modifier.shine(
                 blendMode = BlendMode.SrcAtop,
             )
         }
-
-/**
- * The year's update tally, held still: a rocket badge beside the sentence, whose number is set
- * bold in the accent color, on a card with a soft accent wash and a gradient rim.
- */
-@Composable
-private fun UpdateTallyCard(modifier: Modifier = Modifier) {
-    val colorScheme = MaterialTheme.colorScheme
-    val sentence =
-        pluralStringResource(R.plurals.anniversary_celebration_updates, AnniversaryUpdateCount, AnniversaryUpdateCount)
-    val locale = LocalConfiguration.current.locales[0]
-    val numberStyle =
-        SpanStyle(
-            // Same size as the sentence, so every line keeps the same height.
-            color = colorScheme.primary,
-            fontWeight = FontWeight.Bold,
-        )
-    val text =
-        remember(sentence, locale, numberStyle) {
-            // The number in the locale's own digits, as the plural resource formatted it.
-            val number = String.format(locale, "%d", AnniversaryUpdateCount)
-            val at = sentence.indexOf(number)
-            buildAnnotatedString {
-                append(sentence)
-                if (at >= 0) addStyle(numberStyle, at, at + number.length)
-            }
-        }
-    // Light mode takes softer rim tones, so the border frames the card rather than outlining it.
-    val rim =
-        Brush.linearGradient(
-            if (LocalAppIsDarkTheme.current) {
-                listOf(
-                    colorScheme.primary,
-                    colorScheme.tertiary,
-                    AppColors.CelebrationFlame.copy(alpha = AppColors.ContentMutedAlpha),
-                )
-            } else {
-                listOf(
-                    colorScheme.inversePrimary,
-                    colorScheme.tertiary.copy(alpha = AppColors.ContentMutedAlpha),
-                    AppColors.CelebrationFlame.copy(alpha = AppColors.ContentMutedAlpha),
-                )
-            },
-        )
-    val wash =
-        Brush.linearGradient(
-            listOf(
-                colorScheme.primary.copy(alpha = AppColors.TintLightAlpha),
-                colorScheme.tertiary.copy(alpha = AppColors.TintLightAlpha / 2f),
-            ),
-        )
-    Row(
-        modifier =
-            // Widened first, outside the caller's reveal layer: a fading layer is clipped to its
-            // own bounds, which would cut off the overflowing edges while the card fades in.
-            Modifier
-                // Wider than the page's text, into its side padding, so the sentence fits two lines.
-                .layout { measurable, constraints ->
-                    val extra = (DesignTokens.SpacingLarge * 2).roundToPx()
-                    val width = constraints.maxWidth + extra
-                    val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
-                    layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
-                }
-                .then(modifier)
-                .clip(AppShapes.large)
-                .background(colorScheme.surfaceContainerHigh)
-                .background(wash)
-                .border(TallyRimWidth, rim, AppShapes.large)
-                .padding(horizontal = DesignTokens.SpacingMedium, vertical = DesignTokens.SpacingLarge),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
-    ) {
-        Box(
-            modifier =
-                Modifier
-                    .size(TallyBadgeSize)
-                    .clip(AppShapes.full)
-                    .background(
-                        Brush.linearGradient(listOf(colorScheme.primaryContainer, colorScheme.tertiaryContainer)),
-                    ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = MaterialSymbols.RocketLaunch,
-                contentDescription = null,
-                tint = colorScheme.onPrimaryContainer,
-                modifier = Modifier.size(DesignTokens.IconSizeSmall),
-            )
-        }
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleMedium,
-            color = colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
-    }
-}
-
-private val TallyRimWidth = 1.5.dp
-private val TallyBadgeSize = 36.dp
 
 /** Where the cake sits, so the backdrop can center on it; read only while drawing. */
 private class CakeLayout {

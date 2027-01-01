@@ -677,13 +677,13 @@ open class UserAppPreferencesFeatures(context: Context) : UserAppPreferencesCore
     fun setHasSeenAccessibilityPermissionDisclaimer(seen: Boolean) =
             uiPreferences.setHasSeenAccessibilityPermissionDisclaimer(seen)
 
-    fun hasSeenAnniversaryCelebration(): Boolean = uiPreferences.hasSeenAnniversaryCelebration()
+    fun hasSeenCelebration(key: String): Boolean = uiPreferences.hasSeenCelebration(key)
 
-    fun setHasSeenAnniversaryCelebration() = uiPreferences.setHasSeenAnniversaryCelebration()
+    fun setHasSeenCelebration(key: String) = uiPreferences.setHasSeenCelebration(key)
 
-    fun getAnniversaryCelebrationShowCount(): Int = uiPreferences.getAnniversaryCelebrationShowCount()
+    fun getCelebrationShowCount(key: String): Int = uiPreferences.getCelebrationShowCount(key)
 
-    fun incrementAnniversaryCelebrationShowCount() = uiPreferences.incrementAnniversaryCelebrationShowCount()
+    fun incrementCelebrationShowCount(key: String) = uiPreferences.incrementCelebrationShowCount(key)
 
     // ============================================================================
 }

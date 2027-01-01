@@ -559,6 +559,8 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             "has_seen_accessibility_permission_disclaimer_v5"
         const val KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION = "has_seen_anniversary_celebration_2026"
         const val KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT = "anniversary_celebration_show_count_2026"
+        const val KEY_HAS_SEEN_NEW_YEAR_CELEBRATION = "has_seen_new_year_celebration_2027"
+        const val KEY_NEW_YEAR_CELEBRATION_SHOW_COUNT = "new_year_celebration_show_count_2027"
         const val KEY_QUICK_ANSWER_SETUP_EXPANDED = "direct_search_setup_expanded"
         const val KEY_DISABLED_SEARCH_ENGINES_EXPANDED = "disabled_search_engines_expanded"
         const val KEY_HOME_PINNED_SECTION_EXPANDED_PREFIX = "home_pinned_section_expanded_"

@@ -95,8 +95,8 @@ android {
         applicationId = "com.tk.quicksearch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 125
-        versionName = "5.7"
+        versionCode = 126
+        versionName = "5.8"
         // Ringing reminders take over a locked or idle screen with ReminderAlertActivity. Google Play
         // limits the full-screen intent permission to alarm and calling apps, so that build turns it off.
         buildConfigField("boolean", "REMINDER_FULL_SCREEN_ALERT", "true")

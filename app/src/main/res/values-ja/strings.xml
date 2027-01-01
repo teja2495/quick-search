@@ -1244,9 +1244,7 @@ www.google.com/search?q={{query}}</string>
     <string name="anniversary_see_whats_new_in_version">v%1$s の新機能を見る</string>
     <string name="anniversary_celebration_title">Quick Search は1周年を迎えました！</string>
     <string name="anniversary_celebration_message">皆さまのご支援とフィードバックに感謝します 🥳</string>
-    <plurals name="anniversary_celebration_updates">
-        <item quantity="other">最初の1年で%d回のアップデートをリリース</item>
-    </plurals>
+    <string name="new_year_celebration_title">明けましておめでとうございます！</string>
     <string name="settings_release_notes_title">リリースノート</string>
     <string name="settings_release_notes_desc">このバージョンのリリースノートを表示</string>
     <string name="update_card_title">Quick Searchの新しいアップデートが利用可能です！</string>
