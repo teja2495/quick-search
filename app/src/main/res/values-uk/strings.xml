@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">Переглянути всі застосунки</string>
     <string name="settings_gesture_lock_screen">Заблокувати екран</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Потрібен доступ до спеціальних можливостей</string>
-    <string name="accessibility_lock_screen_service_description">Дозволяє Quick Search блокувати екран подвійним дотиком на головному екрані, реагувати на дотики до вирізу камери, відкриватися жестом від краю екрана або плаваючою кнопкою в будь-якому застосунку. Також дозволяє показувати SpeedBump або запитувати розблокування, коли застосунок відкривається поза Quick Search. Для цього Quick Search лише перевіряє, який застосунок відкрито, і не читає вміст екрана.</string>
+    <string name="accessibility_lock_screen_service_description">Дозволяє Quick Search блокувати екран подвійним дотиком на головному екрані, реагувати на дотики до вирізу камери, відкриватися жестом від краю екрана або плаваючою кнопкою в будь-якому застосунку. Також дозволяє показувати SpeedBump або запитувати розблокування, коли застосунок відкривається поза Quick Search. Для цього Quick Search лише перевіряє, який застосунок відкрито, і не читає вміст екрана. З плаваючим значком голосового вводу служба також вводить сказане вами у вибране текстове поле.</string>
     <string name="accessibility_service_stopped_hint">Android зупинив службу спеціальних можливостей Quick Search. Вимкніть її та ввімкніть знову в налаштуваннях спеціальних можливостей.</string>
     <string name="accessibility_permission_disclaimer_title">Доступ до спеціальних можливостей</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search використовує спеціальні можливості, щоб:\n\n• Блокувати екран подвійним дотиком.\n• Відкривати Quick Search жестом від краю екрана.\n• Відкривати Quick Search плаваючою кнопкою.\n• Виконувати дії дотиком до вирізу камери.\n• Показувати SpeedBump або запитувати розблокування, коли застосунок із SpeedBump чи блокуванням відкрито поза Quick Search. Для цього перевіряється лише те, який застосунок відкрито.\n\nQuick Search не читає, не збирає, не зберігає й не передає вміст екрана чи інші особисті дані.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search використовує спеціальні можливості, щоб:\n\n• Блокувати екран подвійним дотиком.\n• Відкривати Quick Search жестом від краю екрана.\n• Відкривати Quick Search плаваючою кнопкою.\n• Вводити сказане вами у вибране текстове поле за допомогою плаваючого значка голосового вводу.\n• Виконувати дії дотиком до вирізу камери.\n• Показувати SpeedBump або запитувати розблокування, коли застосунок із SpeedBump чи блокуванням відкрито поза Quick Search. Для цього перевіряється лише те, який застосунок відкрито.\n\nQuick Search не читає, не збирає, не зберігає й не передає вміст екрана чи інші особисті дані.</string>
     <string name="settings_gesture_none">Без дії</string>
     <string name="settings_gesture_custom">Власна дія (застосунки, файли тощо)</string>
     <string name="settings_keyboard_gestures_title">Жести на клавіатурі</string>
@@ -894,6 +894,12 @@
     <string name="speech_to_text_choose_languages">Вибрати мови</string>
     <string name="speech_to_text_some_needed">Деякі з ваших мов ще не завантажено.</string>
     <string name="speech_to_text_some_failed">Не вдалося завантажити. Деякі з ваших мов ще не готові.</string>
+    <string name="voice_floating_icon_toggle">Показувати плаваючий значок у всіх застосунках</string>
+    <string name="voice_floating_icon_title">Плаваючий значок голосового вводу</string>
+    <string name="voice_floating_icon_desc">З’являється щоразу, коли ви вводите текст будь-де на телефоні</string>
+    <string name="voice_floating_icon_configure">Налаштувати</string>
+    <string name="voice_floating_icon_no_field">Спочатку торкніться текстового поля</string>
+    <string name="voice_floating_icon_mic_needed">Дозвольте доступ до мікрофона для голосового вводу</string>
     <string name="settings_more_options_search_card_desc">Пошукові підказки, відкрита клавіатура тощо.</string>
     <string name="settings_calendar_options_card_desc">Відкрити події з, минулі події тощо.</string>
     <string name="settings_compact_layout_desc">Макет без карток на головній сторінці та в Пошуку, щоб розмістити більше вмісту на екрані</string>
@@ -958,7 +964,6 @@
     <string name="settings_notch_title">Виріз камери</string>
     <string name="settings_notch_launch_desc">Торкніться вирізу камери, щоб відкрити Quick Search</string>
     <string name="settings_floating_button_move_hint">Утримуйте кнопку та перетягуйте її, щоб перемістити її в будь-яке місце на екрані.</string>
-    <string name="settings_floating_button_opacity">Непрозорість</string>
     <string name="settings_app_language_title">Мова застосунку</string>
     <string name="settings_app_language_desc">Поточна мова: %1$s</string>
     <string name="settings_app_language_picker_title">Виберіть мову застосунку</string>

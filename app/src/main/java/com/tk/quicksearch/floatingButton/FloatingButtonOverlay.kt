@@ -27,11 +27,13 @@ import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.ImageView
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.tk.quicksearch.R
-import com.tk.quicksearch.edgeGesture.EdgeGestureOverlay
 import com.tk.quicksearch.search.data.preferences.FloatingButtonConfig
+import com.tk.quicksearch.search.data.preferences.FloatingButtonKind
 import com.tk.quicksearch.search.data.preferences.FloatingButtonPreferences
 import com.tk.quicksearch.shared.ui.theme.AppColors
 import com.tk.quicksearch.shared.ui.theme.AppMotion
@@ -40,16 +42,30 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Round search button drawn as an accessibility overlay. Tapping it opens Quick Search from any
- * app; long pressing it lets the user drag it anywhere on screen. It never reads screen content.
+ * Round button drawn as an accessibility overlay over any app. Tapping it runs [onTap]; long
+ * pressing it lets the user drag it anywhere on screen. It never reads screen content.
  */
 class FloatingButtonOverlay(
     private val service: AccessibilityService,
+    kind: FloatingButtonKind,
+    @param:DrawableRes private val iconRes: Int,
+    @param:StringRes private val descriptionRes: Int,
+    /** Another condition for showing it, besides its own switch. */
+    private val isAvailable: () -> Boolean = { true },
+    /** The preference that [isAvailable] depends on. */
+    private val availabilityKey: String? = null,
+    /** Whether the button is turned on, called on each refresh, even while it's hidden. */
+    private val onTurnedOnChange: (Boolean) -> Unit = {},
+    private val onHidden: () -> Unit = {},
+    /** Whether it has anything to do now; see [setNeeded]. */
+    private var isNeeded: Boolean = true,
+    private val onTap: () -> Unit,
 ) {
     private val windowManager = service.getSystemService(WindowManager::class.java)
-    private val preferences = FloatingButtonPreferences(service)
+    private val preferences = FloatingButtonPreferences(service, kind)
     private var buttonView: ButtonView? = null
     private var previewVisible = false
+    private var isListening = false
     private var appVisible = false
     private var screenReceiverRegistered = false
     private val lockState = FloatingButtonLockState()
@@ -57,7 +73,7 @@ class FloatingButtonOverlay(
     // Held as a field: SharedPreferences keeps listeners only weakly.
     private val preferenceListener =
         SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (FloatingButtonPreferences.isFloatingButtonKey(key)) refresh()
+            if (preferences.isKey(key) || (key != null && key == availabilityKey)) refresh()
         }
 
     // Keeps the button off the lock screen.
@@ -97,10 +113,33 @@ class FloatingButtonOverlay(
         refresh()
     }
 
+    /** Hides the button while there's nothing for it to do, except in the customization preview. */
+    fun setNeeded(needed: Boolean) {
+        if (isNeeded == needed) return
+        isNeeded = needed
+        refresh()
+    }
+
+    /** Shows that the button is listening: an accent colored moving cookie, fully opaque, and named after stopping. */
+    fun setListening(listening: Boolean) {
+        if (isListening == listening) return
+        isListening = listening
+        val view = buttonView ?: return
+        view.applyAppearance(preferences.getConfig())
+        view.shape.setListening(listening)
+    }
+
+    /** Moves the listening shape with the voice, from 0 (silence) to 1 (loud). */
+    fun setVoiceLevel(level: Float) {
+        buttonView?.shape?.setLevel(level)
+    }
+
     fun refresh() {
         val config = preferences.getConfig()
-        setScreenReceiverRegistered(config.enabled)
-        if (!config.enabled || (appVisible && !previewVisible) || isScreenLockedOrOff()) {
+        val turnedOn = config.enabled && isAvailable()
+        onTurnedOnChange(turnedOn)
+        setScreenReceiverRegistered(turnedOn)
+        if (!turnedOn || (!previewVisible && (appVisible || !isNeeded)) || isScreenLockedOrOff()) {
             removeButton()
             return
         }
@@ -121,7 +160,9 @@ class FloatingButtonOverlay(
         val view = buttonView ?: return
         buttonView = null
         view.cancelPendingLongPress()
+        view.shape.stop()
         runCatching { windowManager.removeView(view) }
+        onHidden()
     }
 
     private fun setScreenReceiverRegistered(registered: Boolean) {
@@ -227,20 +268,25 @@ class FloatingButtonOverlay(
         service.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
             Configuration.UI_MODE_NIGHT_YES
 
+    private fun listeningContainerColor(night: Boolean): Int =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            service.getColor(if (night) android.R.color.system_accent1_200 else android.R.color.system_accent1_600)
+        } else {
+            if (night) Color.WHITE else Color.BLACK
+        }
+
     private fun dpToPx(dp: Int): Int =
         TypedValue
             .applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp.toFloat(), service.resources.displayMetrics)
             .roundToInt()
 
-    private fun onTap(view: ButtonView) {
+    private fun handleTap(view: ButtonView) {
         view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         if (previewVisible) {
             Log.d(TAG, "tap ignored: customization preview")
             return
         }
-        runCatching { service.startActivity(EdgeGestureOverlay.launchIntent(service)) }
-            .onSuccess { Log.d(TAG, "launch requested") }
-            .onFailure { error -> Log.w(TAG, "launch failed", error) }
+        onTap()
     }
 
     private fun onDragFinished(
@@ -257,6 +303,7 @@ class FloatingButtonOverlay(
     private inner class ButtonView(
         context: Context,
     ) : ImageView(context) {
+        val shape = FloatingButtonShape()
         private val touchSlopPx = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
         private var downRawX = 0f
         private var downRawY = 0f
@@ -275,30 +322,35 @@ class FloatingButtonOverlay(
             }
 
         init {
-            setImageResource(R.drawable.ic_widget_search)
+            setImageResource(iconRes)
             scaleType = ScaleType.FIT_CENTER
-            contentDescription = context.getString(R.string.settings_gesture_open_quick_search)
             isClickable = true
         }
 
         fun applyAppearance(config: FloatingButtonConfig) {
             // Contrast with the system theme: white in dark mode, black in light mode.
             val night = isNightMode()
-            val containerColor = if (night) Color.WHITE else Color.BLACK
             val iconColor = if (night) Color.BLACK else Color.WHITE
+            contentDescription =
+                context.getString(if (isListening) R.string.desc_voice_search_stop else descriptionRes)
             val visibleSize = dpToPx(config.sizeDp)
             val inset = (touchSizePx(config) - visibleSize) / 2
-            val circle = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(containerColor)
-            }
+            shape.setColors(
+                circle = if (night) Color.WHITE else Color.BLACK,
+                cookie = listeningContainerColor(night),
+            )
+            val rippleMask =
+                GradientDrawable().apply {
+                    this.shape = GradientDrawable.OVAL
+                    setColor(Color.WHITE)
+                }
             val stateLayerAlpha = (255 * AppColors.TintTonalAlpha).roundToInt()
             val stateLayer = ColorStateList.valueOf(ColorUtils.setAlphaComponent(iconColor, stateLayerAlpha))
-            background = InsetDrawable(RippleDrawable(stateLayer, circle, null), inset)
+            background = InsetDrawable(RippleDrawable(stateLayer, shape, rippleMask), inset)
             imageTintList = ColorStateList.valueOf(iconColor)
             val padding = inset + (visibleSize * ICON_PADDING_FRACTION).roundToInt()
             setPadding(padding, padding, padding, padding)
-            alpha = config.opacity
+            alpha = if (isListening) 1f else config.opacity
         }
 
         fun cancelPendingLongPress() {
@@ -307,7 +359,7 @@ class FloatingButtonOverlay(
 
         override fun performClick(): Boolean {
             super.performClick()
-            onTap(this)
+            handleTap(this)
             return true
         }
 

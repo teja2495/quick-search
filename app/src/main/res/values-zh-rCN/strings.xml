@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">查看所有应用</string>
     <string name="settings_gesture_lock_screen">锁定屏幕</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">需要无障碍权限</string>
-    <string name="accessibility_lock_screen_service_description">允许 Quick Search 通过主屏幕上的双击手势锁定屏幕、响应刘海点按、在任何应用中通过边缘滑动或悬浮按钮打开，并为在 Quick Search 之外打开的应用显示 SpeedBump 或要求解锁。它只检查当前打开的是哪个应用，不会读取屏幕内容。</string>
+    <string name="accessibility_lock_screen_service_description">允许 Quick Search 通过主屏幕上的双击手势锁定屏幕、响应刘海点按、在任何应用中通过边缘滑动或悬浮按钮打开，并为在 Quick Search 之外打开的应用显示 SpeedBump 或要求解锁。它只检查当前打开的是哪个应用，不会读取屏幕内容。使用语音输入悬浮图标时，它还会将您说的话输入到所选文本框中。</string>
     <string name="accessibility_service_stopped_hint">Android 已停止 Quick Search 的无障碍服务。请在无障碍设置中将其关闭后重新开启。</string>
     <string name="accessibility_permission_disclaimer_title">无障碍权限免责声明</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search 使用无障碍功能来：\n\n• 启用双击锁屏手势。\n• 使用边缘滑动手势打开 Quick Search。\n• 使用悬浮按钮打开 Quick Search。\n• 点按刘海时执行操作。\n• 在 Quick Search 之外打开已启用 SpeedBump 或应用锁的应用时，显示 SpeedBump 或要求解锁。为此，它只检查当前打开的是哪个应用。\n\n它不会读取、收集、存储或分享您的屏幕内容或其他个人数据。</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search 使用无障碍功能来：\n\n• 启用双击锁屏手势。\n• 使用边缘滑动手势打开 Quick Search。\n• 使用悬浮按钮打开 Quick Search。\n• 使用语音输入悬浮图标，将您说的话输入到所选文本框中。\n• 点按刘海时执行操作。\n• 在 Quick Search 之外打开已启用 SpeedBump 或应用锁的应用时，显示 SpeedBump 或要求解锁。为此，它只检查当前打开的是哪个应用。\n\n它不会读取、收集、存储或分享您的屏幕内容或其他个人数据。</string>
     <string name="settings_gesture_none">无</string>
     <string name="settings_gesture_custom">自定义 (应用、文件等)</string>
     <string name="settings_keyboard_gestures_title">键盘手势</string>
@@ -870,6 +870,12 @@
     <string name="speech_to_text_choose_languages">选择语言</string>
     <string name="speech_to_text_some_needed">您的部分语言尚未下载。</string>
     <string name="speech_to_text_some_failed">下载失败。您的部分语言尚未就绪。</string>
+    <string name="voice_floating_icon_toggle">在所有应用中显示悬浮图标</string>
+    <string name="voice_floating_icon_title">语音输入悬浮图标</string>
+    <string name="voice_floating_icon_desc">在手机上任何地方输入文字时都会显示</string>
+    <string name="voice_floating_icon_configure">配置</string>
+    <string name="voice_floating_icon_no_field">请先点按文本框</string>
+    <string name="voice_floating_icon_mic_needed">请允许访问麦克风以使用语音输入</string>
     <string name="settings_more_options_search_card_desc">搜索提示、打开键盘等</string>
     <string name="settings_calendar_options_card_desc">事件打开方式、过去的事件等</string>
     <string name="settings_compact_layout_desc">主屏幕和搜索采用无卡片布局，让屏幕显示更多内容</string>
@@ -934,7 +940,6 @@
     <string name="settings_notch_title">刘海</string>
     <string name="settings_notch_launch_desc">点按刘海打开 Quick Search</string>
     <string name="settings_floating_button_move_hint">长按按钮并拖动，即可将其移动到屏幕上的任意位置。</string>
-    <string name="settings_floating_button_opacity">不透明度</string>
     <string name="settings_app_language_title">应用语言</string>
     <string name="settings_app_language_desc">当前: %1$s</string>
     <string name="settings_app_language_picker_title">选择应用语言</string>

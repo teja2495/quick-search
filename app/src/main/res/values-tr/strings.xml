@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Tüm uygulamaları görüntüle</string>
     <string name="settings_gesture_lock_screen">Ekranı Kilitle</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Erişilebilirlik İzni Gerekir</string>
-    <string name="accessibility_lock_screen_service_description">Quick Search\'ün ana ekrandaki çift dokunma hareketiyle ekranı kilitlemesine, çentiğe dokunmalara yanıt vermesine, herhangi bir uygulamada kenardan kaydırma veya kayan bir düğmeyle açılmasına ve Quick Search dışında açılan uygulamalar için SpeedBump göstermesine ya da kilit açmayı istemesine izin verir. Yalnızca hangi uygulamanın açık olduğunu kontrol eder, ekran içeriğini okumaz.</string>
+    <string name="accessibility_lock_screen_service_description">Quick Search\'ün ana ekrandaki çift dokunma hareketiyle ekranı kilitlemesine, çentiğe dokunmalara yanıt vermesine, herhangi bir uygulamada kenardan kaydırma veya kayan bir düğmeyle açılmasına ve Quick Search dışında açılan uygulamalar için SpeedBump göstermesine ya da kilit açmayı istemesine izin verir. Yalnızca hangi uygulamanın açık olduğunu kontrol eder, ekran içeriğini okumaz. Kayan sesli yazma simgesiyle, söylediklerinizi seçili metin alanına da yazar.</string>
     <string name="accessibility_service_stopped_hint">Android, Quick Search erişilebilirlik hizmetini durdurdu. Erişilebilirlik ayarlarından kapatıp tekrar açın.</string>
     <string name="accessibility_permission_disclaimer_title">Erişilebilirlik İzni Bildirimi</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search Erişilebilirlik’i şunlar için kullanır:\n\n• Ekranı kilitlemek için çift dokunma hareketini etkinleştirmek.\n• Kenardan kaydırma hareketleriyle Quick Search’ü açmak.\n• Kayan düğmeyle Quick Search’ü açmak.\n• Çentiğe dokunduğunuzda işlemleri çalıştırmak.\n• SpeedBump veya Uygulama Kilidi uygulanan bir uygulama Quick Search dışında açıldığında SpeedBump göstermek veya kilit açmayı istemek. Bunun için yalnızca hangi uygulamanın açık olduğunu kontrol eder.\n\nEkran içeriğinizi veya diğer kişisel verilerinizi okumaz, toplamaz, saklamaz ya da paylaşmaz.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search Erişilebilirlik’i şunlar için kullanır:\n\n• Ekranı kilitlemek için çift dokunma hareketini etkinleştirmek.\n• Kenardan kaydırma hareketleriyle Quick Search’ü açmak.\n• Kayan düğmeyle Quick Search’ü açmak.\n• Kayan sesli yazma simgesiyle söylediklerinizi seçili metin alanına yazmak.\n• Çentiğe dokunduğunuzda işlemleri çalıştırmak.\n• SpeedBump veya Uygulama Kilidi uygulanan bir uygulama Quick Search dışında açıldığında SpeedBump göstermek veya kilit açmayı istemek. Bunun için yalnızca hangi uygulamanın açık olduğunu kontrol eder.\n\nEkran içeriğinizi veya diğer kişisel verilerinizi okumaz, toplamaz, saklamaz ya da paylaşmaz.</string>
     <string name="settings_gesture_none">Hiçbiri</string>
     <string name="settings_gesture_custom">Özel (Uygulamalar, Dosyalar vb.)</string>
     <string name="settings_keyboard_gestures_title">Klavye Hareketleri</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Dilleri seç</string>
     <string name="speech_to_text_some_needed">Dillerinizden bazıları henüz indirilmedi.</string>
     <string name="speech_to_text_some_failed">İndirilemedi. Dillerinizden bazıları henüz hazır değil.</string>
+    <string name="voice_floating_icon_toggle">Tüm uygulamalarda kayan simge göster</string>
+    <string name="voice_floating_icon_title">Kayan Sesli Yazma Simgesi</string>
+    <string name="voice_floating_icon_desc">Telefonunuzun herhangi bir yerinde yazı yazarken görünür</string>
+    <string name="voice_floating_icon_configure">Yapılandır</string>
+    <string name="voice_floating_icon_no_field">Önce bir metin alanına dokunun</string>
+    <string name="voice_floating_icon_mic_needed">Sesle yazmak için mikrofon erişimine izin verin</string>
     <string name="settings_more_options_search_card_desc">Arama ipuçları, klavyeyi açma vb.</string>
     <string name="settings_calendar_options_card_desc">Etkinlikleri şununla aç, geçmiş etkinlikler vb.</string>
     <string name="settings_compact_layout_desc">Ekrana daha fazla içerik sığması için Ana ekran ve Aramada kartsız düzen</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">Çentik</string>
     <string name="settings_notch_launch_desc">Quick Search’ü açmak için çentiğe dokunun</string>
     <string name="settings_floating_button_move_hint">Düğmeyi ekranda istediğiniz yere taşımak için uzun basıp sürükleyin.</string>
-    <string name="settings_floating_button_opacity">Opaklık</string>
     <string name="settings_app_language_title">Uygulama dili</string>
     <string name="settings_app_language_desc">Mevcut: %1$s</string>
     <string name="settings_app_language_picker_title">Uygulama dilini seçin</string>

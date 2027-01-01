@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">அனைத்து பயன்பாடுகளையும் காண்க</string>
     <string name="settings_gesture_lock_screen">பூட்டு திரை</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">அணுகல் அனுமதி தேவை</string>
-    <string name="accessibility_lock_screen_service_description">முகப்புத் திரையில் இருமுறை தட்டித் திரையைப் பூட்டவும், கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்கவும், எந்தப் பயன்பாட்டிலிருந்தும் விளிம்பில் விரலை நகர்த்தியோ மிதக்கும் பொத்தானைத் தட்டியோ Quick Search-ஐத் திறக்கவும் இந்தச் சேவை உதவுகிறது. Quick Search-க்கு வெளியே ஒரு பயன்பாடு திறக்கப்படும்போது SpeedBump-ஐக் காட்டவோ அதன் பூட்டைத் திறக்கக் கேட்கவோ உதவுகிறது. எந்தப் பயன்பாடு திறந்துள்ளது என்பதை மட்டுமே சரிபார்க்கிறது. திரையின் உள்ளடக்கத்தைப் படிப்பதில்லை.</string>
+    <string name="accessibility_lock_screen_service_description">முகப்புத் திரையில் இருமுறை தட்டித் திரையைப் பூட்டவும், கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்கவும், எந்தப் பயன்பாட்டிலிருந்தும் விளிம்பில் விரலை நகர்த்தியோ மிதக்கும் பொத்தானைத் தட்டியோ Quick Search-ஐத் திறக்கவும் இந்தச் சேவை உதவுகிறது. Quick Search-க்கு வெளியே ஒரு பயன்பாடு திறக்கப்படும்போது SpeedBump-ஐக் காட்டவோ அதன் பூட்டைத் திறக்கக் கேட்கவோ உதவுகிறது. எந்தப் பயன்பாடு திறந்துள்ளது என்பதை மட்டுமே சரிபார்க்கிறது. திரையின் உள்ளடக்கத்தைப் படிப்பதில்லை. மிதக்கும் குரல் தட்டச்சு ஐகான் மூலம், நீங்கள் பேசுவதைத் தேர்ந்தெடுத்த உரைப் புலத்தில் தட்டச்சும் செய்யும்.</string>
     <string name="accessibility_service_stopped_hint">Android Quick Search இன் அணுகல் சேவையை நிறுத்தியது. அணுகல்தன்மை அமைப்புகளில் அதை அணைத்து மீண்டும் இயக்கவும்.</string>
     <string name="accessibility_permission_disclaimer_title">அணுகல் அனுமதி மறுப்பு</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search அணுகல்தன்மைச் சேவையைப் பின்வரும் செயல்களுக்குப் பயன்படுத்துகிறது:\n\n• இருமுறை தட்டித் திரையைப் பூட்டுதல்.\n• திரையின் விளிம்பில் விரலை நகர்த்தி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் பொத்தானைத் தட்டி Quick Search-ஐத் திறத்தல்.\n• கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்குதல்.\n• SpeedBump அல்லது பயன்பாட்டுப் பூட்டு அமைக்கப்பட்ட பயன்பாட்டை Quick Search-க்கு வெளியே திறக்கும்போது SpeedBump-ஐக் காட்டுதல் அல்லது பூட்டைத் திறக்கக் கோருதல். இதற்காகத் திறந்திருக்கும் பயன்பாட்டை மட்டுமே சரிபார்க்கிறது.\n\nஉங்கள் திரையின் உள்ளடக்கத்தையோ பிற தனிப்பட்ட தரவையோ இந்தச் சேவை படிப்பதில்லை, சேகரிப்பதில்லை, சேமிப்பதில்லை, பகிர்வதில்லை.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search அணுகல்தன்மைச் சேவையைப் பின்வரும் செயல்களுக்குப் பயன்படுத்துகிறது:\n\n• இருமுறை தட்டித் திரையைப் பூட்டுதல்.\n• திரையின் விளிம்பில் விரலை நகர்த்தி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் பொத்தானைத் தட்டி Quick Search-ஐத் திறத்தல்.\n• மிதக்கும் குரல் தட்டச்சு ஐகானைப் பயன்படுத்தி, நீங்கள் பேசுவதைத் தேர்ந்தெடுத்த உரைப் புலத்தில் தட்டச்சு செய்ய.\n• கேமரா வெட்டுப் பகுதியைத் தட்டும்போது செயல்களை இயக்குதல்.\n• SpeedBump அல்லது பயன்பாட்டுப் பூட்டு அமைக்கப்பட்ட பயன்பாட்டை Quick Search-க்கு வெளியே திறக்கும்போது SpeedBump-ஐக் காட்டுதல் அல்லது பூட்டைத் திறக்கக் கோருதல். இதற்காகத் திறந்திருக்கும் பயன்பாட்டை மட்டுமே சரிபார்க்கிறது.\n\nஉங்கள் திரையின் உள்ளடக்கத்தையோ பிற தனிப்பட்ட தரவையோ இந்தச் சேவை படிப்பதில்லை, சேகரிப்பதில்லை, சேமிப்பதில்லை, பகிர்வதில்லை.</string>
     <string name="settings_gesture_none">இல்லை</string>
     <string name="settings_gesture_custom">தனிப்பயன் (பயன்பாடுகள், கோப்புகள் போன்றவை)</string>
     <string name="settings_keyboard_gestures_title">விசைப்பலகை சைகைகள்</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">மொழிகளைத் தேர்வுசெய்க</string>
     <string name="speech_to_text_some_needed">உங்கள் மொழிகளில் சில இன்னும் பதிவிறக்கப்படவில்லை.</string>
     <string name="speech_to_text_some_failed">பதிவிறக்க முடியவில்லை. உங்கள் மொழிகளில் சில இன்னும் தயாராகவில்லை.</string>
+    <string name="voice_floating_icon_toggle">எல்லா ஆப்ஸிலும் மிதக்கும் ஐகானைக் காட்டு</string>
+    <string name="voice_floating_icon_title">மிதக்கும் குரல் தட்டச்சு ஐகான்</string>
+    <string name="voice_floating_icon_desc">உங்கள் மொபைலில் எங்கு டைப் செய்தாலும் தோன்றும்</string>
+    <string name="voice_floating_icon_configure">உள்ளமைக்கவும்</string>
+    <string name="voice_floating_icon_no_field">முதலில் உரைப் புலத்தைத் தட்டவும்</string>
+    <string name="voice_floating_icon_mic_needed">குரலில் தட்டச்சு செய்ய மைக்ரோஃபோன் அணுகலை அனுமதிக்கவும்</string>
     <string name="settings_more_options_search_card_desc">தேடல் குறிப்புகள், விசைப்பலகையைத் திறத்தல் போன்றவை.</string>
     <string name="settings_calendar_options_card_desc">நிகழ்வுகளைத் திறக்கும் ஆப்ஸ், கடந்த கால நிகழ்வுகள் போன்றவை.</string>
     <string name="settings_compact_layout_desc">முகப்பிலும் தேடலிலும் அட்டைகளை மறைத்து, ஒரே திரையில் கூடுதல் உள்ளடக்கத்தைக் காட்டு</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">நாட்ச்</string>
     <string name="settings_notch_launch_desc">Quick Search ஐத் திறக்க உச்சநிலையைத் தட்டவும்</string>
     <string name="settings_floating_button_move_hint">திரையில் எங்கு வேண்டுமானாலும் நகர்த்த, பொத்தானை நீண்ட நேரம் அழுத்தி இழுக்கவும்.</string>
-    <string name="settings_floating_button_opacity">ஒளிபுகாநிலை</string>
     <string name="settings_app_language_title">பயன்பாட்டு மொழி</string>
     <string name="settings_app_language_desc">தற்போதைய மொழி: %1$s</string>
     <string name="settings_app_language_picker_title">பயன்பாட்டு மொழியைத் தேர்ந்தெடு</string>

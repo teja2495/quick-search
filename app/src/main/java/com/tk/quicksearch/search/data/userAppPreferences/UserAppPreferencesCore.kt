@@ -37,7 +37,6 @@ open class UserAppPreferencesCore(protected val context: Context) {
     protected val reminderPreferences by lazy { ReminderPreferences(context) }
     protected val gesturesPreferences by lazy { GesturesPreferences(context) }
     protected val edgeGesturePreferences by lazy { EdgeGesturePreferences(context) }
-    protected val floatingButtonPreferences by lazy { FloatingButtonPreferences(context) }
     protected val appShortcutPreferences by lazy { AppShortcutPreferences(context) }
     protected val folderPreferences by lazy { FolderPreferences(context) }
     protected val nicknamePreferences by lazy { NicknamePreferences(context) }
@@ -441,18 +440,6 @@ open class UserAppPreferencesCore(protected val context: Context) {
 
     fun setEdgeGestureActivation(activation: EdgeGestureActivation) =
         edgeGesturePreferences.setActivation(activation)
-
-    // ============================================================================
-    // Floating Button Preferences
-    // ============================================================================
-
-    fun getFloatingButtonConfig(): FloatingButtonConfig = floatingButtonPreferences.getConfig()
-
-    fun setFloatingButtonEnabled(enabled: Boolean) = floatingButtonPreferences.setEnabled(enabled)
-
-    fun setFloatingButtonSizeDp(sizeDp: Int) = floatingButtonPreferences.setSizeDp(sizeDp)
-
-    fun setFloatingButtonOpacity(opacity: Float) = floatingButtonPreferences.setOpacity(opacity)
 
     // ============================================================================
     // Reminder Preferences

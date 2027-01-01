@@ -38,6 +38,7 @@ enum class AppSettingVisibilityRule {
     HOME_SECTION_TITLES,
     OVERLAY_TRANSPARENCY,
     SPEECH_TO_TEXT_MODEL,
+    VOICE_FLOATING_ICON,
 }
 
 /**

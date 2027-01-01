@@ -189,6 +189,12 @@ fun MoreOptionsSettings(
                     SettingsCommand.SetBoolean(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting, enabled),
                 )
             },
+            floatingIcon = BooleanSettings.VOICE_FLOATING_ICON.setting.valueIn(booleanSettings),
+            onFloatingIconChange = { enabled ->
+                onApplySettingsCommand(
+                    SettingsCommand.SetBoolean(BooleanSettings.VOICE_FLOATING_ICON.setting, enabled),
+                )
+            },
             modifier = Modifier.padding(bottom = DesignTokens.SpacingLarge),
         )
         AutoOpenTopResultCard(

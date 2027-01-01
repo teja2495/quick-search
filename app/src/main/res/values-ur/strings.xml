@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">تمام ایپس دیکھیں</string>
     <string name="settings_gesture_lock_screen">اسکرین مقفل کریں</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">معاون رسائی کی اجازت درکار ہے</string>
-    <string name="accessibility_lock_screen_service_description">یہ اجازت Quick Search کو ہوم اسکرین پر دو بار ٹیپ کرنے سے اسکرین مقفل کرنے، نوچ پر ٹیپ کا جواب دینے، کسی بھی ایپ میں کنارے سے سوائپ یا تیرتے بٹن کے ذریعے کھلنے، اور Quick Search کے باہر کھولی گئی ایپس کے لیے SpeedBump دکھانے یا قفل کھولنے کو کہنے دیتی ہے۔ یہ صرف یہ دیکھتی ہے کہ کون سی ایپ کھلی ہے۔ اسکرین کا مواد نہیں پڑھتی۔</string>
+    <string name="accessibility_lock_screen_service_description">یہ اجازت Quick Search کو ہوم اسکرین پر دو بار ٹیپ کرنے سے اسکرین مقفل کرنے، نوچ پر ٹیپ کا جواب دینے، کسی بھی ایپ میں کنارے سے سوائپ یا تیرتے بٹن کے ذریعے کھلنے، اور Quick Search کے باہر کھولی گئی ایپس کے لیے SpeedBump دکھانے یا قفل کھولنے کو کہنے دیتی ہے۔ یہ صرف یہ دیکھتی ہے کہ کون سی ایپ کھلی ہے۔ اسکرین کا مواد نہیں پڑھتی۔ فلوٹنگ وائس ٹائپنگ آئیکن کے ساتھ، یہ آپ کی کہی ہوئی بات منتخب ٹیکسٹ فیلڈ میں بھی لکھتا ہے۔</string>
     <string name="accessibility_service_stopped_hint">Android نے Quick Search کی معاون رسائی سروس روک دی ہے۔ معاون رسائی کی ترتیبات میں اسے بند کر کے دوبارہ فعال کریں۔</string>
     <string name="accessibility_permission_disclaimer_title">معاون رسائی کی اجازت</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search معاون رسائی کو ان کاموں کے لیے استعمال کرتا ہے:\n\n• دو بار ٹیپ کر کے اسکرین مقفل کرنا۔\n• اسکرین کے کنارے سے سوائپ کر کے Quick Search کھولنا۔\n• تیرتے بٹن سے Quick Search کھولنا۔\n• نوچ پر ٹیپ کرنے پر مقررہ کارروائی چلانا۔\n• SpeedBump یا ایپ لاک والی ایپ کو Quick Search کے باہر کھولنے پر SpeedBump دکھانا یا قفل کھولنے کے لیے کہنا۔ اس کے لیے صرف یہ دیکھا جاتا ہے کہ کون سی ایپ کھلی ہے۔\n\nیہ سروس اسکرین کا مواد یا کوئی اور ذاتی ڈیٹا نہ پڑھتی ہے، نہ جمع کرتی ہے، نہ محفوظ کرتی ہے اور نہ شیئر کرتی ہے۔</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search معاون رسائی کو ان کاموں کے لیے استعمال کرتا ہے:\n\n• دو بار ٹیپ کر کے اسکرین مقفل کرنا۔\n• اسکرین کے کنارے سے سوائپ کر کے Quick Search کھولنا۔\n• تیرتے بٹن سے Quick Search کھولنا۔\n• فلوٹنگ وائس ٹائپنگ آئیکن کے ذریعے آپ کی کہی ہوئی بات منتخب ٹیکسٹ فیلڈ میں لکھنا۔\n• نوچ پر ٹیپ کرنے پر مقررہ کارروائی چلانا۔\n• SpeedBump یا ایپ لاک والی ایپ کو Quick Search کے باہر کھولنے پر SpeedBump دکھانا یا قفل کھولنے کے لیے کہنا۔ اس کے لیے صرف یہ دیکھا جاتا ہے کہ کون سی ایپ کھلی ہے۔\n\nیہ سروس اسکرین کا مواد یا کوئی اور ذاتی ڈیٹا نہ پڑھتی ہے، نہ جمع کرتی ہے، نہ محفوظ کرتی ہے اور نہ شیئر کرتی ہے۔</string>
     <string name="settings_gesture_none">کوئی نہیں</string>
     <string name="settings_gesture_custom">اپنی مرضی سے (ایپس، فائلیں وغیرہ)</string>
     <string name="settings_keyboard_gestures_title">کی بورڈ کے اشارے</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">زبانیں منتخب کریں</string>
     <string name="speech_to_text_some_needed">آپ کی کچھ زبانیں ابھی ڈاؤن لوڈ نہیں ہوئیں۔</string>
     <string name="speech_to_text_some_failed">ڈاؤن لوڈ ناکام ہو گیا۔ آپ کی کچھ زبانیں ابھی تیار نہیں ہیں۔</string>
+    <string name="voice_floating_icon_toggle">تمام ایپس میں فلوٹنگ آئیکن دکھائیں</string>
+    <string name="voice_floating_icon_title">فلوٹنگ وائس ٹائپنگ آئیکن</string>
+    <string name="voice_floating_icon_desc">جب بھی آپ اپنے فون پر کہیں بھی ٹائپ کر رہے ہوں تو ظاہر ہوتا ہے</string>
+    <string name="voice_floating_icon_configure">ترتیب دیں</string>
+    <string name="voice_floating_icon_no_field">پہلے ٹیکسٹ فیلڈ پر ٹیپ کریں</string>
+    <string name="voice_floating_icon_mic_needed">بول کر لکھنے کے لیے مائیکروفون تک رسائی کی اجازت دیں</string>
     <string name="settings_more_options_search_card_desc">تلاش کی تجاویز، کی بورڈ کھولنا وغیرہ</string>
     <string name="settings_calendar_options_card_desc">ایونٹس کس میں کھولیں، پچھلے ایونٹس وغیرہ</string>
     <string name="settings_compact_layout_desc">اسکرین پر زیادہ مواد دکھانے کے لیے ہوم اور تلاش میں بغیر کارڈ والا لے آؤٹ</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">نوچ</string>
     <string name="settings_notch_launch_desc">Quick Search کھولنے کے لیے نوچ پر ٹیپ کریں</string>
     <string name="settings_floating_button_move_hint">بٹن کو دیر تک دبائیں اور اسے اسکرین پر کہیں بھی لے جانے کے لیے گھسیٹیں۔</string>
-    <string name="settings_floating_button_opacity">اوپیسٹی</string>
     <string name="settings_app_language_title">ایپ کی زبان</string>
     <string name="settings_app_language_desc">موجودہ زبان: %1$s</string>
     <string name="settings_app_language_picker_title">ایپ کی زبان منتخب کریں</string>

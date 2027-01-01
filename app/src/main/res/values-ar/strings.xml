@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">عرض جميع التطبيقات</string>
     <string name="settings_gesture_lock_screen">قفل الشاشة</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">يتطلب إذن تسهيل الاستخدام</string>
-    <string name="accessibility_lock_screen_service_description">يتيح لتطبيق Quick Search قفل الشاشة بإيماءة النقر المزدوج على الشاشة الرئيسية، والاستجابة للنقر على النتوء، وفتحه بالسحب من الحافة أو بزر عائم في أي تطبيق، وعرض SpeedBump أو طلب إلغاء القفل للتطبيقات التي تُفتح خارج Quick Search. يتحقق فقط من التطبيق المفتوح ولا يقرأ محتوى الشاشة.</string>
+    <string name="accessibility_lock_screen_service_description">يتيح لتطبيق Quick Search قفل الشاشة بإيماءة النقر المزدوج على الشاشة الرئيسية، والاستجابة للنقر على النتوء، وفتحه بالسحب من الحافة أو بزر عائم في أي تطبيق، وعرض SpeedBump أو طلب إلغاء القفل للتطبيقات التي تُفتح خارج Quick Search. يتحقق فقط من التطبيق المفتوح ولا يقرأ محتوى الشاشة. وباستخدام أيقونة الكتابة الصوتية العائمة، يكتب أيضًا ما تقوله في حقل النص المحدد.</string>
     <string name="accessibility_service_stopped_hint">أوقف Android خدمة تسهيل الاستخدام في Quick Search. أوقفها ثم شغّلها مرة أخرى في إعدادات تسهيل الاستخدام.</string>
     <string name="accessibility_permission_disclaimer_title">إخلاء مسؤولية إذن إمكانية الوصول</string>
-    <string name="accessibility_lock_screen_disclosure_message">يستخدم Quick Search ميزة إمكانية الوصول من أجل:\n\n• تفعيل إيماءة النقر المزدوج لقفل الشاشة.\n• فتح Quick Search باستخدام إيماءات السحب من الحافة.\n• فتح Quick Search باستخدام الزر العائم.\n• تنفيذ إجراءات عند النقر على النتوء.\n• عرض SpeedBump أو طلب إلغاء القفل عند فتح تطبيق مفعّل له SpeedBump أو قفل التطبيقات خارج Quick Search. ولهذا يتحقق فقط من التطبيق المفتوح.\n\nلا يقرأ محتوى شاشتك أو بياناتك الشخصية الأخرى ولا يجمعها أو يخزنها أو يشاركها.</string>
+    <string name="accessibility_lock_screen_disclosure_message">يستخدم Quick Search ميزة إمكانية الوصول من أجل:\n\n• تفعيل إيماءة النقر المزدوج لقفل الشاشة.\n• فتح Quick Search باستخدام إيماءات السحب من الحافة.\n• فتح Quick Search باستخدام الزر العائم.\n• كتابة ما تقوله في حقل النص الذي حددته باستخدام أيقونة الكتابة الصوتية العائمة.\n• تنفيذ إجراءات عند النقر على النتوء.\n• عرض SpeedBump أو طلب إلغاء القفل عند فتح تطبيق مفعّل له SpeedBump أو قفل التطبيقات خارج Quick Search. ولهذا يتحقق فقط من التطبيق المفتوح.\n\nلا يقرأ محتوى شاشتك أو بياناتك الشخصية الأخرى ولا يجمعها أو يخزنها أو يشاركها.</string>
     <string name="settings_gesture_none">بلا</string>
     <string name="settings_gesture_custom">مخصص (التطبيقات، الملفات، إلخ.)</string>
     <string name="settings_keyboard_gestures_title">إيماءات لوحة المفاتيح</string>
@@ -930,6 +930,12 @@
     <string name="speech_to_text_choose_languages">اختيار اللغات</string>
     <string name="speech_to_text_some_needed">لم تُنزَّل بعض لغاتك بعد.</string>
     <string name="speech_to_text_some_failed">فشل التنزيل. بعض لغاتك ليست جاهزة بعد.</string>
+    <string name="voice_floating_icon_toggle">إظهار أيقونة عائمة في جميع التطبيقات</string>
+    <string name="voice_floating_icon_title">أيقونة الكتابة الصوتية العائمة</string>
+    <string name="voice_floating_icon_desc">تظهر كلما كنت تكتب في أي مكان على هاتفك</string>
+    <string name="voice_floating_icon_configure">تهيئة</string>
+    <string name="voice_floating_icon_no_field">انقر على حقل نص أولاً</string>
+    <string name="voice_floating_icon_mic_needed">اسمح بالوصول إلى الميكروفون للكتابة بالصوت</string>
     <string name="settings_more_options_search_card_desc">تلميحات البحث، فتح لوحة المفاتيح، إلخ.</string>
     <string name="settings_calendar_options_card_desc">فتح الأحداث باستخدام، الأحداث السابقة، إلخ.</string>
     <string name="settings_compact_layout_desc">تخطيط بدون بطاقات في الشاشة الرئيسية والبحث لعرض محتوى أكثر على الشاشة</string>
@@ -994,7 +1000,6 @@
     <string name="settings_notch_title">النتوء</string>
     <string name="settings_notch_launch_desc">انقر على النتوء لفتح Quick Search</string>
     <string name="settings_floating_button_move_hint">اضغط مطولاً على الزر واسحبه لنقله إلى أي مكان على الشاشة.</string>
-    <string name="settings_floating_button_opacity">العتامة</string>
     <string name="settings_app_language_title">لغة التطبيق</string>
     <string name="settings_app_language_desc">الحالي: %1$s</string>
     <string name="settings_app_language_picker_title">اختيار لغة التطبيق</string>

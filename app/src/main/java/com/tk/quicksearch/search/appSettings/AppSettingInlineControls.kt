@@ -37,6 +37,7 @@ import com.tk.quicksearch.settings.settingsDetailScreen.SecondaryRankingChoices
 import com.tk.quicksearch.settings.settingsDetailScreen.AppUsageSourceChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.InAppBrowserStyleChoice
 import com.tk.quicksearch.settings.settingsDetailScreen.AutoOpenTopResultOptions
+import com.tk.quicksearch.settings.settingsDetailScreen.VoiceFloatingIconInlineToggle
 import com.tk.quicksearch.settings.shared.SettingsNestedCheckbox
 import com.tk.quicksearch.search.core.AppTheme
 import com.tk.quicksearch.search.core.AppThemeMode
@@ -109,6 +110,8 @@ data class AppSettingInlineControls(
     val onShowAllAppsButtonChange: (Boolean) -> Unit = {},
     val compactPinnedContactLabels: Boolean = true,
     val onCompactPinnedContactLabelsChange: (Boolean) -> Unit = {},
+    val voiceFloatingIcon: Boolean = false,
+    val onVoiceFloatingIconChange: (Boolean) -> Unit = {},
     val fullAppNames: Boolean = false,
     val onFullAppNamesChange: (Boolean) -> Unit = {},
     val homeSectionTitles: Boolean = true,
@@ -401,6 +404,17 @@ internal fun CompactPinnedContactLabelsInlineCheckbox() {
         checked = controls.compactPinnedContactLabels,
         onCheckedChange = controls.onCompactPinnedContactLabelsChange,
         modifier = Modifier.fillMaxWidth().padding(top = DesignTokens.SpacingSmall),
+    )
+}
+
+/** Show system-wide floating icon, nested under the TinyASR row while it's on. */
+@Composable
+internal fun VoiceFloatingIconInlineControl() {
+    val controls = LocalAppSettingInlineControls.current
+    VoiceFloatingIconInlineToggle(
+        checked = controls.voiceFloatingIcon,
+        onCheckedChange = controls.onVoiceFloatingIconChange,
+        modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
     )
 }
 

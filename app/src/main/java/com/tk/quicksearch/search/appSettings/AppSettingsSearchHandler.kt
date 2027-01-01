@@ -7,6 +7,7 @@ import com.tk.quicksearch.search.core.AppThemeMode
 import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.utils.SearchQueryContext
+import com.tk.quicksearch.floatingButton.FloatingVoiceTyping
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.settings.settingsDetailScreen.SettingsDetailType
 import com.tk.quicksearch.shared.featureFlags.FeatureFlag
@@ -197,6 +198,9 @@ class AppSettingsSearchHandler(
                 AppSettingVisibilityRule.OVERLAY_TRANSPARENCY ->
                     userPreferences.isOverlayModeEnabled() && !isAmoledOverlay()
                 AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL -> TinyAsrStore.isSupported
+                AppSettingVisibilityRule.VOICE_FLOATING_ICON ->
+                    FloatingVoiceTyping.isSupported &&
+                        userPreferences.isBooleanSettingEnabled(BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting)
             }
     }
 
@@ -237,6 +241,7 @@ class AppSettingsSearchHandler(
         val HOME_SECTION_TITLES_ID = BooleanSettings.HOME_SECTION_TITLES.setting.searchId
         val AI_CURRENT_LOCATION_ID = BooleanSettings.AI_CURRENT_LOCATION.setting.searchId
         val PLACE_FINDER_LOCATION_ID = BooleanSettings.PLACE_FINDER_CURRENT_LOCATION.setting.searchId
+        val VOICE_FLOATING_ICON_ID = BooleanSettings.VOICE_FLOATING_ICON.setting.searchId
         val SPEECH_TO_TEXT_MODEL_ID = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId
 
         fun classifyVisibilityRule(setting: AppSettingResult): AppSettingVisibilityRule =
@@ -292,6 +297,8 @@ class AppSettingsSearchHandler(
                     AppSettingVisibilityRule.KEYBOARD_RECENT_APPS_ONLY
                 setting.toggleKey == AppSettingsToggleKey.OVERLAY_TRANSPARENCY ->
                     AppSettingVisibilityRule.OVERLAY_TRANSPARENCY
+                setting.id == VOICE_FLOATING_ICON_ID ->
+                    AppSettingVisibilityRule.VOICE_FLOATING_ICON
                 setting.id == SPEECH_TO_TEXT_MODEL_ID ->
                     AppSettingVisibilityRule.SPEECH_TO_TEXT_MODEL
                 else -> AppSettingVisibilityRule.ALWAYS_VISIBLE

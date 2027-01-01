@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">すべてのアプリを表示</string>
     <string name="settings_gesture_lock_screen">画面をロック</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">ユーザー補助の権限が必要です</string>
-    <string name="accessibility_lock_screen_service_description">ホーム画面のダブルタップジェスチャーで画面をロックし、ノッチのタップに反応し、どのアプリからでも端からのスワイプやフローティングボタンで Quick Search を開き、Quick Search 以外から開いたアプリに SpeedBump を表示したりロック解除を求めたりできるようにします。どのアプリが開いているかだけを確認し、画面の内容は読み取りません。</string>
+    <string name="accessibility_lock_screen_service_description">ホーム画面のダブルタップジェスチャーで画面をロックし、ノッチのタップに反応し、どのアプリからでも端からのスワイプやフローティングボタンで Quick Search を開き、Quick Search 以外から開いたアプリに SpeedBump を表示したりロック解除を求めたりできるようにします。どのアプリが開いているかだけを確認し、画面の内容は読み取りません。音声入力のフローティングアイコンを使うと、話した内容を選択中のテキスト欄に入力します。</string>
     <string name="accessibility_service_stopped_hint">Android が Quick Search のユーザー補助サービスを停止しました。ユーザー補助の設定でオフにしてから再度オンにしてください。</string>
     <string name="accessibility_permission_disclaimer_title">ユーザー補助の権限に関する免責事項</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search は、ユーザー補助機能を次の目的で使用します。\n\n• 画面をロックするダブルタップジェスチャーを有効にする。\n• 端からのスワイプジェスチャーで Quick Search を開く。\n• フローティングボタンで Quick Search を開く。\n• ノッチをタップしたときに操作を実行する。\n• SpeedBump またはアプリロックを設定したアプリが Quick Search 以外から開かれたときに、SpeedBump を表示したりロック解除を求めたりする。このために、どのアプリが開いているかだけを確認します。\n\n画面の内容やその他の個人データを読み取り、収集、保存、共有することはありません。</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search は、ユーザー補助機能を次の目的で使用します。\n\n• 画面をロックするダブルタップジェスチャーを有効にする。\n• 端からのスワイプジェスチャーで Quick Search を開く。\n• フローティングボタンで Quick Search を開く。\n• 音声入力のフローティングアイコンを使って、話した内容を選択中のテキスト欄に入力する。\n• ノッチをタップしたときに操作を実行する。\n• SpeedBump またはアプリロックを設定したアプリが Quick Search 以外から開かれたときに、SpeedBump を表示したりロック解除を求めたりする。このために、どのアプリが開いているかだけを確認します。\n\n画面の内容やその他の個人データを読み取り、収集、保存、共有することはありません。</string>
     <string name="settings_gesture_none">なし</string>
     <string name="settings_gesture_custom">カスタム（アプリ、ファイルなど）</string>
     <string name="settings_keyboard_gestures_title">キーボードジェスチャー</string>
@@ -883,6 +883,12 @@
     <string name="speech_to_text_choose_languages">言語を選択</string>
     <string name="speech_to_text_some_needed">一部の言語はまだダウンロードされていません。</string>
     <string name="speech_to_text_some_failed">ダウンロードできませんでした。一部の言語はまだ準備できていません。</string>
+    <string name="voice_floating_icon_toggle">すべてのアプリでフローティングアイコンを表示</string>
+    <string name="voice_floating_icon_title">音声入力のフローティングアイコン</string>
+    <string name="voice_floating_icon_desc">スマートフォンのどこでも、文字を入力しているときに表示されます</string>
+    <string name="voice_floating_icon_configure">設定する</string>
+    <string name="voice_floating_icon_no_field">先にテキスト欄をタップしてください</string>
+    <string name="voice_floating_icon_mic_needed">音声入力するにはマイクへのアクセスを許可してください</string>
     <string name="settings_more_options_search_card_desc">検索ヒント、キーボードを開くなど</string>
     <string name="settings_calendar_options_card_desc">予定を開くアプリ、過去の予定など</string>
     <string name="settings_compact_layout_desc">ホームと検索をカードなしのレイアウトにして、画面により多くの内容を表示します</string>
@@ -947,7 +953,6 @@
     <string name="settings_notch_title">ノッチ</string>
     <string name="settings_notch_launch_desc">ノッチをタップして Quick Search を開く</string>
     <string name="settings_floating_button_move_hint">ボタンを長押ししてドラッグすると、画面上の好きな場所に移動できます。</string>
-    <string name="settings_floating_button_opacity">不透明度</string>
     <string name="settings_app_language_title">アプリの言語</string>
     <string name="settings_app_language_desc">現在: %1$s</string>
     <string name="settings_app_language_picker_title">アプリの言語を選択</string>

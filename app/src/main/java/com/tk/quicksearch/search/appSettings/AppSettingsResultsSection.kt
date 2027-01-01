@@ -58,6 +58,8 @@ import com.tk.quicksearch.settings.appearanceSettings.AppColumnsChoices
 import com.tk.quicksearch.settings.appearanceSettings.homeTextColorTitleRes
 import com.tk.quicksearch.settings.settingsDetailScreen.TinyAsrSettingHost
 import com.tk.quicksearch.settings.settingsDetailScreen.TinyAsrStatus
+import com.tk.quicksearch.settings.settingsDetailScreen.VoiceFloatingIconConfigureButton
+import com.tk.quicksearch.settings.settingsDetailScreen.VoiceFloatingIconHost
 import com.tk.quicksearch.shared.ui.components.AppSwitch
 import com.tk.quicksearch.shared.ui.components.ChoiceOption
 import com.tk.quicksearch.shared.ui.components.ConnectedChoiceGroup
@@ -227,8 +229,8 @@ internal fun AppSettingResultRow(
     appIconBitmap: androidx.compose.ui.graphics.ImageBitmap? = null,
     isDefaultLauncher: Boolean? = null,
 ) {
-    val rowContent: @Composable (AppSettingResult, (AppSettingResult, Boolean) -> Unit, (() -> Unit)?) -> Unit =
-        { rowSetting, onRowToggle, onRowClick ->
+    val rowContent: @Composable (AppSettingResult, (AppSettingResult, Boolean) -> Unit, (() -> Unit)?, (() -> Unit)?) -> Unit =
+        { rowSetting, onRowToggle, onRowClick, onConfigure ->
             AppSettingResultRowContent(
                 setting = rowSetting,
                 checked = checked,
@@ -244,6 +246,7 @@ internal fun AppSettingResultRow(
                 appIconBitmap = appIconBitmap,
                 isDefaultLauncher = isDefaultLauncher,
                 onRowClick = onRowClick,
+                onConfigure = onConfigure,
             )
         }
     if (setting.id == BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting.searchId) {
@@ -252,10 +255,15 @@ internal fun AppSettingResultRow(
                 setting.copy(description = row.languageNames ?: setting.description),
                 { _, enabled -> row.onCheckedChange(enabled) },
                 row.onRowClick,
+                null,
             )
         }
+    } else if (setting.id == BooleanSettings.VOICE_FLOATING_ICON.setting.searchId) {
+        VoiceFloatingIconHost(checked = checked, onCheckedChange = { onToggle(setting, it) }) { onChange, onOpenOptions ->
+            rowContent(setting, { _, enabled -> onChange(enabled) }, null, onOpenOptions.takeIf { checked })
+        }
     } else {
-        rowContent(setting, onToggle, null)
+        rowContent(setting, onToggle, null, null)
     }
 }
 
@@ -277,6 +285,8 @@ private fun AppSettingResultRowContent(
     isDefaultLauncher: Boolean?,
     /** Makes the row's body open something else than the setting's own destination, next to its switch. */
     onRowClick: (() -> Unit)?,
+    /** Shows a Configure button below the floating voice typing icon's row. */
+    onConfigure: (() -> Unit)?,
 ) {
     val view = LocalView.current
     val resolvedIconBitmap =
@@ -410,6 +420,12 @@ private fun AppSettingResultRowContent(
 
             if (isTinyAsrSetting) {
                 TinyAsrStatus(checked = checked, modifier = Modifier.padding(top = DesignTokens.SpacingXSmall))
+                if (checked) VoiceFloatingIconInlineControl()
+            } else if (onConfigure != null) {
+                VoiceFloatingIconConfigureButton(
+                    onClick = onConfigure,
+                    modifier = Modifier.padding(top = DesignTokens.SpacingSmall),
+                )
             } else if (isWebSuggestionsToggle && checked) {
                 InlineSliderRow(
                     value = webSuggestionsCount.toFloat(),

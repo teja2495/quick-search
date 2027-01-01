@@ -21,6 +21,10 @@ object AppPolygons {
     val cookie9: RoundedPolygon get() = MaterialShapes.Cookie9Sided
 
     val cookie4: RoundedPolygon get() = MaterialShapes.Cookie4Sided
+
+    val cookie6: RoundedPolygon get() = MaterialShapes.Cookie6Sided
+
+    val cookie12: RoundedPolygon get() = MaterialShapes.Cookie12Sided
 }
 
 /** Compose [Shape] that draws a unit-square [polygon] scaled to the layout size. */

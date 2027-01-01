@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Προβολή όλων των εφαρμογών</string>
     <string name="settings_gesture_lock_screen">Κλείδωμα οθόνης</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Απαιτείται άδεια προσβασιμότητας</string>
-    <string name="accessibility_lock_screen_service_description">Επιτρέπει στο Quick Search να κλειδώνει την οθόνη με τη χειρονομία διπλού πατήματος στην αρχική οθόνη, να ανταποκρίνεται σε πατήματα στην εγκοπή, να ανοίγει με σάρωση από την άκρη ή με ένα αιωρούμενο κουμπί σε οποιαδήποτε εφαρμογή και να εμφανίζει το SpeedBump ή να ζητά ξεκλείδωμα για εφαρμογές που ανοίγουν εκτός Quick Search. Ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή και δεν διαβάζει το περιεχόμενο της οθόνης.</string>
+    <string name="accessibility_lock_screen_service_description">Επιτρέπει στο Quick Search να κλειδώνει την οθόνη με τη χειρονομία διπλού πατήματος στην αρχική οθόνη, να ανταποκρίνεται σε πατήματα στην εγκοπή, να ανοίγει με σάρωση από την άκρη ή με ένα αιωρούμενο κουμπί σε οποιαδήποτε εφαρμογή και να εμφανίζει το SpeedBump ή να ζητά ξεκλείδωμα για εφαρμογές που ανοίγουν εκτός Quick Search. Ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή και δεν διαβάζει το περιεχόμενο της οθόνης. Με το αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης, πληκτρολογεί επίσης όσα λέτε στο επιλεγμένο πεδίο κειμένου.</string>
     <string name="accessibility_service_stopped_hint">Το Android σταμάτησε την υπηρεσία προσβασιμότητας του Quick Search. Απενεργοποιήστε την και ενεργοποιήστε την ξανά στις ρυθμίσεις προσβασιμότητας.</string>
     <string name="accessibility_permission_disclaimer_title">Αποποίηση ευθύνης άδειας προσβασιμότητας</string>
-    <string name="accessibility_lock_screen_disclosure_message">Το Quick Search χρησιμοποιεί την Προσβασιμότητα για να:\n\n• ενεργοποιεί τη χειρονομία διπλού πατήματος για κλείδωμα οθόνης.\n• ανοίγει το Quick Search με χειρονομίες σάρωσης από την άκρη.\n• ανοίγει το Quick Search με το αιωρούμενο κουμπί.\n• εκτελεί ενέργειες όταν πατάτε την εγκοπή.\n• εμφανίζει το SpeedBump ή ζητά ξεκλείδωμα όταν μια εφαρμογή με SpeedBump ή κλείδωμα εφαρμογών ανοίγει εκτός Quick Search. Για αυτό ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή.\n\nΔεν διαβάζει, συλλέγει, αποθηκεύει ή κοινοποιεί το περιεχόμενο της οθόνης σας ή άλλα προσωπικά δεδομένα.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Το Quick Search χρησιμοποιεί την Προσβασιμότητα για να:\n\n• ενεργοποιεί τη χειρονομία διπλού πατήματος για κλείδωμα οθόνης.\n• ανοίγει το Quick Search με χειρονομίες σάρωσης από την άκρη.\n• ανοίγει το Quick Search με το αιωρούμενο κουμπί.\n• Πληκτρολόγηση όσων λέτε στο επιλεγμένο πεδίο κειμένου, με το αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης.\n• εκτελεί ενέργειες όταν πατάτε την εγκοπή.\n• εμφανίζει το SpeedBump ή ζητά ξεκλείδωμα όταν μια εφαρμογή με SpeedBump ή κλείδωμα εφαρμογών ανοίγει εκτός Quick Search. Για αυτό ελέγχει μόνο ποια εφαρμογή είναι ανοιχτή.\n\nΔεν διαβάζει, συλλέγει, αποθηκεύει ή κοινοποιεί το περιεχόμενο της οθόνης σας ή άλλα προσωπικά δεδομένα.</string>
     <string name="settings_gesture_none">Κανένα</string>
     <string name="settings_gesture_custom">Προσαρμοσμένο (Εφαρμογές, Αρχεία κ.λπ.)</string>
     <string name="settings_keyboard_gestures_title">Χειρονομίες πληκτρολογίου</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Επιλογή γλωσσών</string>
     <string name="speech_to_text_some_needed">Ορισμένες από τις γλώσσες σας δεν έχουν ληφθεί ακόμα.</string>
     <string name="speech_to_text_some_failed">Η λήψη απέτυχε. Ορισμένες από τις γλώσσες σας δεν είναι ακόμα έτοιμες.</string>
+    <string name="voice_floating_icon_toggle">Εμφάνιση αιωρούμενου εικονιδίου σε όλες τις εφαρμογές</string>
+    <string name="voice_floating_icon_title">Αιωρούμενο εικονίδιο φωνητικής πληκτρολόγησης</string>
+    <string name="voice_floating_icon_desc">Εμφανίζεται όποτε πληκτρολογείτε οπουδήποτε στο τηλέφωνό σας</string>
+    <string name="voice_floating_icon_configure">Διαμόρφωση</string>
+    <string name="voice_floating_icon_no_field">Πατήστε πρώτα ένα πεδίο κειμένου</string>
+    <string name="voice_floating_icon_mic_needed">Επιτρέψτε την πρόσβαση στο μικρόφωνο για φωνητική πληκτρολόγηση</string>
     <string name="settings_more_options_search_card_desc">Υποδείξεις αναζήτησης, άνοιγμα πληκτρολογίου κ.λπ.</string>
     <string name="settings_calendar_options_card_desc">Άνοιγμα συμβάντων με, προηγούμενα συμβάντα κ.λπ.</string>
     <string name="settings_compact_layout_desc">Διάταξη χωρίς κάρτες στην αρχική και την αναζήτηση για να χωράει περισσότερο περιεχόμενο στην οθόνη</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">Εγκοπή</string>
     <string name="settings_notch_launch_desc">Πατήστε την εγκοπή για να ανοίξει το Quick Search</string>
     <string name="settings_floating_button_move_hint">Πατήστε παρατεταμένα το κουμπί και σύρετέ το για να το μετακινήσετε οπουδήποτε στην οθόνη.</string>
-    <string name="settings_floating_button_opacity">Αδιαφάνεια</string>
     <string name="settings_app_language_title">Γλώσσα εφαρμογής</string>
     <string name="settings_app_language_desc">Τρέχον: %1$s</string>
     <string name="settings_app_language_picker_title">Επιλογή γλώσσας εφαρμογής</string>

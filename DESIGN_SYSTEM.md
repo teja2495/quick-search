@@ -447,8 +447,10 @@ Before changing the bar, the area above the keyboard, or result placement, read
   becomes or stops being the first or last tile, without a press morph. Home result rows reach it
   through `ResultSegment(cornerIndex, cornerCount)` (At a Glance), so a dismissed row's neighbors
   round while it collapses instead of snapping afterward.
-- **Expressive polygons:** `AppPolygons` points at Material's `MaterialShapes` (`cookie9`,
-  `cookie4`), plus `PolygonShape`. `AppShapes.cookie9`/`cookie4` use them.
+- **Expressive polygons:** `AppPolygons` points at Material's `MaterialShapes` (`cookie4`,
+  `cookie6`, `cookie9`, `cookie12`), plus `PolygonShape`. `AppShapes.cookie9`/`cookie4` use them.
+  The floating voice typing icon morphs and turns through all four while it listens
+  (`FloatingButtonShape`).
 
 ## Motion (`AppMotion.kt`)
 

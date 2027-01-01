@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">সমস্ত অ্যাপ দেখুন</string>
     <string name="settings_gesture_lock_screen">লক স্ক্রিন</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">অ্যাক্সেসিবিলিটি অনুমতি প্রয়োজন</string>
-    <string name="accessibility_lock_screen_service_description">Quick Search এই পরিষেবা দিয়ে হোমে দুবার ট্যাপ করলে স্ক্রিন লক করতে, নচে ট্যাপ করলে নির্ধারিত কাজ করতে এবং অন্য অ্যাপ থেকে কিনারায় সোয়াইপ বা ভাসমান বোতাম দিয়ে Quick Search খুলতে পারে। Quick Search-এর বাইরে কোনো অ্যাপ খুললে এটি SpeedBump দেখাতে বা আনলক করতে বলতে পারে। এটি শুধু কোন অ্যাপ খোলা আছে তা দেখে এবং স্ক্রিনের বিষয়বস্তু পড়ে না।</string>
+    <string name="accessibility_lock_screen_service_description">Quick Search এই পরিষেবা দিয়ে হোমে দুবার ট্যাপ করলে স্ক্রিন লক করতে, নচে ট্যাপ করলে নির্ধারিত কাজ করতে এবং অন্য অ্যাপ থেকে কিনারায় সোয়াইপ বা ভাসমান বোতাম দিয়ে Quick Search খুলতে পারে। Quick Search-এর বাইরে কোনো অ্যাপ খুললে এটি SpeedBump দেখাতে বা আনলক করতে বলতে পারে। এটি শুধু কোন অ্যাপ খোলা আছে তা দেখে এবং স্ক্রিনের বিষয়বস্তু পড়ে না। ভাসমান ভয়েস টাইপিং আইকন চালু থাকলে এটি আপনার বলা কথা বেছে নেওয়া লেখার ঘরে লেখে।</string>
     <string name="accessibility_service_stopped_hint">Android Quick Search-এর অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ করেছে। অ্যাক্সেসিবিলিটি সেটিংসে গিয়ে এটি বন্ধ করে আবার চালু করুন।</string>
     <string name="accessibility_permission_disclaimer_title">অ্যাক্সেসিবিলিটি অনুমতির তথ্য</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে:\n\n• দুবার ট্যাপ করে স্ক্রিন লক করতে।\n• স্ক্রিনের কিনারায় সোয়াইপ করে Quick Search খুলতে।\n• ভাসমান বোতাম দিয়ে Quick Search খুলতে।\n• নচে ট্যাপ করলে নির্ধারিত কাজ করতে।\n• SpeedBump বা অ্যাপ লক চালু থাকা কোনো অ্যাপ Quick Search-এর বাইরে খুললে SpeedBump দেখাতে বা আনলক করতে বলতে। এ জন্য শুধু কোন অ্যাপটি খোলা আছে তা দেখা হয়।\n\nQuick Search আপনার স্ক্রিনের বিষয়বস্তু বা অন্য কোনো ব্যক্তিগত তথ্য পড়ে, সংগ্রহ করে, সংরক্ষণ করে বা শেয়ার করে না।</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে:\n\n• দুবার ট্যাপ করে স্ক্রিন লক করতে।\n• স্ক্রিনের কিনারায় সোয়াইপ করে Quick Search খুলতে।\n• ভাসমান বোতাম দিয়ে Quick Search খুলতে।\n• ভাসমান ভয়েস টাইপিং আইকন দিয়ে আপনার বলা কথা বেছে নেওয়া লেখার ঘরে লিখতে।\n• নচে ট্যাপ করলে নির্ধারিত কাজ করতে।\n• SpeedBump বা অ্যাপ লক চালু থাকা কোনো অ্যাপ Quick Search-এর বাইরে খুললে SpeedBump দেখাতে বা আনলক করতে বলতে। এ জন্য শুধু কোন অ্যাপটি খোলা আছে তা দেখা হয়।\n\nQuick Search আপনার স্ক্রিনের বিষয়বস্তু বা অন্য কোনো ব্যক্তিগত তথ্য পড়ে, সংগ্রহ করে, সংরক্ষণ করে বা শেয়ার করে না।</string>
     <string name="settings_gesture_none">কোনোটিই নয়</string>
     <string name="settings_gesture_custom">কাস্টম (অ্যাপ, ফাইল ইত্যাদি)</string>
     <string name="settings_keyboard_gestures_title">কীবোর্ড জেসচার</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">ভাষা বেছে নিন</string>
     <string name="speech_to_text_some_needed">আপনার কিছু ভাষা এখনও ডাউনলোড হয়নি।</string>
     <string name="speech_to_text_some_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার কিছু ভাষা এখনও প্রস্তুত নয়।</string>
+    <string name="voice_floating_icon_toggle">সব অ্যাপের ওপর ভাসমান আইকন দেখান</string>
+    <string name="voice_floating_icon_title">ভাসমান ভয়েস টাইপিং আইকন</string>
+    <string name="voice_floating_icon_desc">ফোনের যেকোনো জায়গায় টাইপ করার সময় দেখা যায়</string>
+    <string name="voice_floating_icon_configure">কনফিগার করুন</string>
+    <string name="voice_floating_icon_no_field">আগে লেখার ঘরে ট্যাপ করুন</string>
+    <string name="voice_floating_icon_mic_needed">মুখে বলে লিখতে মাইক্রোফোনের অনুমতি দিন</string>
     <string name="settings_more_options_search_card_desc">অনুসন্ধান ইঙ্গিত, কীবোর্ড খোলা ইত্যাদি</string>
     <string name="settings_calendar_options_card_desc">এর সাথে ইভেন্ট খুলুন, অতীত ইভেন্ট ইত্যাদি।</string>
     <string name="settings_compact_layout_desc">কম জায়গায় বেশি তথ্য দেখাতে হোম ও অনুসন্ধান থেকে কার্ড সরান</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">নচ</string>
     <string name="settings_notch_launch_desc">Quick Search খুলতে নচে ট্যাপ করুন</string>
     <string name="settings_floating_button_move_hint">বোতামটি দীর্ঘক্ষণ টিপুন এবং এটিকে স্ক্রিনের যেকোনো জায়গায় সরাতে টেনে আনুন।</string>
-    <string name="settings_floating_button_opacity">অস্বচ্ছতা</string>
     <string name="settings_app_language_title">অ্যাপের ভাষা</string>
     <string name="settings_app_language_desc">বর্তমান: %1$s</string>
     <string name="settings_app_language_picker_title">অ্যাপের ভাষা বেছে নিন</string>

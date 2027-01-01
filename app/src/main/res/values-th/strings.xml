@@ -172,10 +172,10 @@
     <string name="settings_gesture_view_all_apps">ดูแอปทั้งหมด</string>
     <string name="settings_gesture_lock_screen">ล็อกหน้าจอ</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">ต้องใช้สิทธิ์การช่วยเหลือพิเศษ</string>
-    <string name="accessibility_lock_screen_service_description">อนุญาตให้ Quick Search ล็อกหน้าจอด้วยท่าทางแตะสองครั้งที่หน้าหลัก ตอบสนองต่อการแตะรอยบาก เปิดจากการปัดขอบหน้าจอหรือปุ่มลอยในแอปใดก็ได้ และแสดง SpeedBump หรือขอให้ปลดล็อกสำหรับแอปที่เปิดจากภายนอก Quick Search โดยจะตรวจสอบเพียงว่าแอปใดเปิดอยู่เท่านั้น และไม่อ่านเนื้อหาบนหน้าจอ</string>
+    <string name="accessibility_lock_screen_service_description">อนุญาตให้ Quick Search ล็อกหน้าจอด้วยท่าทางแตะสองครั้งที่หน้าหลัก ตอบสนองต่อการแตะรอยบาก เปิดจากการปัดขอบหน้าจอหรือปุ่มลอยในแอปใดก็ได้ และแสดง SpeedBump หรือขอให้ปลดล็อกสำหรับแอปที่เปิดจากภายนอก Quick Search โดยจะตรวจสอบเพียงว่าแอปใดเปิดอยู่เท่านั้น และไม่อ่านเนื้อหาบนหน้าจอ เมื่อใช้ไอคอนลอยสำหรับพิมพ์ด้วยเสียง บริการนี้จะพิมพ์สิ่งที่คุณพูดลงในช่องข้อความที่เลือกด้วย</string>
     <string name="accessibility_service_stopped_hint">Android หยุดบริการการช่วยเหลือพิเศษของ Quick Search แล้ว ให้ปิดแล้วเปิดใหม่อีกครั้งในการตั้งค่าการช่วยเหลือพิเศษ</string>
     <string name="accessibility_permission_disclaimer_title">ข้อความชี้แจงเรื่องสิทธิ์การช่วยเหลือพิเศษ</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search ใช้การช่วยเหลือพิเศษเพื่อ:\n\n• เปิดใช้ท่าทางแตะสองครั้งเพื่อล็อกหน้าจอ\n• เปิด Quick Search ด้วยท่าทางปัดขอบหน้าจอ\n• เปิด Quick Search ด้วยปุ่มลอย\n• ดำเนินการเมื่อคุณแตะรอยบาก\n• แสดง SpeedBump หรือขอให้ปลดล็อกเมื่อแอปที่ตั้ง SpeedBump หรือการล็อกแอปไว้ถูกเปิดจากภายนอก Quick Search ซึ่งจะตรวจสอบเพียงว่าแอปใดเปิดอยู่เท่านั้น\n\nแอปจะไม่อ่าน เก็บรวบรวม จัดเก็บ หรือแชร์เนื้อหาบนหน้าจอหรือข้อมูลส่วนบุคคลอื่นๆ ของคุณ</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search ใช้การช่วยเหลือพิเศษเพื่อ:\n\n• เปิดใช้ท่าทางแตะสองครั้งเพื่อล็อกหน้าจอ\n• เปิด Quick Search ด้วยท่าทางปัดขอบหน้าจอ\n• เปิด Quick Search ด้วยปุ่มลอย\n• พิมพ์สิ่งที่คุณพูดลงในช่องข้อความที่เลือก โดยใช้ไอคอนลอยสำหรับพิมพ์ด้วยเสียง\n• ดำเนินการเมื่อคุณแตะรอยบาก\n• แสดง SpeedBump หรือขอให้ปลดล็อกเมื่อแอปที่ตั้ง SpeedBump หรือการล็อกแอปไว้ถูกเปิดจากภายนอก Quick Search ซึ่งจะตรวจสอบเพียงว่าแอปใดเปิดอยู่เท่านั้น\n\nแอปจะไม่อ่าน เก็บรวบรวม จัดเก็บ หรือแชร์เนื้อหาบนหน้าจอหรือข้อมูลส่วนบุคคลอื่นๆ ของคุณ</string>
     <string name="settings_gesture_none">ไม่มี</string>
     <string name="settings_gesture_custom">กำหนดเอง (แอป ไฟล์ ฯลฯ)</string>
     <string name="settings_keyboard_gestures_title">ท่าทางสัมผัสแป้นพิมพ์</string>
@@ -819,6 +819,12 @@
     <string name="speech_to_text_choose_languages">เลือกภาษา</string>
     <string name="speech_to_text_some_needed">ยังไม่ได้ดาวน์โหลดบางภาษาของคุณ</string>
     <string name="speech_to_text_some_failed">ดาวน์โหลดไม่สำเร็จ บางภาษาของคุณยังไม่พร้อม</string>
+    <string name="voice_floating_icon_toggle">แสดงไอคอนลอยในทุกแอป</string>
+    <string name="voice_floating_icon_title">ไอคอนลอยสำหรับพิมพ์ด้วยเสียง</string>
+    <string name="voice_floating_icon_desc">ปรากฏทุกครั้งที่คุณพิมพ์ ไม่ว่าที่ใดในโทรศัพท์</string>
+    <string name="voice_floating_icon_configure">กำหนดค่า</string>
+    <string name="voice_floating_icon_no_field">แตะช่องข้อความก่อน</string>
+    <string name="voice_floating_icon_mic_needed">อนุญาตให้เข้าถึงไมโครโฟนเพื่อพิมพ์ด้วยเสียง</string>
     <string name="settings_more_options_search_card_desc">คำแนะนำการค้นหา เปิดแป้นพิมพ์ ฯลฯ</string>
     <string name="settings_calendar_options_card_desc">เปิดกิจกรรมด้วย กิจกรรมที่ผ่านมา ฯลฯ</string>
     <string name="settings_compact_layout_desc">เลย์เอาต์แบบไม่มีการ์ดในหน้าหลักและหน้าค้นหา เพื่อให้แสดงเนื้อหาบนหน้าจอได้มากขึ้น</string>
@@ -883,7 +889,6 @@
     <string name="settings_notch_title">รอยบาก</string>
     <string name="settings_notch_launch_desc">แตะรอยบากเพื่อเปิด Quick Search</string>
     <string name="settings_floating_button_move_hint">กดค้างที่ปุ่มแล้วลากเพื่อย้ายไปที่ใดก็ได้บนหน้าจอ</string>
-    <string name="settings_floating_button_opacity">ความทึบ</string>
     <string name="settings_app_language_title">ภาษาของแอป</string>
     <string name="settings_app_language_desc">ปัจจุบัน: %1$s</string>
     <string name="settings_app_language_picker_title">เลือกภาษาของแอป</string>

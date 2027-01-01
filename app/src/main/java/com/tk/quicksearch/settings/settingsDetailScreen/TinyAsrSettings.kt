@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tk.quicksearch.R
+import com.tk.quicksearch.floatingButton.FloatingVoiceTyping
 import com.tk.quicksearch.search.appSettings.BooleanSettings
 import com.tk.quicksearch.search.data.preferences.VoiceSearchPreferences
 import com.tk.quicksearch.search.searchScreen.searchScreenLayout.glance.rememberResumeRefreshKey
@@ -33,8 +34,8 @@ import com.tk.quicksearch.search.voiceSearch.VoiceRecognition
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrState
 import com.tk.quicksearch.search.voiceSearch.tinyAsr.TinyAsrStore
 import com.tk.quicksearch.settings.shared.SettingsNavigationToggleRow
+import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
-import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedTileContentPadding
 import com.tk.quicksearch.shared.ui.components.SettingsRevealVisibility
 import com.tk.quicksearch.shared.ui.components.TonalButton
@@ -43,37 +44,44 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.AppMotion
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
-/** The switch for typing by voice with TinyASR, in its own card. Hidden in builds and on devices without TinyASR. */
+/** The switch for typing by voice with TinyASR and, while it's on, its floating icon, in their own card. Hidden in builds and on devices without TinyASR. */
 @Composable
 internal fun TinyAsrCard(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    floatingIcon: Boolean,
+    onFloatingIconChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (!TinyAsrStore.isSupported) return
     val setting = BooleanSettings.SPEECH_TO_TEXT_TINY_ASR.setting
     SegmentedGroup(modifier = modifier) {
-        SegmentedTile(index = 0, count = 1) {
-            TinyAsrSettingHost(checked = checked, onCheckedChange = onCheckedChange) { row ->
-                Column {
-                    SettingsNavigationToggleRow(
-                        title = stringResource(setting.titleRes),
-                        subtitle = row.languageNames ?: setting.descriptionRes?.let { stringResource(it) },
-                        leadingIcon = MaterialSymbols.Mic,
-                        checked = checked,
-                        onCheckedChange = row.onCheckedChange,
-                        onRowClick = row.onRowClick,
-                    )
-                    TinyAsrStatus(
-                        checked = checked,
-                        modifier =
-                            Modifier.padding(
-                                start = SegmentedTileContentPadding + TonalIconBadgeSize + DesignTokens.ItemRowSpacing,
-                                end = SegmentedTileContentPadding,
-                                bottom = SegmentedTileContentPadding,
-                            ),
-                    )
+        AnimatedSegmentedTiles {
+            tile {
+                TinyAsrSettingHost(checked = checked, onCheckedChange = onCheckedChange) { row ->
+                    Column {
+                        SettingsNavigationToggleRow(
+                            title = stringResource(setting.titleRes),
+                            subtitle = row.languageNames ?: setting.descriptionRes?.let { stringResource(it) },
+                            leadingIcon = MaterialSymbols.Mic,
+                            checked = checked,
+                            onCheckedChange = row.onCheckedChange,
+                            onRowClick = row.onRowClick,
+                        )
+                        TinyAsrStatus(
+                            checked = checked,
+                            modifier =
+                                Modifier.padding(
+                                    start = SegmentedTileContentPadding + TonalIconBadgeSize + DesignTokens.ItemRowSpacing,
+                                    end = SegmentedTileContentPadding,
+                                    bottom = SegmentedTileContentPadding,
+                                ),
+                        )
+                    }
                 }
+            }
+            tile(visible = checked && FloatingVoiceTyping.isSupported) {
+                VoiceFloatingIconToggle(checked = floatingIcon, onCheckedChange = onFloatingIconChange)
             }
         }
     }

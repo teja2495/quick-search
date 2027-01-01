@@ -58,23 +58,41 @@ object VoiceRecognitionSession {
         return startSystem(appContext, owner, onText, onUnavailable)
     }
 
+    /**
+     * Listens with TinyASR for text to type into another app: punctuation is kept, and pauses between
+     * sentences can be a little longer. Never falls back to the system recognizer, which may send speech to a
+     * server; [onUnavailable] runs instead.
+     */
+    internal fun startDictation(
+        context: Context,
+        models: TinyAsrReadyModels,
+        owner: Any,
+        onText: (String) -> Unit,
+        onUnavailable: () -> Unit,
+    ) {
+        cancel()
+        startTinyAsr(context.applicationContext, models, owner, onText, onUnavailable, isDictation = true)
+    }
+
     private fun startTinyAsr(
         appContext: Context,
         models: TinyAsrReadyModels,
         owner: Any,
         onText: (String) -> Unit,
         onUnavailable: () -> Unit,
+        isDictation: Boolean = false,
     ) {
         val session =
             TinyAsrSession(
                 models = models,
+                isDictation = isDictation,
                 onText = onText,
                 onLevel = { _level.value = it },
                 onEnd = ::release,
                 onError = { unreadable ->
                     release()
                     if (unreadable.isNotEmpty()) TinyAsrStore.discard(appContext, unreadable)
-                    startSystem(appContext, owner, onText, onUnavailable)
+                    if (isDictation) onUnavailable() else startSystem(appContext, owner, onText, onUnavailable)
                 },
             )
         tinyAsr = session

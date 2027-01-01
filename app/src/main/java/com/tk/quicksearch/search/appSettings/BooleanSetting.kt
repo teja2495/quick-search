@@ -104,6 +104,20 @@ enum class BooleanSettings(val setting: BooleanSetting) {
             keywords = listOf("voice", "voice typing", "voice search", "mic", "microphone", "dictation", "speech to text", "offline", "telegram", "tinyasr"),
         ),
     ),
+    /**
+     * The floating mic that types by voice in any app. Only applies, and only shows, while
+     * [SPEECH_TO_TEXT_TINY_ASR] is on. Its key is the enabled key of `FloatingButtonKind.VOICE_TYPING`.
+     */
+    VOICE_FLOATING_ICON(
+        BooleanSetting(
+            preferenceKey = "voice_floating_button_enabled",
+            defaultValue = false,
+            searchId = "app_toggle_voice_floating_icon",
+            titleRes = R.string.voice_floating_icon_title,
+            descriptionRes = R.string.voice_floating_icon_desc,
+            keywords = listOf("voice typing", "mic", "microphone", "dictation", "speech to text", "floating button", "accessibility", "system-wide", "tinyasr"),
+        ),
+    ),
     OPEN_KEYBOARD_BUTTON(
         BooleanSetting(
             preferenceKey = "open_keyboard_button_enabled",

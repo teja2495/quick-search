@@ -3,7 +3,20 @@ package com.tk.quicksearch.search.data.preferences
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Appearance and placement of the system-wide floating search button drawn by the accessibility service. */
+/** The system-wide floating buttons drawn by the accessibility service, each with its own settings. */
+enum class FloatingButtonKind(
+    internal val keyPrefix: String,
+    /** Apart from each other, so that turning both on doesn't stack them. */
+    internal val defaultPositionY: Float,
+) {
+    /** Opens Quick Search. */
+    SEARCH("floating_button_", FloatingButtonConfig.DEFAULT_POSITION_Y),
+
+    /** Types by voice with TinyASR. Turned on by `BooleanSettings.VOICE_FLOATING_ICON`. */
+    VOICE_TYPING("voice_floating_button_", 0.45f),
+}
+
+/** Appearance and placement of a system-wide floating button drawn by the accessibility service. */
 data class FloatingButtonConfig(
     val enabled: Boolean = false,
     /** Button diameter in dp. */
@@ -30,30 +43,31 @@ data class FloatingButtonConfig(
 
 class FloatingButtonPreferences(
     context: Context,
+    private val kind: FloatingButtonKind,
 ) : BasePreferences(context) {
     fun getConfig(): FloatingButtonConfig =
         FloatingButtonConfig(
-            enabled = prefs.getBoolean(KEY_ENABLED, false),
+            enabled = prefs.getBoolean(key(KEY_ENABLED), false),
             sizeDp =
-                prefs.getInt(KEY_SIZE_DP, FloatingButtonConfig.DEFAULT_SIZE_DP)
+                prefs.getInt(key(KEY_SIZE_DP), FloatingButtonConfig.DEFAULT_SIZE_DP)
                     .coerceIn(FloatingButtonConfig.MIN_SIZE_DP, FloatingButtonConfig.MAX_SIZE_DP),
             opacity =
-                prefs.getFloat(KEY_OPACITY, FloatingButtonConfig.DEFAULT_OPACITY)
+                prefs.getFloat(key(KEY_OPACITY), FloatingButtonConfig.DEFAULT_OPACITY)
                     .coerceIn(FloatingButtonConfig.MIN_OPACITY, FloatingButtonConfig.MAX_OPACITY),
-            positionX = prefs.getFloat(KEY_POSITION_X, FloatingButtonConfig.DEFAULT_POSITION_X).coerceIn(0f, 1f),
-            positionY = prefs.getFloat(KEY_POSITION_Y, FloatingButtonConfig.DEFAULT_POSITION_Y).coerceIn(0f, 1f),
+            positionX = prefs.getFloat(key(KEY_POSITION_X), FloatingButtonConfig.DEFAULT_POSITION_X).coerceIn(0f, 1f),
+            positionY = prefs.getFloat(key(KEY_POSITION_Y), kind.defaultPositionY).coerceIn(0f, 1f),
         )
 
-    fun setEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_ENABLED, enabled).apply()
+    fun setEnabled(enabled: Boolean) = prefs.edit().putBoolean(key(KEY_ENABLED), enabled).apply()
 
-    fun setSizeDp(sizeDp: Int) = prefs.edit().putInt(KEY_SIZE_DP, sizeDp).apply()
+    fun setSizeDp(sizeDp: Int) = prefs.edit().putInt(key(KEY_SIZE_DP), sizeDp).apply()
 
-    fun setOpacity(opacity: Float) = prefs.edit().putFloat(KEY_OPACITY, opacity).apply()
+    fun setOpacity(opacity: Float) = prefs.edit().putFloat(key(KEY_OPACITY), opacity).apply()
 
     fun setPosition(
         positionX: Float,
         positionY: Float,
-    ) = prefs.edit().putFloat(KEY_POSITION_X, positionX).putFloat(KEY_POSITION_Y, positionY).apply()
+    ) = prefs.edit().putFloat(key(KEY_POSITION_X), positionX).putFloat(key(KEY_POSITION_Y), positionY).apply()
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
         prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -61,12 +75,15 @@ class FloatingButtonPreferences(
     fun unregisterListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) =
         prefs.unregisterOnSharedPreferenceChangeListener(listener)
 
+    fun isKey(key: String?): Boolean = key?.startsWith(kind.keyPrefix) == true
+
+    private fun key(name: String): String = kind.keyPrefix + name
+
     companion object {
-        private const val KEY_ENABLED = "floating_button_enabled"
-        private const val KEY_SIZE_DP = "floating_button_size_dp"
-        private const val KEY_OPACITY = "floating_button_opacity"
-        private const val KEY_POSITION_X = "floating_button_position_x"
-        private const val KEY_POSITION_Y = "floating_button_position_y"
-        fun isFloatingButtonKey(key: String?): Boolean = key?.startsWith("floating_button_") == true
+        private const val KEY_ENABLED = "enabled"
+        private const val KEY_SIZE_DP = "size_dp"
+        private const val KEY_OPACITY = "opacity"
+        private const val KEY_POSITION_X = "position_x"
+        private const val KEY_POSITION_Y = "position_y"
     }
 }

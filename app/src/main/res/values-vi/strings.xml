@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Xem tất cả ứng dụng</string>
     <string name="settings_gesture_lock_screen">Màn hình khóa</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Cần quyền trợ năng</string>
-    <string name="accessibility_lock_screen_service_description">Cho phép Quick Search khóa màn hình khi chạm hai lần trên màn hình chính, phản hồi thao tác chạm, mở bằng cử chỉ vuốt cạnh hoặc nút nổi trong bất kỳ ứng dụng nào, và hiển thị SpeedBump hoặc yêu cầu mở khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở và không đọc nội dung màn hình.</string>
+    <string name="accessibility_lock_screen_service_description">Cho phép Quick Search khóa màn hình khi chạm hai lần trên màn hình chính, phản hồi thao tác chạm, mở bằng cử chỉ vuốt cạnh hoặc nút nổi trong bất kỳ ứng dụng nào, và hiển thị SpeedBump hoặc yêu cầu mở khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở và không đọc nội dung màn hình. Với biểu tượng nổi nhập liệu bằng giọng nói, dịch vụ cũng nhập lời bạn nói vào ô văn bản đã chọn.</string>
     <string name="accessibility_service_stopped_hint">Android đã dừng dịch vụ trợ năng của Quick Search. Tắt và bật lại trong cài đặt Trợ năng.</string>
     <string name="accessibility_permission_disclaimer_title">Thông tin về quyền trợ năng</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search sử dụng dịch vụ trợ năng để:\n\n• Cho phép chạm hai lần để khóa màn hình.\n• Mở Quick Search bằng cử chỉ vuốt cạnh.\n• Mở Quick Search bằng nút nổi.\n• Thực hiện hành động khi bạn chạm vào tai thỏ.\n• Hiển thị SpeedBump hoặc yêu cầu mở khóa khi một ứng dụng có SpeedBump hoặc Khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở để thực hiện việc này.\n\nDịch vụ không đọc, thu thập, lưu trữ hay chia sẻ nội dung màn hình hoặc dữ liệu cá nhân khác của bạn.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search sử dụng dịch vụ trợ năng để:\n\n• Cho phép chạm hai lần để khóa màn hình.\n• Mở Quick Search bằng cử chỉ vuốt cạnh.\n• Mở Quick Search bằng nút nổi.\n• Nhập lời bạn nói vào ô văn bản đã chọn bằng biểu tượng nổi nhập liệu bằng giọng nói.\n• Thực hiện hành động khi bạn chạm vào tai thỏ.\n• Hiển thị SpeedBump hoặc yêu cầu mở khóa khi một ứng dụng có SpeedBump hoặc Khóa ứng dụng được mở bên ngoài Quick Search. Dịch vụ chỉ kiểm tra ứng dụng nào đang mở để thực hiện việc này.\n\nDịch vụ không đọc, thu thập, lưu trữ hay chia sẻ nội dung màn hình hoặc dữ liệu cá nhân khác của bạn.</string>
     <string name="settings_gesture_none">Không có</string>
     <string name="settings_gesture_custom">Tùy chỉnh (Ứng dụng, Tệp, v.v.)</string>
     <string name="settings_keyboard_gestures_title">Cử chỉ bàn phím</string>
@@ -870,6 +870,12 @@
     <string name="speech_to_text_choose_languages">Chọn ngôn ngữ</string>
     <string name="speech_to_text_some_needed">Một số ngôn ngữ của bạn chưa được tải xuống.</string>
     <string name="speech_to_text_some_failed">Tải xuống không thành công. Một số ngôn ngữ của bạn chưa sẵn sàng.</string>
+    <string name="voice_floating_icon_toggle">Hiện biểu tượng nổi trong mọi ứng dụng</string>
+    <string name="voice_floating_icon_title">Biểu tượng nổi nhập liệu bằng giọng nói</string>
+    <string name="voice_floating_icon_desc">Xuất hiện mỗi khi bạn nhập văn bản ở bất cứ đâu trên điện thoại</string>
+    <string name="voice_floating_icon_configure">Định cấu hình</string>
+    <string name="voice_floating_icon_no_field">Hãy nhấn vào ô văn bản trước</string>
+    <string name="voice_floating_icon_mic_needed">Cho phép truy cập micrô để nhập bằng giọng nói</string>
     <string name="settings_more_options_search_card_desc">Gợi ý tìm kiếm, mở bàn phím, v.v.</string>
     <string name="settings_calendar_options_card_desc">Mở các sự kiện với, các sự kiện trong quá khứ, v.v.</string>
     <string name="settings_compact_layout_desc">Bố cục không cần thẻ trong Trang chủ và Tìm kiếm để hiển thị nhiều nội dung hơn trên màn hình</string>
@@ -934,7 +940,6 @@
     <string name="settings_notch_title">Tai thỏ</string>
     <string name="settings_notch_launch_desc">Chạm vào tai thỏ để mở Quick Search</string>
     <string name="settings_floating_button_move_hint">Nhấn và giữ nút này và kéo nó để di chuyển nó đến bất cứ đâu trên màn hình.</string>
-    <string name="settings_floating_button_opacity">Độ mờ</string>
     <string name="settings_app_language_title">Ngôn ngữ ứng dụng</string>
     <string name="settings_app_language_desc">Hiện tại: %1$s</string>
     <string name="settings_app_language_picker_title">Chọn ngôn ngữ ứng dụng</string>

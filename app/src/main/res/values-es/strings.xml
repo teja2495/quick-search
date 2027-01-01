@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Ver todas las apps</string>
     <string name="settings_gesture_lock_screen">Bloquear pantalla</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Requiere permiso de accesibilidad</string>
-    <string name="accessibility_lock_screen_service_description">Permite que Quick Search bloquee la pantalla con el gesto de doble toque en la pantalla de inicio, responda a los toques en el notch, se abra deslizando desde el borde o con un botón flotante en cualquier app y muestre SpeedBump o pida desbloqueo en las apps abiertas fuera de Quick Search. Solo comprueba qué app está abierta y no lee el contenido de la pantalla.</string>
+    <string name="accessibility_lock_screen_service_description">Permite que Quick Search bloquee la pantalla con el gesto de doble toque en la pantalla de inicio, responda a los toques en el notch, se abra deslizando desde el borde o con un botón flotante en cualquier app y muestre SpeedBump o pida desbloqueo en las apps abiertas fuera de Quick Search. Solo comprueba qué app está abierta y no lee el contenido de la pantalla. Con el icono flotante de dictado por voz, también escribe lo que dices en el campo de texto seleccionado.</string>
     <string name="accessibility_service_stopped_hint">Android detuvo el servicio de accesibilidad de Quick Search. Desactívalo y vuelve a activarlo en los ajustes de accesibilidad.</string>
     <string name="accessibility_permission_disclaimer_title">Aviso sobre el permiso de accesibilidad</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search usa Accesibilidad para:\n\n• Activar el gesto de doble toque para bloquear la pantalla.\n• Abrir Quick Search mediante gestos de deslizamiento desde el borde.\n• Abrir Quick Search mediante el botón flotante.\n• Ejecutar acciones al tocar el notch.\n• Mostrar SpeedBump o pedir desbloqueo cuando una app con SpeedBump o bloqueo de apps se abre fuera de Quick Search. Para ello, solo comprueba qué app está abierta.\n\nNo lee, recopila, almacena ni comparte el contenido de tu pantalla ni otros datos personales.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search usa Accesibilidad para:\n\n• Activar el gesto de doble toque para bloquear la pantalla.\n• Abrir Quick Search mediante gestos de deslizamiento desde el borde.\n• Abrir Quick Search mediante el botón flotante.\n• Escribir lo que dices en el campo de texto seleccionado con el icono flotante de dictado por voz.\n• Ejecutar acciones al tocar el notch.\n• Mostrar SpeedBump o pedir desbloqueo cuando una app con SpeedBump o bloqueo de apps se abre fuera de Quick Search. Para ello, solo comprueba qué app está abierta.\n\nNo lee, recopila, almacena ni comparte el contenido de tu pantalla ni otros datos personales.</string>
     <string name="settings_gesture_none">Ninguno</string>
     <string name="settings_gesture_custom">Personalizado (Apps, archivos, etc.)</string>
     <string name="settings_keyboard_gestures_title">Gestos del teclado</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Elegir idiomas</string>
     <string name="speech_to_text_some_needed">Algunos de tus idiomas aún no se han descargado.</string>
     <string name="speech_to_text_some_failed">Error en la descarga. Algunos de tus idiomas aún no están listos.</string>
+    <string name="voice_floating_icon_toggle">Mostrar icono flotante en todas las apps</string>
+    <string name="voice_floating_icon_title">Icono flotante de dictado por voz</string>
+    <string name="voice_floating_icon_desc">Aparece siempre que escribes en cualquier parte del teléfono</string>
+    <string name="voice_floating_icon_configure">Configurar</string>
+    <string name="voice_floating_icon_no_field">Primero toca un campo de texto</string>
+    <string name="voice_floating_icon_mic_needed">Permite el acceso al micrófono para dictar por voz</string>
     <string name="settings_more_options_search_card_desc">Sugerencias de búsqueda, abrir teclado, etc.</string>
     <string name="settings_calendar_options_card_desc">Abrir eventos con, eventos pasados, etc.</string>
     <string name="settings_compact_layout_desc">Diseño sin tarjetas en Inicio y Búsqueda para que quepa más contenido en la pantalla</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Toca el notch para abrir Quick Search</string>
     <string name="settings_floating_button_move_hint">Mantén presionado el botón y arrástralo para moverlo a cualquier lugar de la pantalla.</string>
-    <string name="settings_floating_button_opacity">Opacidad</string>
     <string name="settings_app_language_title">Idioma de la aplicación</string>
     <string name="settings_app_language_desc">Actual: %1$s</string>
     <string name="settings_app_language_picker_title">Elegir idioma de la aplicación</string>

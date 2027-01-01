@@ -4,17 +4,20 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Builds the search text from TinyASR's events and decides when the user has finished speaking.
+ * Builds the text from TinyASR's events and decides when the user has finished speaking. For
+ * dictation, unlike a search, the text keeps its punctuation and pauses can be a little longer.
  * Times are seconds of audio heard so far, so a slow device never ends a session early.
  */
-internal class TinyAsrTranscript {
+internal class TinyAsrTranscript(private val isDictation: Boolean = false) {
+    private val sentenceEndQuietSeconds =
+        if (isDictation) DICTATION_SENTENCE_END_QUIET_SECONDS else SENTENCE_END_QUIET_SECONDS
     private var committed = ""
     private var partialWords: List<JSONArray?> = emptyList()
     private var lastChangeAt = 0.0
     private var sentenceEndAt: Double? = null
     private var waitingSince = 0.0
 
-    /** What was heard so far, as a search query: without the punctuation TinyASR ends sentences with. */
+    /** What was heard so far. A search query goes without the punctuation TinyASR ends sentences with. */
     var text = ""
         private set
 
@@ -30,7 +33,8 @@ internal class TinyAsrTranscript {
                 "eou" -> sentenceEndAt = at.takeIf { event.optDouble("p", 0.0) > SENTENCE_END_PROBABILITY }
             }
         }
-        val updated = toQuery(partialWords.fold(committed, ::joinWords))
+        val spoken = partialWords.fold(committed, ::joinWords)
+        val updated = if (isDictation) spoken.trim() else toQuery(spoken)
         if (updated == text) return
         text = updated
         lastChangeAt = at
@@ -48,7 +52,7 @@ internal class TinyAsrTranscript {
         val quietFor = at - lastChangeAt
         return at >= MAX_SECONDS ||
             quietFor >= QUIET_SECONDS ||
-            (sentenceEndAt != null && quietFor >= SENTENCE_END_QUIET_SECONDS)
+            (sentenceEndAt != null && quietFor >= sentenceEndQuietSeconds)
     }
 
     companion object {
@@ -59,6 +63,9 @@ internal class TinyAsrTranscript {
 
         /** Ends a session whose sentence never sounds finished, such as a single name. */
         private const val QUIET_SECONDS = 1.8
+
+        /** Enough to start another sentence while dictating, without feeling slow to stop. */
+        private const val DICTATION_SENTENCE_END_QUIET_SECONDS = 1.2
         const val NO_SPEECH_SECONDS = 6.0
         private const val MAX_SECONDS = 60.0
 

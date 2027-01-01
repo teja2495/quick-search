@@ -178,10 +178,10 @@
     <string name="settings_gesture_view_all_apps">Alle apps bekijken</string>
     <string name="settings_gesture_lock_screen">Scherm vergrendelen</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Vereist toegankelijkheidsmachtiging</string>
-    <string name="accessibility_lock_screen_service_description">Hiermee kan Quick Search het scherm vergrendelen via het dubbeltik-gebaar op het startscherm, reageren op tikken op de notch, openen met een veeg vanaf de rand of een zwevende knop in elke app, en SpeedBump tonen of om ontgrendeling vragen voor apps die buiten Quick Search worden geopend. Het controleert alleen welke app open is en leest geen scherminhoud.</string>
+    <string name="accessibility_lock_screen_service_description">Hiermee kan Quick Search het scherm vergrendelen via het dubbeltik-gebaar op het startscherm, reageren op tikken op de notch, openen met een veeg vanaf de rand of een zwevende knop in elke app, en SpeedBump tonen of om ontgrendeling vragen voor apps die buiten Quick Search worden geopend. Het controleert alleen welke app open is en leest geen scherminhoud. Met het zwevende pictogram voor spraakinvoer typt de service ook wat je zegt in het geselecteerde tekstveld.</string>
     <string name="accessibility_service_stopped_hint">Android heeft de toegankelijkheidsservice van Quick Search gestopt. Zet deze uit en weer aan in de toegankelijkheidsinstellingen.</string>
     <string name="accessibility_permission_disclaimer_title">Disclaimer toegankelijkheidsmachtiging</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search gebruikt Toegankelijkheid om:\n\n• de dubbeltikbeweging om het scherm te vergrendelen in te schakelen.\n• Quick Search te openen met veegbewegingen vanaf de rand.\n• Quick Search te openen met de zwevende knop.\n• acties uit te voeren wanneer je op de notch tikt.\n• SpeedBump te tonen of om ontgrendeling te vragen wanneer een app met SpeedBump of app-vergrendeling buiten Quick Search wordt geopend. Daarvoor controleert het alleen welke app open is.\n\nHet leest, verzamelt, bewaart of deelt je scherminhoud of andere persoonlijke gegevens niet.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search gebruikt Toegankelijkheid om:\n\n• de dubbeltikbeweging om het scherm te vergrendelen in te schakelen.\n• Quick Search te openen met veegbewegingen vanaf de rand.\n• Quick Search te openen met de zwevende knop.\n• Typen wat je zegt in het geselecteerde tekstveld, met het zwevende pictogram voor spraakinvoer.\n• acties uit te voeren wanneer je op de notch tikt.\n• SpeedBump te tonen of om ontgrendeling te vragen wanneer een app met SpeedBump of app-vergrendeling buiten Quick Search wordt geopend. Daarvoor controleert het alleen welke app open is.\n\nHet leest, verzamelt, bewaart of deelt je scherminhoud of andere persoonlijke gegevens niet.</string>
     <string name="settings_gesture_none">Geen</string>
     <string name="settings_gesture_custom">Aangepast (Apps, bestanden enz.)</string>
     <string name="settings_keyboard_gestures_title">Toetsenbordgebaren</string>
@@ -885,6 +885,12 @@
     <string name="speech_to_text_choose_languages">Talen kiezen</string>
     <string name="speech_to_text_some_needed">Sommige van je talen zijn nog niet gedownload.</string>
     <string name="speech_to_text_some_failed">Downloaden mislukt. Sommige van je talen zijn nog niet klaar.</string>
+    <string name="voice_floating_icon_toggle">Zwevend pictogram in alle apps tonen</string>
+    <string name="voice_floating_icon_title">Zwevend pictogram voor spraakinvoer</string>
+    <string name="voice_floating_icon_desc">Verschijnt wanneer je ergens op je telefoon typt</string>
+    <string name="voice_floating_icon_configure">Configureren</string>
+    <string name="voice_floating_icon_no_field">Tik eerst op een tekstveld</string>
+    <string name="voice_floating_icon_mic_needed">Geef toegang tot de microfoon voor spraakinvoer</string>
     <string name="settings_more_options_search_card_desc">Zoektips, toetsenbord openen, enz.</string>
     <string name="settings_calendar_options_card_desc">Afspraken openen met, eerdere afspraken, enz.</string>
     <string name="settings_compact_layout_desc">Indeling zonder kaarten in Start en Zoeken zodat er meer inhoud op het scherm past</string>
@@ -949,7 +955,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Tik op de notch om Quick Search te openen</string>
     <string name="settings_floating_button_move_hint">Houd de knop ingedrukt en sleep hem om hem overal op het scherm te plaatsen.</string>
-    <string name="settings_floating_button_opacity">Dekking</string>
     <string name="settings_app_language_title">App-taal</string>
     <string name="settings_app_language_desc">Huidig: %1$s</string>
     <string name="settings_app_language_picker_title">App-taal kiezen</string>

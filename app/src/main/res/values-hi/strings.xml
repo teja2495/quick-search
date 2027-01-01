@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">सभी ऐप्स देखें</string>
     <string name="settings_gesture_lock_screen">स्क्रीन लॉक करें</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">सुलभता अनुमति आवश्यक है</string>
-    <string name="accessibility_lock_screen_service_description">Quick Search को होम स्क्रीन पर डबल-टैप जेस्चर से स्क्रीन लॉक करने, नॉच पर टैप का जवाब देने, किसी भी ऐप में किनारे से स्वाइप या फ़्लोटिंग बटन से खुलने और Quick Search के बाहर खोले गए ऐप्स के लिए SpeedBump दिखाने या अनलॉक करने को कहने की अनुमति देता है। यह केवल देखता है कि कौन-सा ऐप खुला है और स्क्रीन की सामग्री नहीं पढ़ता।</string>
+    <string name="accessibility_lock_screen_service_description">Quick Search को होम स्क्रीन पर डबल-टैप जेस्चर से स्क्रीन लॉक करने, नॉच पर टैप का जवाब देने, किसी भी ऐप में किनारे से स्वाइप या फ़्लोटिंग बटन से खुलने और Quick Search के बाहर खोले गए ऐप्स के लिए SpeedBump दिखाने या अनलॉक करने को कहने की अनुमति देता है। यह केवल देखता है कि कौन-सा ऐप खुला है और स्क्रीन की सामग्री नहीं पढ़ता। फ़्लोटिंग वॉइस टाइपिंग आइकन के साथ, यह आपकी बोली हुई बात चुने गए टेक्स्ट फ़ील्ड में टाइप भी करता है।</string>
     <string name="accessibility_service_stopped_hint">Android ने Quick Search की सुलभता सेवा बंद कर दी है। सुलभता सेटिंग में इसे बंद करके फिर से चालू करें।</string>
     <string name="accessibility_permission_disclaimer_title">सुलभता अनुमति अस्वीकरण</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search Accessibility का उपयोग इन कामों के लिए करता है:\n\n• स्क्रीन लॉक करने के लिए डबल-टैप जेस्चर सक्षम करने के लिए।\n• किनारे से स्वाइप जेस्चर से Quick Search खोलने के लिए।\n• फ़्लोटिंग बटन से Quick Search खोलने के लिए।\n• नॉच पर टैप करने पर कार्रवाइयाँ चलाने के लिए।\n• SpeedBump या ऐप लॉक वाला ऐप Quick Search के बाहर खोले जाने पर SpeedBump दिखाने या अनलॉक करने को कहने के लिए। इसके लिए यह केवल देखता है कि कौन-सा ऐप खुला है।\n\nयह आपकी स्क्रीन सामग्री या अन्य निजी डेटा को पढ़ता, एकत्र करता, संग्रहीत या साझा नहीं करता है।</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search Accessibility का उपयोग इन कामों के लिए करता है:\n\n• स्क्रीन लॉक करने के लिए डबल-टैप जेस्चर सक्षम करने के लिए।\n• किनारे से स्वाइप जेस्चर से Quick Search खोलने के लिए।\n• फ़्लोटिंग बटन से Quick Search खोलने के लिए।\n• फ़्लोटिंग वॉइस टाइपिंग आइकन से आपकी बोली हुई बात चुने गए टेक्स्ट फ़ील्ड में टाइप करने के लिए।\n• नॉच पर टैप करने पर कार्रवाइयाँ चलाने के लिए।\n• SpeedBump या ऐप लॉक वाला ऐप Quick Search के बाहर खोले जाने पर SpeedBump दिखाने या अनलॉक करने को कहने के लिए। इसके लिए यह केवल देखता है कि कौन-सा ऐप खुला है।\n\nयह आपकी स्क्रीन सामग्री या अन्य निजी डेटा को पढ़ता, एकत्र करता, संग्रहीत या साझा नहीं करता है।</string>
     <string name="settings_gesture_none">कोई नहीं</string>
     <string name="settings_gesture_custom">कस्टम (ऐप्स, फ़ाइलें आदि)</string>
     <string name="settings_keyboard_gestures_title">कीबोर्ड जेस्चर</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">भाषाएँ चुनें</string>
     <string name="speech_to_text_some_needed">आपकी कुछ भाषाएँ अभी डाउनलोड नहीं हुई हैं।</string>
     <string name="speech_to_text_some_failed">डाउनलोड नहीं हो सका। आपकी कुछ भाषाएँ अभी तैयार नहीं हैं।</string>
+    <string name="voice_floating_icon_toggle">सभी ऐप्स में फ़्लोटिंग आइकन दिखाएं</string>
+    <string name="voice_floating_icon_title">फ़्लोटिंग वॉइस टाइपिंग आइकन</string>
+    <string name="voice_floating_icon_desc">फ़ोन पर कहीं भी टाइप करते समय दिखता है</string>
+    <string name="voice_floating_icon_configure">कॉन्फ़िगर करें</string>
+    <string name="voice_floating_icon_no_field">पहले किसी टेक्स्ट फ़ील्ड पर टैप करें</string>
+    <string name="voice_floating_icon_mic_needed">बोलकर टाइप करने के लिए माइक्रोफ़ोन की अनुमति दें</string>
     <string name="settings_more_options_search_card_desc">सर्च संकेत, कीबोर्ड खोलना आदि</string>
     <string name="settings_calendar_options_card_desc">इवेंट किससे खोलें, पिछले इवेंट आदि</string>
     <string name="settings_compact_layout_desc">होम और खोज में बिना कार्ड वाला लेआउट, ताकि स्क्रीन पर ज़्यादा सामग्री आ सके</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">नॉच</string>
     <string name="settings_notch_launch_desc">Quick Search खोलने के लिए नॉच पर टैप करें</string>
     <string name="settings_floating_button_move_hint">बटन को स्क्रीन पर कहीं भी ले जाने के लिए उसे देर तक दबाएं और खींचें।</string>
-    <string name="settings_floating_button_opacity">अपारदर्शिता</string>
     <string name="settings_app_language_title">ऐप की भाषा</string>
     <string name="settings_app_language_desc">वर्तमान: %1$s</string>
     <string name="settings_app_language_picker_title">ऐप की भाषा चुनें</string>

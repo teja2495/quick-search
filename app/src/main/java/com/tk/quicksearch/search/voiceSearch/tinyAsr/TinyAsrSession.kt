@@ -19,6 +19,7 @@ import kotlin.math.sqrt
  */
 internal class TinyAsrSession(
     private val models: TinyAsrReadyModels,
+    isDictation: Boolean,
     private val onText: (String) -> Unit,
     private val onLevel: (Float) -> Unit,
     /** The session is over; its last text was already sent. */
@@ -27,7 +28,7 @@ internal class TinyAsrSession(
     private val onError: (unreadable: List<File>) -> Unit,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val transcript = TinyAsrTranscript()
+    private val transcript = TinyAsrTranscript(isDictation)
 
     @Volatile
     private var isRecording = true

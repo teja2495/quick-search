@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">Alle Apps anzeigen</string>
     <string name="settings_gesture_lock_screen">Bildschirm sperren</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Erfordert Bedienungshilfen-Berechtigung</string>
-    <string name="accessibility_lock_screen_service_description">Ermöglicht Quick Search, den Bildschirm mit der Doppeltipp-Geste auf dem Startbildschirm zu sperren, auf Tippen auf die Notch zu reagieren, sich in jeder App per Wischen vom Rand oder über eine schwebende Schaltfläche zu öffnen und für Apps, die außerhalb von Quick Search geöffnet werden, SpeedBump anzuzeigen oder zum Entsperren aufzufordern. Es prüft nur, welche App geöffnet ist, und liest keine Bildschirminhalte.</string>
+    <string name="accessibility_lock_screen_service_description">Ermöglicht Quick Search, den Bildschirm mit der Doppeltipp-Geste auf dem Startbildschirm zu sperren, auf Tippen auf die Notch zu reagieren, sich in jeder App per Wischen vom Rand oder über eine schwebende Schaltfläche zu öffnen und für Apps, die außerhalb von Quick Search geöffnet werden, SpeedBump anzuzeigen oder zum Entsperren aufzufordern. Es prüft nur, welche App geöffnet ist, und liest keine Bildschirminhalte. Mit dem schwebenden Symbol für Spracheingabe gibt es außerdem Gesprochenes in das ausgewählte Textfeld ein.</string>
     <string name="accessibility_service_stopped_hint">Android hat den Bedienungshilfen-Dienst von Quick Search beendet. Schalte ihn in den Bedienungshilfen-Einstellungen aus und wieder ein.</string>
     <string name="accessibility_permission_disclaimer_title">Hinweis zur Berechtigung für Bedienungshilfen</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search verwendet die Bedienungshilfe, um:\n\n• die Doppeltipp-Geste zum Sperren des Bildschirms zu aktivieren.\n• Quick Search mit Wischgesten vom Bildschirmrand zu öffnen.\n• Quick Search über die schwebende Schaltfläche zu öffnen.\n• Aktionen beim Tippen auf die Notch auszuführen.\n• SpeedBump anzuzeigen oder zum Entsperren aufzufordern, wenn eine App mit SpeedBump oder App-Sperre außerhalb von Quick Search geöffnet wird. Dafür wird nur geprüft, welche App geöffnet ist.\n\nEs liest, erfasst, speichert oder teilt weder deine Bildschirminhalte noch andere persönliche Daten.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search verwendet die Bedienungshilfe, um:\n\n• die Doppeltipp-Geste zum Sperren des Bildschirms zu aktivieren.\n• Quick Search mit Wischgesten vom Bildschirmrand zu öffnen.\n• Quick Search über die schwebende Schaltfläche zu öffnen.\n• Gesprochenes über das schwebende Symbol für Spracheingabe in das ausgewählte Textfeld einzugeben.\n• Aktionen beim Tippen auf die Notch auszuführen.\n• SpeedBump anzuzeigen oder zum Entsperren aufzufordern, wenn eine App mit SpeedBump oder App-Sperre außerhalb von Quick Search geöffnet wird. Dafür wird nur geprüft, welche App geöffnet ist.\n\nEs liest, erfasst, speichert oder teilt weder deine Bildschirminhalte noch andere persönliche Daten.</string>
     <string name="settings_gesture_none">Keine</string>
     <string name="settings_gesture_custom">Benutzerdefiniert (Apps, Dateien usw.)</string>
     <string name="settings_keyboard_gestures_title">Tastaturgesten</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">Sprachen auswählen</string>
     <string name="speech_to_text_some_needed">Einige deiner Sprachen sind noch nicht heruntergeladen.</string>
     <string name="speech_to_text_some_failed">Download fehlgeschlagen. Einige deiner Sprachen sind noch nicht bereit.</string>
+    <string name="voice_floating_icon_toggle">Schwebendes Symbol in allen Apps anzeigen</string>
+    <string name="voice_floating_icon_title">Schwebendes Symbol für Spracheingabe</string>
+    <string name="voice_floating_icon_desc">Erscheint immer, wenn du irgendwo auf deinem Smartphone tippst</string>
+    <string name="voice_floating_icon_configure">Konfigurieren</string>
+    <string name="voice_floating_icon_no_field">Tippe zuerst auf ein Textfeld</string>
+    <string name="voice_floating_icon_mic_needed">Erlaube den Mikrofonzugriff für die Spracheingabe</string>
     <string name="settings_more_options_search_card_desc">Suchhinweise, Tastatur öffnen usw.</string>
     <string name="settings_calendar_options_card_desc">Termine öffnen mit, vergangene Termine usw.</string>
     <string name="settings_compact_layout_desc">Kartenloses Layout auf Startseite und in der Suche, damit mehr Inhalt auf den Bildschirm passt</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Tippe auf die Notch, um Quick Search zu öffnen</string>
     <string name="settings_floating_button_move_hint">Halte die Schaltfläche gedrückt und ziehe sie, um sie an eine beliebige Stelle auf dem Bildschirm zu verschieben.</string>
-    <string name="settings_floating_button_opacity">Deckkraft</string>
     <string name="settings_app_language_title">App-Sprache</string>
     <string name="settings_app_language_desc">Aktuell: %1$s</string>
     <string name="settings_app_language_picker_title">App-Sprache auswählen</string>

@@ -179,10 +179,10 @@
     <string name="settings_gesture_view_all_apps">అన్ని యాప్‌లను చూడండి</string>
     <string name="settings_gesture_lock_screen">స్క్రీన్ లాక్ చేయండి</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">యాక్సెసిబిలిటీ అనుమతి అవసరం</string>
-    <string name="accessibility_lock_screen_service_description">హోమ్ స్క్రీన్‌పై డబుల్-ట్యాప్ సంజ్ఞతో స్క్రీన్‌ను లాక్ చేయడానికి, నాచ్ నొక్కడాలకు స్పందించడానికి, ఏ యాప్‌లోనైనా అంచు నుండి స్వైప్ లేదా ఫ్లోటింగ్ బటన్‌తో తెరవడానికి మరియు Quick Search బయట తెరిచిన యాప్‌లకు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి Quick Searchను అనుమతిస్తుంది. ఇది ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది, స్క్రీన్ కంటెంట్‌ను చదవదు.</string>
+    <string name="accessibility_lock_screen_service_description">హోమ్ స్క్రీన్‌పై డబుల్-ట్యాప్ సంజ్ఞతో స్క్రీన్‌ను లాక్ చేయడానికి, నాచ్ నొక్కడాలకు స్పందించడానికి, ఏ యాప్‌లోనైనా అంచు నుండి స్వైప్ లేదా ఫ్లోటింగ్ బటన్‌తో తెరవడానికి మరియు Quick Search బయట తెరిచిన యాప్‌లకు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి Quick Searchను అనుమతిస్తుంది. ఇది ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది, స్క్రీన్ కంటెంట్‌ను చదవదు. ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నంతో, మీరు చెప్పేదాన్ని ఎంచుకున్న టెక్స్ట్ ఫీల్డ్‌లో టైప్ కూడా చేస్తుంది.</string>
     <string name="accessibility_service_stopped_hint">Android, Quick Search యాక్సెసిబిలిటీ సేవను ఆపివేసింది. యాక్సెసిబిలిటీ సెట్టింగ్‌లలో దాన్ని ఆఫ్ చేసి మళ్లీ ఆన్ చేయండి.</string>
     <string name="accessibility_permission_disclaimer_title">యాక్సెసిబిలిటీ అనుమతి నిరాకరణ</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search యాక్సెసిబిలిటీని వీటి కోసం ఉపయోగిస్తుంది:\n\n• స్క్రీన్‌ను లాక్ చేయడానికి డబుల్-ట్యాప్ సంజ్ఞను ప్రారంభించడానికి.\n• ఎడ్జ్ స్వైప్ సంజ్ఞలతో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ బటన్‌తో Quick Searchని తెరవడానికి.\n• నాచ్‌ను నొక్కినప్పుడు చర్యలను అమలు చేయడానికి.\n• SpeedBump లేదా యాప్ లాక్ ఉన్న యాప్‌ను Quick Search బయట తెరిచినప్పుడు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి. దీని కోసం ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది.\n\nఇది మీ స్క్రీన్ కంటెంట్‌ను లేదా ఇతర వ్యక్తిగత డేటాను చదవదు, సేకరించదు, నిల్వ చేయదు లేదా పంచుకోదు.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search యాక్సెసిబిలిటీని వీటి కోసం ఉపయోగిస్తుంది:\n\n• స్క్రీన్‌ను లాక్ చేయడానికి డబుల్-ట్యాప్ సంజ్ఞను ప్రారంభించడానికి.\n• ఎడ్జ్ స్వైప్ సంజ్ఞలతో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ బటన్‌తో Quick Searchని తెరవడానికి.\n• ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నంతో మీరు చెప్పేదాన్ని ఎంచుకున్న టెక్స్ట్ ఫీల్డ్‌లో టైప్ చేయడానికి.\n• నాచ్‌ను నొక్కినప్పుడు చర్యలను అమలు చేయడానికి.\n• SpeedBump లేదా యాప్ లాక్ ఉన్న యాప్‌ను Quick Search బయట తెరిచినప్పుడు SpeedBump చూపడానికి లేదా అన్‌లాక్ చేయమని అడగడానికి. దీని కోసం ఏ యాప్ తెరిచి ఉందో మాత్రమే చూస్తుంది.\n\nఇది మీ స్క్రీన్ కంటెంట్‌ను లేదా ఇతర వ్యక్తిగత డేటాను చదవదు, సేకరించదు, నిల్వ చేయదు లేదా పంచుకోదు.</string>
     <string name="settings_gesture_none">ఏదీ లేదు</string>
     <string name="settings_gesture_custom">అనుకూలమైనవి (యాప్‌లు, ఫైల్‌లు మొదలైనవి)</string>
     <string name="settings_keyboard_gestures_title">కీబోర్డ్ హావభావాలు</string>
@@ -882,6 +882,12 @@
     <string name="speech_to_text_choose_languages">భాషలను ఎంచుకోండి</string>
     <string name="speech_to_text_some_needed">మీ భాషల్లో కొన్ని ఇంకా డౌన్‌లోడ్ కాలేదు.</string>
     <string name="speech_to_text_some_failed">డౌన్‌లోడ్ విఫలమైంది. మీ భాషల్లో కొన్ని ఇంకా సిద్ధంగా లేవు.</string>
+    <string name="voice_floating_icon_toggle">అన్ని యాప్‌లలో ఫ్లోటింగ్ చిహ్నాన్ని చూపించు</string>
+    <string name="voice_floating_icon_title">ఫ్లోటింగ్ వాయిస్ టైపింగ్ చిహ్నం</string>
+    <string name="voice_floating_icon_desc">మీ ఫోన్‌లో ఎక్కడ టైప్ చేస్తున్నా కనిపిస్తుంది</string>
+    <string name="voice_floating_icon_configure">కాన్ఫిగర్ చేయండి</string>
+    <string name="voice_floating_icon_no_field">ముందుగా టెక్స్ట్ ఫీల్డ్‌ను నొక్కండి</string>
+    <string name="voice_floating_icon_mic_needed">వాయిస్‌తో టైప్ చేయడానికి మైక్రోఫోన్ యాక్సెస్‌ను అనుమతించండి</string>
     <string name="settings_more_options_search_card_desc">సెర్చ్ సూచనలు, కీబోర్డ్ తెరవడం మొదలైనవి</string>
     <string name="settings_calendar_options_card_desc">ఈవెంట్‌లను దేనితో తెరవాలి, గత ఈవెంట్‌లు మొదలైనవి</string>
     <string name="settings_compact_layout_desc">స్క్రీన్‌లో ఎక్కువ కంటెంట్ సరిపోయేలా హోమ్ మరియు శోధనలో కార్డ్‌లు లేని లేఅవుట్</string>
@@ -946,7 +952,6 @@
     <string name="settings_notch_title">నాచ్</string>
     <string name="settings_notch_launch_desc">Quick Searchని తెరవడానికి నాచ్‌ను నొక్కండి</string>
     <string name="settings_floating_button_move_hint">బటన్‌ను స్క్రీన్‌పై ఎక్కడికైనా తరలించడానికి దాన్ని ఎక్కువసేపు నొక్కి లాగండి.</string>
-    <string name="settings_floating_button_opacity">అపారదర్శకత</string>
     <string name="settings_app_language_title">యాప్ భాష</string>
     <string name="settings_app_language_desc">ప్రస్తుత: %1$s</string>
     <string name="settings_app_language_picker_title">యాప్ భాషను ఎంచుకోండి</string>

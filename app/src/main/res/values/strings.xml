@@ -182,10 +182,10 @@
     <string name="settings_gesture_view_all_apps">View All Apps</string>
     <string name="settings_gesture_lock_screen">Lock Screen</string>
     <string name="settings_gesture_lock_screen_requires_accessibility">Requires Accessibility Permission</string>
-    <string name="accessibility_lock_screen_service_description">Allows Quick Search to lock the screen from the Home double-tap gesture, respond to notch taps, open from an edge swipe or a floating button in any app, and show SpeedBump or ask to unlock for apps opened outside Quick Search. It only checks which app is open and does not read screen content.</string>
+    <string name="accessibility_lock_screen_service_description">Allows Quick Search to lock the screen from the Home double-tap gesture, respond to notch taps, open from an edge swipe or a floating button in any app, and show SpeedBump or ask to unlock for apps opened outside Quick Search. It only checks which app is open and does not read screen content. With the floating voice typing icon, it also types what you say into the selected text field.</string>
     <string name="accessibility_service_stopped_hint">Android stopped Quick Search\'s accessibility service. Turn it off and on again in Accessibility settings.</string>
     <string name="accessibility_permission_disclaimer_title">Accessibility Permission Disclaimer</string>
-    <string name="accessibility_lock_screen_disclosure_message">Quick Search uses Accessibility to:\n\n• Enable double-tap to lock screen gesture.\n• Open Quick Search using edge swipe gestures.\n• Open Quick Search using floating button.\n• Run actions when you tap the notch.\n• Show SpeedBump or ask to unlock when an app with SpeedBump or App Lock is opened outside Quick Search. For this, it only checks which app is open.\n\nIt does not read, collect, store, or share your screen content or other personal data.</string>
+    <string name="accessibility_lock_screen_disclosure_message">Quick Search uses Accessibility to:\n\n• Enable double-tap to lock screen gesture.\n• Open Quick Search using edge swipe gestures.\n• Open Quick Search using floating button.\n• Type what you say into the text field you selected, using the floating voice typing icon.\n• Run actions when you tap the notch.\n• Show SpeedBump or ask to unlock when an app with SpeedBump or App Lock is opened outside Quick Search. For this, it only checks which app is open.\n\nIt does not read, collect, store, or share your screen content or other personal data.</string>
     <string name="settings_gesture_none">None</string>
     <string name="settings_gesture_custom">Custom (Apps, Files etc.)</string>
     <string name="settings_keyboard_gestures_title">Keyboard Gestures</string>
@@ -900,6 +900,12 @@
     <string name="speech_to_text_choose_languages">Choose languages</string>
     <string name="speech_to_text_some_needed">Some of your languages aren\'t downloaded yet.</string>
     <string name="speech_to_text_some_failed">Download failed. Some of your languages aren\'t ready yet.</string>
+    <string name="voice_floating_icon_toggle">Show system-wide floating icon</string>
+    <string name="voice_floating_icon_title">Floating Voice Typing Icon</string>
+    <string name="voice_floating_icon_desc">Appears whenever you are typing anywhere on your phone</string>
+    <string name="voice_floating_icon_configure">Configure</string>
+    <string name="voice_floating_icon_no_field">Tap a text field first</string>
+    <string name="voice_floating_icon_mic_needed">Allow microphone access to type by voice</string>
     <string name="settings_more_options_search_card_desc">Search hints, open keyboard, etc.</string>
     <string name="settings_calendar_options_card_desc">Open events with, past events, etc.</string>
     <string name="settings_compact_layout_desc">Card-less layout in Home and Search to fit more content in the screen</string>
@@ -965,7 +971,6 @@
     <string name="settings_notch_title">Notch</string>
     <string name="settings_notch_launch_desc">Tap the notch to open Quick Search</string>
     <string name="settings_floating_button_move_hint">Long press the button and drag it to move it anywhere on the screen.</string>
-    <string name="settings_floating_button_opacity">Opacity</string>
     <string name="settings_app_language_title">App Language</string>
     <string name="settings_app_language_desc">Current: %1$s</string>
     <string name="settings_app_language_picker_title">Choose App Language</string>

@@ -3,6 +3,7 @@ package com.tk.quicksearch.search.searchScreen
 import com.tk.quicksearch.notchGesture.NotchGestureSupport
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.accessibilityservice.InputMethod
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -13,15 +14,19 @@ import android.util.Log
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityEvent
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import com.tk.quicksearch.R
 import com.tk.quicksearch.edgeGesture.EdgeGestureOverlay
 import com.tk.quicksearch.floatingButton.FloatingButtonOverlay
+import com.tk.quicksearch.floatingButton.FloatingVoiceTyping
+import com.tk.quicksearch.floatingButton.VoiceTypingInputMethod
 import com.tk.quicksearch.notchGesture.NotchGestureOverlay
 import com.tk.quicksearch.search.apps.appLock.AppLockLaunchWatcher
 import com.tk.quicksearch.search.apps.speedBump.SpeedBumpLaunchWatcher
+import com.tk.quicksearch.search.data.preferences.FloatingButtonKind
 
 /**
- * Hosts the Home double-tap lock action, the system-wide edge swipe handle, the floating button and
+ * Hosts the Home double-tap lock action, the system-wide edge swipe handle, the floating buttons and
  * the notch tap target, and spots bumped or locked apps opened outside Quick Search for SpeedBump
  * and App Lock.
  */
@@ -29,6 +34,9 @@ class LockScreenAccessibilityService : AccessibilityService() {
     private var edgeGestureOverlay: EdgeGestureOverlay? = null
     private var floatingButtonOverlay: FloatingButtonOverlay? = null
     private var notchGestureOverlay: NotchGestureOverlay? = null
+
+    /** Null below Android 13 and in builds without TinyASR. */
+    private var floatingVoiceTyping: FloatingVoiceTyping? = null
 
     override fun onServiceConnected() {
         instance = this
@@ -49,11 +57,21 @@ class LockScreenAccessibilityService : AccessibilityService() {
         }
         runFeature("floating button") {
             floatingButtonOverlay =
-                FloatingButtonOverlay(this).also { overlay ->
-                    overlay.setPreviewVisible(floatingButtonPreviewVisible)
-                    overlay.setAppVisible(resumedAppSurfaceCount > 0)
-                    overlay.attach()
-                }
+                FloatingButtonOverlay(
+                    service = this,
+                    kind = FloatingButtonKind.SEARCH,
+                    iconRes = R.drawable.ic_widget_search,
+                    descriptionRes = R.string.settings_gesture_open_quick_search,
+                    onTap = ::openQuickSearch,
+                ).also { overlay -> overlay.start(FloatingButtonKind.SEARCH) }
+        }
+        runFeature("floating voice typing") {
+            if (FloatingVoiceTyping.isSupported) {
+                floatingVoiceTyping =
+                    FloatingVoiceTyping(this, ::setTextInputAccess).also { voiceTyping ->
+                        voiceTyping.overlay.start(FloatingButtonKind.VOICE_TYPING)
+                    }
+            }
         }
         runFeature("notch gesture") {
             if (NotchGestureSupport.isSupported(this)) {
@@ -61,6 +79,41 @@ class LockScreenAccessibilityService : AccessibilityService() {
             }
         }
     }
+
+    private fun FloatingButtonOverlay.start(kind: FloatingButtonKind) {
+        setPreviewVisible(kind in floatingButtonPreviews)
+        setAppVisible(resumedAppSurfaceCount > 0)
+        attach()
+    }
+
+    private fun openQuickSearch() {
+        runCatching { startActivity(EdgeGestureOverlay.launchIntent(this)) }
+            .onFailure { error -> Log.w(TAG, "launch failed", error) }
+    }
+
+    /** Lets the service type into text fields, which only the floating voice typing icon needs. */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun setTextInputAccess(enabled: Boolean) {
+        val info = serviceInfo ?: return
+        val flag = AccessibilityServiceInfo.FLAG_INPUT_METHOD_EDITOR
+        val flags = if (enabled) info.flags or flag else info.flags and flag.inv()
+        if (flags == info.flags) return
+        runCatching { serviceInfo = info.apply { this.flags = flags } }
+            .onFailure { error -> Log.w(TAG, "text input access not changed", error) }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    override fun onCreateInputMethod(): InputMethod =
+        VoiceTypingInputMethod(this) { floatingVoiceTyping?.onTextFieldChange() }
+
+    private fun floatingButton(kind: FloatingButtonKind): FloatingButtonOverlay? =
+        when (kind) {
+            FloatingButtonKind.SEARCH -> floatingButtonOverlay
+            FloatingButtonKind.VOICE_TYPING -> floatingVoiceTyping?.overlay
+        }
+
+    private fun setFloatingButtonsAppVisible(visible: Boolean) =
+        FloatingButtonKind.entries.forEach { floatingButton(it)?.setAppVisible(visible) }
 
     private inline fun runFeature(name: String, block: () -> Unit) {
         runCatching(block).onFailure { error -> Log.e(TAG, "$name failed to start", error) }
@@ -70,6 +123,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
         super.onConfigurationChanged(newConfig)
         runFeature("edge gesture") { edgeGestureOverlay?.refresh() }
         runFeature("floating button") { floatingButtonOverlay?.refresh() }
+        runFeature("floating voice typing") { floatingVoiceTyping?.overlay?.refresh() }
         runFeature("notch gesture") { notchGestureOverlay?.refresh() }
     }
 
@@ -102,6 +156,8 @@ class LockScreenAccessibilityService : AccessibilityService() {
         edgeGestureOverlay = null
         floatingButtonOverlay?.detach()
         floatingButtonOverlay = null
+        floatingVoiceTyping?.detach()
+        floatingVoiceTyping = null
         notchGestureOverlay?.detach()
         notchGestureOverlay = null
         if (instance === this) instance = null
@@ -121,8 +177,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
         @Volatile
         private var edgeGesturePreviewVisible = false
 
-        @Volatile
-        private var floatingButtonPreviewVisible = false
+        private val floatingButtonPreviews = mutableSetOf<FloatingButtonKind>()
 
         @Volatile
         private var resumedAppSurfaceCount = 0
@@ -147,24 +202,27 @@ class LockScreenAccessibilityService : AccessibilityService() {
         }
 
         /** Must be called on the main thread. */
-        fun setFloatingButtonPreviewVisible(visible: Boolean) {
-            floatingButtonPreviewVisible = visible
-            instance?.floatingButtonOverlay?.setPreviewVisible(visible)
+        fun setFloatingButtonPreviewVisible(
+            kind: FloatingButtonKind,
+            visible: Boolean,
+        ) {
+            if (visible) floatingButtonPreviews += kind else floatingButtonPreviews -= kind
+            instance?.floatingButton(kind)?.setPreviewVisible(visible)
         }
 
         /**
-         * Tracks whether a Quick Search activity is in the foreground so the floating button stays
+         * Tracks whether a Quick Search activity is in the foreground so the floating buttons stay
          * out of the way there. Must be called on the main thread.
          */
         fun onAppSurfaceResumed() {
             resumedAppSurfaceCount++
-            instance?.floatingButtonOverlay?.setAppVisible(true)
+            instance?.setFloatingButtonsAppVisible(true)
         }
 
         /** Must be called on the main thread. */
         fun onAppSurfacePaused() {
             resumedAppSurfaceCount = (resumedAppSurfaceCount - 1).coerceAtLeast(0)
-            instance?.floatingButtonOverlay?.setAppVisible(resumedAppSurfaceCount > 0)
+            instance?.setFloatingButtonsAppVisible(resumedAppSurfaceCount > 0)
         }
 
         /** Whether the service is running and its features work. */

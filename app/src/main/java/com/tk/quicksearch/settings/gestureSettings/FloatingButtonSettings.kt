@@ -10,6 +10,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -18,8 +19,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tk.quicksearch.R
-import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.search.data.preferences.FloatingButtonConfig
+import com.tk.quicksearch.search.data.preferences.FloatingButtonKind
+import com.tk.quicksearch.search.data.preferences.FloatingButtonPreferences
 import com.tk.quicksearch.search.searchScreen.LockScreenAccessibilityService
 import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.shared.ui.components.AnimatedSegmentedTiles
@@ -36,13 +38,13 @@ import kotlin.math.roundToInt
 
 private const val SizeStepDp = 4
 
-/** Enables the system-wide floating search button and customizes its size and opacity. */
+/** Enables the system-wide floating search button and customizes its size and transparency. */
 @Composable
 fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val preferences = remember(context) { UserAppPreferences(context.applicationContext) }
-    var config by remember { mutableStateOf(preferences.getFloatingButtonConfig()) }
+    val preferences =
+        remember(context) { FloatingButtonPreferences(context.applicationContext, FloatingButtonKind.SEARCH) }
+    var enabled by remember { mutableStateOf(preferences.getConfig().enabled) }
     var isAccessibilityEnabled by remember {
         mutableStateOf(LockScreenAccessibilityService.isEnabled(context))
     }
@@ -56,29 +58,10 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
         }
     }
 
-    // Keep customization preview mode synchronized with this page's lifecycle.
-    DisposableEffect(lifecycleOwner) {
-        val observer =
-            LifecycleEventObserver { _, event ->
-                when (event) {
-                    Lifecycle.Event.ON_RESUME -> {
-                        isAccessibilityEnabled = LockScreenAccessibilityService.isEnabled(context)
-                        LockScreenAccessibilityService.setFloatingButtonPreviewVisible(true)
-                    }
-                    Lifecycle.Event.ON_PAUSE ->
-                        LockScreenAccessibilityService.setFloatingButtonPreviewVisible(false)
-                    else -> Unit
-                }
-            }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            LockScreenAccessibilityService.setFloatingButtonPreviewVisible(true)
-        }
-        onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            LockScreenAccessibilityService.setFloatingButtonPreviewVisible(false)
-        }
-    }
+    FloatingButtonPreviewEffect(
+        kind = FloatingButtonKind.SEARCH,
+        onResume = { isAccessibilityEnabled = LockScreenAccessibilityService.isEnabled(context) },
+    )
 
     if (showDisclosure) {
         LockScreenAccessibilityDisclosureDialog(
@@ -90,7 +73,7 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
         )
     }
 
-    val showAccessibilityRow = config.enabled && !isAccessibilityEnabled
+    val showAccessibilityRow = enabled && !isAccessibilityEnabled
     Column(modifier = modifier) {
         SegmentedGroup {
             AnimatedSegmentedTiles {
@@ -98,11 +81,11 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
                     SettingsToggleRow(
                         title = stringResource(R.string.settings_floating_button_title),
                         subtitle = stringResource(R.string.settings_floating_button_desc),
-                        checked = config.enabled,
-                        onCheckedChange = { enabled ->
-                            preferences.setFloatingButtonEnabled(enabled)
-                            config = config.copy(enabled = enabled)
-                            if (enabled && !LockScreenAccessibilityService.isEnabled(context)) {
+                        checked = enabled,
+                        onCheckedChange = { turnedOn ->
+                            preferences.setEnabled(turnedOn)
+                            enabled = turnedOn
+                            if (turnedOn && !LockScreenAccessibilityService.isEnabled(context)) {
                                 requestAccessibility()
                             }
                         },
@@ -128,7 +111,7 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
             }
         }
 
-        SettingsRevealVisibility(visible = config.enabled && isAccessibilityEnabled) {
+        SettingsRevealVisibility(visible = enabled && isAccessibilityEnabled) {
             Column(
                 modifier = Modifier.padding(top = DesignTokens.SpacingLarge),
                 verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingMedium),
@@ -139,47 +122,88 @@ fun FloatingButtonSettingsSection(modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = DesignTokens.SpacingLarge),
                 )
-                SegmentedGroup {
-                    SettingsSliderTile(
-                        title = stringResource(R.string.common_size),
-                        index = 0,
-                        count = 2,
-                        details =
-                            SettingsToggleSliderDetails(
-                                value = config.sizeDp.toFloat(),
-                                onValueChange = { value ->
-                                    val sizeDp = (value / SizeStepDp).roundToInt() * SizeStepDp
-                                    if (sizeDp != config.sizeDp) {
-                                        preferences.setFloatingButtonSizeDp(sizeDp)
-                                        config = config.copy(sizeDp = sizeDp)
-                                    }
-                                },
-                                valueRange =
-                                    FloatingButtonConfig.MIN_SIZE_DP.toFloat()..FloatingButtonConfig.MAX_SIZE_DP.toFloat(),
-                                steps =
-                                    (FloatingButtonConfig.MAX_SIZE_DP - FloatingButtonConfig.MIN_SIZE_DP) / SizeStepDp - 1,
-                                valueLabel = "${config.sizeDp} dp",
-                                valueLabelWidth = DesignTokens.SpacingXXLarge * 2,
-                            ),
-                    )
-                    SettingsSliderTile(
-                        title = stringResource(R.string.settings_floating_button_opacity),
-                        index = 1,
-                        count = 2,
-                        details =
-                            SettingsToggleSliderDetails(
-                                value = config.opacity,
-                                onValueChange = { value ->
-                                    preferences.setFloatingButtonOpacity(value)
-                                    config = config.copy(opacity = value)
-                                },
-                                valueRange = FloatingButtonConfig.MIN_OPACITY..FloatingButtonConfig.MAX_OPACITY,
-                                valueLabel = "${(config.opacity * 100).roundToInt()}%",
-                                valueLabelWidth = DesignTokens.SpacingXXLarge * 2,
-                            ),
-                    )
-                }
+                FloatingButtonAppearanceSliders(FloatingButtonKind.SEARCH)
             }
         }
+    }
+}
+
+/** Shows a floating button over Quick Search as a live preview while this is on screen. */
+@Composable
+internal fun FloatingButtonPreviewEffect(
+    kind: FloatingButtonKind,
+    onResume: () -> Unit = {},
+) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val currentOnResume by rememberUpdatedState(onResume)
+    DisposableEffect(lifecycleOwner, kind) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_RESUME -> {
+                        currentOnResume()
+                        LockScreenAccessibilityService.setFloatingButtonPreviewVisible(kind, true)
+                    }
+                    Lifecycle.Event.ON_PAUSE ->
+                        LockScreenAccessibilityService.setFloatingButtonPreviewVisible(kind, false)
+                    else -> Unit
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            LockScreenAccessibilityService.setFloatingButtonPreviewVisible(kind, false)
+        }
+    }
+}
+
+/** The size and transparency of a floating button. */
+@Composable
+internal fun FloatingButtonAppearanceSliders(
+    kind: FloatingButtonKind,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val preferences = remember(context, kind) { FloatingButtonPreferences(context.applicationContext, kind) }
+    var config by remember(preferences) { mutableStateOf(preferences.getConfig()) }
+    SegmentedGroup(modifier = modifier) {
+        SettingsSliderTile(
+            title = stringResource(R.string.common_size),
+            index = 0,
+            count = 2,
+            details =
+                SettingsToggleSliderDetails(
+                    value = config.sizeDp.toFloat(),
+                    onValueChange = { value ->
+                        val sizeDp = (value / SizeStepDp).roundToInt() * SizeStepDp
+                        if (sizeDp != config.sizeDp) {
+                            preferences.setSizeDp(sizeDp)
+                            config = config.copy(sizeDp = sizeDp)
+                        }
+                    },
+                    valueRange =
+                        FloatingButtonConfig.MIN_SIZE_DP.toFloat()..FloatingButtonConfig.MAX_SIZE_DP.toFloat(),
+                    steps =
+                        (FloatingButtonConfig.MAX_SIZE_DP - FloatingButtonConfig.MIN_SIZE_DP) / SizeStepDp - 1,
+                    valueLabel = "${config.sizeDp} dp",
+                    valueLabelWidth = DesignTokens.SpacingXXLarge * 2,
+                ),
+        )
+        SettingsSliderTile(
+            title = stringResource(R.string.settings_wallpaper_transparency_label),
+            index = 1,
+            count = 2,
+            details =
+                SettingsToggleSliderDetails(
+                    value = 1f - config.opacity,
+                    onValueChange = { value ->
+                        preferences.setOpacity(1f - value)
+                        config = config.copy(opacity = 1f - value)
+                    },
+                    valueRange = (1f - FloatingButtonConfig.MAX_OPACITY)..(1f - FloatingButtonConfig.MIN_OPACITY),
+                    valueLabel = "${((1f - config.opacity) * 100).roundToInt()}%",
+                    valueLabelWidth = DesignTokens.SpacingXXLarge * 2,
+                ),
+        )
     }
 }

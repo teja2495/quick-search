@@ -73,4 +73,14 @@ class TinyAsrTranscriptTest {
         assertFalse(transcript.isFinished(10.0))
         assertTrue(transcript.isFinished(11.0))
     }
+
+    @Test
+    fun dictationKeepsPunctuationAndWaitsLongerAfterASentence() {
+        val dictation = TinyAsrTranscript(isDictation = true)
+        dictation.apply("""[{"type":"partial","open":${words("Call", "Mom.")}}]""", 1.0)
+        dictation.apply("""[{"type":"eou","at":1.2,"p":0.9}]""", 1.2)
+        assertEquals("Call Mom.", dictation.text)
+        assertFalse(dictation.isFinished(2.1))
+        assertTrue(dictation.isFinished(2.3))
+    }
 }
