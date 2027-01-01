@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.CancellationSignal
 import android.os.Looper
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.webkit.PrefetchException
 import androidx.webkit.ProcessGlobalConfig
 import androidx.webkit.Profile
@@ -32,10 +33,12 @@ import java.util.concurrent.Executors
  * The WebView itself is still built after the drawer settles (see `InAppBrowserDrawer`).
  */
 @OptIn(
-    WebViewCompat.ExperimentalAsyncStartUp::class,
-    Profile.ExperimentalUrlPrefetch::class,
-    Profile.ExperimentalPreconnect::class,
-    Profile.ExperimentalWarmUpRendererProcess::class,
+    markerClass = [
+        WebViewCompat.ExperimentalAsyncStartUp::class,
+        Profile.ExperimentalUrlPrefetch::class,
+        Profile.ExperimentalPreconnect::class,
+        Profile.ExperimentalWarmUpRendererProcess::class,
+    ],
 )
 internal object InAppBrowserWarmUp {
     private const val TAG = "InAppBrowserWarmUp"
@@ -83,6 +86,8 @@ internal object InAppBrowserWarmUp {
             if (!desktopMode && WebViewFeature.isFeatureSupported(WebViewFeature.PROFILE_URL_PREFETCH)) {
                 pendingPrefetch?.cancel()
                 val cancel = CancellationSignal().also { pendingPrefetch = it }
+                // Its replacement, PrefetchCache, is still restricted to AndroidX libraries in webkit 1.18.0.
+                @Suppress("DEPRECATION")
                 profile.prefetchUrlAsync(
                     url,
                     cancel,
@@ -150,7 +155,7 @@ internal object InAppBrowserWarmUp {
             ProcessGlobalConfig.apply(
                 ProcessGlobalConfig().setUiThreadStartupModeV2(
                     appContext,
-                    ProcessGlobalConfig.UI_THREAD_STARTUP_MODE_ASYNC_VERY_SHORT_TASKS,
+                    ProcessGlobalConfig.UI_THREAD_STARTUP_MODE_ASYNC,
                 ),
             )
         } catch (e: Exception) {
