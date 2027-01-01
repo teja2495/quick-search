@@ -508,7 +508,6 @@ internal fun WidgetsPanelScreen(
                         uiState.selectedIconPackPackage,
                         uiState.appIconShape,
                         uiState.appIconSizeStep,
-                        uiState.showAppLabels,
                         uiState.showWallpaperBackground,
                     ) {
                         uiState.panelFolderAppearance()

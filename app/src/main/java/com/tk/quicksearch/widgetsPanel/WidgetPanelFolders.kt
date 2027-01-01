@@ -171,7 +171,6 @@ internal data class PanelFolderAppearance(
     val iconPackPackage: String?,
     val appIconShape: com.tk.quicksearch.search.apps.AppIconShape,
     val appIconSizeStep: Int,
-    val showLabel: Boolean,
     val showWallpaperBackground: Boolean,
 )
 
@@ -180,7 +179,6 @@ internal fun SearchUiState.panelFolderAppearance(): PanelFolderAppearance =
         iconPackPackage = selectedIconPackPackage,
         appIconShape = appIconShape,
         appIconSizeStep = appIconSizeStep,
-        showLabel = showAppLabels,
         showWallpaperBackground = showWallpaperBackground,
     )
 
@@ -330,7 +328,8 @@ internal fun BoxScope.FolderPanelGridItem(
                 showWallpaperBackground = appearance.showWallpaperBackground,
                 color = folder.color,
             )
-            if (appearance.showLabel) AppLabelText(appName = folderLabel, isOverlayPresentation = false)
+            // Always labeled, even when app labels are turned off for Home.
+            AppLabelText(appName = folderLabel, isOverlayPresentation = false)
         }
 
         // A drag lifts the tile without showing the edit handles.
