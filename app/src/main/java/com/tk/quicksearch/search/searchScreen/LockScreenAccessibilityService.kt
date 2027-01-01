@@ -60,7 +60,7 @@ class LockScreenAccessibilityService : AccessibilityService() {
                 FloatingButtonOverlay(
                     service = this,
                     kind = FloatingButtonKind.SEARCH,
-                    iconRes = R.drawable.ic_widget_search,
+                    iconRes = R.drawable.ic_quick_search_logo,
                     descriptionRes = R.string.settings_gesture_open_quick_search,
                     onTap = ::openQuickSearch,
                 ).also { overlay -> overlay.start(FloatingButtonKind.SEARCH) }

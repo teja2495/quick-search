@@ -25,7 +25,7 @@ private fun requestTileForAndroid13Plus(context: Context) {
     val tileComponent = ComponentName(context, QuickSearchTileService::class.java)
     try {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            val icon = Icon.createWithResource(context, R.drawable.ic_widget_search)
+            val icon = Icon.createWithResource(context, R.drawable.ic_quick_search_logo)
             val statusBarManager = context.getSystemService(StatusBarManager::class.java)
             statusBarManager?.requestAddTileService(
                 tileComponent,
