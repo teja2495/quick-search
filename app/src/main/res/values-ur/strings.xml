@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">کال کریں</string>
+    <string name="contact_action_new_contact">نیا رابطہ</string>
     <string name="contact_method_email_label">ای میل</string>
     <string name="contact_method_fallback_label">دیگر</string>
     <string name="contact_method_message_label">پیغام</string>

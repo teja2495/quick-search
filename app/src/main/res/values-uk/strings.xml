@@ -524,6 +524,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Виклик</string>
+    <string name="contact_action_new_contact">Новий контакт</string>
     <string name="contact_method_email_label">Електронна пошта</string>
     <string name="contact_method_fallback_label">Інше</string>
     <string name="contact_method_message_label">Повідомлення</string>

@@ -528,6 +528,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">通話</string>
+    <string name="contact_action_new_contact">新しい連絡先</string>
     <string name="contact_method_email_label">メール</string>
     <string name="contact_method_fallback_label">その他</string>
     <string name="contact_method_message_label">メッセージ</string>

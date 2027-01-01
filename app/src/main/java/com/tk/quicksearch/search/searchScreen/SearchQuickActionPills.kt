@@ -2,6 +2,7 @@ package com.tk.quicksearch.search.searchScreen
 
 import com.tk.quicksearch.search.searchScreen.components.CreateReminderPill
 import com.tk.quicksearch.search.searchScreen.components.KeyboardSwitchPill
+import com.tk.quicksearch.search.searchScreen.components.NewContactPill
 import com.tk.quicksearch.search.searchScreen.components.PhoneCallPill
 import com.tk.quicksearch.search.searchScreen.components.QuickActionPillRow
 import com.tk.quicksearch.search.searchScreen.components.SetAlarmPill
@@ -27,6 +28,7 @@ import com.tk.quicksearch.shared.ui.components.AppMessages
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.ContactsContract
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -129,7 +131,8 @@ internal fun SearchQuickActionPills(
     val buttonCount =
             listOf(
                     keyboardSwitchText != null,
-                    shouldShowPhoneCallAction,
+                    shouldShowPhoneCallAction, // Call
+                    shouldShowPhoneCallAction, // New Contact
                     whatsAppNumber != null,
                     detectedAlarmTime != null,
                     detectedAlarmTime != null && detectedReminderSchedule == null,
@@ -141,7 +144,8 @@ internal fun SearchQuickActionPills(
             ).count { it }
     // Three or more buttons drop their icons so the labels keep a readable size on one row.
     val showIcons = buttonCount < 3
-    // Four or more buttons also shorten Set Alarm and Start Timer and reduce TickTick to its icon.
+    // Four or more buttons also shorten Set Alarm and Start Timer and reduce TickTick and New
+    // Contact to their icons.
     val compactLabels = buttonCount >= 4
     // A new set of buttons starts its shared label size over at full size.
     val labelSizing = remember(shown, showTickTickAction) { QuickActionLabelSizing() }
@@ -228,6 +232,13 @@ onClick = {
                                             },
                                     )
                                 },
+                        )
+                    }
+                    if (shouldShowPhoneCallAction) {
+                        NewContactPill(
+                                showIcon = showIcons,
+                                iconOnly = compactLabels,
+                                onClick = { openNewContact(context, query) },
                         )
                     }
                     if (whatsAppNumber != null) {
@@ -372,6 +383,22 @@ private data class QuickActionPillContent(
     val detectedTimerSeconds: Int?,
     val detectedReminderSchedule: ReminderNaturalLanguageParser.Schedule?,
 )
+
+/** Opens the contacts app's new contact form with [phoneNumber] filled in. */
+private fun openNewContact(context: Context, phoneNumber: String) {
+    val intent =
+            Intent(Intent.ACTION_INSERT, ContactsContract.Contacts.CONTENT_URI)
+                    .putExtra(ContactsContract.Intents.Insert.PHONE, phoneNumber)
+    runCatching { context.startActivity(intent) }.onFailure {
+        AppMessages.show(
+                context,
+                context.getString(
+                        R.string.common_error_unable_to_open,
+                        context.getString(R.string.contacts_action_button_contacts),
+                ),
+        )
+    }
+}
 
 /** The WhatsApp [number] found for [query], kept together so a stale result is never shown. */
 private data class WhatsAppLookup(val query: String, val number: String?)

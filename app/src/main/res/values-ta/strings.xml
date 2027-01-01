@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">அழைக்கவும்</string>
+    <string name="contact_action_new_contact">புதிய தொடர்பு</string>
     <string name="contact_method_email_label">மின்னஞ்சல்</string>
     <string name="contact_method_fallback_label">மற்றவை</string>
     <string name="contact_method_message_label">செய்தி</string>

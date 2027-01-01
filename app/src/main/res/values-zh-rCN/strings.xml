@@ -524,6 +524,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">电话呼叫</string>
+    <string name="contact_action_new_contact">新建联系人</string>
     <string name="contact_method_email_label">发送电子邮件</string>
     <string name="contact_method_fallback_label">其他方式</string>
     <string name="contact_method_message_label">发送短信</string>

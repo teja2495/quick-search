@@ -497,6 +497,7 @@
     <string name="shortcut_song_search_label">ค้นหาเพลง</string>
     <string name="shortcut_watch_later_label">ดูภายหลัง</string>
     <string name="contact_method_call_label">โทร</string>
+    <string name="contact_action_new_contact">รายชื่อติดต่อใหม่</string>
     <string name="contact_method_email_label">อีเมล</string>
     <string name="contact_method_fallback_label">อื่นๆ</string>
     <string name="contact_method_message_label">ข้อความ</string>

@@ -534,6 +534,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">اتصال</string>
+    <string name="contact_action_new_contact">جهة اتصال جديدة</string>
     <string name="contact_method_email_label">بريد إلكتروني</string>
     <string name="contact_method_fallback_label">أخرى</string>
     <string name="contact_method_message_label">رسالة</string>

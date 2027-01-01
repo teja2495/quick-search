@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">कॉल</string>
+    <string name="contact_action_new_contact">नया कॉन्टैक्ट</string>
     <string name="contact_method_email_label">ईमेल</string>
     <string name="contact_method_fallback_label">अन्य</string>
     <string name="contact_method_message_label">संदेश</string>

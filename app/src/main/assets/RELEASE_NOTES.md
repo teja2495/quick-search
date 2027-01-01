@@ -5,4 +5,5 @@
 - New Widget: Weather
 - Choose whether Recents and Most Used are ranked based on all apps you use on your phone or only those opened through Quick Search
 - Customize the delay before automatically opening the top result
+- Add a number to contacts just by typing it in search
 - Search for more device settings

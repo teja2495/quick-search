@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Appeler</string>
+    <string name="contact_action_new_contact">Nouveau contact</string>
     <string name="contact_method_email_label">E-mail</string>
     <string name="contact_method_fallback_label">Autre</string>
     <string name="contact_method_message_label">Message</string>

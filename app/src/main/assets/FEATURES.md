@@ -78,6 +78,7 @@ Type into the search bar to use these. Turn any tool on or off in Tools & Extens
 - **Color Visualizer** - Preview a color from its hex code (`#FF0000`) or RGB value (`rgb(255, 0, 0)`).
 - **Alarms, Timers & Reminders** - Type a time or duration, e.g. `2:45pm` or `15 min`, and buttons above the keyboard let you set an alarm, start a timer, or create a reminder. Durations also work with full words in your language, e.g. `10 minutos`. With TickTick installed, you can also add it as a TickTick task.
 - **Call a Number** - Type a phone number and tap the call button above the keyboard.
+- **Save a Number** - Type a phone number and tap **New Contact** above the keyboard to add it in your contacts app with the number already filled in.
 - **WhatsApp Any Number** - Type a phone number and tap the **WhatsApp** button above the keyboard to open a chat without saving the number. Numbers without a country code are treated as local. Requires WhatsApp.
 - **Custom AI Tools** - Create your own AI tools with a custom system prompt. Add `{time}` to include the current time.
 - **Extensions** - Search online catalogs from the search bar. Each one is off by default: turn it on in Tools & Extensions settings and give it an alias, then type the alias and what you're looking for.

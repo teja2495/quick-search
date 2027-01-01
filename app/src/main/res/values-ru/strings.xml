@@ -530,6 +530,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Позвонить</string>
+    <string name="contact_action_new_contact">Новый контакт</string>
     <string name="contact_method_email_label">Эл. почта</string>
     <string name="contact_method_fallback_label">Другое</string>
     <string name="contact_method_message_label">Написать СМС</string>

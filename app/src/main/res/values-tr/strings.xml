@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Ara</string>
+    <string name="contact_action_new_contact">Yeni kişi</string>
     <string name="contact_method_email_label">E-posta gönder</string>
     <string name="contact_method_fallback_label">Diğer</string>
     <string name="contact_method_message_label">Mesaj gönder</string>

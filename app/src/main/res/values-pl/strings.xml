@@ -533,6 +533,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Połączenie</string>
+    <string name="contact_action_new_contact">Nowy kontakt</string>
     <string name="contact_method_email_label">E-mail</string>
     <string name="contact_method_fallback_label">Inne</string>
     <string name="contact_method_message_label">Wiadomość</string>

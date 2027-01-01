@@ -526,6 +526,7 @@
          Contacts &amp; Calls
          ============================================================================ -->
     <string name="contact_method_call_label">Κλήση</string>
+    <string name="contact_action_new_contact">Νέα επαφή</string>
     <string name="contact_method_email_label">Email</string>
     <string name="contact_method_fallback_label">Άλλο</string>
     <string name="contact_method_message_label">Μήνυμα</string>

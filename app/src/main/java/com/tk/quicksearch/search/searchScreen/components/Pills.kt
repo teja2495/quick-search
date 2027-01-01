@@ -134,7 +134,7 @@ internal val LocalQuickActionLabelSizing = staticCompositionLocalOf<QuickActionL
 
 /**
  * Material 3 Expressive extra-small button for the search screen's quick actions (Number Keyboard,
- * Call, WhatsApp, Set Alarm, Start Timer, Reminder, All Apps): 32dp minimum visual height, round corners that square to
+ * Call, New Contact, WhatsApp, Set Alarm, Start Timer, Reminder, All Apps): 32dp minimum visual height, round corners that square to
  * 8dp on press on the expressive fast spatial spring. The fill comes from [quickActionPillContainer];
  * light mode pairs it with an `onSurface` label and an accent icon. Content padding is symmetric so the icon and
  * label stay centered in the button. The label shrinks (down to 10sp) rather than wrapping or
@@ -293,6 +293,20 @@ internal fun PhoneCallPill(
         },
     )
 }
+
+@Composable
+internal fun NewContactPill(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    showIcon: Boolean = true,
+    iconOnly: Boolean = false,
+) = QuickActionButton(
+    label = stringResource(R.string.contact_action_new_contact),
+    onClick = onClick,
+    modifier = modifier,
+    iconOnly = iconOnly,
+    leadingIcon = if (showIcon || iconOnly) ({ QuickActionVectorIcon(MaterialSymbols.PersonAdd) }) else null,
+)
 
 @Composable
 internal fun WhatsAppChatPill(
