@@ -1404,7 +1404,7 @@
     <string name="place_finder_toggle_desc">Find details of any place like address, phone and rating</string>
     <string name="notification_summary_action">Summarize Notifications</string>
     <string name="notification_summary_title">Notification Summary</string>
-    <string name="notification_summary_toggle_desc">Get a quick summary of your current notifications</string>
+    <string name="notification_summary_toggle_desc">Sends your current notifications to your AI provider for a quick summary</string>
     <string name="notification_summary_apps_title">Summarize notifications from</string>
     <string name="notification_summary_needs_access">Quick Search needs notification access to summarize your notifications</string>
     <string name="notification_summary_allow_access">Allow notification access</string>

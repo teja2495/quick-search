@@ -1376,7 +1376,7 @@
     <string name="place_finder_toggle_desc">Encuentra detalles de cualquier lugar, como dirección, teléfono y valoración</string>
     <string name="notification_summary_action">Resumir notificaciones</string>
     <string name="notification_summary_title">Resumen de notificaciones</string>
-    <string name="notification_summary_toggle_desc">Obtén un resumen rápido de tus notificaciones actuales</string>
+    <string name="notification_summary_toggle_desc">Envía tus notificaciones actuales a tu proveedor de IA para obtener un resumen rápido</string>
     <string name="notification_summary_apps_title">Resumir notificaciones de</string>
     <string name="notification_summary_needs_access">Quick Search necesita acceso a las notificaciones para resumirlas</string>
     <string name="notification_summary_allow_access">Permitir acceso a las notificaciones</string>

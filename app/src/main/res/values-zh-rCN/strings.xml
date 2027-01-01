@@ -1360,7 +1360,7 @@
     <string name="place_finder_toggle_desc">查找任意地点的详细信息，如地址、电话和评分</string>
     <string name="notification_summary_action">总结通知</string>
     <string name="notification_summary_title">通知摘要</string>
-    <string name="notification_summary_toggle_desc">快速获取您当前通知的摘要</string>
+    <string name="notification_summary_toggle_desc">将您当前的通知发送给您的 AI 提供商，以快速生成摘要</string>
     <string name="notification_summary_apps_title">总结以下应用的通知</string>
     <string name="notification_summary_needs_access">Quick Search 需要通知使用权才能总结您的通知</string>
     <string name="notification_summary_allow_access">允许访问通知</string>

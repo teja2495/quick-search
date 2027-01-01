@@ -1359,7 +1359,7 @@
     <string name="place_finder_toggle_desc">주소, 전화번호, 평점 등 모든 장소의 세부정보를 찾습니다</string>
     <string name="notification_summary_action">알림 요약하기</string>
     <string name="notification_summary_title">알림 요약</string>
-    <string name="notification_summary_toggle_desc">현재 알림을 빠르게 요약해 보기</string>
+    <string name="notification_summary_toggle_desc">현재 알림을 AI 제공업체로 보내 빠르게 요약합니다</string>
     <string name="notification_summary_apps_title">알림을 요약할 앱</string>
     <string name="notification_summary_needs_access">알림을 요약하려면 Quick Search에 알림 접근 권한이 필요합니다</string>
     <string name="notification_summary_allow_access">알림 접근 허용</string>

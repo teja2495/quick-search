@@ -1390,7 +1390,7 @@
     <string name="place_finder_toggle_desc">Знайдіть відомості про будь-яке місце: адресу, телефон, рейтинг</string>
     <string name="notification_summary_action">Підсумувати сповіщення</string>
     <string name="notification_summary_title">Підсумок сповіщень</string>
-    <string name="notification_summary_toggle_desc">Отримайте короткий підсумок поточних сповіщень</string>
+    <string name="notification_summary_toggle_desc">Надсилає поточні сповіщення вашому постачальнику ШІ для короткого підсумку</string>
     <string name="notification_summary_apps_title">Підсумовувати сповіщення з</string>
     <string name="notification_summary_needs_access">Quick Search потрібен доступ до сповіщень, щоб підсумувати їх</string>
     <string name="notification_summary_allow_access">Дозволити доступ до сповіщень</string>

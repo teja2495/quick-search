@@ -1360,7 +1360,7 @@
     <string name="place_finder_toggle_desc">Tìm thông tin chi tiết của mọi địa điểm như địa chỉ, điện thoại và điểm đánh giá</string>
     <string name="notification_summary_action">Tóm tắt thông báo</string>
     <string name="notification_summary_title">Bản tóm tắt thông báo</string>
-    <string name="notification_summary_toggle_desc">Nhận bản tóm tắt nhanh các thông báo hiện tại của bạn</string>
+    <string name="notification_summary_toggle_desc">Gửi các thông báo hiện tại của bạn đến nhà cung cấp AI của bạn để tóm tắt nhanh</string>
     <string name="notification_summary_apps_title">Tóm tắt thông báo từ</string>
     <string name="notification_summary_needs_access">Quick Search cần quyền truy cập thông báo để tóm tắt thông báo của bạn</string>
     <string name="notification_summary_allow_access">Cho phép truy cập thông báo</string>

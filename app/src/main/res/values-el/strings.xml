@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">Βρείτε στοιχεία για οποιοδήποτε μέρος, όπως διεύθυνση, τηλέφωνο και βαθμολογία</string>
     <string name="notification_summary_action">Σύνοψη ειδοποιήσεων</string>
     <string name="notification_summary_title">Περίληψη ειδοποιήσεων</string>
-    <string name="notification_summary_toggle_desc">Λάβετε μια γρήγορη σύνοψη των τρεχουσών ειδοποιήσεών σας</string>
+    <string name="notification_summary_toggle_desc">Στέλνει τις τρέχουσες ειδοποιήσεις σας στον πάροχο AI σας για μια γρήγορη σύνοψη</string>
     <string name="notification_summary_apps_title">Σύνοψη ειδοποιήσεων από</string>
     <string name="notification_summary_needs_access">Το Quick Search χρειάζεται πρόσβαση στις ειδοποιήσεις για να τις συνοψίσει</string>
     <string name="notification_summary_allow_access">Να επιτρέπεται η πρόσβαση στις ειδοποιήσεις</string>

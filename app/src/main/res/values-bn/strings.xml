@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">ঠিকানা, ফোন ও রেটিংয়ের মতো যেকোনো স্থানের বিবরণ খুঁজুন</string>
     <string name="notification_summary_action">নোটিফিকেশনের সারসংক্ষেপ করুন</string>
     <string name="notification_summary_title">নোটিফিকেশনের সারসংক্ষেপ</string>
-    <string name="notification_summary_toggle_desc">আপনার বর্তমান নোটিফিকেশনগুলোর দ্রুত সারসংক্ষেপ পান</string>
+    <string name="notification_summary_toggle_desc">দ্রুত সারসংক্ষেপের জন্য আপনার বর্তমান নোটিফিকেশনগুলো আপনার AI প্রদানকারীর কাছে পাঠায়</string>
     <string name="notification_summary_apps_title">যেসব অ্যাপের নোটিফিকেশনের সারসংক্ষেপ হবে</string>
     <string name="notification_summary_needs_access">আপনার নোটিফিকেশনের সারসংক্ষেপ করতে Quick Search-এর নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="notification_summary_allow_access">নোটিফিকেশন অ্যাক্সেসের অনুমতি দিন</string>

@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">किसी भी जगह की जानकारी खोजें, जैसे पता, फ़ोन और रेटिंग</string>
     <string name="notification_summary_action">नोटिफ़िकेशन का सारांश बनाएं</string>
     <string name="notification_summary_title">नोटिफ़िकेशन सारांश</string>
-    <string name="notification_summary_toggle_desc">अपने मौजूदा नोटिफ़िकेशन का झटपट सारांश पाएं</string>
+    <string name="notification_summary_toggle_desc">झटपट सारांश के लिए आपके मौजूदा नोटिफ़िकेशन आपके AI प्रदाता को भेजता है</string>
     <string name="notification_summary_apps_title">इन ऐप्स के नोटिफ़िकेशन का सारांश बनाएं</string>
     <string name="notification_summary_needs_access">आपके नोटिफ़िकेशन का सारांश बनाने के लिए Quick Search को नोटिफ़िकेशन एक्सेस चाहिए</string>
     <string name="notification_summary_allow_access">नोटिफ़िकेशन एक्सेस की अनुमति दें</string>

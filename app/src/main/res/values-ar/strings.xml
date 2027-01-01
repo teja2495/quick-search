@@ -1435,7 +1435,7 @@
     <string name="place_finder_toggle_desc">اعثر على تفاصيل أي مكان مثل العنوان والهاتف والتقييم</string>
     <string name="notification_summary_action">تلخيص الإشعارات</string>
     <string name="notification_summary_title">ملخص الإشعارات</string>
-    <string name="notification_summary_toggle_desc">احصل على ملخص سريع لإشعاراتك الحالية</string>
+    <string name="notification_summary_toggle_desc">يرسل إشعاراتك الحالية إلى مزود AI لديك للحصول على ملخص سريع</string>
     <string name="notification_summary_apps_title">تلخيص الإشعارات من</string>
     <string name="notification_summary_needs_access">يحتاج Quick Search إلى إذن الوصول إلى الإشعارات لتلخيص إشعاراتك</string>
     <string name="notification_summary_allow_access">السماح بالوصول إلى الإشعارات</string>

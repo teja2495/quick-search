@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">Details zu jedem Ort finden, z. B. Adresse, Telefon und Bewertung</string>
     <string name="notification_summary_action">Benachrichtigungen zusammenfassen</string>
     <string name="notification_summary_title">Benachrichtigungsübersicht</string>
-    <string name="notification_summary_toggle_desc">Erhalte eine kurze Zusammenfassung deiner aktuellen Benachrichtigungen</string>
+    <string name="notification_summary_toggle_desc">Sendet deine aktuellen Benachrichtigungen für eine kurze Zusammenfassung an deinen AI-Anbieter</string>
     <string name="notification_summary_apps_title">Benachrichtigungen zusammenfassen von</string>
     <string name="notification_summary_needs_access">Quick Search benötigt Zugriff auf Benachrichtigungen, um sie zusammenzufassen</string>
     <string name="notification_summary_allow_access">Benachrichtigungszugriff erlauben</string>

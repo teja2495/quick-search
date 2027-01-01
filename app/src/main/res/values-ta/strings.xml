@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">முகவரி, தொலைபேசி, மதிப்பீடு போன்ற எந்த இடத்தின் விவரங்களையும் கண்டறியவும்</string>
     <string name="notification_summary_action">அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_title">அறிவிப்புச் சுருக்கம்</string>
-    <string name="notification_summary_toggle_desc">உங்கள் தற்போதைய அறிவிப்புகளின் விரைவான சுருக்கத்தைப் பெறுங்கள்</string>
+    <string name="notification_summary_toggle_desc">விரைவான சுருக்கத்திற்காக உங்கள் தற்போதைய அறிவிப்புகளை உங்கள் AI வழங்குநருக்கு அனுப்புகிறது</string>
     <string name="notification_summary_apps_title">இவற்றின் அறிவிப்புகளைச் சுருக்கவும்</string>
     <string name="notification_summary_needs_access">உங்கள் அறிவிப்புகளைச் சுருக்க Quick Search-க்கு அறிவிப்பு அணுகல் தேவை</string>
     <string name="notification_summary_allow_access">அறிவிப்பு அணுகலை அனுமதிக்கவும்</string>

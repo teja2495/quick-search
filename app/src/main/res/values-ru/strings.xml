@@ -1405,7 +1405,7 @@
     <string name="place_finder_toggle_desc">Найдите сведения о любом месте: адрес, телефон, рейтинг</string>
     <string name="notification_summary_action">Обобщить уведомления</string>
     <string name="notification_summary_title">Сводка уведомлений</string>
-    <string name="notification_summary_toggle_desc">Получите краткую сводку текущих уведомлений</string>
+    <string name="notification_summary_toggle_desc">Отправляет текущие уведомления вашему AI-провайдеру для краткой сводки</string>
     <string name="notification_summary_apps_title">Обобщать уведомления из</string>
     <string name="notification_summary_needs_access">Quick Search нужен доступ к уведомлениям, чтобы составить их сводку</string>
     <string name="notification_summary_allow_access">Разрешить доступ к уведомлениям</string>

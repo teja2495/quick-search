@@ -1371,7 +1371,7 @@
     <string name="place_finder_toggle_desc">Temukan detail tempat apa pun seperti alamat, telepon, dan rating</string>
     <string name="notification_summary_action">Ringkas notifikasi</string>
     <string name="notification_summary_title">Ringkasan Notifikasi</string>
-    <string name="notification_summary_toggle_desc">Dapatkan ringkasan cepat notifikasi Anda saat ini</string>
+    <string name="notification_summary_toggle_desc">Mengirim notifikasi Anda saat ini ke penyedia AI Anda untuk ringkasan cepat</string>
     <string name="notification_summary_apps_title">Ringkas notifikasi dari</string>
     <string name="notification_summary_needs_access">Quick Search memerlukan akses notifikasi untuk meringkas notifikasi Anda</string>
     <string name="notification_summary_allow_access">Izinkan akses notifikasi</string>

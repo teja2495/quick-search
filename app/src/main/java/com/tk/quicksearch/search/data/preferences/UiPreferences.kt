@@ -556,7 +556,7 @@ class UiPreferences(context: Context) : UiPreferencesFeatures(context) {
             "accessibility_permission_disclaimer_pending"
         // Versioned so existing users see the disclosure again whenever its scope changes.
         const val KEY_HAS_SEEN_ACCESSIBILITY_PERMISSION_DISCLAIMER =
-            "has_seen_accessibility_permission_disclaimer_v4"
+            "has_seen_accessibility_permission_disclaimer_v5"
         const val KEY_HAS_SEEN_ANNIVERSARY_CELEBRATION = "has_seen_anniversary_celebration_2026"
         const val KEY_ANNIVERSARY_CELEBRATION_SHOW_COUNT = "anniversary_celebration_show_count_2026"
         const val KEY_QUICK_ANSWER_SETUP_EXPANDED = "direct_search_setup_expanded"

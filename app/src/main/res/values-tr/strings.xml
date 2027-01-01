@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">Herhangi bir yerin adres, telefon ve puan gibi ayrıntılarını bulun</string>
     <string name="notification_summary_action">Bildirimleri özetle</string>
     <string name="notification_summary_title">Bildirim Özeti</string>
-    <string name="notification_summary_toggle_desc">Mevcut bildirimlerinizin kısa bir özetini alın</string>
+    <string name="notification_summary_toggle_desc">Kısa bir özet için mevcut bildirimlerinizi AI sağlayıcınıza gönderir</string>
     <string name="notification_summary_apps_title">Bildirimleri özetlenecek uygulamalar</string>
     <string name="notification_summary_needs_access">Quick Search’ün bildirimlerinizi özetlemek için bildirim erişimine ihtiyacı var</string>
     <string name="notification_summary_allow_access">Bildirim erişimine izin ver</string>

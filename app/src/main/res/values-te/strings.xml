@@ -1375,7 +1375,7 @@
     <string name="place_finder_toggle_desc">చిరునామా, ఫోన్, రేటింగ్ వంటి ఏ స్థలం వివరాలనైనా కనుగొనండి</string>
     <string name="notification_summary_action">నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_title">నోటిఫికేషన్ సారాంశం</string>
-    <string name="notification_summary_toggle_desc">మీ ప్రస్తుత నోటిఫికేషన్‌ల శీఘ్ర సారాంశాన్ని పొందండి</string>
+    <string name="notification_summary_toggle_desc">శీఘ్ర సారాంశం కోసం మీ ప్రస్తుత నోటిఫికేషన్‌లను మీ AI ప్రొవైడర్‌కు పంపుతుంది</string>
     <string name="notification_summary_apps_title">వీటి నోటిఫికేషన్‌లను సంగ్రహించండి</string>
     <string name="notification_summary_needs_access">మీ నోటిఫికేషన్‌లను సంగ్రహించడానికి Quick Searchకు నోటిఫికేషన్ యాక్సెస్ అవసరం</string>
     <string name="notification_summary_allow_access">నోటిఫికేషన్ యాక్సెస్‌ను అనుమతించండి</string>
