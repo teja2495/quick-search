@@ -166,7 +166,7 @@ internal fun LauncherIconDrawer(
                             )
                         }
                         // The logo row fills the width; a short color row keeps its tile size.
-                        if (rowIcons != logoLauncherIcons) {
+                        if (rowIcons != logoLauncherIcons()) {
                             repeat(ICONS_PER_ROW - rowIcons.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
@@ -258,12 +258,17 @@ private fun LauncherIconOptionTile(
     }
 }
 
-private val logoLauncherIcons =
-    listOf(LauncherAppIcon.DEFAULT, LauncherAppIcon.LIGHT, LauncherAppIcon.ORIGINAL)
+private fun logoLauncherIcons(): List<LauncherAppIcon> =
+    listOf(
+        LauncherAppIcon.DEFAULT,
+        LauncherAppIcon.LIGHT,
+        LauncherAppIcon.GLOSSY,
+        LauncherAppIcon.ORIGINAL,
+    ).filter { it.isAvailable }
 
 /** The logo row, then light and dark icons for each theme color in the color drawer's order. */
 private fun launcherIconRows(): List<List<LauncherAppIcon>> =
-    listOf(logoLauncherIcons) +
+    listOf(logoLauncherIcons()) +
         (listOf(AppTheme.MONOCHROME) + CUSTOM_APP_THEME_PALETTES)
             .flatMap { themeLauncherIcons(it).toList() }
             .chunked(ICONS_PER_ROW)
@@ -287,6 +292,7 @@ private fun launcherAppIconToPreviewMipmap(icon: LauncherAppIcon): Int =
     when (icon) {
         LauncherAppIcon.DEFAULT -> R.mipmap.ic_launcher
         LauncherAppIcon.LIGHT -> R.mipmap.ic_launcher_light
+        LauncherAppIcon.GLOSSY -> R.mipmap.ic_launcher_glossy
         LauncherAppIcon.ORIGINAL -> R.mipmap.ic_launcher_original
         LauncherAppIcon.MONOCHROME_LIGHT -> R.mipmap.ic_launcher_monochrome_light
         LauncherAppIcon.MONOCHROME_DARK -> R.mipmap.ic_launcher_monochrome_dark

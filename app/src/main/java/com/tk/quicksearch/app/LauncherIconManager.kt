@@ -66,6 +66,7 @@ class LauncherIconManager(
 
         private const val DEFAULT_ALIAS = "com.tk.quicksearch.app.MainActivityAliasDefault"
         private const val LIGHT_ALIAS = "com.tk.quicksearch.app.MainActivityAliasLight"
+        private const val GLOSSY_ALIAS = "com.tk.quicksearch.app.MainActivityAliasGlossy"
         private const val ORIGINAL_ALIAS = "com.tk.quicksearch.app.MainActivityAliasOriginal"
         private const val MONOCHROME_LIGHT_ALIAS =
             "com.tk.quicksearch.app.MainActivityAliasMonochromeLight"
@@ -96,6 +97,7 @@ class LauncherIconManager(
             mapOf(
                 LauncherAppIcon.DEFAULT to DEFAULT_ALIAS,
                 LauncherAppIcon.LIGHT to LIGHT_ALIAS,
+                LauncherAppIcon.GLOSSY to GLOSSY_ALIAS,
                 LauncherAppIcon.ORIGINAL to ORIGINAL_ALIAS,
                 LauncherAppIcon.MONOCHROME_LIGHT to MONOCHROME_LIGHT_ALIAS,
                 LauncherAppIcon.MONOCHROME_DARK to MONOCHROME_DARK_ALIAS,

@@ -19,6 +19,9 @@ enum class FeatureFlag {
 
     /** The More Apps from the Developer tile near the bottom of Settings. */
     MORE_DEVELOPER_APPS,
+
+    /** The glossy dark red app icon in the Change App Icon drawer. */
+    GLOSSY_APP_ICON,
     ;
 
     /** Observable from Compose. Read it at the point of use instead of storing the result. */

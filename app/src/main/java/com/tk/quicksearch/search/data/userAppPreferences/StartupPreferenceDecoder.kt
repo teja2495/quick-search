@@ -108,7 +108,9 @@ internal fun decodeStartupPreferences(
                 allPrefs[UiPreferences.KEY_APP_ICON_CORNER_PERCENT] as? Int
                     ?: UiPreferences.DEFAULT_APP_ICON_CORNER_PERCENT,
             ),
-        launcherAppIcon = allPrefs.readEnum(UiPreferences.KEY_LAUNCHER_APP_ICON, LauncherAppIcon.DEFAULT),
+        launcherAppIcon =
+            allPrefs.readEnum(UiPreferences.KEY_LAUNCHER_APP_ICON, LauncherAppIcon.DEFAULT)
+                .takeIf { it.isAvailable } ?: LauncherAppIcon.DEFAULT,
         themedIconsEnabled = boolean(UiPreferences.KEY_THEMED_ICONS_ENABLED),
         deviceThemeEnabled = boolean(UiPreferences.KEY_DEVICE_THEME_ENABLED),
         amoledThemeEnabled = boolean(UiPreferences.KEY_AMOLED_THEME_ENABLED),

@@ -65,6 +65,7 @@ open class UiPreferencesFeatures(context: Context) : UiPreferencesCore(context) 
     fun getLauncherAppIcon(): LauncherAppIcon {
         val saved = prefs.getString(UiPreferences.KEY_LAUNCHER_APP_ICON, null)
         return saved?.let { runCatching { LauncherAppIcon.valueOf(it) }.getOrNull() }
+                ?.takeIf { it.isAvailable }
                 ?: LauncherAppIcon.DEFAULT
     }
 
