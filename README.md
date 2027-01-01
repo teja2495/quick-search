@@ -21,7 +21,7 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Apps**: Smart ranking that tolerates typos and matches acronyms (`yt` → YouTube) and nicknames. Long-press an app for its shortcuts.
 - **App Shortcuts**: Launch app shortcuts, custom deep links, and Tasker tasks alongside app results.
 - **Contacts**: Call or text, with multi-number support and WhatsApp, Telegram, Signal, and Google Meet actions. Long-press actions to customize them or add them to Home.
-- **Files**: Search device files and folders, with app icons shown for APK files.
+- **Files**: Search device files and folders, with app icons shown for APK files. Long-press a file to convert it to another format or reduce its size, all on your device.
 - **Calendar Events**: Search your calendar events, and check off today's events in At a Glance.
 - **Notes**: Write and search notes, plus a Quick Note in the Widgets Panel.
 - **Bookmarks**: Save any website or link and find it from search. Import Chrome desktop bookmarks from an exported HTML file.
@@ -30,16 +30,18 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Device & App Settings**: Jump straight to Android settings or Quick Search settings.
 - **Screen Time**: Search `Screen Time` to check daily phone usage.
 - **Top Matches**: See the best result across all categories, with configurable categories and priority.
-- **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps. Drag one pinned app onto another to create a folder. Pinned contacts show in a grid you can drag to reorder.
-- **All Apps**: Browse, search, and sort all installed apps by name, size, install or update date, API level, or usage; drag apps together into folders; exclude apps; and uninstall several at once.
+- **App Suggestions**: Swipe between New & Updated, Pinned, and Most Used apps, ranked by all your phone usage or only by apps opened from Quick Search. Drag one pinned app onto another to create a folder. Pinned contacts show in a grid you can drag to reorder.
+- **All Apps**: Browse, search, and sort all installed apps by name, category, size, install or update date, API level, or usage; drag apps together into folders; exclude apps; and uninstall several at once.
 - **Search History**: Switch between recent queries and recently opened results.
 - **Aliases & Triggers**: Type an alias before or after a query to target a section, engine, tool, or file type, with as many aliases as you like. Long-press any result to set trigger words that open it automatically.
 
 ### 🌐 Web & AI
 - **31 Search Engines**: Google, ChatGPT, Gemini, Perplexity, Claude, Kagi, DuckDuckGo, YouTube, Spotify, Reddit, Wikipedia, and more. Reorder, disable, or assign aliases (`ggl` → Google). Installed browsers and custom engines can be added too. Results open in the matching app, the in-app browser, or your default browser; long-press an engine to open it the other way just once.
 - **Web Suggestions**: Suggestions as you type, with a configurable count.
-- **In-App Browser**: Open results in a built-in browser drawer with ad blocking (allow ads per site), desktop mode, and quick hand-off to your default browser.
-- **Quick Answer**: AI answers with follow-up questions and optional personal context. Works with Gemini, Perplexity, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider, including self-hosted servers on your local network. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
+- **In-App Browser**: Open results in a built-in browser, as a drawer or in full screen, with ad blocking (allow ads per site), desktop mode, and quick hand-off to your default browser.
+- **Quick Answer**: Free Wikipedia summaries with no API key, or AI answers with follow-up questions and optional personal context. AI answers work with Gemini, Perplexity, OpenAI, Claude, Groq, Meta AI, OpenCode, and OpenRouter, or any OpenAI-compatible provider, including self-hosted servers on your local network. Ask several models at once and compare their answers. Add a Tavily or Keenable key for web results on models without built-in search.
+- **Notification Summary**: Search `summarize notifications` for an AI summary of your current notifications (requires an API key).
+- **Place Finder**: Get a place's address, rating, hours, and phone number with AI (requires an API key).
 - **Custom AI Tools**: Build your own AI-powered tools (requires an API key).
 
 ### 🧰 Tools
@@ -49,14 +51,17 @@ A fast, private Android search app and launcher. Search **apps, app shortcuts, c
 - **Date & Time**: Natural-language dates, differences, offsets, and time arithmetic.
 - **Alarms & Timers**: `2:45pm` sets an alarm; `15 min` starts a timer.
 - **Weather**: Current conditions, hourly outlook, alerts, and a multi-day forecast from Open-Meteo, no API key needed.
-- **More**: Live world clock, dictionary, hex/RGB color visualizer, and Tasker integration.
+- **Extensions**: Look up books, movies and TV shows, PC games, and GitHub repositories, no API key needed. Off by default; turn each one on in Tools & Extensions settings.
+- **Internet Speed Test**: Measure download speed, upload speed, and latency (not available in the Google Play build).
+- **More**: Live world clock, dictionary, hex/RGB color visualizer, and Tasker and MacroDroid integration.
 
 ### 🏠 Launcher & Home
 - **Set as Launcher**: Use Quick Search as your home screen, with app lock, Android Private Space support, more system app shortcuts, and customizable swipe and double-tap gestures.
 - **At a Glance**: Today's events, reminders, alarms and timers, media controls, missed and ongoing calls, OTP codes, weather, battery and device status, app notifications, and AI-powered Custom Info. Act on and reply to app notifications right from Home. Also available as a widget for any launcher.
 - **Widgets Panel**: Swipe right to open a side panel for any Android widget, with multiple reorderable pages, widget stacks, and folders, and pin widgets to Home. Works with or without Quick Search as your launcher.
-- **Home Screen Widgets**: Search, custom buttons, media controls, calendar, note, countdown, reminders, world clock, and At a Glance widgets with extensive customization.
+- **Home Screen Widgets**: Search, custom buttons, media controls, calendar, note, countdown, reminders, world clock, weather, screen time, and At a Glance widgets with extensive customization.
 - **More Ways to Launch**: Default assistant, Quick Settings tile, overlay mode over other apps, system-wide edge swipe, notch gestures (tap the camera cutout), and a floating button.
+- **Voice Typing**: Turn speech into text on your device with TinyASR, Telegram's lightweight model, and use it in any app with a floating mic icon (Android 13 or later). Not available in the F-Droid build.
 - **SpeedBump**: Add a short delay before chosen apps open to break habitual opening, even when launched from other launchers.
 
 ### 🎨 Customization
@@ -129,8 +134,8 @@ app/src/main/java/com/tk/quicksearch/
 ├── app/                  # Activities (search, launcher), startup, app-level handlers
 ├── search/               # Search core, data/preferences, result types, search screen UI
 ├── searchEngines/        # Web search engines, aliases, secondary search
-├── tools/                # Calculator, unit/date tools, alarms, Quick Answer, Tasker
-├── inAppBrowser/         # In-app browser drawer (WebView) and ad blocking
+├── tools/                # Calculator, unit/date tools, alarms, Quick Answer, extensions, notification summary, Place Finder, speed test, Tasker
+├── inAppBrowser/         # In-app browser (WebView) and ad blocking
 ├── settings/             # Settings screens and navigation
 ├── widgetsPanel/         # Widgets Panel and Home widgets
 ├── widgets/              # Glance home-screen widgets
@@ -142,11 +147,13 @@ app/src/main/java/com/tk/quicksearch/
 ├── overlay/              # Draw-over-other-apps mode
 ├── edgeGesture/          # System-wide edge swipe launcher
 ├── notchGesture/         # Notch / camera cutout tap gestures
-├── floatingButton/       # Floating launch button
+├── floatingButton/       # Floating launch button and voice typing icon
 ├── tile/                 # Quick Settings tile
 ├── onboarding/           # First-launch setup
 └── shared/               # Shared UI components, theme, and utilities
 ```
+
+The native code for TinyASR voice typing is in `native/tinyasr/`.
 
 Contributors and coding agents: see [AGENTS.md](AGENTS.md) for the architecture map and conventions.
 

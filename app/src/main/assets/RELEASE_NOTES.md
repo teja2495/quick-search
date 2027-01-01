@@ -1,9 +1,8 @@
-- New AI provider: Perplexity
-- Options to Convert files or reduce their size when you long press on any image, PDF, document, video, or audio file in the results
-- You can now test your internet speed directly in Quick Search, just search for "Speed test" (Not available in Google Play version)
-- New tool: Place Finder. Get a place's address, rating, hours, and phone number with AI (needs an API key)
-- New Widget: Screen time widget
-- Option change in-app browser style - Drawer vs full screen (in more options)
-- Option to use your current location for weather, AI questions, and websites in the In-App Browser (Not available in Google Play version)
-- App folders now show up in search results
-- Support for MacroDroid
+- A fresh new logo!
+- Extensions: Search for books, movies, TV shows, games, and GitHub repositories. Enable them in Tools & Extensions settings.
+- Voice Typing: Use TinyASR, Telegram’s lightweight, on-device speech-to-text model. Enable the floating icon to use it in any app.
+- New Tool: Summarize your notifications with AI (requires an API key).
+- New Widget: Weather.
+- Choose whether Recents and Most Used are ranked based on all apps you use on your phone or only those opened through Quick Search.
+- Customize the delay before automatically opening the top result.
+- Search for more device settings.

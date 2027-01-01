@@ -4,7 +4,7 @@ Everything Quick Search can do, grouped by what you want to do. Tips for feature
 
 Quick Search is open source. If something isn't covered here, the source code is at [github.com/teja2495/quick-search](https://github.com/teja2495/quick-search).
 
-**Version**: 5.7 (Updated December 25, 2026)
+**Version**: 5.8 (Updated January 1, 2027)
 
 ### Search
 
@@ -63,26 +63,32 @@ Quick Search is open source. If something isn't covered here, the source code is
 
 ### Tools
 
-Type into the search bar to use these. Turn any tool on or off in Tools settings.
+Type into the search bar to use these. Turn any tool on or off in Tools & Extensions settings.
 
 - **Calculator** - Type a math expression to see the result instantly.
 - **Unit Converter** - Convert units, e.g. `5 lbs in kgs`. Covers length, mass, temperature, area, volume, time, speed, data, energy, power, pressure, angle, and frequency.
-- **Date & Time Calculator** - Calculate dates and times in plain language, e.g. `in 3 months`, `March 5 to March 20`, `3 hours after 5pm`, or `9am to 5pm`. Tap the row in Tools settings for more examples.
+- **Date & Time Calculator** - Calculate dates and times in plain language, e.g. `in 3 months`, `March 5 to March 20`, `3 hours after 5pm`, or `9am to 5pm`. Tap the row in Tools & Extensions settings for more examples.
 - **Currency Converter** - Convert at the current exchange rate, e.g. `100 USD to EUR`.
 - **Weather** - Search `Weather in New York City` for current conditions, highs and lows, chance of rain, an hourly outlook, weather alerts, and the next few days. In the Weather tool's settings, use your **Current Location** (not available in the Google Play build) or set a place.
 - **World Clock** - Search a city name to see its current time.
 - **Internet Speed Test** - Search `speed test` and tap **Check Internet Speed** to measure your download speed, upload speed, and latency. The test is run by Measurement Lab (M-Lab), which publishes your IP address and results as open data, so you're asked to agree before the first test. It can use several hundred MB of data.
 - **Place Finder** - Type the alias `plc` and a place's name to get its address, rating, today's hours, and phone number with AI, with buttons to call it, get directions, or open its website. Needs an AI provider API key and a model that can search the web.
+- **Notification Summary** - Search `summarize notifications`, or type the alias `nsm` and a space, to get an AI summary of your current notifications. Choose which apps to include in the tool's settings. Your notifications are sent to your AI provider, so it needs an API key, along with notification access.
 - **Dictionary** - Search `define serendipity` or `serendipity meaning`.
 - **Color Visualizer** - Preview a color from its hex code (`#FF0000`) or RGB value (`rgb(255, 0, 0)`).
 - **Alarms, Timers & Reminders** - Type a time or duration, e.g. `2:45pm` or `15 min`, and buttons above the keyboard let you set an alarm, start a timer, or create a reminder. Durations also work with full words in your language, e.g. `10 minutos`. With TickTick installed, you can also add it as a TickTick task.
 - **Call a Number** - Type a phone number and tap the call button above the keyboard.
 - **WhatsApp Any Number** - Type a phone number and tap the **WhatsApp** button above the keyboard to open a chat without saving the number. Numbers without a country code are treated as local. Requires WhatsApp.
 - **Custom AI Tools** - Create your own AI tools with a custom system prompt. Add `{time}` to include the current time.
+- **Extensions** - Search online catalogs from the search bar. Each one is off by default: turn it on in Tools & Extensions settings and give it an alias, then type the alias and what you're looking for.
+    - **Books**: Cover, rating, and description from Open Library.
+    - **Movies & TV**: Poster, IMDb rating, and description.
+    - **Games**: Cover, rating, and description of PC games on Steam.
+    - **GitHub**: A repository's stars and description.
 - **Automation Actions** (previously Tasker Integration) - Trigger Tasker or MacroDroid from Quick Search with aliases; your query is sent along as an extra. You can also add Tasker tasks from the App Shortcuts page.
 - **Copy Results** - Long-press a Quick Answer, calculator, or other tool result to copy it.
 
-No API key is needed for the weather, world clock, currency, and dictionary tools, or for Quick Answer with Wikipedia. AI answers, Place Finder, Custom AI Tools, Custom Info, and `@help` need an AI provider.
+No API key is needed for the weather, world clock, currency, and dictionary tools, for extensions, or for Quick Answer with Wikipedia. AI answers, Place Finder, Notification Summary, Custom AI Tools, Custom Info, and `@help` need an AI provider.
 
 ---
 
@@ -97,10 +103,11 @@ No API key is needed for the weather, world clock, currency, and dictionary tool
 - **Nicknames** - Give apps, app shortcuts, contacts, files, and device settings custom names to search by. Manage all nicknames and triggers in Search Results settings.
 - **Search Filter** - Tap the search icon in the search bar to limit your search to one type of result.
 - **Open Top Result** - Enter opens the top result; turn this off to make Enter search your default engine. Hide the top result marker if you don't need it.
-- **Automatically Open Top Result** - Open the top result about a second after you stop typing. Limit it to voice searches or app results, or turn on **Search in default search engine** to search there when nothing is found.
+- **Automatically Open Top Result** - Open the top result shortly after you stop typing. Set the delay from 0.5 to 3 seconds (1 second by default). Limit it to voice searches or app results, or turn on **Search in default search engine** to search there when nothing is found.
 - **Number Pad** - When you type numbers, tap **Number Keyboard** to use the built-in number pad with calculator buttons. Tap **ABC** to go back.
 - **Physical Keyboard Shortcuts** - Navigate results, open items, and perform actions with a physical keyboard.
 - **Voice Search** - Tap the mic to speak your search right in the search bar. Optionally use English for voice search when the app is in another language.
+- **Voice Typing** - Turn on **Use TinyASR for Voice Typing** in More Options to turn speech into text with TinyASR, Telegram's lightweight model that runs on your device. Choose your languages to download their models. Turn on **Show system-wide floating icon** to get a mic that appears whenever you type in any app (Android 13 or later, requires accessibility access). Not available in the F-Droid build.
 
 ---
 
@@ -123,11 +130,11 @@ Long-press most results for quick actions.
 
 ### Home & App Drawer
 
-- **App Suggestions** - When the search bar is empty, suggested apps appear. Swipe the row to switch between **New & Updated**, **Pinned**, and **Most Used**, or choose which tabs show. Works best with usage access.
+- **App Suggestions** - When the search bar is empty, suggested apps appear. Swipe the row to switch between **New & Updated**, **Pinned**, and **Most Used**, or choose which tabs show. With **App Suggestions Source** in More Options, rank Recents and Most Used by all the apps you use on your phone (**System**, requires usage access) or only those opened from Quick Search.
 - **Pinned Items** - Drag pinned items to reorder them, or long-press and tap **Move Up** / **Move Down**. Tap a section header to collapse it. Reorder the sections, or turn on **Combine Pinned Sections** to show everything in one list.
 - **Compact Pinned Contacts** - Show pinned contacts in a grid, like pinned apps, with optional labels.
 - **Folders** - Drag one pinned app onto another to create a folder. Tap a folder to open it, rename it, change its color, or reorder its apps. Move a folder between Home and the Widgets Panel from its long-press menu.
-- **All Apps** - Turn on **All Apps** in More Options to show a button below app suggestions. Sort by **Name**, **APK Size**, **Install Date**, **Last Update**, **API Level**, or (with usage access) **Most Used** or **Least Used**, reverse the order, and search your apps.
+- **All Apps** - Turn on **All Apps** in More Options to show a button below app suggestions. Sort by **Name**, **Category**, **APK Size**, **Install Date**, **Last Update**, **API Level**, or (with usage access) **Most Used** or **Least Used**, reverse the order, and search your apps.
 - **All Apps Folders** - While sorted by **Name**, drag one app onto another to group them into a folder.
 - **Uninstall Multiple Apps** - In All Apps, tap the delete button to select several apps and uninstall them together.
 - **At a Glance** - An optional Home section that shows information when it matters:
@@ -172,6 +179,7 @@ Long-press most results for quick actions.
 - **Note Widget** - Show one note, or pick several to show them as a scrolling list. Tap a note to open it.
 - **Countdown Widget** - Count down to, or up from, any date in days, weeks, months, years, a detailed format, or a progress bar.
 - **World Clock Widget** - The current time in multiple cities, with custom names and a tap action.
+- **Weather Widget** - Current conditions and an hourly forecast for a place you set, or your current location (not available in the Google Play build), in Celsius or Fahrenheit.
 - **Media Controls Widget** - The current track and album art, with playback controls. Requires notification access.
 - **Screen Time Widget** - Today's total screen time and your most used apps. Requires usage access.
 - **At a Glance Widget** - At a Glance on any launcher.
@@ -258,6 +266,7 @@ Long-press most results for quick actions.
 - **Ringing reminders** - In non-Google Play builds, a reminder with **Play Ringtone** on can show a full-screen alert. In the Google Play build, it rings with a notification only.
 - **Location** - In non-Google Play builds, weather can follow your **Current Location**, AI questions can include your location, and websites in the In-App Browser can ask for it. The Google Play build doesn't use your location, so you set a place for weather yourself.
 - **Internet Speed Test** - Only available in non-Google Play builds.
+- **Voice Typing with TinyASR** - Available in the Google Play and GitHub builds, but not on F-Droid.
 - **Reducing video size** - Non-Google Play builds can reduce the size of videos. The Google Play build can reduce images, PDFs, audio files, and Office documents, but not videos.
 - **Background file processing** - In non-Google Play builds, converting a file or reducing its size can continue in the background. In the Google Play build, keep Quick Search open until it finishes.
 - **Accessibility permission** - The Google Play build shows an extra explanation before you turn on the accessibility service.
