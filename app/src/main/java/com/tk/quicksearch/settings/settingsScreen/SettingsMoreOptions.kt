@@ -587,8 +587,8 @@ private fun VersionFooterLogo() {
 
 private val VersionFooterLogoSize = 44.dp
 
-// The logo is about 47dp wide on the 108dp adaptive icon canvas.
-private const val LauncherCanvasToLogoRatio = 108f / 47f
+// The logo is about 45dp wide on the 108dp adaptive icon canvas.
+private const val LauncherCanvasToLogoRatio = 108f / 45f
 private val VersionFooterCookieSize = 88.dp
 
 // Looping period, not a transition duration, so it stays local (see DESIGN_SYSTEM.md motion).
