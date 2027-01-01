@@ -526,7 +526,9 @@
     <string name="settings_app_shortcuts_update_success">Shortcut updated.</string>
     <string name="settings_app_shortcuts_url_label" translatable="false">URL</string>
     <string name="shortcut_song_search_label">Song Search</string>
+    <string name="shortcut_google_lens_label" translatable="false">Google Lens</string>
     <string name="shortcut_watch_later_label">Watch Later</string>
+    <string name="shortcut_google_tv_remote_label">Google TV Remote</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

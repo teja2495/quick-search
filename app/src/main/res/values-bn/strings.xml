@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">শর্টকাট আপডেট করা হয়েছে।</string>
     <string name="shortcut_song_search_label">গান অনুসন্ধান</string>
     <string name="shortcut_watch_later_label">পরে দেখুন</string>
+    <string name="shortcut_google_tv_remote_label">Google TV রিমোট</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

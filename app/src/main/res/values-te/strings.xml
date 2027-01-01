@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">షార్ట్‌కట్ నవీకరించబడింది.</string>
     <string name="shortcut_song_search_label">పాటల శోధన</string>
     <string name="shortcut_watch_later_label">తర్వాత చూడండి</string>
+    <string name="shortcut_google_tv_remote_label">Google TV రిమోట్</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

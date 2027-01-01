@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">Acceso directo actualizado.</string>
     <string name="shortcut_song_search_label">Buscar canción</string>
     <string name="shortcut_watch_later_label">Ver más tarde</string>
+    <string name="shortcut_google_tv_remote_label">Mando de Google TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

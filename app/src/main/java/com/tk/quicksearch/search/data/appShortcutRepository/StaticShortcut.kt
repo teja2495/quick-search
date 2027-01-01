@@ -31,6 +31,9 @@ private data class HardcodedShortcutDefinition(
     val shortcutSourceClassName: String? = targetClassName,
     val intentAction: String? = null,
     val intentDataUri: String? = null,
+    val clearTask: Boolean = false,
+    /** Bundled icon used instead of the source activity's or app's icon. */
+    val iconDrawableResId: Int? = null,
 ) {
     fun toStaticShortcut(
         context: Context,
@@ -47,6 +50,7 @@ private data class HardcodedShortcutDefinition(
                     `package` = packageName
                 }
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (clearTask) addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }
 
         return StaticShortcut(
@@ -73,11 +77,29 @@ private val HARDCODED_SHORTCUT_DEFINITIONS =
             shortcutSourceClassName = "com.google.android.apps.search.soundsearch.shortcut.AliasAddShortcutActivity",
         ),
         HardcodedShortcutDefinition(
+            id = "google_lens",
+            packageName = "com.google.android.googlequicksearchbox",
+            shortLabelResId = R.string.shortcut_google_lens_label,
+            // google://lens closes immediately and lens.google/trylens opens the browser.
+            intentAction = Intent.ACTION_VIEW,
+            intentDataUri = "https://search.google/ways-to-search/lens/try",
+            iconDrawableResId = R.drawable.google_lens,
+        ),
+        HardcodedShortcutDefinition(
             id = "watch_later",
             packageName = "com.google.android.youtube",
             shortLabelResId = R.string.shortcut_watch_later_label,
             intentAction = Intent.ACTION_VIEW,
             intentDataUri = "https://www.youtube.com/playlist?list=WL",
+        ),
+        HardcodedShortcutDefinition(
+            id = "google_tv_remote",
+            packageName = "com.google.android.videos",
+            shortLabelResId = R.string.shortcut_google_tv_remote_label,
+            // The tv.google.com/on-app/open-remote link also starts Google TV's home screen, which
+            // can cover the remote. Clearing the task avoids resuming a leftover device picker.
+            intentAction = "com.google.android.apps.googletv.ACTION_VIRTUAL_REMOTE",
+            clearTask = true,
         ),
     )
 internal val HARDCODED_SHORTCUT_KEYS =
@@ -243,7 +265,8 @@ internal fun loadHardcodedShortcuts(
                 "${definition.packageName}/$sourceClassName"
             }
         val iconBase64 =
-            sourceComponentKey?.let { sourceIconByComponent[it] }
+            definition.iconDrawableResId?.let { loadDrawableIconBase64(context, it) }
+                ?: sourceComponentKey?.let { sourceIconByComponent[it] }
                 ?: loadAppIconBase64(context, definition.packageName)
         val shortcut =
             definition.toStaticShortcut(
@@ -305,6 +328,11 @@ private fun resolveShortcutSourceIconDrawable(resolveInfo: android.content.pm.Re
 internal fun loadAppIconBase64(context: Context, packageName: String): String? =
     kotlin.runCatching { context.packageManager.getApplicationIcon(packageName) }
         .getOrNull()
+        ?.toBitmap(width = 96, height = 96)
+        ?.let(::bitmapToBase64Png)
+
+private fun loadDrawableIconBase64(context: Context, drawableResId: Int): String? =
+    AppCompatResources.getDrawable(context, drawableResId)
         ?.toBitmap(width = 96, height = 96)
         ?.let(::bitmapToBase64Png)
 
@@ -396,11 +424,7 @@ internal fun resolveSearchTargetIconBase64(context: Context, target: SearchTarge
                         loadAppIconBase64(context, packageName)
                     }
             installedAppIconBase64
-                ?: target.engine.getDrawableResId()?.let { drawableResId ->
-                    AppCompatResources.getDrawable(context, drawableResId)
-                        ?.toBitmap(width = 96, height = 96)
-                        ?.let(::bitmapToBase64Png)
-                }
+                ?: target.engine.getDrawableResId()?.let { loadDrawableIconBase64(context, it) }
         }
 
         is SearchTarget.Browser -> {

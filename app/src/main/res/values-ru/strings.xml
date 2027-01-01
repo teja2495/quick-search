@@ -525,6 +525,7 @@
     <string name="settings_app_shortcuts_update_success">Ярлык обновлен.</string>
     <string name="shortcut_song_search_label">Поиск песни</string>
     <string name="shortcut_watch_later_label">Смотреть позже</string>
+    <string name="shortcut_google_tv_remote_label">Пульт Google TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

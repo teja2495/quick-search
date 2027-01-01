@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">शॉर्टकट अपडेट हो गया।</string>
     <string name="shortcut_song_search_label">गीत खोज</string>
     <string name="shortcut_watch_later_label">बाद में देखें</string>
+    <string name="shortcut_google_tv_remote_label">Google TV रिमोट</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

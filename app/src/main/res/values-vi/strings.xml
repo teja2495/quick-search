@@ -519,6 +519,7 @@
     <string name="settings_app_shortcuts_update_success">Đã cập nhật lối tắt.</string>
     <string name="shortcut_song_search_label">Tìm kiếm bài hát</string>
     <string name="shortcut_watch_later_label">Xem sau</string>
+    <string name="shortcut_google_tv_remote_label">Điều khiển Google TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">شارٹ کٹ اپ ڈیٹ ہو گیا۔</string>
     <string name="shortcut_song_search_label">گانے کی تلاش</string>
     <string name="shortcut_watch_later_label">بعد میں دیکھیں</string>
+    <string name="shortcut_google_tv_remote_label">Google TV ریموٹ</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

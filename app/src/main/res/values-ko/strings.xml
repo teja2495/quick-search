@@ -518,6 +518,7 @@
     <string name="settings_app_shortcuts_update_success">바로가기를 업데이트했습니다.</string>
     <string name="shortcut_song_search_label">노래 검색</string>
     <string name="shortcut_watch_later_label">나중에 볼 동영상</string>
+    <string name="shortcut_google_tv_remote_label">Google TV 리모컨</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

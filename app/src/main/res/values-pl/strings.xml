@@ -528,6 +528,7 @@
     <string name="settings_app_shortcuts_update_success">Zaktualizowano skrót.</string>
     <string name="shortcut_song_search_label">Wyszukiwanie utworów</string>
     <string name="shortcut_watch_later_label">Do obejrzenia</string>
+    <string name="shortcut_google_tv_remote_label">Pilot Google TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

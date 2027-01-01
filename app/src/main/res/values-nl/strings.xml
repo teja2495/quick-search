@@ -524,6 +524,7 @@
     <string name="settings_app_shortcuts_update_success">Snelkoppeling bijgewerkt.</string>
     <string name="shortcut_song_search_label">Nummer zoeken</string>
     <string name="shortcut_watch_later_label">Later bekijken</string>
+    <string name="shortcut_google_tv_remote_label">Google TV-afstandsbediening</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls

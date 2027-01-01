@@ -521,6 +521,7 @@
     <string name="settings_app_shortcuts_update_success">குறுக்குவழி புதுப்பிக்கப்பட்டது.</string>
     <string name="shortcut_song_search_label">பாடல் தேடல்</string>
     <string name="shortcut_watch_later_label">பிறகு பார்க்கவும்</string>
+    <string name="shortcut_google_tv_remote_label">Google TV ரிமோட்</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
