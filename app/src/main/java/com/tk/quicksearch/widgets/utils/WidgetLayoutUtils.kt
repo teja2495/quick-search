@@ -36,7 +36,6 @@ object WidgetLayoutUtils {
 
     internal val customButtonsInset = DesignTokens.SpacingMedium
     internal val searchActionsInset = DesignTokens.SpacingLarge
-    internal val searchActionsGap = DesignTokens.ConnectedGroupGap
 
     internal fun customButtonsGap(count: Int, width: Dp): Dp =
         if (count >= 5 || width <= DEFAULT_WIDTH_DP.dp) DesignTokens.ConnectedGroupGap
@@ -101,8 +100,8 @@ object WidgetLayoutUtils {
     }
 
     /**
-     * How many custom buttons the search bar shows. With the mic on they sit inside the bar as plain
-     * icons; with it off each gets its own container beside the bar, like the mic.
+     * How many custom buttons the search bar shows. Each gets its own container beside the bar, like
+     * the mic. Without the label the bar can shrink to about a container's size to make room.
      */
     internal fun searchShortcutCapacity(
         widgetWidth: Dp,
@@ -113,39 +112,39 @@ object WidgetLayoutUtils {
         showMic: Boolean,
     ): Int {
         if (widgetWidth <= NARROW_WIDTH_DP.dp) return 0
-        val searchReserve = when {
-            showLabel -> 96.dp
-            showSearchIcon -> maxOf(DesignTokens.MinTouchTarget, iconSize + DesignTokens.SpacingLarge)
-            else -> DesignTokens.MinTouchTarget
-        }
         // Side containers match the bar's height; the default is close enough here.
-        val sideButtonReserve = searchActionLayout(searchBarHeightInGroup(DEFAULT_HEIGHT_DP.dp)).sideButtonReserve
-        val barSpace = innerWidth - searchGroupPadding * 2 - searchActionsInset * 2 - searchReserve
-        if (!showMic) return (barSpace / sideButtonReserve).toInt().coerceAtLeast(0)
-        return buttonCapacity(barSpace - sideButtonReserve, searchActionsGap)
+        val barHeight = searchBarHeightInGroup(DEFAULT_HEIGHT_DP.dp)
+        val minBarWidth = when {
+            showLabel -> 96.dp + searchActionsInset * 2
+            showSearchIcon -> maxOf(barHeight, iconSize + DesignTokens.SpacingLarge)
+            else -> barHeight
+        }
+        val sideSpace = innerWidth - searchGroupPadding * 2 - minBarWidth
+        // The bar itself is one of the Row's children.
+        val sideButtons =
+            (sideSpace / searchActionLayout(barHeight).sideButtonReserve).toInt().coerceAtMost(GLANCE_MAX_CHILDREN - 1)
+        return (sideButtons - if (showMic) 1 else 0).coerceAtLeast(0)
     }
 
+    /** From this many side buttons, counting the mic, the bar is small enough to center a lone search icon. */
+    private const val CENTERED_ICON_SIDE_BUTTONS = 3
+
+    /** Whether the search icon centers in the bar, whatever its alignment setting. */
+    internal fun centersSearchIcon(sideButtonCount: Int, showLabel: Boolean): Boolean =
+        !showLabel && sideButtonCount >= CENTERED_ICON_SIDE_BUTTONS
+
     /**
-     * Where the search bar's icons sit, in the style of Google's search bar: the search icon and,
-     * with the mic on, the custom buttons are plain icons in [slotWidth] cells inside the bar,
-     * [slotEdgeInset] from its ends so each end icon is centered in the bar's rounded end, [slotGap]
-     * apart. The mic, or with it off each custom button, gets its own [sideButtonSize] container
-     * beside the bar, [sideButtonGap] away.
+     * Where the search bar's icons sit, in the style of Google's search bar: the search icon is a
+     * plain icon in a [slotWidth] cell inside the bar, [slotEdgeInset] from its start so it is
+     * centered in the bar's rounded end. The mic and each custom button get their own
+     * [sideButtonSize] container beside the bar, [sideButtonGap] apart.
      */
     internal data class SearchActionLayout(
         val slotWidth: Dp,
         val slotEdgeInset: Dp,
-        val slotGap: Dp,
         val sideButtonSize: Dp,
         val sideButtonGap: Dp,
     ) {
-        /** Width from the bar's end edge to the far side of [count] custom buttons inside it. */
-        fun buttonsReserve(count: Int): Dp =
-            if (count == 0) 0.dp else slotEdgeInset + slotWidth * count + slotGap * (count - 1)
-
-        /** Width from the bar's start edge to the far side of the search icon. */
-        val searchIconReserve: Dp get() = slotEdgeInset + slotWidth
-
         /** Width one side container and its gap take beside the bar. */
         val sideButtonReserve: Dp get() = sideButtonSize + sideButtonGap
     }
@@ -171,7 +170,6 @@ object WidgetLayoutUtils {
         SearchActionLayout(
             slotWidth = DesignTokens.MinTouchTarget,
             slotEdgeInset = (barHeight / 2 - DesignTokens.MinTouchTarget / 2).coerceAtLeast(DesignTokens.SpacingXSmall),
-            slotGap = searchActionsGap,
             sideButtonSize = barHeight,
             sideButtonGap = DesignTokens.SpacingSmall,
         )

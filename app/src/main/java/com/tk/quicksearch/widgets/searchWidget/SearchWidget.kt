@@ -119,8 +119,8 @@ class SearchWidget(
             }
         val heightDp = customButtonsGrid?.barHeight ?: defaultHeight
         val displayedHeightDp = heightDp - (widgetPadding * 2)
-        // The search bar sits inside a pill with its side buttons (the mic, or with the mic off each
-        // custom button) in their own containers beside it, so the bar is that much smaller.
+        // The search bar sits inside a pill with its side buttons (the mic and each custom button)
+        // in their own containers beside it, so the bar is that much smaller.
         val isSearchBar = variant == WidgetVariant.STANDARD
         val showMic = config.micAction != MicAction.OFF
         val searchIconSize = (WidgetLayoutUtils.SEARCH_BAR_ICON_BASE_DP * config.iconSizeScale).dp
@@ -141,7 +141,7 @@ class SearchWidget(
             } else {
                 emptyList()
             }
-        val sideButtonCount = if (!isSearchBar) 0 else if (showMic) 1 else searchBarButtons.size
+        val sideButtonCount = searchBarButtons.size + if (isSearchBar && showMic) 1 else 0
         val groupPadding = if (isSearchBar) WidgetLayoutUtils.searchGroupPadding else 0.dp
         val groupHeightDp = (displayedHeightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
         val renderedBarHeightDp = (groupHeightDp - groupPadding * 2).coerceAtLeast(1.dp)
@@ -275,7 +275,9 @@ class SearchWidget(
                     showSearchIcon = config.showSearchIcon,
                     showMicIcon = showMic,
                     // Force left alignment for icons when the widget collapses to ~2 columns.
-                    iconAlignLeft = config.iconAlignLeft || isNarrowWidth,
+                    iconAlignLeft =
+                        (config.iconAlignLeft || isNarrowWidth) &&
+                            !WidgetLayoutUtils.centersSearchIcon(sideButtonCount, showSearchLabel),
                     internalHorizontalPaddingDp = config.internalHorizontalPaddingDp,
                     internalVerticalPaddingDp = config.internalVerticalPaddingDp,
                     launchIntent = launchIntent,

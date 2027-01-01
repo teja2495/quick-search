@@ -28,7 +28,6 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
-import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -40,7 +39,6 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.tk.quicksearch.R
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.search.apps.appIconCacheVersion
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
 import com.tk.quicksearch.widgets.customButtonsWidget.WidgetCommandActionCallback
@@ -288,19 +286,14 @@ internal fun WidgetContent(
             requestedPaddingDp = internalHorizontalPaddingDp,
         )
     val verticalInset = internalVerticalPaddingDp.finiteOr(0f).dp
-    // Laid out like Google's search bar, inside a pill that carries the theme and border: plain
-    // icons in the bar, each end icon centered in the bar's rounded end, and the mic in its own
-    // container beside the bar. With the mic off, each custom button gets that container instead.
-    // The bar and containers' corners stay concentric with the pill's.
-    val insideButtons = if (showMicIcon) customButtons else emptyList()
-    val sideButtons = if (showMicIcon) emptyList() else customButtons
+    // Laid out like Google's search bar, inside a pill that carries the theme and border: the
+    // search icon centered in the bar's rounded end, and the mic and each custom button in their own
+    // containers beside the bar. The bar and containers' corners stay concentric with the pill's.
     val labelEdgePadding = WidgetLayoutUtils.searchActionsInset
     val groupHeight = (heightDp - (verticalInset * 2)).coerceAtLeast(1.dp)
     val barHeight = WidgetLayoutUtils.searchBarHeightInGroup(groupHeight)
     val innerCornerRadius = WidgetLayoutUtils.searchInnerCornerRadius(cornerRadius, groupHeight)
     val actionLayout = WidgetLayoutUtils.searchActionLayout(barHeight)
-    val buttonsReserve = actionLayout.buttonsReserve(insideButtons.size)
-    val labelEndPadding = maxOf(labelEdgePadding, buttonsReserve + DesignTokens.SpacingSmall)
     Box(
         modifier =
             GlanceModifier
@@ -344,17 +337,8 @@ internal fun WidgetContent(
                 ) {
                     if (iconAlignLeft) {
                         if (showLabel) {
-                            // With no buttons in the bar the label centers across the whole bar.
                             Box(
-                                modifier = GlanceModifier.fillMaxSize().padding(
-                                    start =
-                                        if (buttonsReserve > 0.dp && showSearchIcon) {
-                                            actionLayout.searchIconReserve
-                                        } else {
-                                            labelEdgePadding
-                                        },
-                                    end = if (buttonsReserve > 0.dp) labelEndPadding else labelEdgePadding,
-                                ),
+                                modifier = GlanceModifier.fillMaxSize().padding(horizontal = labelEdgePadding),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 SearchBarLabel(textIconColorProvider)
@@ -382,7 +366,7 @@ internal fun WidgetContent(
                             modifier =
                                 GlanceModifier
                                     .fillMaxWidth()
-                                    .padding(start = labelEdgePadding, end = labelEndPadding),
+                                    .padding(horizontal = if (showLabel) labelEdgePadding else 0.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
@@ -392,43 +376,6 @@ internal fun WidgetContent(
                             if (showLabel) {
                                 Box(modifier = GlanceModifier.padding(start = if (showSearchIcon) 8.dp else 0.dp)) {
                                     SearchBarLabel(textIconColorProvider)
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (insideButtons.isNotEmpty()) {
-                    Box(
-                        modifier =
-                            GlanceModifier
-                                .fillMaxSize()
-                                .padding(end = actionLayout.slotEdgeInset),
-                        contentAlignment = Alignment.CenterEnd,
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalAlignment = Alignment.End,
-                        ) {
-                            insideButtons.forEachIndexed { index, action ->
-                                Box(
-                                    modifier =
-                                        GlanceModifier
-                                            .size(actionLayout.slotWidth)
-                                            .clickable(context.customButtonWidgetClickAction(action)),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    SearchCustomButtonIcon(
-                                        action = action,
-                                        iconSize = iconSize,
-                                        iconSizePx = iconSizePx,
-                                        iconPackPackage = iconPackPackage,
-                                        textIconColor = textIconColor,
-                                        textIconColorProvider = textIconColorProvider,
-                                    )
-                                }
-                                if (index != insideButtons.lastIndex) {
-                                    Spacer(modifier = GlanceModifier.width(actionLayout.slotGap))
                                 }
                             }
                         }
@@ -453,7 +400,7 @@ internal fun WidgetContent(
                     )
                 }
             }
-            sideButtons.forEach { action ->
+            customButtons.forEach { action ->
                 SearchSideButton(
                     layout = actionLayout,
                     backgroundBitmap = sideButtonBackgroundBitmap,
@@ -487,21 +434,23 @@ private fun SearchSideButton(
     onClick: Action,
     content: @Composable () -> Unit,
 ) {
-    Spacer(modifier = GlanceModifier.width(layout.sideButtonGap))
-    WidgetBarContainer(
-        barHeight = layout.sideButtonSize,
-        barWidth = layout.sideButtonSize,
-        backgroundBitmap = backgroundBitmap,
-        useDefaultBackground = useDefaultBackground,
-        backgroundColorProvider = backgroundColorProvider,
-        borderColorProvider = null,
-        borderWidthDp = 0.dp,
-        cornerRadius = cornerRadius,
-        contentHorizontalPadding = 0.dp,
-        contentAlignment = Alignment.Center,
-        onClick = onClick,
-        content = content,
-    )
+    // One child per button: Glance drops a Row's children past ten, so the gap is padding, not a Spacer.
+    Box(modifier = GlanceModifier.padding(start = layout.sideButtonGap)) {
+        WidgetBarContainer(
+            barHeight = layout.sideButtonSize,
+            barWidth = layout.sideButtonSize,
+            backgroundBitmap = backgroundBitmap,
+            useDefaultBackground = useDefaultBackground,
+            backgroundColorProvider = backgroundColorProvider,
+            borderColorProvider = null,
+            borderWidthDp = 0.dp,
+            cornerRadius = cornerRadius,
+            contentHorizontalPadding = 0.dp,
+            contentAlignment = Alignment.Center,
+            onClick = onClick,
+            content = content,
+        )
+    }
 }
 
 @Composable

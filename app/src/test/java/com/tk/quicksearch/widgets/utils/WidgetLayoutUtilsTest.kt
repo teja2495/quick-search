@@ -68,4 +68,27 @@ class WidgetLayoutUtilsTest {
     fun `small icons keep the minimum touch target`() {
         assertEquals(48.dp, WidgetLayoutUtils.customButtonCellSize(16.dp))
     }
+
+    @Test
+    fun `the mic takes one of the search bar's side containers`() {
+        // (360 - 12 - 60) / 68 = 4 containers.
+        assertEquals(4, searchCapacity(width = 360, showMic = false))
+        assertEquals(3, searchCapacity(width = 360, showMic = true))
+    }
+
+    @Test
+    fun `search bar side containers stay within Glance's child limit`() {
+        assertEquals(9, searchCapacity(width = 1200, showMic = false))
+        assertEquals(8, searchCapacity(width = 1200, showMic = true))
+    }
+
+    private fun searchCapacity(width: Int, showMic: Boolean): Int =
+        WidgetLayoutUtils.searchShortcutCapacity(
+            widgetWidth = width.dp,
+            innerWidth = width.dp,
+            showLabel = false,
+            showSearchIcon = true,
+            iconSize = 22.dp,
+            showMic = showMic,
+        )
 }

@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tk.quicksearch.R
 import com.tk.quicksearch.search.data.userAppPreferences.UserAppPreferences
-import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.util.WallpaperUtils
 import com.tk.quicksearch.widgets.customButtonsWidget.CustomWidgetButtonIcon
 import com.tk.quicksearch.widgets.mediaControlsWidget.MediaControlsWidgetPreview
@@ -174,8 +173,8 @@ private fun SearchBarWidgetPreview(
     } else {
         emptyList()
     }
-    // Mirrors WidgetContent: the bar and its side buttons (the mic, or with the mic off each custom
-    // button) sit inside a pill that carries the theme and border, every corner concentric with it.
+    // Mirrors WidgetContent: the bar and its side buttons (the mic and each custom button)
+    // sit inside a pill that carries the theme and border, every corner concentric with it.
     val isSearchBar = widgetVariant == WidgetVariant.STANDARD
     val innerBarHeight =
         if (isSearchBar) WidgetLayoutUtils.searchBarHeightInGroup(previewBarHeight) else previewBarHeight
@@ -185,11 +184,13 @@ private fun SearchBarWidgetPreview(
         RoundedCornerShape(WidgetLayoutUtils.searchInnerCornerRadius(previewState.borderRadiusDp.dp, previewBarHeight))
     val barShape = if (isSearchBar) innerShape else borderShape
     val actionLayout = WidgetLayoutUtils.searchActionLayout(innerBarHeight)
-    val insideShortcuts = if (showMic) searchShortcuts else emptyList()
-    val sideShortcuts = if (isSearchBar && !showMic) searchShortcuts else emptyList()
     val showMicCircle = isSearchBar && showMic
-    val actionsReserve = actionLayout.buttonsReserve(insideShortcuts.size)
-    val labelEndPadding = maxOf(innerHorizontalPadding, actionsReserve + DesignTokens.SpacingSmall)
+    val iconAlignLeft =
+        previewState.iconAlignLeft &&
+            !WidgetLayoutUtils.centersSearchIcon(
+                sideButtonCount = searchShortcuts.size + if (showMicCircle) 1 else 0,
+                showLabel = previewState.showLabel,
+            )
 
     Box(
         modifier =
@@ -259,22 +260,14 @@ private fun SearchBarWidgetPreview(
                             },
                         ),
             ) {
-                if (widgetVariant == WidgetVariant.STANDARD && previewState.iconAlignLeft) {
+                if (widgetVariant == WidgetVariant.STANDARD && iconAlignLeft) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (previewState.showLabel) {
                             Box(
-                                modifier = Modifier.fillMaxSize().padding(
-                                    start =
-                                        if (actionsReserve > 0.dp && previewState.showSearchIcon) {
-                                            actionLayout.searchIconReserve
-                                        } else {
-                                            innerHorizontalPadding
-                                        },
-                                    end = if (actionsReserve > 0.dp) labelEndPadding else innerHorizontalPadding,
-                                ),
+                                modifier = Modifier.fillMaxSize().padding(horizontal = innerHorizontalPadding),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
@@ -305,10 +298,7 @@ private fun SearchBarWidgetPreview(
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                .padding(
-                                    start = innerHorizontalPadding,
-                                    end = labelEndPadding,
-                                ),
+                                .padding(horizontal = if (previewState.showLabel) innerHorizontalPadding else 0.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
@@ -335,36 +325,6 @@ private fun SearchBarWidgetPreview(
                 }
 
                 when (widgetVariant) {
-                    WidgetVariant.STANDARD -> {
-                        if (insideShortcuts.isNotEmpty()) {
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .fillMaxSize()
-                                        .padding(end = actionLayout.slotEdgeInset),
-                                contentAlignment = Alignment.CenterEnd,
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(actionLayout.slotGap),
-                                ) {
-                                    insideShortcuts.forEach { action ->
-                                        Box(
-                                            modifier = Modifier.size(actionLayout.slotWidth),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            CustomWidgetButtonIcon(
-                                                action = action,
-                                                iconSize = iconSize,
-                                                iconPackPackage = iconPackPackage,
-                                                tintColor = colors.textIcon,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
                     WidgetVariant.CUSTOM_BUTTONS_ONLY -> {
                         val placeholderIcons =
                             listOf(
@@ -442,6 +402,7 @@ private fun SearchBarWidgetPreview(
                             }
                         }
                     }
+                    WidgetVariant.STANDARD,
                     WidgetVariant.MEDIA_CONTROLS,
                     WidgetVariant.NOTE,
                     WidgetVariant.AT_A_GLANCE,
@@ -458,7 +419,7 @@ private fun SearchBarWidgetPreview(
                     )
                 }
             }
-            sideShortcuts.forEach { action ->
+            searchShortcuts.forEach { action ->
                 PreviewSideButton(actionLayout, colors.background, innerShape) {
                     CustomWidgetButtonIcon(
                         action = action,
