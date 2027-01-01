@@ -529,7 +529,7 @@
     <string name="settings_app_shortcuts_update_success">تم تحديث الاختصار.</string>
     <string name="shortcut_song_search_label">البحث عن الأغاني</string>
     <string name="shortcut_watch_later_label">المشاهدة لاحقاً</string>
-    <string name="shortcut_google_tv_remote_label">جهاز تحكم Google TV</string>
+    <string name="shortcut_google_tv_remote_label">جهاز تحكم التلفزيون</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1543,7 +1543,7 @@
     <string name="widget_custom_button_choose_colour">اختيار لون المجلد</string>
     <string name="widget_custom_buttons_dialog_hint">ابحث عن التطبيقات، واختصارات التطبيقات، وجهات الاتصال، والملفات، والمجلدات، والملاحظات، وإعدادات الجهاز.</string>
     <string name="widget_custom_buttons_dialog_title">اختر الإجراء</string>
-    <string name="widget_custom_buttons_no_results">لم يتم العثور على أي نتائج.</string>
+    <string name="widget_custom_buttons_no_results">لم يتم العثور على أي نتائج</string>
     <string name="widget_custom_buttons_filter_all">الكل</string>
     <string name="media_command_play_pause">تشغيل/إيقاف مؤقت</string>
     <string name="media_command_previous">المقطع السابق</string>

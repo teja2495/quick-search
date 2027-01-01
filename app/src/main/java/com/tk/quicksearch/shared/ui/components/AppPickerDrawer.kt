@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.semantics
 import com.tk.quicksearch.shared.ui.theme.AppShapes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -258,10 +259,11 @@ private fun AppPickerDrawerSearchField(
         placeholder =
             search.placeholder?.let {
                 {
+                    // Scrolls when it doesn't fit, and stays still when it does.
                     Text(
                         text = it,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                     )
                 }
             },
@@ -419,7 +421,7 @@ fun BoxScope.AppPickerDrawerMessage(
                 Modifier
                     .align(Alignment.TopCenter)
                     .fillMaxWidth(0.75f)
-                    .padding(top = DesignTokens.SpacingSmall)
+                    .padding(top = DesignTokens.Spacing48)
             } else {
                 Modifier.padding(horizontal = DesignTokens.SpacingMedium)
             },

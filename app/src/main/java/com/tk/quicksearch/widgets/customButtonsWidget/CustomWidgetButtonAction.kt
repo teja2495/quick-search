@@ -525,6 +525,7 @@ private const val KEY_ICON_RES_ID = "iconResId"
 private const val KEY_ICON_BASE64 = "iconBase64"
 private const val KEY_ENABLED = "enabled"
 private const val KEY_INTENTS = "intents"
+private const val KEY_INTENT_CLEAR_TASK = "clearTask"
 private const val KEY_NOTE_ID = "noteId"
 private const val KEY_MARKDOWN_CONTENT = "markdownContent"
 
@@ -606,6 +607,9 @@ private fun intentsToJson(intents: List<Intent>): JSONArray =
             if (!intent.dataString.isNullOrBlank()) {
                 json.put(KEY_INTENT_DATA, intent.dataString)
             }
+            if (intent.flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0) {
+                json.put(KEY_INTENT_CLEAR_TASK, true)
+            }
             val extrasJson = bundleToJson(intent.extras)
             if (extrasJson != null && extrasJson.length() > 0) {
                 json.put(KEY_INTENT_EXTRAS, extrasJson)
@@ -632,6 +636,10 @@ private fun jsonToIntents(array: JSONArray?): List<Intent> {
         }
         json.optString(KEY_INTENT_DATA).takeIf { it.isNotBlank() }?.let { data ->
             intent.data = Uri.parse(data)
+        }
+        if (json.optBoolean(KEY_INTENT_CLEAR_TASK)) {
+            // Clearing the task only works together with a new task.
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         }
         val extrasJson = json.optJSONArray(KEY_INTENT_EXTRAS)
         if (extrasJson != null) {

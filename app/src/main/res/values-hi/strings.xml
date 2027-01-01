@@ -521,7 +521,7 @@
     <string name="settings_app_shortcuts_update_success">शॉर्टकट अपडेट हो गया।</string>
     <string name="shortcut_song_search_label">गीत खोज</string>
     <string name="shortcut_watch_later_label">बाद में देखें</string>
-    <string name="shortcut_google_tv_remote_label">Google TV रिमोट</string>
+    <string name="shortcut_google_tv_remote_label">टीवी रिमोट</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1475,7 +1475,7 @@
     <string name="widget_custom_button_choose_colour">फ़ोल्डर का रंग चुनें</string>
     <string name="widget_custom_buttons_dialog_hint">ऐप्स, ऐप शॉर्टकट्स, कॉन्टैक्ट्स, फाइलें, फोल्डर्स, नोट्स और डिवाइस सेटिंग्स खोजें।</string>
     <string name="widget_custom_buttons_dialog_title">क्रिया चुनें</string>
-    <string name="widget_custom_buttons_no_results">कोई परिणाम नहीं मिला।</string>
+    <string name="widget_custom_buttons_no_results">कोई परिणाम नहीं मिला</string>
     <string name="widget_custom_buttons_filter_all">सभी</string>
     <string name="media_command_play_pause">प्ले/पॉज़</string>
     <string name="media_command_previous">पिछला ट्रैक</string>

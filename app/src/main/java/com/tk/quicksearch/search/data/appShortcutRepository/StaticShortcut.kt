@@ -21,6 +21,7 @@ import android.content.Context
 import java.io.ByteArrayOutputStream
 
 private const val CUSTOM_SHORTCUT_ID_PREFIX = "custom_"
+internal const val WATCH_LATER_SHORTCUT_ID = "watch_later"
 
 private data class HardcodedShortcutDefinition(
     val id: String,
@@ -86,7 +87,7 @@ private val HARDCODED_SHORTCUT_DEFINITIONS =
             iconDrawableResId = R.drawable.google_lens,
         ),
         HardcodedShortcutDefinition(
-            id = "watch_later",
+            id = WATCH_LATER_SHORTCUT_ID,
             packageName = "com.google.android.youtube",
             shortLabelResId = R.string.shortcut_watch_later_label,
             intentAction = Intent.ACTION_VIEW,

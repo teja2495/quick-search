@@ -521,7 +521,7 @@
     <string name="settings_app_shortcuts_update_success">Kısayol güncellendi.</string>
     <string name="shortcut_song_search_label">Şarkı arama</string>
     <string name="shortcut_watch_later_label">Daha sonra izle</string>
-    <string name="shortcut_google_tv_remote_label">Google TV kumandası</string>
+    <string name="shortcut_google_tv_remote_label">TV kumandası</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1475,7 +1475,7 @@
     <string name="widget_custom_button_choose_colour">Klasör rengini seç</string>
     <string name="widget_custom_buttons_dialog_hint">Uygulamalar, Uygulama Kısayolları, Kişiler, Dosyalar, Klasörler, Notlar &amp; Cihaz ayarlarında arama yap.</string>
     <string name="widget_custom_buttons_dialog_title">İşlem seç</string>
-    <string name="widget_custom_buttons_no_results">Sonuç bulunamadı.</string>
+    <string name="widget_custom_buttons_no_results">Sonuç bulunamadı</string>
     <string name="widget_custom_buttons_filter_all">Tümü</string>
     <string name="media_command_play_pause">Oynat/Duraklat</string>
     <string name="media_command_previous">Önceki Parça</string>

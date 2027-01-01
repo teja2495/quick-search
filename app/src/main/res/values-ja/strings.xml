@@ -523,7 +523,7 @@
     <string name="settings_app_shortcuts_update_success">ショートカットを更新しました。</string>
     <string name="shortcut_song_search_label">曲名検索</string>
     <string name="shortcut_watch_later_label">後で見る</string>
-    <string name="shortcut_google_tv_remote_label">Google TV リモコン</string>
+    <string name="shortcut_google_tv_remote_label">テレビのリモコン</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1474,7 +1474,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_custom_button_choose_colour">フォルダの色を選択</string>
     <string name="widget_custom_buttons_dialog_hint">アプリ、ショートカット、連絡先、ファイル、フォルダ、メモ、端末設定を検索。</string>
     <string name="widget_custom_buttons_dialog_title">アクションを選択</string>
-    <string name="widget_custom_buttons_no_results">結果が見つかりませんでした。</string>
+    <string name="widget_custom_buttons_no_results">結果が見つかりませんでした</string>
     <string name="widget_custom_buttons_filter_all">すべて</string>
     <string name="media_command_play_pause">再生/一時停止</string>
     <string name="media_command_previous">前のトラック</string>

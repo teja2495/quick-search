@@ -521,7 +521,7 @@
     <string name="settings_app_shortcuts_update_success">شارٹ کٹ اپ ڈیٹ ہو گیا۔</string>
     <string name="shortcut_song_search_label">گانے کی تلاش</string>
     <string name="shortcut_watch_later_label">بعد میں دیکھیں</string>
-    <string name="shortcut_google_tv_remote_label">Google TV ریموٹ</string>
+    <string name="shortcut_google_tv_remote_label">ٹی وی ریموٹ</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1475,7 +1475,7 @@
     <string name="widget_custom_button_choose_colour">فولڈر کا رنگ منتخب کریں</string>
     <string name="widget_custom_buttons_dialog_hint">ایپس، ایپ شارٹ کٹس، روابط، فائلز، فولڈرز، نوٹس اور ڈیوائس کی ترتیبات تلاش کریں۔</string>
     <string name="widget_custom_buttons_dialog_title">ایکشن کو منتخب کریں</string>
-    <string name="widget_custom_buttons_no_results">کوئی نتیجہ نہیں ملا۔</string>
+    <string name="widget_custom_buttons_no_results">کوئی نتیجہ نہیں ملا</string>
     <string name="widget_custom_buttons_filter_all">تمام</string>
     <string name="media_command_play_pause">چلائیں/روکیں</string>
     <string name="media_command_previous">پچھلا ٹریک</string>

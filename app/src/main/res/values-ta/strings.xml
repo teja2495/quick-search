@@ -521,7 +521,7 @@
     <string name="settings_app_shortcuts_update_success">குறுக்குவழி புதுப்பிக்கப்பட்டது.</string>
     <string name="shortcut_song_search_label">பாடல் தேடல்</string>
     <string name="shortcut_watch_later_label">பிறகு பார்க்கவும்</string>
-    <string name="shortcut_google_tv_remote_label">Google TV ரிமோட்</string>
+    <string name="shortcut_google_tv_remote_label">டிவி ரிமோட்</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1475,7 +1475,7 @@
     <string name="widget_custom_button_choose_colour">கோப்புறையின் நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="widget_custom_buttons_dialog_hint">ஆப்ஸ், பயன்பாட்டுக் குறுக்குவழிகள், தொடர்புகள், கோப்புகள், கோப்புறைகள், குறிப்புகள் &amp; சாதன அமைப்புகளைத் தேடுங்கள்.</string>
     <string name="widget_custom_buttons_dialog_title">செயலைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="widget_custom_buttons_no_results">முடிவுகள் எதுவும் கிடைக்கவில்லை.</string>
+    <string name="widget_custom_buttons_no_results">முடிவுகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="widget_custom_buttons_filter_all">அனைத்து</string>
     <string name="media_command_play_pause">இயக்கு/இடைநிறுத்து</string>
     <string name="media_command_previous">முந்தைய ட்ராக்</string>

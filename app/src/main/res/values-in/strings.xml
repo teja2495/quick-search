@@ -520,7 +520,7 @@
     <string name="settings_app_shortcuts_update_success">Pintasan berhasil diperbarui.</string>
     <string name="shortcut_song_search_label">Pencarian Lagu</string>
     <string name="shortcut_watch_later_label">Tonton Nanti</string>
-    <string name="shortcut_google_tv_remote_label">Remote Google TV</string>
+    <string name="shortcut_google_tv_remote_label">Remote TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1469,7 +1469,7 @@
     <string name="widget_custom_button_choose_colour">Pilih warna folder</string>
     <string name="widget_custom_buttons_dialog_hint">Cari Aplikasi, Pintasan Aplikasi, Kontak, File, Folder, Catatan &amp; Pengaturan perangkat.</string>
     <string name="widget_custom_buttons_dialog_title">Pilih Tindakan</string>
-    <string name="widget_custom_buttons_no_results">Hasil tidak ditemukan.</string>
+    <string name="widget_custom_buttons_no_results">Hasil tidak ditemukan</string>
     <string name="widget_custom_buttons_filter_all">Semua</string>
     <string name="media_command_play_pause">Putar/Jeda</string>
     <string name="media_command_previous">Trek Sebelumnya</string>

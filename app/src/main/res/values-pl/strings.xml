@@ -528,7 +528,7 @@
     <string name="settings_app_shortcuts_update_success">Zaktualizowano skrót.</string>
     <string name="shortcut_song_search_label">Wyszukiwanie utworów</string>
     <string name="shortcut_watch_later_label">Do obejrzenia</string>
-    <string name="shortcut_google_tv_remote_label">Pilot Google TV</string>
+    <string name="shortcut_google_tv_remote_label">Pilot do TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1515,7 +1515,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_custom_button_choose_colour">Wybierz kolor folderu</string>
     <string name="widget_custom_buttons_dialog_hint">Szukaj aplikacji, skrótów aplikacji, kontaktów, plików, folderów, notatek i ustawień urządzenia.</string>
     <string name="widget_custom_buttons_dialog_title">Wybierz działanie</string>
-    <string name="widget_custom_buttons_no_results">Nie znaleziono wyników.</string>
+    <string name="widget_custom_buttons_no_results">Nie znaleziono wyników</string>
     <string name="widget_custom_buttons_filter_all">Wszystkie</string>
     <string name="media_command_play_pause">Odtwórz/Wstrzymaj</string>
     <string name="media_command_previous">Poprzedni utwór</string>

@@ -521,7 +521,7 @@
     <string name="settings_app_shortcuts_update_success">Verknüpfung aktualisiert.</string>
     <string name="shortcut_song_search_label">Songsuche</string>
     <string name="shortcut_watch_later_label">Später ansehen</string>
-    <string name="shortcut_google_tv_remote_label">Google TV-Fernbedienung</string>
+    <string name="shortcut_google_tv_remote_label">TV-Fernbedienung</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1475,7 +1475,7 @@
     <string name="widget_custom_button_choose_colour">Ordnerfarbe wählen</string>
     <string name="widget_custom_buttons_dialog_hint">Suche nach Apps, App-Verknüpfungen, Kontakten, Dateien, Ordnern, Notizen &amp; Geräteeinstellungen.</string>
     <string name="widget_custom_buttons_dialog_title">Aktion auswählen</string>
-    <string name="widget_custom_buttons_no_results">Keine Ergebnisse gefunden.</string>
+    <string name="widget_custom_buttons_no_results">Keine Ergebnisse gefunden</string>
     <string name="widget_custom_buttons_filter_all">Alle</string>
     <string name="media_command_play_pause">Wiedergabe/Pause</string>
     <string name="media_command_previous">Vorheriger Titel</string>

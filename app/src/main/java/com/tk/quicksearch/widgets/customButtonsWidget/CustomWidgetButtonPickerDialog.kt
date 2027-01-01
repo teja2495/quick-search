@@ -8,7 +8,8 @@ import android.util.Base64
 import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -16,16 +17,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
@@ -34,7 +40,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.annotation.StringRes
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import com.tk.quicksearch.shared.ui.components.AppPickerDrawer
 import com.tk.quicksearch.shared.ui.components.AppPickerDrawerRowSpacing
 import com.tk.quicksearch.shared.ui.components.AppPickerDrawerMessage
@@ -42,9 +47,14 @@ import com.tk.quicksearch.shared.ui.components.AppPickerDrawerRow
 import com.tk.quicksearch.shared.ui.components.AppPickerDrawerSearch
 import com.tk.quicksearch.shared.ui.components.TipBanner
 import com.tk.quicksearch.R
+import com.tk.quicksearch.search.core.SearchSection
 import com.tk.quicksearch.search.core.SearchUiState
 import com.tk.quicksearch.search.data.appShortcutRepository.StaticShortcut
+import com.tk.quicksearch.search.data.appShortcutRepository.WATCH_LATER_SHORTCUT_ID
+import com.tk.quicksearch.search.data.appShortcutRepository.loadHardcodedShortcuts
 import com.tk.quicksearch.search.data.appShortcutRepository.rememberShortcutIcon
+import com.tk.quicksearch.search.data.appShortcutRepository.shortcutDisplayName
+import com.tk.quicksearch.search.data.appShortcutRepository.shortcutKey
 import com.tk.quicksearch.search.deviceSettings.DeviceSetting
 import com.tk.quicksearch.search.models.AppInfo
 import com.tk.quicksearch.search.models.ContactInfo
@@ -54,6 +64,9 @@ import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.widgets.utils.WidgetConfigConstants
 import java.io.ByteArrayOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun CustomWidgetButtonPickerDialog(
@@ -65,7 +78,7 @@ fun CustomWidgetButtonPickerDialog(
     onSelect: (CustomWidgetButtonAction) -> Unit,
     title: String? = null,
     tipText: String? = null,
-    // When set, shown inside the search field in place of the hint text below it.
+    // Shown inside the search field in place of the default list of what can be searched.
     searchPlaceholder: String? = null,
     // When set and an action is assigned, the tip is replaced by the current action and a Reset button.
     // Reset leaves the picker open; pass the updated (null) [currentAction] to bring the tip back.
@@ -73,8 +86,9 @@ fun CustomWidgetButtonPickerDialog(
 ) {
     val context = LocalContext.current
     var query by remember { mutableStateOf(TextFieldValue("")) }
-    var selectedFilter by rememberSaveable { mutableStateOf(CustomWidgetResultFilter.ALL.id) }
-    val resultFilter = CustomWidgetResultFilter.entries.firstOrNull { it.id == selectedFilter } ?: CustomWidgetResultFilter.ALL
+    // One page per filter chip, so swiping the list moves between chips.
+    val pagerState = rememberPagerState { CustomWidgetResultFilter.entries.size }
+    val scope = rememberCoroutineScope()
     val keyboardController = LocalSoftwareKeyboardController.current
 
     LaunchedEffect(Unit) { onQueryChange("") }
@@ -91,13 +105,35 @@ fun CustomWidgetButtonPickerDialog(
     }
 
     val results =
-        remember(searchState, query.text, selectedFilter) {
+        remember(searchState, query.text) {
             if (query.text.trim().isEmpty()) {
                 emptyList()
             } else {
-                buildCustomWidgetSearchResults(searchState, query.text, context).filter(resultFilter.matches)
+                buildCustomWidgetSearchResults(searchState, query.text, context)
             }
         }
+
+    // Listed before anything is typed, so they can be picked without knowing what to search for.
+    val builtInResults by
+        produceState(initialValue = allCommandResults(context), context) {
+            value = allCommandResults(context) + withContext(Dispatchers.IO) { builtInShortcutResults(context) }
+        }
+
+    // Each tab's full list, loaded the first time that tab is opened.
+    val sectionResults = remember { mutableStateMapOf<SearchSection, List<CustomWidgetSearchResult>>() }
+
+    val resultRow: @Composable (CustomWidgetSearchResult) -> Unit = { result ->
+        CustomWidgetSearchResultRow(
+            result = result,
+            iconPackPackage = iconPackPackage,
+            isSelected = currentAction?.matchesResult(result) == true,
+            onClick = {
+                val action = result.toPersistedAction(context)
+                clearQueryForClose()
+                onSelect(action)
+            },
+        )
+    }
 
     AppPickerDrawer(
         title = title ?: stringResource(R.string.widget_custom_buttons_dialog_title),
@@ -111,73 +147,99 @@ fun CustomWidgetButtonPickerDialog(
                         onQueryChange(it.text)
                     }
                 },
-                placeholder = searchPlaceholder,
+                placeholder = searchPlaceholder ?: stringResource(R.string.widget_custom_buttons_dialog_hint),
                 autoFocus = true,
             ),
         dismissOnClickOutside = false,
         onDismissStarted = clearQueryForClose,
         header = {
             CustomWidgetResultFilterChips(
-                selectedFilter = resultFilter,
-                onFilterSelected = { selectedFilter = it.id },
+                selectedIndex = pagerState.targetPage,
+                onFilterSelected = { index -> scope.launch { pagerState.animateScrollToPage(index) } },
             )
         },
     ) {
-        when {
-            query.text.trim().isEmpty() -> {
-                Column(
-                    modifier =
-                        Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .padding(top = DesignTokens.SpacingSmall),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(DesignTokens.SpacingXXLarge),
-                ) {
-                    if (searchPlaceholder == null) {
-                        Text(
-                            text = stringResource(R.string.widget_custom_buttons_dialog_hint),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(0.75f),
-                        )
-                    }
-                    if (currentAction != null && onReset != null) {
-                        CustomWidgetCurrentActionCard(
-                            action = currentAction,
-                            iconPackPackage = iconPackPackage,
-                            onReset = onReset,
-                        )
-                    } else tipText?.let {
-                        TipBanner(
-                            text = it,
-                            icon = MaterialSymbols.Info,
-                            showDismissButton = false,
-                        )
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize(),
+            pageSpacing = DesignTokens.ContentHorizontalPadding,
+            key = { CustomWidgetResultFilter.entries[it].id },
+        ) { page ->
+            val filter = CustomWidgetResultFilter.entries[page]
+            val isQueryEmpty = query.text.trim().isEmpty()
+            val section = filter.section
+            if (section != null) {
+                // Apps come from the search state, which can still be loading when the drawer opens.
+                val loadedApps = if (section == SearchSection.APPS) searchState.allApps else null
+                LaunchedEffect(section, loadedApps) {
+                    if (loadedApps?.isEmpty() == true) return@LaunchedEffect
+                    if (loadedApps != null || section !in sectionResults) {
+                        sectionResults[section] = loadCustomWidgetSectionResults(section, searchState, context)
                     }
                 }
             }
-
-            results.isEmpty() ->
-                AppPickerDrawerMessage(text = stringResource(R.string.widget_custom_buttons_no_results))
-
-            else -> {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(AppPickerDrawerRowSpacing)) {
-                    itemsIndexed(results) { _, result ->
-                        CustomWidgetSearchResultRow(
-                            result = result,
-                            iconPackPackage = iconPackPackage,
-                            isSelected = currentAction?.matchesResult(result) == true,
-                            onClick = {
-                                val action = result.toPersistedAction(context)
-                                clearQueryForClose()
-                                onSelect(action)
-                            },
-                        )
+            val listedResults = section?.let { sectionResults[it] }
+            val pageResults =
+                remember(filter, isQueryEmpty, results, builtInResults, listedResults) {
+                    when {
+                        !isQueryEmpty -> results.filter(filter.matches)
+                        section == null -> builtInResults.filterNot { it.isSearchOnlyInAll() }
+                        else -> listedResults.orEmpty()
+                    }
+                }
+            val isLoaded = !isQueryEmpty || section == null || listedResults != null
+            Box(modifier = Modifier.fillMaxSize()) {
+                if (isLoaded && pageResults.isEmpty()) {
+                    AppPickerDrawerMessage(stringResource(R.string.widget_custom_buttons_no_results), centered = true)
+                } else {
+                    // Typing after scrolling down the full list starts the results at the top.
+                    key(isQueryEmpty) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(AppPickerDrawerRowSpacing),
+                        ) {
+                            if (isQueryEmpty && ((currentAction != null && onReset != null) || tipText != null)) {
+                                item(key = "intro") {
+                                    CustomWidgetPickerIntro(
+                                        currentAction = currentAction,
+                                        iconPackPackage = iconPackPackage,
+                                        tipText = tipText,
+                                        onReset = onReset,
+                                    )
+                                }
+                            }
+                            // Unkeyed while searching, so new results start at the top instead of
+                            // following the row that was first before.
+                            items(pageResults, key = if (isQueryEmpty) ({ it.stableKey }) else null) { resultRow(it) }
+                        }
                     }
                 }
             }
+        }
+    }
+}
+
+/** The current action with its Reset button, or the tip when there is none. */
+@Composable
+private fun CustomWidgetPickerIntro(
+    currentAction: CustomWidgetButtonAction?,
+    iconPackPackage: String?,
+    tipText: String?,
+    onReset: (() -> Unit)?,
+) {
+    Box(modifier = Modifier.fillMaxWidth().padding(vertical = DesignTokens.SpacingSmall)) {
+        if (currentAction != null && onReset != null) {
+            CustomWidgetCurrentActionCard(
+                action = currentAction,
+                iconPackPackage = iconPackPackage,
+                onReset = onReset,
+            )
+        } else if (tipText != null) {
+            TipBanner(
+                text = tipText,
+                icon = MaterialSymbols.Info,
+                showDismissButton = false,
+            )
         }
     }
 }
@@ -191,6 +253,7 @@ private fun CustomWidgetSearchResultRow(
 ) {
     AppPickerDrawerRow(
         title = result.displayLabel(),
+        subtitle = result.appLabel(),
         selected = isSelected,
         onClick = onClick,
         leading = { CustomWidgetSearchResultIcon(result = result, iconPackPackage = iconPackPackage) },
@@ -200,40 +263,49 @@ private fun CustomWidgetSearchResultRow(
 private data class CustomWidgetResultFilter(
     val id: String,
     @StringRes val labelRes: Int,
+    /** The section whose items the tab lists before a query is typed; null for All. */
+    val section: SearchSection?,
     val matches: (CustomWidgetSearchResult) -> Boolean,
 ) {
     companion object {
-        val ALL = CustomWidgetResultFilter("all", R.string.widget_custom_buttons_filter_all) { true }
+        val ALL = CustomWidgetResultFilter("all", R.string.widget_custom_buttons_filter_all, null) { true }
         val entries = listOf(
             ALL,
-            CustomWidgetResultFilter("app", R.string.section_apps) { it is CustomWidgetSearchResult.App },
-            CustomWidgetResultFilter("shortcut", R.string.section_app_shortcuts) { it is CustomWidgetSearchResult.AppShortcut },
-            CustomWidgetResultFilter("contact", R.string.contacts_action_button_contacts) { it is CustomWidgetSearchResult.Contact },
-            CustomWidgetResultFilter("file", R.string.section_files) { it is CustomWidgetSearchResult.File },
-            CustomWidgetResultFilter("setting", R.string.section_settings) { it is CustomWidgetSearchResult.Setting },
-            CustomWidgetResultFilter("note", R.string.section_notes) { it is CustomWidgetSearchResult.Note },
-        ) + CustomWidgetButtonType.entries.filter { it.command != null }.map { type ->
-            CustomWidgetResultFilter(type.value, type.categoryRes) {
-                it is CustomWidgetSearchResult.Command && it.action.type == type
-            }
-        }
+            CustomWidgetResultFilter("app", R.string.section_apps, SearchSection.APPS) { it is CustomWidgetSearchResult.App },
+            CustomWidgetResultFilter("shortcut", R.string.section_app_shortcuts, SearchSection.APP_SHORTCUTS) { it is CustomWidgetSearchResult.AppShortcut },
+            CustomWidgetResultFilter("contact", R.string.contacts_action_button_contacts, SearchSection.CONTACTS) { it is CustomWidgetSearchResult.Contact },
+            CustomWidgetResultFilter("file", R.string.section_files, SearchSection.FILES) { it is CustomWidgetSearchResult.File },
+            CustomWidgetResultFilter("setting", R.string.section_settings, SearchSection.SETTINGS) { it is CustomWidgetSearchResult.Setting },
+            CustomWidgetResultFilter("note", R.string.section_notes, SearchSection.NOTES) { it is CustomWidgetSearchResult.Note },
+        )
     }
 }
 
 @Composable
 private fun CustomWidgetResultFilterChips(
-    selectedFilter: CustomWidgetResultFilter,
-    onFilterSelected: (CustomWidgetResultFilter) -> Unit,
+    selectedIndex: Int,
+    onFilterSelected: (Int) -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    // Bring the selected chip into view, after the chip before it, when a swipe picks one off screen.
+    LaunchedEffect(selectedIndex) {
+        val layoutInfo = listState.layoutInfo
+        val chip = layoutInfo.visibleItemsInfo.firstOrNull { it.index == selectedIndex }
+        val isFullyVisible =
+            chip != null &&
+                chip.offset >= layoutInfo.viewportStartOffset &&
+                chip.offset + chip.size <= layoutInfo.viewportEndOffset
+        if (!isFullyVisible) listState.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0))
+    }
     LazyRow(
+        state = listState,
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(DesignTokens.SpacingSmall),
     ) {
-        items(CustomWidgetResultFilter.entries) { filter ->
-            val selected = filter == selectedFilter
+        itemsIndexed(CustomWidgetResultFilter.entries) { index, filter ->
             AppFilterChip(
-                selected = selected,
-                onClick = { onFilterSelected(filter) },
+                selected = index == selectedIndex,
+                onClick = { onFilterSelected(index) },
                 label = stringResource(filter.labelRes),
                 unselectedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -268,7 +340,20 @@ private fun CustomWidgetSearchResultIcon(
     )
 }
 
-private sealed class CustomWidgetSearchResult {
+internal sealed class CustomWidgetSearchResult {
+    /** Identifies the row in a list. */
+    val stableKey: String
+        get() =
+            when (this) {
+                is App -> "app:${app.launchCountKey()}"
+                is AppShortcut -> "shortcut:${shortcutKey(shortcut)}"
+                is Contact -> "contact:${contact.contactId}"
+                is File -> "file:${file.uri}"
+                is Setting -> "setting:${setting.id}"
+                is Note -> "note:${note.noteId}"
+                is Command -> "command:${action.type}:${action.commandId}"
+            }
+
     data class App(
         val app: AppInfo,
     ) : CustomWidgetSearchResult()
@@ -302,10 +387,7 @@ private sealed class CustomWidgetSearchResult {
             }
 
             is AppShortcut -> {
-                val label = shortcut.shortLabel?.takeIf { it.isNotBlank() }
-                    ?: shortcut.longLabel?.takeIf { it.isNotBlank() } ?: shortcut.id
-                val appName = shortcut.appLabel.takeIf { it.isNotBlank() }
-                if (appName != null) "$label ($appName)" else label
+                shortcutDisplayName(shortcut)
             }
 
             is Contact -> {
@@ -326,6 +408,9 @@ private sealed class CustomWidgetSearchResult {
 
             is Command -> action.displayLabel()
         }
+
+    /** The app a shortcut belongs to, shown under its name. */
+    fun appLabel(): String? = (this as? AppShortcut)?.shortcut?.appLabel?.takeIf { it.isNotBlank() }
 
     fun toAction(): CustomWidgetButtonAction =
         when (this) {
@@ -504,18 +589,39 @@ private fun buildCustomWidgetSearchResults(
 private fun matchingCommandResults(context: Context, query: String): List<CustomWidgetSearchResult.Command> {
     val normalizedQuery = query.trim().lowercase()
     if (normalizedQuery.isEmpty()) return emptyList()
-    return buildList {
+    return commandResults(context) { choice, label ->
+        (choice.keywords + label.lowercase()).joinToString(" ").contains(normalizedQuery)
+    }
+}
+
+private fun allCommandResults(context: Context): List<CustomWidgetSearchResult> = commandResults(context) { _, _ -> true }
+
+private fun commandResults(
+    context: Context,
+    matches: (WidgetCommandChoice, String) -> Boolean,
+): List<CustomWidgetSearchResult.Command> =
+    buildList {
         for (type in CustomWidgetButtonType.entries) {
             for (choice in type.command?.choices.orEmpty()) {
                 val label = context.getString(choice.labelRes)
-                val haystack = (choice.keywords + label.lowercase()).joinToString(" ")
-                if (haystack.contains(normalizedQuery)) {
+                if (matches(choice, label)) {
                     add(CustomWidgetSearchResult.Command(CustomWidgetButtonAction.Command(type, choice.id, label)))
                 }
             }
         }
     }
-}
+
+/** Built-in shortcuts the All tab leaves out until the user searches for them. */
+private fun CustomWidgetSearchResult.isSearchOnlyInAll(): Boolean =
+    this is CustomWidgetSearchResult.AppShortcut && shortcut.id == WATCH_LATER_SHORTCUT_ID
+
+/** Shortcuts Quick Search defines itself, such as Google Lens, for the apps that are installed. */
+private fun builtInShortcutResults(context: Context): List<CustomWidgetSearchResult> =
+    loadHardcodedShortcuts(
+        existingStaticShortcuts = emptyList(),
+        context = context,
+        packageManager = context.packageManager,
+    ).map { CustomWidgetSearchResult.AppShortcut(it) }
 
 private fun CustomWidgetButtonAction.matchesResult(result: CustomWidgetSearchResult): Boolean =
     when (result) {

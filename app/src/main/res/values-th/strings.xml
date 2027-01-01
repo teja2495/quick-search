@@ -496,7 +496,7 @@
     <string name="settings_app_shortcuts_update_success">อัปเดตทางลัดแล้ว</string>
     <string name="shortcut_song_search_label">ค้นหาเพลง</string>
     <string name="shortcut_watch_later_label">ดูภายหลัง</string>
-    <string name="shortcut_google_tv_remote_label">รีโมต Google TV</string>
+    <string name="shortcut_google_tv_remote_label">รีโมตทีวี</string>
     <string name="contact_method_call_label">โทร</string>
     <string name="contact_action_new_contact">รายชื่อติดต่อใหม่</string>
     <string name="contact_method_email_label">อีเมล</string>

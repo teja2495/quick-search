@@ -519,7 +519,7 @@
     <string name="settings_app_shortcuts_update_success">Đã cập nhật lối tắt.</string>
     <string name="shortcut_song_search_label">Tìm kiếm bài hát</string>
     <string name="shortcut_watch_later_label">Xem sau</string>
-    <string name="shortcut_google_tv_remote_label">Điều khiển Google TV</string>
+    <string name="shortcut_google_tv_remote_label">Điều khiển TV</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1458,7 +1458,7 @@
     <string name="widget_custom_button_choose_colour">Chọn màu thư mục</string>
     <string name="widget_custom_buttons_dialog_hint">Tìm kiếm Ứng dụng, Lối tắt ứng dụng, Danh bạ, Tệp, Thư mục, Ghi chú &amp; cài đặt Thiết bị.</string>
     <string name="widget_custom_buttons_dialog_title">Chọn hành động</string>
-    <string name="widget_custom_buttons_no_results">Không tìm thấy kết quả nào.</string>
+    <string name="widget_custom_buttons_no_results">Không tìm thấy kết quả nào</string>
     <string name="widget_custom_buttons_filter_all">Tất cả</string>
     <string name="media_command_play_pause">Phát/Tạm dừng</string>
     <string name="media_command_previous">Bản nhạc trước</string>

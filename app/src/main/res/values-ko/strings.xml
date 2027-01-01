@@ -518,7 +518,7 @@
     <string name="settings_app_shortcuts_update_success">바로가기를 업데이트했습니다.</string>
     <string name="shortcut_song_search_label">노래 검색</string>
     <string name="shortcut_watch_later_label">나중에 볼 동영상</string>
-    <string name="shortcut_google_tv_remote_label">Google TV 리모컨</string>
+    <string name="shortcut_google_tv_remote_label">TV 리모컨</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1457,7 +1457,7 @@
     <string name="widget_custom_button_choose_colour">폴더 색상 선택</string>
     <string name="widget_custom_buttons_dialog_hint">앱, 앱 바로가기, 연락처, 파일, 폴더, 메모 및 기기 설정 검색</string>
     <string name="widget_custom_buttons_dialog_title">동작 선택</string>
-    <string name="widget_custom_buttons_no_results">검색 결과가 없습니다.</string>
+    <string name="widget_custom_buttons_no_results">검색 결과가 없습니다</string>
     <string name="widget_custom_buttons_filter_all">전체</string>
     <string name="media_command_play_pause">재생/일시중지</string>
     <string name="media_command_previous">이전 트랙</string>

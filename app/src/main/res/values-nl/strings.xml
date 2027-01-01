@@ -524,7 +524,7 @@
     <string name="settings_app_shortcuts_update_success">Snelkoppeling bijgewerkt.</string>
     <string name="shortcut_song_search_label">Nummer zoeken</string>
     <string name="shortcut_watch_later_label">Later bekijken</string>
-    <string name="shortcut_google_tv_remote_label">Google TV-afstandsbediening</string>
+    <string name="shortcut_google_tv_remote_label">Tv-afstandsbediening</string>
 
     <!-- ============================================================================
          Contacts &amp; Calls
@@ -1481,7 +1481,7 @@ www.google.com/search?q={{query}}</string>
     <string name="widget_custom_button_choose_colour">Mapkleur kiezen</string>
     <string name="widget_custom_buttons_dialog_hint">Zoek apps, app-snelkoppelingen, contacten, bestanden, mappen, notities en apparaatinstellingen.</string>
     <string name="widget_custom_buttons_dialog_title">Actie selecteren</string>
-    <string name="widget_custom_buttons_no_results">Geen resultaten gevonden.</string>
+    <string name="widget_custom_buttons_no_results">Geen resultaten gevonden</string>
     <string name="widget_custom_buttons_filter_all">Alles</string>
     <string name="media_command_play_pause">Afspelen/Pauzeren</string>
     <string name="media_command_previous">Vorig nummer</string>
