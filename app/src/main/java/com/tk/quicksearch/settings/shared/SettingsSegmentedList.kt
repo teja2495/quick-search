@@ -3,6 +3,7 @@ package com.tk.quicksearch.settings.shared
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -22,6 +23,8 @@ fun SettingsSegmentNavigationRow(
     item: SettingsCardItem,
     index: Int,
     count: Int,
+    /** Shows [SettingsCardItem.actionIcon] at the end, to match neighboring rows that have one. */
+    showActionIcon: Boolean = false,
 ) {
     SegmentedTile(
         index = index,
@@ -32,6 +35,18 @@ fun SettingsSegmentNavigationRow(
             title = item.title,
             description = item.description,
             leading = { SettingsIconBadge(item) },
+            trailing =
+                if (showActionIcon) {
+                    {
+                        Icon(
+                            imageVector = item.actionIcon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    null
+                },
         )
     }
 }

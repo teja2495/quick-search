@@ -32,14 +32,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -296,23 +294,27 @@ class ExpandableCardStackScope internal constructor() {
  * [DesignTokens.SpacingLarge] around it, animated on the default spatial spring. Cards that
  * aren't [ExpandableSegmentedGroup]s keep their own shape but still get the spacing; pass false.
  *
- * On pages that keep one card open at a time, pass the page's scroll state as [holdOpenedCardIn]:
- * when opening a card closes one above it, the page scrolls by the height lost, so the tapped
- * title stays under the finger (as far as the top of the page allows).
+ * On pages that keep one card open at a time, pass the page's scroll state as
+ * [scrollOpenedCardToTopIn] to glide each opened card to the top of the page. The stack must be
+ * the first thing in the scrolled content.
  */
 @Composable
 fun ExpandableCardStack(
     modifier: Modifier = Modifier,
-    holdOpenedCardIn: ScrollState? = null,
+    scrollOpenedCardToTopIn: ScrollState? = null,
     content: ExpandableCardStackScope.() -> Unit,
 ) {
     val cards = ExpandableCardStackScope().apply(content).cards
-    val anchor = remember(holdOpenedCardIn) { holdOpenedCardIn?.let(::OpenedCardAnchor) }
-    if (anchor != null) {
+    val scope = rememberCoroutineScope()
+    val scroller =
+        remember(scrollOpenedCardToTopIn, cards.size) {
+            scrollOpenedCardToTopIn?.let { OpenedCardScroller(it, scope, cards.size) }
+        }
+    if (scroller != null) {
         // Runs before this composition's layout, so the first animated frame is already held.
-        SideEffect { anchor.onExpandedChanged(cards.map { it.first }) }
+        SideEffect { scroller.onExpandedChanged(cards.map { it.first }) }
     }
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = modifier.fillMaxWidth().openedCardTail(scroller)) {
         cards.forEachIndexed { index, (selfExpanded, card) ->
             if (index > 0) {
                 val previousExpanded = cards[index - 1].first
@@ -322,7 +324,7 @@ fun ExpandableCardStack(
                     animationSpec = AppMotion.defaultSpatial(),
                     label = "expandableStackGap",
                 )
-                Spacer(modifier = Modifier.holdBelow(anchor, index).height(gap))
+                Spacer(modifier = Modifier.trackHeight(scroller?.gapHeights, index, scroller).height(gap))
             }
             val slot =
                 ExpandableStackSlot(
@@ -330,54 +332,10 @@ fun ExpandableCardStack(
                     joinsNext = index < cards.lastIndex && !cards[index + 1].first,
                 )
             CompositionLocalProvider(LocalExpandableStackSlot provides slot) {
-                // The card itself sits above only the cards after it.
-                Column(modifier = Modifier.fillMaxWidth().holdBelow(anchor, index + 1)) { card() }
+                Column(
+                    modifier = Modifier.fillMaxWidth().trackHeight(scroller?.cardHeights, index, scroller),
+                ) { card() }
             }
         }
     }
 }
-
-/** Keeps the card that was just opened in place on screen while a card above it closes. */
-private class OpenedCardAnchor(private val scrollState: ScrollState) {
-    private var expanded: List<Boolean> = emptyList()
-    private var heldCard = NO_CARD
-
-    fun onExpandedChanged(current: List<Boolean>) {
-        if (current == expanded) return
-        val opened = current.indices.firstOrNull { current[it] && expanded.getOrNull(it) == false }
-        val closedAbove = opened != null && (0 until opened).any { expanded[it] && !current[it] }
-        heldCard = if (opened != null && closedAbove) opened else NO_CARD
-        expanded = current
-    }
-
-    /** [firstCardBelow] is the first card pushed by the content whose height changed by [delta]. */
-    fun onHeightChanged(firstCardBelow: Int, delta: Int) {
-        if (heldCard == NO_CARD || firstCardBelow > heldCard) return
-        // Unobserved, so scrolling doesn't re-measure the cards.
-        Snapshot.withoutReadObservation { scrollState.dispatchRawDelta(delta.toFloat()) }
-    }
-
-    private companion object {
-        const val NO_CARD = -1
-    }
-}
-
-/**
- * Reports height changes to [anchor] while measuring, which is before the page places its
- * scrolled content, so the scroll and the new height land in the same frame.
- */
-private fun Modifier.holdBelow(anchor: OpenedCardAnchor?, firstCardBelow: Int): Modifier =
-    if (anchor == null) {
-        this
-    } else {
-        composed {
-            val lastHeight = remember(anchor) { intArrayOf(-1) }
-            layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                val delta = placeable.height - lastHeight[0]
-                if (lastHeight[0] >= 0 && delta != 0) anchor.onHeightChanged(firstCardBelow, delta)
-                lastHeight[0] = placeable.height
-                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-            }
-        }
-    }

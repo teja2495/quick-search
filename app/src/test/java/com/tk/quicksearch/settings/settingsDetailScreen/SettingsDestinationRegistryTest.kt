@@ -31,6 +31,13 @@ class SettingsDestinationRegistryTest {
     }
 
     @Test
+    fun toolsReturnsToSearchResultsOnlyWhenOpenedFromIt() {
+        val tools = SettingsDetailType.TOOLS
+        assertEquals(SettingsDetailType.SEARCH_RESULTS, tools.resolveBackDestination(SettingsDetailType.SEARCH_RESULTS))
+        assertNull(tools.resolveBackDestination(SettingsDetailType.CUSTOM_TOOL_EDITOR))
+    }
+
+    @Test
     fun privacyPolicyReturnsToThePageThatOpenedIt() {
         val policy = SettingsDetailType.PRIVACY_POLICY
         assertEquals(SettingsDetailType.PERMISSIONS, policy.resolveBackDestination(SettingsDetailType.PERMISSIONS))

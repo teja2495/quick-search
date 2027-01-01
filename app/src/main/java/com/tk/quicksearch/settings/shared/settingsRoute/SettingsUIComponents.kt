@@ -17,7 +17,11 @@ import com.tk.quicksearch.settings.searchEngineSettings.AliasDisplayType
 import com.tk.quicksearch.settings.searchEngineSettings.AliasCodeDisplay
 import com.tk.quicksearch.shared.ui.components.SegmentedTile
 import com.tk.quicksearch.shared.ui.components.SegmentedGroup
+import com.tk.quicksearch.settings.shared.SettingsCardItem
 import com.tk.quicksearch.settings.shared.SettingsNavigationToggleRow
+import com.tk.quicksearch.settings.shared.SettingsSegmentNavigationRow
+import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
+import com.tk.quicksearch.tools.extensions.ExtensionType
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 
 @Composable
@@ -48,6 +52,8 @@ fun SectionSettingsSection(
     onBookmarksClick: (() -> Unit)? = null,
     appSettingsSubtitle: String? = null,
     onAppSettingsClick: (() -> Unit)? = null,
+    /** When set, a row after the sections opens the Extensions tab. */
+    onExtensionsClick: (() -> Unit)? = null,
     sectionsWithHiddenAlias: Set<SearchSection> = emptySet(),
     modifier: Modifier = Modifier,
     showTitle: Boolean = true,
@@ -61,6 +67,7 @@ fun SectionSettingsSection(
         )
     }
 
+    val rowCount = sectionOrder.size + if (onExtensionsClick != null) 1 else 0
     SegmentedGroup(modifier = Modifier.fillMaxWidth()) {
         sectionOrder.forEachIndexed { index, section ->
             val isSectionEnabled = section !in disabledSections
@@ -78,7 +85,7 @@ fun SectionSettingsSection(
             val aliasTargetId = SearchSectionUiMetadataRegistry.metadataFor(section).aliasTargetId
             val metadata = getSectionMetadata(section)
 
-            SegmentedTile(index = index, count = sectionOrder.size) {
+            SegmentedTile(index = index, count = rowCount) {
                 SettingsNavigationToggleRow(
                     title = metadata.name,
                     checked = isSectionEnabled,
@@ -136,6 +143,20 @@ fun SectionSettingsSection(
                         },
                 )
             }
+        }
+        if (onExtensionsClick != null) {
+            SettingsSegmentNavigationRow(
+                item =
+                    SettingsCardItem(
+                        title = stringResource(R.string.settings_extensions_title),
+                        description = ExtensionType.entries.map { stringResource(it.titleRes) }.joinToString(),
+                        icon = MaterialSymbols.Extension,
+                        actionOnPress = onExtensionsClick,
+                    ),
+                index = sectionOrder.size,
+                count = rowCount,
+                showActionIcon = true,
+            )
         }
     }
 }

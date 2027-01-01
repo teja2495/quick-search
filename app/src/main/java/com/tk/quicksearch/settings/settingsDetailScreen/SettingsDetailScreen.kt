@@ -57,6 +57,7 @@ import com.tk.quicksearch.settings.shared.settingsRoute.SettingsScreenState
 import com.tk.quicksearch.settings.shared.isAppSettingToggleEnabled
 import com.tk.quicksearch.settings.shared.settingsContentWidth
 import com.tk.quicksearch.settings.shared.settingsScrollClip
+import com.tk.quicksearch.settings.toolsSettings.ToolsNavigationMemory
 import com.tk.quicksearch.shared.ui.icons.MaterialSymbols
 import com.tk.quicksearch.shared.ui.theme.DesignTokens
 import com.tk.quicksearch.shared.ui.theme.QuickSearchTheme
@@ -272,6 +273,10 @@ internal fun SettingsDetailLevel1Screen(
                             },
                             onNavigateToBookmarks = {
                                 onNavigateToDetail(SettingsDetailType.BOOKMARKS)
+                            },
+                            onNavigateToExtensions = {
+                                ToolsNavigationMemory.requestExtensionsTab()
+                                onNavigateToDetail(SettingsDetailType.TOOLS)
                             },
                             showAllAppsButton = uiState.showAllAppsButton,
                         )

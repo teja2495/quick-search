@@ -18,6 +18,7 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,7 +59,11 @@ internal fun ColumnScope.ToolsAndExtensionsContent(
     onNavigateToDetail: (SettingsDetailType) -> Unit,
     toolsScrollState: ScrollState,
 ) {
-    val pagerState = rememberPagerState { ToolsPageTab.entries.size }
+    val initialTab =
+        remember {
+            if (ToolsNavigationMemory.consumeExtensionsTabRequest()) ToolsPageTab.EXTENSIONS else ToolsPageTab.TOOLS
+        }
+    val pagerState = rememberPagerState(initialPage = initialTab.ordinal) { ToolsPageTab.entries.size }
     val scope = rememberCoroutineScope()
 
     AppTopAppBar(

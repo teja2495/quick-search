@@ -202,6 +202,7 @@ fun SearchResultsSettingsSection(
     onNavigateToNotes: () -> Unit,
     onNavigateToReminders: () -> Unit = {},
     onNavigateToBookmarks: () -> Unit = {},
+    onNavigateToExtensions: () -> Unit = {},
     showAllAppsButton: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
@@ -289,6 +290,7 @@ fun SearchResultsSettingsSection(
             onRemindersClick = onNavigateToReminders,
             bookmarksSubtitle = stringResource(R.string.settings_bookmarks_view_all_desc),
             onBookmarksClick = onNavigateToBookmarks,
+            onExtensionsClick = onNavigateToExtensions,
             sectionsWithHiddenAlias = buildSet {
                 if (!hasContactPermission) add(SearchSection.CONTACTS)
                 if (!hasFilePermission) add(SearchSection.FILES)

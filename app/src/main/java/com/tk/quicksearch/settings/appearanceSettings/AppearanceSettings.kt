@@ -179,7 +179,7 @@ fun AppearanceSettingsSection(
                         ?: systemIconPackLabel
             }
 
-    ExpandableCardStack(modifier = modifier, holdOpenedCardIn = scrollState) {
+    ExpandableCardStack(modifier = modifier, scrollOpenedCardToTopIn = scrollState) {
         card(expanded = expandedCard == CARD_THEME) {
             AppThemeCard(
                     selectedTheme = appTheme,

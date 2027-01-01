@@ -366,6 +366,8 @@ enum class SettingsDetailType(
     internal fun level(): Int = level
 
     internal fun resolveBackDestination(sourceDetailType: SettingsDetailType?): SettingsDetailType? {
+        // Search Results links to the Extensions tab. Other sources are pages opened from Tools itself.
+        if (this == TOOLS) return sourceDetailType.takeIf { it == SEARCH_RESULTS }
         if (!isNestedDetail() && !preferSourceBackDestination) return null
         if (
             preferSourceBackDestination &&
